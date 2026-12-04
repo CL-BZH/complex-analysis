@@ -1,0 +1,125 @@
+% Solutions to the exercises of Chapter 7: Laurent Series and Isolated Singularities
+\solchapter{ch:laurent}{Laurent Series and Isolated Singularities}
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:expansions}
+Partial fractions: $\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$. We expand each term
+by the geometric series in the variable of modulus $<1$, and use the
+uniqueness of Laurent expansions (Theorem~\ref*{book-laurent:thm:laurent}).
+
+$\abs z<1$: $-\frac1{z-1}=\sum_{n\ge0}z^n$ and
+$\frac1{z-2}=-\frac12\cdot\frac1{1-z/2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}$, so the function is
+$\sum_{n\ge0}\bigl(1-2^{-n-1}\bigr)z^n$.
+
+$1<\abs z<2$: $-\frac1{z-1}=-\frac1z\cdot\frac1{1-1/z}=-\sum_{n\ge1}z^{-n}$, and
+$\frac1{z-2}$ as before; the function is
+$-\sum_{n\ge1}z^{-n}-\sum_{n\ge0}\frac{z^n}{2^{n+1}}$.
+
+$\abs z>2$: $\frac1{z-2}=\frac1z\cdot\frac1{1-2/z}=\sum_{n\ge1}2^{n-1}z^{-n}$, so the function
+is $\sum_{n\ge1}(2^{n-1}-1)z^{-n}=\frac1{z^2}+\frac3{z^3}+\frac7{z^4}+\cdots$.
+
+$z^2e^{1/z}=\sum_{n\ge0}\frac{z^{2-n}}{n!}=z^2+z+\frac12+\frac1{6z}+\frac1{24z^2}+\cdots$, and
+$\sin\frac1z=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)!}z^{-2k-1}=\frac1z-\frac1{6z^3}+\cdots$, both on
+$\abs z>0$ (the exponential and sine series converge everywhere).
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:classify}
+$\frac{1-\cos z}{z^2}=\frac1{z^2}\bigl(\frac{z^2}2-\frac{z^4}{24}+\cdots\bigr)=\frac12-\frac{z^2}{24}+\cdots$:
+removable at $0$ (value $\frac12$), no other finite singularity. At $\infty$ the
+Laurent series (the same series) has infinitely many positive powers:
+essential.
+
+$\frac z{e^z-1}$: the denominator vanishes iff $z\in2\pi i\Z$. At $0$,
+$e^z-1=z(1+\frac z2+\cdots)$, so the singularity is removable with value $1$. At
+$2\pi ik$, $k\ne0$, the denominator has a simple zero (its derivative $e^z=1\ne0$)
+and the numerator does not vanish: a simple pole. At $\infty$ the singularity
+is not isolated (the poles accumulate there).
+
+$\frac1{\sin z}$: simple poles at $\pi k$, $k\in\Z$ ($\sin$ has simple zeros there,
+since $\cos\pi k=\pm1$); $\infty$ is not isolated.
+
+$\frac1{z^2+z^4}=\frac1{z^2(1+z^2)}$: a pole of order $2$ at $0$ and simple poles at
+$\pm i$. At $\infty$, $f(1/w)=\frac{w^4}{1+w^2}$ has a zero of order $4$ at $0$: removable
+(the function tends to $0$ like $z^{-4}$).
+
+$\sin\frac1z$: essential at $0$ (infinitely many negative powers, see the
+previous solution); at $\infty$, $f(1/w)=\sin w$ is holomorphic at $0$: removable,
+with value $0$.
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:exp-pole}
+Write $f=g/(z-c)^m$ with $g(c)\ne0$, $m\ge1$
+(Theorem~\ref*{book-laurent:thm:poles}). $e^f$ is holomorphic on a punctured disc
+around $c$. It is not bounded there: choose $z\to c$ along a ray on which
+$f(z)$ is approximately $g(c)(z-c)^{-m}$ with argument $0$ (take $z-c=te^{i\theta}$
+with $\theta=\Arg g(c)/m$, $t\to0^+$); then $\Re f\to+\infty$ and $\abs{e^f}\to\infty$. So
+the singularity is not removable. It is not a pole either, since along the
+ray $\theta+\pi/m$ the leading term has argument $\pi$, $\Re f\to-\infty$ and
+$e^f\to0$, so $\abs{e^f}\not\to\infty$. Hence it is essential.
+
+To make ``approximately'' precise: $f(z)=g(c)(z-c)^{-m}\bigl(1+\eta(z)\bigr)$ with
+$\eta(z)=\frac{g(z)-g(c)}{g(c)}\to0$; on the first ray
+$g(c)(z-c)^{-m}=\abs{g(c)}t^{-m}>0$, so $\Re f\ge\abs{g(c)}t^{-m}(1-\abs{\eta})\to\infty$;
+on the second it is $-\abs{g(c)}t^{-m}$ and $\Re f\le-\abs{g(c)}t^{-m}(1-\abs\eta)\to-\infty$.
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:bernoulli}
+$e^z-1=z\,h(z)$ with $h(z)=\sum_{n\ge0}\frac{z^n}{(n+1)!}$ entire and $h(0)=1$, so
+$\frac z{e^z-1}=\frac1h$ near $0$: a removable singularity with value $1$. The function
+$\frac1h$ is holomorphic wherever $h\ne0$, that is, off $2\pi i\Z\setminus\{0\}$; the
+nearest such points to $0$ are $\pm2\pi i$, so the Taylor series has radius at
+least $2\pi$ (Corollary~\ref*{book-cauchy-formula:cor:radius}), and exactly $2\pi$,
+because $\abs{z/(e^z-1)}\to\infty$ as $z\to2\pi i$ (a simple pole), which a power
+series converging on a larger disc could not do.
+
+Coefficients: from $\bigl(1+\frac z2+\frac{z^2}6+\cdots\bigr)\bigl(b_0+b_1z+b_2z^2+\cdots\bigr)=1$,
+$b_0=1$, $b_1+\frac12=0$, $b_2+\frac{b_1}2+\frac16=0$, so $b_1=-\frac12$, $b_2=\frac1{12}$, and
+$B_0=1$, $B_1=-\frac12$, $B_2=2!\,b_2=\frac16$.
+
+Parity: $\frac z{e^z-1}+\frac z2=\frac z2\cdot\frac{e^z+1}{e^z-1}
+=\frac z2\cdot\frac{e^{z/2}+e^{-z/2}}{e^{z/2}-e^{-z/2}}$, which is unchanged under
+$z\mapsto-z$. An even function has only even Taylor coefficients, so the
+coefficient of $z^n$ in $\frac z{e^z-1}$ vanishes for odd $n\ge3$ (for $n=1$ the
+term $\frac z2$ contributes): $B_n=0$ for odd $n\ge3$.
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:bounds}
+By Theorem~\ref*{book-laurent:thm:laurent} and the estimation of contour
+integrals, $\abs{a_n}\le\frac1{2\pi}\cdot\frac M{\rho^{n+1}}\cdot2\pi\rho=M\rho^{-n}$.
+
+If $\abs{f(z)}\le C\abs z^{-1/2}$ on $0<\abs z<1$, the same estimate on $C(0;\rho)$ gives
+$\abs{a_n}\le C\rho^{-1/2}\rho^{-n}=C\rho^{-n-1/2}$. For $n\le-1$ the exponent
+$-n-\frac12\ge\frac12$ is positive, so letting $\rho\to0$, $a_n=0$: the singularity is
+removable. (Alternatively, $\abs{zf(z)}\le C\abs z^{1/2}\to0$ and
+Theorem~\ref*{book-laurent:thm:riemann}(iv) applies.)
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:quotient}
+Write $g=(z-c)^kg_1$ and $h=(z-c)^\ell h_1$ with $g_1(c)\ne0$, $h_1(c)\ne0$
+(Proposition~\ref*{book-cauchy-formula:prop:order}). Near $c$,
+$\frac gh=(z-c)^{k-\ell}\frac{g_1}{h_1}$, and $g_1/h_1$ is holomorphic and non-zero at $c$.
+If $\ell>k$, this is a pole of order $\ell-k$ (Theorem~\ref*{book-laurent:thm:poles});
+if $\ell\le k$, it is holomorphic at $c$ (with a zero of order $k-\ell$ if $k>\ell$).
+
+$\frac{\sin z}{z^4}$: $\sin$ has a zero of order $1$ at $0$, so a pole of order $3$.
+$\frac{e^z-1-z}{z^5}$: $e^z-1-z=\frac{z^2}2+\cdots$ has a zero of order $2$, so a pole of
+order $3$.
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:cot}
+$\pi\cot\pi z=\frac{\pi\cos\pi z}{\sin\pi z}$ is holomorphic off the zeros of $\sin\pi z$,
+which are the integers (Exercise~\ref*{book-power-series:exr:trig-zeros}); the
+integers have no finite limit point, so it is meromorphic once we check that
+these are poles. At $k\in\Z$, $\sin\pi z$ has derivative $\pi\cos\pi k=\pi(-1)^k\ne0$, so a
+simple zero, and $\cos\pi k\ne0$: a simple pole. Its principal part is
+$\frac{a_{-1}}{z-k}$ with $a_{-1}=\lim_{z\to k}(z-k)\pi\cot\pi z
+=\pi\cos\pi k\cdot\lim\frac{z-k}{\sin\pi z}=\pi(-1)^k\cdot\frac1{\pi(-1)^k}=1$. At $\infty$ the
+singularity is not isolated: every neighbourhood $\{\abs z>R\}$ contains poles.
+
+% ---------------------------------------------------------------------
+\solution{laurent:exr:rational}
+$f$ has only the poles $0$ and $1$, so it is holomorphic on $\{\abs z>1\}$, and
+bounded there near $\infty$ since it tends to $0$: $\infty$ is removable. By
+Theorem~\ref*{book-laurent:thm:rational} and its proof,
+$f=a_0+P_\infty+\frac1{z^2}-\frac1{z-1}$ with $P_\infty=0$ (no pole at $\infty$), and
+$a_0=\lim_{z\to\infty}f=0$. So $f(z)=\frac1{z^2}-\frac1{z-1}=\frac{-z^2+z-1}{z^2(z-1)}$.

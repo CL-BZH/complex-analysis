@@ -1,0 +1,403 @@
+% Chapter 7: Laurent Series and Isolated Singularities
+\chapter{Laurent Series and Isolated Singularities}
+\label{ch:laurent}
+\chaptersubtitle{Power series with negative powers}
+
+\begin{chapterintro}
+A function such as $\frac1z$ or $e^{1/z}$ is holomorphic on a punctured disc but
+not at its centre. Near such an \emph{isolated singularity}, a holomorphic
+function is no longer a power series, but it is a series in positive and
+negative powers of $z-c$, a Laurent series, and the negative powers describe
+the singularity. Three cases occur. The singularity may be removable (a
+bounded function is automatically holomorphic at the point), it may be a pole
+(the function tends to infinity like a power of $1/(z-c)$), or it may be
+essential, in which case the function takes values arbitrarily close to every
+complex number near the point. Seen on the Riemann sphere, functions whose
+only singularities are poles are holomorphic maps into $\Chat$; on the whole
+sphere they are exactly the rational functions.
+
+You will learn:
+\begin{itemize}
+  \item Laurent series and the Laurent expansion of a function holomorphic on
+        an annulus;
+  \item the classification of isolated singularities, Riemann's removable
+        singularity theorem, poles and their orders, and the
+        Casorati--Weierstrass theorem;
+  \item singularities at infinity and meromorphic functions on the sphere.
+\end{itemize}
+\prerequisites{\cref{ch:power-series,ch:cauchy-formula}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Laurent series}
+\label{laurent:sec:laurent}
+% =====================================================================
+
+For $0\le r<R\le\infty$ and $c\in\C$, write
+$A(c;r,R)=\{z:r<\abs{z-c}<R\}$ for the open annulus; $A(c;0,R)$ is the punctured
+disc $\ball cR\setminus\{c\}$.
+
+\begin{definition}[Laurent series]
+\label{laurent:def:laurent}
+A \emph{Laurent series} centred at $c$ is a series
+$\sum_{n=-\infty}^\infty a_n(z-c)^n$; it \emph{converges} at $z$ if both series
+$\sum_{n\ge0}a_n(z-c)^n$ and $\sum_{n\ge1}a_{-n}(z-c)^{-n}$ converge, and its sum is
+the sum of the two.
+\end{definition}
+
+The first series converges on a disc $\abs{z-c}<R$, and the second, a power
+series in $w=1/(z-c)$, converges for $\abs w<1/r$, that is, for $\abs{z-c}>r$, where
+$R$ and $1/r$ are the radii of convergence. If $r<R$ the Laurent series
+converges on $A(c;r,R)$, uniformly on every closed sub-annulus
+$\{r'\le\abs{z-c}\le R'\}$ with $r<r'<R'<R$
+(\cref{power-series:thm:radius}), and its sum is holomorphic there (both parts
+are; the second is a holomorphic function of $1/(z-c)$).
+
+\begin{theorem}[Laurent expansion]
+\label{laurent:thm:laurent}
+Let $f$ be holomorphic on $A=A(c;r,R)$. Then
+\[
+  f(z)=\sum_{n=-\infty}^\infty a_n(z-c)^n\quad(z\in A),\qquad
+  a_n=\frac1{2\pi i}\int_{C(c;\rho)}\frac{f(w)}{(w-c)^{n+1}}\dd w,
+\]
+for any $\rho\in(r,R)$; the integral does not depend on $\rho$. The series
+converges absolutely on $A$ and uniformly on closed sub-annuli, and the
+coefficients are unique: if $f=\sum b_n(z-c)^n$ on $A$, then $b_n=a_n$.
+\end{theorem}
+
+\begin{proof}
+\emph{Independence of $\rho$.} The integrand is holomorphic on $A$, and two
+circles $C(c;\rho)$, $C(c;\rho')$ in $A$ are homotopic in $A$
+(\cref{cauchy-theorem:exr:annulus}), so the integrals agree by
+\cref{cauchy-theorem:thm:homotopy}.
+
+\emph{Expansion.} Fix $z\in A$ and choose $r<\rho_1<\abs{z-c}<\rho_2<R$. The
+cycle $\Gamma=C(c;\rho_2)-C(c;\rho_1)$ lies in $A$, has winding number $1$ around
+$z$, and is homologous to zero in $A$: around a point with $\abs{a-c}\le r$ both
+circles wind once, and around a point with $\abs{a-c}\ge R$ neither does. By
+\cref{cauchy-formula:thm:homology},
+\[
+  f(z)=\frac1{2\pi i}\int_{C(c;\rho_2)}\frac{f(w)}{w-z}\dd w
+  -\frac1{2\pi i}\int_{C(c;\rho_1)}\frac{f(w)}{w-z}\dd w .
+\]
+On the outer circle, $\abs{z-c}<\abs{w-c}=\rho_2$, and as in
+\cref{cauchy-formula:lem:cauchy-type},
+$\frac1{w-z}=\sum_{n\ge0}\frac{(z-c)^n}{(w-c)^{n+1}}$ uniformly in $w$; integrating
+term by term gives $\sum_{n\ge0}a_n(z-c)^n$. On the inner circle,
+$\abs{w-c}=\rho_1<\abs{z-c}$, so
+\[
+  -\frac1{w-z}=\frac1{(z-c)\bigl(1-\frac{w-c}{z-c}\bigr)}
+  =\sum_{m\ge0}\frac{(w-c)^m}{(z-c)^{m+1}},
+\]
+uniformly in $w$ on the circle (the ratio has modulus $\rho_1/\abs{z-c}<1$).
+Integrating term by term, $-\frac1{2\pi i}\int_{C(c;\rho_1)}\frac{f(w)}{w-z}\dd w
+=\sum_{m\ge0}(z-c)^{-m-1}\frac1{2\pi i}\int_{C(c;\rho_1)}f(w)(w-c)^m\dd w
+=\sum_{n\ge1}a_{-n}(z-c)^{-n}$, with $n=m+1$.
+
+\emph{Convergence and uniqueness.} The two parts converge for every $z\in A$,
+so their radii are at least $R$ and at most $r$ respectively, which gives
+absolute and locally uniform convergence. If $f=\sum b_n(z-c)^n$ on $A$, then
+for $\rho\in(r,R)$ the series converges uniformly on $C(c;\rho)$, and
+integrating term by term against $(w-c)^{-n-1}$,
+\cref{contour-integrals:ex:powers} kills every term except $b_n$:
+$a_n=\frac1{2\pi i}\sum_kb_k\int_{C(c;\rho)}(w-c)^{k-n-1}\dd w=b_n$.
+\end{proof}
+
+\begin{example}[One function, three expansions]
+\label{laurent:ex:three}
+$f(z)=\frac1{z(z-1)}=\frac1{z-1}-\frac1z$ is holomorphic on $\C\setminus\{0,1\}$.
+\begin{itemize}
+  \item On $0<\abs z<1$: $\frac1{z-1}=-\sum_{n\ge0}z^n$, so
+        $f(z)=-\frac1z-1-z-z^2-\cdots$.
+  \item On $\abs z>1$: $\frac1{z-1}=\frac1z\cdot\frac1{1-1/z}=\sum_{n\ge1}z^{-n}$, so
+        $f(z)=\frac1{z^2}+\frac1{z^3}+\cdots$.
+  \item On $0<\abs{z-1}<1$: $-\frac1z=-\frac1{1+(z-1)}=-\sum_{n\ge0}(-1)^n(z-1)^n$,
+        so $f(z)=\frac1{z-1}-1+(z-1)-(z-1)^2+\cdots$.
+\end{itemize}
+The coefficients depend on the annulus, not only on the function: in the
+second annulus the coefficient of $z^{-1}$ is $0$, in the first it is $-1$. For
+instance at $z=\frac12$ the first expansion gives $-2-1-\frac12-\frac14-\cdots=-4$,
+and indeed $f(\frac12)=\frac1{\frac12\cdot(-\frac12)}=-4$.
+\end{example}
+
+\begin{mlthread}[Two-sided sequences and the $z$-transform]
+A filter in signal processing, or a linear layer acting along time in a
+sequence model, is described by its impulse response $(h_n)_{n\in\Z}$ and its
+\emph{transfer function} $H(z)=\sum_nh_nz^{-n}$, a Laurent series. Its region of
+convergence is an annulus $r<\abs z<R$. The filter is causal ($h_n=0$ for $n<0$)
+iff $H$ has no positive powers of $z$, so the annulus extends to $\infty$; and it
+is bounded-input bounded-output stable iff $\sum\abs{h_n}<\infty$, which implies
+that the annulus contains the unit circle. Together: a causal stable rational
+filter has all its poles inside the unit disc. The same function evaluated
+on the unit circle, $H(e^{i\omega})$, is the frequency response. \Cref{ch:transforms}
+develops the $z$-transform.
+\end{mlthread}
+
+% =====================================================================
+\section{Isolated singularities}
+\label{laurent:sec:singularities}
+% =====================================================================
+
+\begin{definition}[Isolated singularity]
+\label{laurent:def:singularity}
+If $f$ is holomorphic on a punctured disc $A(c;0,R)$, $c$ is an \emph{isolated
+singularity} of $f$. Let $\sum a_n(z-c)^n$ be the Laurent expansion of $f$ there.
+The singularity is
+\begin{itemize}
+  \item \emph{removable} if $a_n=0$ for all $n<0$;
+  \item a \emph{pole of order} $m\ge1$ if $a_{-m}\ne0$ and $a_n=0$ for all $n<-m$;
+        a pole of order $1$ is \emph{simple};
+  \item \emph{essential} if $a_n\ne0$ for infinitely many $n<0$.
+\end{itemize}
+The \emph{principal part} of $f$ at $c$ is $\sum_{n<0}a_n(z-c)^n$.
+\end{definition}
+
+\begin{theorem}[Removable singularities, Riemann]
+\label{laurent:thm:riemann}
+Let $c$ be an isolated singularity of $f$. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $c$ is removable;
+  \item $f$ extends to a holomorphic function on $\ball cR$;
+  \item $f$ is bounded on some punctured disc around $c$;
+  \item $(z-c)f(z)\to0$ as $z\to c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): the power series $\sum_{n\ge0}a_n(z-c)^n$ converges on
+$\ball cR$ and equals $f$ off $c$. (ii)$\Rightarrow$(iii)$\Rightarrow$(iv) are
+clear. (iv)$\Rightarrow$(i): let $\eps>0$ and $0<\rho_\eps\le\min(R,1)$ with
+$\abs{(z-c)f(z)}\le\eps$ for $0<\abs{z-c}<\rho_\eps$. For $n\le-1$ and $0<\rho<\rho_\eps$,
+\[
+  \abs{a_n}=\Bigl\lvert\frac1{2\pi i}\int_{C(c;\rho)}f(w)(w-c)^{-n-1}\dd w\Bigr\rvert
+  \le\frac1{2\pi}\cdot\frac\eps\rho\,\rho^{-n-1}\cdot2\pi\rho=\eps\rho^{-n-1}\le\eps,
+\]
+since $-n-1\ge0$ and $\rho<1$. As $\eps$ is arbitrary, $a_n=0$.
+\end{proof}
+
+\begin{theorem}[Poles]
+\label{laurent:thm:poles}
+Let $c$ be an isolated singularity of $f$ and $m\ge1$. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $c$ is a pole of order $m$;
+  \item $f(z)=\frac{g(z)}{(z-c)^m}$ near $c$, with $g$ holomorphic at $c$ and
+        $g(c)\ne0$;
+  \item $1/f$ (defined near $c$) has a removable singularity at $c$ whose
+        extension has a zero of order $m$.
+\end{enumerate}
+In particular $c$ is a pole (of some order) iff $\abs{f(z)}\to\infty$ as $z\to c$.
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii): if (i), $g(z)=(z-c)^mf(z)=\sum_{k\ge0}a_{k-m}(z-c)^k$ is a
+power series with $g(c)=a_{-m}\ne0$; conversely the Laurent series of
+$g(z)/(z-c)^m$ is obtained from the Taylor series of $g$, and starts at
+$g(c)(z-c)^{-m}$ (uniqueness of Laurent coefficients). (ii)$\Rightarrow$(iii):
+$g\ne0$ near $c$, so $\frac1f=\frac{(z-c)^m}g$ near $c$, holomorphic with a zero of
+order $m$. (iii)$\Rightarrow$(ii): by \cref{cauchy-formula:prop:order},
+$1/f=(z-c)^mh$ with $h$ holomorphic, $h(c)\ne0$; take $g=1/h$ near $c$.
+
+If $c$ is a pole, (ii) gives $\abs f\to\infty$. Conversely, if $\abs f\to\infty$,
+then $f\ne0$ near $c$ and $1/f\to0$, so $1/f$ has a removable singularity with
+value $0$ at $c$ (\cref{laurent:thm:riemann}); it is not identically zero, so the
+zero has a finite order $m$ (\cref{cauchy-formula:prop:order}), and (iii) holds.
+\end{proof}
+
+\begin{theorem}[Casorati--Weierstrass]
+\label{laurent:thm:casorati}
+If $c$ is an essential singularity of $f$, then for every $\rho>0$ the image
+$f(A(c;0,\rho))$ is dense in $\C$.
+\end{theorem}
+
+\begin{proof}
+Suppose not: there are $\rho>0$, $w_0\in\C$ and $\delta>0$ with
+$\abs{f(z)-w_0}\ge\delta$ for $0<\abs{z-c}<\rho$. Then $g=\frac1{f-w_0}$ is
+holomorphic and bounded by $1/\delta$ on $A(c;0,\rho)$, so it has a removable
+singularity at $c$ (\cref{laurent:thm:riemann}). If the extension has $g(c)\ne0$,
+then $f=w_0+1/g$ is holomorphic at $c$; if $g(c)=0$, then $g\not\equiv0$ and
+$f-w_0=1/g$ has a pole at $c$ (\cref{laurent:thm:poles}), and so does $f$. In both
+cases $c$ is not essential.
+\end{proof}
+
+\begin{example}[Three singularities at $0$]
+\label{laurent:ex:singularities}
+(a) $\frac{\sin z}z=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots$: removable, with value
+$1$. (b) $\frac{e^z}{z^2}=\frac1{z^2}+\frac1z+\frac12+\frac z6+\cdots$: pole of order
+$2$. (c) $e^{1/z}=\sum_{n\ge0}\frac1{n!}z^{-n}$: essential. Along the positive real
+axis $e^{1/x}\to\infty$, along the negative one $e^{1/x}\to0$, and on the imaginary
+axis $\abs{e^{1/(iy)}}=1$; in fact $e^{1/z}$ takes every non-zero value in every
+punctured disc around $0$: $e^{1/z}=w$ iff $\frac1z=\log w+2\pi ik$, and these $z$
+accumulate at $0$.
+\end{example}
+
+\begin{remark}[Picard's great theorem]
+Much more is true than Casorati--Weierstrass: near an essential singularity a
+holomorphic function takes every complex value, with at most one exception,
+infinitely often (Picard; see Stein \& Shakarchi's references, or the books on
+complex analysis by Conway or Rudin). The example $e^{1/z}$ shows that one
+value can indeed be omitted.
+\end{remark}
+
+% =====================================================================
+\section{Infinity and meromorphic functions}
+\label{laurent:sec:infinity}
+% =====================================================================
+
+\begin{definition}[Behaviour at infinity]
+\label{laurent:def:infinity}
+If $f$ is holomorphic on $\{\abs z>R\}$, then $g(w)=f(1/w)$ is holomorphic on
+$A(0;0,1/R)$, and $f$ has a removable singularity, a pole of order $m$, or an
+essential singularity \emph{at $\infty$} if $g$ has one at $0$.
+\end{definition}
+
+In terms of the Laurent expansion $f(z)=\sum a_nz^n$ on $\{\abs z>R\}$: $\infty$ is
+removable iff $a_n=0$ for $n>0$, a pole of order $m$ iff $a_m\ne0$ and $a_n=0$ for
+$n>m$, and essential iff infinitely many $a_n$ with $n>0$ are non-zero. A
+non-constant polynomial of degree $m$ has a pole of order $m$ at $\infty$;
+$e^z$, $\sin z$ and $\cos z$ have essential singularities at $\infty$.
+
+\begin{proposition}[Entire functions with a pole at infinity]
+\label{laurent:prop:entire-pole}
+An entire function has a removable singularity at $\infty$ iff it is constant,
+and a pole at $\infty$ iff it is a non-constant polynomial.
+\end{proposition}
+
+\begin{proof}
+The Laurent expansion of an entire $f$ on $\{\abs z>0\}$ is its Taylor series at
+$0$ (uniqueness). A removable singularity at $\infty$ means that only $a_0$ may be
+non-zero; a pole of order $m$ means that the series stops at $a_mz^m$.
+\end{proof}
+
+\begin{definition}[Meromorphic function]
+\label{laurent:def:meromorphic}
+A function $f$ is \emph{meromorphic} on an open set $U$ if there is a set
+$P\subseteq U$ without limit point in $U$ such that $f$ is holomorphic on
+$U\setminus P$ and has a pole at each point of $P$. Setting $f=\infty$ on $P$
+makes $f$ a continuous map $U\to\Chat$ (\cref{laurent:thm:poles}).
+\end{definition}
+
+Rational functions $p/q$ (with $p,q$ polynomials without common root) are
+meromorphic on $\C$, with poles at the roots of $q$; so are $\tan z$ and
+$\frac1{\sin z}$, with poles at $\frac\pi2+\pi\Z$ and $\pi\Z$. Sums, products and
+quotients (by a function not identically zero, on a domain) of meromorphic
+functions are meromorphic, after removing the removable singularities.
+
+\begin{theorem}[Meromorphic functions on the sphere]
+\label{laurent:thm:rational}
+Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at
+$\infty$. Then $f$ is a rational function.
+\end{theorem}
+
+\begin{proof}
+The poles of $f$ in $\C$ lie in a bounded set (since $f$ is holomorphic on some
+$\{\abs z>R\}$) without limit point, so there are finitely many,
+$c_1,\dots,c_k$, with principal parts $P_j(z)=\sum_{n=1}^{m_j}a_{-n}^{(j)}(z-c_j)^{-n}$.
+Let $P_\infty$ be the polynomial part $\sum_{n=1}^ma_nz^n$ of the Laurent
+expansion at $\infty$ (zero if $\infty$ is removable). Then
+$g=f-P_\infty-\sum_jP_j$ has removable singularities at each $c_j$ (each $P_\ell$
+with $\ell\ne j$ is holomorphic at $c_j$, and $f-P_j$ has no negative powers
+there) and is bounded near $\infty$ (each $P_j\to0$ at $\infty$, and $f-P_\infty$
+is bounded there). So $g$ extends to a bounded entire function, a constant
+$a_0$ by Liouville, and $f=a_0+P_\infty+\sum_jP_j$ is rational.
+\end{proof}
+
+\begin{remark}[Partial fractions]
+The proof gives the partial fraction decomposition of a rational function:
+it is the sum of its principal parts at its poles in $\C$, a polynomial (its
+principal part at $\infty$) and a constant. For instance
+$\frac{z^3}{z^2-1}=z+\frac{1/2}{z-1}+\frac{1/2}{z+1}$: the principal parts at $\pm1$
+are $\frac{1/2}{z\mp1}$ (since $\frac{z^3}{z\pm1}=\frac12$ at $z=\pm1$), and at
+$\infty$, $\frac{z^3}{z^2-1}=z+\frac z{z^2-1}=z+O(1/z)$.
+\end{remark}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} Laurent series in Section~4.7 and the classification
+of singularities in Section~4.8 (Riemann's theorem on removable singularities,
+poles, essential singularities and the Casorati--Weierstrass theorem).
+
+\textbf{Stewart \& Tall.} Chapter~11: series involving negative powers (11.1),
+isolated singularities and their behaviour (11.2--11.3), the Riemann sphere and
+behaviour at infinity (11.4--11.5), and meromorphic functions (11.6).
+
+\textbf{Stein \& Shakarchi.} Chapter~3, Sections~1 and~3 (zeros and poles,
+singularities and meromorphic functions, the Riemann sphere).
+
+\textbf{Eiderman.} Section~6.7 (Laurent series) and Section~7.1 (isolated
+singularities).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A function holomorphic on an annulus is the sum of a unique Laurent
+        series there, with $a_n=\frac1{2\pi i}\int_{C(c;\rho)}f(w)(w-c)^{-n-1}\dd w$.
+  \item An isolated singularity is removable (no negative powers; iff $f$ is
+        bounded nearby), a pole of order $m$ (iff $f=g/(z-c)^m$ with $g(c)\ne0$;
+        iff $\abs f\to\infty$), or essential (infinitely many negative powers).
+  \item Near an essential singularity, $f$ comes arbitrarily close to every
+        value (Casorati--Weierstrass).
+  \item Singularities at $\infty$ are those of $f(1/w)$ at $0$; entire functions
+        with a pole at $\infty$ are polynomials, and meromorphic functions on
+        the sphere are rational, equal to the sum of their principal parts.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Laurent expansions]
+\label{laurent:exr:expansions}
+Expand $\frac1{(z-1)(z-2)}$ in Laurent series on $\abs z<1$, on $1<\abs z<2$ and on
+$\abs z>2$. Expand $z^2e^{1/z}$ and $\sin\frac1z$ on $\abs z>0$.
+\end{exercise}
+
+\begin{exercise}[Classifying singularities]
+\label{laurent:exr:classify}
+Classify the singularities (including $\infty$) of
+$\frac{1-\cos z}{z^2}$, $\frac z{e^z-1}$, $\frac1{\sin z}$, $\frac1{z^2+z^4}$ and
+$\sin\frac1z$, and give the order of each pole.
+\end{exercise}
+
+\begin{exercise}[Exponentials of poles]
+\label{laurent:exr:exp-pole}
+Show that if $f$ has a pole at $c$, then $e^f$ has an essential singularity at
+$c$.
+\hint{show that $e^f$ is neither bounded nor tending to $\infty$ near $c$.}
+\end{exercise}
+
+\begin{exercise}[Bernoulli numbers]
+\label{laurent:exr:bernoulli}
+Show that $\frac z{e^z-1}$ has a removable singularity at $0$ and that its Taylor
+series $\sum_{n\ge0}\frac{B_n}{n!}z^n$ at $0$ has radius of convergence $2\pi$.
+Compute $B_0$, $B_1$, $B_2$, and show that $B_n=0$ for odd $n\ge3$.
+\hint{$\frac z{e^z-1}+\frac z2=\frac z2\cdot\frac{e^{z/2}+e^{-z/2}}{e^{z/2}-e^{-z/2}}$.}
+\end{exercise}
+
+\begin{exercise}[Coefficient bounds]
+\label{laurent:exr:bounds}
+Let $f$ be holomorphic on $A(0;r,R)$ with $\abs f\le M$. Show that
+$\abs{a_n}\le M\rho^{-n}$ for every $\rho\in(r,R)$ and every $n\in\Z$. Deduce that if
+$\abs{f(z)}\le C\abs z^{-1/2}$ on $0<\abs z<1$, then $0$ is removable.
+\end{exercise}
+
+\begin{exercise}[Order of a pole of a quotient]
+\label{laurent:exr:quotient}
+Let $g,h$ be holomorphic at $c$, with zeros of orders $k\ge0$ and $\ell\ge1$ at $c$
+(order $0$ meaning $g(c)\ne0$). Show that $g/h$ has a pole of order $\ell-k$ if
+$\ell>k$, and a removable singularity otherwise. Find the order of the pole of
+$\frac{\sin z}{z^4}$ and of $\frac{e^z-1-z}{z^5}$ at $0$.
+\end{exercise}
+
+\begin{exercise}[Meromorphic and periodic]
+\label{laurent:exr:cot}
+Show that $\pi\cot\pi z$ is meromorphic on $\C$, with simple poles at the integers,
+and that its principal part at each integer $k$ is $\frac1{z-k}$. Show that it does
+not have an isolated singularity at $\infty$.
+\end{exercise}
+
+\begin{exercise}[A rational function from its poles]
+\label{laurent:exr:rational}
+Let $f$ be meromorphic on $\C$ with $f(z)\to0$ as $\abs z\to\infty$, with a double pole
+at $0$ with principal part $\frac1{z^2}$, a simple pole at $1$ with principal
+part $\frac{-1}{z-1}$, and no other pole. Find $f$.
+\end{exercise}

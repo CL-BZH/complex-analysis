@@ -60,15 +60,15 @@ A dash means that the textbook does not treat the topic.
 | | Chapter | Status | Sasane & Sasane | Stewart & Tall | Stein & Shakarchi | Needham | Eiderman |
 |---|---|---|---|---|---|---|---|
 | | **Part I — Holomorphic Functions** | | | | | | |
-| 1 | The Complex Plane | planned | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
-| 2 | Complex Differentiability | planned | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
-| 3 | Power Series and the Elementary Functions | planned | 1.4, 4.1–4.3 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
+| 1 | The Complex Plane | drafted | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
+| 2 | Complex Differentiability | drafted | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
+| 3 | Power Series and the Elementary Functions | drafted | 1.4, 4.1–4.3 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
 | | **Part II — Cauchy's Theory** | | | | | | |
-| 4 | Paths, Contour Integrals and the Winding Number | planned | 3.1–3.3 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
-| 5 | Cauchy's Theorem | planned | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.2, 3.5 | 8 | 5.2–5.3 |
-| 6 | The Cauchy Integral Formula and Its Consequences | planned | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
+| 4 | Paths, Contour Integrals and the Winding Number | drafted | 3.1–3.3 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
+| 5 | Cauchy's Theorem | drafted | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.2, 3.5 | 8 | 5.2–5.3 |
+| 6 | The Cauchy Integral Formula and Its Consequences | drafted | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
 | | **Part III — Singularities and Residues** | | | | | | |
-| 7 | Laurent Series and Isolated Singularities | planned | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
+| 7 | Laurent Series and Isolated Singularities | drafted | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
 | 8 | The Residue Theorem | planned | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
 | 9 | The Argument Principle | planned | — | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | | |
