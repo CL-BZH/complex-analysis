@@ -1,0 +1,111 @@
+% Solutions to the exercises of Chapter 6: The Cauchy Integral Formula and Its Consequences
+\solchapter{ch:cauchy-formula}{The Cauchy Integral Formula and Its Consequences}
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:compute}
+(a) $f(z)=e^z$ is entire and $1$ lies inside $C(0;2)$. Cauchy's formula for the
+second derivative (Theorem~\ref*{book-cauchy-formula:thm:taylor}) gives
+$f''(1)=\frac{2!}{2\pi i}\int_{C(0;2)}\frac{e^z}{(z-1)^3}\dd z$, so the integral is
+$\pi i\,f''(1)=\pi ie\approx8.540i$.
+
+(b) $f(z)=\frac{\cos z}{z-3}$ is holomorphic on $\ball03$, which contains the
+closed unit disc. By Theorem~\ref*{book-cauchy-formula:thm:formula-disc} at
+$z=0$, $\int_{C(0;1)}\frac{f(z)}z\dd z=2\pi if(0)=2\pi i\cdot\frac1{-3}=-\frac{2\pi i}3$.
+
+(c) $\frac1{z^2+1}=\frac1{2i}\bigl(\frac1{z-i}-\frac1{z+i}\bigr)$, and both $\pm i$ lie
+inside $C(0;2)$, so the integral is $\frac{2\pi i}{2i}(1-1)=0$
+(Example~\ref*{book-contour-integrals:ex:estimate}).
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:growth}
+By Cauchy's estimate on $C(0;r)$ (Theorem~\ref*{book-cauchy-formula:thm:estimates}),
+for $n>k$,
+\[
+  \abs{f^{(n)}(0)}\le\frac{n!\,(A+Br^k)}{r^n}\longrightarrow0\qquad(r\to\infty).
+\]
+So $f^{(n)}(0)=0$ for $n>k$. The Taylor series of $f$ at $0$ converges to $f$ on
+every disc, hence on $\C$ (Theorem~\ref*{book-cauchy-formula:thm:taylor}), and it is
+the polynomial $\sum_{n\le k}\frac{f^{(n)}(0)}{n!}z^n$.
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:one-sided}
+$e^f$ is entire and $\abs{e^f}=e^{\Re f}\le e^M$. By Liouville it is constant, so
+$0=(e^f)'=f'e^f$, and since $e^f\ne0$, $f'=0$: $f$ is constant.
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:periodic}
+$f$ is continuous on the compact square $Q=\{x+iy:0\le x,y\le1\}$, hence bounded
+there by some $M$. Every $z\in\C$ is $w+m+ni$ with $w\in Q$ and $m,n\in\Z$
+(take $m=\lfloor\Re z\rfloor$, $n=\lfloor\Im z\rfloor$), and periodicity gives
+$f(z)=f(w)$. So $\abs f\le M$ on $\C$, and $f$ is constant by Liouville.
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:interpolation}
+(a) Yes: $f(z)=z^2$.
+
+(b) Yes: $\frac n{n+1}=\frac1{1+1/n}$, so $f(z)=\frac1{1+z}$, holomorphic on $\D$.
+
+(c) No. Suppose $f$ exists. Then $f(z)^2=z$ for $z=\frac1n$, a set accumulating
+at $0\in\D$, so $f^2=z$ on $\D$ by the identity theorem. Then $f(0)=0$, and if
+$f$ has a zero of order $m\ge1$ at $0$, $f^2$ has a zero of order $2m$; but $z$ has
+a zero of order $1$. Contradiction.
+
+(d) No. The Taylor series of $f$ at $0$ would have coefficients with
+$\abs{a_n}\ge2^n$, hence radius of convergence at most $\frac12$; but it is at least
+$\dist(0,\C\setminus\D)=1$ (Corollary~\ref*{book-cauchy-formula:cor:radius}).
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:annulus}
+$g(z)=f(z)/z^2$ is holomorphic on a neighbourhood of the closed annulus
+$A=\{1\le\abs z\le2\}$ (which avoids $0$), and on its boundary
+$\abs g\le1/1=1$ on $\abs z=1$ and $\abs g\le4/4=1$ on $\abs z=2$. The open annulus is a
+bounded domain, $g$ is continuous on its closure $A$, so by
+Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii), $\abs g\le1$ on $A$, that is,
+$\abs{f(z)}\le\abs z^2$.
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:schwarz-preview}
+For $r<1$, Cauchy's estimate on $C(0;r)$ gives $\abs{f'(0)}\le1/r$; let $r\to1$.
+
+Write $f(z)=\sum_{n\ge1}a_nz^n$ on $\D$ ($a_0=f(0)=0$) and
+$g(z)=\sum_{n\ge1}a_nz^{n-1}$, a power series with the same radius, holomorphic on
+$\D$, with $f(z)=zg(z)$ and $g(0)=f'(0)$. For $0<r<1$, on the circle $\abs z=r$,
+$\abs{g(z)}=\abs{f(z)}/r\le1/r$; by the maximum principle on $\ball0r$, $\abs g\le1/r$ on
+$\ball0r$. For fixed $z\in\D$ and every $r\in(\abs z,1)$, $\abs{g(z)}\le1/r$; letting
+$r\to1$, $\abs{g(z)}\le1$, so $\abs{f(z)}\le\abs z$. (This is the Schwarz lemma,
+Theorem~\ref*{book-conformal:thm:schwarz}.)
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:parameter}
+Let $U=\C\setminus(-\infty,-1]$. For $z\in U$ and $t\in[0,1]$, $1+tz\ne0$: otherwise
+$z=-1/t\le-1$. The function $(t,z)\mapsto\frac1{1+tz}$ is continuous on
+$[0,1]\times U$, so $F$ is continuous on $U$ (uniform continuity on
+$[0,1]\times K$ for compact $K\subseteq U$). For each $t$, $z\mapsto\frac1{1+tz}$ is
+holomorphic on $U$, so for a closed triangle $T\subseteq U$, by Fubini for
+continuous functions and Goursat,
+$\int_{\partial T}F=\int_0^1\bigl(\int_{\partial T}\frac{\dd z}{1+tz}\bigr)\dd t=0$.
+By Morera, $F\in\Hol(U)$.
+
+To identify it: for $z\in U$ and $t\in[0,1]$, $1+tz\notin(-\infty,0]$ (if
+$1+tz\le0$ then $tz\le-1$, so $z$ is real and $z\le-1/t\le-1$). So
+$t\mapsto\Log(1+tz)$ is differentiable with derivative $\frac z{1+tz}$, and for
+$z\ne0$, $F(z)=\frac1z\bigl[\Log(1+tz)\bigr]_0^1=\frac{\Log(1+z)}z$, while $F(0)=1$.
+
+% ---------------------------------------------------------------------
+\solution{cauchy-formula:exr:real-part}
+On the circle $\abs z=r<R$ the Taylor series $f=\sum_ka_kz^k$ converges uniformly,
+so we may integrate term by term:
+\[
+  \int_0^{2\pi}f(re^{it})e^{-int}\dd t=\sum_ka_kr^k\int_0^{2\pi}e^{i(k-n)t}\dd t
+  =2\pi a_nr^n,
+\]
+\[
+  \int_0^{2\pi}\conj{f(re^{it})}e^{-int}\dd t=\sum_k\conj{a_k}r^k\int_0^{2\pi}e^{-i(k+n)t}\dd t
+  =0\qquad(n\ge1),
+\]
+because $k+n\ge1$. Since $u=\frac12(f+\conj f)$, adding gives
+$\int_0^{2\pi}u(re^{it})e^{-int}\dd t=\pi a_nr^n$, which is the formula. So $u$
+determines $a_n$ for $n\ge1$, and $\Re a_0=u(0)$ (take $n=0$: the same computation
+gives $\int_0^{2\pi}u(re^{it})\dd t=2\pi\Re a_0$). Only $\Im a_0$ is free: two
+holomorphic functions on $\ball0R$ with the same real part differ by an
+imaginary constant.
