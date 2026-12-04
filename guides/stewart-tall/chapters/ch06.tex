@@ -21,8 +21,8 @@ Section & Topic & The book \\
   Example~\bookref{contour-integrals:ex:path-dependence} \\
 6.11 & the Gamma function & Section~\bookref{entire:sec:gamma} \\
 6.12 & the estimation lemma & Proposition~\bookref{contour-integrals:prop:properties} \\
-6.13 & consequences: zero derivative, integration by parts &
-  Corollary~\bookref{contour-integrals:cor:no-log} \\
+6.13 & an antiderivative exists iff closed-contour integrals vanish (their Theorem~6.44) &
+  Theorem~\bookref{contour-integrals:thm:primitive} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -43,7 +43,8 @@ lengths of inscribed polygons, which can be infinite; for smooth paths it is
 $\int\abs{\gamma'}$. The book defines length only for contours, by that formula.
 
 \paragraph{Gamma early.} Their Section~6.11 introduces $\Gamma$ by its integral and
-records its properties without proof. The book proves them in
+proves $\Gamma(z+1)=z\Gamma(z)$ and $\Gamma(n+1)=n!$ (their Theorem~6.39 and Corollary~6.40), quoting
+the rest. The book proves them in
 Theorem~\bookref{entire:thm:gamma}.
 
 % =====================================================================
@@ -81,7 +82,7 @@ $[0,1]+[1,1+i]$.
 $(1+i)^2=2i$, so $(1+i)^5=(2i)^2(1+i)=-4-4i$, and
 $\int_0^1(1+i)^4t^4(1+i)\dd t=(-4-4i)\int_0^1t^4\dd t=-\frac45-\frac45i$. Along the other contour, which has
 the same end points, the value is the same, $\frac{(1+i)^5}5$, because $\frac{z^5}5$ is a primitive
-(their Theorem~6.25, the book's Theorem~\bookref{contour-integrals:thm:ftc}).
+(their Theorem~6.33, the book's Theorem~\bookref{contour-integrals:thm:ftc}).
 
 \begin{stexercise}{6.4}{Circles traversed $n$ times}
 For $\gamma(t)=z_0+re^{it}$, $t\in[0,2n\pi]$, describe $\gamma$ and $-\gamma$, and compute $\int_\gamma\frac{\dd z}{z-z_0}$ and
@@ -133,9 +134,9 @@ $2a\cdot\frac12\bigl(\sqrt2+\log(1+\sqrt2)\bigr)$.
 
 \begin{stexercise}{6.9}{Signed area}
 For a closed contour $\gamma$ let $S=\frac1{2i}\int_\gamma\bar z\dd z$. Show that $S$ is real, equal to $\pm$ the
-area for circles and triangles, explain the sign, and interpret $S$ for a
-figure-eight contour (their Figure~6.14, two loops traversed in opposite
-senses).
+area for circles and triangles, explain the sign, and interpret $S$ for the
+contour of their Figure~6.14: a left loop, and a large right loop containing a
+smaller loop.
 \end{stexercise}
 \solutionhead
 With $\gamma=u+iv$,
@@ -154,8 +155,11 @@ which for $a=0$ is $\frac12\Im(\bar bc)=\frac12\det\begin{psmallmatrix}\Re b&\Re
 if $0,b,c$ are in anticlockwise order and $-$ otherwise (translate to reduce to
 $a=0$). In general (by Green's theorem, $S=\frac12\oint(x\dd y-y\dd x)$),
 $S=\iint\wind\gamma z\dd x\dd y$: each region of the complement is counted with the winding
-number of $\gamma$ around it. For the figure eight, the two loops have winding
-numbers $+1$ and $-1$, so $S$ is the difference of their areas.
+number of $\gamma$ around it. In Figure~6.14 the left loop is traversed
+anticlockwise ($w=+1$), the large right loop and the small loop inside it
+clockwise, so $w=-1$ in the large loop outside the small one and $w=-2$ inside the
+small one. Hence $S=A_{\text{left}}-A_{\text{right}}-A_{\text{inner}}$, where $A_{\text{right}}$ is the whole area
+enclosed by the large loop: the small loop's area is counted twice.
 
 \begin{stexercise}{6.10}{Other formulas for $S$}
 Show $S=-\int_\gamma\Im z\dd z=\frac1i\int_\gamma\Re z\dd z$, and compute $\int_\gamma\Im z\dd z$ around the unit square.
@@ -163,8 +167,8 @@ Show $S=-\int_\gamma\Im z\dd z=\frac1i\int_\gamma\Re z\dd z$, and compute $\int_
 \solutionhead
 $\bar z=z-2i\Im z=2\Re z-z$, and $\int_\gamma z\dd z=0$ for closed $\gamma$ ($\frac{z^2}2$ is a primitive). So
 $\int\bar z\dd z=-2i\int\Im z\dd z=2\int\Re z\dd z$, which gives the two formulas. For the unit square
-traversed anticlockwise, $S=1$, so $\int_\gamma\Im z\dd z=-1$ (directly: only the top side
-contributes, $\int_{[1+i,i]}1\dd z=-1$).
+traversed anticlockwise, $S=1$, so $\int_\gamma\Im z\dd z=-1$ (directly: the bottom gives $0$,
+the vertical sides $\frac i2$ and $-\frac i2$, the top $\int_{[1+i,i]}1\dd z=-1$).
 
 \begin{stexercise}{6.11}{Integration by parts}
 For $\gamma(t)=e^{it}$, $t\in[0,\frac\pi2]$, compute $\int_\gamma z\sin z$, $\int_\gamma z\cos z$, $\int_\gamma ze^{iz}$, $\int_\gamma z^2\sin z$.

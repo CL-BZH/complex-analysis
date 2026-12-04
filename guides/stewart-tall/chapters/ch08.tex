@@ -142,10 +142,18 @@ are interior to $T_1$ ($p$ lies on a side of $T_1$ but is not a vertex); so $[p,
 the quadrilateral, and likewise for $T_2$ and for points of the open diagonal. So $p$
 is a star centre.
 
-Pentagons are also always star domains. (The interior angles add up to $3\pi$,
-so there are at most two reflex vertices; a case analysis on their position,
-which we omit, produces a point near a reflex vertex lying on the inner side of
-every edge.) Hexagons need not be. Take the vertices, in anticlockwise order,
+Pentagons are also always star domains. Triangulate the pentagon by two
+diagonals inside it. Two non-crossing diagonals of a pentagon share a vertex $v$,
+so the three triangles form a fan at $v$, and each edge not incident to $v$ is the
+side opposite $v$ in a fan triangle: $v$ lies strictly on the inner side of its
+line. The inner half-planes of the two edges at $v$ meet in an open wedge with apex
+$v$ (of angle $\alpha$ or $2\pi-\alpha$, $\alpha$ the interior angle), contained in the interior angle
+at $v$. So a point $p$ of this wedge close to $v$ lies in the open pentagon and
+strictly on the inner side of all five edge lines. It is a star centre: if $[p,z]$
+($z$ in the region) left the region, it would have to re-enter it across some edge
+$e$, from the outer to the inner side of the line of $e$. Having started strictly on
+the inner side, it would cross that line twice, which a segment cannot do.
+Hexagons need not be. Take the vertices, in anticlockwise order,
 $(0,0)$, $(2,3)$, $(6,0)$, $(6,5)$, $(4,2)$, $(0,5)$: a rectangle with a notch pushed up
 from the bottom edge and another pushed down from the top edge. A star
 centre $p$ must lie on the inner side of every edge line: otherwise $p$ and the

@@ -38,13 +38,14 @@ Section & Topic & The book \\
 \paragraph{Zero derivative via steps.} They prove that $f'=0$ on a domain forces $f$
 to be constant by moving along step paths, where the derivative along
 horizontal and vertical segments is a real derivative (their Theorem~4.14). The
-book uses polygonal paths and the fundamental theorem along segments
-(Proposition~\bookref{differentiability:prop:zero-derivative}).
+book (Proposition~\bookref{differentiability:prop:zero-derivative}) does the same locally: the
+Cauchy--Riemann equations and the real mean value theorem on a horizontal and a
+vertical segment in a disc, then Proposition~\bookref{complex-plane:prop:locally-constant}.
 
 \paragraph{A glimpse of the future.} Their Section~4.6 contrasts real and complex
 differentiability: $C^k$ functions that are not $C^{k+1}$, smooth functions with a
 non-convergent or wrong Taylor series, and a continuous nowhere
-differentiable function. The book makes the same point in the pitfall after
+differentiable function. The book makes a related point in the pitfall after
 Theorem~\bookref{cauchy-formula:thm:weierstrass}.
 
 % =====================================================================
@@ -55,7 +56,8 @@ Theorem~\bookref{cauchy-formula:thm:weierstrass}.
 In Exercise~4.13 the functional equation should read $f(a+b)=f(a)f(b)$. In
 Exercise~4.14 the sum defining $f_\alpha$ must start at $n=0$ (with the term $1$);
 otherwise $f_\alpha(0)=0$ and the identities fail. In Exercise~4.15 the second recursion
-should read $b_n=-b_{n-2}/(n(n-1))$.
+should read $b_n=-b_{n-2}/(n(n-1))$. In Exercise~4.12 the chain rule is printed as
+$f(\gamma'(t))\gamma'(t)$; read $f'(\gamma(t))\gamma'(t)$.
 \end{pitfall}
 
 % =====================================================================
@@ -179,9 +181,11 @@ differentiable there.
 \solutionhead
 $u=\sqrt{\abs{xy}}$ and $v=0$ vanish on both axes, so all four partial derivatives at $0$
 are $0$, and the equations hold. On the diagonal, $\frac{f(t+it)}{t+it}=\frac{\abs t}{t(1+i)}$, which is
-$\frac1{1+i}$ for $t>0$ and $-\frac1{1+i}$ for $t<0$; on the real axis it is $0$. No limit. The
-partial derivatives exist only on the axes near $0$ (for instance $u_x$ is unbounded
-near $0$ off the axes), so Theorem~4.12 does not apply.
+$\frac1{1+i}$ for $t>0$ and $-\frac1{1+i}$ for $t<0$; on the real axis it is $0$. No limit. Near $0$
+the partial derivatives fail to exist at the points of the axes other than $0$ (for
+instance $u_y(x,0)$ for $x\ne0$, since $u=\sqrt{\abs x}\sqrt{\abs y}$), and off the axes they are unbounded
+($u_x=\frac12\sqrt{\abs y/\abs x}\operatorname{sgn}x$); so they are not continuous at $0$, and Theorem~4.12 does not
+apply.
 
 \begin{stexercise}{4.11}{Lines are not enough}
 Let $f(z)=\frac{xy^2(x+iy)}{x^2+y^4}$, $f(0)=0$. Show that $\frac{f(z)}z\to0$ along every line through $0$,

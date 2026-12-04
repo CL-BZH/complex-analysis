@@ -12,12 +12,12 @@
 Section & Topic & The book \\
 \midrule
 3.1--3.2 & sequences and series of complex numbers; absolute convergence;
-           comparison and ratio tests & Section~\bookref{power-series:sec:uniform} \\
+           comparison and ratio tests & Section~\bookref{complex-plane:sec:topology},
+  Exercise~\bookref{power-series:exr:ratio} \\
 3.3 & power series and the radius of convergence ($\limsup$ formula) &
   Definition~\bookref{power-series:def:power-series},
   Theorem~\bookref{power-series:thm:radius} \\
-3.4 & sums, scalar multiples, rearrangement of absolutely convergent series &
-  Section~\bookref{power-series:sec:radius} \\
+3.4 & sums, scalar multiples, rearrangement of absolutely convergent series & --- \\
 3.5 & products of series (Cauchy product) & Exercise~\bookref{power-series:exr:cauchy-product} \\
 \bottomrule
 \end{tabular}
@@ -45,6 +45,11 @@ interchange afterwards.
 In Exercise~3.4(iv) the terms of even index $n=2,4,\dots$ follow the pattern
 $1+\frac{(-1)^{n/2+1}}{n/2+1}$ ($\frac32,\frac23,\frac54,\frac45,\frac76$), which would give $0$ as first term,
 not the printed $1$. The solution below handles both readings.
+\end{pitfall}
+
+\begin{pitfall}[Exercise~3.7]
+The denominator is printed $(n!)^2\,2n$, which is undefined at $n=0$; we read $(n!)^22^n$.
+The radius is $\infty$ in every reading.
 \end{pitfall}
 
 % =====================================================================

@@ -16,7 +16,7 @@ Section & Topic & The book \\
 2.4--2.6 & paths, standard paths, change of parameter, subpaths and sums &
   Definitions~\bookref{contour-integrals:def:path},
   \bookref{contour-integrals:def:operations} \\
-2.7 & the paving lemma & proof of Theorem~\bookref{complex-plane:thm:polygonal};
+2.7 & the paving lemma & proof of Proposition~\bookref{cauchy-theorem:prop:primitive-along};
   \emph{Topology}, Chapter~11 (Lebesgue numbers) \\
 2.8 & connectedness, step paths, domains &
   Definition~\bookref{complex-plane:def:domain},
@@ -34,8 +34,9 @@ Section & Topic & The book \\
 set is covered by finitely many discs in the set, each containing a subpath.
 It is a Lebesgue-number argument done by hand (a supremum argument on
 $[a,b]$). The book uses it in the same way, citing Lebesgue numbers from
-\emph{Topology}, Chapter~11, in the proofs of Theorem~\bookref{complex-plane:thm:polygonal}
-and Theorem~\bookref{cauchy-theorem:thm:homotopy}.
+\emph{Topology}, Chapter~11, or uniform continuity, in the proofs of
+Proposition~\bookref{cauchy-theorem:prop:primitive-along} and
+Theorem~\bookref{cauchy-theorem:thm:homotopy}.
 
 \paragraph{Path-connected rather than connected.} They define a domain as a
 non-empty path-connected open set and show that path-connected open sets are
@@ -47,7 +48,7 @@ connectedness and proves the equivalence
 $[0,1]$ onto the unit square as a uniform limit of polygonal paths, to warn
 that continuous paths can be wild. The book has no such section; the
 lesson it draws is the same: integrals are taken along contours, and
-general paths are handled by approximation
+general paths are handled by primitives along the path
 (Definition~\bookref{cauchy-theorem:def:integral-continuous}).
 
 % =====================================================================
@@ -155,7 +156,7 @@ $\abs{g(f(z))-g(f(z_0))}<\eps$.
 \begin{stexercise}{2.6}{Paths and step paths}
 In each set, join the two points by a path and by a step path, if possible:
 (i) $\abs z<2$; $1+i$, $1-i$. (ii) $\abs z=1$; $-i$, $i$. (iii) $1\le\abs z\le2$; $\sqrt2$, $-\sqrt2$.
-(iv) $\abs{\Re z}>5$; $-9+37i$, $1066+i(\pi+\frac5{17})$. (v) $\bigl\lvert1-\abs z\bigr\rvert>\frac12$; $\frac i3$, $49(1+i)$.
+(iv) $\abs{\Re z}>5$; $-9+37i$, $1066+i(\pi+\frac{\sqrt5}{17})$. (v) $\bigl\lvert1-\abs z\bigr\rvert>\frac12$; $\frac i3$, $49(1+i)$.
 \end{stexercise}
 \solutionhead
 (i) The vertical segment $[1+i,1-i]$ stays in $\abs z\le\sqrt2<2$; it is both a path and
@@ -284,8 +285,8 @@ path that zigzags $n$ times across the square, as in their Figure~2.29 (horizont
 back-and-forth strokes stacked upwards)?
 \end{stexercise}
 \solutionhead
-Their Proposition~2.45 needs the $\gamma_n$ to converge uniformly. Zigzags do not even
-converge pointwise in a uniform way. Write $\gamma_n=x_n+iy_n$, where the
+Their Proposition~2.45 needs the $\gamma_n$ to converge uniformly. No subsequence of the
+zigzags converges uniformly. Write $\gamma_n=x_n+iy_n$, where the
 horizontal coordinate $x_n$ goes from $0$ to $1$ and back on successive
 parameter intervals of length about $\frac1n$. Suppose $\gamma_n\to\gamma=x+iy$ uniformly; then $x$ is
 continuous. Fix $t_0$ and $\eps=\frac14$. For large $n$, $\abs{x_n-x}<\frac14$ everywhere and
