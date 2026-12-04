@@ -1,0 +1,548 @@
+% Chapter 5: Cauchy's Theorem
+\chapter{Cauchy's Theorem}
+\label{ch:cauchy-theorem}
+\chaptersubtitle{Integrals that do not see the path}
+
+\begin{chapterintro}
+Cauchy's theorem says that the integral of a holomorphic function around a
+closed path is zero, provided the path can be shrunk to a point without
+leaving the domain of the function. It is the central theorem of the
+subject: everything in the next chapters (the integral formula, Taylor
+series, residues) follows from it. We prove it in three steps. Goursat's
+lemma handles triangles, by a subdivision argument that uses nothing but
+the definition of the derivative. Triangles give primitives on discs and,
+more generally, on star-shaped sets. Local primitives then give the general
+statement: integrals are unchanged when the path is deformed continuously.
+On the way we see that ``integral'' makes sense along merely continuous
+paths when the integrand is holomorphic, and we end with real integrals
+computed by moving contours.
+
+You will learn:
+\begin{itemize}
+  \item Goursat's lemma: the integral of a holomorphic function around a
+        triangle vanishes;
+  \item primitives on star-shaped domains and Cauchy's theorem there;
+  \item homotopies of paths, and the invariance of integrals of holomorphic
+        functions under homotopy;
+  \item simply connected domains, where every holomorphic function has a
+        primitive and every non-vanishing one has a logarithm;
+  \item the evaluation of real integrals by shifting contours.
+\end{itemize}
+\prerequisites{\cref{ch:contour-integrals}; uniform continuity and
+Lebesgue numbers on compact sets (\emph{Topology}, Chapter~11).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Goursat's lemma}
+\label{cauchy-theorem:sec:goursat}
+% =====================================================================
+
+A \emph{closed triangle} $T$ is the convex hull of three points $a,b,c$; its
+boundary $\partial T$ is the closed polygon $[a,b,c,a]$. The orientation of
+$\partial T$ will not matter, since we prove that the integral vanishes.
+
+\begin{theorem}[Goursat's lemma]
+\label{cauchy-theorem:thm:goursat}
+Let $U$ be open, $T\subseteq U$ a closed triangle and $f\in\Hol(U)$. Then
+$\int_{\partial T}f=0$.
+\end{theorem}
+
+\begin{proof}
+Write $I(T)=\int_{\partial T}f$. Join the midpoints of the sides of $T$: this
+cuts $T$ into four triangles $T^{(1)},\dots,T^{(4)}$, each similar to $T$
+with ratio $\frac12$. If their boundaries are oriented like $\partial T$, the
+integrals along the three inner segments cancel in pairs (each is traversed
+once in each direction), so $I(T)=\sum_{k=1}^4I(T^{(k)})$, and for at least one
+$k$, $\abs{I(T^{(k)})}\ge\frac14\abs{I(T)}$. Call it $T_1$. Repeating the
+construction gives nested triangles $T\supseteq T_1\supseteq T_2\supseteq\cdots$
+with
+\[
+  \abs{I(T_n)}\ge4^{-n}\abs{I(T)},\qquad L(\partial T_n)=2^{-n}L(\partial T),
+  \qquad\diam T_n=2^{-n}\diam T .
+\]
+The $T_n$ are non-empty, compact and nested with diameters tending to $0$, so
+their intersection is a single point $z_0\in T\subseteq U$ (\emph{Topology},
+Chapter~9). Since $f$ is complex differentiable at $z_0$,
+\[
+  f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0),\qquad\eps(z)\to0\ (z\to z_0).
+\]
+The polynomial $f(z_0)+f'(z_0)(z-z_0)$ has a primitive, so its integral
+around the closed path $\partial T_n$ vanishes
+(\cref{contour-integrals:thm:ftc}). Hence, for $z$ on $\partial T_n$, where
+$\abs{z-z_0}\le\diam T_n$,
+\[
+  \abs{I(T_n)}=\Bigl\lvert\int_{\partial T_n}\eps(z)(z-z_0)\dd z\Bigr\rvert
+  \le\max_{\partial T_n}\abs\eps\cdot\diam T_n\cdot L(\partial T_n)
+  =4^{-n}\max_{\partial T_n}\abs\eps\,\diam T\,L(\partial T).
+\]
+Combining, $\abs{I(T)}\le4^n\abs{I(T_n)}\le\max_{\partial T_n}\abs\eps\,\diam T\,
+L(\partial T)$, and the right side tends to $0$ as $n\to\infty$, because
+$T_n$ shrinks to $z_0$. So $I(T)=0$.
+\end{proof}
+
+\begin{remark}
+The proof uses only that $f$ is complex differentiable at each point, not
+that $f'$ is continuous. Cauchy's original proof assumed continuity of $f'$
+and used Green's theorem; Goursat's argument removes this assumption, which
+matters because the continuity of $f'$ is a \emph{consequence} of the theory
+(\cref{ch:cauchy-formula}).
+\end{remark}
+
+\begin{corollary}[One exceptional point]
+\label{cauchy-theorem:cor:exceptional}
+The conclusion of \cref{cauchy-theorem:thm:goursat} still holds if $f$ is
+continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
+\end{corollary}
+
+\begin{proof}
+If $p\notin T$, $T$ is a compact subset of the open set $U\setminus\{p\}$ and
+the theorem applies. If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
+choose points $b'$ on $[p,b]$ and $c'$ on $[p,c]$ close to $p$; $T$ is cut
+into the small triangle $T'$ with vertices $p,b',c'$ and two triangles not
+containing $p$ (with vertices $b',b,c$ and $b',c,c'$), whose integrals vanish.
+So $I(T)=I(T')$, and $\abs{I(T')}\le\max_T\abs f\cdot L(\partial T')$, which
+tends to $0$ as $b',c'\to p$. If $p$ lies on a side or in the interior, cut
+$T$ into two or three triangles having $p$ as a vertex and apply the
+previous case to each.
+\end{proof}
+
+% =====================================================================
+\section{Primitives on star-shaped sets}
+\label{cauchy-theorem:sec:star}
+% =====================================================================
+
+\begin{definition}[Star-shaped set]
+\label{cauchy-theorem:def:star}
+A set $U$ is \emph{star-shaped} with respect to $z_0\in U$ if
+$[z_0,z]\subseteq U$ for every $z\in U$. Convex sets, in particular discs and
+half-planes, are star-shaped with respect to each of their points; the slit
+plane $\C\setminus(-\infty,0]$ is star-shaped with respect to $1$.
+\end{definition}
+
+\begin{theorem}[Cauchy's theorem for star-shaped sets]
+\label{cauchy-theorem:thm:star}
+Let $U$ be open and star-shaped with respect to $z_0$, and let $f$ be
+continuous on $U$ and holomorphic on $U$ except possibly at one point. Then
+$F(z)=\int_{[z_0,z]}f$ is a primitive of $f$ on $U$. Consequently
+$\int_\gamma f=0$ for every closed contour $\gamma$ in $U$.
+\end{theorem}
+
+\begin{proof}
+Let $z\in U$ and $\ball zr\subseteq U$. For $\abs h<r$, the segment $[z,z+h]$
+lies in the disc, and every point $w$ of it has $[z_0,w]\subseteq U$; so the
+closed triangle $T$ with vertices $z_0,z,z+h$ lies in $U$ (it is the union of
+the segments $[z_0,w]$, $w\in[z,z+h]$). By
+\cref{cauchy-theorem:thm:goursat,cauchy-theorem:cor:exceptional},
+$\int_{\partial T}f=0$, that is,
+\[
+  \int_{[z_0,z]}f+\int_{[z,z+h]}f+\int_{[z+h,z_0]}f=0,
+  \qquad\text{so}\qquad F(z+h)-F(z)=\int_{[z,z+h]}f .
+\]
+The end of the proof of \cref{contour-integrals:thm:primitive} shows that
+$\frac1h\int_{[z,z+h]}f\to f(z)$. So $F'(z)=f(z)$. The last statement is
+\cref{contour-integrals:thm:ftc}.
+\end{proof}
+
+\begin{corollary}[Local primitives]
+\label{cauchy-theorem:cor:local}
+A holomorphic function has a primitive on every open disc contained in its
+domain.
+\end{corollary}
+
+\begin{example}[The logarithm as an integral]
+\label{cauchy-theorem:ex:log-integral}
+On the slit plane $\C\setminus(-\infty,0]$, star-shaped with respect to $1$,
+$F(z)=\int_{[1,z]}\frac{\dd w}w$ is a primitive of $1/z$ with $F(1)=0$. So is
+$\Log$; on the domain $\C\setminus(-\infty,0]$ they differ by a constant
+(\cref{differentiability:prop:zero-derivative}), which is $0$ at $z=1$. So
+$\Log z=\int_{[1,z]}\frac{\dd w}w$. For $z=i$: the segment $w=1+t(i-1)$ gives
+$\int_0^1\frac{i-1}{1+t(i-1)}\dd t$, whose value is $\Log i=\frac{i\pi}2$.
+\end{example}
+
+% =====================================================================
+\section{Integrals along continuous paths}
+\label{cauchy-theorem:sec:continuous}
+% =====================================================================
+
+The paths in a continuous deformation need not be piecewise smooth. For
+holomorphic integrands this does not matter: local primitives let us
+integrate along any continuous path.
+
+\begin{lemma}[A radius for a compact set]
+\label{cauchy-theorem:lem:radius}
+If $K\subseteq U$ is compact and $U$ is open, there is $r>0$ with
+$\ball zr\subseteq U$ for every $z\in K$.
+\end{lemma}
+
+\begin{proof}
+If $U=\C$ any $r$ works. Otherwise $z\mapsto\dist(z,\C\setminus U)$ is
+continuous and positive on $K$ (positive because $U$ is open), so it has a
+positive minimum $r$ on $K$.
+\end{proof}
+
+\begin{definition}[Primitive along a path]
+\label{cauchy-theorem:def:primitive-along}
+Let $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$ continuous. A \emph{primitive
+of $f$ along $\gamma$} is a continuous $\Phi\colon[a,b]\to\C$ such that every
+$t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ and a primitive $F$ of $f$ on a
+disc $D\subseteq U$ with $\gamma(J)\subseteq D$ and $\Phi=F\circ\gamma$ on $J$.
+\end{definition}
+
+\begin{proposition}[Existence and uniqueness]
+\label{cauchy-theorem:prop:primitive-along}
+Let $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$ continuous. A primitive of $f$
+along $\gamma$ exists, and any two differ by a constant. If $\gamma$ is a
+contour, $\Phi(b)-\Phi(a)=\int_\gamma f$.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} Take $r$ as in \cref{cauchy-theorem:lem:radius} for
+$K=\gamma^*$, and $\delta>0$ with $\abs{\gamma(s)-\gamma(t)}<r$ for
+$\abs{s-t}<\delta$ (uniform continuity). Choose $a=t_0<\dots<t_n=b$ with
+$t_j-t_{j-1}<\delta$, and let $D_j=\ball{\gamma(t_{j-1})}r$, so that
+$\gamma([t_{j-1},t_j])\subseteq D_j\subseteq U$. Let $F_j$ be a primitive of $f$
+on $D_j$ (\cref{cauchy-theorem:cor:local}). The set $D_j\cap D_{j+1}$ is convex,
+hence connected, and contains $\gamma(t_j)$; on it $F_{j+1}-F_j$ has zero
+derivative, so it is constant. Adding constants successively to
+$F_2,F_3,\dots$, we may assume $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
+$\Phi=F_j\circ\gamma$ on $[t_{j-1},t_j]$ is well defined at the partition
+points and is a primitive along $\gamma$.
+
+\emph{Uniqueness.} If $\Phi_1,\Phi_2$ are primitives along $\gamma$, each $t$
+has a neighbourhood $J$ on which $\Phi_k=G_k\circ\gamma$ with $G_k$ primitives on
+discs $D_k$; on the convex set $D_1\cap D_2$, $G_1-G_2$ is constant, so
+$\Phi_1-\Phi_2$ is constant on $J$. A locally constant function on the
+connected interval $[a,b]$ is constant.
+
+\emph{Contours.} If $\gamma$ is a contour, on each subinterval where
+$\Phi=F\circ\gamma$ the fundamental theorem gives
+$\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$; summing over a partition gives
+$\Phi(b)-\Phi(a)=\int_\gamma f$.
+\end{proof}
+
+\begin{definition}[Integral along a continuous path]
+\label{cauchy-theorem:def:integral-continuous}
+For $f\in\Hol(U)$ and a continuous path $\gamma$ in $U$,
+$\int_\gamma f=\Phi(b)-\Phi(a)$ for any primitive $\Phi$ of $f$ along $\gamma$.
+\end{definition}
+
+By \cref{cauchy-theorem:prop:primitive-along} this is well defined and agrees
+with \cref{contour-integrals:def:integral} for contours. For $f(z)=1/(z-c)$ on
+$U=\C\setminus\{c\}$, a primitive along $\gamma$ is
+$\ln\abs{\gamma(t)-c}+i\theta(t)$ with $\theta$ a continuous argument of
+$\gamma-c$ (locally it is a branch of $\log(z-c)$ composed with $\gamma$); so
+$\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}=\wind\gamma c$ for every closed
+continuous path, as for contours (\cref{contour-integrals:thm:winding-integral}).
+
+% =====================================================================
+\section{Homotopy}
+\label{cauchy-theorem:sec:homotopy}
+% =====================================================================
+
+\begin{definition}[Homotopy]
+\label{cauchy-theorem:def:homotopy}
+Let $\gamma_0,\gamma_1\colon[a,b]\to U$ be paths. A \emph{homotopy} from
+$\gamma_0$ to $\gamma_1$ in $U$ is a continuous map
+$H\colon[0,1]\times[a,b]\to U$ with $H(0,t)=\gamma_0(t)$ and
+$H(1,t)=\gamma_1(t)$; we write $\gamma_s=H(s,\cdot)$. It is a homotopy
+\emph{with fixed end points} if $\gamma_s(a)$ and $\gamma_s(b)$ do not depend on
+$s$, and a homotopy \emph{of closed paths} if every $\gamma_s$ is closed. A
+closed path is \emph{null-homotopic} in $U$ if it is homotopic, as a closed
+path, to a constant path.
+\end{definition}
+
+\begin{theorem}[Cauchy's theorem, homotopy version]
+\label{cauchy-theorem:thm:homotopy}
+Let $f\in\Hol(U)$, and let $\gamma_0,\gamma_1$ be paths in $U$ that are
+homotopic in $U$ with fixed end points, or as closed paths. Then
+$\int_{\gamma_0}f=\int_{\gamma_1}f$. In particular, if a closed path $\gamma$
+is null-homotopic in $U$, then $\int_\gamma f=0$.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be the homotopy. Its image $K$ is compact; take $r$ as in
+\cref{cauchy-theorem:lem:radius}, and, by uniform continuity of $H$ on the
+compact rectangle, $\delta>0$ such that points of the rectangle at distance
+$<\delta$ have images at distance $<r$. Choose partitions
+$0=s_0<\dots<s_m=1$ and $a=t_0<\dots<t_n=b$ so fine that each small rectangle
+$[s_{i-1},s_i]\times[t_{j-1},t_j]$ has diameter $<\delta$. Then $H$ maps it into
+the disc $D_{ij}=\ball{H(s_{i-1},t_{j-1})}r\subseteq U$.
+
+Fix $i$ and write $\gamma=\gamma_{s_{i-1}}$, $\tilde\gamma=\gamma_{s_i}$,
+$D_j=D_{ij}$. Both $\gamma([t_{j-1},t_j])$ and $\tilde\gamma([t_{j-1},t_j])$ lie
+in $D_j$. As in the proof of \cref{cauchy-theorem:prop:primitive-along},
+choose primitives $F_j$ of $f$ on $D_j$ with $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$;
+then $F_j\circ\gamma$ and $F_j\circ\tilde\gamma$ on $[t_{j-1},t_j]$ define
+primitives along $\gamma$ and along $\tilde\gamma$. So
+\[
+  \int_{\tilde\gamma}f-\int_\gamma f
+  =\bigl(F_n(\tilde\gamma(b))-F_n(\gamma(b))\bigr)
+  -\bigl(F_1(\tilde\gamma(a))-F_1(\gamma(a))\bigr).
+\]
+With fixed end points, $\tilde\gamma(a)=\gamma(a)$ and $\tilde\gamma(b)=\gamma(b)$,
+and both brackets vanish. For closed paths, $\gamma(b)=\gamma(a)$ and
+$\tilde\gamma(b)=\tilde\gamma(a)$; the points $\gamma(a)$, $\tilde\gamma(a)$ lie in
+$D_1$ (images of the first rectangle) and in $D_n$ (as $\gamma(b)$,
+$\tilde\gamma(b)$), so in the convex set $D_1\cap D_n$, on which $F_n-F_1$ is a
+constant $k$; then the first bracket is
+$F_n(\tilde\gamma(a))-F_n(\gamma(a))=F_1(\tilde\gamma(a))-F_1(\gamma(a))$, and
+the difference vanishes again. Thus $\int_{\gamma_{s_i}}f=\int_{\gamma_{s_{i-1}}}f$
+for every $i$, and $\int_{\gamma_1}f=\int_{\gamma_0}f$. The integral along a
+constant path is $0$.
+\end{proof}
+
+\begin{corollary}[Homotopy invariance of the winding number]
+\label{cauchy-theorem:cor:winding-homotopy}
+If closed paths $\gamma_0,\gamma_1$ are homotopic as closed paths in
+$\C\setminus\{c\}$, then $\wind{\gamma_0}c=\wind{\gamma_1}c$.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem to $1/(z-c)$, holomorphic on $\C\setminus\{c\}$.
+\end{proof}
+
+\begin{example}[Deforming a circle]
+\label{cauchy-theorem:ex:deform}
+Let $f$ be holomorphic on $\C\setminus\{c\}$ and $\gamma$ a closed path with
+$\wind\gamma c=1$ that is homotopic to $C(c;r)$ in $\C\setminus\{c\}$, for
+instance any circle containing $c$ inside: $H(s,t)=(1-s)\gamma(t)+s(c+re^{it})$
+is such a homotopy if the segments $[\gamma(t),c+re^{it}]$ avoid $c$. Then
+$\int_\gamma f=\int_{C(c;r)}f$. For $f(z)=1/(z-c)$ the value is $2\pi i$,
+whatever the shape of $\gamma$.
+\end{example}
+
+% =====================================================================
+\section{Simply connected domains}
+\label{cauchy-theorem:sec:simply-connected}
+% =====================================================================
+
+\begin{definition}[Simply connected]
+\label{cauchy-theorem:def:simply-connected}
+A domain $U$ is \emph{simply connected} if every closed path in $U$ is
+null-homotopic in $U$.
+\end{definition}
+
+A domain star-shaped with respect to $z_0$ is simply connected:
+$H(s,t)=(1-s)\gamma(t)+sz_0$ stays in $U$ because each segment
+$[\gamma(t),z_0]$ does. So discs, half-planes, the plane and the slit plane
+are simply connected. The punctured plane $\C\setminus\{0\}$ and the annuli
+$\{r<\abs z<R\}$ are not: the unit circle (or a circle in the annulus) has
+winding number $1$ around $0$, but a null-homotopic path would have winding
+number $0$ by \cref{cauchy-theorem:cor:winding-homotopy}.
+
+\begin{theorem}[Primitives and logarithms on simply connected domains]
+\label{cauchy-theorem:thm:simply-connected}
+Let $U$ be a simply connected domain.
+\begin{enumerate}[label=(\roman*)]
+  \item (Cauchy's theorem) $\int_\gamma f=0$ for every $f\in\Hol(U)$ and every
+        closed contour $\gamma$ in $U$.
+  \item Every $f\in\Hol(U)$ has a primitive on $U$.
+  \item $\wind\gamma c=0$ for every closed path $\gamma$ in $U$ and every
+        $c\notin U$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is \cref{cauchy-theorem:thm:homotopy}, and (ii) follows by
+\cref{contour-integrals:thm:primitive}. (iii) $1/(z-c)$ is holomorphic on $U$
+when $c\notin U$; apply \cref{cauchy-theorem:thm:homotopy} to it.
+\end{proof}
+
+\begin{remark}
+\Cref{ch:cauchy-formula} adds two consequences: every non-vanishing
+holomorphic function on a simply connected domain has a holomorphic
+logarithm and holomorphic $n$-th roots
+(\cref{cauchy-formula:cor:log-simply-connected}), and Cauchy's theorem holds
+for every closed contour, or sum of closed contours, whose winding numbers
+around the points outside $U$ all vanish (the \emph{homology version},
+\cref{cauchy-formula:thm:homology}), whether or not $U$ is simply connected.
+\end{remark}
+
+% =====================================================================
+\section{Real integrals by moving contours}
+\label{cauchy-theorem:sec:applications}
+% =====================================================================
+
+\begin{example}[The Fourier transform of a Gaussian]
+\label{cauchy-theorem:ex:gaussian}
+We compute, for real $\xi$,
+\[
+  \int_{-\infty}^\infty e^{-x^2/2}e^{-ix\xi}\dd x=\sqrt{2\pi}\,e^{-\xi^2/2}.
+\]
+Complete the square: $-\frac{x^2}2-ix\xi=-\frac{(x+i\xi)^2}2-\frac{\xi^2}2$. So
+the integral is $e^{-\xi^2/2}\int_\R e^{-(x+i\xi)^2/2}\dd x$, and we must show
+that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$: the
+horizontal line can be moved from $\Im z=\xi$ to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
+entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$.
+By \cref{cauchy-theorem:thm:star} the integral is $0$:
+\[
+  \int_{-R}^Rf(x)\dd x+\int_{[R,R+i\xi]}f-\int_{-R}^Rf(x+i\xi)\dd x
+  -\int_{[-R,-R+i\xi]}f=0 .
+\]
+On the vertical sides, $z=\pm R+iy$ with $\abs y\le\abs\xi$, and
+$\abs{f(z)}=e^{-\Re(z^2)/2}=e^{-(R^2-y^2)/2}\le e^{-(R^2-\xi^2)/2}$; each side
+has length $\abs\xi$, so its integral tends to $0$ as $R\to\infty$. Letting
+$R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
+(The integrals converge absolutely because $\abs{e^{-(x+i\xi)^2/2}}
+=e^{-(x^2-\xi^2)/2}$.)
+\end{example}
+
+\begin{mlthread}[Characteristic functions and random features]
+\Cref{cauchy-theorem:ex:gaussian} says that the characteristic function of a
+standard normal variable $X$ is $\mathbb E[e^{i\xi X}]=e^{-\xi^2/2}$, and,
+rescaled, that the Fourier transform of a Gaussian is a Gaussian. This is the
+computation behind \emph{random Fourier features}: the Gaussian kernel
+$k(x,y)=e^{-\norm{x-y}^2/2\sigma^2}$ on $\R^d$ equals
+$\mathbb E_\omega[\cos(\omega\cdot(x-y))]$ for $\omega\sim N(0,\sigma^{-2}I)$,
+so averaging $\cos(\omega_j\cdot x+b_j)$-type features over a few hundred
+random frequencies approximates the kernel and turns kernel regression into
+linear regression (\emph{Functional Analysis}, Chapter~9, Bochner's theorem).
+The same contour shift computes the moment generating function of a Gaussian
+at imaginary arguments, a step that is often justified by the identity
+theorem instead (\cref{ch:cauchy-formula}).
+\end{mlthread}
+
+\begin{example}[A half-plane integral with an indentation]
+\label{cauchy-theorem:ex:sinc}
+We show $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$ (as a limit of
+$\int_\eps^R$). Let $f(z)=e^{iz}/z$, holomorphic on $\C\setminus\{0\}$, and for
+$0<\eps<R$ let $\gamma$ be the closed contour made of $[\eps,R]$, the upper
+semicircle $C_R\colon Re^{it}$ ($0\le t\le\pi$), $[-R,-\eps]$, and the upper
+semicircle of radius $\eps$ traversed clockwise, $C_\eps^-$. The contour lies in
+$U=\C\setminus\{-it:t\ge0\}$, the plane slit along the negative imaginary
+axis, on which $f$ is holomorphic. $U$ is star-shaped with respect to $i$: a
+segment from $i$ to a point $z\in U$ meets the imaginary axis only at $i$ unless
+$z$ itself is on it, and then $\Im z>0$ and the segment stays in the upper
+half of the axis. So $\int_\gamma f=0$ (\cref{cauchy-theorem:thm:star}). Since
+$\int_{-R}^{-\eps}\frac{e^{ix}}x\dd x=-\int_\eps^R\frac{e^{-ix}}x\dd x$,
+\[
+  2i\int_\eps^R\frac{\sin x}x\dd x+\int_{C_R}f-\int_{C_\eps}f=0 .
+\]
+\emph{Large semicircle.} $\abs{\int_{C_R}f}\le\int_0^\pi e^{-R\sin t}\dd t
+=2\int_0^{\pi/2}e^{-R\sin t}\dd t\le2\int_0^{\pi/2}e^{-2Rt/\pi}\dd t<\frac\pi R$,
+using $\sin t\ge\frac{2t}\pi$ on $[0,\frac\pi2]$ (concavity). \emph{Small
+semicircle.} $\frac{e^{iz}}z=\frac1z+g(z)$ with $g(z)=\frac{e^{iz}-1}z$ bounded
+near $0$, so $\int_{C_\eps}f=\int_0^\pi\frac{i\eps e^{it}}{\eps e^{it}}\dd t
++O(\eps)=i\pi+O(\eps)$. Letting $\eps\to0$, $R\to\infty$:
+$2i\int_0^\infty\frac{\sin x}x\dd x=i\pi$.
+\end{example}
+
+\begin{pitfall}[Is the region really star-shaped?]
+In \cref{cauchy-theorem:ex:sinc} the indentation matters: $f$ is not
+holomorphic at $0$, so the contour must avoid it, and the region used must
+contain the whole contour and not the point $0$. Many textbook computations
+say ``by Cauchy's theorem'' without naming the region; it is a good habit to
+name one, or to note that the contour is null-homotopic in the domain of
+$f$.
+\end{pitfall}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} Their Section~3.4 states the Cauchy integral
+theorem for homotopic closed paths (Theorem~3.9, Definition~3.2), proving it
+under the extra assumption of a twice continuously differentiable homotopy by
+differentiating under the integral sign (the general proof is in their
+Section~3.10); Section~3.5 gives primitives on simply connected domains
+(Corollaries~3.10--3.11, Theorem~3.12).
+
+\textbf{Stewart \& Tall.} Chapter~8 (the triangle, antiderivatives in star
+domains, the logarithm, Cauchy's theorem and its applications, simply
+connected domains) and Chapter~9 (homotopy versions, integration along
+arbitrary paths, the converse to Cauchy's theorem). Chapter~16 gives the
+homology version.
+
+\textbf{Stein \& Shakarchi.} Chapter~2, Sections~1--3 (Goursat, local
+primitives, evaluation of integrals), and Chapter~3, Section~5 (homotopies
+and simply connected domains).
+
+\textbf{Needham.} Chapter~8, with a geometric explanation of why the
+integral of a holomorphic function around a small loop vanishes.
+
+\textbf{Eiderman.} Sections~5.2--5.3 (the Cauchy--Goursat theorem and the
+indefinite integral).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Goursat: $\int_{\partial T}f=0$ for every closed triangle $T$ in the
+        domain of a holomorphic $f$; one point of mere continuity is allowed.
+  \item On a star-shaped open set, $\int_{[z_0,z]}f$ is a primitive; every
+        holomorphic function has primitives on discs.
+  \item Integrals of holomorphic functions make sense along continuous paths
+        and do not change under homotopies with fixed end points or of
+        closed paths.
+  \item On a simply connected domain every holomorphic function has a
+        primitive and integrates to $0$ around closed paths; winding numbers
+        around points outside the domain vanish.
+  \item Moving a line of integration (with estimates on the connecting
+        pieces) computes real integrals such as the Fourier transform of a
+        Gaussian and $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Fresnel integrals]
+\label{cauchy-theorem:exr:fresnel}
+Integrate $e^{-z^2}$ around the boundary of the sector
+$\{re^{it}:0\le r\le R,\ 0\le t\le\pi/4\}$ to show that
+$\int_0^\infty\cos(x^2)\dd x=\int_0^\infty\sin(x^2)\dd x=\frac{\sqrt{2\pi}}4$.
+\hint{on the arc, use $\sin2t\ge\frac{4t}\pi$ for $t\in[0,\frac\pi4]$.}
+\end{exercise}
+
+\begin{exercise}[A cosine transform]
+\label{cauchy-theorem:exr:cosine}
+Show that $\int_{-\infty}^\infty e^{-x^2}\cos(2bx)\dd x=\sqrt\pi\,e^{-b^2}$ for
+real $b$.
+\end{exercise}
+
+\begin{exercise}[Integrals on an annulus]
+\label{cauchy-theorem:exr:annulus}
+Let $f$ be holomorphic on the annulus $A=\{1<\abs z<3\}$. Show that
+$\int_{C(0;r)}f$ does not depend on $r\in(1,3)$. Give an $f\in\Hol(A)$ for
+which this integral is not $0$, and an $f\in\Hol(A)$, not holomorphic on
+$\ball03$, for which it is $0$.
+\end{exercise}
+
+\begin{exercise}[Logarithms of non-vanishing functions]
+\label{cauchy-theorem:exr:log}
+Let $U$ be a simply connected domain and $g\in\Hol(U)$ without zeros, and
+assume that $g'$ is holomorphic (\cref{ch:cauchy-formula} shows that this is
+always the case). Show that there is $h\in\Hol(U)$ with $e^h=g$, by
+considering a primitive of $g'/g$. Deduce that $\sqrt{1-z^2}$ has a
+holomorphic branch on $\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$.
+\end{exercise}
+
+\begin{exercise}[Two homotopies]
+\label{cauchy-theorem:exr:homotopies}
+(a) Show that any two closed paths in $\C\setminus\{0\}$ with the same
+winding number around $0$ are homotopic as closed paths in
+$\C\setminus\{0\}$, by first deforming each onto the unit circle.
+(b) Show that the circle $C(0;1)$ is not null-homotopic in $\C\setminus\{0\}$
+but is null-homotopic in $\C\setminus\{2\}$.
+\hint{for (a), $H(s,t)=\gamma(t)/\abs{\gamma(t)}^s$ deforms $\gamma$ onto a path
+on the circle; then use a continuous argument.}
+\end{exercise}
+
+\begin{exercise}[An integral by the Gaussian trick]
+\label{cauchy-theorem:exr:mgf}
+Use \cref{cauchy-theorem:ex:gaussian} to show that a normal variable $X$
+with mean $\mu$ and variance $\sigma^2$ has characteristic function
+$\mathbb E[e^{i\xi X}]=e^{i\mu\xi-\sigma^2\xi^2/2}$.
+\end{exercise}
+
+\begin{exercise}[Goursat for rectangles]
+\label{cauchy-theorem:exr:rectangle}
+Prove directly, by quartering, that $\int_{\partial R}f=0$ for every closed
+rectangle $R$ with sides parallel to the axes contained in the domain of a
+holomorphic $f$.
+\end{exercise}
+
+\begin{exercise}[The Gaussian moment generating function]
+\label{cauchy-theorem:exr:mgf-complex}
+Show that $\int_{-\infty}^\infty e^{-x^2/2+zx}\dd x=\sqrt{2\pi}\,e^{z^2/2}$ for
+every $z\in\C$.
+\hint{write $z=\alpha+i\beta$, complete the square, substitute
+$x\mapsto x+\alpha$, and move the line $\Im w=\beta$ as in
+\cref{cauchy-theorem:ex:gaussian}.}
+\end{exercise}
