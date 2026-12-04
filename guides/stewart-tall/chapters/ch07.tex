@@ -1,1 +1,322 @@
-\chapter{Stub 07}
+% Reading guide to Stewart & Tall, Chapter 7: Angles, Logarithms, and the Winding Number
+\chapter{Angles, Logarithms, and the Winding Number}
+\label{st7}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+7.1--7.2 & radian measure; the argument, continuous on cut planes $\C_\alpha$ &
+  Definition~\bookref{complex-plane:def:argument} \\
+7.3 & branches $\log_\alpha$ of the logarithm on cut planes; powers &
+  Definition~\bookref{power-series:def:branch},
+  Theorem~\bookref{power-series:thm:log},
+  Definition~\bookref{power-series:def:powers} \\
+7.4--7.6 & continuous choices of argument along paths; winding numbers (also
+           of non-closed paths); the integral formula &
+  Lemma~\bookref{contour-integrals:lem:lifting},
+  Definition~\bookref{contour-integrals:def:winding},
+  Theorem~\bookref{contour-integrals:thm:winding-integral} \\
+7.7--7.8 & constancy on components of the complement; computing by eye &
+  Theorem~\bookref{contour-integrals:thm:winding-properties} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Stewart and Tall do differently}
+% =====================================================================
+
+\paragraph{Winding numbers of any path.} Their winding number
+$w(\gamma,0)=\frac{\theta(b)-\theta(a)}{2\pi}$ is defined for every path avoiding $0$, closed or not, and is
+then a real number. The book defines it for closed paths only, where it is an
+integer (Definition~\bookref{contour-integrals:def:winding}). Several exercises below
+compute such ``fractional'' winding numbers.
+
+\paragraph{Cut planes $\C_\alpha$.} They remove the ray $R_\alpha=\{re^{i\alpha}:r\ge0\}$ and use the
+argument with values in $(\alpha-2\pi,\alpha)$ and the corresponding logarithm $\log_\alpha$.
+The principal branch is $\log_\pi=\Log$. The book's branches
+(Definition~\bookref{power-series:def:branch}) are defined on any open set.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise~7.21(iv)]
+As printed, $\rho(t)=2e^{-it}$ on $[0,4\pi]$ ends at $2$, while the next segment
+$[-2,-1]$ starts at $-2$, so the sum is not defined. With $t\in[0,3\pi]$ the path is a
+closed contour, and this is how we solve it.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{stexercise}{7.1}{Principal arguments}
+Find the principal arguments of $1+i$, $\frac12+\frac{\sqrt3}2i$, $(1+i)^3$, $(\frac12+\frac{\sqrt3}2i)^{243}$ and
+$(1+i)^2(\frac12+\frac{\sqrt3}2i)^3$.
+\end{stexercise}
+\solutionhead
+$1+i=\sqrt2e^{i\pi/4}$: $\frac\pi4$. $\frac12+\frac{\sqrt3}2i=e^{i\pi/3}$: $\frac\pi3$. $(1+i)^3=2\sqrt2e^{3i\pi/4}$: $\frac{3\pi}4$.
+$e^{243i\pi/3}=e^{81i\pi}=-1$: $\pi$. $(1+i)^2(e^{i\pi/3})^3=2i\cdot(-1)=-2i$: $-\frac\pi2$.
+
+\begin{stexercise}{7.2}{One-sided limits of $\arg$}
+For $x<0$ show $\arg(x+i\abs y)\to\pi$ and $\arg(x-i\abs y)\to-\pi$ as $y\to0$; find the limits for
+$x=0$ and $x>0$.
+\end{stexercise}
+\solutionhead
+For $x<0$ and $y\ne0$, $\arg(x+i\abs y)=\pi-\arctan\frac{\abs y}{\abs x}\to\pi$ and
+$\arg(x-i\abs y)=-\pi+\arctan\frac{\abs y}{\abs x}\to-\pi$. For $x=0$ the values are $\frac\pi2$ and $-\frac\pi2$
+for all $y\ne0$. For $x>0$, $\arg(x\pm i\abs y)=\pm\arctan\frac{\abs y}x\to0$. So $\arg$ is discontinuous exactly
+on the negative real axis.
+
+\begin{stexercise}{7.3}{Principal logarithms}
+Compute $\Log(3i)$, $\Log(-2i)$, $\Log(1+i)$, $\Log(-1)$, $\Log(z^{10})$ for $z=2e^{i\pi/3}$, and $\Log x$ for real
+$x\ne0$.
+\end{stexercise}
+\solutionhead
+$\ln3+\frac{i\pi}2$; $\ln2-\frac{i\pi}2$; $\frac12\ln2+\frac{i\pi}4$; $i\pi$. Next $z^{10}=2^{10}e^{10i\pi/3}=1024e^{-2i\pi/3}$, so
+$\Log(z^{10})=10\ln2-\frac{2\pi i}3$ (not $10\Log z=10\ln2+\frac{10\pi i}3$). Finally $\Log x=\ln x$ for $x>0$ and
+$\ln\abs x+i\pi$ for $x<0$.
+
+\begin{stexercise}{7.4}{Logarithm of a product}
+Show $\Log(z_1z_2)=\Log z_1+\Log z_2+2n\pi i$ with $n\in\Z$, find the possible $n$, and show that
+the logarithms of $z_1z_2$ are the sums $\log z_1+\log z_2$.
+\end{stexercise}
+\solutionhead
+Both sides are logarithms of $z_1z_2$ (their exponentials are $z_1z_2$), so they differ by
+an element of $2\pi i\Z$. Real parts agree; imaginary parts:
+$\Arg(z_1z_2)=\Arg z_1+\Arg z_2+2n\pi$ with the left side in $(-\pi,\pi]$ and $\Arg z_1+\Arg z_2\in(-2\pi,2\pi]$.
+So $n=0$ if $\Arg z_1+\Arg z_2\in(-\pi,\pi]$, $n=-1$ if it is in $(\pi,2\pi]$, and $n=1$ if it is in
+$(-2\pi,-\pi]$: $n\in\{-1,0,1\}$, and all three occur (take $z_1=z_2=e^{3i\pi/4}$, or $e^{-3i\pi/4}$). The
+values of $\log(z_1z_2)$ are $\Log z_1+\Log z_2+2k\pi i$, $k\in\Z$, which is $\log z_1+\log z_2$ with
+$\log z_1=\Log z_1+2k\pi i$ and $\log z_2=\Log z_2$.
+
+\begin{stexercise}{7.5}{Bernoulli's paradox}
+From $(-z)^2=z^2$ one ``deduces'' $2\log(-z)=2\log z$ and $\log(-z)=\log z$. What is wrong?
+\end{stexercise}
+\solutionhead
+$\log$ is multivalued, and $\log(w^2)=2\log w$ fails: the values of $\log(w^2)$ are
+$2\Log w+2k\pi i$, those of $2\log w$ only $2\Log w+4k\pi i$. From $(-z)^2=z^2$ one gets
+$\log((-z)^2)=\log(z^2)$ as sets, hence $2\log(-z)$ and $2\log z$ are both contained in
+that set, but they are different subsets of it; indeed $\log(-z)=\log z+i\pi+2k\pi i$.
+
+\begin{stexercise}{7.6}{Rotations}
+Show that $z\mapsto e^{i\theta}z$ is the rotation by $\theta$; describe $iz$, $-z$, $-iz$ and $\lambda z$ for
+$\lambda=re^{i\theta}$.
+\end{stexercise}
+\solutionhead
+$\abs{e^{i\theta}z_1-e^{i\theta}z_2}=\abs{z_1-z_2}$, so $f$ is a rigid motion; $f(z)=z$ iff $(e^{i\theta}-1)z=0$, so for
+$e^{i\theta}\ne1$ only $0$ is fixed. A rigid motion of the plane fixing $0$ is a rotation or
+a reflection; $f$ is $\R$-linear with determinant $\abs{e^{i\theta}}^2=1>0$ (it multiplies areas
+by $\abs{f'}^2=1$ and preserves orientation), so it is a rotation, by the angle from
+$1$ to $f(1)=e^{i\theta}$, which is $\theta$. Hence $iz$ is the rotation by $\frac\pi2$, $-z$ the half-turn,
+$-iz$ the rotation by $-\frac\pi2$. And $\lambda z=r(e^{i\theta}z)$ is the rotation by $\theta$ followed by the
+dilation of ratio $r$ about $0$ (a spiral similarity).
+
+\begin{stexercise}{7.7}{Inversion}
+Plot $z$ and $1/z$ for $3e^{i\pi/2}$, $2e^{i\pi/4}$, $\frac12e^{i\pi/3}$, $3e^{-i\pi}$; describe $z\mapsto1/z$.
+\end{stexercise}
+\solutionhead
+$\frac1{re^{i\theta}}=\frac1re^{-i\theta}$: $3i\leftrightarrow-\frac i3$; $2e^{i\pi/4}\leftrightarrow\frac12e^{-i\pi/4}$; $\frac12e^{i\pi/3}\leftrightarrow2e^{-i\pi/3}$;
+$-3\leftrightarrow-\frac13$. So $1/z$ is the inversion $z\mapsto\frac z{\abs z^2}$ in the unit circle (same ray,
+reciprocal modulus) followed by reflection in the real axis.
+
+\begin{stexercise}{7.8}{Roots of unity}
+(i) Find the $n$-th roots of unity; (ii) write them for $n=2,3,4$; (iii) show that
+$\omega_1^m$, $\omega_1\omega_2$, $\omega_1/\omega_2$ are $n$-th roots of unity; (iv) solve $z^n=re^{i\theta}$; (v) if $z_1^n=z_2^n$,
+show $z_1=\omega z_2$ with $\omega^n=1$.
+\end{stexercise}
+\solutionhead
+(i) $e^{2\pi ik/n}$, $k=0,\dots,n-1$: the vertices of a regular $n$-gon inscribed in the unit
+circle, one at $1$. (ii) $\pm1$; $1,-\frac12\pm\frac{\sqrt3}2i$; $\pm1,\pm i$. (iii) $(\omega_1^m)^n=(\omega_1^n)^m=1$,
+$(\omega_1\omega_2)^n=\omega_1^n\omega_2^n=1$, $(\omega_1/\omega_2)^n=1$. (iv) $z=r^{1/n}e^{i(\theta+2\pi k)/n}$, $k=0,\dots,n-1$
+(Exercise~1.14). (v) If $z_2=0$ then $z_1=0$ and any $\omega$ works; otherwise $\omega=z_1/z_2$
+satisfies $\omega^n=1$.
+
+\begin{stexercise}{7.9}{Principal powers}
+With $z^\beta=\exp(\beta\Log z)$, compute $1^{\sqrt2}$, $(-2)^{\sqrt2}$, $i^i$, $2^i$, $(3-4i)^{1+i}$, $(3+4i)^5$.
+\end{stexercise}
+\solutionhead
+$1^{\sqrt2}=e^0=1$. $(-2)^{\sqrt2}=e^{\sqrt2(\ln2+i\pi)}=2^{\sqrt2}\bigl(\cos\sqrt2\pi+i\sin\sqrt2\pi\bigr)$.
+$i^i=e^{i\cdot i\pi/2}=e^{-\pi/2}$. $2^i=e^{i\ln2}=\cos\ln2+i\sin\ln2$. With $\varphi=\Arg(3-4i)=-\arctan\frac43$,
+$(1+i)(\ln5+i\varphi)=(\ln5-\varphi)+i(\ln5+\varphi)$, so
+$(3-4i)^{1+i}=5e^{\arctan(4/3)}e^{i(\ln5-\arctan(4/3))}$. For an integer exponent the principal
+power is the ordinary power: $(3+4i)^2=-7+24i$, $(3+4i)^4=-527-336i$,
+$(3+4i)^5=-237-3116i$ (modulus $3125=5^5$).
+
+\begin{stexercise}{7.10}{Derivatives of powers}
+Show $\frac d{dz}z^\beta=\beta z^{\beta-1}$ on $\C_\pi$, and find $\frac d{dz}a^z$.
+\end{stexercise}
+\solutionhead
+By the chain rule and $\Log'z=\frac1z$: $\frac d{dz}e^{\beta\Log z}=\frac\beta ze^{\beta\Log z}=\beta e^{(\beta-1)\Log z}=\beta z^{\beta-1}$, using
+$\frac1z=e^{-\Log z}$. For fixed $a\ne0$, $a^z=e^{z\Log a}$ is entire with derivative $(\Log a)\,a^z$.
+
+\begin{stexercise}{7.11}{Powers on other cut planes}
+With $(z^\beta)_\alpha=\exp(\beta\log_\alpha z)$, compute the possible values of $(i^i)_\alpha$, $(2^i)_\alpha$, $((3-4i)^{1+i})_\alpha$;
+show that for rational $\beta$ only finitely many values occur; show
+$\bigl((z^{m/n})_\alpha\bigr)^n=z^m$, and discuss $((z^n)^{m/n})_\alpha$.
+\end{stexercise}
+\solutionhead
+As $\alpha$ varies, $\log_\alpha z$ runs through all logarithms $\Log z+2k\pi i$, $k\in\Z$ (for $z\notin R_\alpha$).
+So $(i^i)_\alpha=e^{i(i\pi/2+2k\pi i)}=e^{-\pi/2-2k\pi}$; $(2^i)_\alpha=e^{i(\ln2+2k\pi i)}=e^{-2k\pi}e^{i\ln2}$; and, with $\varphi$ as in
+Exercise~7.9, $((3-4i)^{1+i})_\alpha=e^{(1+i)(\ln5+i(\varphi+2k\pi))}=5e^{-\varphi-2k\pi}e^{i(\ln5+\varphi)}$, $k\in\Z$: infinitely many
+values with the same argument and moduli in geometric progression. For $\beta=\frac pq$
+in lowest terms, the values are $(z^\beta)_\pi e^{2\pi ikp/q}$, which depend only on $k$ modulo $q$:
+at most $q$ values. Next $\bigl((z^{m/n})_\alpha\bigr)^n=e^{n\cdot\frac mn\log_\alpha z}=e^{m\log_\alpha z}=z^m$. Finally
+$\log_\alpha(z^n)=n\Log z+2k\pi i$ for some $k$, so $((z^n)^{m/n})_\alpha=e^{m\Log z+2k\pi im/n}=z^me^{2\pi ikm/n}$: $z^m$
+times an $n$-th root of unity, not necessarily $z^m$ (e.g. $((-1)^2)^{1/2}=1\ne-1$).
+
+\begin{stexercise}{7.12}{Their derivatives}
+Compute $\frac d{dz}(z^\beta)_\alpha$ and $\frac d{dz}(a^z)_\alpha$ on $\C_\alpha$.
+\end{stexercise}
+\solutionhead
+$\log_\alpha$ differs from $\Log$ locally by a constant, so $\log_\alpha'z=\frac1z$, and as in
+Exercise~7.10, $\frac d{dz}(z^\beta)_\alpha=\frac\beta z(z^\beta)_\alpha=\beta(z^{\beta-1})_\alpha$. For fixed $a\notin R_\alpha$,
+$(a^z)_\alpha=e^{z\log_\alpha a}$ has derivative $(\log_\alpha a)(a^z)_\alpha$.
+
+\begin{stexercise}{7.13}{Images of principal powers}
+Describe the images of $\C_\pi$ under the principal $z^{1/2}$, $z^{1/3}$, $z^i$.
+\end{stexercise}
+\solutionhead
+Write $z=re^{i\theta}$, $\theta\in(-\pi,\pi)$. Then $z^{1/2}=\sqrt re^{i\theta/2}$: the right half-plane
+$\{\abs{\arg w}<\frac\pi2\}$. $z^{1/3}$: the sector $\{\abs{\arg w}<\frac\pi3\}$. $z^i=e^{i(\ln r+i\theta)}=e^{-\theta}e^{i\ln r}$:
+modulus $e^{-\theta}\in(e^{-\pi},e^\pi)$, argument $\ln r$ arbitrary; the image is the open annulus
+$e^{-\pi}<\abs w<e^\pi$ (each point having infinitely many preimages, with $r$ determined up
+to factors $e^{2\pi k}$).
+
+\begin{stexercise}{7.14}{Modulus and argument of powers}
+For $\beta=u+iv$, find $\abs{(z^\beta)_\alpha}$ and $\arg(z^\beta)_\alpha$; show the modulus is independent of $\alpha$ iff $\beta$
+is real; describe the principal $z^{m/n}$ on $\C_\pi$.
+\end{stexercise}
+\solutionhead
+With $\theta=\arg_\alpha z$, $\beta\log_\alpha z=(u\ln\abs z-v\theta)+i(v\ln\abs z+u\theta)$, so
+$\abs{(z^\beta)_\alpha}=\abs z^ue^{-v\theta}$ and $\arg(z^\beta)_\alpha=v\ln\abs z+u\theta$ (modulo $2\pi$). Changing $\alpha$ changes $\theta$
+by multiples of $2\pi$, which changes the modulus unless $v=0$. For $z=re^{i\theta}$,
+$\theta\in(-\pi,\pi)$, the principal $z^{m/n}$ is $r^{m/n}e^{im\theta/n}$: it maps the ray of angle $\theta$ onto the
+ray of angle $\frac{m\theta}n$, raising distances to the power $\frac mn$. For $m<n$ it maps $\C_\pi$
+bijectively onto the sector $\abs{\arg w}<\frac{m\pi}n$; for $m\ge n$ the angles $\frac{m\theta}n$ cover more than
+a full turn and the map is onto $\C\setminus\{0\}$ (or $\C_\pi$ when $m=n$), no longer injective
+when $m>n$.
+
+\begin{stexercise}{7.15}{The series of $\Log(1+z)$}
+Expand $\Log(1+z)$ in powers of $z$ and give the radius.
+\end{stexercise}
+\solutionhead
+$\Log(1+z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ for $\abs z<1$ ($a_0=0$, $a_n=\frac{(-1)^{n+1}}n$, $R=1$): both sides are
+holomorphic on $\D$ (where $1+z\in\C_\pi$), vanish at $0$, and have derivative
+$\frac1{1+z}=\sum(-z)^n$. The radius is $1$ by the ratio test.
+
+\begin{stexercise}{7.16}{Inverse trigonometric functions}
+Show (i) $\cos\bigl(-i\Log(z+\sqrt{z^2-1})\bigr)=z$; (ii) $\sin\bigl(-i\Log(i(z+\sqrt{z^2-1}))\bigr)=z$;
+(iii) $\tan\bigl(\frac i2\Log\frac{i+z}{i-z}\bigr)=z$; and express $\cos^{-1}$, $\sin^{-1}$, $\tan^{-1}$ by logarithms.
+\end{stexercise}
+\solutionhead
+Let $s$ be a square root of $z^2-1$ and $w=z+s$; then $w(z-s)=z^2-s^2=1$, so $w\ne0$ and
+$\frac1w=z-s$. (i) $\cos(-i\Log w)=\frac12(e^{\Log w}+e^{-\Log w})=\frac12(w+\frac1w)=z$. (ii) With $w'=iw$,
+$\sin(-i\Log w')=\frac1{2i}(w'-\frac1{w'})=\frac1{2i}\bigl(i(z+s)+i(z-s)\bigr)=z$. (iii) With $u=\frac{i+z}{i-z}$ and
+$\theta=\frac i2\Log u$, $e^{2i\theta}=e^{-\Log u}=\frac1u$, so
+$\tan\theta=-i\frac{e^{2i\theta}-1}{e^{2i\theta}+1}=-i\frac{1-u}{1+u}=-i\cdot\frac{-2z}{2i}=z$ (with $1-u=\frac{-2z}{i-z}$, $1+u=\frac{2i}{i-z}$).
+Hence $\cos^{-1}z=-i\log(z+\sqrt{z^2-1})$, $\sin^{-1}z=-i\log\bigl(iz+\sqrt{1-z^2}\bigr)$ and
+$\tan^{-1}z=\frac i2\log\frac{i+z}{i-z}=\frac1{2i}\log\frac{1+iz}{1-iz}$, each value of the right sides being a solution.
+
+\begin{stexercise}{7.17}{Inverse hyperbolic functions}
+Show that the solutions of $\cosh w=z$ are $w=\log(z+\sqrt{z^2-1})$ for all choices of log and root,
+and similarly $\sinh^{-1}z=\log(z+\sqrt{z^2+1})$ and $\tanh^{-1}z=\frac12\log\frac{1+z}{1-z}$.
+\end{stexercise}
+\solutionhead
+$\cosh w=z$ iff $(e^w)^2-2ze^w+1=0$ iff $e^w=z\pm\sqrt{z^2-1}$, a non-zero number; so the
+solutions are exactly the logarithms of the two numbers $z\pm s$ ($s^2=z^2-1$). Both are
+covered by ``all choices of the square root''. Likewise $\sinh w=z$ iff
+$(e^w)^2-2ze^w-1=0$ iff $e^w=z\pm\sqrt{z^2+1}$. And $\tanh w=z$ iff $\frac{e^{2w}-1}{e^{2w}+1}=z$ iff
+$e^{2w}=\frac{1+z}{1-z}$ (for $z\ne\pm1$), iff $2w$ is a logarithm of $\frac{1+z}{1-z}$.
+
+\begin{stexercise}{7.18}{The principal inverse tangent}
+Describe $D=\{z:\frac{i+z}{i-z}\in\C_\pi\}$ and show that $\tan^{-1}z=\frac i2\Log\frac{i+z}{i-z}$ is differentiable on $D$
+with derivative $\frac1{1+z^2}$.
+\end{stexercise}
+\solutionhead
+$T(z)=\frac{i+z}{i-z}$ is a Möbius map with inverse $w\mapsto i\frac{w-1}{w+1}$. It takes a value
+$-t\le0$ iff $z=i\frac{t+1}{t-1}$: for $0\le t<1$ this is $-i\frac{1+t}{1-t}$, running over $\{-iy:y\ge1\}$, and
+for $t>1$ it is $i\frac{t+1}{t-1}$, running over $\{iy:y>1\}$. Together with $z=i$ (where $T$ is not
+defined) we get $D=\C\setminus\bigl(\{iy:y\ge1\}\cup\{iy:y\le-1\}\bigr)$, the plane with two slits on the
+imaginary axis. On $D$, $T$ is holomorphic with values in $\C_\pi$, so $\tan^{-1}$ is
+holomorphic, and with $T'(z)=\frac{(i-z)+(i+z)}{(i-z)^2}=\frac{2i}{(i-z)^2}$,
+\[
+  (\tan^{-1})'(z)=\frac i2\frac{T'(z)}{T(z)}=\frac i2\cdot\frac{2i}{(i-z)(i+z)}=\frac{-1}{-1-z^2}=\frac1{1+z^2}.
+\]
+
+\begin{stexercise}{7.19}{Continuous arguments}
+Find all continuous choices of argument and the winding number about $0$ for:
+(i) $2e^{-it}$, $t\in[0,4\pi]$; (ii) $t+i(1-t)$, $t\in[0,1]$; (iii) $t-1+it^2$, $t\in[-1,1]$; (iv) $[i,1]+[1,1+i]$.
+\end{stexercise}
+\solutionhead
+By their Theorem~7.4 (the book's Lemma~\bookref{contour-integrals:lem:lifting}), the
+continuous choices are $\theta_0+2k\pi$, $k\in\Z$, for one of them $\theta_0$.
+(i) $\theta_0(t)=-t$; $w=\frac{-4\pi}{2\pi}=-2$.
+(ii) The segment from $i$ to $1$ stays in the first quadrant, where $\Arg$ is continuous:
+$\theta_0=\Arg\gamma$, from $\frac\pi2$ to $0$; $w=-\frac14$.
+(iii) The path stays in the closed upper half-plane, meeting the real axis only at
+$-1$ ($t=0$), and $\Arg$ is continuous on $\{\Im z\ge0\}\setminus\{0\}$ (values in $[0,\pi]$): $\theta_0=\Arg\gamma$,
+from $\Arg(-2+i)=\pi-\arctan\frac12$ to $\Arg i=\frac\pi2$; $w=-\frac{\arctan2}{2\pi}\approx-0.176$.
+(iv) $\theta_0=\Arg\gamma$ goes from $\frac\pi2$ to $0$ along the first segment and back up to $\frac\pi4$
+along the second; $w=\frac{\pi/4-\pi/2}{2\pi}=-\frac18$.
+
+\begin{stexercise}{7.20}{Winding numbers about other points}
+Find $w(\gamma,z_0)$ for (i) $\gamma=2e^{-it}$, $t\in[0,2\pi]$, $z_0=1,3i$; (ii) $\gamma=t+i(1-t)$, $t\in[0,1]$,
+$z_0=1+i,-i,10i$.
+\end{stexercise}
+\solutionhead
+$w(\gamma,z_0)$ is the change of a continuous argument of $\gamma-z_0$, divided by $2\pi$.
+(i) The circle of radius $2$ once clockwise: $w=-1$ about $1$ (inside), $0$ about $3i$
+(outside).
+(ii) About $1+i$: $\gamma-z_0=(t-1)-it$ goes from $-1$ to $-i$ through the third quadrant,
+argument from $\pi$ to $\frac{3\pi}2$: $w=\frac14$. About $-i$: $\gamma-z_0=t+i(2-t)$ goes from $2i$ to $1+i$,
+argument from $\frac\pi2$ to $\frac\pi4$: $w=-\frac18$. About $10i$: $\gamma-z_0=t-i(9+t)$ goes from $-9i$ to $1-10i$,
+argument from $-\frac\pi2$ to $-\arctan10$: $w=\frac{\arctan(1/10)}{2\pi}\approx0.016$.
+
+\begin{stexercise}{7.21}{Integrals of $\frac1{z-z_0}$}
+Compute $\int_\gamma\frac{\dd z}{z-z_0}$ for (i) $\gamma=te^{-it}$, $t\in[\pi,5\pi]$, $z_0=0$; (ii) $\gamma=-it$, $t\in[0,1]$, $z_0=1$;
+(iii) $\gamma=it$, $t\in[-1,1]$, $z_0=1$; (iv) $\gamma=\sigma+[1,2]+\rho+[-2,-1]$, $z_0=0$, with $\sigma(t)=e^{i(\pi-t)}$,
+$t\in[0,\pi]$, and $\rho(t)=2e^{-it}$.
+\end{stexercise}
+\solutionhead
+Along a path avoiding $z_0$, $\int_\gamma\frac{\dd z}{z-z_0}=\bigl[\ln\abs{\gamma-z_0}+i\theta\bigr]_a^b$ for a continuous argument $\theta$
+of $\gamma-z_0$ (locally $\ln\abs{z-z_0}+i\theta$ is a branch of $\log(z-z_0)$).
+(i) A spiral from $-\pi$ to $-5\pi$, turning twice clockwise: $\ln\frac{5\pi}\pi+i(-5\pi+\pi)=\ln5-4\pi i$.
+(ii) $z-1$ goes from $-1$ to $-1-i$, argument from $\pi$ to $\frac{5\pi}4$: $\frac12\ln2+\frac{i\pi}4$.
+(iii) $z-1$ goes from $-1-i$ to $-1+i$ along $\Re=-1$, argument from $\frac{5\pi}4$ down to $\frac{3\pi}4$:
+$-\frac{i\pi}2$.
+(iv) With $\rho$ on $[0,3\pi]$ (see the points to watch): $\sigma$ goes from $-1$ over the top to
+$1$ (argument $\pi\to0$), $[1,2]$ keeps argument $0$, $\rho$ turns one and a half times
+clockwise from $2$ to $-2$ (argument $0\to-3\pi$), $[-2,-1]$ keeps it. The moduli return to
+$1$. Total $-4\pi i$: the closed contour winds twice clockwise round $0$.
+
+\begin{stexercise}{7.22}{By eye}
+Find the winding numbers about each component of the complement for the four
+closed paths of their Figure~7.11.
+\end{stexercise}
+\solutionhead
+Use the rule that crossing the path from its right-hand side to its
+left-hand side (relative to the direction of travel) increases the winding
+number by $1$ (Theorem~\bookref{contour-integrals:thm:winding-properties} of the book
+gives constancy on components); the unbounded region has $0$.
+\begin{itemize}
+  \item Half-annulus, traversed clockwise (the arrow on the outer arc goes up and
+        over to the right): $A$ (outside) $0$, $B$ (inside) $-1$.
+  \item Annulus with a connecting segment traversed both ways, both circles
+        anticlockwise (as the arrows show): $A$ $0$, $B$ (between the circles) $1$,
+        $C$ (inside the inner circle) $2$.
+  \item Kidney-shaped curve, anticlockwise, with three small circles attached by
+        segments and traversed clockwise: $A$ $0$, $B$ $1$, $C$, $D$, $E$ (inside the small
+        circles) $0$.
+  \item The knotted curve: following the arrows, the two lower loops (around $F$
+        and $G$) are traversed clockwise and the two upper lobes (around $B$ and
+        $D$) anticlockwise. The winding numbers are $A$ $0$, $B$ $1$, $C$ $2$ (inside both
+        upper lobes), $D$ $1$, $E$ $0$, $F$ $-1$, $G$ $-2$ (inside both lower loops).
+\end{itemize}
