@@ -69,7 +69,7 @@ A dash means that the textbook does not treat the topic.
 | 6 | The Cauchy Integral Formula and Its Consequences | drafted | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
 | | **Part III — Singularities and Residues** | | | | | | |
 | 7 | Laurent Series and Isolated Singularities | drafted | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
-| 8 | The Residue Theorem | planned | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
+| 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
 | 9 | The Argument Principle | planned | — | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | | |
 | 10 | Harmonic Functions | planned | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |

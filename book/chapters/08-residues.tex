@@ -1,0 +1,389 @@
+% Chapter 8: The Residue Theorem
+\chapter{The Residue Theorem}
+\label{ch:residues}
+\chaptersubtitle{Integrals computed from a few coefficients}
+
+\begin{chapterintro}
+Around an isolated singularity $c$, every term of the Laurent series of $f$
+integrates to zero around a small circle, except the term $a_{-1}(z-c)^{-1}$,
+which contributes $2\pi ia_{-1}$. This coefficient is the \emph{residue} of $f$ at
+$c$, and the residue theorem says that the integral of $f$ along a closed path
+is $2\pi i$ times the sum of the residues inside, each counted with the winding
+number. Residues are usually easy to compute, so the theorem turns contour
+integrals into algebra. Choosing the contour cleverly, one evaluates real
+integrals that resist the methods of real calculus, and sums of series such as
+$\sum1/n^2$.
+
+You will learn:
+\begin{itemize}
+  \item the residue and the residue theorem for cycles homologous to zero;
+  \item how to compute residues at simple and multiple poles;
+  \item the evaluation of trigonometric integrals, of integrals of rational
+        functions over $\R$, of Fourier-type integrals (Jordan's lemma), of
+        principal values, and of integrals of multivalued functions;
+  \item the summation of series with $\pi\cot\pi z$.
+\end{itemize}
+\prerequisites{\cref{ch:cauchy-formula,ch:laurent}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Residues and the residue theorem}
+\label{residues:sec:theorem}
+% =====================================================================
+
+\begin{definition}[Residue]
+\label{residues:def:residue}
+If $c$ is an isolated singularity of $f$ with Laurent expansion
+$\sum a_n(z-c)^n$ on a punctured disc $A(c;0,R)$, the \emph{residue} of $f$ at $c$
+is $\Res(f,c)=a_{-1}$. Equivalently,
+$\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$
+(\cref{laurent:thm:laurent} with $n=-1$).
+\end{definition}
+
+\begin{theorem}[Residue theorem]
+\label{residues:thm:residue}
+Let $U$ be open, $S\subseteq U$ a set without limit point in $U$, $f$ holomorphic on
+$U\setminus S$, and $\Gamma$ a cycle in $U\setminus S$ that is homologous to zero in
+$U$. Then only finitely many $c\in S$ have $\wind\Gamma c\ne0$, and
+\[
+  \int_\Gamma f=2\pi i\sum_{c\in S}\wind\Gamma c\Res(f,c).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Finiteness.} Let $K=\Gamma^*\cup\{z\notin\Gamma^*:\wind\Gamma z\ne0\}$. Its
+complement $\{z\notin\Gamma^*:\wind\Gamma z=0\}$ is open (winding numbers are
+locally constant), so $K$ is closed; it is bounded, because $\wind\Gamma z=0$ on
+the unbounded component of $\C\setminus\Gamma^*$; and $K\subseteq U$, because
+$\wind\Gamma z=0$ for $z\notin U$ by hypothesis. So $K$ is a compact subset of
+$U$, and $K\cap S$ is finite (otherwise it would have a limit point in $K$, hence
+in $U$). Call its points $c_1,\dots,c_k$.
+
+\emph{Subtracting principal parts.} Let $P_j$ be the principal part of $f$ at $c_j$,
+holomorphic on $\C\setminus\{c_j\}$. The function $g=f-\sum_jP_j$ is holomorphic
+on $U'=U\setminus(S\setminus\{c_1,\dots,c_k\})$ after removing the removable
+singularities at the $c_j$ (near $c_j$, $f-P_j$ has no negative powers, and the
+other $P_\ell$ are holomorphic there). The set $U'$ is open, since $S$ has no
+limit point in $U$, and $\Gamma$ is homologous to zero in $U'$: a point not in
+$U'$ is either outside $U$ or a point of $S$ with $\wind\Gamma c=0$. By
+\cref{cauchy-formula:thm:homology}, $\int_\Gamma g=0$.
+
+\emph{Integrating the principal parts.} $P_j(z)=\sum_{n=1}^\infty a^{(j)}_{-n}(z-c_j)^{-n}$
+converges uniformly on $\Gamma^*$ (a compact subset of $\C\setminus\{c_j\}$; the series
+is a power series in $1/(z-c_j)$ with infinite radius). For $n\ge2$,
+$(z-c_j)^{-n}$ has a primitive on $\C\setminus\{c_j\}$, so its integral along the
+closed contours of $\Gamma$ vanishes; for $n=1$ the integral is
+$2\pi i\wind\Gamma{c_j}$. So $\int_\Gamma P_j=2\pi i\wind\Gamma{c_j}\Res(f,c_j)$, and
+$\int_\Gamma f=\sum_j\int_\Gamma P_j$.
+\end{proof}
+
+In the most common situation, $\Gamma$ is a simple closed contour traversed
+anticlockwise, with winding number $1$ around the points it encloses and $0$
+around the others, and the formula reads: $\int_\Gamma f=2\pi i$ times the sum of
+the residues inside $\Gamma$.
+
+% =====================================================================
+\section{Computing residues}
+\label{residues:sec:computing}
+% =====================================================================
+
+\begin{proposition}[Residues at poles]
+\label{residues:prop:computing}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $c$ is a simple pole, $\Res(f,c)=\lim_{z\to c}(z-c)f(z)$.
+  \item If $f=g/h$ with $g,h$ holomorphic at $c$, $g(c)\ne0$, and $h$ has a simple
+        zero at $c$, then $\Res(f,c)=\dfrac{g(c)}{h'(c)}$.
+  \item If $c$ is a pole of order at most $m$, then
+        \[
+          \Res(f,c)=\frac1{(m-1)!}\lim_{z\to c}\frac{d^{m-1}}{dz^{m-1}}
+          \bigl((z-c)^mf(z)\bigr).
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(iii) $(z-c)^mf(z)=\sum_{n\ge-m}a_n(z-c)^{n+m}$ is a power series near $c$ (after
+removing the singularity), and $a_{-1}$ is its coefficient of $(z-c)^{m-1}$,
+which is $\frac1{(m-1)!}$ times its $(m-1)$-st derivative at $c$. (i) is the case
+$m=1$. (ii) $(z-c)f(z)=g(z)\frac{z-c}{h(z)-h(c)}\to\frac{g(c)}{h'(c)}$; in particular
+$(z-c)f(z)$ is bounded near $c$, so it has a removable singularity
+(\cref{laurent:thm:riemann}), $c$ is a pole of order at most $1$, and (i) applies.
+\end{proof}
+
+\begin{example}[Residues]
+\label{residues:ex:residues}
+(a) $\frac{e^z}{z^2+1}$ at $i$: by (ii), $\frac{e^i}{2i}$. (b) $\frac1{\sin z}$ at $0$:
+$\frac1{\cos0}=1$. (c) $\frac{e^z}{z^3}$ at $0$: a pole of order $3$, and the
+coefficient of $z^2$ in $e^z$ is $\frac12$; so the residue is $\frac12$ (by (iii),
+$\frac1{2!}\frac{d^2}{dz^2}e^z\big|_0=\frac12$). (d) $e^{1/z}$ at $0$, an essential
+singularity: from the Laurent series $\sum\frac{z^{-n}}{n!}$, the residue is $1$.
+\end{example}
+
+% =====================================================================
+\section{Evaluation of definite integrals}
+\label{residues:sec:integrals}
+% =====================================================================
+
+\paragraph{Trigonometric integrals.} An integral
+$\int_0^{2\pi}R(\cos\theta,\sin\theta)\dd\theta$, with $R$ a rational function finite on
+the circle, becomes a contour integral over $C(0;1)$ with $z=e^{i\theta}$:
+$\cos\theta=\frac12(z+z^{-1})$, $\sin\theta=\frac1{2i}(z-z^{-1})$, $\dd\theta=\frac{\dd z}{iz}$.
+
+\begin{example}[A trigonometric integral]
+\label{residues:ex:trig}
+Let $a>1$. With $z=e^{i\theta}$,
+\[
+  \int_0^{2\pi}\frac{\dd\theta}{a+\cos\theta}=\int_{C(0;1)}\frac{\dd z}{iz\bigl(a+\frac{z+z^{-1}}2\bigr)}
+  =\frac2i\int_{C(0;1)}\frac{\dd z}{z^2+2az+1}.
+\]
+The roots of $z^2+2az+1$ are $z_\pm=-a\pm\sqrt{a^2-1}$, with $z_+z_-=1$ and
+$\abs{z_-}>1$, so only $z_+$ is inside, with residue $\frac1{2z_++2a}=\frac1{2\sqrt{a^2-1}}$.
+The integral is $\frac2i\cdot2\pi i\cdot\frac1{2\sqrt{a^2-1}}=\frac{2\pi}{\sqrt{a^2-1}}$. For $a=2$:
+$\frac{2\pi}{\sqrt3}\approx3.628$.
+\end{example}
+
+\paragraph{Rational functions over $\R$.} Let $R=p/q$ with $\deg q\ge\deg p+2$ and $q$
+without real roots. Integrate over $[-r,r]$ plus the upper semicircle
+$\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. For large $r$, $\abs{R(z)}\le C/\abs z^2$ on
+$\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$, and
+\[
+  \int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c).
+\]
+(The contour has winding number $1$ around poles in the upper half-plane with
+$\abs c<r$ and $0$ around the others.)
+
+\begin{example}[$\int\frac{\dd x}{(1+x^2)^2}$]
+\label{residues:ex:rational}
+The only pole in the upper half-plane is $i$, of order $2$. With
+$(z-i)^2R(z)=(z+i)^{-2}$, (iii) gives $\Res(R,i)=\frac d{dz}(z+i)^{-2}\big|_i
+=-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i}$. So the integral is $2\pi i\cdot\frac1{4i}=\frac\pi2$.
+\end{example}
+
+\paragraph{Fourier-type integrals.} For $\int_\R R(x)e^{i\xi x}\dd x$ with $\xi>0$ and
+only $\deg q\ge\deg p+1$, the estimate on the semicircle needs the decay of
+$e^{i\xi z}$ in the upper half-plane.
+
+\begin{lemma}[Jordan's lemma]
+\label{residues:lem:jordan}
+For $\xi>0$ and $r>0$,
+$\int_0^\pi e^{-\xi r\sin t}\dd t<\frac\pi{\xi r}$. Consequently, if $\max_{\sigma_r}\abs g\to0$
+as $r\to\infty$, then $\int_{\sigma_r}g(z)e^{i\xi z}\dd z\to0$.
+\end{lemma}
+
+\begin{proof}
+By symmetry and $\sin t\ge\frac{2t}\pi$ on $[0,\frac\pi2]$,
+$\int_0^\pi e^{-\xi r\sin t}\dd t\le2\int_0^{\pi/2}e^{-2\xi rt/\pi}\dd t<\frac\pi{\xi r}$. On
+$\sigma_r$, $\abs{e^{i\xi z}}=e^{-\xi r\sin t}$ and $\abs{\dd z}=r\dd t$, so
+$\abs{\int_{\sigma_r}ge^{i\xi z}}\le\max_{\sigma_r}\abs g\cdot r\cdot\frac\pi{\xi r}\to0$.
+\end{proof}
+
+\begin{example}[The Laplace kernel and the Cauchy distribution]
+\label{residues:ex:cauchy}
+For real $x$, we compute $\int_{-\infty}^\infty\frac{e^{i\omega x}}{\pi(1+\omega^2)}\dd\omega$.
+Suppose $x>0$. Integrate $g(\omega)=\frac{e^{ix\omega}}{\pi(1+\omega^2)}$ over $[-r,r]+\sigma_r$;
+the semicircle contributes $\to0$ by Jordan's lemma (with $\xi=x$). The only
+pole inside is $\omega=i$, with residue $\frac{e^{-x}}{\pi\cdot2i}$. So the integral is
+$2\pi i\cdot\frac{e^{-x}}{2\pi i}=e^{-x}$. For $x<0$, close in the lower half-plane
+(or substitute $\omega\mapsto-\omega$): the value is $e^{x}$. For $x=0$, it is
+$\frac1\pi[\arctan\omega]_{-\infty}^\infty=1$. In all cases
+\[
+  \int_{-\infty}^\infty\frac{e^{i\omega x}}{\pi(1+\omega^2)}\dd\omega=e^{-\abs x}.
+\]
+\end{example}
+
+\begin{mlthread}[Random features for the Laplace kernel]
+\Cref{residues:ex:cauchy} says that the characteristic function of the
+standard Cauchy distribution is $e^{-\abs x}$. By Bochner's theorem, this is the
+statement that the \emph{Laplace kernel} $k(x,y)=e^{-\norm{x-y}_1}$ (a product of
+one-dimensional factors $e^{-\abs{x_j-y_j}}$) has the Cauchy density as its
+spectral measure. So random Fourier features for the Laplace kernel draw their
+frequencies coordinate-wise from a Cauchy distribution, just as those of the
+Gaussian kernel draw them from a Gaussian (\cref{cauchy-theorem:ex:gaussian}).
+The heavy tails of the Cauchy distribution mirror the lack of smoothness of
+$e^{-\abs x}$ at $0$. In the same way, residues at the poles of the spectral
+densities recover the Mat\'ern kernels of half-integer smoothness used in
+Gaussian-process regression.
+\end{mlthread}
+
+\paragraph{Principal values.} If $R$ has a simple pole on the real axis, the
+integral $\int_\R R$ diverges, but its \emph{principal value}
+$\mathrm{PV}\int_\R=\lim_{\eps\to0}\bigl(\int_{-\infty}^{c-\eps}+\int_{c+\eps}^\infty\bigr)$ may
+exist. Indenting the contour around $c$ by a small semicircle, as in
+\cref{cauchy-theorem:ex:sinc}, uses the following lemma.
+
+\begin{lemma}[Small arcs around a simple pole]
+\label{residues:lem:small-arc}
+If $f$ has a simple pole at $c$ and $\alpha_\eps(t)=c+\eps e^{it}$, $t\in[\theta_1,\theta_2]$,
+then $\int_{\alpha_\eps}f\to i(\theta_2-\theta_1)\Res(f,c)$ as $\eps\to0$.
+\end{lemma}
+
+\begin{proof}
+$f(z)=\frac{a_{-1}}{z-c}+g(z)$ with $g$ holomorphic, hence bounded by some $M$,
+near $c$. Then $\int_{\alpha_\eps}\frac{a_{-1}}{z-c}\dd z=\int_{\theta_1}^{\theta_2}
+\frac{a_{-1}}{\eps e^{it}}i\eps e^{it}\dd t=ia_{-1}(\theta_2-\theta_1)$, and
+$\abs{\int_{\alpha_\eps}g}\le M\eps(\theta_2-\theta_1)\to0$.
+\end{proof}
+
+\paragraph{Multivalued integrands.} For $\int_0^\infty x^{a-1}R(x)\dd x$ one uses a
+branch of $z^{a-1}$ on the plane cut along $[0,\infty)$ and a \emph{keyhole}
+contour.
+
+\begin{example}[$\int_0^\infty\frac{x^{a-1}}{1+x}\dd x=\frac\pi{\sin\pi a}$, $0<a<1$]
+\label{residues:ex:keyhole}
+Let $z^{a-1}=e^{(a-1)L(z)}$, where $L(z)=\ln\abs z+i\theta$ with $\theta\in(0,2\pi)$ the
+argument of $z$; this is a branch of the logarithm on $\C\setminus[0,\infty)$. For
+$0<\eps<1<r$ and small $\delta>0$, let $\Gamma$ be the closed contour that goes
+along the ray of argument $\delta$ from $\eps$ to $r$, around the circle of radius
+$r$ anticlockwise to argument $2\pi-\delta$, back along that ray to radius $\eps$,
+and around the circle of radius $\eps$ clockwise. It lies in the cut plane and
+winds once around $-1$, where $f(z)=\frac{z^{a-1}}{1+z}$ has a simple pole with
+residue $(-1)^{a-1}=e^{(a-1)i\pi}$. Letting $\delta\to0$ (the integrands converge
+uniformly on the rays), the upper ray gives $\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$ and the
+lower ray $-e^{2\pi i(a-1)}\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$, because there the argument is
+$2\pi$. The large circle contributes at most $2\pi r\frac{r^{a-1}}{r-1}\to0$ (since
+$a<1$), the small one at most $2\pi\eps\frac{\eps^{a-1}}{1-\eps}\to0$ (since $a>0$). Hence,
+with $I=\int_0^\infty\frac{x^{a-1}}{1+x}\dd x$,
+\[
+  \bigl(1-e^{2\pi i(a-1)}\bigr)I=2\pi ie^{(a-1)i\pi},\qquad
+  I=\frac{2\pi i}{e^{-(a-1)i\pi}-e^{(a-1)i\pi}}=\frac{2\pi i}{-2i\sin((a-1)\pi)}
+  =\frac\pi{\sin\pi a}.
+\]
+For $a=\frac12$: $\int_0^\infty\frac{\dd x}{\sqrt x(1+x)}=\pi$, which agrees with the
+substitution $x=t^2$, giving $2\int_0^\infty\frac{\dd t}{1+t^2}=\pi$.
+\end{example}
+
+% =====================================================================
+\section{Summation of series}
+\label{residues:sec:series}
+% =====================================================================
+
+The function $\pi\cot\pi z$ has simple poles at the integers with residue $1$
+(\cref{laurent:exr:cot}). So, for a function $g$ holomorphic near the integers,
+the residue of $g(z)\pi\cot\pi z$ at $n$ is $g(n)$, and a residue computation turns
+$\sum g(n)$ into a contour integral.
+
+\begin{lemma}[$\cot$ on squares]
+\label{residues:lem:cot-square}
+Let $Q_N$ be the boundary of the square with vertices $(N+\frac12)(\pm1\pm i)$,
+$N\in\N$. There is a constant $B$, independent of $N$, with $\abs{\cot\pi z}\le B$ on
+$Q_N$.
+\end{lemma}
+
+\begin{proof}
+On the vertical sides, $z=\pm(N+\frac12)+iy$, and since $\cot$ has period $\pi$,
+$\cot\pi z=\cot(\pm\frac\pi2+i\pi y)=-\tan(i\pi y)=-i\tanh(\pi y)$ (up to sign), of modulus
+$\le1$. On the horizontal sides, $z=x\pm i(N+\frac12)$ with
+$\abs{\Im\pi z}=\pi(N+\frac12)\ge\frac\pi2$, and
+$\abs{\cot\pi z}=\Bigl\lvert\frac{e^{2\pi iz}+1}{e^{2\pi iz}-1}\Bigr\rvert\le
+\frac{1+e^{-2\pi\abs{\Im z}}}{1-e^{-2\pi\abs{\Im z}}}\le\frac{1+e^{-\pi}}{1-e^{-\pi}}$ (for
+$\Im z<0$ use the same expression with $e^{-2\pi iz}$). So $B=\frac{1+e^{-\pi}}{1-e^{-\pi}}
+\approx1.09$ works.
+\end{proof}
+
+\begin{example}[$\sum\frac1{n^2}=\frac{\pi^2}6$]
+\label{residues:ex:basel}
+Let $f(z)=\frac{\pi\cot\pi z}{z^2}$. Its poles are the integers. At $n\ne0$ the pole is
+simple with residue $\frac1{n^2}$. At $0$, $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$
+(from $\cos w=1-\frac{w^2}2+\cdots$, $\sin w=w(1-\frac{w^2}6+\cdots)$, so
+$w\cot w=1-\frac{w^2}3+\cdots$), hence $f(z)=\frac1{z^3}-\frac{\pi^2}{3z}+\cdots$ and
+$\Res(f,0)=-\frac{\pi^2}3$. By the residue theorem on $Q_N$,
+\[
+  \frac1{2\pi i}\int_{Q_N}f=-\frac{\pi^2}3+2\sum_{n=1}^N\frac1{n^2},
+\]
+and by \cref{residues:lem:cot-square} the left side is at most
+$\frac1{2\pi}\cdot\frac{\pi B}{(N+\frac12)^2}\cdot8(N+\frac12)\to0$. So $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
+\end{example}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} The residue theorem and its applications to real
+integrals in Section~4.9.
+
+\textbf{Stewart \& Tall.} Chapter~12: the residue theorem (12.1), calculating
+residues (12.2), evaluation of definite integrals (12.3) and summation of series
+(12.4); the homology version is in Section~16.6.
+
+\textbf{Stein \& Shakarchi.} Chapter~2, Section~3 (evaluation of integrals) and
+Chapter~3, Section~2 (the residue formula, with examples including
+$\int_0^\infty\frac{x^{a-1}}{1+x}\dd x$).
+
+\textbf{Needham.} Chapter~11 (vector fields and complex integration) gives a
+physical picture of residues as fluxes and circulations.
+
+\textbf{Eiderman.} Sections~7.2--7.3 (residues and computing integrals with
+residues).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\Res(f,c)$ is the coefficient $a_{-1}$ of the Laurent series, and
+        $\int_\Gamma f=2\pi i\sum_c\wind\Gamma c\Res(f,c)$ for cycles homologous to zero
+        in the domain of $f$ minus its isolated singularities.
+  \item At a simple pole the residue is $\lim(z-c)f(z)$, or $g(c)/h'(c)$ for
+        $f=g/h$; at a pole of order $m$ it is a derivative of $(z-c)^mf$.
+  \item Real integrals over $[0,2\pi]$, over $\R$ (with Jordan's lemma for
+        oscillating integrands), principal values and integrals of
+        multivalued functions reduce to residues by a good choice of contour.
+  \item $\pi\cot\pi z$ turns sums $\sum g(n)$ into residue computations.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Residues]
+\label{residues:exr:residues}
+Compute the residues of $\frac{z}{z^4+1}$ at its poles, of $\frac{1}{z^2\sin z}$ at $0$,
+and of $z^3e^{1/z}$ at $0$. Deduce $\int_{C(0;2)}z^3e^{1/z}\dd z$.
+\end{exercise}
+
+\begin{exercise}[A trigonometric integral]
+\label{residues:exr:trig}
+Show that $\int_0^{2\pi}\frac{\dd\theta}{(a+b\cos\theta)^2}=\frac{2\pi a}{(a^2-b^2)^{3/2}}$ for $a>\abs b$.
+\hint{differentiate the formula of \cref{residues:ex:trig}, suitably scaled,
+with respect to $a$, or compute a residue at a double pole.}
+\end{exercise}
+
+\begin{exercise}[Rational integrals]
+\label{residues:exr:rational}
+Show that $\int_{-\infty}^\infty\frac{\dd x}{1+x^4}=\frac\pi{\sqrt2}$ and
+$\int_{-\infty}^\infty\frac{x^2\dd x}{(x^2+1)(x^2+4)}=\frac\pi3$.
+\end{exercise}
+
+\begin{exercise}[A Fourier integral]
+\label{residues:exr:fourier}
+Show that $\int_{-\infty}^\infty\frac{\cos x}{x^2+a^2}\dd x=\frac\pi ae^{-a}$ and
+$\int_{-\infty}^\infty\frac{x\sin x}{x^2+a^2}\dd x=\pi e^{-a}$ for $a>0$.
+\end{exercise}
+
+\begin{exercise}[A principal value]
+\label{residues:exr:pv}
+Show that $\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{(x-1)(x^2+1)}=-\frac\pi2$ and
+$\mathrm{PV}\int_{-\infty}^\infty\frac{e^{ix}}{x}\dd x=i\pi$, and deduce again
+$\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$.
+\end{exercise}
+
+\begin{exercise}[A keyhole integral]
+\label{residues:exr:keyhole}
+Show that $\int_0^\infty\frac{\sqrt x}{1+x^2}\dd x=\frac\pi{\sqrt2}$.
+\end{exercise}
+
+\begin{exercise}[Two series]
+\label{residues:exr:series}
+Show that, for $a>0$, and for the alternating series,
+\[
+  \sum_{n=-\infty}^\infty\frac1{n^2+a^2}=\frac\pi a\coth(\pi a),\qquad
+  \sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.
+\]
+\hint{for the second, use $\frac\pi{\sin\pi z}$, whose residue at $n$ is $(-1)^n$.}
+\end{exercise}
+
+\begin{exercise}[The residue at infinity]
+\label{residues:exr:infinity}
+For $f$ holomorphic on $\{\abs z>R\}$ define
+$\Res(f,\infty)=-\frac1{2\pi i}\int_{C(0;\rho)}f$ for $\rho>R$. Show that
+$\Res(f,\infty)=-a_{-1}$, where $a_{-1}$ is the coefficient of $z^{-1}$ in the
+Laurent expansion on $\{\abs z>R\}$, and that the sum of all the residues of a
+rational function, including the one at $\infty$, is $0$. Use this to compute
+$\int_{C(0;2)}\frac{z^7}{z^8-1}\dd z$.
+\end{exercise}
