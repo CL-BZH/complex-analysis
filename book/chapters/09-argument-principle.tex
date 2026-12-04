@@ -1,0 +1,388 @@
+% Chapter 9: The Argument Principle
+\chapter{The Argument Principle}
+\label{ch:argument-principle}
+\chaptersubtitle{Counting zeros, and the local behaviour of holomorphic maps}
+
+\begin{chapterintro}
+If $f$ has a zero of order $m$ at $a$, then $f'/f$ has a simple pole at $a$ with
+residue $m$; at a pole of order $m$ the residue is $-m$. The residue theorem
+applied to $f'/f$ therefore \emph{counts} zeros minus poles inside a contour,
+and the count equals the number of times the image curve $f\circ\gamma$ winds
+around $0$. This \emph{argument principle} has a robust corollary, Rouché's
+theorem: a small perturbation does not change the number of zeros. From it
+follow the local structure of holomorphic maps (near a zero of order $m$ of
+$f-w_0$, $f$ is $m$-to-one), the open mapping theorem, the holomorphy of
+inverse functions, and Hurwitz's theorem on limits of non-vanishing or
+injective functions.
+
+You will learn:
+\begin{itemize}
+  \item the argument principle and its geometric meaning;
+  \item Rouché's theorem and how to locate the zeros of polynomials;
+  \item the local mapping theorem, the open mapping theorem, and holomorphic
+        inverses;
+  \item Hurwitz's theorem.
+\end{itemize}
+\prerequisites{\cref{ch:residues}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The argument principle}
+\label{argument-principle:sec:principle}
+% =====================================================================
+
+For $f$ meromorphic on a domain and not identically zero, and $a$ a point of
+the domain, write $\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
+$\ord_a(f)=-m$ if $f$ has a pole of order $m$, and $\ord_a(f)=0$ otherwise. In
+every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, with $h$ holomorphic and
+$h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}).
+
+\begin{lemma}[Removing a discrete set]
+\label{argument-principle:lem:discrete}
+If $U$ is a domain and $S\subseteq U$ has no limit point in $U$, then $U\setminus S$ is a
+domain.
+\end{lemma}
+
+\begin{proof}
+$U\setminus S$ is open: each $z\in U\setminus S$ has a disc in $U$ meeting $S$ in finitely
+many points at most (otherwise $z$ would be a limit point), and a smaller disc
+avoids $S$. Suppose $U\setminus S=A\cup B$ with $A,B$ open, disjoint and non-empty.
+Each $s\in S$ has a punctured disc $\ball sr\setminus\{s\}\subseteq U\setminus S$, which is
+connected (it is path-connected), so it lies in $A$ or in $B$. Let $A'$ be $A$
+together with the $s$ of the first kind, and $B'$ likewise. Then $A'$ and $B'$
+are open (a point $s$ added to $A'$ has the whole disc $\ball sr$ in $A'$),
+disjoint, non-empty, and cover $U$, which contradicts the connectedness of
+$U$.
+\end{proof}
+
+\begin{lemma}[Logarithmic derivative]
+\label{argument-principle:lem:log-derivative}
+If $f(z)=(z-a)^mh(z)$ near $a$, with $h$ holomorphic and $h(a)\ne0$, then
+$\frac{f'}f=\frac m{z-a}+\frac{h'}h$ near $a$, $a\ne z$. So $f'/f$ has a simple pole with
+residue $m$ at $a$ if $m\ne0$, and for $g$ holomorphic at $a$,
+$\Res\bigl(g\frac{f'}f,a\bigr)=m\,g(a)$.
+\end{lemma}
+
+\begin{proof}
+$f'=m(z-a)^{m-1}h+(z-a)^mh'$; divide by $f$. The function $h'/h$ is holomorphic
+near $a$, and so is $gh'/h$.
+\end{proof}
+
+\begin{theorem}[Argument principle]
+\label{argument-principle:thm:argument}
+Let $U$ be a domain, $f$ meromorphic on $U$ and not identically zero, $g$
+holomorphic on $U$, and $\Gamma$ a cycle homologous to zero in $U$ that contains
+no zero or pole of $f$. Then
+\[
+  \frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum_{a\in U}\wind\Gamma a\ord_a(f)\,g(a),
+\]
+where only finitely many terms are non-zero. In particular, with $g=1$, the
+integral $\frac1{2\pi i}\int_\Gamma\frac{f'}f$ is the number of zeros minus the number of
+poles of $f$, each counted with its order and with the winding number of $\Gamma$.
+\end{theorem}
+
+\begin{proof}
+The set $P$ of poles has no limit point in $U$, so $U\setminus P$ is a domain
+(\cref{argument-principle:lem:discrete}), on which $f$ is holomorphic and not
+identically zero. Its zeros have no limit point in $U\setminus P$
+(\cref{cauchy-formula:thm:identity}), nor at a pole, where $\abs f\to\infty$. So
+the set $S$ of zeros and poles has no limit point in $U$, and $gf'/f$ is
+holomorphic on $U\setminus S$. By \cref{argument-principle:lem:log-derivative} its residue
+at $a\in S$ is $\ord_a(f)g(a)$. Apply the residue theorem
+(\cref{residues:thm:residue}).
+\end{proof}
+
+\begin{remark}[Why ``argument'']
+If $\gamma\colon[\alpha,\beta]\to U$ is a closed contour avoiding the zeros and poles of
+$f$, then $f\circ\gamma$ is a closed contour avoiding $0$, and by the chain rule
+\[
+  \frac1{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\dd z=\frac1{2\pi i}\int_\alpha^\beta\frac{(f\circ\gamma)'(t)}{f(\gamma(t))}\dd t
+  =\frac1{2\pi i}\int_{f\circ\gamma}\frac{\dd w}w=\wind{f\circ\gamma}0.
+\]
+So the number of zeros minus poles inside a simple closed curve is the number
+of turns made by the argument of $f(z)$ as $z$ goes once around the curve.
+This can be read off a plot of $f\circ\gamma$, which is how the \emph{Nyquist
+criterion} of control theory locates the zeros of a transfer function.
+\end{remark}
+
+% =====================================================================
+\section{Rouché's theorem}
+\label{argument-principle:sec:rouche}
+% =====================================================================
+
+In the rest of this chapter, \emph{$\Gamma$ bounds $D$} means: $\Gamma$ is a cycle
+homologous to zero in the open set considered, with $\wind\Gamma z\in\{0,1\}$
+for all $z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. The main example is
+a circle $C(c;r)$ with $\cball cr$ inside the open set, bounding the disc
+$\ball cr$. For holomorphic $f$, $N_D(f)$ denotes the number of zeros of $f$ in
+$D$ counted with order; it equals $\frac1{2\pi i}\int_\Gamma f'/f$ if $f$ has no zero on
+$\Gamma^*$.
+
+\begin{theorem}[Rouché]
+\label{argument-principle:thm:rouche}
+Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ bound $D$ in $U$. If
+\[
+  \abs{f(z)-g(z)}<\abs{f(z)}\qquad\text{for all }z\in\Gamma^*,
+\]
+then $f$ and $g$ have no zero on $\Gamma^*$ and the same number of zeros in $D$:
+$N_D(f)=N_D(g)$.
+\end{theorem}
+
+\begin{proof}
+On $\Gamma^*$, $\abs f>0$, and $g\ne0$ since $g=0$ would give $\abs f<\abs f$. So $f$ and $g$
+are not identically zero, and their zeros are isolated. The set $V$ of points
+of $U$ where neither vanishes is open, contains $\Gamma^*$, and $h=g/f$ is
+holomorphic on $V$. On $\Gamma^*$, $\abs{1-h}<1$, and by continuity this holds on an
+open set $W\subseteq V$ containing $\Gamma^*$. On $W$, $h$ takes values in the disc
+$\ball11$, where the principal logarithm $\Log$ is holomorphic, so $\Log\circ h$ is a
+primitive of $h'/h$ on $W$, and $\int_\Gamma h'/h=0$ (\cref{contour-integrals:thm:ftc}).
+Since $\frac{h'}h=\frac{g'}g-\frac{f'}f$,
+the argument principle gives $N_D(g)-N_D(f)=0$.
+\end{proof}
+
+The inequality is often used as $\abs{f-g}<\abs f$ with $g=f+(\text{small})$: a
+dominant term $f$ whose zeros are known controls the zeros of $g$.
+
+\begin{example}[Locating zeros]
+\label{argument-principle:ex:locating}
+(a) $p(z)=z^5+3z+1$. On $\abs z=1$, $\abs{p(z)-3z}=\abs{z^5+1}\le2<3=\abs{3z}$, so $p$ has
+exactly one zero in the unit disc. On $\abs z=2$, $\abs{p(z)-z^5}\le7<32$, so all five
+zeros lie in $\ball02$. So four zeros lie in the annulus $1<\abs z<2$ (none on
+$\abs z=1$, since $\abs{p}\ge3-2>0$ there).
+
+(b) The fundamental theorem of algebra again: for $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
+and $r>\max(1,\sum\abs{a_k})$, on $\abs z=r$ we have
+$\abs{p(z)-z^n}\le\sum\abs{a_k}r^{n-1}<r^n$; so $p$ has $n$ zeros in $\ball0r$, like $z^n$.
+\end{example}
+
+\begin{mlthread}[Counting eigenvalues with contour integrals]
+If $A$ is an $n\times n$ matrix with characteristic polynomial $p(z)=\det(zI-A)$,
+then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$ (diagonalise, or use Jacobi's
+formula for the derivative of a determinant). So
+\[
+  \frac1{2\pi i}\int_\Gamma\operatorname{tr}\bigl((zI-A)^{-1}\bigr)\dd z
+\]
+counts the eigenvalues of $A$ inside $\Gamma$. A linear recurrence
+$x_t=Ax_{t-1}$, the linear part of an RNN, or the discretised state matrix of
+a state-space sequence model is stable when all eigenvalues lie in the unit
+disc, and this integral over the unit circle tests it. In numerical linear
+algebra, contour-integral eigensolvers (FEAST, Sakurai--Sugiura) apply the
+same idea with $\frac1{2\pi i}\int_\Gamma(zI-A)^{-1}\dd z$, the spectral projector onto the
+eigenvalues inside $\Gamma$, approximated by a quadrature rule on a circle;
+\cref{argument-principle:exr:ar} gives a Rouché criterion for the stationarity of
+autoregressive models.
+\end{mlthread}
+
+% =====================================================================
+\section{Local behaviour and the open mapping theorem}
+\label{argument-principle:sec:local}
+% =====================================================================
+
+\begin{theorem}[Local mapping theorem]
+\label{argument-principle:thm:local}
+Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and let $m$ be
+the order of the zero of $f-w_0$ at $z_0$. There are $\rho,\delta>0$ such that
+for every $w\in\ball{w_0}\delta\setminus\{w_0\}$, the equation $f(z)=w$ has exactly $m$
+solutions in $\ball{z_0}\rho$, all simple.
+\end{theorem}
+
+\begin{proof}
+The zeros of $f-w_0$ and of $f'$ are isolated ($f'\not\equiv0$ near $z_0$, since
+$f$ is non-constant). Choose $\rho>0$ such that $f$ is holomorphic on a
+neighbourhood of $\cball{z_0}\rho$, $f(z)\ne w_0$ for $0<\abs{z-z_0}\le\rho$, and
+$f'(z)\ne0$ for $0<\abs{z-z_0}\le\rho$. Let $\delta=\min_{\abs{z-z_0}=\rho}\abs{f(z)-w_0}>0$. For
+$\abs{w-w_0}<\delta$, on $C(z_0;\rho)$,
+$\abs{(f-w)-(f-w_0)}=\abs{w-w_0}<\abs{f-w_0}$, so by Rouché $f-w$ has $m$ zeros in
+$\ball{z_0}\rho$, counted with order. If $w\ne w_0$, $z_0$ is not one of them, and
+at the others $f'\ne0$, so each is simple.
+\end{proof}
+
+So, near a point where $f'(z_0)\ne0$ ($m=1$), $f$ is one-to-one; near a point
+where $f'$ has a zero of order $m-1$, $f$ behaves like $z\mapsto z^m$. Angles at
+such a point are multiplied by $m$, and $f$ is not conformal there, which
+complements \cref{differentiability:thm:conformal}.
+
+\begin{theorem}[Open mapping theorem]
+\label{argument-principle:thm:open}
+A non-constant holomorphic function on a domain is an open map: it sends
+open sets to open sets.
+\end{theorem}
+
+\begin{proof}
+Let $f\in\Hol(U)$ be non-constant on the domain $U$, $V\subseteq U$ open and
+$w_0=f(z_0)$ with $z_0\in V$. By the identity theorem
+(\cref{cauchy-formula:thm:identity}), $f$ is not constant on any disc around $z_0$.
+With $\rho,\delta$ from \cref{argument-principle:thm:local}, shrinking $\rho$ so that
+$\ball{z_0}\rho\subseteq V$ (the proof works for every smaller $\rho$, with a
+smaller $\delta$), every $w\in\ball{w_0}\delta$ is a value of $f$ on $V$. So
+$\ball{w_0}\delta\subseteq f(V)$.
+\end{proof}
+
+The maximum modulus principle (\cref{cauchy-formula:thm:maximum}) is an
+immediate consequence: if $\abs f$ had a local maximum at $z_0$, the image of a
+small disc would be an open set containing $f(z_0)$ and contained in
+$\cball0{\abs{f(z_0)}}$, which is impossible
+(\cref{argument-principle:exr:open-max}).
+
+\begin{theorem}[Inverse functions]
+\label{argument-principle:thm:inverse}
+Let $f$ be holomorphic and injective on an open set $U$. Then $f'(z)\ne0$ for
+all $z\in U$, $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is holomorphic with
+$(f^{-1})'(w)=1/f'(f^{-1}(w))$. Moreover, if $\cball{z_0}\rho\subseteq U$, then for
+$w\in f(\ball{z_0}\rho)$,
+\[
+  f^{-1}(w)=\frac1{2\pi i}\int_{C(z_0;\rho)}\frac{zf'(z)}{f(z)-w}\dd z.
+\]
+\end{theorem}
+
+\begin{proof}
+$f$ is non-constant on each component of $U$. If $f'(z_0)=0$, the zero of
+$f-f(z_0)$ at $z_0$ has order $m\ge2$, and by \cref{argument-principle:thm:local}
+values near $f(z_0)$ are taken $m$ times near $z_0$, contradicting
+injectivity. $f(U)$ is open by \cref{argument-principle:thm:open} (applied on each
+component), and so is $f(V)$ for every open $V\subseteq U$, which says that
+$f^{-1}$ is continuous. Then \cref{differentiability:prop:inverse} gives the
+holomorphy of $f^{-1}$ and the formula for its derivative. For the integral,
+apply \cref{argument-principle:thm:argument} with $g(z)=z$ and the function $f-w$ on a
+disc slightly larger than $\cball{z_0}\rho$ in $U$: $f-w$ has exactly one zero,
+simple, at $f^{-1}(w)$ inside $C(z_0;\rho)$, and none on the circle (since $f$ is
+injective and $w=f(z)$ with $\abs{z-z_0}<\rho$).
+\end{proof}
+
+% =====================================================================
+\section{Hurwitz's theorem}
+\label{argument-principle:sec:hurwitz}
+% =====================================================================
+
+\begin{theorem}[Hurwitz]
+\label{argument-principle:thm:hurwitz}
+Let $U$ be a domain and $f_n\in\Hol(U)$ converge to $f$ uniformly on compact
+subsets of $U$. If $f$ is not identically zero and $\cball c r\subseteq U$ with
+$f\ne0$ on $C(c;r)$, then for large $n$, $f_n$ and $f$ have the same number of
+zeros in $\ball cr$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+  \item if every $f_n$ has no zero in $U$, then $f$ has no zero in $U$ or is
+        identically zero;
+  \item if every $f_n$ is injective on $U$, then $f$ is injective or constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$f$ is holomorphic (\cref{cauchy-formula:thm:weierstrass}). Let
+$\eps=\min_{C(c;r)}\abs f>0$. For large $n$, $\abs{f_n-f}<\eps\le\abs f$ on $C(c;r)$, and
+Rouché applies.
+
+(i) If $f\not\equiv0$ and $f(c)=0$, choose $r$ with $f\ne0$ on $\cball cr\setminus\{c\}$ and
+$\cball cr\subseteq U$; then $f_n$ has a zero in $\ball cr$ for large $n$, a
+contradiction.
+
+(ii) Suppose $f$ is non-constant and $f(a)=f(b)=w$ with $a\ne b$. The functions
+$f_n-f_n(b)$ have no zero in the domain $U\setminus\{b\}$
+(\cref{argument-principle:lem:discrete}; by injectivity), and
+converge to $f-w$ uniformly on its compact subsets (since $f_n(b)\to f(b)$).
+By (i), $f-w$, which is not identically zero, has no zero in $U\setminus\{b\}$.
+But $f(a)=w$, a contradiction.
+\end{proof}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} The argument principle for zeros in a disc is
+Exercise~4.46; Rouch\'e's theorem and the open mapping theorem are not in the
+text. The maximum modulus theorem is Section~4.6.
+
+\textbf{Stewart \& Tall.} Section~12.5 (counting zeros and poles, Rouch\'e,
+the fundamental theorem of algebra again); local maxima and minima in
+Sections~10.7--10.8, and the local behaviour at critical points in
+Section~13.3.
+
+\textbf{Stein \& Shakarchi.} Chapter~3, Section~4: the argument principle,
+Rouch\'e's theorem, the open mapping theorem and the maximum modulus
+principle.
+
+\textbf{Needham.} Chapter~7: polynomials and the argument principle
+(Section~7.3), a topological argument principle (7.4), Rouch\'e's theorem and
+the fundamental theorem of algebra (7.5), with the ``dog-walking'' picture.
+
+\textbf{Eiderman.} Section~7.4 (the argument principle and Rouch\'e's
+theorem).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum\wind\Gamma a\ord_a(f)g(a)$; with $g=1$ it counts zeros
+        minus poles and equals the winding number of $f\circ\Gamma$ around $0$.
+  \item Rouch\'e: if $\abs{f-g}<\abs f$ on the boundary, $f$ and $g$ have the same
+        number of zeros inside.
+  \item Near a zero of order $m$ of $f-w_0$, $f$ takes nearby values exactly $m$
+        times; non-constant holomorphic maps are open; injective holomorphic
+        maps have non-vanishing derivative and holomorphic inverses.
+  \item Hurwitz: locally uniform limits of non-vanishing (injective)
+        holomorphic functions are non-vanishing (injective) or degenerate.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Counting zeros]
+\label{argument-principle:exr:count}
+How many zeros does $z^7-4z^3+z-1$ have in $\ball01$? In $\ball02$? How many
+zeros does $e^z-3z$ have in $\ball01$, and are they real?
+\end{exercise}
+
+\begin{exercise}[Fixed points]
+\label{argument-principle:exr:fixed}
+Let $f$ be holomorphic on a neighbourhood of $\cball01$ with $\abs{f(z)}<1$ for
+$\abs z=1$. Show that $f$ has exactly one fixed point in $\ball01$.
+\end{exercise}
+
+\begin{exercise}[Injective entire functions]
+\label{argument-principle:exr:injective}
+Show that an injective entire function is of the form $f(z)=az+b$ with $a\ne0$.
+\hint{look at the singularity of $f(1/z)$ at $0$, using the
+Casorati--Weierstrass and open mapping theorems.}
+\end{exercise}
+
+\begin{exercise}[Maximum principle and connectedness]
+\label{argument-principle:exr:open-max}
+(a) Deduce the maximum modulus principle from the open mapping theorem.
+(b) Show that if $f$ is holomorphic on a domain and $\Re f$ has a local maximum,
+then $f$ is constant.
+(c) Show that if $f$ is holomorphic on a domain and $f(U)$ lies on a line or
+a circle, then $f$ is constant.
+\end{exercise}
+
+\begin{exercise}[Stationary autoregressive models]
+\label{argument-principle:exr:ar}
+An autoregressive model $x_t=\phi_1x_{t-1}+\dots+\phi_nx_{t-n}+\eps_t$ is stationary
+when all the zeros of $p(z)=z^n-\phi_1z^{n-1}-\dots-\phi_n$ lie in $\ball01$. Show that
+this holds when $\sum_k\abs{\phi_k}<1$. Give an example with $n=2$ where
+$\sum\abs{\phi_k}>1$ and the model is still stationary, so the condition is not
+necessary.
+\end{exercise}
+
+\begin{exercise}[Partial sums of the exponential]
+\label{argument-principle:exr:partial-sums}
+Let $s_n(z)=\sum_{k=0}^n\frac{z^k}{k!}$. Show that for every $R>0$, $s_n$ has no zero in
+$\ball0R$ for $n$ large enough. Where are the $n$ zeros of $s_n$, then?
+\end{exercise}
+
+\begin{exercise}[Lagrange inversion]
+\label{argument-principle:exr:lagrange}
+Let $\varphi$ be holomorphic near $0$ with $\varphi(0)\ne0$, and $f(z)=z/\varphi(z)$. Show that $f$
+has a holomorphic inverse $z(w)$ near $0$ with $z(0)=0$, and that for $n\ge1$
+\[
+  [w^n]\,z(w)=\frac1n[z^{n-1}]\,\varphi(z)^n,
+\]
+where $[w^n]$ denotes the coefficient of $w^n$. Deduce that the solution of
+$z=we^z$ near $0$ is $z(w)=\sum_{n\ge1}\frac{n^{n-1}}{n!}w^n$.
+\hint{write the coefficient as $\frac1{2\pi i}\int z(w)w^{-n-1}\dd w$ and substitute $w=f(z)$.}
+\end{exercise}
+
+\begin{exercise}[Sums over zeros]
+\label{argument-principle:exr:sums}
+Let $p$ be a polynomial of degree $n$ with zeros $z_1,\dots,z_n$ (repeated
+according to order), all in $\ball0R$. Show that
+$\frac1{2\pi i}\int_{C(0;R)}z^k\frac{p'(z)}{p(z)}\dd z=\sum_jz_j^k$ for $k\ge0$. For
+$p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$, deduce $\sum_jz_j=-a_{n-1}$ by expanding
+$\frac{p'}p$ at $\infty$.
+\end{exercise}

@@ -70,7 +70,7 @@ A dash means that the textbook does not treat the topic.
 | | **Part III — Singularities and Residues** | | | | | | |
 | 7 | Laurent Series and Isolated Singularities | drafted | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
 | 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
-| 9 | The Argument Principle | planned | — | 12.5 | 3.4 | 7 | 7.4 |
+| 9 | The Argument Principle | drafted | — | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | | |
 | 10 | Harmonic Functions | planned | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |
 | 11 | Conformal Maps and the Riemann Mapping Theorem | planned | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
