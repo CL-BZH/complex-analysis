@@ -74,7 +74,7 @@ A dash means that the textbook does not treat the topic.
 | | **Part IV — Geometric Theory** | | | | | | |
 | 10 | Harmonic Functions | drafted | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |
 | 11 | Conformal Maps and the Riemann Mapping Theorem | drafted | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
-| 12 | Analytic Continuation and Riemann Surfaces | planned | 4.5 | 14 | 3.6 | 2 | 4.2, 6.6 |
+| 12 | Analytic Continuation and Riemann Surfaces | drafted | 4.5 | 14 | 3.6 | 2 | 4.2, 6.6 |
 | | **Part V — Further Topics** | | | | | | |
 | 13 | Entire and Meromorphic Functions | planned | — | 17.1 | 5, 6 | — | — |
 | 14 | Fourier and Laplace Transforms | planned | — | 6.11, 12.3 | 4 | — | 9 |
