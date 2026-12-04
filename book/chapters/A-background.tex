@@ -1,0 +1,145 @@
+% Appendix A: Results Used from the Other Books
+\chapter{Results Used from the Other Books}
+\label{ch:background}
+\chaptersubtitle{What this book takes from the other books of the series}
+
+\begin{chapterintro}
+This appendix lists, without proofs, the results from the other books of the
+series that are used in this one, with the chapters where they are proved:
+\emph{Topology} for metric spaces, compactness, connectedness and function
+spaces, \emph{Measure Theory} for the convergence theorems and Fubini's
+theorem, and \emph{Functional Analysis} for the few remarks that use it. It
+ends with the facts from real calculus that are assumed throughout. The
+statements are given in the form in which they are used, for subsets of
+$\C=\R^2$.
+\prerequisites{none.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Metric spaces and completeness}
+\label{background:sec:metric}
+% =====================================================================
+
+From \emph{Topology}, Chapters~1--9.
+\begin{itemize}
+  \item Open and closed sets, closure, interior, boundary, limits of
+        sequences and continuity in metric spaces; a map is continuous iff
+        preimages of open sets are open, iff it preserves limits of
+        sequences (Chapters~1--7).
+  \item $\R$ and $\R^n$, hence $\C$, are complete; a closed subset of a complete
+        space is complete (Chapter~9).
+  \item \emph{Cantor's intersection theorem.} A decreasing sequence of non-empty
+        closed sets in a complete metric space whose diameters tend to $0$ has
+        exactly one common point (Chapter~9). Used for the nested triangles in
+        Goursat's theorem.
+  \item The space of bounded continuous functions with the supremum norm is
+        complete (Chapter~9).
+\end{itemize}
+
+% =====================================================================
+\section{Compactness}
+\label{background:sec:compactness}
+% =====================================================================
+
+From \emph{Topology}, Chapters~8 and~11.
+\begin{itemize}
+  \item \emph{Heine--Borel.} A subset of $\R^n$ is compact iff it is closed and
+        bounded; compactness in metric spaces is equivalent to sequential
+        compactness, and to being complete and totally bounded.
+  \item Continuous images of compact sets are compact; a continuous real
+        function on a non-empty compact set attains its maximum and minimum.
+  \item A continuous map on a compact metric space is uniformly continuous.
+  \item \emph{Lebesgue number lemma.} For every open cover of a compact metric
+        space there is $r>0$ such that every ball of radius $r$ lies in one
+        member of the cover. Used in the proof of Cauchy's theorem for
+        homotopic paths.
+  \item The distance from a compact set to a disjoint closed set is positive.
+\end{itemize}
+
+% =====================================================================
+\section{Connectedness}
+\label{background:sec:connectedness}
+% =====================================================================
+
+From \emph{Topology}, Chapter~19.
+\begin{itemize}
+  \item The connected subsets of $\R$ are the intervals; continuous images of
+        connected spaces are connected; path-connected spaces are connected.
+  \item Open connected subsets of $\R^n$ are path-connected (reproved, with
+        polygonal paths, as \cref{complex-plane:thm:polygonal}).
+  \item The components of an open subset of $\R^n$ are open.
+\end{itemize}
+
+% =====================================================================
+\section{Function spaces}
+\label{background:sec:functions}
+% =====================================================================
+
+From \emph{Topology}, Chapter~22.
+\begin{itemize}
+  \item A uniform limit of continuous functions is continuous.
+  \item \emph{Arzelà--Ascoli.} A uniformly bounded, equicontinuous sequence of
+        functions on a compact metric space has a uniformly convergent
+        subsequence. Used for Montel's theorem
+        (\cref{conformal:thm:montel}).
+  \item \emph{Weierstrass approximation.} Every continuous function on a compact
+        interval is a uniform limit of polynomials (quoted in the pitfall after
+        \cref{cauchy-formula:thm:weierstrass}).
+\end{itemize}
+
+% =====================================================================
+\section{Integration}
+\label{background:sec:integration}
+% =====================================================================
+
+From \emph{Measure Theory}, Chapters~6--8. Used from \cref{ch:entire} on, and
+in a few solutions.
+\begin{itemize}
+  \item \emph{Monotone and dominated convergence} (Chapter~6). If $f_n\to f$
+        pointwise and $\abs{f_n}\le g$ with $g$ integrable, then $\int f_n\to\int f$.
+  \item \emph{Differentiation under the integral sign} (Chapter~6), for
+        integrands whose derivative in the parameter is dominated by an
+        integrable function.
+  \item \emph{Riemann and Lebesgue integrals} (Chapter~7). For continuous
+        functions on compact intervals, and for absolutely convergent improper
+        integrals, the two integrals agree.
+  \item \emph{Tonelli and Fubini} (Chapter~8). For non-negative measurable
+        functions on a product of $\sigma$-finite spaces the iterated integrals
+        agree; for integrable functions as well. Used for the Gamma function,
+        the zeta integral and the transforms of \cref{ch:transforms}, and, in
+        its elementary form for continuous functions on rectangles, in
+        \cref{entire:lem:integral}.
+\end{itemize}
+
+% =====================================================================
+\section{Functional analysis}
+\label{background:sec:functional}
+% =====================================================================
+
+From \emph{Functional Analysis}. Only remarks and solutions use these.
+\begin{itemize}
+  \item A map between finite-dimensional spaces whose partial derivatives
+        exist and are continuous is differentiable (Chapter~14).
+  \item \emph{Bochner's theorem} and random Fourier features (Chapter~9), in the
+        machine-learning threads of \cref{ch:cauchy-theorem,ch:residues}.
+  \item \emph{Spectral radius formula} $\rho(A)=\lim\norm{A^n}^{1/n}$ (Chapter~10), in the
+        solution of \cref{transforms:exr:ssm}.
+\end{itemize}
+
+% =====================================================================
+\section{Real calculus}
+\label{background:sec:calculus}
+% =====================================================================
+
+Assumed without reference:
+\begin{itemize}
+  \item the real functions $\exp$, $\ln$, $\cos$, $\sin$ and their basic properties
+        (redefined from power series in \cref{ch:power-series});
+  \item the Riemann integral of continuous functions on compact intervals, the
+        fundamental theorem of calculus, integration by parts and substitution;
+  \item the mean value theorem, partial derivatives, the chain rule in several
+        variables, and the symmetry of second partial derivatives of $C^2$
+        functions;
+  \item $\limsup$ of real sequences, and the comparison, ratio and root tests
+        for series.
+\end{itemize}

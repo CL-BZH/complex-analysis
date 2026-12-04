@@ -79,7 +79,7 @@ A dash means that the textbook does not treat the topic.
 | 13 | Entire and Meromorphic Functions | drafted | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
 | 14 | Fourier, Laplace and z-Transforms | drafted | — | 6.11, 12.3 | 4 | — | 9 |
 | | **Appendix** | | | | | | |
-| A | Results Used from the Other Books | planned | Real analysis background | — | — | — | Appendix |
+| A | Results Used from the Other Books | drafted | — | — | — | — | — |
 
 ## Layout
 
