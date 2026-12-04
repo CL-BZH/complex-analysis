@@ -1,0 +1,561 @@
+% Chapter 3: Power Series and the Elementary Functions
+\chapter{Power Series and the Elementary Functions}
+\label{ch:power-series}
+\chaptersubtitle{Polynomials of infinite degree}
+
+\begin{chapterintro}
+Power series are the simplest holomorphic functions that are not
+polynomials, and \cref{ch:cauchy-formula} will show that every holomorphic
+function is locally one of them. This chapter proves that a power series
+converges in a disc and is holomorphic there, with a derivative obtained by
+differentiating term by term. It then defines the exponential, the cosine
+and the sine by their series, derives their properties (including the
+definition of $\pi$ and the polar form promised in \cref{ch:complex-plane}),
+and constructs logarithms and complex powers. Unlike in real analysis, the
+logarithm cannot be defined on the whole punctured plane; it needs a
+\emph{branch}, and the resulting pitfalls are part of the subject.
+
+You will learn:
+\begin{itemize}
+  \item uniform convergence and the Weierstrass $M$-test for series of
+        functions;
+  \item the radius of convergence of a power series (Cauchy--Hadamard) and
+        term-by-term differentiation;
+  \item the exponential, cosine and sine; Euler's formula; $\pi$ and the
+        periodicity of $\exp$;
+  \item branches of the logarithm, the principal logarithm, and complex
+        powers.
+\end{itemize}
+\prerequisites{\cref{ch:complex-plane,ch:differentiability}; uniform
+convergence (\emph{Topology}, Chapter~22); $\limsup$ of real sequences.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Series of functions}
+\label{power-series:sec:uniform}
+% =====================================================================
+
+Let $S\subseteq\C$ and let $f_n$, $f$ be functions from $S$ to $\C$. The
+sequence $(f_n)$ \emph{converges uniformly} to $f$ on $S$ if
+$\sup_{z\in S}\abs{f_n(z)-f(z)}\to0$. A uniform limit of continuous
+functions is continuous (\emph{Topology}, Chapter~22). A series
+$\sum_nf_n$ converges uniformly if its partial sums do.
+
+\begin{theorem}[Weierstrass $M$-test]
+\label{power-series:thm:m-test}
+Let $f_n\colon S\to\C$ and $M_n\ge0$ with $\abs{f_n(z)}\le M_n$ for all
+$z\in S$ and $\sum_nM_n<\infty$. Then $\sum_nf_n$ converges absolutely and
+uniformly on $S$.
+\end{theorem}
+
+\begin{proof}
+For each $z$, $\sum_n\abs{f_n(z)}\le\sum_nM_n<\infty$, so the series
+converges absolutely to some $F(z)$. For the partial sums $s_N$,
+$\abs{F(z)-s_N(z)}=\abs{\sum_{n>N}f_n(z)}\le\sum_{n>N}M_n$, a bound
+independent of $z$ that tends to $0$.
+\end{proof}
+
+% =====================================================================
+\section{Power series and their radius of convergence}
+\label{power-series:sec:radius}
+% =====================================================================
+
+\begin{definition}[Power series, radius of convergence]
+\label{power-series:def:power-series}
+A \emph{power series} centred at $a\in\C$ is a series
+$\sum_{n=0}^\infty c_n(z-a)^n$ with coefficients $c_n\in\C$. Its
+\emph{radius of convergence} is
+\[
+  R=\frac1{\limsup_{n\to\infty}\abs{c_n}^{1/n}}\in[0,\infty],
+\]
+with the conventions $1/0=\infty$ and $1/\infty=0$.
+\end{definition}
+
+\begin{theorem}[Cauchy--Hadamard]
+\label{power-series:thm:radius}
+Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\abs{z-a}<R$, the series converges absolutely; for every
+        $r<R$ it converges uniformly on $\cball ar$.
+  \item If $\abs{z-a}>R$, the terms $c_n(z-a)^n$ are unbounded, so the
+        series diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $L=\limsup\abs{c_n}^{1/n}$, so $R=1/L$.
+
+(i) Let $r<R$ and choose $\rho$ with $r<\rho<R$ (so $L<1/\rho$). By the
+definition of $\limsup$, $\abs{c_n}^{1/n}<1/\rho$ for all $n\ge N$, that is,
+$\abs{c_n}<\rho^{-n}$. For $\abs{z-a}\le r$ and $n\ge N$,
+$\abs{c_n(z-a)^n}\le(r/\rho)^n$, and $\sum(r/\rho)^n<\infty$ since
+$r/\rho<1$. The $M$-test (applied to the terms with $n\ge N$; the finitely
+many others do not matter) gives absolute and uniform convergence on
+$\cball ar$. Every $z$ with $\abs{z-a}<R$ lies in such a disc.
+
+(ii) If $\abs{z-a}>R$, then $L>1/\abs{z-a}$, so
+$\abs{c_n}^{1/n}>1/\abs{z-a}$ for infinitely many $n$, and for these
+$\abs{c_n(z-a)^n}>1$. Since infinitely many terms have modulus $>1$, they
+do not tend to $0$, and the series diverges. (Choosing $\rho$ with
+$1/\abs{z-a}<\rho<L$ gives $\abs{c_n(z-a)^n}>(\rho\abs{z-a})^n$ for infinitely
+many $n$, which is unbounded.)
+\end{proof}
+
+The open disc $\ball aR$ is the \emph{disc of convergence}. On its boundary
+circle anything can happen (\cref{power-series:ex:boundary}). When the limit
+exists, the ratio test gives $R=\lim\abs{c_n/c_{n+1}}$
+(\cref{power-series:exr:ratio}).
+
+\begin{example}[Three radii]
+\label{power-series:ex:radii}
+(a) $\sum z^n$: $c_n=1$, $R=1$; inside the disc, $\sum_{n=0}^Nz^n=
+\frac{1-z^{N+1}}{1-z}\to\frac1{1-z}$. (b) $\sum\frac{z^n}{n!}$: by the ratio
+test $R=\lim(n+1)=\infty$. (c) $\sum n!\,z^n$: $R=\lim\frac1{n+1}=0$; the
+series converges only at $z=0$.
+\end{example}
+
+\begin{example}[Behaviour on the boundary circle]
+\label{power-series:ex:boundary}
+All three series below have $R=1$. $\sum z^n$ diverges at every point of
+the unit circle (its terms have modulus $1$). $\sum\frac{z^n}{n^2}$ converges
+absolutely at every point of the circle, since $\sum\frac1{n^2}<\infty$. And
+$\sum\frac{z^n}n$ diverges at $z=1$ (the harmonic series) but converges at
+every other point of the circle (\cref{power-series:exr:dirichlet}).
+\end{example}
+
+\begin{theorem}[Power series are holomorphic]
+\label{power-series:thm:holomorphic}
+Let $f(z)=\sum_{n\ge0}c_n(z-a)^n$ have radius of convergence $R>0$. Then the
+series $\sum_{n\ge1}nc_n(z-a)^{n-1}$ has the same radius $R$, $f$ is
+holomorphic on $\ball aR$, and
+\[
+  f'(z)=\sum_{n=1}^\infty nc_n(z-a)^{n-1}\qquad(\abs{z-a}<R).
+\]
+Consequently $f$ has complex derivatives of all orders on $\ball aR$,
+obtained by repeated term-by-term differentiation, and
+$c_n=\dfrac{f^{(n)}(a)}{n!}$.
+\end{theorem}
+
+\begin{proof}
+We may take $a=0$.
+
+\emph{Same radius.} $n^{1/n}\to1$ (since $\log n/n\to0$), so
+$\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$; the series
+$\sum nc_nz^{n-1}$ and $\sum nc_nz^n=z\sum nc_nz^{n-1}$ converge for the same
+$z\ne0$, so they have the same radius.
+
+\emph{Derivative.} Let $\abs z<r<R$ and $0<\abs h<r-\abs z$, so that
+$\abs{z+h}<r$. Let $g(z)=\sum nc_nz^{n-1}$. Then
+\[
+  \frac{f(z+h)-f(z)}h-g(z)=\sum_{n=1}^\infty c_n\Bigl(\frac{(z+h)^n-z^n}h
+  -nz^{n-1}\Bigr).
+\]
+By the identity $u^n-w^n=(u-w)\sum_{k=0}^{n-1}u^kw^{n-1-k}$ with $u=z+h$,
+$w=z$,
+\[
+  \frac{(z+h)^n-z^n}h-nz^{n-1}=\sum_{k=0}^{n-1}\bigl((z+h)^k-z^k\bigr)z^{n-1-k},
+\]
+and applying the identity again to each $(z+h)^k-z^k$, each term is at most
+$\abs h\,k\,r^{k-1}r^{n-1-k}$ in modulus. Summing over $k<n$,
+\[
+  \Bigl\lvert\frac{(z+h)^n-z^n}h-nz^{n-1}\Bigr\rvert\le\abs h\,r^{n-2}
+  \sum_{k=0}^{n-1}k=\abs h\frac{n(n-1)}2r^{n-2}.
+\]
+Hence
+$\bigl\lvert\frac{f(z+h)-f(z)}h-g(z)\bigr\rvert\le\abs h\sum_{n\ge2}
+\frac{n(n-1)}2\abs{c_n}r^{n-2}$. The last series converges: it is the
+series of second derivatives evaluated at $r$, which has radius $R>r$ by
+the first part applied twice. So the left side is $O(\abs h)$ and tends to
+$0$: $f'(z)=g(z)$.
+
+\emph{Higher derivatives.} Apply the result to $g$, and so on: $f^{(k)}(z)=
+\sum_{n\ge k}n(n-1)\cdots(n-k+1)c_nz^{n-k}$. At $z=0$ only the term $n=k$
+survives, and $f^{(k)}(0)=k!\,c_k$.
+\end{proof}
+
+\begin{corollary}[Uniqueness of coefficients]
+\label{power-series:cor:uniqueness}
+If $\sum c_n(z-a)^n=\sum d_n(z-a)^n$ for all $z$ in some disc $\ball ar$,
+$r>0$, then $c_n=d_n$ for all $n$.
+\end{corollary}
+
+\begin{proof}
+Both series define the same function $f$ on $\ball ar$, and by
+\cref{power-series:thm:holomorphic} $c_n=f^{(n)}(a)/n!=d_n$.
+\end{proof}
+
+% =====================================================================
+\section{The exponential function}
+\label{power-series:sec:exp}
+% =====================================================================
+
+\begin{definition}[Exponential]
+\label{power-series:def:exp}
+$\exp z=e^z=\displaystyle\sum_{n=0}^\infty\frac{z^n}{n!}$ for $z\in\C$.
+\end{definition}
+
+The series has infinite radius of convergence
+(\cref{power-series:ex:radii}), so $\exp$ is entire, and term-by-term
+differentiation gives $\exp'=\exp$. For real $x$ it is the real exponential
+(the real exponential is characterised by $y'=y$, $y(0)=1$, or by the same
+series).
+
+\begin{theorem}[Properties of the exponential]
+\label{power-series:thm:exp}
+For $z,w\in\C$ and $x,y\in\R$:
+\begin{enumerate}[label=(\roman*)]
+  \item $e^{z+w}=e^ze^w$; hence $e^z\ne0$ and $e^{-z}=1/e^z$;
+  \item $e^{\conj z}=\conj{e^z}$;
+  \item $\abs{e^{x+iy}}=e^x$, and $\abs{e^{iy}}=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Fix $c\in\C$ and let $g(z)=e^ze^{c-z}$. By the product and chain rules,
+$g'(z)=e^ze^{c-z}-e^ze^{c-z}=0$, so $g$ is constant on $\C$
+(\cref{differentiability:prop:zero-derivative}): $g(z)=g(0)=e^c$. With
+$c=z+w$, this is $e^ze^w=e^{z+w}$. Then $e^ze^{-z}=e^0=1$.
+(ii) The partial sums of the series at $\conj z$ are the conjugates of those
+at $z$ (the coefficients are real), and conjugation is continuous.
+(iii) $\abs{e^{iy}}^2=e^{iy}\conj{e^{iy}}=e^{iy}e^{-iy}=1$ by (i) and (ii); so
+$\abs{e^{x+iy}}=\abs{e^x}\abs{e^{iy}}=e^x$.
+\end{proof}
+
+% =====================================================================
+\section{Cosine, sine and the number \texorpdfstring{$\pi$}{pi}}
+\label{power-series:sec:trig}
+% =====================================================================
+
+\begin{definition}[Cosine and sine]
+\label{power-series:def:trig}
+For $z\in\C$,
+\[
+  \cos z=\frac{e^{iz}+e^{-iz}}2=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},
+  \qquad
+  \sin z=\frac{e^{iz}-e^{-iz}}{2i}=\sum_{k=0}^\infty
+  \frac{(-1)^kz^{2k+1}}{(2k+1)!}.
+\]
+\end{definition}
+
+The series follow from the exponential series: in
+$e^{iz}\pm e^{-iz}=\sum\frac{(i^n\pm(-i)^n)z^n}{n!}$ the odd (respectively
+even) terms cancel. Both functions are entire, $\cos'=-\sin$, $\sin'=\cos$,
+and directly from the definitions:
+\[
+  e^{iz}=\cos z+i\sin z\quad\text{(Euler's formula)},\qquad
+  \cos^2z+\sin^2z=1,
+\]
+the second because $(\cos z+i\sin z)(\cos z-i\sin z)=e^{iz}e^{-iz}=1$. The
+addition formulas follow from $e^{i(z+w)}=e^{iz}e^{iw}$
+(\cref{power-series:exr:addition}). For real $x$, $\cos x$ and $\sin x$ are
+real (real coefficients) and are the functions of real calculus; so
+$e^{ix}=\cos x+i\sin x$ is consistent with the notation of
+\cref{ch:complex-plane}, and for $z=x+iy$,
+\[
+  e^z=e^x(\cos y+i\sin y),
+\]
+which is the function of \cref{differentiability:ex:exp-cr}.
+
+We now define $\pi$ and prove the facts about $\cos$ and $\sin$ that
+\cref{ch:complex-plane} borrowed from real trigonometry.
+
+\begin{lemma}[A zero of the cosine]
+\label{power-series:lem:cos-zero}
+$\cos2<0$, and $\sin x>0$ for $0<x\le2$. Hence $\cos$ has a smallest
+positive zero, which lies in $(0,2)$.
+\end{lemma}
+
+\begin{proof}
+For real $x$ with $0<x\le2$, the series of $\cos x$ and $\sin x$ are
+alternating, and from the second term on their terms decrease in modulus:
+the ratio of consecutive terms is $\frac{x^2}{(2k+1)(2k+2)}\le\frac4{12}<1$
+for $\cos$ ($k\ge1$) and $\frac{x^2}{(2k+2)(2k+3)}\le\frac4{6}$ for $\sin$
+($k\ge0$). For such an alternating series the sum lies between any two
+consecutive partial sums. So
+\[
+  \cos2<1-\frac{2^2}2+\frac{2^4}{24}=1-2+\frac23=-\frac13<0,\qquad
+  \sin x>x-\frac{x^3}6=x\Bigl(1-\frac{x^2}6\Bigr)\ge x\cdot\frac13>0 .
+\]
+Since $\cos0=1>0$ and $\cos2<0$, the intermediate value theorem gives a
+zero in $(0,2)$. The set of zeros in $[0,2]$ is closed (continuity) and does
+not contain $0$, so it has a smallest element.
+\end{proof}
+
+\begin{definition}[$\pi$]
+\label{power-series:def:pi}
+$\pi$ is twice the smallest positive zero of $\cos$.
+\end{definition}
+
+\begin{theorem}[Periodicity of the exponential]
+\label{power-series:thm:periodic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $e^{i\pi/2}=i$, $e^{i\pi}=-1$, $e^{2\pi i}=1$, and $\exp$ has period
+        $2\pi i$: $e^{z+2\pi i}=e^z$.
+  \item $e^z=1$ iff $z\in2\pi i\Z$.
+  \item The map $t\mapsto e^{it}$ is a bijection of $(-\pi,\pi]$ onto the
+        unit circle $\{w:\abs w=1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $\cos\frac\pi2=0$ and $\sin^2\frac\pi2=1-0=1$; as $\frac\pi2\in(0,2)$,
+$\sin\frac\pi2>0$ by \cref{power-series:lem:cos-zero}, so $\sin\frac\pi2=1$
+and $e^{i\pi/2}=i$. Squaring and squaring again: $e^{i\pi}=i^2=-1$,
+$e^{2\pi i}=1$. Then $e^{z+2\pi i}=e^ze^{2\pi i}=e^z$.
+
+(ii) If $z=2\pi ik$, $e^z=(e^{2\pi i})^k=1$. Conversely let $e^{x+iy}=1$. By
+\cref{power-series:thm:exp}, $e^x=\abs{e^z}=1$, so $x=0$. Write
+$y=2\pi k+t$ with $k\in\Z$ and $0\le t<2\pi$; then $e^{it}=1$, and we show
+$t=0$. Suppose $0<t<2\pi$ and put $s=t/4\in(0,\frac\pi2)$, $a=\cos s$,
+$b=\sin s$. On $[0,\frac\pi2)$ the cosine has no zero and $\cos0=1$, so $a>0$;
+and $b>0$ by \cref{power-series:lem:cos-zero}. Now $(a+ib)^4=e^{it}=1$, and
+\[
+  (a+ib)^4=a^4-6a^2b^2+b^4+4iab(a^2-b^2).
+\]
+The imaginary part vanishes and $ab\ne0$, so $a^2=b^2$; with $a^2+b^2=1$,
+$a^2=b^2=\frac12$, and the real part is $\frac14-\frac64+\frac14=-1\ne1$. This
+contradiction shows $t=0$.
+
+(iii) Injectivity: if $e^{is}=e^{it}$ with $s,t\in(-\pi,\pi]$, then
+$e^{i(s-t)}=1$, so $s-t\in2\pi\Z$ by (ii), and $\abs{s-t}<2\pi$ forces $s=t$.
+Surjectivity: let $w=u+iv$ with $\abs w=1$, and suppose first $u,v\ge0$. On
+$[0,\frac\pi2]$, $\cos$ is continuous with $\cos0=1$ and
+$\cos\frac\pi2=0$, so there is $t$ with $\cos t=u$; then $\sin t\ge0$ (by the
+lemma, or $t=0$) and $\sin^2t=1-u^2=v^2$, so $\sin t=v$ and $e^{it}=w$. In
+the other quadrants, $w$ is $i$, $-1$ or $-i$ times a point of the first
+quadrant, and $e^{i\pi/2}=i$, $e^{i\pi}=-1$, $e^{-i\pi/2}=-i$ turn this into an
+$e^{it}$ with $t\in(-\pi,\pi]$ after subtracting $2\pi$ if needed.
+\end{proof}
+
+\begin{remark}[This is the familiar $\pi$]
+The circle $t\mapsto e^{it}$, $t\in[0,2\pi]$, has speed
+$\abs{\frac d{dt}e^{it}}=\abs{ie^{it}}=1$, so its length is $2\pi$
+(\cref{ch:contour-integrals} defines lengths of paths): the number defined
+above is the ratio of the circumference of a circle to its diameter. Part
+(iii) is the existence and uniqueness of the principal argument, used in
+\cref{ch:complex-plane}.
+\end{remark}
+
+\begin{pitfall}[Complex sine and cosine are unbounded]
+For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$.
+The inequalities $\abs{\cos z}\le1$, $\abs{\sin z}\le1$ hold only on the real
+axis. On the other hand, the zeros of $\sin$ and $\cos$ are all real
+(\cref{power-series:exr:trig-zeros}).
+\end{pitfall}
+
+\begin{mlthread}[Complex-step differentiation]
+Let $f$ be a real function given by a power series with real coefficients,
+$f(x+h)=\sum_nf^{(n)}(x)h^n/n!$. Evaluating at the complex point $x+ih$,
+\[
+  f(x+ih)=f(x)+ihf'(x)-\frac{h^2}2f''(x)-\frac{ih^3}6f'''(x)+\cdots,
+\]
+so that
+\[
+  \frac{\Im f(x+ih)}h=f'(x)-\frac{h^2}6f'''(x)+O(h^4).
+\]
+Unlike the finite difference $\frac{f(x+h)-f(x)}h$, this formula subtracts
+nothing, so it suffers no cancellation: $h$ can be taken as small as
+$10^{-20}$, and the derivative is obtained to machine precision. For
+$f(x)=e^x$ at $x=1$ with $h=10^{-20}$, $\Im e^{1+ih}/h=e\sin(h)/h$, which
+equals $e=2.718281828\ldots$ to all printed digits, while a forward
+difference in double precision with the best step ($h\approx10^{-8}$) gives
+only about $8$ correct digits. The method is used to verify gradients in
+scientific computing and in the implementation of automatic differentiation;
+it needs code that accepts complex inputs and keeps the computation
+holomorphic (no $\abs\cdot$, no comparisons).
+\end{mlthread}
+
+% =====================================================================
+\section{Logarithms and powers}
+\label{power-series:sec:log}
+% =====================================================================
+
+Since $\exp$ is not injective, it has no global inverse; but it is
+surjective onto $\C\setminus\{0\}$: if $w=\abs we^{i\theta}$, then
+$e^{\ln\abs w+i\theta}=w$. The solutions of $e^z=w$ are exactly
+$\ln\abs w+i(\theta+2\pi k)$, $k\in\Z$, by
+\cref{power-series:thm:periodic}.
+
+\begin{definition}[Branch of the logarithm]
+\label{power-series:def:branch}
+Let $U\subseteq\C\setminus\{0\}$ be open. A \emph{branch of the logarithm}
+on $U$ is a continuous function $L\colon U\to\C$ with $e^{L(z)}=z$ for all
+$z\in U$. The \emph{principal logarithm} is
+\[
+  \Log z=\ln\abs z+i\Arg z\qquad(z\in\C\setminus(-\infty,0]).
+\]
+\end{definition}
+
+\begin{theorem}[Branches of the logarithm]
+\label{power-series:thm:log}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\Log$ is a branch of the logarithm on $\C\setminus(-\infty,0]$; it
+        is holomorphic there, with $\Log'z=1/z$.
+  \item Every branch $L$ of the logarithm on an open set $U$ is holomorphic,
+        with $L'(z)=1/z$.
+  \item If $L_1,L_2$ are branches of the logarithm on a domain $U$, then
+        $L_1-L_2$ is a constant in $2\pi i\Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii) Let $b\in U$ and $a=L(b)$. The exponential is injective on the disc
+$\ball a\pi$: if $e^{z_1}=e^{z_2}$ there, $z_1-z_2\in2\pi i\Z$ and
+$\abs{z_1-z_2}<2\pi$, so $z_1=z_2$. By continuity of $L$ there is a disc
+$\ball b\delta\subseteq U$ with $L(\ball b\delta)\subseteq\ball a\pi$. On
+$W=\ball b\delta$, $L$ is injective (it has a left inverse, $\exp$), and it
+is the inverse of the restriction of $\exp$ to the set $L(W)$, which is
+open: $L(W)=\exp^{-1}(W)\cap\ball a\pi$, because a point $z\in\ball a\pi$
+with $e^z\in W$ equals $L(e^z)$ (both lie in $\ball a\pi$ and have the same
+exponential). So \cref{differentiability:prop:inverse}, applied to the
+bijection $\exp\colon L(W)\to W$ with continuous inverse $L$, gives
+$L'(z)=1/\exp'(L(z))=1/e^{L(z)}=1/z$ on $W$.
+
+(i) $\Log$ is continuous because $\ln\abs z$ and $\Arg$ are
+(\cref{complex-plane:exr:arg}), and
+$e^{\Log z}=\abs ze^{i\Arg z}=z$. Apply (ii).
+
+(iii) $e^{L_1(z)-L_2(z)}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by
+\cref{power-series:thm:periodic}. The function
+$k(z)=(L_1(z)-L_2(z))/(2\pi i)$ is continuous with integer values, hence
+locally constant (near $z$, $\abs{k(w)-k(z)}<1$ forces $k(w)=k(z)$), hence
+constant on the domain $U$ (\cref{complex-plane:prop:locally-constant}).
+\end{proof}
+
+\begin{pitfall}[The logarithm does not turn products into sums]
+$\Log(zw)=\Log z+\Log w$ fails in general: for $z=w=e^{3i\pi/4}$,
+$\Log z+\Log w=\frac{3i\pi}2$, but $zw=e^{3i\pi/2}=-i$ and
+$\Log(-i)=-\frac{i\pi}2$. The two sides always differ by an element of
+$2\pi i\Z$, and they agree when $\Arg z+\Arg w\in(-\pi,\pi)$, for instance
+when $\Re z,\Re w>0$. There is no branch of the logarithm on
+$\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
+\end{pitfall}
+
+\begin{definition}[Complex powers]
+\label{power-series:def:powers}
+For $\alpha\in\C$ and $z\in\C\setminus(-\infty,0]$, the \emph{principal
+power} is $z^\alpha=e^{\alpha\Log z}$. For a fixed $a\ne0$, the
+\emph{exponential to base $a$} is $a^z=e^{z\Log a}$ (any branch value of
+$\log a$ may be used instead of $\Log a$; the choice must be stated).
+\end{definition}
+
+The principal power is holomorphic on $\C\setminus(-\infty,0]$ with
+$\frac d{dz}z^\alpha=\alpha z^{\alpha-1}$ (\cref{power-series:exr:powers}).
+For integer $\alpha=n$ it agrees with $z^n$, since $e^{n\Log z}=(e^{\Log z})^n$.
+For $\alpha=\frac1n$ it is a holomorphic $n$-th root:
+$(z^{1/n})^n=e^{\Log z}=z$.
+
+\begin{example}[$i^i$]
+\label{power-series:ex:ii}
+With the principal branch, $i^i=e^{i\Log i}=e^{i\cdot i\pi/2}=e^{-\pi/2}
+\approx0.2079$, a real number. With the other values $\log i=i(\frac\pi2+2\pi
+k)$ one obtains $e^{-\pi/2-2\pi k}$, $k\in\Z$: infinitely many real
+numbers. This is why a complex power is only defined once a branch is
+chosen.
+\end{example}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} The exponential, the principal argument and the
+principal logarithm in Section~1.4 (Definitions~1.1--1.3,
+Proposition~1.3); they define $e^z$ as $e^x(\cos y+i\sin y)$ from real
+trigonometry instead of by its series. Series and power series in
+Sections~4.1--4.3 (Theorem~4.1 on the radius of convergence, term-by-term
+differentiation in Theorem~4.3), and the holomorphy of $\Log$ in
+Example~2.9.
+
+\textbf{Stewart \& Tall.} Their Chapter~3 (sequences, series, power series,
+products of series), Section~4.5 (differentiating power series), Chapter~5
+(the exponential, with an analytic definition of $\pi$ in Section~5.4) and
+Sections~7.1--7.3 (angles, the argument, the logarithm).
+
+\textbf{Stein \& Shakarchi.} Chapter~1, Section~2.3 (power series), and
+Chapter~3, Section~6 (the complex logarithm).
+
+\textbf{Needham.} Chapter~2 (complex functions as transformations: powers,
+exponential, logarithm, multifunctions).
+
+\textbf{Eiderman.} Sections~4.2--4.4 (power, exponential, logarithmic and
+trigonometric functions as mappings) and~6.1--6.4 (series and power
+series).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A power series $\sum c_n(z-a)^n$ converges absolutely in the disc of
+        radius $R=1/\limsup\abs{c_n}^{1/n}$, uniformly on smaller closed
+        discs, and diverges outside the closed disc.
+  \item Inside its disc of convergence it is holomorphic, can be
+        differentiated term by term, and $c_n=f^{(n)}(a)/n!$.
+  \item $\exp$, $\cos$, $\sin$ are entire; $e^{z+w}=e^ze^w$,
+        $e^{iz}=\cos z+i\sin z$; $\pi$ is twice the first positive zero of
+        $\cos$, and $e^z=1$ iff $z\in2\pi i\Z$.
+  \item A branch of the logarithm is a continuous inverse of $\exp$; it is
+        automatically holomorphic with derivative $1/z$, and two branches
+        on a domain differ by a constant in $2\pi i\Z$. Complex powers
+        depend on the branch.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Radii of convergence]
+\label{power-series:exr:radii}
+Find the radius of convergence of $\sum n^3z^n$, $\sum\frac{z^n}{n^n}$,
+$\sum(2^n+3^n)z^n$, $\sum z^{n!}$ and $\sum\frac{(n!)^2}{(2n)!}z^n$.
+\end{exercise}
+
+\begin{exercise}[The ratio test]
+\label{power-series:exr:ratio}
+Show that if $c_n\ne0$ for large $n$ and $\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$,
+then the radius of convergence of $\sum c_nz^n$ is $\ell$.
+\hint{show that $\liminf\abs{c_{n+1}/c_n}\le\liminf\abs{c_n}^{1/n}
+\le\limsup\abs{c_n}^{1/n}\le\limsup\abs{c_{n+1}/c_n}$.}
+\end{exercise}
+
+\begin{exercise}[Summation by parts]
+\label{power-series:exr:dirichlet}
+Show that $\sum_{n\ge1}\frac{z^n}n$ converges for every $z$ with $\abs z=1$,
+$z\ne1$.
+\hint{with $S_n=\sum_{k=1}^nz^k$, write $\sum_{n=1}^N\frac{z^n}n
+=\frac{S_N}N+\sum_{n=1}^{N-1}S_n\bigl(\frac1n-\frac1{n+1}\bigr)$ and bound
+$\abs{S_n}$.}
+\end{exercise}
+
+\begin{exercise}[Addition formulas]
+\label{power-series:exr:addition}
+Prove $\cos(z+w)=\cos z\cos w-\sin z\sin w$ and
+$\sin(z+w)=\sin z\cos w+\cos z\sin w$ for complex $z,w$. Deduce
+$\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$.
+\end{exercise}
+
+\begin{exercise}[Zeros of sine and cosine]
+\label{power-series:exr:trig-zeros}
+Show that $\sin z=0$ iff $z\in\pi\Z$, and $\cos z=0$ iff
+$z\in\frac\pi2+\pi\Z$. Solve $\cos z=2$ and $e^z=-1-i$.
+\end{exercise}
+
+\begin{exercise}[Complex powers]
+\label{power-series:exr:powers}
+Show that $z\mapsto z^\alpha$ is holomorphic on $\C\setminus(-\infty,0]$ with
+derivative $\alpha z^{\alpha-1}$. Find all values of $(-1)^{1/3}$ and of
+$2^i$ (all branches), and give $z,w$ with $(zw)^{1/2}\ne z^{1/2}w^{1/2}$
+(principal branches).
+\end{exercise}
+
+\begin{exercise}[Cauchy product]
+\label{power-series:exr:cauchy-product}
+Let $\sum a_n$ and $\sum b_n$ be absolutely convergent with sums $A$, $B$,
+and $c_n=\sum_{k=0}^na_kb_{n-k}$. Show that $\sum c_n$ converges absolutely to
+$AB$. Deduce again that $e^{z+w}=e^ze^w$, and that the product of two power
+series is a power series whose radius is at least the smaller of their
+radii.
+\end{exercise}
+
+\begin{exercise}[A logarithm on a disc]
+\label{power-series:exr:log-series}
+Show that $\Log(1+z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ for $\abs z<1$.
+\hint{both sides vanish at $0$ and have the same derivative.}
+\end{exercise}
