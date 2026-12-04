@@ -42,14 +42,18 @@ their results instead of proving them again:
 - [*Functional analysis*](https://github.com/CL-BZH/functional-analysis),
   for a few remarks.
 
-**Status: in progress.** The status column below says, for each chapter,
-whether it is *planned*, *drafted* (written, not yet checked) or
-*reviewed* (checked by the author).
+**Status: drafted.** All chapters of the book, the solutions and both
+reading guides are written; none is yet reviewed. The status column below
+says, for each chapter, whether it is *planned*, *drafted* (written, not
+yet checked) or *reviewed* (checked by the author). The guides are listed
+in [`guides/README.md`](guides/README.md).
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Complex_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Complex_Analysis_Solutions.pdf)
+- [reading guide to Sasane & Sasane](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Guide_Sasane_Sasane.pdf)
+- [reading guide to Stewart & Tall](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Guide_Stewart_Tall.pdf)
 
 ## Contents and concordance
 
