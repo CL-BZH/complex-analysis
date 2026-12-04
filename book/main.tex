@@ -1,0 +1,27 @@
+% =====================================================================
+%  Complex Analysis -- main file
+%  Build:  latexmk -pdf main.tex      (or: make)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\input{../tex/packages}
+\input{../tex/style}
+
+% Build only some chapters:  make chapter CH=chapters/01-complex-plane
+\InputIfFileExists{includeonly.tex}{}{}
+
+\title{\Huge\bfseries Complex Analysis\\[0.4em]
+  \Large Holomorphic Functions, Contour Integrals and Transforms\\[0.3em]
+  \large a companion to Sasane \& Sasane and Stewart \& Tall}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\input{frontmatter/preface}
+\tableofcontents
+
+\mainmatter
+\input{chapters}
+
+\end{document}

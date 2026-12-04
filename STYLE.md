@@ -1,0 +1,122 @@
+# Style guide
+
+Conventions shared by the book and its solutions volume. All environments
+and macros are defined in `tex/style.tex`; the visual language is the one
+of the companion books of the series (*Topology*, *Measure Theory*,
+*Functional Analysis*). Documents use only the environments
+listed here.
+
+## Structure of a chapter of the book
+
+```latex
+\chapter{Title}
+\label{ch:slug}
+\chaptersubtitle{One-line subtitle}
+
+\begin{chapterintro}
+  One paragraph of motivation, then "You will learn" + itemize.
+  \prerequisites{...}
+\end{chapterintro}
+
+\section{...}   % motivation, definitions, results with proofs, examples
+
+\begin{sources} matching sections of the textbooks \end{sources}
+\begin{chaptersummary} itemize of the key results \end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+\begin{exercise} ... \hint{...} \end{exercise}
+```
+
+Labels are prefixed with the chapter slug: `slug:sec:...`, `slug:def:...`,
+`slug:thm:...`, `slug:ex:...`, `slug:fig:...`, `slug:exr:N`. Cross
+references use `\cref`.
+
+Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced by
+`\solution{slug:exr:name}`; the solutions volume reads the numbers from
+`book/main.aux` (package `xr-hyper`, prefix `book-`).
+
+## The textbooks
+
+| Short name | Book |
+|---|---|
+| Sasane & Sasane | S. Maad Sasane and A. Sasane, *A Friendly Approach to Complex Analysis*, 2nd edition, World Scientific, 2024 |
+| Stewart & Tall | I. Stewart and D. Tall, *Complex Analysis*, 2nd edition, Cambridge University Press, 2018 |
+| Stein & Shakarchi | E. M. Stein and R. Shakarchi, *Complex Analysis* (Princeton Lectures in Analysis II), Princeton University Press, 2003 |
+| Needham | T. Needham, *Visual Complex Analysis*, 25th anniversary edition, Oxford University Press, 2023 |
+| Eiderman | V. Eiderman, *An Introduction to Complex Analysis and the Laplace Transform*, CRC Press, 2022 |
+
+The `sources` box at the end of a chapter gives section numbers for Sasane
+& Sasane and Stewart & Tall, and chapter (or section) numbers for the
+others. Krantz, *A Guide to Complex Variables* (MAA), and Murphy, *Complex
+Analysis: A Self-Study Guide*, were used as cross-checks only.
+
+## Cross-references to the other books of the series
+
+Results of *Topology* and *Measure Theory* are cited by name and chapter,
+in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
+
+## Environments
+
+| Environment | Use | Look |
+|---|---|---|
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `definition` | definitions | green left bar |
+| `example` | worked examples with numbers | orange left bar |
+| `remark` | side comments | unboxed |
+| `intuition` | what a definition or result says, in words | blue box "In words" |
+| `keyidea` | the one thing to remember from a section | purple box |
+| `pitfall` | common mistakes; misprints in a textbook | red box |
+| `mlthread` | where the mathematics shows up in machine learning | teal box |
+| `sources` | matching sections of the textbooks | brown box |
+| `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
+| `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Notation
+
+| Symbol | Macro | Meaning |
+|---|---|---|
+| $\operatorname{Re} z$, $\operatorname{Im} z$, $\bar z$ | `\Re`, `\Im`, `\conj` | real and imaginary parts, conjugate |
+| $\mathbb D$, $\mathbb H$, $\widehat{\mathbb C}$ | `\D`, `\Hp`, `\Chat` | unit disc, upper half-plane, Riemann sphere |
+| $B(a; r)$, $B[a; r]$ | `\ball{a}{r}`, `\cball{a}{r}` | open and closed discs |
+| $\mathcal O(U)$ | `\Hol(U)` | holomorphic functions on an open set $U$ |
+| $\operatorname{Log}$, $\operatorname{Arg}$ | `\Log`, `\Arg` | principal branches |
+| $\operatorname{Res}(f, a)$ | `\Res` | residue |
+| $n(\gamma; a)$ | `\wind{\gamma}{a}` | winding number |
+| $\mathcal F$, $\mathcal L$ | `\Four`, `\Lap` | Fourier and Laplace transforms |
+
+Where the textbooks use other symbols, the chapter that introduces a notion
+gives the translation once.
+
+## Writing
+
+- Explain before formalizing: motivation, then definition, then result
+  and proof, then a worked example with numbers.
+- Clarity before elegance, in the book and its solutions: every step of a
+  proof or computation is written out, including the ones a specialist
+  would skip; a reader should never have to guess a detail. When a short,
+  elegant argument and a longer, explicit one are both available, use the
+  explicit one (the short one may follow, as a remark). Rigour is never
+  traded for brevity or for readability: the explicit argument is a
+  complete proof.
+- A definition only defines. When a definition relies on a fact (the
+  defined object is a topology, a quantity does not depend on a choice, a
+  supremum is finite), the fact gets its own statement and proof, before
+  the definition or right after it, and the definition refers to it.
+- Every result that is stated is proved; a result that is only quoted is
+  attributed.
+- After a definition or a proof, say in words what it means.
+- Computations are written first as an expression, then with the numbers;
+  solutions restate the values they use.
+- Each figure and caption stands on its own: what is needed is redrawn,
+  and the caption says which earlier figure or example it relates to.
+- Data of figures that are read quantitatively are computed by a script in
+  `tools/`, not sketched by hand.
+- Results used by the other books of the series keep stable labels, so
+  that those books can cite them instead of proving them again.
+- Prose over bullet lists; lists only for genuinely parallel items.
+- In a titled list, the first item starts on the line after the title.
+- Nothing is copied from the textbooks: statements, proofs and exercises
+  are written in our own words, exercises are referred to by number, and a
+  textbook is cited where it is followed.
+- LaTeX sources are wrapped at 80 columns.

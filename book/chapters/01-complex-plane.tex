@@ -1,0 +1,621 @@
+% Chapter 1: The Complex Plane
+\chapter{The Complex Plane}
+\label{ch:complex-plane}
+\chaptersubtitle{Numbers that are also points}
+
+\begin{chapterintro}
+A complex number is a point of the plane that can be multiplied by another
+point. Addition is the addition of vectors of $\R^2$; multiplication is new,
+and it has a simple geometric meaning: lengths multiply and angles add. This
+chapter sets up the field $\C$, its geometry, and the topology that the rest
+of the book uses: open sets, discs, connectedness and compactness are those
+of $\R^2$, which \emph{Topology} has studied in detail. It ends by adding a
+single point at infinity, which turns the plane into a sphere and makes
+statements about the behaviour of functions ``at infinity'' precise.
+
+You will learn:
+\begin{itemize}
+  \item the construction of $\C$ and its arithmetic: real and imaginary
+        parts, conjugate, modulus, the triangle inequality;
+  \item the polar form, the argument, and the geometric meaning of
+        multiplication; $n$-th roots and roots of unity;
+  \item the topology of $\C$: discs, open and closed sets, limits,
+        continuity, domains and polygonal paths, compactness;
+  \item the Riemann sphere and the chordal metric.
+\end{itemize}
+\prerequisites{the real numbers and the functions $\cos$, $\sin$, $\exp$
+of real calculus; metric spaces (\emph{Topology}, Chapters~1--11) and
+connectedness (\emph{Topology}, Chapter~19).}
+\end{chapterintro}
+
+% =====================================================================
+\section{The field of complex numbers}
+\label{complex-plane:sec:field}
+% =====================================================================
+
+The equation $x^2+1=0$ has no real solution, because squares of real
+numbers are non-negative. Complex numbers are obtained by adjoining a
+solution. Rather than postulating a mysterious ``$\sqrt{-1}$'', we build
+the new numbers from pairs of real numbers.
+
+\begin{definition}[Complex numbers]
+\label{complex-plane:def:complex}
+The set of \emph{complex numbers} is $\C=\R^2$ with the operations
+\[
+  (a,b)+(c,d)=(a+c,\ b+d),\qquad (a,b)\cdot(c,d)=(ac-bd,\ ad+bc).
+\]
+\end{definition}
+
+The definition of the product is chosen so that $(0,1)\cdot(0,1)=(-1,0)$:
+the point $(0,1)$ will be a square root of $-1$.
+
+\begin{theorem}[$\C$ is a field]
+\label{complex-plane:thm:field}
+With these operations $\C$ is a field: addition and multiplication are
+associative and commutative, multiplication distributes over addition,
+$(0,0)$ and $(1,0)$ are neutral for addition and multiplication, every
+$(a,b)$ has the additive inverse $(-a,-b)$, and every $(a,b)\ne(0,0)$ has
+the multiplicative inverse
+\[
+  (a,b)^{-1}=\Bigl(\frac a{a^2+b^2},\ \frac{-b}{a^2+b^2}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+The properties of addition are those of $\R^2$. Commutativity of the product
+is visible on the formula, which is symmetric under exchanging $(a,b)$ and
+$(c,d)$. For associativity, expand both sides:
+\begin{align*}
+  \bigl((a,b)(c,d)\bigr)(e,f)&=(ac-bd,\ ad+bc)(e,f)\\
+  &=(ace-bde-adf-bcf,\ acf-bdf+ade+bce),\\
+  (a,b)\bigl((c,d)(e,f)\bigr)&=(a,b)(ce-df,\ cf+de)\\
+  &=(ace-adf-bcf-bde,\ acf+ade+bce-bdf),
+\end{align*}
+and the two results agree term by term. Distributivity:
+$(a,b)\bigl((c,d)+(e,f)\bigr)=(a(c+e)-b(d+f),\ a(d+f)+b(c+e))$, which is
+$(ac-bd,ad+bc)+(ae-bf,af+be)$. Next $(1,0)(c,d)=(c,d)$. Finally, if
+$(a,b)\ne(0,0)$ then $a^2+b^2>0$ and
+\[
+  (a,b)\Bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\Bigr)
+  =\Bigl(\frac{a^2+b^2}{a^2+b^2},\ \frac{-ab+ba}{a^2+b^2}\Bigr)=(1,0).
+  \qedhere
+\]
+\end{proof}
+
+The map $a\mapsto(a,0)$ is injective and respects both operations:
+$(a,0)+(c,0)=(a+c,0)$ and $(a,0)(c,0)=(ac,0)$. We therefore identify the
+real number $a$ with $(a,0)$, so that $\R\subset\C$. We write
+$i=(0,1)$. Then $i^2=(0,1)(0,1)=(-1,0)=-1$, and every complex number
+can be written uniquely as
+\[
+  (a,b)=(a,0)+(b,0)(0,1)=a+bi=a+ib .
+\]
+From now on we compute with $a+ib$ as with polynomials in $i$, replacing
+$i^2$ by $-1$; the definition of the product says exactly that this is
+legitimate.
+
+\begin{definition}[Real and imaginary parts, conjugate, modulus]
+\label{complex-plane:def:parts}
+For $z=x+iy$ with $x,y\in\R$: the \emph{real part} is $\Re z=x$, the
+\emph{imaginary part} is $\Im z=y$, the \emph{conjugate} is
+$\conj z=x-iy$, and the \emph{modulus} (or absolute value) is
+$\abs z=\sqrt{x^2+y^2}$.
+\end{definition}
+
+Geometrically, $\conj z$ is the reflection of $z$ in the real axis, and
+$\abs z$ is the Euclidean length of the vector $(x,y)$; so $\abs{z-w}$ is
+the Euclidean distance between the points $z$ and $w$.
+
+\begin{proposition}[Rules for conjugate and modulus]
+\label{complex-plane:prop:rules}
+For $z,w\in\C$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\conj{z+w}=\conj z+\conj w$, $\conj{zw}=\conj z\,\conj w$,
+        $\conj{\conj z}=z$;
+  \item $\Re z=\frac{z+\conj z}2$, $\Im z=\frac{z-\conj z}{2i}$, and $z$ is
+        real iff $z=\conj z$;
+  \item $z\conj z=\abs z^2$; hence $z^{-1}=\conj z/\abs z^2$ for $z\ne0$;
+  \item $\abs{zw}=\abs z\abs w$, $\abs{\conj z}=\abs z$;
+  \item $\abs{\Re z}\le\abs z$ and $\abs{\Im z}\le\abs z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) With $z=x+iy$, $w=u+iv$: $zw=(xu-yv)+i(xv+yu)$, so
+$\conj{zw}=(xu-yv)-i(xv+yu)$, while
+$\conj z\,\conj w=(x-iy)(u-iv)=(xu-yv)-i(xv+yu)$. The other two identities
+are immediate. (ii) $z+\conj z=2x$ and $z-\conj z=2iy$. (iii)
+$(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2$; if $z\ne0$, $z\cdot\conj z/\abs z^2=1$.
+(iv) By (iii) and (i), $\abs{zw}^2=zw\,\conj{zw}=z\conj z\,w\conj w
+=\abs z^2\abs w^2$; take square roots of these non-negative numbers.
+(v) $x^2\le x^2+y^2$ and $y^2\le x^2+y^2$.
+\end{proof}
+
+\begin{theorem}[Triangle inequality]
+\label{complex-plane:thm:triangle}
+For $z,w\in\C$, $\abs{z+w}\le\abs z+\abs w$ and
+$\bigl\lvert\abs z-\abs w\bigr\rvert\le\abs{z-w}$. Equality holds in the
+first inequality iff one of $z,w$ is a non-negative real multiple of the
+other.
+\end{theorem}
+
+\begin{proof}
+By \cref{complex-plane:prop:rules},
+\[
+  \abs{z+w}^2=(z+w)(\conj z+\conj w)=\abs z^2+z\conj w+\conj zw+\abs w^2
+  =\abs z^2+2\Re(z\conj w)+\abs w^2,
+\]
+since $\conj zw=\conj{z\conj w}$. As $\Re(z\conj w)\le\abs{z\conj w}=\abs z\abs w$,
+we get $\abs{z+w}^2\le(\abs z+\abs w)^2$, which is the first inequality.
+Equality holds iff $\Re(z\conj w)=\abs{z\conj w}$, that is, iff $z\conj w$ is
+a non-negative real number. If $w=0$ this always holds and $w=0\cdot z$. If
+$w\ne0$, then $z\conj w=t\ge0$ gives $z=tw/\abs w^2$, a non-negative multiple
+of $w$; conversely $z=sw$ with $s\ge0$ gives $z\conj w=s\abs w^2\ge0$.
+
+For the second inequality, $\abs z=\abs{(z-w)+w}\le\abs{z-w}+\abs w$ gives
+$\abs z-\abs w\le\abs{z-w}$, and exchanging $z$ and $w$ gives
+$\abs w-\abs z\le\abs{z-w}$.
+\end{proof}
+
+\begin{pitfall}[No order on $\C$]
+There is no way to order $\C$ compatibly with its field operations
+(\cref{complex-plane:exr:order}). An inequality between complex numbers,
+such as $z\le w$, is meaningless unless both sides are real. Inequalities
+in this book are always between real numbers: moduli, real parts,
+imaginary parts.
+\end{pitfall}
+
+% =====================================================================
+\section{Polar form and the geometry of multiplication}
+\label{complex-plane:sec:polar}
+% =====================================================================
+
+Every point $z\ne0$ of the plane has polar coordinates: a distance
+$r=\abs z>0$ to the origin and an angle $\theta$ with the positive real
+axis, so that $z=r(\cos\theta+i\sin\theta)$. The angle is determined only
+up to an integer multiple of $2\pi$.
+
+\begin{definition}[Argument]
+\label{complex-plane:def:argument}
+For $z\ne0$, an \emph{argument} of $z$ is a real number $\theta$ with
+$z=\abs z(\cos\theta+i\sin\theta)$. The \emph{principal argument}
+$\Arg z$ is the unique argument in $(-\pi,\pi]$.
+\end{definition}
+
+That an argument exists, and that exactly one lies in $(-\pi,\pi]$, is a fact
+of real trigonometry: $z/\abs z=a+ib$ satisfies $a^2+b^2=1$, the map
+$\theta\mapsto(\cos\theta,\sin\theta)$ maps $(-\pi,\pi]$ bijectively onto
+the unit circle, and two arguments of $z$ differ by a multiple of $2\pi$
+because $\cos$ and $\sin$ have period exactly $2\pi$. (In
+\cref{ch:power-series} the functions $\cos$, $\sin$ and the number $\pi$ are
+defined from power series and these facts are proved.) We use the
+abbreviation
+\[
+  e^{i\theta}=\cos\theta+i\sin\theta\qquad(\theta\in\R),
+\]
+which \cref{ch:power-series} justifies as a value of the exponential function.
+So $z=\abs z e^{i\theta}$ for any argument $\theta$ of $z$.
+
+\begin{proposition}[Multiplication in polar form]
+\label{complex-plane:prop:polar-product}
+For real $\theta,\varphi$, $e^{i\theta}e^{i\varphi}=e^{i(\theta+\varphi)}$.
+Hence, if $z=re^{i\theta}$ and $w=se^{i\varphi}$, then
+$zw=rs\,e^{i(\theta+\varphi)}$: moduli multiply and arguments add. In
+particular $(e^{i\theta})^n=e^{in\theta}$ for every $n\in\Z$ (de Moivre's
+formula).
+\end{proposition}
+
+\begin{proof}
+By the addition formulas of real trigonometry,
+\begin{align*}
+  e^{i\theta}e^{i\varphi}
+  &=(\cos\theta\cos\varphi-\sin\theta\sin\varphi)
+    +i(\cos\theta\sin\varphi+\sin\theta\cos\varphi)\\
+  &=\cos(\theta+\varphi)+i\sin(\theta+\varphi).
+\end{align*}
+The formula for $zw$ follows by commutativity. De Moivre's formula follows
+for $n\ge0$ by induction, and for $n<0$ from
+$e^{i\theta}e^{-i\theta}=e^{0}=1$.
+\end{proof}
+
+\begin{intuition}
+Multiplication by a fixed $w=se^{i\varphi}\ne0$ is the composition of a
+rotation by the angle $\varphi$ and a dilation by the factor $s$: a
+\emph{similarity} of the plane fixing $0$. Multiplication by $i=e^{i\pi/2}$
+is the rotation by a right angle; doing it twice gives the half-turn
+$z\mapsto-z$, which is why $i^2=-1$.
+\end{intuition}
+
+\begin{theorem}[$n$-th roots]
+\label{complex-plane:thm:roots}
+Let $n\ge1$ and $w=se^{i\varphi}\ne0$. The equation $z^n=w$ has exactly $n$
+solutions,
+\[
+  z_k=s^{1/n}e^{i(\varphi+2k\pi)/n},\qquad k=0,1,\dots,n-1,
+\]
+where $s^{1/n}$ is the positive real $n$-th root of $s$. In particular the
+$n$-th roots of unity are $\omega^k$, $k=0,\dots,n-1$, with
+$\omega=e^{2\pi i/n}$, the vertices of a regular $n$-gon inscribed in the
+unit circle.
+\end{theorem}
+
+\begin{proof}
+Write $z=re^{i\theta}$ with $r>0$. By \cref{complex-plane:prop:polar-product},
+$z^n=r^ne^{in\theta}$, and $z^n=w$ iff $r^n=s$ and $n\theta-\varphi$ is a
+multiple of $2\pi$ (two non-zero numbers are equal iff their moduli are
+equal and their arguments differ by a multiple of $2\pi$). So $r=s^{1/n}$
+and $\theta=(\varphi+2k\pi)/n$ for some $k\in\Z$. Two values of $k$ give the
+same $z$ iff their angles differ by a multiple of $2\pi$, that is, iff the
+values of $k$ differ by a multiple of $n$; so $k=0,\dots,n-1$ give all the
+solutions, each once.
+\end{proof}
+
+\begin{example}[Cube roots of $-8$]
+\label{complex-plane:ex:cube-roots}
+Here $w=-8=8e^{i\pi}$, $s=8$, $\varphi=\pi$, $n=3$, so
+$z_k=2e^{i(\pi+2k\pi)/3}$. With the numbers:
+$z_0=2e^{i\pi/3}=2(\frac12+i\frac{\sqrt3}2)=1+i\sqrt3$,
+$z_1=2e^{i\pi}=-2$, and $z_2=2e^{5i\pi/3}=1-i\sqrt3$. Check:
+$(1+i\sqrt3)^2=1+2i\sqrt3-3=-2+2i\sqrt3$, and
+$(-2+2i\sqrt3)(1+i\sqrt3)=-2-2i\sqrt3+2i\sqrt3-6=-8$.
+\end{example}
+
+\begin{mlthread}[Rotations as complex multiplication]
+Signal processing represents a sinusoid of amplitude $A$, frequency $\nu$
+and phase $\phi$ by the complex number $Ae^{i\phi}$ (a \emph{phasor}):
+delaying the signal multiplies the phasor by $e^{-2\pi i\nu\tau}$. The same
+idea appears in transformer models. \emph{Rotary position embeddings} group
+the coordinates of a query or key vector in pairs, read each pair as a
+complex number $q_j$, and multiply it by $e^{im\theta_j}$ at position $m$.
+Since $\conj{e^{im\theta}}e^{in\theta}=e^{i(n-m)\theta}$, the real part
+$\Re\bigl(q_je^{im\theta_j}\,\conj{k_je^{in\theta_j}}\bigr)$ of the
+inner product between a query at position $m$ and a key at position $n$
+depends on the positions only through $m-n$: the model sees relative
+positions, as a consequence of \cref{complex-plane:prop:polar-product}.
+\end{mlthread}
+
+% =====================================================================
+\section{The topology of the complex plane}
+\label{complex-plane:sec:topology}
+% =====================================================================
+
+Since $\abs{z-w}$ is the Euclidean distance of $\R^2$, the metric
+$d(z,w)=\abs{z-w}$ makes $\C$ a metric space isometric to $\R^2$ with its
+Euclidean metric. Everything \emph{Topology} proves for $\R^2$ holds for
+$\C$. We fix the vocabulary.
+
+\begin{definition}[Discs, open and closed sets]
+\label{complex-plane:def:discs}
+The \emph{open disc} and the \emph{closed disc} of centre $a$ and radius
+$r>0$ are $\ball ar=\{z:\abs{z-a}<r\}$ and $\cball ar=\{z:\abs{z-a}\le r\}$;
+the \emph{circle} is $\{z:\abs{z-a}=r\}$; $\D=\ball01$ is the \emph{unit
+disc}. A set $U\subseteq\C$ is \emph{open} if every point of $U$ is the
+centre of an open disc contained in $U$, and \emph{closed} if its
+complement is open.
+\end{definition}
+
+A sequence $(z_n)$ converges to $z$ iff $\abs{z_n-z}\to0$. Since
+\[
+  \max\bigl(\abs{\Re w},\abs{\Im w}\bigr)\le\abs w\le\abs{\Re w}+\abs{\Im w},
+\]
+$z_n\to z$ iff $\Re z_n\to\Re z$ and $\Im z_n\to\Im z$; and $(z_n)$ is
+Cauchy iff both $(\Re z_n)$ and $(\Im z_n)$ are. Hence:
+
+\begin{proposition}[Completeness and compactness]
+\label{complex-plane:prop:complete}
+$\C$ is complete: every Cauchy sequence converges. A subset of $\C$ is
+compact iff it is closed and bounded (Heine--Borel), and every bounded
+sequence has a convergent subsequence (Bolzano--Weierstrass).
+\end{proposition}
+
+\begin{proof}
+If $(z_n)$ is Cauchy, $(\Re z_n)$ and $(\Im z_n)$ are Cauchy sequences of
+real numbers, which converge to some $x$ and $y$ by completeness of $\R$;
+then $z_n\to x+iy$. The other two statements are those of $\R^2$
+(\emph{Topology}, Chapter~11).
+\end{proof}
+
+A series $\sum_nz_n$ of complex numbers converges if its partial sums do. If
+$\sum_n\abs{z_n}<\infty$ the series is \emph{absolutely convergent}; it then
+converges, because its partial sums form a Cauchy sequence:
+$\abs{\sum_{k=m+1}^nz_k}\le\sum_{k=m+1}^n\abs{z_k}$.
+
+\paragraph{Limits and continuity.} Let $S\subseteq\C$, $f\colon S\to\C$ and
+$a$ a limit point of $S$. We write $\lim_{z\to a}f(z)=L$ if for every
+$\eps>0$ there is $\delta>0$ with $\abs{f(z)-L}<\eps$ whenever $z\in S$ and
+$0<\abs{z-a}<\delta$; $f$ is \emph{continuous} at $a\in S$ if
+$\lim_{z\to a}f(z)=f(a)$ (or $a$ is isolated in $S$). Writing
+$f=u+iv$ with $u=\Re f$ and $v=\Im f$ real-valued, $f$ is continuous iff
+$u$ and $v$ are, by the inequalities above. Sums, products, quotients
+(where the denominator does not vanish) and compositions of continuous
+functions are continuous; so are $z\mapsto\conj z$, $z\mapsto\abs z$,
+$\Re$ and $\Im$. Polynomials are continuous on $\C$, and rational functions
+$p/q$ on $\{q\ne0\}$.
+
+\begin{pitfall}[The principal argument is not continuous]
+$\Arg$ is continuous on $\C\setminus(-\infty,0]$ but jumps across the
+negative real axis: $\Arg(-1+i/n)\to\pi$ while $\Arg(-1-i/n)\to-\pi$. No
+choice of argument can be continuous on all of $\C\setminus\{0\}$
+(\cref{ch:contour-integrals} proves this with the winding number). This is the
+origin of \emph{branch cuts}.
+\end{pitfall}
+
+\paragraph{Connectedness.} Most theorems of complex analysis are stated on
+open sets that are in one piece.
+
+\begin{definition}[Domain]
+\label{complex-plane:def:domain}
+A \emph{domain} (or region) is a non-empty open connected subset of $\C$.
+A \emph{polygonal path} is a finite chain of segments
+$[z_0,z_1]\cup[z_1,z_2]\cup\dots\cup[z_{n-1},z_n]$, where
+$[a,b]=\{(1-t)a+tb:t\in[0,1]\}$.
+\end{definition}
+
+\begin{theorem}[Open connected sets are polygonally connected]
+\label{complex-plane:thm:polygonal}
+Let $U$ be a non-empty open subset of $\C$. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $U$ is connected;
+  \item any two points of $U$ are joined by a polygonal path in $U$;
+  \item any two points of $U$ are joined by a polygonal path in $U$ whose
+        segments are horizontal or vertical.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(iii)$\Rightarrow$(ii) is clear, and (ii)$\Rightarrow$(i) holds because a
+polygonal path is a path, and a path-connected space is connected
+(\emph{Topology}, Chapter~19).
+
+(i)$\Rightarrow$(iii). Fix $a\in U$ and let $A$ be the set of points of $U$
+that can be joined to $a$ by a polygonal path in $U$ with horizontal and
+vertical segments (a \emph{staircase path}); $a\in A$. We show that $A$ and
+$U\setminus A$ are open; since $U$ is connected and $A\ne\emptyset$, it
+follows that $A=U$. Let $z\in U$ and $\ball zr\subseteq U$. Every
+$w\in\ball zr$ is joined to $z$ inside the disc by a staircase path of two
+segments, $[z,\Re w+i\Im z]$ and $[\Re w+i\Im z,w]$: the corner
+$c=\Re w+i\Im z$ satisfies $\abs{c-z}=\abs{\Re(w-z)}\le\abs{w-z}<r$, so both
+segments lie in the convex set $\ball zr$. Hence if $z\in A$, every
+$w\in\ball zr$ is in $A$ (concatenate the paths), and if $z\notin A$, no
+$w\in\ball zr$ is in $A$ (otherwise $z$ would be). So both $A$ and
+$U\setminus A$ are open.
+\end{proof}
+
+\begin{remark}
+The theorem shows that for open subsets of $\C$, connected and
+path-connected mean the same thing. For general subsets they differ
+(\emph{Topology}, Chapter~19, the topologist's sine curve).
+\end{remark}
+
+\begin{proposition}[Locally constant functions]
+\label{complex-plane:prop:locally-constant}
+Let $U$ be a domain and $f\colon U\to X$ a map into any set. If every
+point of $U$ has a disc around it on which $f$ is constant, then $f$ is
+constant on $U$.
+\end{proposition}
+
+\begin{proof}
+Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. By hypothesis $A$ and
+$U\setminus A$ are open, $A$ contains $a$, and $U$ is connected; so $A=U$.
+\end{proof}
+
+% =====================================================================
+\section{The point at infinity and the Riemann sphere}
+\label{complex-plane:sec:sphere}
+% =====================================================================
+
+Functions such as $z\mapsto1/z$ send points near $0$ to points of large
+modulus. It is convenient to add a single point $\infty$ ``at the end of
+every direction'' and to regard large $\abs z$ as nearness to $\infty$.
+
+\begin{definition}[Extended plane]
+\label{complex-plane:def:extended}
+The \emph{extended complex plane} is $\Chat=\C\cup\{\infty\}$, where
+$\infty$ is a point not in $\C$. A sequence $(z_n)$ in $\C$ \emph{tends to
+$\infty$} if $\abs{z_n}\to\infty$; the sets
+$\{z:\abs z>R\}\cup\{\infty\}$, $R>0$, are the basic neighbourhoods of
+$\infty$.
+\end{definition}
+
+This topology has a concrete model. Let
+$S=\{(x_1,x_2,x_3)\in\R^3:x_1^2+x_2^2+x_3^2=1\}$ be the unit sphere and
+$N=(0,0,1)$ its north pole. Identify $\C$ with the plane $x_3=0$. The line
+through $N$ and a point $P\in S\setminus\{N\}$ meets the plane in exactly
+one point $z$; this defines the \emph{stereographic projection}
+$\pi\colon S\setminus\{N\}\to\C$.
+
+\begin{proposition}[Stereographic projection]
+\label{complex-plane:prop:stereographic}
+$\pi(x_1,x_2,x_3)=\dfrac{x_1+ix_2}{1-x_3}$, and $\pi$ is a bijection of
+$S\setminus\{N\}$ onto $\C$ with inverse
+\[
+  \pi^{-1}(z)=\Bigl(\frac{2\Re z}{\abs z^2+1},\ \frac{2\Im z}{\abs z^2+1},\
+  \frac{\abs z^2-1}{\abs z^2+1}\Bigr).
+\]
+Both maps are continuous, and $\abs{\pi(P)}\to\infty$ iff $P\to N$.
+Extending $\pi$ by $\pi(N)=\infty$ gives a bijection $S\to\Chat$, under which
+the basic neighbourhoods of $\infty$ correspond to the caps around $N$.
+\end{proposition}
+
+\begin{proof}
+The points of the line through $N$ and $P=(x_1,x_2,x_3)$, $x_3\ne1$, are
+$N+t(P-N)=(tx_1,tx_2,1+t(x_3-1))$; the third coordinate vanishes for
+$t=1/(1-x_3)$, which gives the formula for $\pi$. Conversely, given $z=a+ib$,
+the points of the line through $N$ and $(a,b,0)$ are
+$(sa,sb,1-s)$, and this point is on $S$ iff
+$s^2(a^2+b^2)+(1-s)^2=1$, that is, $s\bigl(s(\abs z^2+1)-2\bigr)=0$. The
+root $s=0$ gives $N$; the other, $s=2/(\abs z^2+1)$, gives the formula for
+$\pi^{-1}(z)$, and this point is not $N$ since its third coordinate is
+$<1$. The two formulas are continuous and inverse to each other (each was
+obtained by intersecting the same line with the plane or the sphere).
+Finally, $\abs{\pi(P)}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}
+=\frac{1+x_3}{1-x_3}$, which tends to $\infty$ iff $x_3\to1$, iff $P\to N$
+on the sphere; and $\abs z>R$ iff $x_3>\frac{R^2-1}{R^2+1}$, a cap around $N$.
+\end{proof}
+
+The sphere $S$, seen as a model of $\Chat$, is the \emph{Riemann sphere}.
+The Euclidean distance of $\R^3$ between the corresponding points of $S$
+defines a metric on $\Chat$.
+
+\begin{proposition}[Chordal metric]
+\label{complex-plane:prop:chordal}
+The chordal distance $\chi(z,w)=\norm{\pi^{-1}(z)-\pi^{-1}(w)}_{\R^3}$ is
+given by
+\[
+  \chi(z,w)=\frac{2\abs{z-w}}{\sqrt{1+\abs z^2}\sqrt{1+\abs w^2}},\qquad
+  \chi(z,\infty)=\frac2{\sqrt{1+\abs z^2}}.
+\]
+It is a metric on $\Chat$ that makes $\Chat$ compact; on $\C$ it induces
+the usual topology, and $z_n\to\infty$ iff $\chi(z_n,\infty)\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $P=\pi^{-1}(z)$, $Q=\pi^{-1}(w)$. Since $\norm P=\norm Q=1$,
+$\norm{P-Q}^2=2-2P\cdot Q$. With the formula for $\pi^{-1}$,
+\[
+  P\cdot Q=\frac{4\Re(z\conj w)+(\abs z^2-1)(\abs w^2-1)}
+  {(\abs z^2+1)(\abs w^2+1)},
+\]
+using $\Re z\Re w+\Im z\Im w=\Re(z\conj w)$. Hence
+\begin{align*}
+  \norm{P-Q}^2&=\frac{2(\abs z^2+1)(\abs w^2+1)-8\Re(z\conj w)
+  -2(\abs z^2-1)(\abs w^2-1)}{(\abs z^2+1)(\abs w^2+1)}\\
+  &=\frac{4\bigl(\abs z^2+\abs w^2-2\Re(z\conj w)\bigr)}
+  {(\abs z^2+1)(\abs w^2+1)},
+\end{align*}
+and the numerator is $4\abs{z-w}^2$ by the expansion in the proof of
+\cref{complex-plane:thm:triangle}. For $w=\infty$, $Q=N$ and
+$\norm{P-N}^2=x_1^2+x_2^2+(x_3-1)^2=2-2x_3=\frac4{\abs z^2+1}$.
+
+$\chi$ is a metric because it is the pull-back of the Euclidean metric by
+the injective map $\pi^{-1}$ (extended by $\infty\mapsto N$). With this
+metric, $\Chat$ is isometric to $S$, which is compact (closed and bounded in
+$\R^3$). On $\C$, $\pi^{-1}$ and $\pi$ are continuous, so $\chi$ and
+$\abs{\cdot}$ have the same convergent sequences; and the formula for
+$\chi(z,\infty)$ shows that $\chi(z_n,\infty)\to0$ iff $\abs{z_n}\to\infty$.
+\end{proof}
+
+\begin{example}[Distances on the sphere]
+\label{complex-plane:ex:chordal}
+$\chi(0,\infty)=2$: the poles are antipodal. $\chi(1,-1)=\frac{2\cdot2}{\sqrt2
+\sqrt2}=2$: $\pm1$ lie on the equator $\abs z=1$ and are antipodal too.
+$\chi(1,i)=\frac{2\abs{1-i}}{2}=\sqrt2$, the chord of a quarter of the equator.
+And $\chi(n,n+1)=\frac2{\sqrt{1+n^2}\sqrt{1+(n+1)^2}}\to0$: points at unit
+Euclidean distance become chordally close near $\infty$.
+\end{example}
+
+\begin{intuition}
+On the Riemann sphere, $\infty$ is a point like any other. A statement such
+as ``$f(z)\to\infty$ as $z\to a$'' becomes ``$f$ is continuous at $a$ as a
+map into $\Chat$ with $f(a)=\infty$''. The map $z\mapsto1/z$, with
+$0\mapsto\infty$ and $\infty\mapsto0$, is a continuous bijection of $\Chat$
+(\cref{complex-plane:exr:inversion}): it exchanges the two hemispheres. We
+study such maps in \cref{ch:conformal}.
+\end{intuition}
+
+\begin{sources}
+\textbf{Sasane \& Sasane.} Their Chapter~1: the field $\C$ (Section~1.1,
+Propositions~1.1--1.2), the geometric representation and polar form
+(1.2), the topology of $\C$ (1.3), and the exponential, the principal
+argument and the principal logarithm (1.4, Definitions~1.1--1.3), which we
+postpone to \cref{ch:power-series}. They write $D(z_0,r)$ for our
+$\ball{z_0}r$.
+
+\textbf{Stewart \& Tall.} Their Chapter~1 (construction of $\C$ as $\R^2$,
+polar coordinates, the impossibility of an order), Chapter~2,
+Sections~2.1--2.3 and~2.8 (open sets, limits, continuity, connectedness),
+and Section~11.4 for the Riemann sphere.
+
+\textbf{Stein \& Shakarchi.} Chapter~1, Sections~1--2.
+
+\textbf{Needham.} Chapter~1 gives the geometry of complex arithmetic,
+including similarities and the polar form, with many pictures.
+
+\textbf{Eiderman.} Chapters~1 and~2 (arithmetic, the plane, limits and
+continuity, the extended plane).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\C=\R^2$ with $(a,b)(c,d)=(ac-bd,ad+bc)$ is a field in which
+        $i^2=-1$; $\abs{zw}=\abs z\abs w$, $z\conj z=\abs z^2$ and
+        $\abs{z+w}\le\abs z+\abs w$.
+  \item In polar form $z=re^{i\theta}$, multiplication multiplies moduli
+        and adds arguments; $z^n=w\ne0$ has exactly $n$ solutions.
+  \item The topology of $\C$ is that of $\R^2$: $\C$ is complete, compact
+        sets are the closed bounded ones, and an open set is connected iff
+        any two of its points are joined by a polygonal path in it.
+  \item Adding $\infty$ gives the Riemann sphere $\Chat$, a compact metric
+        space under the chordal metric, on which $z\mapsto1/z$ is a
+        homeomorphism.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[No order on $\C$]
+\label{complex-plane:exr:order}
+An \emph{ordered field} is a field with a subset $P$ (the positive elements)
+closed under addition and multiplication and such that, for each $x$,
+exactly one of $x\in P$, $x=0$, $-x\in P$ holds. Show that in an ordered
+field every non-zero square is positive, and deduce that $\C$ cannot be made
+an ordered field.
+\hint{consider $i^2$ and $1^2$.}
+\end{exercise}
+
+\begin{exercise}[Parallelogram and polarisation]
+\label{complex-plane:exr:parallelogram}
+Show that $\abs{z+w}^2+\abs{z-w}^2=2\abs z^2+2\abs w^2$ and that
+$\Re(z\conj w)=\frac14\bigl(\abs{z+w}^2-\abs{z-w}^2\bigr)$. Interpret the
+first identity geometrically.
+\end{exercise}
+
+\begin{exercise}[Roots]
+\label{complex-plane:exr:roots}
+Find, in the form $a+ib$, all the solutions of $z^4=-16$ and of $z^3=8i$.
+Show that the sum of the $n$-th roots of unity is $0$ for $n\ge2$.
+\end{exercise}
+
+\begin{exercise}[A key identity for the disc]
+\label{complex-plane:exr:disc}
+Let $a\in\D$. Show that for $\abs z=1$,
+$\Bigl\lvert\dfrac{z-a}{1-\conj az}\Bigr\rvert=1$, and that for $\abs z<1$ the
+same quotient has modulus $<1$.
+\hint{compute $\abs{1-\conj az}^2-\abs{z-a}^2$.}
+\end{exercise}
+
+\begin{exercise}[Lines and circles]
+\label{complex-plane:exr:circles}
+Show that every circle or line in $\C$ is the set of solutions of an
+equation $\alpha\abs z^2+\conj\beta z+\beta\conj z+\gamma=0$ with
+$\alpha,\gamma\in\R$, $\beta\in\C$ and $\abs\beta^2>\alpha\gamma$, and that
+conversely every such equation describes a circle ($\alpha\ne0$) or a line
+($\alpha=0$). Deduce that $z\mapsto1/z$ maps the family of circles and lines
+of $\C\setminus\{0\}$ onto itself.
+\end{exercise}
+
+\begin{exercise}[Inversion on the sphere]
+\label{complex-plane:exr:inversion}
+Define $J\colon\Chat\to\Chat$ by $J(z)=1/z$ for $z\ne0,\infty$,
+$J(0)=\infty$, $J(\infty)=0$. Show that $\chi(J(z),J(w))=\chi(z,w)$ for all
+$z,w$, so that $J$ is an isometry of the chordal metric, and describe $J$
+as a map of the sphere $S$.
+\end{exercise}
+
+\begin{exercise}[Staircase paths and the components of an open set]
+\label{complex-plane:exr:components}
+Let $U\subseteq\C$ be open. Show that the relation ``$z$ and $w$ are joined
+by a staircase path in $U$'' is an equivalence relation whose classes are
+open and connected, and deduce that $U$ is the union of at most countably
+many disjoint domains.
+\hint{each class contains a point with rational coordinates.}
+\end{exercise}
+
+\begin{exercise}[Continuity of the principal argument]
+\label{complex-plane:exr:arg}
+Show that for $z=x+iy\in\C\setminus(-\infty,0]$,
+$\Arg z=2\arctan\dfrac{y}{\abs z+x}$, and deduce that $\Arg$ is continuous on
+$\C\setminus(-\infty,0]$.
+\hint{use $\tan\frac\theta2=\frac{\sin\theta}{1+\cos\theta}$.}
+\end{exercise}

@@ -1,0 +1,142 @@
+% Solutions to the exercises of Chapter 1: The Complex Plane
+\solchapter{ch:complex-plane}{The Complex Plane}
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:order}
+Let $x\ne0$. Exactly one of $x\in P$ and $-x\in P$ holds. In the first
+case $x^2=x\cdot x\in P$; in the second $x^2=(-x)(-x)\in P$. So every non-zero
+square is in $P$. In $\C$ we would get $1=1^2\in P$ and $-1=i^2\in P$; but
+for $x=1$ exactly one of $1\in P$ and $-1\in P$ may hold. So no such $P$
+exists in $\C$.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:parallelogram}
+As in the proof of the triangle inequality,
+$\abs{z\pm w}^2=\abs z^2\pm2\Re(z\conj w)+\abs w^2$. Adding the two identities
+gives $\abs{z+w}^2+\abs{z-w}^2=2\abs z^2+2\abs w^2$; subtracting them gives
+$\abs{z+w}^2-\abs{z-w}^2=4\Re(z\conj w)$. The parallelogram with sides $z$ and
+$w$ has diagonals $z+w$ and $z-w$: the sum of the squares of the diagonals
+equals the sum of the squares of the four sides.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:roots}
+\emph{$z^4=-16$.} Here $-16=16e^{i\pi}$, so by
+Theorem~\ref*{book-complex-plane:thm:roots} the solutions are
+$z_k=16^{1/4}e^{i(\pi+2k\pi)/4}=2e^{i(2k+1)\pi/4}$, $k=0,1,2,3$. Since
+$e^{i\pi/4}=\frac{1+i}{\sqrt2}$, they are $\sqrt2(1+i)$, $\sqrt2(-1+i)$,
+$\sqrt2(-1-i)$ and $\sqrt2(1-i)$. Check for the first:
+$(\sqrt2(1+i))^2=2\cdot2i=4i$ and $(4i)^2=-16$.
+
+\emph{$z^3=8i$.} Here $8i=8e^{i\pi/2}$, so
+$z_k=2e^{i(\pi/2+2k\pi)/3}=2e^{i(\pi/6+2k\pi/3)}$. With the numbers:
+$2e^{i\pi/6}=2(\frac{\sqrt3}2+\frac i2)=\sqrt3+i$,
+$2e^{5i\pi/6}=-\sqrt3+i$, and $2e^{3i\pi/2}=-2i$. Check:
+$(-2i)^3=-8i^3=8i$.
+
+\emph{Sum of the roots of unity.} Let $\omega=e^{2\pi i/n}$ and
+$S=\sum_{k=0}^{n-1}\omega^k$. Then $\omega S=\sum_{k=1}^n\omega^k=S$, because
+$\omega^n=1=\omega^0$. For $n\ge2$, $\omega\ne1$, so $(\omega-1)S=0$ gives
+$S=0$.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:disc}
+Expand both moduli with $\abs{u-v}^2=\abs u^2-2\Re(u\conj v)+\abs v^2$:
+\[
+  \abs{1-\conj az}^2=1-2\Re(\conj az)+\abs a^2\abs z^2,\qquad
+  \abs{z-a}^2=\abs z^2-2\Re(z\conj a)+\abs a^2 .
+\]
+Since $\conj az=z\conj a$, subtracting gives
+\[
+  \abs{1-\conj az}^2-\abs{z-a}^2=1+\abs a^2\abs z^2-\abs z^2-\abs a^2
+  =(1-\abs a^2)(1-\abs z^2).
+\]
+For $\abs z\le1$ we have $\abs{\conj az}\le\abs a<1$, so $1-\conj az\ne0$ and
+the quotient is defined. If $\abs z=1$ the right side is $0$, so the
+quotient has modulus $1$. If $\abs z<1$ the right side is positive (both
+factors are), so $\abs{z-a}<\abs{1-\conj az}$ and the quotient has modulus
+$<1$.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:circles}
+\emph{Circles and lines have such equations.} The circle of centre $c$ and
+radius $r>0$ is $\abs{z-c}^2=r^2$, that is,
+$\abs z^2-\conj cz-c\conj z+\abs c^2-r^2=0$: take $\alpha=1$, $\beta=-c$,
+$\gamma=\abs c^2-r^2$; then $\abs\beta^2-\alpha\gamma=r^2>0$. A line is a set
+$\{z:\Re(\conj\beta z)=t\}$ with $\beta\ne0$ (a normal vector) and $t\in\R$;
+since $\conj\beta z+\beta\conj z=2\Re(\conj\beta z)$, it is the solution set of
+$\conj\beta z+\beta\conj z-2t=0$, with $\alpha=0$, $\gamma=-2t$ and
+$\abs\beta^2-\alpha\gamma=\abs\beta^2>0$.
+
+\emph{Every such equation is a circle or a line.} If $\alpha\ne0$, divide by
+$\alpha$ and complete the square:
+$\abs{z+\beta/\alpha}^2=\abs z^2+\frac{\conj\beta z+\beta\conj z}\alpha+
+\frac{\abs\beta^2}{\alpha^2}$, so the equation reads
+$\abs{z+\beta/\alpha}^2=\frac{\abs\beta^2-\alpha\gamma}{\alpha^2}>0$, a circle
+of centre $-\beta/\alpha$ and radius $\sqrt{\abs\beta^2-\alpha\gamma}/\abs\alpha$.
+If $\alpha=0$, the condition gives $\beta\ne0$ and the equation is
+$\Re(\conj\beta z)=-\gamma/2$, a line.
+
+\emph{Inversion.} Let $z\ne0$ and $w=1/z$. Substituting $z=1/w$ and
+multiplying by $\abs w^2=w\conj w$:
+$\alpha+\conj\beta\conj w+\beta w+\gamma\abs w^2=0$, that is,
+$\gamma\abs w^2+\conj{\beta'}w+\beta'\conj w+\alpha=0$ with $\beta'=\conj\beta$.
+The new coefficients satisfy $\abs{\beta'}^2-\gamma\alpha=\abs\beta^2-\alpha\gamma>0$.
+So the image of (the part in $\C\setminus\{0\}$ of) a circle or line is (the
+part in $\C\setminus\{0\}$ of) a circle or line; it is a line exactly when
+$\gamma=0$, that is, when the original curve passes through $0$.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:inversion}
+For $z,w\in\C\setminus\{0\}$,
+\[
+  \chi(1/z,1/w)=\frac{2\abs{1/z-1/w}}{\sqrt{1+\abs z^{-2}}\sqrt{1+\abs w^{-2}}}
+  =\frac{2\abs{w-z}/(\abs z\abs w)}{\sqrt{\abs z^2+1}\sqrt{\abs w^2+1}/(\abs z\abs w)}
+  =\chi(z,w).
+\]
+For $w=\infty$: $\chi(J(z),J(\infty))=\chi(1/z,0)=\frac{2\abs{1/z}}{\sqrt{1+\abs z^{-2}}}
+=\frac2{\sqrt{\abs z^2+1}}=\chi(z,\infty)$, and similarly
+$\chi(J(z),J(0))=\chi(1/z,\infty)=\frac2{\sqrt{1+\abs z^{-2}}}=\frac{2\abs z}{\sqrt{\abs z^2+1}}
+=\chi(z,0)$. Finally $\chi(J(0),J(\infty))=\chi(\infty,0)=2$. So $J$ preserves
+$\chi$; it is a bijection since $J\circ J=\id$.
+
+On the sphere, with $P=\pi^{-1}(z)=(x_1,x_2,x_3)$, the formula for
+$\pi^{-1}$ gives, using $\Re(1/z)=\Re z/\abs z^2$, $\Im(1/z)=-\Im z/\abs z^2$:
+\[
+  \pi^{-1}(1/z)=\Bigl(\frac{2\Re z}{1+\abs z^2},\ \frac{-2\Im z}{1+\abs z^2},\
+  \frac{1-\abs z^2}{1+\abs z^2}\Bigr)=(x_1,-x_2,-x_3).
+\]
+So $J$ is the rotation of the sphere by the angle $\pi$ about the
+$x_1$-axis; it exchanges the poles and maps the equator to itself.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:components}
+Write $z\sim w$ if $z$ and $w$ are joined by a staircase path in $U$. The
+relation is reflexive (the constant path), symmetric (run the path
+backwards) and transitive (concatenate). Each class $C$ is open: if $z\in C$
+and $\ball zr\subseteq U$, every $w\in\ball zr$ is joined to $z$ by a
+staircase path of two segments inside the disc (proof of
+Theorem~\ref*{book-complex-plane:thm:polygonal}), so $w\in C$. Each class is
+path-connected, hence connected; so each class is a domain. Distinct classes
+are disjoint, and $U$ is their union. Each class, being open and non-empty,
+contains a point with rational real and imaginary parts, and distinct
+classes contain distinct such points; since $\Q^2$ is countable, there are
+at most countably many classes.
+
+% ---------------------------------------------------------------------
+\solution{complex-plane:exr:arg}
+Let $z=x+iy\notin(-\infty,0]$, $r=\abs z>0$ and $\theta=\Arg z$. Then
+$\theta\ne\pi$ (otherwise $z$ would be a negative real), so
+$\theta\in(-\pi,\pi)$ and $\frac\theta2\in(-\frac\pi2,\frac\pi2)$, where
+$\cos\frac\theta2>0$. By the double-angle formulas,
+\[
+  \frac{\sin\theta}{1+\cos\theta}
+  =\frac{2\sin\frac\theta2\cos\frac\theta2}{2\cos^2\frac\theta2}
+  =\tan\frac\theta2 .
+\]
+With $\cos\theta=x/r$ and $\sin\theta=y/r$, the left side is
+$\frac{y/r}{1+x/r}=\frac y{r+x}$; the denominator $r+x$ is positive, because
+$r\ge\abs x$ with equality only if $y=0$, and then $x>0$. Since $\arctan$ is
+the inverse of $\tan$ on $(-\frac\pi2,\frac\pi2)$,
+$\frac\theta2=\arctan\frac y{r+x}$, which is the formula. On
+$\C\setminus(-\infty,0]$ the functions $x$, $y$, $r=\sqrt{x^2+y^2}$ are
+continuous and $r+x>0$, so $\Arg$ is a composition of continuous functions.
