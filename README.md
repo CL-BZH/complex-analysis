@@ -77,7 +77,7 @@ A dash means that the textbook does not treat the topic.
 | 12 | Analytic Continuation and Riemann Surfaces | drafted | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
 | | **Part V — Further Topics** | | | | | | |
 | 13 | Entire and Meromorphic Functions | drafted | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
-| 14 | Fourier and Laplace Transforms | planned | — | 6.11, 12.3 | 4 | — | 9 |
+| 14 | Fourier, Laplace and z-Transforms | drafted | — | 6.11, 12.3 | 4 | — | 9 |
 | | **Appendix** | | | | | | |
 | A | Results Used from the Other Books | planned | Real analysis background | — | — | — | Appendix |
 

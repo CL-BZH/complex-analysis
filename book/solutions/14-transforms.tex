@@ -1,0 +1,131 @@
+% Solutions to the exercises of Chapter 14: Fourier, Laplace and z-Transforms
+\solchapter{ch:transforms}{Fourier, Laplace and $z$-Transforms}
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:sech}
+Let $f(z)=\frac{e^{-iz\xi}}{\cosh\pi z}$. The zeros of $\cosh\pi z$ are $i(k+\frac12)$, $k\in\Z$, so inside
+the rectangle with vertices $\pm R$, $\pm R+i$ the only pole is $\frac i2$, simple, with
+residue $\frac{e^{-i(i/2)\xi}}{\pi\sinh(i\pi/2)}=\frac{e^{\xi/2}}{\pi i}$ (since $\sinh(i\pi/2)=i\sin\frac\pi2=i$). Let
+$I=\int_\R\frac{e^{-ix\xi}}{\cosh\pi x}\dd x$, absolutely convergent. On the top side,
+$\cosh(\pi(x+i))=-\cosh\pi x$ and $e^{-i(x+i)\xi}=e^\xi e^{-ix\xi}$, so the top side, traversed from
+right to left, contributes $-\int_{-R}^R\frac{e^\xi e^{-ix\xi}}{-\cosh\pi x}\dd x\to e^\xi I$. On the vertical
+sides, $\abs{\cosh(\pi(\pm R+iy))}\ge\sinh\pi R$ (from $\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$) and
+$\abs{e^{-iz\xi}}\le e^{\abs\xi}$, so they contribute $\to0$. The residue theorem gives
+\[
+  (1+e^\xi)I=2\pi i\cdot\frac{e^{\xi/2}}{\pi i}=2e^{\xi/2},\qquad I=\frac2{e^{-\xi/2}+e^{\xi/2}}=\frac1{\cosh(\xi/2)}.
+\]
+With the convention $\int f(x)e^{-2\pi ix\eta}\dd x$ (put $\xi=2\pi\eta$), $\frac1{\cosh\pi x}$ is its own
+Fourier transform.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:decay}
+$\hat f$ is continuous (dominated convergence, $f$ being integrable). For
+$z=x+iy$ with $\abs y\le b<a$, $\abs{\hat f(\xi)e^{iz\xi}}\le Be^{-a\abs\xi}e^{-y\xi}\le Be^{-(a-b)\abs\xi}$, an
+integrable bound independent of $z$. So the entire functions
+$F_N(z)=\frac1{2\pi}\int_{-N}^N\hat f(\xi)e^{iz\xi}\dd\xi$ (Lemma~\ref*{book-entire:lem:integral})
+converge uniformly on $\{\abs{\Im z}\le b\}$ to $F(z)=\frac1{2\pi}\int_\R\hat f(\xi)e^{iz\xi}\dd\xi$, which is
+therefore holomorphic on $S_a$ (every compact subset of $S_a$ lies in such a
+closed strip), and $F=f$ on $\R$ by hypothesis.
+
+If $\hat f$ vanishes outside $[-M,M]$, the same formula defines an entire function
+of exponential type $M$ (Theorem~\ref*{book-transforms:thm:paley-wiener}): only
+restrictions to $\R$ of entire functions can have compactly supported Fourier
+transforms. For example, $\frac{\sin Mx}{\pi x}$ has transform $\mathbf 1_{[-M,M]}$.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:theta}
+Let $t>0$ and $f(z)=e^{-\pi tz^2}$. For $z=x+iy$ with $\abs y<a$,
+$\abs{f(z)}=e^{-\pi t(x^2-y^2)}\le e^{\pi ta^2}e^{-\pi tx^2}\le\frac A{1+x^2}$, so $f\in\mathcal F_a$ for every $a$. By
+Example~\ref*{book-cauchy-theorem:ex:gaussian} and the substitution $x=u/\sqrt{2\pi t}$,
+\[
+  \hat f(\xi)=\frac1{\sqrt{2\pi t}}\int_\R e^{-u^2/2}e^{-iu\xi/\sqrt{2\pi t}}\dd u=\frac1{\sqrt{2\pi t}}\sqrt{2\pi}\,e^{-\xi^2/(4\pi t)}=\frac1{\sqrt t}e^{-\xi^2/(4\pi t)}.
+\]
+At $\xi=2\pi n$ this is $\frac1{\sqrt t}e^{-\pi n^2/t}$, and the Poisson summation formula
+(Theorem~\ref*{book-transforms:thm:poisson}) gives the identity. With
+$\vartheta(t)=\sum_ne^{-\pi n^2t}$ it reads $\vartheta(t)=t^{-1/2}\vartheta(1/t)$: the values for small $t$ are
+determined by those for large $t$, where the series converges extremely fast.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:laplace}
+For $\Re s>\Re a$: $\int_0^\infty e^{at}e^{-st}\dd t=\bigl[\frac{e^{-(s-a)t}}{-(s-a)}\bigr]_0^\infty=\frac1{s-a}$. In particular
+$\Lap(1)=\frac1s$, and $\cos\omega t=\frac12(e^{i\omega t}+e^{-i\omega t})$, $\sin\omega t=\frac1{2i}(e^{i\omega t}-e^{-i\omega t})$ give
+$\frac12\bigl(\frac1{s-i\omega}+\frac1{s+i\omega}\bigr)=\frac s{s^2+\omega^2}$ and $\frac1{2i}\bigl(\frac1{s-i\omega}-\frac1{s+i\omega}\bigr)=\frac\omega{s^2+\omega^2}$ (for $\Re s>\abs{\Im\omega}$).
+By Theorem~\ref*{book-transforms:thm:laplace}(i), multiplying $f$ by $t$ differentiates
+the transform and changes its sign; starting from $\frac1{s-a}$, induction gives
+$\Lap\bigl(t^{m-1}e^{at}\bigr)=\frac{(m-1)!}{(s-a)^m}$, and with $a=0$, $\Lap(t^n)=\frac{n!}{s^{n+1}}$.
+
+For $\alpha>-1$ (the function $t^\alpha$ is continuous on $(0,\infty)$ and integrable near $0$;
+the proof of Theorem~\ref*{book-transforms:thm:laplace}(i) still applies), and real
+$s>0$, the substitution $u=st$ gives
+$\int_0^\infty t^\alpha e^{-st}\dd t=s^{-\alpha-1}\int_0^\infty u^\alpha e^{-u}\dd u=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$. Both sides are holomorphic on
+$\{\Re s>0\}$ (with the principal power $s^{\alpha+1}=e^{(\alpha+1)\Log s}$), so they agree there by
+the identity theorem.
+
+If $\Lap f=1$, then by Theorem~\ref*{book-transforms:thm:laplace}(i) $1=\abs{F(s)}\le\frac M{s-c}\to0$
+as $s\to+\infty$, a contradiction. (The ``function'' with transform $1$ is the
+Dirac measure at $0$.)
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:oscillator}
+\emph{$y''+4y=\sin t$.} With zero initial data, $(s^2+4)Y=\frac1{s^2+1}$, so
+$Y=\frac1{(s^2+1)(s^2+4)}$, with simple poles at $\pm i,\pm2i$. The residues of $Y(s)e^{st}$ are
+\[
+  \frac{e^{it}}{2i\cdot3}+\frac{e^{-it}}{-2i\cdot3}=\frac{\sin t}3\quad(\text{at }\pm i),\qquad
+  \frac{e^{2it}}{(-3)\cdot4i}+\frac{e^{-2it}}{(-3)(-4i)}=-\frac{\sin2t}6\quad(\text{at }\pm2i).
+\]
+So $y=\frac13\sin t-\frac16\sin2t$ (Theorem~\ref*{book-transforms:thm:bromwich}). Check: $y(0)=0$,
+$y'(0)=\frac13-\frac13=0$, and $y''+4y=-\frac13\sin t+\frac46\sin2t+\frac43\sin t-\frac46\sin2t=\sin t$.
+
+\emph{$y''+y=\sin t$.} Now $Y=\frac1{(s^2+1)^2}$, with double poles at $\pm i$. At $i$,
+$\Res\bigl(Y(s)e^{st},i\bigr)=\frac d{ds}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}=\frac{te^{it}}{(2i)^2}-\frac{2e^{it}}{(2i)^3}=-\frac{te^{it}}4+\frac{e^{it}}{4i}$, and
+at $-i$ the conjugate (as $Y$ is real on $\R$). Adding,
+$y(t)=-\frac t2\cos t+\frac12\sin t=\frac12(\sin t-t\cos t)$. The double poles produce the factor $t$:
+the forcing frequency equals the natural frequency, and the amplitude grows
+linearly (resonance). In general a pole of order $m$ at $s_k$ contributes
+$t^{m-1}e^{s_kt}$.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:recurrence}
+The constant sequence $1$ has transform $\frac z{z-1}$. By the shift rule, with
+$x_0=x_1=0$, $(z^2-3z+2)X=\frac z{z-1}$, so
+\[
+  X(z)=\frac z{(z-1)^2(z-2)},\qquad X(z)z^{n-1}=\frac{z^n}{(z-1)^2(z-2)}.
+\]
+For $n\ge0$ the poles are $2$ (simple, residue $2^n$) and $1$ (double), with
+\[
+  \Res\Bigl(\frac{z^n}{(z-1)^2(z-2)},1\Bigr)=\frac d{dz}\frac{z^n}{z-2}\Big|_{z=1}=\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1.
+\]
+So $x_n=2^n-n-1$; check:
+$x_0=x_1=0$, $x_2=1=3x_1-2x_0+1$.
+
+For $\abs z>\abs a$, $\sum_nna^nz^{-n}=-z\frac d{dz}\sum_na^nz^{-n}=-z\frac d{dz}\frac z{z-a}=\frac{az}{(z-a)^2}$.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:ssm}
+Since $\omega A$ commutes with $I$, the finite geometric sum gives
+$(I-\omega A)\sum_{n<L}(\omega A)^n=I-\omega^LA^L=I-A^L$, so
+$\sum_{n<L}\omega^nA^n=(I-A^L)(I-\omega A)^{-1}$ (the two factors commute). Multiply by $C$ on the
+left and $B$ on the right. For $\abs z>\rho(A)$, the spectral radius, the Neumann
+series $\sum_n(A/z)^n$ converges (its terms are eventually bounded by $q^n$ for any
+$q$ with $\rho(A)/\abs z<q<1$, by the spectral radius formula) to $(I-A/z)^{-1}$, which gives
+$\sum K_nz^{-n}=C(I-A/z)^{-1}B=zC(zI-A)^{-1}B$.
+
+Let $\omega_j=e^{2\pi ij/L}$ and $\hat K_j=\sum_{n<L}K_n\omega_j^n$. Since $\sum_{j<L}\omega_j^{n-m}=L$ if $n\equiv m$
+modulo $L$ and $0$ otherwise,
+$\frac1L\sum_{j<L}\hat K_j\omega_j^{-m}=K_m$ for $0\le m<L$: an inverse discrete Fourier transform,
+computed by the FFT in $O(L\log L)$ operations. This is the trapezoidal-rule
+version of the Cauchy coefficient formula $K_m=\frac1{2\pi i}\int_{C(0;1)}\frac{P(w)}{w^{m+1}}\dd w$ for the
+polynomial $P(w)=\sum_{n<L}K_nw^n$, and it is exact for polynomials of degree $<L$.
+
+% ---------------------------------------------------------------------
+\solution{transforms:exr:double}
+\emph{By residues.} $F(s)e^{st}=\frac{se^{st}}{(s-i)^2(s+i)^2}$. At $i$:
+\[
+  \frac d{ds}\frac{se^{st}}{(s+i)^2}\Big|_{s=i}=\frac{(1+st)e^{st}}{(s+i)^2}-\frac{2se^{st}}{(s+i)^3}\Big|_{s=i}
+  =\frac{(1+it)e^{it}}{-4}-\frac{2ie^{it}}{-8i}=-\frac{it}4e^{it}.
+\]
+At $-i$ the residue is the conjugate $\frac{it}4e^{-it}$. The sum is
+$-\frac{it}4(e^{it}-e^{-it})=-\frac{it}4\cdot2i\sin t=\frac t2\sin t$.
+
+\emph{As a derivative.} $\frac s{(s^2+1)^2}=-\frac12\frac d{ds}\frac1{s^2+1}=-\frac12\frac d{ds}\Lap(\sin t)$, and by
+Theorem~\ref*{book-transforms:thm:laplace}(i), $-\frac d{ds}\Lap(\sin t)=\Lap(t\sin t)$. So $f(t)=\frac t2\sin t$.
