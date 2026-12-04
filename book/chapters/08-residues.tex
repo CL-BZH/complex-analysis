@@ -146,12 +146,16 @@ $\frac{2\pi}{\sqrt3}\approx3.628$.
 \paragraph{Rational functions over $\R$.} Let $R=p/q$ with $\deg q\ge\deg p+2$ and $q$
 without real roots. Integrate over $[-r,r]$ plus the upper semicircle
 $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. For large $r$, $\abs{R(z)}\le C/\abs z^2$ on
-$\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$, and
+$\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$, and (the integral
+converges absolutely, and $r$ exceeds the moduli of all poles)
 \[
   \int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c).
 \]
 (The contour has winding number $1$ around poles in the upper half-plane with
-$\abs c<r$ and $0$ around the others.)
+$\abs c<r$ and $0$ around the others: it is homotopic in $\C\setminus\{c\}$ to a
+small circle around an inside point $c$ by a radial homotopy, as in
+\cref{cauchy-theorem:ex:deform}, and outside points lie in the unbounded
+component of the complement.)
 
 \begin{example}[$\int\frac{\dd x}{(1+x^2)^2}$]
 \label{residues:ex:rational}
@@ -236,8 +240,10 @@ argument of $z$; this is a branch of the logarithm on $\C\setminus[0,\infty)$. F
 $0<\eps<1<r$ and small $\delta>0$, let $\Gamma$ be the closed contour that goes
 along the ray of argument $\delta$ from $\eps$ to $r$, around the circle of radius
 $r$ anticlockwise to argument $2\pi-\delta$, back along that ray to radius $\eps$,
-and around the circle of radius $\eps$ clockwise. It lies in the cut plane and
-winds once around $-1$, where $f(z)=\frac{z^{a-1}}{1+z}$ has a simple pole with
+and around the circle of radius $\eps$ clockwise. It lies in the cut plane
+$\C\setminus[0,\infty)$, which is star-shaped with respect to $-1$, so it is homologous
+to zero there; and it winds once around $-1$ (radial homotopy to a small circle,
+as for the semicircle), where $f(z)=\frac{z^{a-1}}{1+z}$ has a simple pole with
 residue $(-1)^{a-1}=e^{(a-1)i\pi}$. Letting $\delta\to0$ (the integrands converge
 uniformly on the rays), the upper ray gives $\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$ and the
 lower ray $-e^{2\pi i(a-1)}\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$, because there the argument is
@@ -259,7 +265,8 @@ substitution $x=t^2$, giving $2\int_0^\infty\frac{\dd t}{1+t^2}=\pi$.
 % =====================================================================
 
 The function $\pi\cot\pi z$ has simple poles at the integers with residue $1$
-(\cref{laurent:exr:cot}). So, for a function $g$ holomorphic near the integers,
+(\cref{residues:prop:computing} with $g=\pi\cos\pi z$, $h=\sin\pi z$:
+$\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$; see also \cref{laurent:exr:cot}). So, for a function $g$ holomorphic near the integers,
 the residue of $g(z)\pi\cot\pi z$ at $n$ is $g(n)$, and a residue computation turns
 $\sum g(n)$ into a contour integral.
 
@@ -372,7 +379,7 @@ Show that $\int_0^\infty\frac{\sqrt x}{1+x^2}\dd x=\frac\pi{\sqrt2}$.
 
 \begin{exercise}[Two series]
 \label{residues:exr:series}
-Show that, for $a>0$, and for the alternating series,
+Show that, for $a>0$, the first formula holds, and that the second does:
 \[
   \sum_{n=-\infty}^\infty\frac1{n^2+a^2}=\frac\pi a\coth(\pi a),\qquad
   \sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.

@@ -70,7 +70,7 @@ For $0\le r<1$, $\frac{1+re^{i\theta}}{1-re^{i\theta}}=(1+re^{i\theta})\sum_{n\g
   P_r(\theta)=\Re\frac{1+re^{i\theta}}{1-re^{i\theta}}=1+\sum_{n\ge1}r^n\bigl(e^{in\theta}+e^{-in\theta}\bigr)=\sum_{n\in\Z}r^{\abs n}e^{in\theta},
 \]
 the series converging uniformly in $\theta$ (it is dominated by $\sum r^{\abs n}$). Hence,
-integrating term by term (Proposition~\ref*{book-contour-integrals:prop:uniform}),
+integrating term by term (uniform convergence on $[0,2\pi]$),
 \[
   u(re^{i\theta})=\frac1{2\pi}\int_0^{2\pi}P_r(\theta-t)\varphi(e^{it})\dd t
   =\sum_{n\in\Z}r^{\abs n}e^{in\theta}\frac1{2\pi}\int_0^{2\pi}\varphi(e^{it})e^{-int}\dd t

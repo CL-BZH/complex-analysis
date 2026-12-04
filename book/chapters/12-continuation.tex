@@ -81,8 +81,9 @@ along a path through $1$.
 Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$, and $f_t(z)=2\pi it+\Log(z/\gamma(t))$ for $z\in D_t$;
 here $z/\gamma(t)\in\ball11$, where $\Log$ is holomorphic, and $f_t$ is a branch of the
 logarithm on $D_t$. For $s,t$ given, $f_s-f_t$ is a constant in $2\pi i\Z$ on the
-connected set $D_s\cap D_t$ (two logarithms of $z$), and at $z=\gamma(s)$ it equals
-$2\pi i(s-t)-\Log e^{2\pi i(s-t)}$, which is $0$ for $\abs{s-t}<\frac12$. So $(f_t,D_t)$ is a
+connected set $D_s\cap D_t$ (two logarithms of $z$). For $\abs{s-t}<\frac16$, $\gamma(s)\in D_s\cap D_t$, and
+there the difference equals $2\pi i(s-t)-\Log e^{2\pi i(s-t)}=0$; so $\delta=\frac16$ works in the
+definition. So $(f_t,D_t)$ is a
 continuation along the circle, starting with $\Log$ near $1$ and ending with
 $\Log+2\pi i$: going once around $0$ adds $2\pi i$. Similarly a branch of $z^\alpha=e^{\alpha\log z}$
 comes back multiplied by $e^{2\pi i\alpha}$.
@@ -184,8 +185,9 @@ are then homotopic with fixed end points, by
 $H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma_0(t))+s\phi(\gamma_1(t))\bigr)$. For $z\in U$ choose a path $\gamma$ from
 $z_0$ to $z$, continue $(f,D)$ along it, and let $F(z)$ be the value at $z$ of the
 final element. By (i), $F(z)$ does not depend on $\gamma$. Near $z$, $F$ agrees with
-the final element $f_1$: for $w\in D_1$, extend $\gamma$ by the segment $[z,w]$ and
-keep the element $(f_1,D_1)$ along it. So $F$ is holomorphic, and $F=f$ near $z_0$
+the final element $f_1$: choose $\rho>0$ with $\ball z\rho\subseteq D_1\cap U$; for $w\in\ball z\rho$,
+extend $\gamma$ by the segment $[z,w]$ with the elements $(f_1,\ball p{\rho-\abs{p-z}})$,
+$p\in[z,w]$. So $F$ is holomorphic, and $F=f$ near $z_0$
 (use constant paths).
 \end{proof}
 
@@ -225,7 +227,7 @@ holomorphic on $U$.
 By Morera's theorem (\cref{cauchy-formula:thm:morera}) it is enough to show
 $\int_{\partial T}F=0$ for every closed triangle $T\subseteq U$. If $T$ does not meet $\R$, this is
 Cauchy's theorem in a convex neighbourhood of $T$ inside $U\setminus\R$
-(\cref{cauchy-theorem:thm:star}). Otherwise the line $\R$ cuts $T$ into at most three
+(\cref{cauchy-theorem:thm:star}). Otherwise the line $\R$ cuts $T$ into at most two
 convex polygons, each contained in the closed upper or lower half-plane, and
 $\int_{\partial T}F$ is the sum of the integrals over their boundaries (the integrals
 over the cuts cancel). Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
@@ -258,7 +260,8 @@ Composing with Möbius maps, the same holds for reflection across a circle:
 a function holomorphic on one side of an arc of a circle, continuous up to the
 arc, and taking values on a circle there, extends across it. For example,
 if $f$ is holomorphic on $\D$, continuous on $\cl\D$, and $\abs f=1$ on $\partial\D$, then
-$1/\overline{f(1/\bar z)}$ continues $f$ outside the disc; \cref{continuation:exr:blaschke}
+$1/\overline{f(1/\bar z)}$ continues $f$ meromorphically outside the disc (holomorphically if
+$f$ has no zero); \cref{continuation:exr:blaschke}
 finds all such $f$.
 
 % =====================================================================
@@ -294,7 +297,7 @@ staircase.
 
 In general, an algebraic equation $P(z,w)=0$ defines a surface in $\C^2$ which,
 away from finitely many points, is locally the graph of a holomorphic
-function $w(z)$ (by the holomorphic implicit function theorem). An abstract
+function $w(z)$ (by the holomorphic implicit function theorem, not proved here). An abstract
 \emph{Riemann surface} is a connected Hausdorff space with an atlas of charts
 to open subsets of $\C$ whose transition maps are holomorphic. The Riemann
 sphere $\Chat$, with the charts $z$ and $1/z$, is the simplest compact example.

@@ -134,8 +134,13 @@ $U$.
 \begin{corollary}[Radius of convergence of a Taylor series]
 \label{cauchy-formula:cor:radius}
 The Taylor series of $f\in\Hol(U)$ at $c$ has radius of convergence at least
-$\dist(c,\C\setminus U)$.
+$\dist(c,\C\setminus U)$ (meaning $\infty$ if $U=\C$).
 \end{corollary}
+
+\begin{proof}
+With $R=\dist(c,\C\setminus U)$, $\ball cR\subseteq U$, and the series converges on $\ball cR$
+by \cref{cauchy-formula:thm:taylor}.
+\end{proof}
 
 \begin{example}[Why $\frac1{1+x^2}$ has radius $1$]
 \label{cauchy-formula:ex:radius}
@@ -317,7 +322,7 @@ Let $U$ be a domain and $f,g\in\Hol(U)$.
 $\ball c\rho$; then $f\ne0$ on $\ball c\rho\setminus\{c\}$. If the zero set $Z$
 had a limit point $a\in U$, then $f(a)=0$ by continuity, and $a$ would not be
 isolated in $Z$. Countability: $U$ is a countable union of compact sets
-$K_j=\{z\in U:\abs z\le j,\ \dist(z,\C\setminus U)\ge1/j\}$, and $Z\cap K_j$ is finite
+$K_j=\{z\in U:\abs z\le j,\ \dist(z,\C\setminus U)\ge1/j\}$ (with $\dist(z,\emptyset)=\infty$), and $Z\cap K_j$ is finite
 (an infinite subset of a compact set has a limit point in it).
 (ii) Apply (i) to $f-g$, whose zero set contains $S$.
 \end{proof}
@@ -424,7 +429,8 @@ integrate over finite sums of closed contours.
 A \emph{cycle} is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of closed
 contours; its trace is $\Gamma^*=\bigcup\gamma_j^*$,
 $\int_\Gamma f=\sum_j\int_{\gamma_j}f$ and $\wind\Gamma c=\sum_j\wind{\gamma_j}c$ for
-$c\notin\Gamma^*$. A cycle $\Gamma$ in an open set $U$ is \emph{homologous to
+$c\notin\Gamma^*$. We write $-\gamma$ for the reverse path, so that $\int_{-\gamma}f=-\int_\gamma f$
+and $\wind{-\gamma}c=-\wind\gamma c$. A cycle $\Gamma$ in an open set $U$ is \emph{homologous to
 zero} in $U$ if $\wind\Gamma a=0$ for every $a\notin U$.
 \end{definition}
 
@@ -504,7 +510,7 @@ Cauchy's formula $a_n=\frac1{2\pi i}\int_{C(0;r)}\frac{f(w)}{w^{n+1}}\dd w$,
 discretised by the trapezoidal rule with $N$ equally spaced points
 $w_k=re^{2\pi ik/N}$, becomes $a_n\approx\frac1{Nr^n}\sum_kf(w_k)e^{-2\pi ikn/N}$:
 a discrete Fourier transform of the values on the circle. For a polynomial of
-degree $<N$ (with $r=1$) it is exact; for a general holomorphic $f$ the error
+degree $<N$ it is exact; for a general holomorphic $f$ the error
 is the sum of the coefficients $a_{n+jN}r^{jN}$, $j\ne0$, which decays
 geometrically with $N$. This is how one computes, with one FFT, the exact
 distribution of a sum of independent Bernoulli variables with different
@@ -590,7 +596,7 @@ $f$ is constant.
 
 \begin{exercise}[Interpolation problems]
 \label{cauchy-formula:exr:interpolation}
-Does there exist $f\in\Hol(\D)$ with (a) $f(\frac1n)=\frac1{n^2}$ for $n\ge2$;
+Does there exist $f\in\Hol(\D)$ with, for $n\ge2$, (a) $f(\frac1n)=\frac1{n^2}$;
 (b) $f(\frac1n)=\frac n{n+1}$; (c) $f(\frac1n)=\frac1{\sqrt n}$; (d)
 $\abs{f^{(n)}(0)}\ge n!\,2^n$ for all $n$?
 \end{exercise}

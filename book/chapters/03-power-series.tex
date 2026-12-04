@@ -339,8 +339,8 @@ above is the ratio of the circumference of a circle to its diameter. Part
 
 \begin{pitfall}[Complex sine and cosine are unbounded]
 For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$.
-The inequalities $\abs{\cos z}\le1$, $\abs{\sin z}\le1$ hold only on the real
-axis. On the other hand, the zeros of $\sin$ and $\cos$ are all real
+The inequalities $\abs{\cos z}\le1$, $\abs{\sin z}\le1$ hold on the real axis but
+not on $\C$. On the other hand, the zeros of $\sin$ and $\cos$ are all real
 (\cref{power-series:exr:trig-zeros}).
 \end{pitfall}
 
@@ -427,7 +427,7 @@ constant on the domain $U$ (\cref{complex-plane:prop:locally-constant}).
 \begin{pitfall}[The logarithm does not turn products into sums]
 $\Log(zw)=\Log z+\Log w$ fails in general: for $z=w=e^{3i\pi/4}$,
 $\Log z+\Log w=\frac{3i\pi}2$, but $zw=e^{3i\pi/2}=-i$ and
-$\Log(-i)=-\frac{i\pi}2$. The two sides always differ by an element of
+$\Log(-i)=-\frac{i\pi}2$. When $zw\notin(-\infty,0]$, the two sides differ by an element of
 $2\pi i\Z$, and they agree when $\Arg z+\Arg w\in(-\pi,\pi)$, for instance
 when $\Re z,\Re w>0$. There is no branch of the logarithm on
 $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
@@ -436,7 +436,7 @@ $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
 \begin{definition}[Complex powers]
 \label{power-series:def:powers}
 For $\alpha\in\C$ and $z\in\C\setminus(-\infty,0]$, the \emph{principal
-power} is $z^\alpha=e^{\alpha\Log z}$. For a fixed $a\ne0$, the
+power} is $z^\alpha=e^{\alpha\Log z}$. For a fixed $a\in\C\setminus(-\infty,0]$, the
 \emph{exponential to base $a$} is $a^z=e^{z\Log a}$ (any branch value of
 $\log a$ may be used instead of $\Log a$; the choice must be stated).
 \end{definition}

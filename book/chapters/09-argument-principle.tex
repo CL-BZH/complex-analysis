@@ -58,7 +58,7 @@ $U$.
 \begin{lemma}[Logarithmic derivative]
 \label{argument-principle:lem:log-derivative}
 If $f(z)=(z-a)^mh(z)$ near $a$, with $h$ holomorphic and $h(a)\ne0$, then
-$\frac{f'}f=\frac m{z-a}+\frac{h'}h$ near $a$, $a\ne z$. So $f'/f$ has a simple pole with
+$\frac{f'}f=\frac m{z-a}+\frac{h'}h$ for $z\ne a$ near $a$. So $f'/f$ has a simple pole with
 residue $m$ at $a$ if $m\ne0$, and for $g$ holomorphic at $a$,
 $\Res\bigl(g\frac{f'}f,a\bigr)=m\,g(a)$.
 \end{lemma}
@@ -74,7 +74,7 @@ Let $U$ be a domain, $f$ meromorphic on $U$ and not identically zero, $g$
 holomorphic on $U$, and $\Gamma$ a cycle homologous to zero in $U$ that contains
 no zero or pole of $f$. Then
 \[
-  \frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum_{a\in U}\wind\Gamma a\ord_a(f)\,g(a),
+  \frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum_{a\in U\setminus\Gamma^*}\wind\Gamma a\ord_a(f)\,g(a),
 \]
 where only finitely many terms are non-zero. In particular, with $g=1$, the
 integral $\frac1{2\pi i}\int_\Gamma\frac{f'}f$ is the number of zeros minus the number of
@@ -157,7 +157,7 @@ $\abs{p(z)-z^n}\le\sum\abs{a_k}r^{n-1}<r^n$; so $p$ has $n$ zeros in $\ball0r$, 
 
 \begin{mlthread}[Counting eigenvalues with contour integrals]
 If $A$ is an $n\times n$ matrix with characteristic polynomial $p(z)=\det(zI-A)$,
-then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$ (diagonalise, or use Jacobi's
+then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$ (triangularise, or use Jacobi's
 formula for the derivative of a determinant). So
 \[
   \frac1{2\pi i}\int_\Gamma\operatorname{tr}\bigl((zI-A)^{-1}\bigr)\dd z
@@ -198,8 +198,11 @@ at the others $f'\ne0$, so each is simple.
 \end{proof}
 
 So, near a point where $f'(z_0)\ne0$ ($m=1$), $f$ is one-to-one; near a point
-where $f'$ has a zero of order $m-1$, $f$ behaves like $z\mapsto z^m$. Angles at
-such a point are multiplied by $m$, and $f$ is not conformal there, which
+where $f'$ has a zero of order $m-1$, $f$ behaves like $z\mapsto z^m$: write
+$f-w_0=(z-z_0)^mh$ with $h(z_0)\ne0$, and $h=k^m$ on a disc
+(\cref{cauchy-formula:cor:log-simply-connected}); then $f=w_0+\varphi^m$ with
+$\varphi=(z-z_0)k$ and $\varphi'(z_0)\ne0$, so $\varphi$ is conformal at $z_0$. Angles at
+such a point are therefore multiplied by $m$, and $f$ is not conformal there, which
 complements \cref{differentiability:thm:conformal}.
 
 \begin{theorem}[Open mapping theorem]
@@ -259,7 +262,7 @@ injective and $w=f(z)$ with $\abs{z-z_0}<\rho$).
 Let $U$ be a domain and $f_n\in\Hol(U)$ converge to $f$ uniformly on compact
 subsets of $U$. If $f$ is not identically zero and $\cball c r\subseteq U$ with
 $f\ne0$ on $C(c;r)$, then for large $n$, $f_n$ and $f$ have the same number of
-zeros in $\ball cr$. Consequently:
+zeros in $\ball cr$, counted with order. Consequently:
 \begin{enumerate}[label=(\roman*)]
   \item if every $f_n$ has no zero in $U$, then $f$ has no zero in $U$ or is
         identically zero;
@@ -342,12 +345,12 @@ Show that an injective entire function is of the form $f(z)=az+b$ with $a\ne0$.
 Casorati--Weierstrass and open mapping theorems.}
 \end{exercise}
 
-\begin{exercise}[Maximum principle and connectedness]
+\begin{exercise}[Consequences of the open mapping theorem]
 \label{argument-principle:exr:open-max}
 (a) Deduce the maximum modulus principle from the open mapping theorem.
-(b) Show that if $f$ is holomorphic on a domain and $\Re f$ has a local maximum,
+(b) Show that if $f$ is holomorphic on a domain $U$ and $\Re f$ has a local maximum,
 then $f$ is constant.
-(c) Show that if $f$ is holomorphic on a domain and $f(U)$ lies on a line or
+(c) Show that if $f$ is holomorphic on a domain $U$ and $f(U)$ lies on a line or
 a circle, then $f$ is constant.
 \end{exercise}
 

@@ -67,8 +67,8 @@ coefficients are unique: if $f=\sum b_n(z-c)^n$ on $A$, then $b_n=a_n$.
 
 \begin{proof}
 \emph{Independence of $\rho$.} The integrand is holomorphic on $A$, and two
-circles $C(c;\rho)$, $C(c;\rho')$ in $A$ are homotopic in $A$
-(\cref{cauchy-theorem:exr:annulus}), so the integrals agree by
+circles $C(c;\rho)$, $C(c;\rho')$ in $A$ are homotopic in $A$ as closed paths,
+by $H(s,t)=c+((1-s)\rho+s\rho')e^{it}$, so the integrals agree by
 \cref{cauchy-theorem:thm:homotopy}.
 
 \emph{Expansion.} Fix $z\in A$ and choose $r<\rho_1<\abs{z-c}<\rho_2<R$. The
@@ -95,7 +95,8 @@ Integrating term by term, $-\frac1{2\pi i}\int_{C(c;\rho_1)}\frac{f(w)}{w-z}\dd 
 =\sum_{n\ge1}a_{-n}(z-c)^{-n}$, with $n=m+1$.
 
 \emph{Convergence and uniqueness.} The two parts converge for every $z\in A$,
-so their radii are at least $R$ and at most $r$ respectively, which gives
+so the first has radius of convergence at least $R$ and the second, as a
+power series in $\frac1{z-c}$, at least $\frac1r$, which gives
 absolute and locally uniform convergence. If $f=\sum b_n(z-c)^n$ on $A$, then
 for $\rho\in(r,R)$ the series converges uniformly on $C(c;\rho)$, and
 integrating term by term against $(w-c)^{-n-1}$,
@@ -127,7 +128,7 @@ sequence model, is described by its impulse response $(h_n)_{n\in\Z}$ and its
 convergence is an annulus $r<\abs z<R$. The filter is causal ($h_n=0$ for $n<0$)
 iff $H$ has no positive powers of $z$, so the annulus extends to $\infty$; and it
 is bounded-input bounded-output stable iff $\sum\abs{h_n}<\infty$, which implies
-that the annulus contains the unit circle. Together: a causal stable rational
+that the closed annulus contains the unit circle. Together: a causal stable rational
 filter has all its poles inside the unit disc. The same function evaluated
 on the unit circle, $H(e^{i\omega})$, is the frequency response. \Cref{ch:transforms}
 develops the $z$-transform.
@@ -206,7 +207,8 @@ zero has a finite order $m$ (\cref{cauchy-formula:prop:order}), and (iii) holds.
 
 \begin{theorem}[Casorati--Weierstrass]
 \label{laurent:thm:casorati}
-If $c$ is an essential singularity of $f$, then for every $\rho>0$ the image
+If $c$ is an essential singularity of $f\in\Hol(A(c;0,R))$, then for every
+$\rho\in(0,R]$ the image
 $f(A(c;0,\rho))$ is dense in $\C$.
 \end{theorem}
 
@@ -227,7 +229,7 @@ $1$. (b) $\frac{e^z}{z^2}=\frac1{z^2}+\frac1z+\frac12+\frac z6+\cdots$: pole of 
 $2$. (c) $e^{1/z}=\sum_{n\ge0}\frac1{n!}z^{-n}$: essential. Along the positive real
 axis $e^{1/x}\to\infty$, along the negative one $e^{1/x}\to0$, and on the imaginary
 axis $\abs{e^{1/(iy)}}=1$; in fact $e^{1/z}$ takes every non-zero value in every
-punctured disc around $0$: $e^{1/z}=w$ iff $\frac1z=\log w+2\pi ik$, and these $z$
+punctured disc around $0$: $e^{1/z}=w$ iff $\frac1z=\ell+2\pi ik$, $k\in\Z$, where $e^\ell=w$, and these $z$
 accumulate at $0$.
 \end{example}
 
@@ -273,15 +275,21 @@ non-zero; a pole of order $m$ means that the series stops at $a_mz^m$.
 \label{laurent:def:meromorphic}
 A function $f$ is \emph{meromorphic} on an open set $U$ if there is a set
 $P\subseteq U$ without limit point in $U$ such that $f$ is holomorphic on
-$U\setminus P$ and has a pole at each point of $P$. Setting $f=\infty$ on $P$
-makes $f$ a continuous map $U\to\Chat$ (\cref{laurent:thm:poles}).
+$U\setminus P$ and has a pole at each point of $P$.
 \end{definition}
+
+Setting $f=\infty$ on $P$ makes $f$ a continuous map $U\to\Chat$
+(\cref{laurent:thm:poles}).
 
 Rational functions $p/q$ (with $p,q$ polynomials without common root) are
 meromorphic on $\C$, with poles at the roots of $q$; so are $\tan z$ and
 $\frac1{\sin z}$, with poles at $\frac\pi2+\pi\Z$ and $\pi\Z$. Sums, products and
 quotients (by a function not identically zero, on a domain) of meromorphic
-functions are meromorphic, after removing the removable singularities.
+functions are meromorphic, after removing the removable singularities: near
+any point, $f=(z-a)^kf_1$ and $g=(z-a)^lg_1$ with $k,l\in\Z$ and $f_1,g_1$
+holomorphic and non-zero at $a$ (\cref{laurent:thm:poles},
+\cref{cauchy-formula:prop:order}), so $fg$ and $f/g$ are $(z-a)^{k\pm l}$ times
+such a function, and $(z-a)^{-\min(k,l)}(f+g)$ is holomorphic at $a$.
 
 \begin{theorem}[Meromorphic functions on the sphere]
 \label{laurent:thm:rational}

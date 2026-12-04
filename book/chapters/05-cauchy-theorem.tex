@@ -82,8 +82,8 @@ $T_n$ shrinks to $z_0$. So $I(T)=0$.
 
 \begin{remark}
 The proof uses only that $f$ is complex differentiable at each point, not
-that $f'$ is continuous. Cauchy's original proof assumed continuity of $f'$
-and used Green's theorem; Goursat's argument removes this assumption, which
+that $f'$ is continuous. The classical proof assumes continuity of $f'$
+and uses Green's theorem; Goursat's argument removes this assumption, which
 matters because the continuity of $f'$ is a \emph{consequence} of the theory
 (\cref{ch:cauchy-formula}).
 \end{remark}
@@ -95,7 +95,9 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \end{corollary}
 
 \begin{proof}
-If $p\notin T$, $T$ is a compact subset of the open set $U\setminus\{p\}$ and
+If the vertices of $T$ are collinear, $\int_{\partial T}f=0$ for any continuous $f$:
+the three segments lie on one line and their integrals cancel by additivity. So
+assume $T$ non-degenerate. If $p\notin T$, $T$ is a compact subset of the open set $U\setminus\{p\}$ and
 the theorem applies. If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
 choose points $b'$ on $[p,b]$ and $c'$ on $[p,c]$ close to $p$; $T$ is cut
 into the small triangle $T'$ with vertices $p,b',c'$ and two triangles not
@@ -114,10 +116,12 @@ previous case to each.
 \begin{definition}[Star-shaped set]
 \label{cauchy-theorem:def:star}
 A set $U$ is \emph{star-shaped} with respect to $z_0\in U$ if
-$[z_0,z]\subseteq U$ for every $z\in U$. Convex sets, in particular discs and
-half-planes, are star-shaped with respect to each of their points; the slit
-plane $\C\setminus(-\infty,0]$ is star-shaped with respect to $1$.
+$[z_0,z]\subseteq U$ for every $z\in U$.
 \end{definition}
+
+Convex sets, in particular discs and half-planes, are star-shaped with respect
+to each of their points; the slit plane $\C\setminus(-\infty,0]$ is star-shaped
+with respect to $1$.
 
 \begin{theorem}[Cauchy's theorem for star-shaped sets]
 \label{cauchy-theorem:thm:star}
@@ -206,7 +210,8 @@ hence connected, and contains $\gamma(t_j)$; on it $F_{j+1}-F_j$ has zero
 derivative, so it is constant. Adding constants successively to
 $F_2,F_3,\dots$, we may assume $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
 $\Phi=F_j\circ\gamma$ on $[t_{j-1},t_j]$ is well defined at the partition
-points and is a primitive along $\gamma$.
+points and is a primitive along $\gamma$: near $t_j$, $\gamma(t)\in D_j\cap D_{j+1}$ by
+continuity, where $F_j=F_{j+1}$, so $\Phi=F_j\circ\gamma$ on a neighbourhood of $t_j$.
 
 \emph{Uniqueness.} If $\Phi_1,\Phi_2$ are primitives along $\gamma$, each $t$
 has a neighbourhood $J$ on which $\Phi_k=G_k\circ\gamma$ with $G_k$ primitives on
@@ -216,7 +221,9 @@ connected interval $[a,b]$ is constant.
 
 \emph{Contours.} If $\gamma$ is a contour, on each subinterval where
 $\Phi=F\circ\gamma$ the fundamental theorem gives
-$\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$; summing over a partition gives
+$\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$; summing over a partition of $[a,b]$
+subordinate to these neighbourhoods (a Lebesgue number of the cover;
+\emph{Topology}, Chapter~11) gives
 $\Phi(b)-\Phi(a)=\int_\gamma f$.
 \end{proof}
 
@@ -379,7 +386,7 @@ By \cref{cauchy-theorem:thm:star} the integral is $0$:
   \int_{-R}^Rf(x)\dd x+\int_{[R,R+i\xi]}f-\int_{-R}^Rf(x+i\xi)\dd x
   -\int_{[-R,-R+i\xi]}f=0 .
 \]
-On the vertical sides, $z=\pm R+iy$ with $\abs y\le\abs\xi$, and
+On the vertical sides, $z=\pm R+iy$ with $y$ between $0$ and $\xi$, and
 $\abs{f(z)}=e^{-\Re(z^2)/2}=e^{-(R^2-y^2)/2}\le e^{-(R^2-\xi^2)/2}$; each side
 has length $\abs\xi$, so its integral tends to $0$ as $R\to\infty$. Letting
 $R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
@@ -515,8 +522,8 @@ holomorphic branch on $\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$.
 
 \begin{exercise}[Two homotopies]
 \label{cauchy-theorem:exr:homotopies}
-(a) Show that any two closed paths in $\C\setminus\{0\}$ with the same
-winding number around $0$ are homotopic as closed paths in
+(a) Show that any two closed paths in $\C\setminus\{0\}$, defined on the same
+interval $[a,b]$, with the same winding number around $0$ are homotopic as closed paths in
 $\C\setminus\{0\}$, by first deforming each onto the unit circle.
 (b) Show that the circle $C(0;1)$ is not null-homotopic in $\C\setminus\{0\}$
 but is null-homotopic in $\C\setminus\{2\}$.

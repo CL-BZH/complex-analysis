@@ -67,7 +67,8 @@ From \emph{Topology}, Chapter~19.
         connected spaces are connected; path-connected spaces are connected.
   \item Open connected subsets of $\R^n$ are path-connected (reproved, with
         polygonal paths, as \cref{complex-plane:thm:polygonal}).
-  \item The components of an open subset of $\R^n$ are open.
+  \item The components of an open subset of $\R^n$ are open (proved here in
+        \cref{complex-plane:exr:components} for $\C$).
 \end{itemize}
 
 % =====================================================================
@@ -95,8 +96,10 @@ From \emph{Topology}, Chapter~22.
 From \emph{Measure Theory}, Chapters~6--8. Used from \cref{ch:entire} on, and
 in a few solutions.
 \begin{itemize}
-  \item \emph{Monotone and dominated convergence} (Chapter~6). If $f_n\to f$
-        pointwise and $\abs{f_n}\le g$ with $g$ integrable, then $\int f_n\to\int f$.
+  \item \emph{Monotone and dominated convergence} (Chapter~6). If $0\le f_n\uparrow f$,
+        then $\int f_n\to\int f$; hence $\int\sum f_n=\sum\int f_n$ for $f_n\ge0$, and for
+        complex $f_n$ when $\sum\int\abs{f_n}<\infty$. If $f_n\to f$ pointwise (almost
+        everywhere) and $\abs{f_n}\le g$ with $g$ integrable, then $\int f_n\to\int f$.
   \item \emph{Differentiation under the integral sign} (Chapter~6), for
         integrands whose derivative in the parameter is dominated by an
         integrable function.
@@ -119,7 +122,8 @@ in a few solutions.
 From \emph{Functional Analysis}. Only remarks and solutions use these.
 \begin{itemize}
   \item A map between finite-dimensional spaces whose partial derivatives
-        exist and are continuous is differentiable (Chapter~14).
+        exist and are continuous is differentiable (real calculus; compare the
+        exercise on continuous Gateaux derivatives in Chapter~14).
   \item \emph{Bochner's theorem} and random Fourier features (Chapter~9), in the
         machine-learning threads of \cref{ch:cauchy-theorem,ch:residues}.
   \item \emph{Spectral radius formula} $\rho(A)=\lim\norm{A^n}^{1/n}$ (Chapter~10), in the
@@ -141,5 +145,7 @@ Assumed without reference:
         variables, and the symmetry of second partial derivatives of $C^2$
         functions;
   \item $\limsup$ of real sequences, and the comparison, ratio and root tests
-        for series.
+        for series;
+  \item elementary linear algebra: an injective square linear system is
+        invertible, and $\sum_nA^n=(I-A)^{-1}$ for a matrix of norm $<1$.
 \end{itemize}

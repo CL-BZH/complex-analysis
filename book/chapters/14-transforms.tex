@@ -46,7 +46,7 @@ holomorphic on $S_a$ for which there is $A>0$ with
   \abs{f(x+iy)}\le\frac A{1+x^2}\qquad(x+iy\in S_a).
 \]
 Examples are $e^{-x^2}$ (in every $\mathcal F_a$), $\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$) and
-$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$). For $0<b<a$ let $L_y$ be the horizontal line
+$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$). For $\abs y<a$ let $L_y$ be the horizontal line
 $\Im z=y$, traversed from left to right.
 
 \begin{lemma}[Shifting the line of integration]
@@ -169,10 +169,11 @@ Let $f,g$ be continuous of exponential order $c$, with transforms $F,G$.
 (i) On $\{\Re s\ge\sigma\}$, $\sigma>c$, $\abs{f(t)e^{-st}}\le Me^{-(\sigma-c)t}$, so the holomorphic functions
 $\int_0^nf(t)e^{-st}\dd t$ (\cref{entire:lem:integral}) converge uniformly to $F$, which
 is holomorphic with the derivative obtained by differentiating under the
-integral (\cref{cauchy-formula:thm:weierstrass}); the bound is
+integral (\cref{entire:lem:integral,cauchy-formula:thm:weierstrass}; $tf(t)$ is of
+exponential order $c'$ for every $c'>c$); the bound is
 $\int_0^\infty Me^{-(\Re s-c)t}\dd t$. (ii) Integrate by parts on $[0,R]$:
 $\int_0^Rf'e^{-st}=f(R)e^{-sR}-f(0)+s\int_0^Rfe^{-st}$, and $f(R)e^{-sR}\to0$. (iii) $\abs{f*g(t)}\le
-M^2te^{ct}$. By Fubini (the absolute integrand
+M^2te^{ct}$, with $M$ the larger of the constants for $f$ and $g$. By Fubini (the absolute integrand
 $\abs{f(u)}\abs{g(t-u)}e^{-\Re s\,t}$ on $\{0\le u\le t\}$ has finite integral),
 $\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty f(u)e^{-su}\int_u^\infty g(t-u)e^{-s(t-u)}\dd t\dd u=FG$.
 (iv) is immediate.
@@ -183,7 +184,7 @@ $\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty f(u)e^{-su}\int_
 $\Lap(1)=\frac1s$, $\Lap(t^n)=\frac{n!}{s^{n+1}}$, $\Lap(e^{at})=\frac1{s-a}$,
 $\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$, $\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$,
 $\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$; more generally $\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for
-$\alpha>-1$ ($s>0$ real, then by the identity theorem), substituting $st$
+$\alpha>-1$ (for $\alpha<0$ the integral still converges at $0$; $s>0$ real, then by the identity theorem), substituting $st$
 (\cref{transforms:exr:laplace}).
 \end{example}
 
@@ -253,7 +254,7 @@ and value $x_0$ there. By \cref{laurent:thm:laurent}, for every $\rho>R$,
   x_n=\frac1{2\pi i}\int_{C(0;\rho)}X(z)z^{n-1}\dd z,
 \]
 and when $X$ is rational this is the sum of the residues of $X(z)z^{n-1}$ at its
-poles (all inside $C(0;\rho)$, including $0$ if $n=0$). The rules mirror those of
+poles (all inside $C(0;\rho)$, possibly including $0$). The rules mirror those of
 the Laplace transform:
 \begin{itemize}
   \item shift: the transform of $(x_{n+1})_{n\ge0}$ is $zX(z)-zx_0$, and that of $(x_{n+2})$
@@ -270,10 +271,10 @@ half-plane going to the unit disc.
 \begin{example}[Fibonacci numbers]
 \label{transforms:ex:fibonacci}
 Let $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$. The shift rule gives
-$z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let $\phi,\bar\phi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
-For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\bar\phi)}$ has simple poles at $\phi$ and $\bar\phi$ only, so
+$z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let $\phi,\psi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
+For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\psi)}$ has simple poles at $\phi$ and $\psi$ only, so
 \[
-  x_n=\frac{\phi^n}{\phi-\bar\phi}+\frac{\bar\phi^n}{\bar\phi-\phi}=\frac{\phi^n-\bar\phi^n}{\sqrt5}\qquad\text{(Binet's formula)}.
+  x_n=\frac{\phi^n}{\phi-\psi}+\frac{\psi^n}{\psi-\phi}=\frac{\phi^n-\psi^n}{\sqrt5}\qquad\text{(Binet's formula)}.
 \]
 \end{example}
 

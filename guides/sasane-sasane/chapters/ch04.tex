@@ -11,7 +11,7 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-4.1 & series of complex numbers & Section~\bookref{power-series:sec:uniform} \\
+4.1 & series of complex numbers & Section~\bookref{complex-plane:sec:topology} \\
 4.2 & power series, radius of convergence, holomorphy of the sum &
   Theorems~\bookref{power-series:thm:radius},
   \bookref{power-series:thm:holomorphic} \\
@@ -52,9 +52,9 @@ $\limsup$ formula in Exercise~4.13. The book states the Cauchy--Hadamard formula
 in Theorem~\bookref{power-series:thm:radius}.
 
 \paragraph{Residue theorem for homotopically trivial paths.} Their residue
-theorem (Theorem~4.20) is for a closed path in a domain that is homotopic to a
-point in the domain, with the winding numbers hidden in the statement
-(circles around each pole). The book proves it for cycles homologous to zero,
+theorem (Theorem~4.20) is for finitely many poles and a closed path that, for
+each pole $p_k$, is homotopic in $D\setminus\{p_k\}$ to a small circle around $p_k$: the
+winding numbers are all $1$ and are hidden in the statement. The book proves it for cycles homologous to zero,
 with winding numbers (Theorem~\bookref{residues:thm:residue}).
 
 \paragraph{The argument principle and zeta in exercises.} The argument principle
@@ -89,7 +89,7 @@ $x_n=f_{n-1}$.
 No. & What is asked & In the book \\
 \midrule
 \endhead
-4.1--4.3 & terms of a convergent series tend to $0$; absolute convergence; tails & Section~\bookref{power-series:sec:uniform} \\
+4.1--4.3 & terms of a convergent series tend to $0$; absolute convergence; tails & Section~\bookref{complex-plane:sec:topology} \\
 4.4--4.5, 4.16 & geometric series and its derivatives; $\sum n^2z^{n-1}$ & Theorem~\bookref{power-series:thm:holomorphic} \\
 4.6 & $\sum n^{-s}$ converges for $\Re s>1$ & Example~\bookref{cauchy-formula:ex:zeta} \\
 4.7, 4.9, 4.13 & properties of the radius; the root test; the $\limsup$ formula & Theorem~\bookref{power-series:thm:radius} \\
@@ -115,7 +115,7 @@ No. & What is asked & In the book \\
   Theorem~\bookref{cauchy-formula:thm:maximum}, Corollary~\bookref{cauchy-formula:cor:minimum} \\
 4.51, 4.53 & Laurent expansions in several annuli; an integral from a Laurent series & Exercise~\bookref{laurent:exr:expansions} \\
 4.52 & Bessel functions as Laurent coefficients of $e^{\frac w2(z-\frac1z)}$ & Theorem~\bookref{laurent:thm:laurent} \\
-4.54--4.57, 4.62 & classifying singularities: $\cos(1/z)$, $\frac{\Log(1+z)}{z^2}$, $\frac z{e^z-1}$, $\sin z/z^2$, \dots &
+4.54--4.57, 4.62 & classifying singularities: $\cos(e^{1/z})$, $\frac{\Log(1+z)}{z^2}$, $\frac z{e^z-1}$, $\sin z/z^2$, \dots &
   Example~\bookref{laurent:ex:singularities}, Exercises~\bookref{laurent:exr:classify}, \bookref{laurent:exr:bernoulli} \\
 4.58--4.60, 4.63 & poles as zeros of $1/f$; the residue formula at a pole of order $m$ &
   Theorem~\bookref{laurent:thm:poles}, Proposition~\bookref{residues:prop:computing} \\
@@ -127,7 +127,7 @@ No. & What is asked & In the book \\
 4.71--4.73, 4.76--4.77 & trigonometric integrals by residues & Example~\bookref{residues:ex:trig}, Exercise~\bookref{residues:exr:trig} \\
 4.74--4.75 & residues at simple poles; $\Res(\frac1{\sin z},k\pi)=(-1)^k$ & Proposition~\bookref{residues:prop:computing} \\
 4.78 & the generating function of the Fibonacci numbers & Example~\bookref{transforms:ex:fibonacci} \\
-4.80--4.81 & rational integrals over $\R$; $\int_\R\frac{e^{i\xi x}}{1+x^2}\dd x=\pi e^{-\abs\xi}$ &
+4.80--4.81 & rational integrals over $\R$; $\int_\R\frac{e^{-i\xi x}}{1+x^2}\dd x=\pi e^{-\abs\xi}$ &
   Examples~\bookref{residues:ex:rational}, \bookref{residues:ex:cauchy} \\
 4.82 & $\sum\frac1{n^2}=\frac{\pi^2}6$ with $\frac{\cos\pi z}{z^2\sin\pi z}$ & Example~\bookref{residues:ex:basel} \\
 \bottomrule

@@ -63,7 +63,8 @@ version (Theorem~\bookref{cauchy-formula:thm:homology}), which they do not need.
 
 \paragraph{Circles only in the integral formula.} Their Cauchy integral formula
 (Theorem~3.13) is for circular paths, which suffices for Taylor expansions and
-Liouville. The book proves the disc version
+Liouville; Corollary~3.15 extends it, at the centre, to closed paths homotopic in
+$D\setminus\{z_0\}$ to such a circle. The book proves the disc version
 (Theorem~\bookref{cauchy-formula:thm:formula-disc}) and later the general one with
 winding numbers.
 
@@ -84,15 +85,20 @@ Lemma~\bookref{cauchy-formula:lem:cauchy-type}).
 
 \begin{pitfall}[Smooth paths in definitions]
 Their primitives on a simply connected domain (Theorem~3.12) are built by
-integrating along smooth paths, which exist in every domain because stepwise
-paths can be smoothed at the corners. The book integrates along contours
-(piecewise smooth), which avoids the issue.
+integrating along ``smooth'' paths, although the proof concatenates them; read
+piecewise smooth, as the book does (contours).
 \end{pitfall}
 
 \begin{pitfall}[The extra assumption in the main proof]
 The proof of Theorem~3.9 in their Section~3.4 assumes that the homotopy is
 twice continuously differentiable. Read their appendix (or the book's proof) for
 the general statement, which the rest of their book uses.
+\end{pitfall}
+
+\begin{pitfall}[A misprint]
+In Morera's theorem (Theorem~3.19) the rectangular paths should lie in the disc
+$\Delta$, not merely in $D$: that is what the proof uses. (The book's
+Theorem~\bookref{cauchy-formula:thm:morera} uses triangles.)
 \end{pitfall}
 
 % =====================================================================
@@ -120,9 +126,9 @@ No. & What is asked & In the book \\
 3.16, 3.18--3.20 & integrals by primitives: $\cos z$, $\frac1{1-it}$, $e^z$ (real integrals of $e^{ax}\cos bx$), a circle integral of $\exp$ &
   Theorem~\bookref{contour-integrals:thm:ftc} \\
 3.17 & $\abs{f'}\le1$ on $\D$ implies $f$ is $1$-Lipschitz & Theorem~\bookref{contour-integrals:thm:ftc} \\
-3.22--3.24, 3.28 & homotopies between circles and ellipses; circles that are not homotopic in $\C\setminus\{0\}$; a circle and its reverse &
-  Definition~\bookref{cauchy-theorem:def:homotopy}, Corollary~\bookref{cauchy-theorem:cor:winding-homotopy} \\
-3.25 & $\int_0^{2\pi}\frac{\dd\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab}$ via an ellipse & Exercise~\bookref{cauchy-theorem:exr:homotopies} \\
+3.22--3.24, 3.28 & homotopies between circles and ellipses; homotopy is an equivalence relation; circles that are not homotopic in $\C\setminus\{0\}$; a circle and its reverse &
+  Definition~\bookref{cauchy-theorem:def:homotopy}, Corollary~\bookref{cauchy-theorem:cor:winding-homotopy}, Exercise~\bookref{cauchy-theorem:exr:homotopies} \\
+3.25 & $\int_0^{2\pi}\frac{\dd\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab}$ via an ellipse & Theorem~\bookref{cauchy-theorem:thm:homotopy} \\
 3.26 & $\int\frac{\dd z}z$ around a square is $2\pi i$ & Example~\bookref{contour-integrals:ex:winding-circle} \\
 3.27 & integrals of $\Log(z-4i)$, $\frac1{z-1}$ and a principal power around $\abs z=3$ & Theorem~\bookref{cauchy-theorem:thm:star} \\
 3.29 & the winding number of a closed path is an integer & Theorem~\bookref{contour-integrals:thm:winding-integral} \\

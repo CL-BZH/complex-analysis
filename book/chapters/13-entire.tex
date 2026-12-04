@@ -98,7 +98,7 @@ so $\sum_{n\le N}f_n'/f_n=P_N'/P_N\to F'/F$ uniformly on compact sets where $F\n
 \label{entire:sec:weierstrass}
 % =====================================================================
 
-The product $\prod(1-z/a_n)$ converges only if $\sum1/\abs{a_n}<\infty$. Weierstrass's idea
+The product $\prod(1-z/a_n)$ converges absolutely only if $\sum1/\abs{a_n}<\infty$. Weierstrass's idea
 is to multiply each factor by an exponential that makes it closer to $1$
 without adding zeros.
 
@@ -219,7 +219,8 @@ original argument.
 \begin{lemma}[Holomorphic integrals]
 \label{entire:lem:integral}
 Let $U$ be open, $[a,b]$ compact, and $\phi\colon[a,b]\times U\to\C$ continuous and
-holomorphic in $z$ for each $t$. Then $\Phi(z)=\int_a^b\phi(t,z)\dd t$ is holomorphic on $U$.
+holomorphic in $z$ for each $t$. Then $\Phi(z)=\int_a^b\phi(t,z)\dd t$ is holomorphic on $U$,
+and if $\partial_z\phi$ is continuous on $[a,b]\times U$, then $\Phi'(z)=\int_a^b\partial_z\phi(t,z)\dd t$.
 \end{lemma}
 
 \begin{proof}
@@ -227,7 +228,9 @@ $\Phi$ is continuous, by uniform continuity of $\phi$ on $[a,b]\times K$ for com
 $K\subseteq U$. For a closed triangle $T\subseteq U$, Fubini's theorem for continuous
 functions on $[a,b]\times\partial T$ gives
 $\int_{\partial T}\Phi=\int_a^b\int_{\partial T}\phi(t,z)\dd z\dd t=0$, by Goursat's theorem
-(\cref{cauchy-theorem:thm:goursat}). Morera's theorem concludes.
+(\cref{cauchy-theorem:thm:goursat}). Morera's theorem concludes. For the
+derivative, write $\Phi'(z)=\frac1{2\pi i}\int_{C(z;r)}\frac{\Phi(\zeta)}{(\zeta-z)^2}\dd\zeta$ (\cref{cauchy-formula:thm:taylor}),
+exchange the integrals by Fubini, and apply the same formula to each $\phi(t,\cdot)$.
 \end{proof}
 
 \begin{definition}[Gamma function]
@@ -325,7 +328,7 @@ the \emph{digamma function}
 \begin{mlthread}[The digamma function in variational inference]
 For a Dirichlet distribution with parameters $\alpha_1,\dots,\alpha_K>0$ and
 $\alpha_0=\sum\alpha_i$, the expected log-probabilities are
-$\mathbb E[\log\theta_i]=\psi(\alpha_i)-\psi(\alpha_0)$: differentiate the normalising constant
+$\mathbb E[\log\theta_i]=\psi(\alpha_i)-\psi(\alpha_0)$: differentiate the logarithm of the normalising constant
 $\prod\Gamma(\alpha_i)/\Gamma(\alpha_0)$ with respect to $\alpha_i$. These expectations are the core
 of the variational updates in latent Dirichlet allocation and other
 conjugate-exponential models, and the gradients of Gamma, Beta and

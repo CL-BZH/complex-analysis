@@ -267,7 +267,7 @@ delaying the signal multiplies the phasor by $e^{-2\pi i\nu\tau}$. The same
 idea appears in transformer models. \emph{Rotary position embeddings} group
 the coordinates of a query or key vector in pairs, read each pair as a
 complex number $q_j$, and multiply it by $e^{im\theta_j}$ at position $m$.
-Since $\conj{e^{im\theta}}e^{in\theta}=e^{i(n-m)\theta}$, the real part
+Since $e^{im\theta}\conj{e^{in\theta}}=e^{i(m-n)\theta}$, the real part
 $\Re\bigl(q_je^{im\theta_j}\,\conj{k_je^{in\theta_j}}\bigr)$ of the
 inner product between a query at position $m$ and a key at position $n$
 depends on the positions only through $m-n$: the model sees relative
@@ -333,10 +333,11 @@ $\Re$ and $\Im$. Polynomials are continuous on $\C$, and rational functions
 $p/q$ on $\{q\ne0\}$.
 
 \begin{pitfall}[The principal argument is not continuous]
-$\Arg$ is continuous on $\C\setminus(-\infty,0]$ but jumps across the
+$\Arg$ is continuous on $\C\setminus(-\infty,0]$
+(\cref{complex-plane:exr:arg}) but jumps across the
 negative real axis: $\Arg(-1+i/n)\to\pi$ while $\Arg(-1-i/n)\to-\pi$. No
 choice of argument can be continuous on all of $\C\setminus\{0\}$
-(\cref{ch:contour-integrals} proves this with the winding number). This is the
+(\cref{contour-integrals:cor:no-log}). This is the
 origin of \emph{branch cuts}.
 \end{pitfall}
 

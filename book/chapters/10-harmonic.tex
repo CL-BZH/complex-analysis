@@ -72,6 +72,12 @@ of a holomorphic function. In particular it is $C^\infty$, and all its partial
 derivatives are harmonic.
 \end{corollary}
 
+\begin{proof}
+A disc is simply connected, so \cref{harmonic:thm:conjugate} gives $u=\Re f$ there;
+$f$ is $C^\infty$ (\cref{cauchy-formula:thm:taylor}), hence so is $u$, and
+$u_x=\Re f'$, $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic functions.
+\end{proof}
+
 \begin{example}[$\log\abs z$]
 \label{harmonic:ex:log}
 $u(z)=\log\abs z=\frac12\log(x^2+y^2)$ is harmonic on $\C\setminus\{0\}$: on any slit

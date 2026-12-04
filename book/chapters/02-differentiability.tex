@@ -199,7 +199,8 @@ $U\subseteq\R^2$ open, is \emph{(real) differentiable} at $a$ if there is a
 linear map $L\colon\R^2\to\R^2$ with $F(a+h)=F(a)+L(h)+o(\abs h)$; then $L$
 has the Jacobian matrix of partial derivatives, and a map whose partial
 derivatives exist and are continuous near $a$ is differentiable at $a$ (real
-calculus; \emph{Functional Analysis}, Chapter~14).
+calculus; compare \emph{Functional Analysis}, Chapter~14, exercise on continuous
+Gateaux derivatives).
 
 \begin{theorem}[Cauchy--Riemann equations, sufficiency]
 \label{differentiability:thm:cr-sufficient}
@@ -302,8 +303,8 @@ ascent is $h=\frac{\partial L}{\partial\conj z}$, so gradient descent reads
 $z\leftarrow z-2\eta\frac{\partial L}{\partial\conj z}$, which is the
 ordinary gradient $L_x+iL_y$ of $L$ as a function on $\R^2$, written as a
 complex number. Automatic differentiation libraries return
-$\conj{\partial L/\partial z}$ or $\partial L/\partial\conj z$ according to
-convention; mixing the two conventions is a classic bug.
+$\partial L/\partial\conj z$ or its conjugate $\partial L/\partial z$ according
+to convention; mixing the two conventions is a classic bug.
 \end{mlthread}
 
 % =====================================================================
@@ -458,7 +459,7 @@ vertical lines under $f$ are orthogonal families of parabolas
 (Section~2.1, Definition~2.1, Lemma~2.1, Propositions~2.2--2.3, conjugation
 in Example~2.12), the Cauchy--Riemann equations (2.2, Theorems~2.4--2.5,
 constant modulus in Example~2.10), and the geometric meaning of the
-derivative (2.3). They call our $\Hol(U)$ $\mathcal O(U)$ as we do.
+derivative (2.3). They write $\mathcal O(U)$ too.
 
 \textbf{Stewart \& Tall.} Their Chapter~4: basic results (4.1), the
 Cauchy--Riemann equations (4.2), connected sets and differentiability (4.3,
