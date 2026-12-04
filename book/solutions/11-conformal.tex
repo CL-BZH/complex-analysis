@@ -1,0 +1,153 @@
+% Solutions to the exercises of Chapter 11: Conformal Maps and the Riemann Mapping Theorem
+\solchapter{ch:conformal}{Conformal Maps and the Riemann Mapping Theorem}
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:find}
+By the proof of Proposition~\ref*{book-conformal:prop:three-points}, the map is
+the cross-ratio
+\[
+  S(z)=\frac{(z-1)(i+1)}{(z+1)(i-1)}=-i\,\frac{z-1}{z+1},
+\]
+since $\frac{1+i}{-1+i}=\frac{(1+i)(-1-i)}{2}=-i$. Check: $S(1)=0$, $S(-1)=\infty$,
+$S(i)=-i\frac{i-1}{i+1}=-i\cdot i=1$. The unit circle passes through $1,i,-1$, so it is
+mapped onto the generalised circle through $0,1,\infty$, that is $\R\cup\{\infty\}$
+(Theorem~\ref*{book-conformal:thm:circles}). The disc, a connected component of
+the complement of the circle in $\Chat$, goes onto a component of the
+complement of $\R\cup\{\infty\}$, a half-plane; since $S(0)=i$, it is $\Hp$.
+
+Let $g(z)=\frac{1+z}{1-z}$, which maps $\D$ onto the right half-plane
+($\Re g(z)=\frac{1-\abs z^2}{\abs{1-z}^2}$) with $g(0)=1$. If $T$ is a Möbius map of $\D$ onto the
+right half-plane with $T(0)=1$, then $g^{-1}\circ T$ is an automorphism of $\D$ fixing
+$0$, hence a rotation (Theorem~\ref*{book-conformal:thm:aut-disc}). So the maps are
+$T(z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z}$, $\theta\in\R$.
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:cross-ratio}
+Two distinct generalised circles meet in at most two points (two circles, or
+a circle and a line, meet in at most two points, and two distinct lines meet
+at $\infty$ and at most one finite point). And through three distinct points of
+$\Chat$ there passes a generalised circle (a line if they are collinear or one
+is $\infty$, the circumcircle otherwise). So three distinct points lie on exactly
+one generalised circle.
+
+Let $z,z_1,z_2,z_3$ be distinct, $\Gamma$ the generalised circle through
+$z_1,z_2,z_3$, and $S$ the Möbius map with $S(z_1)=0$, $S(z_2)=1$, $S(z_3)=\infty$, so that
+$S(z)=(z,z_1,z_2,z_3)$. By Theorem~\ref*{book-conformal:thm:circles}, $S(\Gamma)$ is the
+generalised circle through $0,1,\infty$, namely $\R\cup\{\infty\}$. Since $S$ is a bijection
+of $\Chat$, $z\in\Gamma$ iff $S(z)\in\R\cup\{\infty\}$; and $S(z)\ne\infty$ because $z\ne z_3$. So the four
+points lie on a generalised circle iff the cross-ratio is real.
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:schwarz-pick}
+Fix $w\in\D$ and let $g=\varphi_{f(w)}\circ f\circ\varphi_{-w}$, a holomorphic map $\D\to\D$ with
+$g(0)=\varphi_{f(w)}(f(w))=0$. By the Schwarz lemma
+(Theorem~\ref*{book-conformal:thm:schwarz}), $\abs{g(\zeta)}\le\abs\zeta$. With $\zeta=\varphi_w(z)$, so
+that $\varphi_{-w}(\zeta)=z$, this reads $\abs{\varphi_{f(w)}(f(z))}\le\abs{\varphi_w(z)}$, which is the first
+inequality.
+
+For $z\ne w$, divide it by $\abs{z-w}$:
+\[
+  \Bigl\lvert\frac{f(z)-f(w)}{z-w}\Bigr\rvert\cdot\frac1{\abs{1-\overline{f(w)}f(z)}}\le\frac1{\abs{1-\bar wz}},
+\]
+and let $z\to w$: $\abs{f'(w)}\frac1{1-\abs{f(w)}^2}\le\frac1{1-\abs w^2}$. Rename $w$ as $z$.
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:half-plane}
+\emph{These maps are automorphisms.} For $T(z)=\frac{az+b}{cz+d}$ with real
+coefficients and $ad-bc=1$,
+\[
+  \Im T(z)=\frac{\Im\bigl((az+b)(c\bar z+d)\bigr)}{\abs{cz+d}^2}=\frac{(ad-bc)\Im z}{\abs{cz+d}^2}=\frac{\Im z}{\abs{cz+d}^2},
+\]
+so $T(\Hp)\subseteq\Hp$. The inverse $\frac{dw-b}{-cw+a}$ is of the same kind, so also maps $\Hp$
+into $\Hp$, and $T$ is a bijection of $\Hp$.
+
+\emph{There are no others.} Let $f\in\operatorname{Aut}(\Hp)$ and $C$ the Cayley map. Then
+$C\circ f\circ C^{-1}\in\operatorname{Aut}(\D)$ is Möbius (Theorem~\ref*{book-conformal:thm:aut-disc}), so $f$ is
+Möbius, hence a homeomorphism of $\Chat$ mapping $\Hp$ onto $\Hp$. It maps the
+boundary of $\Hp$ in $\Chat$, which is $\R\cup\{\infty\}$, onto itself (a homeomorphism maps
+closure to closure and interior to interior). So $p=f(0)$, $q=f(1)$, $r=f(\infty)$
+lie in $\R\cup\{\infty\}$. The map $S'$ sending $p,q,r$ to $0,1,\infty$ (the cross-ratio
+formula) has real coefficients, and $f=S'^{-1}$ (both send $0,1,\infty$ to $p,q,r$),
+so $f$ has a real matrix $M$. Dividing $M$ by $\sqrt{\abs{\det M}}$ makes
+$\det M=\pm1$; if it were $-1$, the computation above would give
+$\Im f(z)=-\Im z/\abs{cz+d}^2<0$ on $\Hp$. So $\det M=1$.
+
+A matrix gives the identity iff it is $\lambda I$; real entries and $\det=1$
+force $\lambda^2=1$, so $\lambda=\pm1$. Thus $\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$.
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:joukowski}
+\emph{Injectivity.} $J(z)=J(w)$ iff $(z-w)\bigl(1-\frac1{zw}\bigr)=0$, that is $z=w$ or $zw=1$;
+the latter is impossible if $\abs z,\abs w>1$.
+
+\emph{Image.} For $z=re^{i\theta}$,
+\[
+  J(z)=\frac12\Bigl(r+\frac1r\Bigr)\cos\theta+\frac i2\Bigl(r-\frac1r\Bigr)\sin\theta,
+\]
+so $J$ maps the circle $\abs z=r>1$ onto the ellipse with semi-axes
+$A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)$, whose foci are $\pm\sqrt{A^2-B^2}=\pm1$. On the
+unit circle, $J(e^{i\theta})=\cos\theta\in[-1,1]$. Given $w\in\C$, the equation $J(z)=w$ is
+$z^2-2wz+1=0$, whose two roots (with multiplicity) have product $1$. If
+$w\notin[-1,1]$, no root lies on the unit circle, so exactly one root has modulus
+$>1$. Hence $J$ maps $\{\abs z>1\}$ bijectively onto $\C\setminus[-1,1]$, and it is a
+conformal equivalence (a holomorphic bijection). If $w\in[-1,1]$, the roots have
+modulus $1$, so no point of $\{\abs z>1\}$ maps there.
+
+Since $J(1/z)=J(z)$ and $z\mapsto1/z$ maps $\D\setminus\{0\}$ onto $\{\abs z>1\}$, $J$ also maps
+$\D\setminus\{0\}$ conformally onto $\C\setminus[-1,1]$. (In aerodynamics, $J$ maps circles
+through $-1$ passing near $1$ onto airfoil-shaped curves, the Joukowski
+profiles.)
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:explicit}
+Let $C(z)=\frac{z-i}{z+i}$ be the Cayley map of $\Hp$ onto $\D$ and $g(z)=\frac{1+z}{1-z}$.
+
+(a) $g$ is a bijection of $\Chat$, maps $\D$ onto the right half-plane, and maps
+$\Hp$ onto $\Hp$, since $\Im g(z)=\frac{\Im\bigl((1+z)(1-\bar z)\bigr)}{\abs{1-z}^2}=\frac{2\Im z}{\abs{1-z}^2}$. So it maps the
+half-disc $\D\cap\Hp$ onto the open first quadrant. Then $w\mapsto w^2$ maps the
+quadrant onto $\Hp$, and $C$ maps $\Hp$ onto $\D$. So
+$z\mapsto C\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}$ works.
+
+(b) $z\mapsto C(z^2)=\frac{z^2-i}{z^2+i}$.
+
+(c) $e^{x+iy}$ with $x<0$ and $0<y<\pi$ has modulus $e^x<1$ and argument $y\in(0,\pi)$,
+and every point of the half-disc arises from exactly one such $x+iy$. So $\exp$
+maps the half-strip conformally onto the half-disc, and the composite
+$z\mapsto C\bigl(g(e^z)^2\bigr)$ works.
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:inequivalent}
+Suppose $f\colon\D\setminus\{0\}\to\D$ is a conformal equivalence. It is bounded near $0$, so $0$
+is a removable singularity (Theorem~\ref*{book-laurent:thm:riemann}); extend $f$ to
+$\D$. The extension is non-constant, so $f(\D)$ is open
+(Theorem~\ref*{book-argument-principle:thm:open}), and $f(\D)\subseteq\cl\D$; hence $w=f(0)\in\D$.
+As $f(\D\setminus\{0\})=\D$, there is $z_1\ne0$ with $f(z_1)=w$. Take disjoint discs $B_0$
+around $0$ and $B_1$ around $z_1$ inside $\D$. Then $f(B_0)\cap f(B_1)$ is an open set
+containing $w$, so it contains some $w'\ne w$. Then $w'=f(u)=f(v)$ with $u\in B_0$,
+$v\in B_1$, and $u\ne0$ (as $f(0)=w\ne w'$): two distinct points of $\D\setminus\{0\}$ with the
+same image, a contradiction.
+
+The punctured disc is not simply connected: $C(0;\frac12)$ has winding number $1$
+around $0$, which is outside the domain
+(Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}(iii)).
+
+% ---------------------------------------------------------------------
+\solution{conformal:exr:fixed}
+(a) Let $T(z)=\frac{az+b}{cz+d}$. If $c\ne0$, then $T(\infty)=a/c\ne\infty$, and the finite fixed
+points solve $cz^2+(d-a)z-b=0$, a genuine quadratic: one or two roots. If $c=0$,
+$\infty$ is fixed and the finite fixed points solve $(a-d)z=-b$: one solution if
+$a\ne d$, none if $a=d$, $b\ne0$ (a translation), and every $z$ if $a=d$, $b=0$ (the
+identity).
+
+Let $f\in\operatorname{Aut}(\D)$ fix $p\ne q$ in $\D$. Then $g=\varphi_p\circ f\circ\varphi_{-p}$ fixes $0$ and $\varphi_p(q)\ne0$.
+By Theorem~\ref*{book-conformal:thm:aut-disc}, $g(z)=e^{i\theta}z$, and $g(\varphi_p(q))=\varphi_p(q)$ forces
+$e^{i\theta}=1$. So $g$, and hence $f$, is the identity.
+
+(b) Let $f$ be rational and injective on $\Chat$; it is not constant. Choose a
+Möbius map $T$ with $T(f(\infty))=\infty$, and let $g=T\circ f$, again rational
+(compose the formulas) and injective, with $g(\infty)=\infty$. By injectivity $g$ takes
+the value $\infty$ only at $\infty$, so $g=p/q$ in lowest terms has no finite pole: $q$
+has no root, so $q$ is constant (Theorem~\ref*{book-cauchy-formula:thm:fta}) and $g$ is a
+polynomial. An injective polynomial has degree $1$
+(Exercise~\ref*{book-argument-principle:exr:injective}). So $g(z)=az+b$ and $f=T^{-1}\circ g$
+is Möbius.
