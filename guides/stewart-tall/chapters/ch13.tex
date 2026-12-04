@@ -1,1 +1,374 @@
-\chapter{Stub 13}
+% Reading guide to Stewart & Tall, Chapter 13: Conformal Transformations
+\chapter{Conformal Transformations}
+\label{st13}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+13.1 & angles modulo $2\pi$ & Definition~\bookref{complex-plane:def:argument} \\
+13.2 & conformal maps preserve angles &
+  Theorem~\bookref{differentiability:thm:conformal} \\
+13.3 & critical points multiply angles &
+  Theorem~\bookref{argument-principle:thm:local} \\
+13.4 & Möbius maps: circles, classification, the sphere &
+  Definition~\bookref{conformal:def:mobius},
+  Theorem~\bookref{conformal:thm:circles},
+  Exercise~\bookref{conformal:exr:fixed} \\
+13.5 & potential theory; aerofoils &
+  Theorem~\bookref{harmonic:thm:conjugate},
+  Proposition~\bookref{harmonic:prop:invariance} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Stewart and Tall do differently}
+% =====================================================================
+
+\paragraph{Explicit maps, no Riemann mapping theorem.} The chapter works with
+explicit maps, built by composing powers, roots, exponentials and Möbius maps, and
+classifies Möbius maps by their fixed points. The book has the same tools
+(\bookch{ch:conformal}) and also proves the Riemann mapping theorem.
+
+\paragraph{How to build a map.} Most exercises below follow one recipe. Slit along
+the boundary pieces, then send them one at a time to a straight line: a Möbius map
+for circles through a point, $z^2$ or $\sqrt z$ to open or close an angle, $e^z$ for a
+strip. At each step, check that the map is injective on the current region, and
+follow the boundary.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Misprints]
+\begin{itemize}
+  \item Ex.~13.4: the map sends the exterior of the parabola onto the \emph{upper}
+  half-plane; multiply by $-i$ for the right half-plane. (Figure~13.9 shows the
+  interior, which contains the branch point $p$.)
+  \item Ex.~13.8: the printed formula maps the region with only the six slits to
+  $\pm1$, $\pm1\pm i$; for the eight slits of Figure~13.13 see the solution.
+  \item Ex.~13.10: the printed formula does not fit Figure~13.15; see the solution.
+  \item Ex.~13.16 refers to the definitions of Exercise~13.15, and $\abs{a+d}=2$ gives a
+  \emph{parabolic} map.
+\end{itemize}
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{stexercise}{13.1}{Image of a quarter disc under $1/z$}
+Sketch the image of $D=\{\Re z>0,\ \Im z>0,\ \abs z<1\}$ under $1/z$, and of the lines in $D$ parallel to
+the axes.
+\end{stexercise}
+\solutionhead
+$\frac1z=\frac{\bar z}{\abs z^2}$ has argument $-\arg z$ and modulus $\frac1{\abs z}$, so $f(D)=\{\Re w>0,\ \Im w<0,\ \abs w>1\}$, the part of
+the fourth quadrant outside the unit circle. With $z=\frac1w$, $w=u+iv$: $\Re z=\frac u{u^2+v^2}$ and
+$\Im z=\frac{-v}{u^2+v^2}$. So the segment $\Re z=c$ ($0<c<1$) goes to an arc of the circle $u^2+v^2=\frac uc$
+(centre $\frac1{2c}$, radius $\frac1{2c}$, through $0$), and $\Im z=c$ to an arc of $u^2+v^2=-\frac vc$ (centre $-\frac i{2c}$,
+through $0$). The arcs lie outside the unit circle, and the two families meet at right
+angles.
+
+\begin{stexercise}{13.2}{A rotation and a scaling}
+Show $f(z)=\frac{\sqrt{1+k^2}}b\exp\bigl(-i(\frac\pi2+\tan^{-1}k)\bigr)z$ maps the strip between $y=kx$ and $y=kx+b$ onto
+$0<x<1$.
+\end{stexercise}
+\solutionhead
+(Take $b>0$.) Let $\varphi=\tan^{-1}k$. Multiplying by $e^{-i(\pi/2+\varphi)}$ rotates the direction $e^{i\varphi}$ of the
+lines to $e^{-i\pi/2}$: both lines become vertical. The line $y=kx$ passes through $0$, so it goes
+to $x=0$. The line $y=kx+b$ passes through $ib$, which goes to $ib\,e^{-i\pi/2}e^{-i\varphi}=be^{-i\varphi}$, of real part
+$b\cos\varphi=\frac b{\sqrt{1+k^2}}$. The factor $\frac{\sqrt{1+k^2}}b$ makes this $1$. The point $\frac{ib}2$, between the lines, goes
+to real part $\frac12$, so the strip goes onto $0<x<1$.
+
+\begin{stexercise}{13.3}{Annuli}
+Map $2<\abs z<5$ conformally onto $4<\abs z<10$ with $f(-5)=10$; then another with $f(5)=4$.
+\end{stexercise}
+\solutionhead
+$f(z)=-2z$: it maps $\abs z=r$ to $\abs w=2r$, and $f(-5)=10$. For the second, the outer circle must
+go to the inner one: $f(z)=\frac{20}z$ maps $\abs z=5$ to $\abs w=4$ and $\abs z=2$ to $\abs w=10$, and $f(5)=4$.
+
+\begin{stexercise}{13.4}{Outside a parabola}
+Show that $f(z)=\sqrt{z-p}-i\sqrt p$ maps the exterior of $y^2=4px$ ($p>0$) onto a half-plane.
+\end{stexercise}
+\solutionhead
+Let $\zeta=z-p$. The parabola has focus $p$ and directrix $x=-p$, so it is $\abs\zeta=\Re\zeta+2p$, and the
+exterior is $\abs\zeta>\Re\zeta+2p$. If $\zeta=w^2$, $w=s+it$, then $\abs\zeta-\Re\zeta=(s^2+t^2)-(s^2-t^2)=2t^2$: the exterior
+is $\{t^2>p\}$. The exterior contains no point of $[0,\infty)$ (those satisfy $\abs\zeta=\Re\zeta$), so the
+branch of $\sqrt\zeta$ with argument in $(0,\pi)$ is defined on it. That branch is injective, with
+values in $\{t>0\}$, and it maps the exterior onto $\{t>\sqrt p\}$. Hence $f$ maps the exterior
+onto the upper half-plane, and $-if$ onto the right half-plane.
+
+\begin{stexercise}{13.5}{Inside a hyperbola}
+Map the interior of the right branch of $x^2-y^2=\lambda^2$ onto the upper half-plane.
+\end{stexercise}
+\solutionhead
+($\lambda>0$.) The region is $R=\{x>0,\ x^2-y^2>\lambda^2\}$; there $\abs y<x$, so $R$ lies in the sector
+$\abs{\arg z}<\frac\pi4$, on which $z^2$ is injective onto $\Re w>0$. Since $\Re z^2=x^2-y^2$, $z^2$ maps $R$ onto
+$\{\Re w>\lambda^2\}$. So $f(z)=i(z^2-\lambda^2)$ maps $R$ onto the upper half-plane.
+
+\begin{stexercise}{13.6}{$z^2+z$ on a half-disc}
+Show that $f(z)=z^2+z$ maps $\{\abs z<1,\ \Re z>0\}$ onto the region bounded by $x=-y^2$ and
+$r=2\cos\frac\theta3$, $\abs\theta\le\frac{3\pi}4$.
+\end{stexercise}
+\solutionhead
+\emph{Injective.} $f(z_1)-f(z_2)=(z_1-z_2)(z_1+z_2+1)$, and $\Re(z_1+z_2+1)\ge1$ on the closed half-disc
+$\bar D$. So $f$ is injective on $\bar D$, and $f'=2z+1\ne0$ there.
+\emph{Boundary.} On the diameter $z=it$, $\abs t\le1$: $f=-t^2+it$, the arc of $x=-y^2$ with $\abs y\le1$. On the
+arc $z=e^{i\varphi}$, $\abs\varphi\le\frac\pi2$:
+$f=e^{2i\varphi}+e^{i\varphi}=e^{3i\varphi/2}\cdot2\cos\frac\varphi2$, that is $r=2\cos\frac\theta3$ with $\theta=\frac{3\varphi}2\in[-\frac{3\pi}4,\frac{3\pi}4]$. The two pieces
+meet at $f(\pm i)=-1\pm i$.
+\emph{Image.} $f(\partial D)$ is a Jordan curve $J$, since $f$ is injective on $\bar D$. For $w$ inside $J$,
+$w(f\circ\partial D,w)=\pm1$, so $f-w$ has a zero in $D$ (argument principle); for $w$ outside, none.
+Hence $f(D)$ is the inside of $J$.
+
+\begin{stexercise}{13.7}{The plane minus a cross}
+For $a,b,c>0$, show that $f(z)=\sqrt{\dfrac{\sqrt{z^2+c^2}+\sqrt{a^2+c^2}}{\sqrt{b^2+c^2}-\sqrt{z^2+c^2}}}$ maps
+$\C\setminus([-a,b]\cup[-ic,ic])$ onto the upper half-plane.
+\end{stexercise}
+\solutionhead
+Let $A=\sqrt{a^2+c^2}$, $B=\sqrt{b^2+c^2}$, and $\Omega$ the region.
+
+\emph{Step 1: $\zeta=\sqrt{z^2+c^2}$, the branch with $\zeta\sim z$ at $\infty$.} Define it as
+$(z+ic)\sqrt{\frac{z-ic}{z+ic}}$, with the principal root: $\frac{z-ic}{z+ic}$ maps $\C\setminus[-ic,ic]$ onto $\C\setminus(-\infty,0]$. It is odd.
+It is injective: $\zeta(z_1)=\zeta(z_2)$ forces $z_2=\pm z_1$, and $z_2=-z_1$ would give $\zeta(z_1)=0$, $z_1=\pm ic$.
+It maps $\C\setminus[-ic,ic]$ onto $\C\setminus[-c,c]$ (given $\zeta\notin[-c,c]$, one of the two roots of $z^2=\zeta^2-c^2$
+is mapped to $\zeta$, and it is not on $[-ic,ic]$). On the real axis $\zeta(x)=\operatorname{sign}(x)\sqrt{x^2+c^2}$, so
+$[-a,0)\cup(0,b]$ goes to $[-A,-c)\cup(c,B]$. Hence $\zeta(\Omega)=\C\setminus[-A,B]$.
+
+\emph{Step 2: $\eta=\frac{\zeta+A}{B-\zeta}$.} A real Möbius map with determinant $A+B>0$, sending $-A\mapsto0$,
+$B\mapsto\infty$, $\infty\mapsto-1$. It maps $\C\setminus[-A,B]$ onto $\C\setminus[0,\infty)$.
+
+\emph{Step 3: $\sqrt\eta$}, the branch with argument in $(0,\pi)$, maps $\C\setminus[0,\infty)$ onto the upper
+half-plane. The composite is $f$.
+
+\begin{stexercise}{13.8}{The plane minus eight slits}
+Show that, for suitable roots,
+$f(z)=\frac1{\sqrt{2+\sqrt5}}\Bigl(\sqrt{\sqrt{z^4+4}+2}+\sqrt{\sqrt{z^4+4}-\sqrt5}\Bigr)$ maps the plane minus the slits from $0$ to
+$\pm1$, $\pm i$, $\pm1\pm i$ onto $\{\abs w>1\}$.
+\end{stexercise}
+\solutionhead
+Let $\Omega$ be the slit region and $E=\{\abs w>1\}$.
+
+\emph{Reduction.} $v=z^2$ maps $\Omega$ two-to-one onto $V=\C\setminus([-1,1]\cup[-2i,2i])$: the slits to $\pm1$, $\pm i$ give
+$[-1,1]$, those to $\pm1\pm i$ give $[-2i,2i]$. Suppose $\Phi\colon V\to E$ is conformal with $\Phi(v)\sim\kappa v$ at
+$\infty$. Then $\Phi(z^2)\ne0$ on $\Omega$ and grows like $z^2$, so it has a square root $f$ on $\Omega$ with
+$f\sim\sqrt\kappa\,z$, and $f$ is odd. Such an $f$ is injective: $f(z_1)=f(z_2)$ gives $z_2=\pm z_1$, and
+$z_2=-z_1$ would give $f(z_1)=0\notin E$. It is onto $E$: for $w\in E$, $w^2=\Phi(v)$ with $v=z^2$, and
+$f(\pm z)=\pm w$. So $f\colon\Omega\to E$ is conformal.
+
+\emph{The map $\Phi$.} By Exercise~13.7 (Step 1, with $c=2$), $s=\sqrt{v^2+4}=\sqrt{z^4+4}$ maps $V$ onto
+$S=\C\setminus[-\sqrt5,\sqrt5]$: $v\in[-1,1]$ goes to $\pm[2,\sqrt5]$, and $[-2i,2i]$ to $[-2,2]$. The inverse Joukowski
+map $s\mapsto\frac{s+\sqrt{s^2-5}}{\sqrt5}$ sends $S$ onto $E$. So
+\[
+  f(z)=5^{-1/4}\Bigl(\sqrt{z^4+4}+\sqrt{z^4-1}\Bigr)^{1/2},
+\]
+with all roots $\sim$ the obvious powers of $z$ at $\infty$, maps $\Omega$ onto $E$.
+
+\emph{The printed formula.} For $s\in[-\sqrt5,-2)$, that is on the slits to $\pm i$, both $\sqrt{s+2}$ and
+$\sqrt{s-\sqrt5}$ are imaginary. At $z=i$ ($s=-\sqrt5$), the printed $\abs f$ is about $1.26$ or $0.79$, not $1$.
+The printed formula is right for the region $\Omega'$ with only the six slits to $\pm1$, $\pm1\pm i$.
+Then $z^2$ gives $\C\setminus([0,1]\cup[-2i,2i])$, and $s$ gives $\C\setminus[-2,\sqrt5]$ (Exercise~13.7 with $a=0$). With
+$\sigma=s+2$ and $K=2+\sqrt5$,
+\[
+  \frac{(\sqrt\sigma+\sqrt{\sigma-K})^2}K=\frac{2\sigma-K}K+\sqrt{\Bigl(\frac{2\sigma-K}K\Bigr)^2-1}
+\]
+is the inverse Joukowski map of $\C\setminus[0,K]$ onto $E$. Its square root is the printed formula.
+
+\begin{stexercise}{13.9}{A trident}
+Map the plane minus the slit from $0$ to $-\alpha i$ and an arc from $-1$ to $1$ crossing it (Figure~13.14)
+onto the upper half-plane.
+\end{stexercise}
+\solutionhead
+Take the arc to be the lower half of the unit circle, and $\alpha>1$ (other symmetric
+circular arcs are handled the same way). The Möbius map $T(z)=\frac{z+i}{z-i}$ sends $i\mapsto\infty$,
+$-i\mapsto0$, $\pm1\mapsto\pm i$.
+\begin{itemize}
+  \item It maps the unit circle to the imaginary axis; the lower semicircle goes to
+  $[-i,i]$.
+  \item It maps the imaginary axis to the real axis: $T(-it)=\frac{t-1}{t+1}$, so the slit goes to
+  $[-1,\beta]$, with $\beta=\frac{\alpha-1}{\alpha+1}\in(0,1)$.
+\end{itemize}
+The image is the cross region of Exercise~13.7 with $a=1$, $b=\beta$, $c=1$. Hence
+\[
+  f(z)=\sqrt{\frac{\sqrt{T^2+1}+\sqrt2}{\sqrt{\beta^2+1}-\sqrt{T^2+1}}},\qquad T=\frac{z+i}{z-i},\quad T^2+1=\frac{2(z^2-1)}{(z-i)^2},
+\]
+with the branches of Exercise~13.7.
+
+\begin{stexercise}{13.10}{A slit strip}
+Map the strip $0<\Re z<1$ minus the slit $\{\frac12+iy:\ y\ge h\}$ (Figure~13.15) onto the upper half-plane.
+\end{stexercise}
+\solutionhead
+$q=e^{2\pi iz}=e^{-2\pi y}e^{2\pi ix}$ maps the strip injectively onto $\C\setminus[0,\infty)$: $\arg q=2\pi x\in(0,2\pi)$ and
+$\abs q=e^{-2\pi y}$. It maps the slit to $[-r,0)$, $r=e^{-2\pi h}$. So $q$ maps the region onto $\C\setminus[-r,\infty)$.
+Hence
+\[
+  f(z)=\sqrt{e^{2\pi iz}+e^{-2\pi h}}\qquad(\text{argument in }(0,\pi))
+\]
+maps it onto the upper half-plane.
+
+The printed $\sqrt{(\cos\pi z-\cosh\pi h)/(1+\cos\pi z)}$ does something else.
+\begin{itemize}
+  \item $w=\cos\pi z$ maps the strip (without slit) onto $\C\setminus((-\infty,-1]\cup[1,\infty))$.
+  \item The Möbius map $\frac{w-\cosh\pi h}{1+w}$ maps that onto $\C\setminus[\frac{1-\cosh\pi h}2,\infty)$.
+  \item The root maps that onto the upper half-plane minus the segment $(0,\,i\sinh\frac{\pi h}2]$.
+\end{itemize}
+So the slit is on the wrong side of the map.
+
+\begin{stexercise}{13.11}{Outside two tangent circles}
+Map the exterior of $\abs{z+1}=1$ and $\abs{z-1}=1$, minus the ray $[2,\infty)$ (Figure~13.16), onto the
+upper half-plane.
+\end{stexercise}
+\solutionhead
+\begin{itemize}
+  \item $w=\frac1z$ maps the circles (through $0$) to the lines $\Re w=\pm\frac12$. The exterior goes to
+  the strip $\abs{\Re w}<\frac12$, and the ray to the segment $(0,\frac12]$.
+  \item $t=ie^{i\pi w}$ maps the strip injectively onto the upper half-plane $H$
+  ($\arg t=\frac\pi2+\pi\Re w\in(0,\pi)$). The segment goes to the quarter circle from $i$ to $-1$.
+  \item $m=\frac{1+t}{1-t}$ maps $H$ onto $H$ ($m(i)=i$) and the unit circle to the imaginary axis. The
+  quarter circle goes to $(0,i]$.
+  \item $m^2$ maps $H\setminus(0,i]$ onto $\C\setminus[-1,\infty)$.
+\end{itemize}
+So $f(z)=\sqrt{m^2+1}$ (argument in $(0,\pi)$) maps the region onto $H$. Explicitly,
+$m=i\cot\bigl(\frac\pi{2z}+\frac\pi4\bigr)$, so
+\[
+  f(z)=\sqrt{1-\cot^2\Bigl(\frac\pi{2z}+\frac\pi4\Bigr)}.
+\]
+
+\begin{stexercise}{13.12}{Möbius maps through three points}
+Find the Möbius map sending $-1,\infty,i$ to (i) $i,1,1+i$; (ii) $\infty,i,1$; (iii) $0,\infty,1$.
+\end{stexercise}
+\solutionhead
+(i) $M(\infty)=1$, so $M=\frac{z+b}{z+d}$. The conditions $M(-1)=i$ and $M(i)=1+i$ give $d=2-i$, $b=2+i$:
+$M(z)=\frac{z+2+i}{z+2-i}$.
+(ii) A pole at $-1$ and $M(\infty)=i$ give $M=\frac{iz+b}{z+1}$, and $M(i)=1$ gives $b=2+i$:
+$M(z)=\frac{iz+2+i}{z+1}$.
+(iii) $\infty\mapsto\infty$ and $-1\mapsto0$ give $M=k(z+1)$, and $M(i)=1$ gives $M(z)=\frac{(1-i)(z+1)}2$.
+
+\begin{stexercise}{13.13}{General forms}
+Find all Möbius maps: (i) $H\to H$; (ii) $H\to$ lower half-plane; (iii) $H\to$ right half-plane;
+(iv) preserving the unit circle; (v) preserving the coordinate axes; (vi) $H\to\D$.
+\end{stexercise}
+\solutionhead
+(i) $M=\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$, $ad-bc>0$. Such maps send $\hat\R$ to $\hat\R$, and
+$\Im M(z)=\frac{(ad-bc)\Im z}{\abs{cz+d}^2}$. Conversely, if $M(H)=H$ then $M(\hat\R)=\hat\R$. The points $z_1=M^{-1}(0)$,
+$z_2=M^{-1}(\infty)$, $z_3=M^{-1}(1)$ are then in $\hat\R$, and $M(z)=\frac{(z-z_1)(z_3-z_2)}{(z-z_2)(z_3-z_1)}$ has real
+coefficients; $M(i)\in H$ forces $ad-bc>0$.
+(ii) The same with $ad-bc<0$.
+(iii) $-i\frac{az+b}{cz+d}$, with real coefficients and $ad-bc>0$.
+(iv) $M(z)=\frac{pz+q}{\bar qz+\bar p}$ with $\abs p\ne\abs q$; it maps $\D$ to $\D$ iff $\abs p>\abs q$. For $\abs z=1$,
+$\abs{\bar qz+\bar p}=\abs{q\bar z+p}=\abs{q+pz}$, so these preserve the circle. Conversely, let $a=M^{-1}(0)$, which is
+not on the circle. Let $N(z)=\frac{z-a}{1-\bar az}$ (or $z$ if $a=0$, $\frac1z$ if $a=\infty$); then $K=M\circ N^{-1}$
+preserves the circle and $K(0)=0$, so $K=\frac{\alpha z}{\gamma z+\delta}$. On $\abs z=1$,
+$\abs\alpha^2=\abs\gamma^2+\abs\delta^2+2\Re(\gamma\bar\delta z)$ for all $z$, so $\gamma\bar\delta=0$, hence $\gamma=0$, and $K$ is a rotation.
+(v) Read as mapping the union of the two axes to itself. The axes meet at $0$ and $\infty$,
+so $M$ fixes or swaps them: $M=kz$ or $\frac kz$. Then $k\R\in\{\R,i\R\}$, so $k$ is real or purely
+imaginary. (Preserving each axis: $k$ real.)
+(vi) $M(z)=e^{i\theta}\frac{z-a}{z-\bar a}$ with $\Im a>0$. If $M(a)=0$, the reflection $\bar a$ of $a$ in $\R$ must go
+to the reflection $\infty$ of $0$ in the circle. So $M=k\frac{z-a}{z-\bar a}$, and $\abs{M(0)}=1$ gives $\abs k=1$.
+
+\begin{stexercise}{13.14}{Cross ratio}
+Show that Möbius maps preserve $\frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)}$.
+\end{stexercise}
+\solutionhead
+$w_j-w_k=\frac{az_j+b}{cz_j+d}-\frac{az_k+b}{cz_k+d}=\frac{(ad-bc)(z_j-z_k)}{(cz_j+d)(cz_k+d)}$. In the cross ratio, each index
+appears once in the numerator and once in the denominator. So the factors $ad-bc$ and
+$cz_j+d$ cancel. (If some $z_j=-d/c$ or $z_j=\infty$, pass to the limit.)
+
+\begin{stexercise}{13.15}{Fixed points}
+Show a Möbius map $f\ne\mathrm{id}$ has at most two fixed points; derive the normal forms in the
+parabolic case (one fixed point) and with two fixed points.
+\end{stexercise}
+\solutionhead
+$f(z)=z$ iff $cz^2+(d-a)z-b=0$. If $c\ne0$, this has at most $2$ roots, and $\infty$ is not fixed.
+If $c=0$, $\infty$ is fixed and $(d-a)z=b$ has at most one root, unless $d=a$, $b=0$ (identity).
+
+For the normal forms, conjugate. Fixed points of $N=TfT^{-1}$ are the images under $T$ of
+those of $f$.
+\begin{itemize}
+  \item \emph{One fixed point $z_0\ne\infty$.} With $T(z)=\frac1{z-z_0}$, $N$ fixes only $\infty$, so $N(w)=\alpha w+\beta$
+  with no finite fixed point: $\alpha=1$, $\beta=h\ne0$. Thus $\frac1{f(z)-z_0}=\frac1{z-z_0}+h$. If $z_0=\infty$, $f$ itself
+  is $z+h$.
+  \item \emph{Two fixed points $z_1,z_2$.} With $T(z)=\frac{z-z_1}{z-z_2}$ (or $z-z_1$ if $z_2=\infty$), $N$ fixes $0$ and
+  $\infty$, so $N(w)=kw$. This gives $\frac{f-z_1}{f-z_2}=k\frac{z-z_1}{z-z_2}$, or $f-z_1=k(z-z_1)$.
+\end{itemize}
+
+\begin{stexercise}{13.16}{Trace classification}
+(i) Normalise $ad-bc=1$. (ii) For $a+d$ real: elliptic iff $\abs{a+d}<2$, hyperbolic iff $\abs{a+d}>2$.
+(iii) For $a+d\notin\R$: loxodromic.
+\end{stexercise}
+\solutionhead
+(i) Divide $a,b,c,d$ by a square root of $ad-bc$.
+
+With $\det=1$, the matrix $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ is determined up to sign, and conjugation preserves
+the trace $\tau=a+d$ up to sign. So $\tau^2$ is an invariant.
+\begin{itemize}
+  \item With two fixed points, $f$ is conjugate to $kz$, with matrix $\begin{psmallmatrix}\sqrt k&0\\0&1/\sqrt k\end{psmallmatrix}$, so
+  $\tau^2=k+2+\frac1k$.
+  \item With one fixed point, $f$ is conjugate to $z+h$, with matrix $\begin{psmallmatrix}1&h\\0&1\end{psmallmatrix}$, so $\tau^2=4$.
+\end{itemize}
+In the case $kz$, $\tau^2=4$ iff $k=1$ (the identity). Now:
+\begin{itemize}
+  \item $k>0$, $k\ne1$ gives $k+\frac1k>2$: $\tau$ is real with $\abs\tau>2$.
+  \item $k=e^{i\alpha}$, $\alpha\not\equiv0$, gives $\tau^2=2+2\cos\alpha=4\cos^2\frac\alpha2\in[0,4)$: $\tau$ is real with $\abs\tau<2$.
+  \item Otherwise $k=\rho e^{i\alpha}$ with $\rho\ne1$ and $k\notin(0,\infty)$. Then
+  $k+\frac1k=(\rho+\frac1\rho)\cos\alpha+i(\rho-\frac1\rho)\sin\alpha$ is non-real if $\sin\alpha\ne0$, and $<-2$ if $\alpha=\pi$. Either way
+  $\tau^2\notin[0,\infty)$ and $\tau\notin\R$.
+\end{itemize}
+The cases exhaust all maps, so the implications reverse. For real $\tau$: $\abs\tau<2$ gives
+elliptic, $\abs\tau>2$ hyperbolic, and $\abs\tau=2$ parabolic (not loxodromic, as printed).
+$\tau\notin\R$ gives loxodromic.
+
+\begin{stexercise}{13.17}{A harmonic conjugate}
+Show $u=x^3-3xy^2$ is harmonic, find $v$ with $u+iv$ holomorphic, and show $v$ is unique up to a
+constant.
+\end{stexercise}
+\solutionhead
+$u_{xx}+u_{yy}=6x-6x=0$. Take $v=3x^2y-y^3$, so $u+iv=z^3$. If $v_1,v_2$ both work, then by the
+Cauchy--Riemann equations $\nabla(v_1-v_2)=0$ on the connected $\R^2$, and $v_1-v_2$ is constant.
+
+\begin{stexercise}{13.18}{Level curves of $1/z$}
+Sketch the level curves of $u,v$ for $\frac1z=u+iv$; at what angle do they meet?
+\end{stexercise}
+\solutionhead
+$u=\frac x{x^2+y^2}$, $v=\frac{-y}{x^2+y^2}$. The curve $u=c\ne0$ is the circle $x^2+y^2=\frac xc$, centred on the real
+axis and tangent to the imaginary axis at $0$ ($u=0$: the imaginary axis). The curve $v=c\ne0$ is
+$x^2+y^2=-\frac yc$, centred on the imaginary axis and tangent to the real axis at $0$ ($v=0$: the
+real axis). Away from $0$ they meet at right angles. The easy way to see it: they are the
+preimages of the lines $\Re w=c$ and $\Im w=c'$, which are perpendicular, under the
+conformal map $\frac1z$ (inverse of $\frac1w$, with non-zero derivative).
+
+\begin{stexercise}{13.19}{Harmonic cubics}
+Find all harmonic $u=ax^3+bx^2y+cxy^2+dy^3$, and a holomorphic $f$ with $\Re f=u$.
+\end{stexercise}
+\solutionhead
+$\Delta u=(6a+2c)x+(2b+6d)y=0$ iff $c=-3a$, $b=-3d$. Then
+$u=a(x^3-3xy^2)-d(3x^2y-y^3)=a\Re z^3-d\Im z^3=\Re\bigl((a+id)z^3\bigr)$, and $f=(a+id)z^3$ (plus an imaginary
+constant).
+
+\begin{stexercise}{13.20}{The Joukowski aerofoil}
+Verify that $\frac{w-2}{w+2}=\bigl(\frac{z-1}{z+1}\bigr)^2$ maps a circle through $-1$ containing $1$ to an aerofoil.
+\end{stexercise}
+\solutionhead
+The transformation is $w=J(z)=z+\frac1z$: indeed $J\mp2=\frac{(z\mp1)^2}z$. Let $C$ be the circle, $D$ its inside
+and $E$ its outside.
+\begin{itemize}
+  \item \emph{Injective on $E\cup C$.} $J(z_1)=J(z_2)$ iff $z_1=z_2$ or $z_1z_2=1$. The inverse circle $\frac1C$ passes
+  through $-1$, and is tangent to $C$ there ($\frac d{dz}\frac1z=-1$ at $-1$). Their real chords are
+  $[-1,x_0]$ and $[-1,\frac1{x_0}]$, where $x_0>1$ is the second real point of $C$. So $\frac1C$ is the smaller
+  circle, inside $C$. Also $0\in D$, so $\frac1E$ is the inside of $\frac1C$. Hence $\frac1z\in E\cup C$ only for
+  $z=-1$, and $J$ is injective on $E\cup C$.
+  \item \emph{Smooth except at $-1$.} $J'(z)=1-z^{-2}$ vanishes only at $\pm1$. On $C$ this is only $-1$,
+  where $J$ doubles angles (Theorem~\bookref{argument-principle:thm:local}). The straight angle $\pi$
+  of $C$ at $-1$ becomes $2\pi$ at $J(-1)=-2$: a cusp, the sharp trailing edge.
+\end{itemize}
+So $J(C)$ is a Jordan curve, smooth except for one cusp, bounding $J(D)$. If the centre of
+$C$ is on $\R$ the aerofoil is symmetric; otherwise it is cambered. As $C$ shrinks to the
+unit circle the aerofoil flattens to $[-2,2]$. $J$ maps $E$ conformally onto the outside of
+the aerofoil, so the flow round a disc becomes the flow round the aerofoil. (The rest of
+the exercise is reading in Kyrala and Anderson.)
