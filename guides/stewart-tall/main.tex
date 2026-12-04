@@ -1,0 +1,93 @@
+% =====================================================================
+%  Reading guide to Stewart & Tall, Complex Analysis
+%  Chapter and result numbers of the book "Complex Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Complex Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+% An exercise of Stewart & Tall solved in full, restated in our words:
+%   \begin{stexercise}{2.7}{Title} ... \end{stexercise}
+%   \solutionhead ...
+\newtcolorbox{stexercise}[2]{bookbox=bookdef,
+  title={#1\ifstrempty{#2}{}{\ (#2)}}}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Stewart \& Tall, \emph{Complex Analysis}\\[0.3em]
+  \large Second edition, Cambridge University Press, 2018\\[1.2em]
+  \normalsize a companion to the book \emph{Complex Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows Ian Stewart and David Tall's \emph{Complex Analysis} (second
+edition), keeping their chapter numbers. Their Chapter~17 is a survey without
+exercises, and is discussed briefly. The guide does not explain the theory
+again: that is the job of the book \emph{Complex Analysis}, referred to below as
+\emph{the book}. For each chapter of Stewart and Tall it has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Stewart and Tall do differently}: definitions, proof
+        strategies, notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and
+        places to read carefully.
+  \item \textbf{Exercises}: Stewart and Tall give no solutions. The guide solves
+        every exercise in full. Each is restated in our own words and referred to
+        by their number (Exercise~2.7 is the seventh exercise of their
+        Chapter~2). Results of Stewart and Tall are cited by their numbers
+        (Theorem~6.11); results of the book by ``the book''. When an exercise
+        refers to one of their figures, the guide describes what the figure
+        shows.
+\end{itemize}
+
+\paragraph{Notation.} Stewart and Tall write \emph{differentiable} for
+holomorphic, $N_\eps(z_0)$ for the open disc $\ball{z_0}\eps$, $\operatorname{re}$ and
+$\operatorname{im}$ for $\Re$ and $\Im$, $w(\gamma,z_0)$ for the winding number $\wind\gamma{z_0}$,
+and $\operatorname{res}(f,z_0)$ for $\Res(f,z_0)$. Their \emph{domain} is a non-empty
+path-connected open set, as in the book. Their \emph{contours} are piecewise
+smooth paths, as in the book, and their \emph{paths} are continuous, as in the
+book. They define $\exp$, $\cos$, $\sin$ and $\pi$ by power series, as the book does.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+\include{chapters/ch07}
+\include{chapters/ch08}
+\include{chapters/ch09}
+\include{chapters/ch10}
+\include{chapters/ch11}
+\include{chapters/ch12}
+\include{chapters/ch13}
+\include{chapters/ch14}
+\include{chapters/ch15}
+\include{chapters/ch16}
+\include{chapters/ch17}
+
+\backmatter
+\end{document}

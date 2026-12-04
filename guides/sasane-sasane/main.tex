@@ -1,0 +1,81 @@
+% =====================================================================
+%  Reading guide to Sasane & Sasane, A Friendly Approach to Complex Analysis
+%  Chapter and result numbers of the book "Complex Analysis" are read
+%  from ../../book/main.aux: build the book first.
+%  Build:  make      (or: latexmk -pdf main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage{xr-hyper}
+\input{../../tex/packages}
+\input{../../tex/style}
+\usepackage{longtable}
+\externaldocument[book-]{../../book/main}
+
+% A reference to the book "Complex Analysis": \bookref{label} prints the
+% number of the chapter, section or result; \bookch{label} prints "Chapter n".
+\newcommand{\bookref}[1]{\ref*{book-#1}}
+\newcommand{\bookch}[1]{Chapter~\ref*{book-#1}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+\title{\Huge\bfseries Reading Guide\\[0.4em]
+  \Large Sasane \& Sasane, \emph{A Friendly Approach to Complex Analysis}\\[0.3em]
+  \large Second edition, World Scientific, 2024\\[1.2em]
+  \normalsize a companion to the book \emph{Complex Analysis}}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{How to use this guide}
+\addcontentsline{toc}{chapter}{How to use this guide}
+
+This guide follows the five chapters of Sara Maad Sasane and Amol Sasane's
+\emph{A Friendly Approach to Complex Analysis} (second edition), keeping their
+chapter numbers. Their overview chapter motivates the subject and contains one
+exercise (Exercise~0.1: the derivative of $x\mapsto x\abs x$ is not differentiable at
+$0$, in contrast with the complex case, where one derivative gives all of them:
+the book's \bookch{ch:cauchy-formula}). Their appendix of real analysis
+background is covered by the book's Appendix~\bookref{ch:background}. The guide
+does not explain the theory again: that is the job of the book
+\emph{Complex Analysis}, referred to below as \emph{the book}. For each chapter it
+has four parts.
+\begin{itemize}
+  \item \textbf{Where it is in the book}: a table matching each section to the
+        chapters and results of the book.
+  \item \textbf{What Sasane and Sasane do differently}: definitions, proof
+        strategies, notation, order of results.
+  \item \textbf{Points to watch}: conventions that differ from the book, and
+        places where their informal style needs a supplement.
+  \item \textbf{Exercises}: Sasane and Sasane solve all their exercises in the
+        last part of their book (``Solutions'', arranged by chapter). The guide
+        therefore does not solve them again. It lists them, each described in our
+        own words and referred to by their number (2.12 is the twelfth exercise
+        of their Chapter~2), and points to the place in the book where the same
+        result is proved or used, or to the closest exercise of the book.
+\end{itemize}
+
+\paragraph{Notation.} Sasane and Sasane write $D(z_0,r)$ for the open disc, which
+the book writes $\ball{z_0}r$, and $\mathcal O(D)$ for the holomorphic functions on $D$,
+the book's $\Hol(D)$. Their \emph{domain} is a non-empty open set in which any two
+points are joined by a stepwise path (horizontal and vertical segments); the
+book's domain is an open connected set, and the two notions agree
+(\bookref{complex-plane:thm:polygonal}). Their $\operatorname{Arg}$ and $\Log$ are the
+principal ones, with $\Arg\in(-\pi,\pi]$, as in the book. They define
+$\exp z=e^x(\cos y+i\sin y)$ and develop power series only in their Chapter~4;
+the book starts from power series (\bookch{ch:power-series}). Their contour
+integrals are along piecewise smooth paths, the book's contours.
+
+\tableofcontents
+
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+
+\backmatter
+\end{document}

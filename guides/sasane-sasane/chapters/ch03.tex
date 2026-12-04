@@ -1,0 +1,147 @@
+% Reading guide to Sasane & Sasane, Chapter 3: Cauchy Integral Theorem
+\chapter{Cauchy Integral Theorem}
+\label{ss3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3.1 & smooth paths, contour integrals, reparametrisation &
+  Definitions~\bookref{contour-integrals:def:path},
+  \bookref{contour-integrals:def:integral} \\
+3.2 & linearity, opposite and concatenated paths, the ML inequality &
+  Definition~\bookref{contour-integrals:def:operations},
+  Proposition~\bookref{contour-integrals:prop:properties} \\
+3.3 & fundamental theorem of contour integration; $1/z$ has no primitive on
+      $\C\setminus\{0\}$ &
+  Theorem~\bookref{contour-integrals:thm:ftc},
+  Corollary~\bookref{contour-integrals:cor:no-log} \\
+3.4 & homotopic closed paths; the Cauchy integral theorem (Theorem~3.9); simply
+      connected domains &
+  Definition~\bookref{cauchy-theorem:def:homotopy},
+  Theorem~\bookref{cauchy-theorem:thm:homotopy},
+  Definition~\bookref{cauchy-theorem:def:simply-connected} \\
+3.5 & primitives on simply connected domains (Theorem~3.12) &
+  Theorem~\bookref{cauchy-theorem:thm:simply-connected} \\
+3.6 & the Cauchy integral formula for circles (Theorem~3.13) &
+  Theorem~\bookref{cauchy-formula:thm:formula-disc} \\
+3.7 & holomorphic functions are infinitely differentiable &
+  Theorem~\bookref{cauchy-formula:thm:taylor} \\
+3.8 & Liouville's theorem and the fundamental theorem of algebra &
+  Theorems~\bookref{cauchy-formula:thm:liouville},
+  \bookref{cauchy-formula:thm:fta} \\
+3.9 & Morera's theorem & Theorem~\bookref{cauchy-formula:thm:morera} \\
+3.10 & appendix: Cauchy--Goursat for triangles, and the Cauchy integral theorem
+       without extra smoothness &
+  Theorems~\bookref{cauchy-theorem:thm:goursat},
+  \bookref{cauchy-theorem:thm:homotopy} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Sasane and Sasane do differently}
+% =====================================================================
+
+\paragraph{Homotopy first.} They state the Cauchy integral theorem directly for
+closed paths that are homotopic through closed paths (their Definition~3.2 and
+Theorem~3.9), and prove it in the main text under the simplifying assumption
+that the homotopy is $C^2$, by differentiating
+$\tau\mapsto\int_{H(\cdot,\tau)}f$ under the integral sign and showing that the derivative
+vanishes. The general case is in their appendix (Section~3.10), through the
+Cauchy--Goursat theorem for triangles. The book goes the other way:
+Goursat's lemma (Theorem~\bookref{cauchy-theorem:thm:goursat}), Cauchy's theorem
+in star-shaped domains (Theorem~\bookref{cauchy-theorem:thm:star}), then the
+homotopy version for continuous homotopies by a grid of small discs
+(Theorem~\bookref{cauchy-theorem:thm:homotopy}). The book also has the homology
+version (Theorem~\bookref{cauchy-formula:thm:homology}), which they do not need.
+
+\paragraph{Circles only in the integral formula.} Their Cauchy integral formula
+(Theorem~3.13) is for circular paths, which suffices for Taylor expansions and
+Liouville. The book proves the disc version
+(Theorem~\bookref{cauchy-formula:thm:formula-disc}) and later the general one with
+winding numbers.
+
+\paragraph{No winding numbers in the text.} Winding numbers appear only in
+their Exercise~3.29. In the book they are central from
+\bookch{ch:contour-integrals} on.
+
+\paragraph{Infinite differentiability before power series.} Their Section~3.7
+differentiates the Cauchy formula under the integral sign to get all
+derivatives; Taylor series come in their Chapter~4. The book obtains power
+series expansions directly from the Cauchy formula
+(Theorem~\bookref{cauchy-formula:thm:taylor} with
+Lemma~\bookref{cauchy-formula:lem:cauchy-type}).
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Smooth paths in definitions]
+Their primitives on a simply connected domain (Theorem~3.12) are built by
+integrating along smooth paths, which exist in every domain because stepwise
+paths can be smoothed at the corners. The book integrates along contours
+(piecewise smooth), which avoids the issue.
+\end{pitfall}
+
+\begin{pitfall}[The extra assumption in the main proof]
+The proof of Theorem~3.9 in their Section~3.4 assumes that the homotopy is
+twice continuously differentiable. Read their appendix (or the book's proof) for
+the general statement, which the rest of their book uses.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.14\linewidth}p{0.45\linewidth}p{0.33\linewidth}@{}}
+\toprule
+No. & What is asked & In the book \\
+\midrule
+\endhead
+3.1 & the same circle traversed in three ways gives three integrals of $1/z$ & Example~\bookref{contour-integrals:ex:powers} \\
+3.2 & the chain rule along a path & proof of Theorem~\bookref{contour-integrals:thm:ftc} \\
+3.3 & is the real part of $\int_\gamma f$ the integral of $\Re f$? & --- \\
+3.4--3.5 & integrals of polynomials, $xy$ and $\Re z$ along circles, segments, arcs and parabolas &
+  Example~\bookref{contour-integrals:ex:path-dependence}, Exercise~\bookref{contour-integrals:exr:compute} \\
+3.6, 3.12 & binomial coefficients as contour integrals; $\binom{2n}n\le4^n$ & Theorem~\bookref{cauchy-formula:thm:taylor} \\
+3.7--3.10 & properties of contour integrals and of opposite paths & Proposition~\bookref{contour-integrals:prop:properties} \\
+3.11, 3.13 & the ML bound compared with the exact value; a bound for $\int z^{-4}$ & Proposition~\bookref{contour-integrals:prop:properties} \\
+3.14, 3.21 & $\bar z$ has no primitive on $\C$; $1/z$ has none on $\C\setminus\{0\}$ &
+  Corollary~\bookref{contour-integrals:cor:no-log} \\
+3.15 & integration by parts along a path; large semicircles for $\frac{ze^{iz}}{z^2+a^2}$ &
+  Lemma~\bookref{residues:lem:jordan} \\
+3.16, 3.18--3.20 & integrals by primitives: $\cos z$, $\frac1{1-it}$, $e^z$ (real integrals of $e^{ax}\cos bx$), a circle integral of $\exp$ &
+  Theorem~\bookref{contour-integrals:thm:ftc} \\
+3.17 & $\abs{f'}\le1$ on $\D$ implies $f$ is $1$-Lipschitz & Theorem~\bookref{contour-integrals:thm:ftc} \\
+3.22--3.24, 3.28 & homotopies between circles and ellipses; circles that are not homotopic in $\C\setminus\{0\}$; a circle and its reverse &
+  Definition~\bookref{cauchy-theorem:def:homotopy}, Corollary~\bookref{cauchy-theorem:cor:winding-homotopy} \\
+3.25 & $\int_0^{2\pi}\frac{\dd\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab}$ via an ellipse & Exercise~\bookref{cauchy-theorem:exr:homotopies} \\
+3.26 & $\int\frac{\dd z}z$ around a square is $2\pi i$ & Example~\bookref{contour-integrals:ex:winding-circle} \\
+3.27 & integrals of $\Log(z-4i)$, $\frac1{z-1}$ and a principal power around $\abs z=3$ & Theorem~\bookref{cauchy-theorem:thm:star} \\
+3.29 & the winding number of a closed path is an integer & Theorem~\bookref{contour-integrals:thm:winding-integral} \\
+3.30 & the area inside an epicycloid & --- \\
+3.31 & no primitive implies not simply connected & Theorem~\bookref{cauchy-theorem:thm:simply-connected} \\
+3.32 & $\int_0^{2\pi}\frac{\dd t}{1+a^2-2a\cos t}=\frac{2\pi}{1-a^2}$ by the Cauchy formula & Example~\bookref{residues:ex:trig} \\
+3.33 & does $\frac1{z(1-z^2)}$ have a primitive in the punctured disc? & Theorem~\bookref{contour-integrals:thm:primitive} \\
+3.34 & $(1-\abs z^2)f(z)$ as a boundary integral, and the resulting bound & Theorem~\bookref{harmonic:thm:poisson} \\
+3.35 & integrals by the Cauchy formula & Exercise~\bookref{cauchy-formula:exr:compute} \\
+3.36 & $\int_\R\frac{\cos x}{1+x^2}\dd x=\frac\pi e$ & Exercise~\bookref{residues:exr:fourier} \\
+3.37 & $\int_0^{2\pi}e^{\cos\theta}\cos(\sin\theta)\dd\theta=2\pi$ & Theorem~\bookref{cauchy-formula:thm:formula-disc} \\
+3.38--3.39 & derivatives of holomorphic functions are holomorphic; $\Re f$, $\Im f$ are $C^\infty$ &
+  Theorem~\bookref{cauchy-formula:thm:taylor} \\
+3.40--3.42, 3.45--3.46 & Liouville variations: bounded away from $0$, omitting a disc, doubly periodic, $\Re f\le M$, $u\le v$ &
+  Theorem~\bookref{cauchy-formula:thm:liouville}, Exercise~\bookref{cauchy-formula:exr:periodic} \\
+3.43, 3.49 & growth bounds force $f=ce^z$; $f$ close to $e^z\sin z$ & Exercise~\bookref{cauchy-formula:exr:growth} \\
+3.44 & $\abs{f'}<\abs f$ forces $f=ae^{Cz}$ & Theorem~\bookref{cauchy-formula:thm:liouville} \\
+3.47 & an estimate with two points inside a circle, and a second proof of Liouville & Theorem~\bookref{cauchy-formula:thm:estimates} \\
+3.48 & simple zeros; $p+w$ has only simple zeros for suitable $w$ & Theorem~\bookref{cauchy-formula:thm:fta} \\
+3.50 & continuous on $\C$ and holomorphic off $\R$ implies entire & Lemma~\bookref{continuation:lem:line} \\
+\bottomrule
+\end{longtable}}

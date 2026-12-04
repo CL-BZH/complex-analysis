@@ -1,0 +1,254 @@
+% Reading guide to Stewart & Tall, Chapter 3: Power Series
+\chapter{Power Series}
+\label{st3}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+3.1--3.2 & sequences and series of complex numbers; absolute convergence;
+           comparison and ratio tests & Section~\bookref{power-series:sec:uniform} \\
+3.3 & power series and the radius of convergence ($\limsup$ formula) &
+  Definition~\bookref{power-series:def:power-series},
+  Theorem~\bookref{power-series:thm:radius} \\
+3.4 & sums, scalar multiples, rearrangement of absolutely convergent series &
+  Section~\bookref{power-series:sec:radius} \\
+3.5 & products of series (Cauchy product) & Exercise~\bookref{power-series:exr:cauchy-product} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Stewart and Tall do differently}
+% =====================================================================
+
+\paragraph{Series before functions.} Their Chapter~3 treats power series only as
+series of numbers depending on $z$; differentiation of power series comes in
+their Section~4.5. The book proves the holomorphy of the sum in the same chapter
+as the radius (Theorem~\bookref{power-series:thm:holomorphic}).
+
+\paragraph{Uniform convergence later.} They postpone uniform convergence of
+sequences of functions; the book introduces it first
+(Theorem~\bookref{power-series:thm:m-test}), since it is used for every limit
+interchange afterwards.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Exercise~3.4(iv)]
+In Exercise~3.4(iv) the terms of even index $n=2,4,\dots$ follow the pattern
+$1+\frac{(-1)^{n/2+1}}{n/2+1}$ ($\frac32,\frac23,\frac54,\frac45,\frac76$), which would give $0$ as first term,
+not the printed $1$. The solution below handles both readings.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{stexercise}{3.1}{Convergence of sequences}
+Decide whether these sequences converge, and find the limits:
+(i) $(1+i)^n$; (ii) $\frac{(1+i)^n}n$; (iii) $\frac{(1+i)^n}{n!}$; (iv) $\frac1{(1+i)^n}$; (v) $\frac n{(1+i)^n}$;
+(vi) $\frac{n!}{(1+i)^n}$.
+\end{stexercise}
+\solutionhead
+$\abs{1+i}=\sqrt2$, so the moduli are $2^{n/2}$, $\frac{2^{n/2}}n$, $\frac{2^{n/2}}{n!}$, $2^{-n/2}$, $n2^{-n/2}$,
+$\frac{n!}{2^{n/2}}$. Sequences (i), (ii), (vi) are unbounded ($2^{n/2}/n\to\infty$ and $n!\ge2^{n}$ for
+$n\ge4$), so diverge. Sequences (iii), (iv), (v) tend to $0$: for (iii), the ratio of
+consecutive moduli is $\frac{\sqrt2}{n+1}\to0$; for (v), the ratio is $\frac{n+1}{n\sqrt2}\to\frac1{\sqrt2}<1$.
+
+\begin{stexercise}{3.2}{For which $z$?}
+For which $z$ do these sequences converge: (i) $z^n$; (ii) $\frac{z^n}n$; (iii) $n!z^n$;
+(iv) $\frac{z^n}{n!}$; (v) $\frac{z^n}{n^k}$, $k\in\N$; (vi) $\frac{a(a-1)\cdots(a-n+1)}{n!}z^n$, $a\in\C$ fixed?
+\end{stexercise}
+\solutionhead
+(i) For $\abs z<1$ (limit $0$) and $z=1$ (limit $1$). If $\abs z>1$ it is unbounded; if
+$\abs z=1$, $z\ne1$, then $z^{n+1}-z^n=z^n(z-1)$ has modulus $\abs{z-1}\ne0$, so the sequence is
+not Cauchy.
+
+(ii), (v) For $\abs z\le1$ (limit $0$); for $\abs z>1$, $\frac{\abs z^n}{n^k}\to\infty$.
+
+(iii) Only for $z=0$: for $z\ne0$ the ratio $(n+1)\abs z\to\infty$.
+
+(iv) For all $z$, with limit $0$: the ratio $\frac{\abs z}{n+1}\to0$.
+
+(vi) Let $t_n=\binom anz^n$. If $a\in\{0,1,2,\dots\}$, $t_n=0$ for $n>a$: convergence for all $z$.
+Otherwise no factor vanishes, $\abs{t_{n+1}/t_n}=\frac{\abs{a-n}}{n+1}\abs z\to\abs z$, so $t_n\to0$ for $\abs z<1$
+and $\abs{t_n}\to\infty$ for $\abs z>1$. For $\abs z=1$ write $c=a+1$; then
+$\abs{\binom an}=\prod_{j=1}^n\abs{1-\frac cj}$, and $\ln\abs{1-\frac cj}=-\frac{\Re c}j+O(j^{-2})$ for large $j$, so
+$\abs{\binom an}$ behaves like a positive constant times $n^{-\Re c}=n^{-\Re a-1}$. Hence:
+if $\Re a>-1$, $t_n\to0$; if $\Re a<-1$, $\abs{t_n}\to\infty$. If $\Re a=-1$, $\abs{t_n}$ tends to a
+non-zero limit, so a limit $L$ would be non-zero and force $t_{n+1}/t_n\to1$; but
+$\frac{t_{n+1}}{t_n}=\frac{a-n}{n+1}z\to-z$, so $z=-1$. Then, with $a=-1+ib$,
+$t_n=\prod_{j=1}^n\bigl(1-\frac{ib}j\bigr)$, which is $1$ for $b=0$ (convergence) and for $b\ne0$ has
+argument $-\sum_{j\le n}\arctan\frac bj$, unbounded, while its modulus converges: no
+convergence. In short, on $\abs z=1$: convergence iff $\Re a>-1$, or $a=-1$ and $z=-1$.
+
+\begin{stexercise}{3.3}{Decimal digits}
+For which real $a=a_0.a_1a_2\dots$ does the sequence of digits $(a_n)$ converge?
+\end{stexercise}
+\solutionhead
+A sequence of integers converges iff it is eventually constant. If $a_n=d$ for
+$n>k$, then $a=\frac N{10^k}+\frac d{9\cdot10^k}$ with $N$ an integer, so $9\cdot10^ka\in\Z$. Conversely, if
+$9\cdot10^ka=M\in\Z$, write $M=9N+d$ with $0\le d\le8$; then $a=\frac N{10^k}+\frac d{9\cdot10^k}$, whose
+expansion is that of $N/10^k$ followed by the digit $d$ repeated. So the answer is:
+the $a$ with $9\cdot10^ka\in\Z$ for some $k\ge0$ (for the expansions ending in $9$s of
+decimal fractions, the digits are eventually $9$, which also converge).
+
+\begin{stexercise}{3.4}{Periodic patterns}
+With $z_n=\frac12(i^n+(-i)^n)$, find formulas for the sequences: (i) $1,0,0,0,1,0,0,0,\dots$;
+(ii) $1,0,0,0,-1,0,0,0,1,\dots$; (iii) $1,0,-\frac12,0,\frac13,0,-\frac14,0,\dots$;
+(iv) $1,0,\frac32,0,\frac23,0,\frac54,0,\frac45,0,\frac76,0,\dots$.
+\end{stexercise}
+\solutionhead
+$z_n=\cos\frac{n\pi}2$: $1,0,-1,0,1,0,-1,0,\dots$. Index the sequences from $n=0$.
+
+(i) $\frac14\bigl(1+i^n+(-1)^n+(-i)^n\bigr)$, the average of $w^n$ over the fourth roots of unity
+$w$, is $1$ if $4\mid n$ and $0$ otherwise.
+
+(ii) With $\omega=e^{i\pi/4}$, the average of $w^n$ over the fourth roots of $-1$,
+$\frac14\bigl(\omega^n+(i\omega)^n+(-\omega)^n+(-i\omega)^n\bigr)=\omega^n\cdot\frac14\sum_{j=0}^3i^{jn}$, is $\omega^{4k}=(-1)^k$ if $n=4k$ and $0$
+otherwise.
+
+(iii) $\frac{2z_n}{n+2}$.
+
+(iv) $z_n^2$ is $1$ for even $n$ and $0$ for odd $n$, so $z_n^2-\frac{2z_n}{n+2}$ gives
+$0,0,\frac32,0,\frac23,0,\frac54,\dots$; this matches every printed term except the first, and
+is surely the intended pattern. To reproduce the printed first term $1$ as
+well, add the term $0^n$ (with $0^0=1$), which is $1$ for $n=0$ only.
+
+\begin{stexercise}{3.5}{Cesàro means}
+If $u_n\to L$ and $v_n=\frac1n\sum_{r=1}^nu_r$, show that $v_n\to L$, by splitting the sum at $\sqrt n$.
+\end{stexercise}
+\solutionhead
+Let $w_r=u_r-L$, so $w_r\to0$ and $\abs{w_r}\le M$ for all $r$; then
+$v_n-L=\frac1n\sum_{r\le n}w_r=v_n'+v_n''$ with
+$v_n'=\frac1n\sum_{r\le\sqrt n}w_r$ and $v_n''=\frac1n\sum_{\sqrt n<r\le n}w_r$. First $\abs{v_n'}\le\frac{\sqrt n\,M}n\to0$. Second,
+$\abs{v_n''}\le\frac{n}{n}\sup_{r>\sqrt n}\abs{w_r}\to0$, since $\sqrt n\to\infty$. So $v_n\to L$.
+
+\begin{stexercise}{3.6}{Radii}
+Find the radii of convergence of $\sum\frac{z^n}n$, $\sum\frac{z^n}{n!}$, $\sum n!z^n$, $\sum n^kz^n$, $\sum z^{n!}$.
+\end{stexercise}
+\solutionhead
+By the ratio test: $1$, $\infty$, $0$, and $1$ (ratio $(\frac{n+1}n)^k\to1$). For $\sum z^{n!}$ the
+coefficients are $0$ or $1$, infinitely many equal to $1$, so
+$\limsup\abs{a_n}^{1/n}=1$ and the radius is $1$ (Theorem~\bookref{power-series:thm:radius}).
+
+\begin{stexercise}{3.7}{Bessel's $J_0$}
+Find the radius of convergence of $J_0(z)=\sum_{n\ge0}(-1)^n\frac{z^n}{(n!)^22^n}$.
+\end{stexercise}
+\solutionhead
+The ratio of consecutive coefficients has modulus $\frac1{2(n+1)^2}\to0$: the radius is $\infty$.
+(The usual Bessel function is $J_0(x)=\sum(-1)^n\frac{(x/2)^{2n}}{(n!)^2}$, which is $\sum(-1)^n\frac{w^n}{(n!)^2}$ with
+$w=x^2/4$; any such variant is entire.)
+
+\begin{stexercise}{3.8}{More radii}
+Find the radii of: (i) $z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots$; (ii) $1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots$;
+(iii) $z-\frac{z^2}2+\frac{z^3}3-\cdots$; (iv) $\sum_n\binom anz^n$, $a\in\C$.
+\end{stexercise}
+\solutionhead
+(i), (ii) Infinite: these are $\sin z$ and $\cos z$; the coefficients are bounded by
+$\frac1{n!}$. (iii) $1$ (ratio $\frac n{n+1}\to1$). (iv) If $a\in\{0,1,2,\dots\}$ the series is a
+polynomial, with infinite radius; otherwise the ratio of consecutive
+coefficients is $\frac{\abs{a-n}}{n+1}\to1$, and the radius is $1$.
+
+\begin{stexercise}{3.9}{$\sum z^{n!}$ on the circle}
+Show that $\sum_{n\ge1}z^{n!}$ converges for $\abs z<1$ and diverges for infinitely many $z$
+with $\abs z=1$.
+\end{stexercise}
+\solutionhead
+For $\abs z<1$ the terms are dominated by those of $\sum\abs z^m$. If $z=e^{2\pi ip/q}$ is a root of
+unity, then $q\mid n!$ for $n\ge q$, so $z^{n!}=1$: the terms do not tend to $0$ and the
+series diverges. There are infinitely many roots of unity on the circle (the
+book's Exercise~\bookref{continuation:exr:natural} shows more: the circle is a natural
+boundary).
+
+\begin{stexercise}{3.10}{On the circle of convergence}
+For a power series with radius $R$ and $C=\{\abs z=R\}$, prove or disprove: (i)
+convergence at one point of $C$ implies convergence on $C$; (ii) absolute
+convergence at one point of $C$ implies absolute convergence on $C$; (iii)
+convergence at all points of $C$ but one implies absolute convergence on $C$.
+\end{stexercise}
+\solutionhead
+(i) False: $\sum\frac{z^n}n$ ($R=1$) converges at $-1$ (alternating series) but diverges at
+$1$. (ii) True: absolute convergence at $z_1\in C$ means $\sum\abs{a_n}R^n<\infty$, which does not
+depend on the point of $C$. (iii) False: $\sum\frac{z^n}n$ converges at every point of the
+unit circle except $1$ (Exercise~3.14), but converges absolutely at none, since
+$\sum\frac1n=\infty$.
+
+\begin{stexercise}{3.11}{New radii from old}
+If $\sum a_nz^n$ has radius $R$, find the radii of $\sum n^3a_nz^n$, $\sum a_nz^{3n}$, $\sum a_n^3z^n$.
+\end{stexercise}
+\solutionhead
+Let $\lambda=\limsup\abs{a_n}^{1/n}=\frac1R$ (with the conventions $\frac10=\infty$ and $\frac1\infty=0$).
+(i) $(n^3)^{1/n}\to1$, so $\limsup\abs{n^3a_n}^{1/n}=\lambda$: radius $R$.
+(ii) As a series in $w=z^3$ it converges for $\abs w<R$ and diverges for $\abs w>R$: radius
+$R^{1/3}$.
+(iii) $\limsup\abs{a_n^3}^{1/n}=\lambda^3$ ($t\mapsto t^3$ is increasing and continuous): radius $R^3$.
+
+\begin{stexercise}{3.12}{Products of coefficients}
+If $\sum a_nz^n$, $\sum b_nz^n$ and $\sum a_nb_nz^n$ all have radius $1$, show that $\sum a_n^2b_nz^n$ and
+$\sum a_nb_n^2z^n$ have radius $1$.
+\end{stexercise}
+\solutionhead
+Let $\alpha_n=\abs{a_n}^{1/n}$ and $\beta_n=\abs{b_n}^{1/n}$. By hypothesis,
+$\limsup\alpha_n=\limsup\beta_n=\limsup\alpha_n\beta_n=1$. Upper bound:
+$\limsup\alpha_n^2\beta_n\le\limsup\alpha_n\cdot\limsup\alpha_n\beta_n=1$. Lower bound: let $\eps\in(0,1)$. Choose
+infinitely many $n$ with $\alpha_n\beta_n>1-\eps$; for large $n$, $\beta_n<1+\eps$, so along these $n$,
+$\alpha_n>\frac{1-\eps}{1+\eps}$ and $\alpha_n^2\beta_n=\alpha_n\cdot\alpha_n\beta_n>\frac{(1-\eps)^2}{1+\eps}$. Hence
+$\limsup\alpha_n^2\beta_n\ge1$. So
+$\limsup\abs{a_n^2b_n}^{1/n}=1$ and the radius is $1$; exchange $a$ and $b$ for the other series.
+
+\begin{stexercise}{3.13}{Bounded coefficients}
+If $\abs{a_n}\le1$, show that $\sum a_nz^n$ converges absolutely for $\abs z<1$ and that its sum
+satisfies $\abs{f(z)}\le\frac1{1-\abs z}$.
+\end{stexercise}
+\solutionhead
+$\sum\abs{a_nz^n}\le\sum\abs z^n=\frac1{1-\abs z}<\infty$, and $\abs{f(z)}\le\sum\abs{a_nz^n}$.
+
+\begin{stexercise}{3.14}{$\sum z^n/n$ on the unit circle}
+Prove the summation-by-parts identity, for $z\ne1$,
+\[
+  \sum_{n=1}^k\frac{z^n}n=\frac z{1-z}\Bigl(\sum_{n=1}^{k-1}\frac1{n(n+1)}-\sum_{n=1}^{k-1}\frac{z^n}{n(n+1)}+\frac{1-z^k}k\Bigr),
+\]
+and deduce that $\sum\frac{z^n}n$ and $\sum\frac{z^n}{n(n+1)}$ have radius $1$, the second converging on
+the whole circle and the first everywhere on it except at $1$.
+\end{stexercise}
+\solutionhead
+Let $S=\sum_{n=1}^k\frac{z^n}n$. Then
+\[
+  (1-z)S=\sum_{n=1}^k\frac{z^n}n-\sum_{n=2}^{k+1}\frac{z^n}{n-1}=z-\sum_{n=2}^k\frac{z^n}{n(n-1)}-\frac{z^{k+1}}k,
+\]
+since $\frac1n-\frac1{n-1}=-\frac1{n(n-1)}$. Dividing by $z$ and putting $m=n-1$,
+$\frac{(1-z)S}z=1-\sum_{m=1}^{k-1}\frac{z^m}{m(m+1)}-\frac{z^k}k$. Finally $1-\frac{z^k}k=\sum_{m=1}^{k-1}\frac1{m(m+1)}+\frac1k-\frac{z^k}k$,
+because the telescoping sum $\sum_{m<k}\bigl(\frac1m-\frac1{m+1}\bigr)$ is $1-\frac1k$. This is the identity.
+
+Both series have radius $1$ (ratio test). On $\abs z\le1$, $\sum\frac{z^n}{n(n+1)}$ converges
+absolutely by comparison with $\sum\frac1{n^2}$. For $\abs z=1$, $z\ne1$: $\abs{\frac{1-z^k}k}\le\frac2k\to0$ and the two
+other sums in the bracket converge as $k\to\infty$, so $\sum\frac{z^n}n$ converges, to
+$\frac z{1-z}\bigl(1-\sum_{n\ge1}\frac{z^n}{n(n+1)}\bigr)$. At $z=1$ it is the harmonic series, which diverges.
+
+\begin{stexercise}{3.15}{Periodic coefficients}
+If $a_{n+k}=a_n$ for all $n$, show that $\sum a_nz^n$ converges for $\abs z<1$ to $p(z)/q(z)$ with
+$p,q$ polynomials and the roots of $q$ on the unit circle. What if $a_{n+k}=a_n/k$?
+\end{stexercise}
+\solutionhead
+The coefficients are bounded, so the series converges absolutely for $\abs z<1$
+(Exercise~3.13), and we may group the terms in blocks of $k$:
+\[
+  \sum_{n\ge0}a_nz^n=\sum_{m\ge0}z^{mk}\sum_{j=0}^{k-1}a_jz^j=\frac{p(z)}{1-z^k},\qquad p(z)=\sum_{j=0}^{k-1}a_jz^j.
+\]
+The roots of $q(z)=1-z^k$ are the $k$-th roots of unity, on the unit circle (after
+cancelling common factors with $p$, the remaining roots are among them).
+
+If $a_{n+k}=a_n/k$, then $a_{mk+j}=k^{-m}a_j$, and in the same way, for $\abs z<k^{1/k}$,
+\[
+  \sum a_nz^n=p(z)\sum_m\Bigl(\frac{z^k}k\Bigr)^m=\frac{kp(z)}{k-z^k}.
+\]
+The radius is $k^{1/k}$ (if $p\not\equiv0$ and $k\ge2$), and the roots of $q(z)=k-z^k$ lie
+on the circle $\abs z=k^{1/k}$.

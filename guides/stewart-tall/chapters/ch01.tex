@@ -1,0 +1,274 @@
+% Reading guide to Stewart & Tall, Chapter 1: Algebra of the Complex Plane
+\chapter{Algebra of the Complex Plane}
+\label{st1}
+
+Their Chapter~0 is a historical introduction (Cardano's formula, Euler,
+Gauss, Cauchy and Riemann) without exercises; it can be read at any time.
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+1.1--1.2 & $\C$ as $\R^2$ with a product; the field axioms; $x+iy$ &
+  Definition~\bookref{complex-plane:def:complex},
+  Theorem~\bookref{complex-plane:thm:field} \\
+1.3--1.6 & the plane picture; real and imaginary parts; modulus; conjugate &
+  Definition~\bookref{complex-plane:def:parts},
+  Proposition~\bookref{complex-plane:prop:rules},
+  Theorem~\bookref{complex-plane:thm:triangle} \\
+1.7 & polar coordinates, $\arg$ &
+  Definition~\bookref{complex-plane:def:argument},
+  Proposition~\bookref{complex-plane:prop:polar-product} \\
+1.8 & $\C$ cannot be ordered & Exercise~\bookref{complex-plane:exr:order} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Stewart and Tall do differently}
+% =====================================================================
+
+\paragraph{Polar form before $\exp$.} Their polar form uses $\cos\theta+i\sin\theta$ with
+the real trigonometric functions, and de Moivre's theorem is proved by
+induction in the exercises. They define $\exp$ by its power series in their
+Chapter~5 and only then write $e^{i\theta}$. The book also introduces $e^{i\theta}$ as
+notation in \bookch{ch:complex-plane} and justifies it in
+\bookch{ch:power-series}.
+
+\paragraph{Argument as a set of values.} Their $\arg z$ is any of the angles
+$\theta$ with $z=\abs z(\cos\theta+i\sin\theta)$; statements such as
+$\arg(zw)=\arg z+\arg w$ hold for suitable choices. The book fixes the principal
+value $\Arg\in(-\pi,\pi]$ (Definition~\bookref{complex-plane:def:argument}) and keeps
+the multivalued point of view for \bookch{ch:continuation}. Their careful
+treatment of angles modulo $2\pi$ comes in their Section~13.1.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[A misprint in Exercise~1.5]
+In Exercise~1.5, $\operatorname{re}(z+1)=x+1$ is the distance from $z$ to the vertical
+line $x=-1$ (when $x\ge-1$), not to the line $y=-1$. With this correction the set
+is the parabola with focus $1$ and directrix $x=-1$.
+\end{pitfall}
+
+\begin{pitfall}[Exercise~1.10]
+Exercise~1.10 refers to ``the result of Exercise~5''; what is needed is the
+addition of arguments of Exercise~1.8.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{stexercise}{1.1}{The field axioms}
+Check in detail that $\C=\R^2$, with the sum and product $(a,b)(c,d)=(ac-bd,ad+bc)$,
+is a field.
+\end{stexercise}
+\solutionhead
+Addition is componentwise, so $(\C,+)$ is the abelian group $\R^2$, with zero
+$(0,0)$ and opposite $(-a,-b)$. The product is commutative (swap the roles of
+$(a,b)$ and $(c,d)$ in the formula). Associativity: both
+$\bigl((a,b)(c,d)\bigr)(e,f)$ and $(a,b)\bigl((c,d)(e,f)\bigr)$ equal
+$(ace-adf-bcf-bde,\ acf+ade+bce-bdf)$, as direct expansion shows.
+Distributivity: $(a,b)\bigl((c,d)+(e,f)\bigr)=(ac+ae-bd-bf,\ ad+af+bc+be)$, which is
+$(a,b)(c,d)+(a,b)(e,f)$. The unit is $(1,0)$: $(1,0)(c,d)=(c,d)$. If $(a,b)\ne(0,0)$,
+then $a^2+b^2>0$ and
+$(a,b)\bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)=\bigl(\frac{a^2+b^2}{a^2+b^2},\frac{-ab+ab}{a^2+b^2}\bigr)=(1,0)$. Finally
+$(1,0)\ne(0,0)$. (This is Theorem~\bookref{complex-plane:thm:field} of the book.)
+
+\begin{stexercise}{1.2}{Reading a figure}
+Their Figure~1.6 shows the unit circle, three points $u$, $v$, $w$ and eight
+unlabelled points; identify which unlabelled point is $u+v$, $u+w$, $v+w$,
+$u+v+w$, $uv$, $uw$, $vw$, $uvw$.
+\end{stexercise}
+\solutionhead
+Reading the figure with the unit circle as scale: $u\approx0.35-0.37i$ (inside the
+circle, below the axis), $v\approx0.67+0.65i$ (on the circle), $w\approx-1.65+1.17i$. Then
+\begin{align*}
+  u+v&\approx1.0+0.3i \ (c), & u+w&\approx-1.3+0.8i \ (f), & v+w&\approx-1.0+1.8i \ (h), \\
+  u+v+w&\approx-0.6+1.5i \ (g), & uv&\approx0.47-0.02i \ (b), & uw&\approx-0.15+1.02i \ (e), \\
+  vw&\approx-1.9-0.3i \ (a), & uvw&\approx-0.75+0.58i \ (d).
+\end{align*}
+Two checks without arithmetic: since $\abs v=1$, multiplication by $v$ is a rotation,
+so $\abs{uv}=\abs u<1$ and $\abs{vw}=\abs w$; and $e$, on the unit circle, must be $uw$
+because $\abs u\abs w\approx0.51\cdot2.02\approx1$. The sums follow the parallelogram rule.
+
+\begin{stexercise}{1.3}{Solving equations}
+Find all $z$ with (i) $z^2=-5+12i$; (ii) $z^2=2+i$; (iii) $(7+24i)z=375$;
+(iv) $z^2-(3+i)z+2+2i=0$; (v) $z^2-3z+1+i=0$.
+\end{stexercise}
+\solutionhead
+Write $z=a+bi$. For $z^2=x+iy$ we need $a^2-b^2=x$, $2ab=y$, and taking moduli
+$a^2+b^2=\sqrt{x^2+y^2}$.
+
+(i) $a^2-b^2=-5$, $a^2+b^2=13$, $ab=6$: $a^2=4$, $b^2=9$, same signs: $z=\pm(2+3i)$.
+
+(ii) $a^2-b^2=2$, $a^2+b^2=\sqrt5$, $ab=\frac12>0$:
+$z=\pm\Bigl(\sqrt{\tfrac{\sqrt5+2}2}+i\sqrt{\tfrac{\sqrt5-2}2}\Bigr)$.
+
+(iii) $z=\frac{375}{7+24i}=\frac{375(7-24i)}{49+576}=\frac35(7-24i)=\frac{21-72i}5$.
+
+(iv) The discriminant is $(3+i)^2-4(2+2i)=8+6i-8-8i=-2i=(1-i)^2$. So
+$z=\frac{3+i\pm(1-i)}2$, that is $z=2$ or $z=1+i$ (check: sum $3+i$, product $2+2i$).
+
+(v) The discriminant is $9-4(1+i)=5-4i$, with square roots $\pm(p-qi)$ where
+$p=\sqrt{\frac{\sqrt{41}+5}2}$, $q=\sqrt{\frac{\sqrt{41}-5}2}$ (here $p^2-q^2=5$, $2pq=4$). So
+$z=\frac{3\pm(p-qi)}2$.
+
+\begin{stexercise}{1.4}{Apollonius circles}
+For $\lambda>0$, show that $\{z:\abs z=\lambda\abs{z-1}\}$ is a circle except for one value of
+$\lambda$.
+\end{stexercise}
+\solutionhead
+Squaring, $\abs z^2=\lambda^2(\abs z^2-2\Re z+1)$, that is
+$(1-\lambda^2)\abs z^2+2\lambda^2\Re z-\lambda^2=0$. For $\lambda=1$ this is the line $\Re z=\frac12$, the
+perpendicular bisector of $0$ and $1$. For $\lambda\ne1$, divide by $1-\lambda^2$ and
+complete the square with $c=\frac{\lambda^2}{\lambda^2-1}$:
+\[
+  \abs{z-c}^2=c^2-\frac{\lambda^2}{\lambda^2-1}=\frac{\lambda^4-\lambda^2(\lambda^2-1)}{(\lambda^2-1)^2}=\frac{\lambda^2}{(\lambda^2-1)^2}.
+\]
+So the set is the circle of centre $\frac{\lambda^2}{\lambda^2-1}$ (a real number) and radius
+$\frac\lambda{\abs{\lambda^2-1}}$. The exceptional value is $\lambda=1$.
+
+\begin{stexercise}{1.5}{A parabola}
+Draw $\{z:\Re(z+1)=\abs{z-1}\}$ and compare with the focus--directrix description
+of a parabola.
+\end{stexercise}
+\solutionhead
+With $z=x+iy$: $x+1=\sqrt{(x-1)^2+y^2}$. This forces $x\ge-1$, and then squaring
+gives $x^2+2x+1=x^2-2x+1+y^2$, that is $y^2=4x$ (which implies $x\ge0$). The set is
+the parabola $y^2=4x$, with vertex $0$, opening to the right. For $x\ge-1$, $x+1$ is
+the distance from $z$ to the vertical line $x=-1$ (see the misprint above), and
+$\abs{z-1}$ the distance to $1$: the set is the locus of points equidistant from the
+directrix $x=-1$ and the focus $1$.
+
+\begin{stexercise}{1.6}{Regions}
+Draw the sets defined by: (i) $\Re z>2$; (ii) $1<\Im z<2$; (iii) $1<\Im(z-i)<2$;
+(iv) $\abs z<2$; (v) $\abs z>1$; (vi) $1<\abs z<2$; (vii) $\abs{z-1}<1$; (viii) $\abs{z-1}<\abs{z+1}$.
+\end{stexercise}
+\solutionhead
+(i) The open half-plane to the right of the line $x=2$. (ii) The open horizontal
+strip between $y=1$ and $y=2$. (iii) $\Im(z-i)=y-1$, so the strip $2<y<3$. (iv) The open
+disc of centre $0$ and radius $2$. (v) The complement of the closed unit disc.
+(vi) The open annulus between the circles of radii $1$ and $2$. (vii) The open
+disc of centre $1$ and radius $1$ (passing through $0$). (viii) The points closer
+to $1$ than to $-1$: squaring, $-2x<2x$, the open right half-plane $x>0$.
+
+\begin{stexercise}{1.7}{More sets}
+Draw the sets defined by: (i) $z\bar z=1$; (ii) $z+i\bar z+1+i=0$;
+(iii) $z+\bar z+2=0$; (iv) $z+\bar z+2i=0$.
+\end{stexercise}
+\solutionhead
+(i) $\abs z^2=1$: the unit circle. (ii) With $z=x+iy$,
+$x+iy+i(x-iy)+1+i=(x+y+1)+i(x+y+1)$, which vanishes iff $x+y+1=0$: a line of slope
+$-1$ through $-1$ and $-i$. (iii) $2x+2=0$: the vertical line $x=-1$.
+(iv) $2x+2i=0$ is impossible, the imaginary part being $2$: the empty set.
+
+\begin{stexercise}{1.8}{De Moivre}
+For $z=r(\cos\theta+i\sin\theta)$ and $w=s(\cos\varphi+i\sin\varphi)$, show that arguments add under
+multiplication; deduce $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$ for $n\in\N$, and the
+formulas for $\cos3\theta$, $\sin3\theta$.
+\end{stexercise}
+\solutionhead
+By the addition formulas,
+\begin{align*}
+  zw&=rs\bigl((\cos\theta\cos\varphi-\sin\theta\sin\varphi)+i(\sin\theta\cos\varphi+\cos\theta\sin\varphi)\bigr)\\
+    &=rs\bigl(\cos(\theta+\varphi)+i\sin(\theta+\varphi)\bigr).
+\end{align*}
+So $\theta+\varphi$ is an argument of $zw$, whichever arguments $\theta$ of $z$ and $\varphi$ of
+$w$ were chosen. De Moivre follows by induction: true for $n=1$, and
+$(\cos\theta+i\sin\theta)^{n+1}=(\cos n\theta+i\sin n\theta)(\cos\theta+i\sin\theta)$, which is
+$\cos(n+1)\theta+i\sin(n+1)\theta$ by the product formula. For $n=3$, expanding $(c+is)^3=c^3+3ic^2s-3cs^2-is^3$ and
+comparing real and imaginary parts, $\cos3\theta=c^3-3cs^2=4c^3-3c$ and
+$\sin3\theta=3c^2s-s^3=3s-4s^3$, where $c=\cos\theta$, $s=\sin\theta$.
+
+\begin{stexercise}{1.9}{Roots}
+Show that $z^3=1$ has three distinct roots and find them. Compute the square
+roots of $1+i\sqrt3$, $\sqrt3-i$, $1+i$ and the cube roots of $\sqrt3+i$, $1-i$, $i$.
+\end{stexercise}
+\solutionhead
+With $z=r(\cos\theta+i\sin\theta)$, de Moivre gives $z^3=r^3(\cos3\theta+i\sin3\theta)=1$ iff $r=1$ and
+$3\theta\in2\pi\Z$. The angles $0,\frac{2\pi}3,\frac{4\pi}3$ give three distinct numbers, and every
+other solution of $3\theta\in2\pi\Z$ gives one of them: $1$ and $-\frac12\pm\frac{\sqrt3}2i$.
+
+In general the square roots of $\rho e^{i\alpha}$ are $\pm\sqrt\rho e^{i\alpha/2}$ and the cube roots
+are $\rho^{1/3}e^{i(\alpha+2k\pi)/3}$, $k=0,1,2$ (with $e^{it}=\cos t+i\sin t$).
+\begin{itemize}
+  \item $1+i\sqrt3=2e^{i\pi/3}$: $\pm\sqrt2e^{i\pi/6}=\pm\bigl(\frac{\sqrt6}2+\frac{\sqrt2}2i\bigr)$.
+  \item $\sqrt3-i=2e^{-i\pi/6}$: $\pm\sqrt2e^{-i\pi/12}=\pm\bigl(\frac{\sqrt3+1}2-\frac{\sqrt3-1}2i\bigr)$, since
+        $\cos\frac\pi{12}=\frac{\sqrt6+\sqrt2}4$ and $\sin\frac\pi{12}=\frac{\sqrt6-\sqrt2}4$.
+  \item $1+i=\sqrt2e^{i\pi/4}$: $\pm2^{1/4}e^{i\pi/8}$.
+  \item $\sqrt3+i=2e^{i\pi/6}$: $2^{1/3}e^{i\pi/18}$, $2^{1/3}e^{i13\pi/18}$, $2^{1/3}e^{i25\pi/18}$.
+  \item $1-i=\sqrt2e^{-i\pi/4}$: $2^{1/6}e^{-i\pi/12}$, $2^{1/6}e^{i7\pi/12}$, $2^{1/6}e^{i5\pi/4}$.
+  \item $i=e^{i\pi/2}$: $e^{i\pi/6}=\frac{\sqrt3+i}2$, $e^{i5\pi/6}=\frac{-\sqrt3+i}2$, $e^{i3\pi/2}=-i$.
+\end{itemize}
+Each set of roots lies on a circle centred at $0$, at the vertices of a regular
+polygon (a segment through $0$ for square roots, an equilateral triangle for
+cube roots).
+
+\begin{stexercise}{1.10}{A geometric product}
+Their Figure~1.7 shows $O=0$, $U=1$, $A=z_1$, $B=z_2$ and a point $C$ such that the
+triangle $OBC$ is directly similar to $OUA$. Show that $C=z_1z_2$.
+\end{stexercise}
+\solutionhead
+Similarity gives $\frac{OC}{OB}=\frac{OA}{OU}$, so $\abs C=\abs{z_1}\abs{z_2}$. Because the two
+triangles have the same orientation, the angle from $OB$ to $OC$ equals the angle
+from $OU$ to $OA$, which is an argument of $z_1$. So $\arg C=\arg z_2+\arg z_1$ for
+suitable choices. By Exercise~1.8 the number $z_1z_2$ has the same modulus and the
+same argument, so $C=z_1z_2$.
+
+\begin{stexercise}{1.11}{Square roots and quadratics}
+Show that every non-zero $z$ has exactly two square roots, with formulas in
+terms of $\Re z$ and $\Im z$; deduce the quadratic formula over $\C$.
+\end{stexercise}
+\solutionhead
+Let $z=x+iy\ne0$ and $w=a+bi$. As in Exercise~1.3, $w^2=z$ iff $a^2-b^2=x$ and $2ab=y$,
+and then $a^2+b^2=\abs z$. Hence $a^2=\frac{\abs z+x}2$, $b^2=\frac{\abs z-x}2$, and $ab$ has the sign of
+$y$. So the solutions are
+\[
+  w=\pm\Bigl(\sqrt{\tfrac{\abs z+x}2}+i\,\sigma\sqrt{\tfrac{\abs z-x}2}\Bigr),\qquad\sigma=1\text{ if }y\ge0,\ \sigma=-1\text{ if }y<0,
+\]
+and both satisfy $w^2=z$ (check $a^2-b^2=x$, $2ab=\sigma\sqrt{\abs z^2-x^2}=\sigma\abs y=y$). They are
+distinct since $w\ne0$; and if $w'^2=w^2$ then $(w'-w)(w'+w)=0$, so $w'=\pm w$: there
+are exactly two. For $a\ne0$,
+$az^2+bz+c=\frac1{4a}\bigl((2az+b)^2-(b^2-4ac)\bigr)$, so $az^2+bz+c=0$ iff $2az+b$ is a square root
+of $b^2-4ac$, that is $z=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ for the two square roots (one double root if
+$b^2=4ac$).
+
+\begin{stexercise}{1.12}{$\cos5\theta$ and $\sin5\theta$}
+Compute $\cos5\theta$ and $\sin5\theta$ in terms of $\cos\theta$ and $\sin\theta$.
+\end{stexercise}
+\solutionhead
+With $c=\cos\theta$, $s=\sin\theta$, expand $(c+is)^5$ by the binomial theorem:
+\begin{align*}
+  \cos5\theta&=c^5-10c^3s^2+5cs^4=16c^5-20c^3+5c,\\
+  \sin5\theta&=5c^4s-10c^2s^3+s^5=16s^5-20s^3+5s,
+\end{align*}
+the second forms using $s^2=1-c^2$ and $c^2=1-s^2$ respectively.
+
+\begin{stexercise}{1.13}{Negative exponents}
+Show that de Moivre's theorem holds for negative integers $n$.
+\end{stexercise}
+\solutionhead
+For $n=0$ both sides are $1$. For $n=-m$ with $m\in\N$, let $u=\cos\theta+i\sin\theta$, so
+$\abs u=1$ and $u^{-1}=\bar u$. Then
+$u^{-m}=(u^m)^{-1}=\overline{u^m}=\cos m\theta-i\sin m\theta=\cos(-m\theta)+i\sin(-m\theta)$.
+
+\begin{stexercise}{1.14}{$k$-th roots}
+Find all $w$ with $w^k=r(\cos\theta+i\sin\theta)$, $r>0$, $k\in\N$.
+\end{stexercise}
+\solutionhead
+Write $w=\rho(\cos\varphi+i\sin\varphi)$. By de Moivre, $w^k=\rho^k(\cos k\varphi+i\sin k\varphi)$, which equals
+$r(\cos\theta+i\sin\theta)$ iff $\rho^k=r$ and $k\varphi-\theta\in2\pi\Z$. So $\rho=r^{1/k}$ and
+\[
+  w=r^{1/k}\Bigl(\cos\frac{\theta+2\pi j}k+i\sin\frac{\theta+2\pi j}k\Bigr),\qquad j=0,1,\dots,k-1;
+\]
+other $j$ repeat these values, and these $k$ values are distinct because their
+arguments differ by less than $2\pi$ (Theorem~\bookref{complex-plane:thm:roots} of the
+book).
