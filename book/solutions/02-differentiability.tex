@@ -1,0 +1,166 @@
+% Solutions to the exercises of Chapter 2: Complex Differentiability
+\solchapter{ch:differentiability}{Complex Differentiability}
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:where}
+In each case $u$ and $v$ are polynomials in $x,y$, so they have continuous
+partial derivatives and $f$ is real differentiable everywhere; by
+Theorems~\ref*{book-differentiability:thm:cr-necessary}
+and~\ref*{book-differentiability:thm:cr-sufficient}, $f$ is complex
+differentiable exactly where the Cauchy--Riemann equations hold, with
+$f'=u_x+iv_x$ there.
+
+(a) $u=x^2$, $v=y^2$: $u_x=2x$, $v_y=2y$, $u_y=0$, $v_x=0$. The equations
+read $2x=2y$ and $0=0$. So $f$ is complex differentiable exactly on the line
+$y=x$, with $f'(x+ix)=2x$. It is holomorphic on no open set, since the line
+contains no disc.
+
+(b) $z\Re z=(x+iy)x$, so $u=x^2$, $v=xy$: $u_x=2x$, $v_y=x$, $u_y=0$,
+$v_x=y$. The equations $2x=x$ and $0=-y$ hold only at $0$, where
+$f'(0)=0$. (Directly: $f(h)/h=\Re h\to0$.)
+
+(c) $u=x^3-3xy^2$, $v=3x^2y-y^3$: $u_x=3x^2-3y^2=v_y$ and $u_y=-6xy=-v_x$
+everywhere. So $f$ is entire, with $f'=u_x+iv_x=3x^2-3y^2+6ixy=3z^2$; indeed
+$f(z)=z^3$, since $(x+iy)^3=x^3+3ix^2y-3xy^2-iy^3$.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:cr-not-enough}
+On the axes $f$ vanishes: $f(t,0)=f(0,t)=0$. So
+$u_x(0,0)=\lim_{t\to0}\frac{f(t,0)-f(0,0)}t=0$ and likewise $u_y(0,0)=0$; and
+$v=0$ has zero partial derivatives. The Cauchy--Riemann equations $0=0$
+hold at $0$. But for $h=t(1+i)$ with $t>0$,
+\[
+  \frac{f(h)-f(0)}h=\frac{\sqrt{t^2}}{t(1+i)}=\frac1{1+i}=\frac{1-i}2,
+\]
+while for real $h$ the quotient is $0$. So the limit does not exist.
+($f$ is not real differentiable at $0$: a differential there would have to
+be $0$, but $f(h)/\abs h=\frac1{\sqrt2}$ along the diagonal.)
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:polar}
+By the chain rule, with $x=r\cos\theta$, $y=r\sin\theta$,
+\begin{align*}
+  U_r&=u_x\cos\theta+u_y\sin\theta, & U_\theta&=r(-u_x\sin\theta+u_y\cos\theta),\\
+  V_r&=v_x\cos\theta+v_y\sin\theta, & V_\theta&=r(-v_x\sin\theta+v_y\cos\theta).
+\end{align*}
+Put $A=u_x-v_y$ and $B=u_y+v_x$; the Cauchy--Riemann equations say $A=B=0$.
+Then
+\[
+  U_r-\tfrac1rV_\theta=A\cos\theta+B\sin\theta,\qquad
+  V_r+\tfrac1rU_\theta=B\cos\theta-A\sin\theta .
+\]
+If $A=B=0$, both vanish. Conversely, if both vanish, $(A,B)$ is in the kernel
+of the matrix $\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$,
+which has determinant $1$; so $A=B=0$.
+
+For $z^n=r^ne^{in\theta}$: $U=r^n\cos n\theta$, $V=r^n\sin n\theta$, so
+$U_r=nr^{n-1}\cos n\theta=\frac1r\cdot nr^n\cos n\theta=\frac1rV_\theta$ and
+$V_r=nr^{n-1}\sin n\theta=-\frac1r(-nr^n\sin n\theta)=-\frac1rU_\theta$.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:constraints}
+By Theorem~\ref*{book-differentiability:thm:cr-necessary},
+$f'=u_x+iv_x=u_x-iu_y$, and by
+Proposition~\ref*{book-differentiability:prop:zero-derivative} it suffices
+to show $f'=0$.
+
+(a) Differentiating $v=u^2$: $v_x=2uu_x$, $v_y=2uu_y$. The Cauchy--Riemann
+equations give $u_x=v_y=2uu_y$ and $u_y=-v_x=-2uu_x$. Substituting the
+second into the first, $u_x=-4u^2u_x$, so $(1+4u^2)u_x=0$ and $u_x=0$; then
+$u_y=-2uu_x=0$. So $f'=0$.
+
+(b) A line is $\{w:\Re(\conj\beta w)=t\}$ with $\beta\ne0$ and $t$ real. Then
+$g=\conj\beta f$ is holomorphic with constant real part $t$, so $g$ is
+constant by Proposition~\ref*{book-differentiability:prop:rigidity}, and
+$f=g/\conj\beta$ is constant.
+
+(c) $f+\conj f=2u$ is holomorphic (a sum of holomorphic functions) and real
+valued, so it is constant by
+Proposition~\ref*{book-differentiability:prop:rigidity}; then $u$ is
+constant, and so is $f$ by the same proposition.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:wirtinger}
+The Wirtinger derivatives are linear combinations of $\partial_x$ and
+$\partial_y$, so they are linear and satisfy the product rule. With
+$\partial_zz=1$, $\partial_{\conj z}z=0$, $\partial_z\conj z=0$,
+$\partial_{\conj z}\conj z=1$ (Example~\ref*{book-differentiability:ex:wirtinger}):
+
+$z^2\conj z$: $\partial_z=2z\conj z=2\abs z^2$, $\partial_{\conj z}=z^2$.
+
+$\Re z=\frac{z+\conj z}2$: $\partial_z=\frac12$, $\partial_{\conj z}=\frac12$.
+
+$e^{\abs z^2}=\varphi(g)$ with $\varphi(t)=e^t$ and $g=z\conj z$ real valued.
+By the one-variable chain rule, $\partial_x\varphi(g)=\varphi'(g)g_x$ and
+$\partial_y\varphi(g)=\varphi'(g)g_y$, hence $\partial_z\varphi(g)=\varphi'(g)
+\partial_zg$ and the same for $\partial_{\conj z}$:
+$\partial_ze^{\abs z^2}=\conj z\,e^{\abs z^2}$ and
+$\partial_{\conj z}e^{\abs z^2}=z\,e^{\abs z^2}$.
+
+For $f$ of class $C^2$, $f_{xy}=f_{yx}$ (Schwarz's theorem), so
+\[
+  4\partial_z\partial_{\conj z}f=(\partial_x-i\partial_y)(f_x+if_y)
+  =f_{xx}+if_{xy}-if_{yx}+f_{yy}=\Delta f .
+\]
+Finally, conjugation commutes with $\partial_x$ and $\partial_y$, so
+$\conj{\partial_zf}=\frac12\bigl(\conj{f_x}+i\conj{f_y}\bigr)
+=\frac12\bigl((\conj f)_x+i(\conj f)_y\bigr)=\partial_{\conj z}\conj f$.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:parabolas}
+On the line $x=a$, $z=a+iy$ and $z^2=(a^2-y^2)+2iay$, so $u=a^2-y^2$ and
+$v=2ay$. Since $a>0$, $y=v/(2a)$ and $u=a^2-\frac{v^2}{4a^2}$; as $y$ runs
+over $\R$, $v$ runs over $\R$, so the image is the whole parabola. On the
+line $y=b$, $z=x+ib$, $u=x^2-b^2$ and $v=2bx$, so $x=v/(2b)$ and
+$u=\frac{v^2}{4b^2}-b^2$, again the whole parabola.
+
+The two lines meet at right angles at $a+ib\ne0$, where the derivative $2z$
+does not vanish; by Theorem~\ref*{book-differentiability:thm:conformal} the
+image curves meet at right angles at $(a+ib)^2$. Directly: at the common
+point $v_0=2ab$, the first parabola has slope $\frac{du}{dv}=-\frac{v_0}{2a^2}
+=-\frac ba$ and the second $\frac{du}{dv}=\frac{v_0}{2b^2}=\frac ab$; as
+curves $u=u(v)$ their tangent vectors $(1,-\frac ba)$ and $(1,\frac ab)$ in the
+$(v,u)$-plane have dot product $1-1=0$.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:converse}
+For $z\ne0$, the hypothesis with $h=1$, $k=z$ says that $L(z)/L(1)$ and $z/1$
+have the same argument, so $L(z)=\mu(z)L(1)z$ with $\mu(z)>0$. ($L(1)\ne0$
+since $L$ is invertible.) We show that $\mu$ is constant.
+
+If $t\in\R\setminus\{0\}$, linearity gives $L(tz)=tL(z)$, so
+$\mu(tz)\,tz=t\mu(z)z$ and $\mu(tz)=\mu(z)$. If $z,w\ne0$ are linearly
+independent over $\R$, then $z+w\ne0$ and
+$\mu(z+w)(z+w)=\mu(z)z+\mu(w)w$ by additivity (after dividing by $L(1)$), so
+$(\mu(z+w)-\mu(z))z+(\mu(z+w)-\mu(w))w=0$, and independence gives
+$\mu(z)=\mu(z+w)=\mu(w)$. Finally, for any $z,w\ne0$, choose $v$ independent
+of both (possible since a real line is not the whole plane, and two real lines
+do not cover it): $\mu(z)=\mu(v)=\mu(w)$. So $\mu=\mu_0$ is constant and
+$L(z)=cz$ with $c=\mu_0L(1)$.
+
+Now let $f$ be real differentiable at $a$ with invertible differential $L$,
+and preserve oriented angles between smooth curves. For non-zero $h,k$, the
+curves $t\mapsto a+th$ and $t\mapsto a+tk$ have tangents $h$, $k$, and their
+images have tangents $L(h)$, $L(k)$ (chain rule of real calculus). So $L$
+preserves oriented angles, hence is multiplication by $c$. Its matrix then
+has the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$, so the
+Cauchy--Riemann equations hold at $a$, and $f$ is complex differentiable at $a$
+by Theorem~\ref*{book-differentiability:thm:cr-sufficient}.
+
+% ---------------------------------------------------------------------
+\solution{differentiability:exr:inverse}
+Write $z=re^{i\theta}$ with $r>0$ and $\theta=\Arg z$. Then $\Re z>0$ iff
+$\theta\in(-\frac\pi2,\frac\pi2)$, and $z^2=r^2e^{2i\theta}$ with
+$2\theta\in(-\pi,\pi)$. Every $w\in V$ is $\abs we^{i\Arg w}$ with
+$\Arg w\in(-\pi,\pi)$, and $g(w)=\sqrt{\abs w}e^{i\Arg(w)/2}$ lies in $U$ and
+satisfies $g(w)^2=w$; so $f$ maps $U$ onto $V$ (the image avoids
+$(-\infty,0]$ because $2\theta\ne\pm\pi$ and $r\ne0$). It is injective:
+$z_1^2=z_2^2$ means $z_1=\pm z_2$, and $z$ and $-z$ are not both in $U$. So $g$
+is the inverse of $f$. It is continuous because $\abs w$ and $\Arg w$ are
+continuous on $V$ (Exercise~\ref*{book-complex-plane:exr:arg}). Since
+$f'(z)=2z\ne0$ on $U$, Proposition~\ref*{book-differentiability:prop:inverse} gives
+\[
+  g'(w)=\frac1{f'(g(w))}=\frac1{2g(w)} .
+\]
+For example $g(i)=e^{i\pi/4}=\frac{1+i}{\sqrt2}$ and
+$g'(i)=\frac1{\sqrt2(1+i)}=\frac{1-i}{2\sqrt2}$.
