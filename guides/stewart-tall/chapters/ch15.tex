@@ -124,7 +124,11 @@ The order is the multiplicity $m$ of the zero of $f-f(z_0)$, and near $z_0$ the 
 $h\mapsto ch^m$.
 
 \begin{stexercise}{15.5}{Finite, infinite, infinitesimal}
-Define the kinds of elements of a super ordered field $K$, and decide (i)--(vii).
+Define the kinds of elements of a super ordered field $K$, and decide: (i) $x$ negative
+infinite implies $\frac1x$ negative infinitesimal; (ii) $x$ infinite implies $\frac1x$ infinitesimal;
+(iii) $x$ infinitesimal implies $\frac1x$ infinite; (iv) $x$ finite and $y$ infinitesimal imply $xy$
+finite; (v) $x$ finite and non-zero, $y$ infinitesimal imply $xy$ infinitesimal; (vi) $x,y$
+infinitesimal imply $\frac xy$ infinitesimal; (vii) $x$ finite and $y$ infinite imply $xy$ infinite.
 \end{stexercise}
 \solutionhead
 $x\in K$ is:
@@ -147,7 +151,11 @@ Write $\abs x=\max(x,-x)$.
 \end{enumerate}
 
 \begin{stexercise}{15.6}{The complex case}
-Define finite, infinite, infinitesimal in $K[i]$, and decide (i)--(vi).
+Define finite, infinite, infinitesimal in $K[i]$, and decide: (i) $z$ infinite implies $\frac1z$
+infinitesimal; (ii) $z$ infinitesimal implies $\frac1z$ infinite; (iii) $z$ finite and $w$
+infinitesimal imply $zw$ finite; (iv) $z$ finite and $w$ infinitesimal imply $zw$
+infinitesimal; (v) $z,w$ infinitesimal imply $\frac zw$ infinitesimal; (vi) $z$ finite and $w$
+infinite imply $zw$ infinite.
 \end{stexercise}
 \solutionhead
 $z=x+iy$ is \emph{finite} if $x,y$ are finite; \emph{infinite} if $x$ or $y$ is infinite; \emph{infinitesimal}
@@ -231,7 +239,8 @@ term. Let $x=a\varepsilon^n(1+\delta_1)$ and $y=b\varepsilon^m(1+\delta_2)$, wit
 \end{itemize}
 In both cases $\eta$ has no constant term. So $(1+\eta)^{1/2}=\sum_k\binom{1/2}k\eta^k$ is a well-defined element of $\R_\varepsilon$:
 each power of $\varepsilon$ receives finitely many contributions. Hence
-$\abs z=\sqrt{a^2(+b^2)}\,\varepsilon^n(1+\eta)^{1/2}$, which is positive and squares to $x^2+y^2$.
+$\abs z=\abs a\,\varepsilon^n(1+\eta)^{1/2}$ (case $n<m$) or $\sqrt{a^2+b^2}\,\varepsilon^n(1+\eta)^{1/2}$ (case $n=m$), which is
+positive and squares to $x^2+y^2$; and $\abs z=0$ if $x=y=0$.
 
 \begin{stexercise}{15.12}{Finite or infinite?}
 For infinitesimal $\delta$: (i) $3\delta+\frac1\delta$; (ii), (iv) $\sin(i\pi+\delta)$; (iii) $\delta^2\sin\frac1\delta$; (v) $e^{i\pi+\delta}$; (vi) $e^{i\pi+k\delta}$.
@@ -283,8 +292,8 @@ for first-order statements about $\C$.
 \end{enumerate}
 
 \begin{stexercise}{15.15}{Limits by standard parts}
-Decide convergence via $\mathrm{st}(z_N)$, $N$ infinite: (i) $\frac{n^3+\sin n}{n^3-2n^2}$; (ii) $1+k+\cdots+k^{n-1}$; (iii) and (iv) different
-formulas for odd and even $n$.
+Decide convergence via $\mathrm{st}(z_N)$, $N$ infinite: (i) $\frac{n^3+\sin n}{n^3-2n^2}$; (ii) $1+k+\cdots+k^{n-1}$; (iii) $\sum_{k<n}2^{-k}$ for odd $n$,
+$\frac{2n^3+3n-17}{(n^2+3n)(n+1)}$ for even $n$; (iv) $\frac{n^3+\sin n}{n^3-2n^2}$ for odd $n$, $2+\frac1n$ for even $n$.
 \end{stexercise}
 \solutionhead
 $(z_n)$ converges to $L$ iff $z_N$ is finite with $\mathrm{st}(z_N)=L$ for every infinite $N$.

@@ -48,6 +48,8 @@ follow the boundary.
 
 \begin{pitfall}[Misprints]
 \begin{itemize}
+  \item Ex.~13.2: the variable $z$ is printed inside the exponential; it multiplies it.
+  \item Ex.~13.7: the denominator should contain $\sqrt{b^2+c^2}$ (printed $\sqrt{bz^2+c^2}$).
   \item Ex.~13.4: the map sends the exterior of the parabola onto the \emph{upper}
   half-plane; multiply by $-i$ for the right half-plane. (Figure~13.9 shows the
   interior, which contains the branch point $p$.)
@@ -135,7 +137,7 @@ $\C\setminus([-a,b]\cup[-ic,ic])$ onto the upper half-plane.
 Let $A=\sqrt{a^2+c^2}$, $B=\sqrt{b^2+c^2}$, and $\Omega$ the region.
 
 \emph{Step 1: $\zeta=\sqrt{z^2+c^2}$, the branch with $\zeta\sim z$ at $\infty$.} Define it as
-$(z+ic)\sqrt{\frac{z-ic}{z+ic}}$, with the principal root: $\frac{z-ic}{z+ic}$ maps $\C\setminus[-ic,ic]$ onto $\C\setminus(-\infty,0]$. It is odd.
+$(z+ic)\sqrt{\frac{z-ic}{z+ic}}$, with the principal root: $\frac{z-ic}{z+ic}$ maps $\C\setminus[-ic,ic]$ onto $\C\setminus(-\infty,0]$ minus the point $1$ (the image of $\infty$). It is odd.
 It is injective: $\zeta(z_1)=\zeta(z_2)$ forces $z_2=\pm z_1$, and $z_2=-z_1$ would give $\zeta(z_1)=0$, $z_1=\pm ic$.
 It maps $\C\setminus[-ic,ic]$ onto $\C\setminus[-c,c]$ (given $\zeta\notin[-c,c]$, one of the two roots of $z^2=\zeta^2-c^2$
 is mapped to $\zeta$, and it is not on $[-ic,ic]$). On the real axis $\zeta(x)=\operatorname{sign}(x)\sqrt{x^2+c^2}$, so
@@ -145,7 +147,8 @@ $[-a,0)\cup(0,b]$ goes to $[-A,-c)\cup(c,B]$. Hence $\zeta(\Omega)=\C\setminus[-
 $B\mapsto\infty$, $\infty\mapsto-1$. It maps $\C\setminus[-A,B]$ onto $\C\setminus[0,\infty)$.
 
 \emph{Step 3: $\sqrt\eta$}, the branch with argument in $(0,\pi)$, maps $\C\setminus[0,\infty)$ onto the upper
-half-plane. The composite is $f$.
+half-plane. The composite is $f$. (The region is taken on the Riemann sphere, with
+$f(\infty)=i$; the plane region alone goes onto the half-plane minus $i$.)
 
 \begin{stexercise}{13.8}{The plane minus eight slits}
 Show that, for suitable roots,
@@ -198,7 +201,7 @@ The image is the cross region of Exercise~13.7 with $a=1$, $b=\beta$, $c=1$. Hen
 \[
   f(z)=\sqrt{\frac{\sqrt{T^2+1}+\sqrt2}{\sqrt{\beta^2+1}-\sqrt{T^2+1}}},\qquad T=\frac{z+i}{z-i},\quad T^2+1=\frac{2(z^2-1)}{(z-i)^2},
 \]
-with the branches of Exercise~13.7.
+with the branches of Exercise~13.7. (On the Riemann sphere: $i\mapsto T=\infty$ and $\infty\mapsto T=1$.)
 
 \begin{stexercise}{13.10}{A slit strip}
 Map the strip $0<\Re z<1$ minus the slit $\{\frac12+iy:\ y\ge h\}$ (Figure~13.15) onto the upper half-plane.
@@ -282,7 +285,9 @@ $cz_j+d$ cancel. (If some $z_j=-d/c$ or $z_j=\infty$, pass to the limit.)
 
 \begin{stexercise}{13.15}{Fixed points}
 Show a Möbius map $f\ne\mathrm{id}$ has at most two fixed points; derive the normal forms in the
-parabolic case (one fixed point) and with two fixed points.
+parabolic case (one fixed point) and with two fixed points $z_1,z_2$, where
+$\frac{f-z_1}{f-z_2}=k\frac{z-z_1}{z-z_2}$. The map is called hyperbolic if $k>0$, elliptic if $k=e^{i\alpha}$
+($\alpha\not\equiv0$), loxodromic otherwise.
 \end{stexercise}
 \solutionhead
 $f(z)=z$ iff $cz^2+(d-a)z-b=0$. If $c\ne0$, this has at most $2$ roots, and $\infty$ is not fixed.

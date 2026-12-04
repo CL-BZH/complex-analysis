@@ -124,9 +124,10 @@ Construct a closed step path in $\C\setminus\{0\}$, homologous to zero, whose co
 components.
 \end{stexercise}
 \solutionhead
-Go round the rectangle $[1,4]\times[0,1]$ and also along its two inner verticals $x=2,3$:
+Go round the rectangle $[1,4]\times[0,1]$, then along its bottom, up the inner vertical
+$x=2$, along the top to $3+i$, down $x=3$ and back along the bottom:
 \[
-  1\to4\to4+i\to3+i\to3\to2\to2+i\to1+i\to1 .
+  1\to4\to4+i\to1+i\to1\to2\to2+i\to3+i\to3\to1 .
 \]
 The image is the boundary of the rectangle together with the segments $x=2$, $x=3$, so the
 complement has four components: three unit squares and the outside. The point $0$ is
@@ -177,7 +178,8 @@ For a simple loop $\sigma$: (i) $\C\setminus\hat\sigma$ has exactly two componen
 unbounded; (ii) $w(\sigma,\cdot)=\pm1$ on $I(\sigma)$ and $0$ on $O(\sigma)$; (iii) $\partial I(\sigma)=\partial O(\sigma)=\hat\sigma$.
 \end{stexercise}
 \solutionhead
-Let the edges of $\sigma$ be $e_1,\dots,e_n$. Non-adjacent edges are disjoint compact sets, so
+(We use a direct two-sides argument rather than the rerouting trick of the
+hint.) Let the edges of $\sigma$ be $e_1,\dots,e_n$. Non-adjacent edges are disjoint compact sets, so
 there is $\delta>0$ smaller than half of every distance between non-adjacent edges. For a
 point $p$ of an edge $e$, not a corner, let $\nu$ be the unit normal to the left of $e$ (with
 its orientation), and set $q_\pm(p,\eta)=p\pm\eta\nu$ for $0<\eta<\delta$. If $\eta$ is small compared with the
@@ -254,15 +256,28 @@ joins $N$ to $q$. Since $N$ is connected, $p$ and $q$ are joined in $D\cap O(\si
 Show every cycle in $D$ is homologous to a cycle in general position.
 \end{stexercise}
 \solutionhead
+We use only the definition of $B$, not Theorem~16.2, since Exercise~16.15 will rely
+on this exercise. First a fact:
+
+$(\ast)$ \emph{A closed step cycle $\beta$ whose image lies in a rectangle $R\subseteq D$ is in $B$.} The lines
+of its edges cut $R$ into grid rectangles $R_k$, with centres $c_k$, and
+$\beta=\sum_kw(\beta,c_k)\,\partial R_k$. Both sides have the same multiplicity on every grid segment:
+crossing a segment changes $w(\beta,\cdot)$ by $\beta$'s multiplicity on it, and for the right side this
+change is the coefficient of the segment. Each $\partial R_k$ is in $B$.
+
 Let $\Gamma=\sum n_j\omega_j$ and choose $\varepsilon>0$ with the $\varepsilon$-neighbourhood of $\hat\Gamma$ inside $D$
 (Exercise~16.10). Each edge lies on a horizontal or vertical line; move that line
-parallel to itself by an amount $d$, $\abs d<\frac\varepsilon2$, a different amount for each edge. Choose the
+parallel to itself by an amount $d$, $\abs d<\frac\varepsilon4$, a different amount for each edge. Choose the
 amounts one at a time, avoiding the finitely many values that would make two moved
-lines coincide. In each loop $\omega_j$, replace each corner by the intersection of the moved
-lines of its two edges. This gives loops $\omega_j'$, parametrised by the same $t$, with
-$\abs{\omega_j(t)-\omega_j'(t)}<\varepsilon$, so the $\omega_j'$ lie in $D$. No two edges of $\Gamma'=\sum n_j\omega'_j$ are collinear, and for
-$z\notin D$, $\abs{\omega_j(t)-\omega'_j(t)}<\varepsilon\le\abs{\omega_j(t)-z}$. By the dog-walking theorem, $w(\omega_j',z)=w(\omega_j,z)$; so $\Gamma$ and $\Gamma'$
-have the same winding numbers off $D$, and $\Gamma\sim\Gamma'$ (Lemma~16.25).
+lines coincide. In each loop $\omega_j$, replace each corner $Q$ by the intersection $Q'$ of the
+moved lines of its two edges. This gives loops $\omega_j'$, and $\Gamma'=\sum n_j\omega'_j$ is in general
+position: no two edges are collinear, and then no corner lies on another edge
+either (that edge would share a line with one of the corner's edges).
+
+For an edge $e$ from $Q_-$ to $Q_+$ and its moved copy $e'$ from $Q_-'$ to $Q_+'$, let $\lambda_\pm$ be the
+step path from $Q_\pm$ to $Q_\pm'$ (at most two short segments). Then $\beta_e=e+\lambda_+-e'-\lambda_-$ is a
+closed step path in a rectangle within $\frac\varepsilon2$ of $e$, hence in $D$, so $\beta_e\in B$ by $(\ast)$. Round
+each loop the paths $\lambda$ cancel in pairs, so $\omega_j-\omega_j'=\sum_{e}\beta_e\in B$, and $\Gamma\sim\Gamma'$.
 
 \begin{stexercise}{16.14}{Disjoint simple loops}
 Show any non-zero cycle is homologous to a sum of disjoint simple loops, each with
@@ -278,9 +293,9 @@ coefficient $\pm1$.
   $Q\subseteq D$ round $X$ meeting no other edge. Inside $Q$ the cycle consists of four half-edges:
   two arriving and two leaving. Reconnect them without crossing: join each arriving
   half-edge to the leaving half-edge on its left by an L-turn inside $Q$.
-  \item \emph{Homology.} The new cycle differs from the old by a sum of loops inside $Q$, which
-  wind round no point outside $D$. So it is homologous to the old one (Lemma~16.25),
-  and it has one crossing fewer.
+  \item \emph{Homology.} The new cycle differs from the old by closed step loops inside the
+  square $Q\subseteq D$, which are in $B$ by $(\ast)$ of Exercise~16.13. So it is homologous to the old
+  one, and it has one crossing fewer.
 \end{enumerate}
 After all crossings are resolved, the image is a disjoint union of closed rectilinear
 curves without self-intersections. Following the edges decomposes the cycle into
@@ -311,7 +326,8 @@ a single face. Its outer collar (Exercise~16.11, chosen thin) lies in a single f
 and $W(I(\sigma))-W(F)=\pm m_1\ne0$. So $W\ne0$ on one of these two faces, which then contains no
 point outside $D$. Its closure lies in $D$ too, because $\hat\sigma_j\subseteq D$.
 \begin{itemize}
-  \item If $W\ne0$ on $I(\sigma)$, then $\overline{I(\sigma)}\subseteq D$ and $\sigma=\pm\partial I(\sigma)\in B$. Let $\Gamma'=\Gamma-m_1\sigma\sim\Gamma$.
+  \item If $W\ne0$ on $I(\sigma)$, then $\overline{I(\sigma)}\subseteq D$ and $\sigma\sim\pm\partial I(\sigma)\in B$ (the two chains differ only by
+  subdivision of edges). Let $\Gamma'=\Gamma-m_1\sigma\sim\Gamma$.
   \item If $W(I(\sigma))=0$, then $W(F)\ne0$, $F$ is bounded (the unbounded face has $W=0$), and
   $\Gamma'=\Gamma-W(F)\,\partial F\sim\Gamma$. The winding function of $\Gamma'$ is $W-W(F)\mathbf 1_F$, which is $0$ on both sides
   of $\hat\sigma$.
@@ -323,4 +339,4 @@ with coefficient $0$ are dropped. So $\Gamma'$ is a combination of at most $N-1$
 by induction $\Gamma'\sim0$. Hence $\Gamma\sim0$.
 
 (With a single loop this is the last step of the printed sketch: (iii) forces $I(\sigma)\subseteq D$, and
-$\sigma=\pm\partial I(\sigma)\in B$.)
+$\sigma\sim\pm\partial I(\sigma)\in B$.)

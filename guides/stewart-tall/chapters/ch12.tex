@@ -16,8 +16,8 @@ Section & Topic & The book \\
   Theorem~\bookref{residues:thm:residue} \\
 12.2 & calculating residues &
   Proposition~\bookref{residues:prop:computing} \\
-12.3 & definite integrals: trigonometric, rational, Jordan's lemma, indented and
-  keyhole contours &
+12.3 & definite integrals: trigonometric, rational, indented and rectangular
+  contours &
   Section~\bookref{residues:sec:integrals},
   Lemmas~\bookref{residues:lem:jordan}, \bookref{residues:lem:small-arc} \\
 12.4 & summation of series &
@@ -37,9 +37,9 @@ Section & Topic & The book \\
 
 \paragraph{One chapter for three uses.} Residues, integrals, series and the
 counting of zeros all sit in this chapter; the book splits them between
-\bookch{ch:residues} and \bookch{ch:argument-principle}. The residue theorem is
-stated for a closed contour and any finite set of poles, with winding numbers, as
-in the book.
+\bookch{ch:residues} and \bookch{ch:argument-principle}. Their residue theorem
+(Theorem~12.3) is for a simple loop, with winding number $1$ round the poles inside; the
+book's has general winding numbers.
 
 \paragraph{Residue at infinity.} Exercise~12.2 asks for it without a definition in
 the text. We use the usual one (book Exercise~\bookref{residues:exr:infinity}):
@@ -60,8 +60,10 @@ summing to $0$, including the one at $\infty$.
   \item Ex.~12.12: $c\in(-\pi,\pi)$ (open). Ex.~12.13: $a\in(0,1)$ (open); at the end points
   the integrals diverge.
   \item Ex.~12.14: the hypothesis is $\abs{F(z)}<M/\abs z^c$ for $\abs z>b$, and the formula is
-  $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z=\sum_r\operatorname{res}(e^{zt}F,z_r)$, for $t>0$.
+  $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z=\sum_r\operatorname{res}(e^{zt}F,z_r)$, for $t>0$ (the factor
+  $\frac1{2\pi i}$ is printed on the wrong side).
   \item Ex.~12.15: $C_\varepsilon(t)=\varepsilon e^{i(\pi-t)}$.
+  \item Ex.~12.19: the hint's $\frac1{z-\xi}+\frac1z$ works only with symmetric sums; see the solution.
   \item Ex.~12.17(ii): the condition is $ia\notin\Z$.
   \item Ex.~12.26: the formula holds for even $p$; for odd $p$ the residue is $0$.
 \end{itemize}
@@ -251,7 +253,8 @@ inside is $i\pi$, with residue $\frac{e^{ia\pi}}{e^{i\pi}}=-e^{i\pi a}$. Hence
 \]
 
 \begin{stexercise}{12.14}{Laplace inversion}
-Under the hypotheses on $F$, show $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z=\sum_r\operatorname{res}(e^{zt}F,z_r)$; find $f$ for
+Let $F$ be holomorphic except for finitely many poles, none on $\Re z=a$, those with
+$\Re z<a$ being $z_1,\dots,z_n$, and let $\abs{F(z)}<M/\abs z^c$ ($c>0$) for $\abs z>b$. Show, for $t>0$, $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z=\sum_r\operatorname{res}(e^{zt}F,z_r)$; find $f$ for
 $F(z)=\frac\alpha{z^2+\alpha^2}$.
 \end{stexercise}
 \solutionhead

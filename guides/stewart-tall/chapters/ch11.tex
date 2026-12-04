@@ -160,7 +160,7 @@ integral round a circle is $2\pi i\ne0$.
 \end{enumerate}
 
 \begin{stexercise}{11.4}{A Laurent series}
-Check the expansion of $\frac1{(z-1)(z-2)}$ and say where it holds.
+Check the expansion $\frac1{(z-1)(z-2)}=\sum_{n\ge0}2^{-(n+1)}z^n+\sum_{n\ge1}z^{-n}$ and say where it holds.
 \end{stexercise}
 \solutionhead
 $\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$. On $1<\abs z<2$, $\frac1{z-2}=-\sum_{n\ge0}2^{-(n+1)}z^n$ and $\frac1{z-1}=\sum_{n\ge1}z^{-n}$,
@@ -256,7 +256,7 @@ non-zero coefficients in both directions). No poles.
 
 \begin{stexercise}{11.12}{Prescribed singularities}
 Find functions on $\C\cup\{\infty\}$ whose only singularities are: (i) a double pole at $\infty$;
-(ii) simple poles at the $p$-th roots of unity; (iii) a simple pole at $2$ and a pole of
+(ii) simple poles at the $p$-th roots of unity ($p$ odd; the answer works for every $p$); (iii) a simple pole at $2$ and a pole of
 order $5$ at $\sqrt2$.
 \end{stexercise}
 \solutionhead
@@ -294,8 +294,8 @@ removable, with value $a_m/b_n$. If $m<n$: removable, with a zero of order $n-m$
   \item A double pole at $0$. At $\infty$, essential: if $w^2\cos\frac1w$ had a pole or a removable
   singularity at $w=0$, so would $\cos\frac1w$.
   \item Removable at $0$ (value $-\frac12$); essential at $\infty$, as in (v).
-  \item Simple poles at $\frac1{n\pi}$, $n\ne0$; $0$ is non-isolated. At $\infty$: $\cot w-\frac1w=-\frac w3+\cdots$ is
-  removable at $w=0$, so the function is regular at $\infty$ with a simple zero.
+  \item Simple poles at $\frac1{n\pi}$, $n\ne0$; $0$ is non-isolated. At $\infty$, with $w=\frac1z$ the function is
+  $\cot w-w=\frac1w-\frac{4w}3-\cdots$: a simple pole at $\infty$ ($f(z)=z-\frac4{3z}-\cdots$).
   \item Singular where $\cos\frac1z=0$, that is at $z_n=\bigl(\frac\pi2+n\pi\bigr)^{-1}$, $n\in\Z$. There
   $w=\cos\frac1z$ has a simple zero, hence is a local holomorphic bijection onto a disc
   round $0$, and $\sin\frac1w$ has an essential singularity at $w=0$: each $z_n$ is an

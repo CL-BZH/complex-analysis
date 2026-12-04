@@ -52,8 +52,13 @@ analytic continuation along a path that crosses it.
   \item Ex.~14.13: with the usual branch of the power the factor is $e^{+i\pi/3}$; the printed
   $e^{-i\pi/3}$ needs the branch multiplied by $e^{2\pi i/3}$ (see the solution).
   \item Ex.~14.14 needs $n\ge2$; for $n=1$ the map is not injective.
-  \item Ex.~14.19: the curve winds once round $\frac14$, so the integral is not $0$.
+  \item Ex.~14.18: read $4\cos\frac{\pi a}2$ for the printed $4\cos\frac a2$.
+  \item Ex.~14.21: in the hint, $F(z)=\overline{f(\bar z)}$ on the lower half.
 \end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Exercise~14.19]
+The curve winds once round $\frac14$, so the integral is not $0$, as one might expect.
 \end{pitfall}
 
 % =====================================================================
@@ -108,7 +113,8 @@ do better by not stopping at the midpoints. Seven stages suffice: take
 Each step is shorter than the current radius, by at least $0.007$. For example,
 $\abs{c_1-c_0}=0.7<\frac1{\sqrt2}$, and $\abs{T-c_7}=0.47<d(c_7)=\sqrt{0.03^2+0.5^2}$. A numerical search over six-stage
 chains finds none: the largest attainable value of $\min_k\bigl(d(c_k)-\abs{c_{k+1}-c_k}\bigr)$ is about
-$-0.05$. So the answer is $7$.
+$-0.04$. So the answer is $7$, the lower bound resting on numerical evidence only. (A
+proved lower bound is $5$: $\abs{T-c_0}=\sqrt{13}$ and each disc has radius $<\frac1{\sqrt2}$.)
 
 \begin{stexercise}{14.4}{Natural boundaries}
 Show $f=1+\sum_{n\ge0}z^{2^n}$ and $g=1+\sum_{n\ge0}z^{3^n}$ have natural boundary $\abs z=1$.
@@ -130,7 +136,8 @@ For $\abs w<\frac12$, $\bigl\lvert\frac w{1+w}\bigr\rvert\le\frac{\abs w}{1-\abs
 converges there: radius $\ge\frac12$. Suppose the radius is $\rho>\frac12$. The inverse map is
 $w(z)=\frac z{1-z}$, and $V=\{z:\abs{w(z)}<\rho\}$ is a disc (an Apollonius disc) containing $-1$, since
 $w(-1)=-\frac12$. $G=F\circ w$ is holomorphic on $V$. On the set $\{\abs{w(z)}<\frac12\}\subseteq\D$, $G=f$; by the
-identity theorem $G=f$ on the convex set $V\cap\D$. So $G$ continues $f$ to a neighbourhood
+identity theorem $G=f$ on the convex set $V\cap\D$. (If $\rho\ge1$, replace it by some $\rho'\in(\frac12,1)$ first, so that $V$ is a disc.) So $G$
+continues $f$ to a neighbourhood
 of $-1$, and $-1$ is not singular. Hence if $-1$ is singular, the radius is exactly $\frac12$.
 
 \begin{stexercise}{14.6}{One series, two functions}
@@ -249,7 +256,8 @@ $m=\frac{z+1}{z-1}$ sends $-1\mapsto0$, $1\mapsto\infty$, $i\mapsto-i$, $0\mapst
 So the region goes onto $\{-\frac\pi2<\arg m<\pi\}$, an angle of $\frac{3\pi}2$. The power $\frac23$ maps it onto an angle of
 $\pi$. With $\arg m\in(-\frac\pi2,\pi)$ the result has argument in $(-\frac\pi3,\frac{2\pi}3)$, and $e^{+i\pi/3}$ turns it to
 $(0,\pi)$. The three branches of $m^{2/3}$ differ by $1,e^{4\pi i/3},e^{8\pi i/3}=e^{2\pi i/3}$. With the branch
-$e^{2\pi i/3}m^{2/3}$ (argument in $(\frac\pi3,\frac{4\pi}3)$), the printed factor $e^{-i\pi/3}$ gives the upper half-plane.
+$e^{2\pi i/3}m^{2/3}$ (argument in $(\frac\pi3,\frac{4\pi}3)$), the printed factor $e^{-i\pi/3}$ gives the upper half-plane. (The region is taken on the
+Riemann sphere: it contains $\infty$, where $m=1$.)
 
 \begin{stexercise}{14.14}{A sector}
 Find the image of $\{\abs{\arg z}<\frac\pi n,\ \abs z<1\}$ under $f(z)=z(1+z^n)^{2/n}$.
