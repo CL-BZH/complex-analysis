@@ -69,14 +69,14 @@ A dash means that the textbook does not treat the topic.
 | 6 | The Cauchy Integral Formula and Its Consequences | drafted | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
 | | **Part III — Singularities and Residues** | | | | | | |
 | 7 | Laurent Series and Isolated Singularities | drafted | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
-| 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
-| 9 | The Argument Principle | drafted | — | 12.5 | 3.4 | 7 | 7.4 |
+| 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 8.6.5, 9.3, 11 | 7.2–7.3 |
+| 9 | The Argument Principle | drafted | Ex. 4.46 | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | | |
-| 10 | Harmonic Functions | drafted | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |
+| 10 | Harmonic Functions | drafted | 5.1–5.3 | 13.5 | 3.7, 8.1.3 | 12 | 3.2, 8.2–8.4 |
 | 11 | Conformal Maps and the Riemann Mapping Theorem | drafted | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
-| 12 | Analytic Continuation and Riemann Surfaces | drafted | 4.5 | 14 | 3.6 | 2 | 4.2, 6.6 |
+| 12 | Analytic Continuation and Riemann Surfaces | drafted | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
 | | **Part V — Further Topics** | | | | | | |
-| 13 | Entire and Meromorphic Functions | planned | — | 17.1 | 5, 6 | — | — |
+| 13 | Entire and Meromorphic Functions | drafted | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
 | 14 | Fourier and Laplace Transforms | planned | — | 6.11, 12.3 | 4 | — | 9 |
 | | **Appendix** | | | | | | |
 | A | Results Used from the Other Books | planned | Real analysis background | — | — | — | Appendix |
