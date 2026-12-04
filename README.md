@@ -72,7 +72,7 @@ A dash means that the textbook does not treat the topic.
 | 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 11 | 7.2–7.3 |
 | 9 | The Argument Principle | drafted | — | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | | |
-| 10 | Harmonic Functions | planned | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |
+| 10 | Harmonic Functions | drafted | 5.1–5.3 | 13.5 | 3.7 | 12 | 3.2, 8.2–8.4 |
 | 11 | Conformal Maps and the Riemann Mapping Theorem | planned | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
 | 12 | Analytic Continuation and Riemann Surfaces | planned | 4.5 | 14 | 3.6 | 2 | 4.2, 6.6 |
 | | **Part V — Further Topics** | | | | | | |

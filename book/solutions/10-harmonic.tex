@@ -1,0 +1,135 @@
+% Solutions to the exercises of Chapter 10: Harmonic Functions
+\solchapter{ch:harmonic}{Harmonic Functions}
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:conjugate}
+For $u=x^3-3xy^2+2y$: $u_{xx}=6x$, $u_{yy}=-6x$, so $\Delta u=0$. By
+Theorem~\ref*{book-harmonic:thm:conjugate}, $g=u_x-iu_y=3x^2-3y^2-i(-6xy+2)=3z^2-2i$
+(since $z^2=x^2-y^2+2ixy$). A primitive is $f(z)=z^3-2iz$, and indeed
+$\Re(z^3)=x^3-3xy^2$ and $\Re(-2i(x+iy))=2y$. Every $f$ with $\Re f=u$ is
+$z^3-2iz+ic$, $c\in\R$.
+
+For $u=e^x\cos y+x$: $\Delta u=e^x\cos y-e^x\cos y=0$, and $u=\Re(e^z+z)$, so
+$f(z)=e^z+z$ (plus $ic$).
+
+$\Delta(x^2+ay^2)=2+2a$, which vanishes iff $a=-1$; then $x^2-y^2=\Re(z^2)$.
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:annulus}
+By Theorem~\ref*{book-harmonic:thm:conjugate}, $g=u_x-iu_y$ is holomorphic on the
+annulus $A$. Let $g=\sum_{n\in\Z}a_nz^n$ be its Laurent expansion
+(Theorem~\ref*{book-laurent:thm:laurent}) and $c=a_{-1}=\frac1{2\pi i}\int_{C(0;\rho)}g\dd z$ for any
+$\rho\in(r,R)$. Writing $\dd z=\dd x+i\dd y$ along the circle,
+\[
+  \int_{C(0;\rho)}g\dd z=\int_{C(0;\rho)}(u_x\dd x+u_y\dd y)+i\int_{C(0;\rho)}(u_x\dd y-u_y\dd x).
+\]
+The first integral is $\int_0^{2\pi}\frac{d}{dt}u(\rho e^{it})\dd t=0$. So $c$ is real (it is
+$\frac1{2\pi}$ times the flux of $\nabla u$ through the circle).
+
+The series $G(z)=\sum_{n\ne-1}\frac{a_n}{n+1}z^{n+1}$ converges on $A$ (its two parts
+have the same radii of convergence as those of $g$), and $G'=g-\frac cz$. Let
+$h=u-c\log\abs z$, harmonic on $A$, with $h_x-ih_y=g-c\frac{x-iy}{x^2+y^2}=g-\frac cz=G'$. If
+$G=U_1+iV_1$, then $G'=(U_1)_x-i(U_1)_y$, so $\nabla(h-U_1)=0$ on the connected set
+$A$, and $h=U_1+k$ for a real constant $k$. With $f=G+k$:
+\[
+  u(z)=c\log\abs z+\Re f(z),\qquad c=\frac1{2\pi i}\int_{C(0;\rho)}(u_x-iu_y)\dd z.
+\]
+For example $u=\log\abs z$ gives $g=\frac1z$, $c=1$, $f=0$.
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:liouville}
+Let $u\le M$ be harmonic on $\C$. Since $\C$ is simply connected, $u=\Re f$ with
+$f$ entire (Theorem~\ref*{book-harmonic:thm:conjugate}). Then $\abs{e^f}=e^u\le e^M$, so
+$e^f$ is a bounded entire function, constant by Liouville
+(Theorem~\ref*{book-cauchy-formula:thm:liouville}). So $0=(e^f)'=f'e^f$, $f'=0$, $f$ is
+constant and so is $u$. (For $u$ bounded below, apply this to $-u$.)
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:harnack}
+Since $1-r\le\abs{e^{it}-re^{i\theta}}\le1+r$,
+\[
+  \frac{1-r}{1+r}=\frac{1-r^2}{(1+r)^2}\le P(re^{i\theta},e^{it})\le\frac{1-r^2}{(1-r)^2}=\frac{1+r}{1-r}.
+\]
+Multiply by $u(e^{it})\ge0$, integrate over $[0,2\pi]$ with weight $\frac1{2\pi}$, and use the
+Poisson formula (Theorem~\ref*{book-harmonic:thm:poisson}) for the middle term and the
+mean value property $u(0)=\frac1{2\pi}\int_0^{2\pi}u(e^{it})\dd t$
+(Theorem~\ref*{book-harmonic:thm:mvp}) for the outer ones.
+
+If $u\ge0$ is harmonic on $\C$ and $z\in\C$, apply the inequality to
+$v(w)=u(Rw)$ (harmonic on a neighbourhood of $\cl\D$) at $w=z/R$, for $R>\abs z$:
+\[
+  \frac{R-\abs z}{R+\abs z}u(0)\le u(z)\le\frac{R+\abs z}{R-\abs z}u(0).
+\]
+Letting $R\to\infty$ gives $u(z)=u(0)$. (This is also
+Exercise~\ref*{book-harmonic:exr:liouville} for $-u$.)
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:fourier}
+For $0\le r<1$, $\frac{1+re^{i\theta}}{1-re^{i\theta}}=(1+re^{i\theta})\sum_{n\ge0}r^ne^{in\theta}=1+2\sum_{n\ge1}r^ne^{in\theta}$, so
+\[
+  P_r(\theta)=\Re\frac{1+re^{i\theta}}{1-re^{i\theta}}=1+\sum_{n\ge1}r^n\bigl(e^{in\theta}+e^{-in\theta}\bigr)=\sum_{n\in\Z}r^{\abs n}e^{in\theta},
+\]
+the series converging uniformly in $\theta$ (it is dominated by $\sum r^{\abs n}$). Hence,
+integrating term by term (Proposition~\ref*{book-contour-integrals:prop:uniform}),
+\[
+  u(re^{i\theta})=\frac1{2\pi}\int_0^{2\pi}P_r(\theta-t)\varphi(e^{it})\dd t
+  =\sum_{n\in\Z}r^{\abs n}e^{in\theta}\frac1{2\pi}\int_0^{2\pi}\varphi(e^{it})e^{-int}\dd t
+  =\sum_{n\in\Z}\hat\varphi(n)r^{\abs n}e^{in\theta}.
+\]
+For $\varphi(e^{it})=\cos^2t=\frac12+\frac14e^{2it}+\frac14e^{-2it}$, the only non-zero coefficients are
+$\hat\varphi(0)=\frac12$, $\hat\varphi(\pm2)=\frac14$, so
+$u(re^{i\theta})=\frac12+\frac{r^2}2\cos2\theta$, that is $u=\frac12+\frac{x^2-y^2}2=\frac12+\frac12\Re(z^2)$. It is
+harmonic, continuous on $\cl\D$, and equal to $\cos^2\theta$ on the circle.
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:half}
+Let $w(z)=\frac{1+z}{1-z}$, holomorphic on $\D$, with
+$\Re w=\frac{\Re\bigl((1+z)(1-\bar z)\bigr)}{\abs{1-z}^2}=\frac{1-\abs z^2}{\abs{1-z}^2}>0$. So $w$ maps $\D$ into the right
+half-plane, where $\Arg=\Im\Log$ is harmonic with values in $(-\frac\pi2,\frac\pi2)$. By
+Proposition~\ref*{book-harmonic:prop:invariance}, $u=\frac12+\frac1\pi\Arg\circ w$ is harmonic on $\D$,
+with values in $(0,1)$.
+
+For $\zeta=e^{i\theta}$, $0<\theta<2\pi$,
+$w(\zeta)=\frac{e^{-i\theta/2}+e^{i\theta/2}}{e^{-i\theta/2}-e^{i\theta/2}}=\frac{2\cos(\theta/2)}{-2i\sin(\theta/2)}=i\cot\frac\theta2$, a non-zero
+imaginary number if $\theta\ne\pi$. As $z\to\zeta$ in $\D$, $w(z)\to i\cot\frac\theta2$, and $\Arg$ is
+continuous at that point, so $\Arg w(z)\to\frac\pi2$ if $0<\theta<\pi$ (where $\cot\frac\theta2>0$) and
+$\to-\frac\pi2$ if $\pi<\theta<2\pi$. Hence $u\to1$ on the upper half and $u\to0$ on the lower
+half. On $(-1,1)$, $w$ is real and positive, so $u=\frac12$, as symmetry
+suggests. (The value $u(z)$ is the harmonic measure of the upper half-circle
+seen from $z$: the probability that a Brownian motion started at $z$ leaves $\D$
+through it.)
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:composition}
+Write $w(x,y)=u(p(x,y),q(x,y))$, with $u=u(p,q)$. By the chain rule,
+$w_x=u_pp_x+u_qq_x$ and
+\[
+  w_{xx}=u_{pp}p_x^2+2u_{pq}p_xq_x+u_{qq}q_x^2+u_pp_{xx}+u_qq_{xx},
+\]
+and similarly for $w_{yy}$ with $y$ in place of $x$. Adding,
+\[
+  \Delta w=u_{pp}(p_x^2+p_y^2)+2u_{pq}(p_xq_x+p_yq_y)+u_{qq}(q_x^2+q_y^2)+u_p\Delta p+u_q\Delta q.
+\]
+By Cauchy--Riemann, $p_x=q_y$ and $p_y=-q_x$, so $p_xq_x+p_yq_y=0$ and
+$p_x^2+p_y^2=q_x^2+q_y^2=\abs{h'}^2$ (as $h'=p_x+iq_x$); and $p,q$ are harmonic. Hence
+$\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$, which vanishes when $\Delta u=0$.
+
+% ---------------------------------------------------------------------
+\solution{harmonic:exr:graph}
+\emph{Maximum principle.} Let $M=\max_Vu$ and $A=\{i:u(i)=M\}$. Suppose $A\cap B=\emptyset$.
+For $i\in A$, $u$ is harmonic at $i$, so $M=u(i)=\sum_jw_{ij}u(j)/\sum_jw_{ij}$ is a weighted
+mean of values $\le M$ with positive weights on the neighbours of $i$; hence every
+neighbour is in $A$. By connectedness $A=V$, which meets $B\ne\emptyset$, a
+contradiction. So $A\cap B\ne\emptyset$ and $\max_Vu=\max_Bu$. Applied to $-u$:
+$\min_Vu=\min_Bu$.
+
+\emph{Uniqueness.} If $u_1,u_2$ are harmonic off $B$ with $u_1=u_2=y$ on $B$, then
+$u_1-u_2$ is harmonic off $B$ and $0$ on $B$, so its maximum and minimum are $0$.
+
+\emph{Existence.} The unknowns are the values $u(i)$, $i\in V\setminus B$, and the
+conditions are one linear equation $\sum_jw_{ij}(u(i)-u(j))=0$ for each $i\in V\setminus B$, with
+the values on $B$ moved to the right-hand side: a square linear system. By
+uniqueness, the homogeneous system ($y=0$) has only the zero solution, so the
+matrix is invertible and the system has a solution for every $y$. In
+label propagation, the predictions thus lie between the smallest and the
+largest given label.
