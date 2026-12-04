@@ -1,1 +1,281 @@
-\chapter{Stub 04}
+% Reading guide to Stewart & Tall, Chapter 4: Differentiation
+\chapter{Differentiation}
+\label{st4}
+
+% =====================================================================
+\section{Where it is in the book}
+% =====================================================================
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Section & Topic & The book \\
+\midrule
+4.1 & derivative, rules, chain rule &
+  Definition~\bookref{differentiability:def:holomorphic},
+  Proposition~\bookref{differentiability:prop:rules} \\
+4.2 & Cauchy--Riemann equations, necessity (Theorem~4.7) and sufficiency
+      (Theorem~4.12) &
+  Theorems~\bookref{differentiability:thm:cr-necessary},
+  \bookref{differentiability:thm:cr-sufficient} \\
+4.3 & zero derivative on a domain; rigidity (Theorem~4.14, Proposition~4.15) &
+  Propositions~\bookref{differentiability:prop:zero-derivative},
+  \bookref{differentiability:prop:rigidity} \\
+4.4 & hybrid functions $\R\to\C$ and $\C\to\R$; the chain rule along a path &
+  Lemma~\bookref{differentiability:lem:curve} \\
+4.5 & term-by-term differentiation of power series (Theorem~4.20) &
+  Theorem~\bookref{power-series:thm:holomorphic} \\
+4.6 & real functions that are not analytic; the blancmange function &
+  Example~\bookref{cauchy-formula:ex:radius}; Exercise~4.17 below \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{What Stewart and Tall do differently}
+% =====================================================================
+
+\paragraph{Zero derivative via steps.} They prove that $f'=0$ on a domain forces $f$
+to be constant by moving along step paths, where the derivative along
+horizontal and vertical segments is a real derivative (their Theorem~4.14). The
+book uses polygonal paths and the fundamental theorem along segments
+(Proposition~\bookref{differentiability:prop:zero-derivative}).
+
+\paragraph{A glimpse of the future.} Their Section~4.6 contrasts real and complex
+differentiability: $C^k$ functions that are not $C^{k+1}$, smooth functions with a
+non-convergent or wrong Taylor series, and a continuous nowhere
+differentiable function. The book makes the same point in the pitfall after
+Theorem~\bookref{cauchy-formula:thm:weierstrass}.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[Misprints in Exercises~4.13--4.15]
+In Exercise~4.13 the functional equation should read $f(a+b)=f(a)f(b)$. In
+Exercise~4.14 the sum defining $f_\alpha$ must start at $n=0$ (with the term $1$);
+otherwise $f_\alpha(0)=0$ and the identities fail. In Exercise~4.15 the second recursion
+should read $b_n=-b_{n-2}/(n(n-1))$.
+\end{pitfall}
+
+% =====================================================================
+\section{Exercises}
+% =====================================================================
+
+\begin{stexercise}{4.1}{From first principles}
+Differentiate from the definition: (i) $z^2+2z$; (ii) $1/z$; (iii) $z^3+z^2$.
+\end{stexercise}
+\solutionhead
+(i) $\frac{(z+h)^2+2(z+h)-z^2-2z}h=2z+h+2\to2z+2$.
+(ii) $\frac1h\bigl(\frac1{z+h}-\frac1z\bigr)=\frac{-1}{z(z+h)}\to-\frac1{z^2}$ ($z\ne0$; $z+h\ne0$ for small $h$).
+(iii) $\frac{(z+h)^3-z^3+(z+h)^2-z^2}h=3z^2+3zh+h^2+2z+h\to3z^2+2z$.
+
+\begin{stexercise}{4.2}{$\abs z$ and $\abs z^2$}
+Show that $\abs z$ is continuous and nowhere differentiable, and that $\abs z^2$ is
+continuous and differentiable only at $0$.
+\end{stexercise}
+\solutionhead
+Both are continuous ($\bigl\lvert\abs z-\abs{z_0}\bigr\rvert\le\abs{z-z_0}$, and products of continuous functions
+are continuous). For $\abs z$ at $z_0\ne0$: with $h=tz_0$, $t>0$ real,
+$\frac{\abs{z_0+h}-\abs{z_0}}h=\frac{t\abs{z_0}}{tz_0}=\frac{\abs{z_0}}{z_0}$; with $h=itz_0$, the numerator is
+$\abs{z_0}(\sqrt{1+t^2}-1)=O(t^2)$, so the quotient tends to $0\ne\frac{\abs{z_0}}{z_0}$. At $0$,
+$\frac{\abs h}h$ has no limit. For $\abs z^2$: $\frac{\abs{z_0+h}^2-\abs{z_0}^2}h=\bar z_0+z_0\frac{\bar h}h+\bar h$. At $z_0=0$ this is
+$\bar h\to0$; for $z_0\ne0$, $\frac{\bar h}h$ takes the values $1$ and $-1$ on the real and
+imaginary axes, so there is no limit (see Example~\bookref{differentiability:ex:modulus-squared}).
+
+\begin{stexercise}{4.3}{Derivatives}
+Differentiate (i) $3z^2+2z^3$; (ii) $(z^2+3iz-4)(z^3-7i)$; (iii) $(z^5-13iz^2)^{99}$;
+(iv) $(z^3+3)^5(z^4+(26-11i)z)^{12}$; (v) $\frac{z^2+3}{(4z^3+5-3i)^2}$; (vi) $\bigl(\frac{z+n}{z-n}\bigr)^n$.
+\end{stexercise}
+\solutionhead
+By the rules (Proposition~\bookref{differentiability:prop:rules}):
+\begin{enumerate}[label=(\roman*)]
+  \item $6z+6z^2$.
+  \item $(2z+3i)(z^3-7i)+3z^2(z^2+3iz-4)=5z^4+12iz^3-12z^2-14iz+21$.
+  \item $99(z^5-13iz^2)^{98}(5z^4-26iz)$.
+  \item $15z^2(z^3+3)^4\bigl(z^4+(26-11i)z\bigr)^{12}+12(z^3+3)^5\bigl(z^4+(26-11i)z\bigr)^{11}(4z^3+26-11i)$.
+  \item $\frac{2z(4z^3+5-3i)-24z^2(z^2+3)}{(4z^3+5-3i)^3}=\frac{-16z^4-72z^2+(10-6i)z}{(4z^3+5-3i)^3}$.
+  \item $n\bigl(\frac{z+n}{z-n}\bigr)^{n-1}\frac{(z-n)-(z+n)}{(z-n)^2}=-\frac{2n^2(z+n)^{n-1}}{(z-n)^{n+1}}$.
+\end{enumerate}
+
+\begin{stexercise}{4.4}{Towards $\exp$}
+For $f_n(z)=(1+\frac zn)^n$, show that $f_n'(z)=f_{n-1}\bigl(\frac{(n-1)z}n\bigr)$, and comment as $n\to\infty$.
+\end{stexercise}
+\solutionhead
+$f_n'(z)=n(1+\frac zn)^{n-1}\cdot\frac1n=(1+\frac zn)^{n-1}$, and
+$f_{n-1}\bigl(\frac{(n-1)z}n\bigr)=\bigl(1+\frac zn\bigr)^{n-1}$. As $n\to\infty$, $f_n(z)\to e^z$ (locally uniformly) and
+$\frac{(n-1)z}n\to z$, so the relation becomes $\exp'=\exp$.
+
+\begin{stexercise}{4.5}{The square root on the cut plane}
+Let $\C_\pi=\C\setminus(-\infty,0]$. Show that $\C_\pi$ is a domain; that the square root $r$
+with $\Re r>0$ is continuous; and that $r'=\frac1{2r}$.
+\end{stexercise}
+\solutionhead
+$\C_\pi$ is open (complement of a closed set) and star-shaped with respect to $1$:
+for $z=x+iy$ with $y\ne0$, the points $1+t(z-1)$, $0<t\le1$, have imaginary part $ty\ne0$;
+for $z>0$ the segment $[1,z]$ lies in $(0,\infty)$. So it is a domain. For $z\in\C_\pi$, the
+two square roots $\pm w$ are not purely imaginary (otherwise $z=w^2\le0$), so exactly
+one has positive real part: $r$ is well defined. For $z,z_0\in\C_\pi$,
+$\abs{r(z)+r(z_0)}\ge\Re\bigl(r(z)+r(z_0)\bigr)>\Re r(z_0)>0$, and
+\[
+  r(z)-r(z_0)=\frac{z-z_0}{r(z)+r(z_0)},\qquad\abs{r(z)-r(z_0)}\le\frac{\abs{z-z_0}}{\Re r(z_0)}.
+\]
+So $r$ is continuous, and $\frac{r(z)-r(z_0)}{z-z_0}=\frac1{r(z)+r(z_0)}\to\frac1{2r(z_0)}$.
+
+\begin{stexercise}{4.6}{Conjugating polynomials}
+For a polynomial $f$, show that $g(z)=\overline{f(\bar z)}$ is differentiable everywhere, and
+that $h(z)=\overline{f(z)}$ is differentiable at $0$ iff $f'(0)=0$.
+\end{stexercise}
+\solutionhead
+If $f(z)=\sum a_kz^k$, then $g(z)=\sum\bar a_kz^k$, a polynomial. Write $f(z)=f(0)+f'(0)z+z^2q(z)$
+with $q$ a polynomial. Then
+$\frac{h(z)-h(0)}z=\overline{f'(0)}\frac{\bar z}z+\frac{\bar z^2}z\overline{q(z)}$. The last term tends to $0$. If $f'(0)=0$ the
+limit is $0$; otherwise $\frac{\bar z}z$ takes the values $1$ and $-1$ on the axes, and there is
+no limit.
+
+\begin{stexercise}{4.7}{Real and imaginary parts}
+Find $u,v$ for $f(z)=\frac1z$, $\abs z$, $\bar z$, and check the Cauchy--Riemann equations.
+\end{stexercise}
+\solutionhead
+(i) $\frac1z=\frac{\bar z}{\abs z^2}$: $u=\frac x{x^2+y^2}$, $v=\frac{-y}{x^2+y^2}$. With $\rho=x^2+y^2$:
+$u_x=\frac{y^2-x^2}{\rho^2}=v_y$ and $u_y=\frac{-2xy}{\rho^2}=-v_x$, everywhere on $z\ne0$.
+(ii) $u=\sqrt{x^2+y^2}$, $v=0$: the equations require $u_x=u_y=0$; for $z\ne0$,
+$(u_x,u_y)=\frac{(x,y)}{\abs z}\ne0$, and at $0$ the partial derivatives do not exist. They hold
+nowhere.
+(iii) $u=x$, $v=-y$: $u_x=1\ne-1=v_y$ everywhere.
+
+\begin{stexercise}{4.8}{Checking Cauchy--Riemann}
+Verify the equations and identify $f=u+iv$ for: (i) $x^3-3xy^2$, $3x^2y-y^3$;
+(ii) $\sin x\cosh y$, $\cos x\sinh y$; (iii) $\frac x{x^2+y^2}$, $\frac{-y}{x^2+y^2}$;
+(iv) $\frac12\log(x^2+y^2)$, $\arcsin\frac y{\sqrt{x^2+y^2}}$ ($x>0$).
+\end{stexercise}
+\solutionhead
+(i) $u_x=3x^2-3y^2=v_y$, $u_y=-6xy=-v_x$; $f(z)=z^3$.
+(ii) $u_x=\cos x\cosh y=v_y$, $u_y=\sin x\sinh y=-v_x$; $f(z)=\sin z$, since
+$\sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)=\sin x\cosh y+i\cos x\sinh y$.
+(iii) As in Exercise~4.7(i): $f(z)=\frac1z$.
+(iv) With $r=\sqrt{x^2+y^2}$ and $x>0$: $u_x=\frac x{r^2}$, $u_y=\frac y{r^2}$; since $\sqrt{1-y^2/r^2}=\frac xr$,
+$v_x=\frac rx\cdot\frac{-xy}{r^3}=-\frac y{r^2}=-u_y$ and $v_y=\frac rx\cdot\frac{r^2-y^2}{r^3}=\frac x{r^2}=u_x$. For $x>0$,
+$\arcsin\frac yr$ is the principal argument, so $f(z)=\Log z$.
+
+\begin{stexercise}{4.9}{Cauchy--Riemann at a point is not enough}
+Let $f(z)=\frac{x^3(1+i)-y^3(1-i)}{x^2+y^2}$ for $z\ne0$, $f(0)=0$. Show that $f$ is continuous at $0$
+and satisfies the Cauchy--Riemann equations there, but is not differentiable at $0$.
+Why is there no contradiction with their Theorem~4.12?
+\end{stexercise}
+\solutionhead
+$\abs{f(z)}\le\frac{\sqrt2(\abs x^3+\abs y^3)}{x^2+y^2}\le2\sqrt2\abs z\to0$. Here $u=\frac{x^3-y^3}{x^2+y^2}$, $v=\frac{x^3+y^3}{x^2+y^2}$, so on the
+axes $u(x,0)=x$, $u(0,y)=-y$, $v(x,0)=x$, $v(0,y)=y$: $u_x=1=v_y$ and $u_y=-1=-v_x$ at $0$.
+But $\frac{f(x)}x=1+i$ on the real axis, while on the diagonal
+$f(x+ix)=\frac{x^3(1+i)-x^3(1-i)}{2x^2}=ix$ and $\frac{ix}{x+ix}=\frac i{1+i}=\frac{1+i}2$. The difference quotient
+has no limit. Theorem~4.12 assumes the partial derivatives continuous near
+the point; here they are not continuous at $0$ (on the line $y=x$, for instance,
+$u_x=\frac{x^4+3x^2y^2+2xy^3}{(x^2+y^2)^2}=\frac32$, not $1$).
+
+\begin{stexercise}{4.10}{$\sqrt{\abs{xy}}$}
+Show that $f=\sqrt{\abs{xy}}$ satisfies the Cauchy--Riemann equations at $0$ but is not
+differentiable there.
+\end{stexercise}
+\solutionhead
+$u=\sqrt{\abs{xy}}$ and $v=0$ vanish on both axes, so all four partial derivatives at $0$
+are $0$, and the equations hold. On the diagonal, $\frac{f(t+it)}{t+it}=\frac{\abs t}{t(1+i)}$, which is
+$\frac1{1+i}$ for $t>0$ and $-\frac1{1+i}$ for $t<0$; on the real axis it is $0$. No limit. The
+partial derivatives exist only on the axes near $0$ (for instance $u_x$ is unbounded
+near $0$ off the axes), so Theorem~4.12 does not apply.
+
+\begin{stexercise}{4.11}{Lines are not enough}
+Let $f(z)=\frac{xy^2(x+iy)}{x^2+y^4}$, $f(0)=0$. Show that $\frac{f(z)}z\to0$ along every line through $0$,
+but not along the parabola $z=t^2+it$.
+\end{stexercise}
+\solutionhead
+$\frac{f(z)}z=\frac{xy^2}{x^2+y^4}$. On $z=(a+ib)t$: if $a=0$ this is $0$; otherwise it is
+$\frac{ab^2t^3}{a^2t^2+b^4t^4}=\frac{ab^2t}{a^2+b^4t^2}\to0$. On $z=t^2+it$: $\frac{t^2\cdot t^2}{t^4+t^4}=\frac12$. So the limit of
+$\frac{f(z)-f(0)}{z-0}$ along the parabola is $\frac12$, and along lines $0$: $f$ is not differentiable
+at $0$.
+
+\begin{stexercise}{4.12}{The chain rule along paths}
+Verify $(f\circ\gamma)'(t)=f'(\gamma(t))\gamma'(t)$ for (i) $f=z^2$, $\gamma=t^3+it^4$; (ii) $f=\frac1z$,
+$\gamma=\cos t+i\sin t$; (iii) $f=\sum z^n$, $\gamma=t+it^2$, $t\in[0,\frac12]$.
+\end{stexercise}
+\solutionhead
+(i) $f(\gamma)=t^6-t^8+2it^7$, with derivative $6t^5-8t^7+14it^6$; and
+$f'(\gamma)\gamma'=2(t^3+it^4)(3t^2+4it^3)=6t^5-8t^7+14it^6$.
+(ii) $f(\gamma)=e^{-it}=\cos t-i\sin t$, with derivative $-\sin t-i\cos t=-ie^{-it}$; and
+$f'(\gamma)\gamma'=-e^{-2it}\cdot ie^{it}=-ie^{-it}$.
+(iii) $\abs{\gamma(t)}^2=t^2+t^4\le\frac5{16}<1$, and $f(z)=\frac1{1-z}$ there, $f'(z)=\frac1{(1-z)^2}$. Then
+$f(\gamma)=\frac1{1-t-it^2}$ has derivative $\frac{1+2it}{(1-t-it^2)^2}=f'(\gamma)\gamma'$.
+
+\begin{stexercise}{4.13}{The exponential series}
+If $f=\sum a_nz^n$ converges on $\C$ with $f'=f$ and $f(0)=1$, find $a_n$; using $g(z)=f(c-z)f(z)$,
+show $f(a+b)=f(a)f(b)$; compute $f(1)$ to five decimals.
+\end{stexercise}
+\solutionhead
+Term-by-term differentiation gives $(n+1)a_{n+1}=a_n$ and $a_0=1$, so $a_n=\frac1{n!}$. Then
+$g'(z)=-f'(c-z)f(z)+f(c-z)f'(z)=0$, so $g$ is constant on $\C$, equal to $g(0)=f(c)$.
+With $c=a+b$ and $z=b$: $f(a)f(b)=f(a+b)$. Finally
+$f(1)=\sum_n\frac1{n!}=2.718281\ldots$; the terms up to $\frac1{9!}$ give $2.7182815$, and the tail
+is less than $\frac2{10!}<10^{-6}$, so $f(1)=2.71828$ to five decimals.
+
+\begin{stexercise}{4.14}{The binomial series}
+Show that $f_\alpha(z)=\sum_{n\ge0}\binom\alpha nz^n$ converges for $\abs z<1$ and satisfies
+$(1+z)f_\alpha'=\alpha f_\alpha$; is the radius always $1$? Show $f_{\alpha+\beta}=f_\alpha f_\beta$, $f_n=(1+z)^n$ for
+$n\in\Z$, and $f_{1/n}^n=1+z$.
+\end{stexercise}
+\solutionhead
+If $\alpha\in\{0,1,2,\dots\}$ the series is a polynomial (radius $\infty$); otherwise the ratio of
+consecutive coefficients is $\frac{\abs{\alpha-n}}{n+1}\to1$, and the radius is $1$. The coefficient of $z^n$
+in $(1+z)f_\alpha'$ is $(n+1)\binom\alpha{n+1}+n\binom\alpha n=\binom\alpha n\bigl((\alpha-n)+n\bigr)=\alpha\binom\alpha n$, using
+$(n+1)\binom\alpha{n+1}=(\alpha-n)\binom\alpha n$; so $(1+z)f_\alpha'=\alpha f_\alpha$.
+
+Let $F=f_\alpha f_\beta-f_{\alpha+\beta}$. Then $(1+z)F'=\alpha f_\alpha f_\beta+\beta f_\alpha f_\beta-(\alpha+\beta)f_{\alpha+\beta}=(\alpha+\beta)F$ and $F(0)=0$. Writing
+$F=\sum c_nz^n$, this says $(n+1)c_{n+1}+nc_n=(\alpha+\beta)c_n$, so $c_{n+1}=\frac{\alpha+\beta-n}{n+1}c_n$, and $c_0=0$
+gives $F=0$. For $n\in\N$, $f_n(z)=\sum_{k\le n}\binom nkz^k=(1+z)^n$ by the binomial theorem; $f_0=1$;
+and $f_{-n}f_n=f_0=1$ gives $f_{-n}=(1+z)^{-n}$. Finally, by induction $f_\alpha^k=f_{k\alpha}$, so
+$f_{1/n}^n=f_1=1+z$.
+
+\begin{stexercise}{4.15}{Sine and cosine from differential equations}
+If $s=\sum a_nz^n$ and $c=\sum b_nz^n$ converge on $\C$ with $s'=c$, $c'=-s$, find the recursions,
+then $s$ and $c$ when $s(0)=0$, $c(0)=1$, and prove $c^2+s^2=1$.
+\end{stexercise}
+\solutionhead
+Comparing coefficients, $(n+1)a_{n+1}=b_n$ and $(n+1)b_{n+1}=-a_n$. Hence
+$a_n=\frac{b_{n-1}}n=-\frac{a_{n-2}}{n(n-1)}$ and $b_n=-\frac{a_{n-1}}n=-\frac{b_{n-2}}{n(n-1)}$. With $a_0=0$, $b_0=1$: $a_1=1$, $b_1=0$, so
+$a_{2k}=0$, $a_{2k+1}=\frac{(-1)^k}{(2k+1)!}$, $b_{2k}=\frac{(-1)^k}{(2k)!}$, $b_{2k+1}=0$: $s=\sin$, $c=\cos$. Finally
+$(c^2+s^2)'=2cc'+2ss'=-2cs+2sc=0$, so $c^2+s^2$ is constant on $\C$, equal to its value $1$ at $0$.
+
+\begin{stexercise}{4.16}{Bessel functions}
+For $n\in\N$ let $J_n(z)=\sum_{r\ge0}\frac{(-1)^r(z/2)^{n+2r}}{r!(n+r)!}$ (and $J_0$ likewise). Show that $J_n$ is entire
+and solves $z^2y''+zy'+(z^2-n^2)y=0$, and prove: (i) $J_{n-1}+J_{n+1}=\frac{2n}zJ_n$;
+(ii) $J_n'=\frac nzJ_n-J_{n+1}$; (iii) $J_n'=\frac12(J_{n-1}-J_{n+1})$; (iv) $J_n'=J_{n-1}-\frac nzJ_n$;
+(v) $(z^nJ_n)'=z^nJ_{n-1}$; (vi) $J_2-J_0=2J_0''$.
+\end{stexercise}
+\solutionhead
+Write $J_n=\sum_rc_rz^{n+2r}$ with $c_r=\frac{(-1)^r}{2^{n+2r}r!(n+r)!}$; $\abs{c_{r+1}/c_r}=\frac1{4(r+1)(n+r+1)}\to0$, so
+$J_n$ is entire. Then
+$z^2J_n''+zJ_n'-n^2J_n=\sum_rc_r\bigl((n+2r)^2-n^2\bigr)z^{n+2r}=\sum_{r\ge1}4r(n+r)c_rz^{n+2r}$, and
+$z^2J_n=\sum_{r\ge1}c_{r-1}z^{n+2r}$. Since $4r(n+r)c_r=-c_{r-1}$, the equation holds.
+
+(v) Differentiate term by term:
+$(z^nJ_n)'=\sum_r\frac{(-1)^r(2n+2r)z^{2n+2r-1}}{2^{n+2r}r!(n+r)!}=z^n\sum_r\frac{(-1)^rz^{n-1+2r}}{2^{n-1+2r}r!(n-1+r)!}=z^nJ_{n-1}$.
+
+In the same way $(z^{-n}J_n)'=-z^{-n}J_{n+1}$, for every $n\ge0$: the $r=0$ term of $z^{-n}J_n$ is
+constant, and with $r=s+1$,
+$\sum_{r\ge1}\frac{(-1)^r2rz^{2r-1}}{2^{n+2r}r!(n+r)!}=-\sum_s\frac{(-1)^sz^{2s+1}}{2^{n+1+2s}s!(n+1+s)!}=-z^{-n}J_{n+1}$.
+
+Expanding the two product rules: (iv) $J_n'=J_{n-1}-\frac nzJ_n$ and (ii)
+$J_n'=\frac nzJ_n-J_{n+1}$. Adding gives (iii); subtracting gives (i). For (vi), (ii) with
+$n=0$ gives $J_0'=-J_1$, and (iii) with $n=1$ gives $J_0''=-J_1'=-\frac12(J_0-J_2)$.
+
+\begin{stexercise}{4.17}{A smooth non-analytic function}
+Let $f(x)=0$ for $x\le0$ and $f(x)=e^{-1/x}$ for $x>0$. Show that $f$ is $C^\infty$ with $f^{(n)}(0)=0$
+for all $n$.
+\end{stexercise}
+\solutionhead
+For $x>0$, by induction $f^{(n)}(x)=p_n(\frac1x)e^{-1/x}$ with $p_n$ a polynomial: $p_0=1$ and
+$\frac d{dx}\bigl(p(\frac1x)e^{-1/x}\bigr)=\frac1{x^2}\bigl(p(\frac1x)-p'(\frac1x)\bigr)e^{-1/x}$, so $p_{n+1}(t)=t^2(p_n(t)-p_n'(t))$. For $x<0$,
+$f^{(n)}=0$. At $0$, suppose $f^{(n)}(0)=0$. The left difference quotient of $f^{(n)}$ is $0$,
+and the right one is $\frac1hp_n(\frac1h)e^{-1/h}=q(t)e^{-t}$ with $t=\frac1h\to+\infty$ and $q(t)=tp_n(t)$ a
+polynomial, which tends to $0$. So $f^{(n+1)}(0)=0$; and $f^{(n+1)}$ is continuous at $0$, since
+$p_{n+1}(t)e^{-t}\to0$. Hence $f\in C^\infty$ with all derivatives $0$ at $0$; its Taylor series at $0$ is
+$0$, which equals $f$ on no interval to the right of $0$. No holomorphic function
+behaves so (Theorem~\bookref{cauchy-formula:thm:identity} of the book).
