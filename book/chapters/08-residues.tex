@@ -77,9 +77,11 @@ $U'$ is either outside $U$ or a point of $S$ with $\wind\Gamma c=0$. By
 
 \emph{Integrating the principal parts.}
 $P_j(z)=\sum_{n=1}^\infty a^{(j)}_{-n}(z-c_j)^{-n}$
-converges uniformly on $\Gamma^*$ (a compact
-subset of $\C\setminus\{c_j\}$; the series
-is a power series in $1/(z-c_j)$ with infinite radius). For $n\ge2$,
+converges uniformly on $\Gamma^*$. Indeed, as part of the Laurent series it
+converges for every $z\ne c_j$ (\cref{laurent:thm:laurent}, inner radius
+$0$), so as a power series in $w=1/(z-c_j)$ it has infinite radius, and it
+converges uniformly on the bounded set of the $w=1/(z-c_j)$ with $z\in\Gamma^*$
+(\cref{power-series:thm:radius}). For $n\ge2$,
 $(z-c_j)^{-n}$ has a primitive on
 $\C\setminus\{c_j\}$, so its integral along the
 closed contours of $\Gamma$ vanishes; for $n=1$ the integral is
@@ -88,9 +90,10 @@ $\int_\Gamma P_j=2\pi i\wind\Gamma{c_j}\Res(f,c_j)$, and
 $\int_\Gamma f=\sum_j\int_\Gamma P_j$.
 \end{proof}
 
-In the most common situation, $\Gamma$ is a simple closed contour traversed
-anticlockwise, with winding number $1$ around the points it encloses and $0$
-around the others, and the formula reads:
+In the most common situation, $\Gamma$ is a closed contour that goes once
+anticlockwise around a region, with winding number $1$ around the points of
+$S$ in the region and $0$ around the others (for each contour below this is
+checked directly), and the formula reads:
 $\int_\Gamma f=2\pi i$ times the sum of
 the residues inside $\Gamma$.
 
@@ -172,19 +175,27 @@ $\frac{2\pi}{\sqrt3}\approx3.628$.
 \paragraph{Rational functions over $\R$.}
 Let $R=p/q$ with $\deg q\ge\deg p+2$ and $q$
 without real roots. Integrate over $[-r,r]$ plus the upper semicircle
-$\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. For
-large $r$, $\abs{R(z)}\le C/\abs z^2$ on
+$\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. Since $\deg q\ge\deg p+2$,
+$z^2R(z)$ has a finite limit as $z\to\infty$ (the ratio of the leading
+coefficients, or $0$), so for large $r$, $\abs{R(z)}\le C/\abs z^2$ on
 $\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$,
 and (the integral
 converges absolutely, and $r$ exceeds the moduli of all poles)
 \[
   \int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c).
 \]
-(The contour has winding number $1$ around poles in the upper half-plane with
-$\abs c<r$ and $0$ around the others: it is homotopic in $\C\setminus\{c\}$ to a
-small circle around an inside point $c$ by a radial homotopy, as in
-\cref{cauchy-theorem:ex:deform}, and outside points lie in the unbounded
-component of the complement.)
+(The contour $\gamma_r=[-r,r]+\sigma_r$ has winding number $1$ around each $c$
+with $\Im c>0$, $\abs c<r$, and $0$ around each $c$ with $\Im c<0$ or
+$\abs c>r$. For the first kind, $\gamma_r$ and $C(0;r)$ share $\sigma_r$, so
+$\int_{\gamma_r}\frac{\dd z}{z-c}-\int_{C(0;r)}\frac{\dd z}{z-c}$ is the
+integral along the closed contour $[-r,r]$ followed by the lower semicircle
+backwards. That contour lies in the convex set $\{\Im z<\Im c\}$, where
+$\frac1{z-c}$ is holomorphic, so the integral is $0$
+(\cref{cauchy-theorem:thm:star}) and $\wind{\gamma_r}c=\wind{C(0;r)}c=1$
+(\cref{contour-integrals:ex:winding-circle}). For the second kind,
+$\gamma_r$ lies in the convex set $\{\Im z>\Im c\}$ or $\ball0{\abs c}$,
+where $\frac1{z-c}$ is holomorphic, and the winding number is $0$ in the same
+way.)
 
 \begin{example}[$\int\frac{\dd x}{(1+x^2)^2}$]
 \label{residues:ex:rational}
@@ -231,7 +242,9 @@ as $r\to\infty$, then $\int_{\sigma_r}g(z)e^{i\xi z}\dd z\to0$.
 \end{lemma}
 
 \begin{proof}
-By symmetry and $\sin t\ge\frac{2t}\pi$ on $[0,\frac\pi2]$,
+By the symmetry $\sin(\pi-t)=\sin t$, and $\sin t\ge\frac{2t}\pi$ on
+$[0,\frac\pi2]$ (the graph of the concave function $\sin$ lies above its
+chord from $0$ to $\frac\pi2$),
 $\int_0^\pi e^{-\xi r\sin t}\dd t\le2\int_0^{\pi/2}e^{-2\xi
 rt/\pi}\dd t<\frac\pi{\xi r}$. On
 $\sigma_r$, $\abs{e^{i\xi z}}=e^{-\xi r\sin t}$ and $\abs{\dd z}=r\dd t$, so
@@ -306,7 +319,9 @@ $0<a<1$]
 Let $z^{a-1}=e^{(a-1)L(z)}$, where
 $L(z)=\ln\abs z+i\theta$ with $\theta\in(0,2\pi)$ the
 argument of $z$; this is a branch of the
-logarithm on $\C\setminus[0,\infty)$. For
+logarithm on $\C\setminus[0,\infty)$, since $L(z)=\Log(-z)+i\pi$ there
+(the argument of $-z$ in $(-\pi,\pi)$ plus $\pi$ is the argument of $z$ in
+$(0,2\pi)$). For
 $0<\eps<1<r$ and small $\delta>0$, let $\Gamma$ be the closed contour that goes
 along the ray of argument $\delta$ from
 $\eps$ to $r$, around the circle of radius
@@ -315,18 +330,33 @@ back along that ray to radius $\eps$,
 and around the circle of radius $\eps$ clockwise. It lies in the cut plane
 $\C\setminus[0,\infty)$, which is star-shaped
 with respect to $-1$, so it is homologous
-to zero there; and it winds once around $-1$ (radial homotopy to a small circle,
-as for the semicircle), where $f(z)=\frac{z^{a-1}}{1+z}$ has a simple pole with
-residue $(-1)^{a-1}=e^{(a-1)i\pi}$. Letting
-$\delta\to0$ (the integrands converge
-uniformly on the rays), the upper ray gives
-$\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$ and the
-lower ray $-e^{2\pi i(a-1)}\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$,
-because there the argument is
-$2\pi$. The large circle contributes at
-most $2\pi r\frac{r^{a-1}}{r-1}\to0$ (since
-$a<1$), the small one at most
-$2\pi\eps\frac{\eps^{a-1}}{1-\eps}\to0$ (since $a>0$). Hence,
+to zero there (\cref{cauchy-theorem:thm:simply-connected}(iii)). It winds once
+around $-1$: it differs from $C(0;r)$, started at argument $\delta$, by the
+closed contour made of the two rays, the small circle and the arc of
+$C(0;r)$ between the arguments $-\delta$ and $\delta$. That contour lies in
+$\C\setminus(-\infty,-1]$ (the small circle meets the negative axis at
+$-\eps\in(-1,0)$), which is star-shaped with respect to $0$ and on which
+$\frac1{z+1}$ is holomorphic; so its integral of $\frac{\dd z}{z+1}$ is $0$,
+and $\wind\Gamma{-1}=\wind{C(0;r)}{-1}=1$. At $-1$,
+$f(z)=\frac{z^{a-1}}{1+z}$ has a simple pole with
+residue $(-1)^{a-1}=e^{(a-1)i\pi}$. So, for each $\delta$, the integral
+along $\Gamma$ is $2\pi ie^{(a-1)i\pi}$.
+
+Fix $\eps,r$ and let $\delta\to0$. Parametrise the rays by $x\mapsto
+xe^{i\delta}$ and $x\mapsto xe^{i(2\pi-\delta)}$, $x\in[\eps,r]$. Since
+$L(xe^{i\delta})=\ln x+i\delta$ and $L(xe^{i(2\pi-\delta)})=\ln
+x+i(2\pi-\delta)$, the integrands converge uniformly in $x$, and the upper
+ray gives $\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$ in the limit, the lower ray
+$-e^{2\pi i(a-1)}\int_\eps^r\frac{x^{a-1}}{1+x}\dd x$. The arcs of the large
+circle contribute at most $2\pi r\frac{r^{a-1}}{r-1}$, those of the small one
+at most $2\pi\eps\frac{\eps^{a-1}}{1-\eps}$, for every $\delta$. So
+\[
+  \Bigl\lvert\bigl(1-e^{2\pi i(a-1)}\bigr)\int_\eps^r\frac{x^{a-1}}{1+x}\dd
+  x-2\pi ie^{(a-1)i\pi}\Bigr\rvert\le\frac{2\pi r^a}{r-1}+\frac{2\pi
+  \eps^a}{1-\eps}.
+\]
+Now let $\eps\to0$ and $r\to\infty$: the right side tends to $0$ (since
+$0<a<1$). Hence,
 with $I=\int_0^\infty\frac{x^{a-1}}{1+x}\dd x$,
 \[
   \bigl(1-e^{2\pi i(a-1)}\bigr)I=2\pi ie^{(a-1)i\pi},\qquad

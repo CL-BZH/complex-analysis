@@ -46,9 +46,19 @@ under the integral sign (\emph{Measure Theory}, Chapter~6):
   =-\frac{2\pi a}{(a^2-b^2)^{3/2}}.
 \]
 Alternatively, with $b\ne0$ and $z=e^{i\theta}$ the integrand becomes
-$\frac{4z}{i\,b^2(z-z_+)^2(z-z_-)^2}$, and the residue at the double pole
-$z_+=\frac{-a+\sqrt{a^2-b^2}}b$ (the root inside the unit circle) gives the same
-value.
+$\frac{4z}{i\,b^2(z-z_+)^2(z-z_-)^2}$, with
+$z_\pm=\frac{-a\pm\sqrt{a^2-b^2}}b$; only $z_+$ is inside the unit circle
+($z_+z_-=1$ and $\abs{z_+}<\abs{z_-}$). By
+Proposition~\ref*{book-residues:prop:computing}(iii) with $m=2$, the residue
+at $z_+$ is
+\[
+  \frac4{ib^2}\,\frac{\dd}{\dd z}\frac z{(z-z_-)^2}\Big|_{z_+}
+  =\frac4{ib^2}\cdot\frac{-(z_++z_-)}{(z_+-z_-)^3}
+  =\frac4{ib^2}\cdot\frac{2a/b}{8(a^2-b^2)^{3/2}/b^3}
+  =\frac a{i(a^2-b^2)^{3/2}},
+\]
+using $z_++z_-=-\frac{2a}b$ and $z_+-z_-=\frac{2\sqrt{a^2-b^2}}b$. Times
+$2\pi i$, this is $\frac{2\pi a}{(a^2-b^2)^{3/2}}$ again.
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:rational}
@@ -107,7 +117,8 @@ integral.)
 \solution{residues:exr:pv}
 \emph{First integral.} Let $f(z)=\frac1{(z-1)(z^2+1)}$,
 with simple poles at $1$, $i$,
-$-i$. For $0<\eps<1<r$, take the closed contour: $[-r,1-\eps]$, the upper
+$-i$. For $0<\eps<1$ and $r>2$, take the
+closed contour: $[-r,1-\eps]$, the upper
 semicircle $\alpha_\eps$ from $1-\eps$ to
 $1+\eps$ (centre $1$, traversed clockwise),
 $[1+\eps,r]$, and $\sigma_r$. It winds once
@@ -147,7 +158,8 @@ real part $\frac{\cos x}x$ is odd, consistent with the real part $0$.)
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:keyhole}
-Proceed as in Example~\ref*{book-residues:ex:keyhole}, with
+Proceed as in Example~\ref*{book-residues:ex:keyhole} (including the limit
+$\delta\to0$ taken first), with
 $f(z)=\frac{z^{1/2}}{1+z^2}$ and
 $z^{1/2}=e^{\frac12L(z)}$, $L$ the branch of the logarithm
 with argument in $(0,2\pi)$. On the large circle,
@@ -158,8 +170,10 @@ integral is $\to0$. On the lower edge,
 $z^{1/2}=\sqrt xe^{i\pi}=-\sqrt x$, so with
 $I=\int_0^\infty\frac{\sqrt x}{1+x^2}\dd x$, the two edges give $I-(-I)=2I$.
 
-The poles are $i=e^{i\pi/2}$ and $-i=e^{3i\pi/2}$, both encircled once, with
-residues $\frac{z^{1/2}}{2z}$:
+The poles are $i=e^{i\pi/2}$ and $-i=e^{3i\pi/2}$. Both are encircled once:
+the argument of the example applies, with the ray $\{ti:t\ge1\}$, resp.
+$\{-ti:t\ge1\}$, in place of $(-\infty,-1]$. The residues are
+$\frac{z^{1/2}}{2z}$:
 \[
   \frac{e^{i\pi/4}}{2i}+\frac{e^{3i\pi/4}}{-2i}=\frac{e^{i\pi/4}
     -e^{3i\pi/4}}{2i}

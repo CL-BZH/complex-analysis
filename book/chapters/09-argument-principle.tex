@@ -31,33 +31,15 @@ You will learn:
 \label{argument-principle:sec:principle}
 % =====================================================================
 
-For $f$ meromorphic on a domain and not identically zero, and $a$ a point of
-the domain, write $\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
+Let $f$ be meromorphic on a domain $U$, with poles $P$, and not identically
+zero. Then $U\setminus P$ is a domain (\cref{laurent:lem:discrete}) on which
+$f$ is holomorphic and not identically zero, so its zeros have orders
+(\cref{cauchy-formula:prop:order}). For $a\in U$, write
+$\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
 $\ord_a(f)=-m$ if $f$ has a pole of order $m$, and $\ord_a(f)=0$ otherwise. In
 every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, with $h$ holomorphic and
 $h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}).
 
-\begin{lemma}[Removing a discrete set]
-\label{argument-principle:lem:discrete}
-If $U$ is a domain and $S\subseteq U$ has no
-limit point in $U$, then $U\setminus S$ is a
-domain.
-\end{lemma}
-
-\begin{proof}
-$U\setminus S$ is open: each $z\in U\setminus S$
-has a disc in $U$ meeting $S$ in finitely
-many points at most (otherwise $z$ would be a limit point), and a smaller disc
-avoids $S$. Suppose $U\setminus S=A\cup B$
-with $A,B$ open, disjoint and non-empty.
-Each $s\in S$ has a punctured disc
-$\ball sr\setminus\{s\}\subseteq U\setminus S$, which is
-connected (it is path-connected), so it lies in $A$ or in $B$. Let $A'$ be $A$
-together with the $s$ of the first kind, and $B'$ likewise. Then $A'$ and $B'$
-are open (a point $s$ added to $A'$ has the whole disc $\ball sr$ in $A'$),
-disjoint, non-empty, and cover $U$, which contradicts the connectedness of
-$U$.
-\end{proof}
 
 \begin{lemma}[Logarithmic derivative]
 \label{argument-principle:lem:log-derivative}
@@ -91,7 +73,7 @@ and with the winding number of $\Gamma$.
 
 \begin{proof}
 The set $P$ of poles has no limit point in $U$, so $U\setminus P$ is a domain
-(\cref{argument-principle:lem:discrete}), on which $f$ is holomorphic and not
+(\cref{laurent:lem:discrete}), on which $f$ is holomorphic and not
 identically zero. Its zeros have no limit point in $U\setminus P$
 (\cref{cauchy-formula:thm:identity}), nor at a pole, where $\abs f\to\infty$. So
 the set $S$ of zeros and poles has no limit point in $U$, and $gf'/f$ is
@@ -128,9 +110,10 @@ for all $z\notin\Gamma^*$, and
 $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. The main example is
 a circle $C(c;r)$ with $\cball cr$ inside the open set, bounding the disc
 $\ball cr$. For holomorphic $f$, $N_D(f)$ denotes the number of zeros of $f$ in
-$D$ counted with order; it equals
-$\frac1{2\pi i}\int_\Gamma f'/f$ if $f$ has no zero on
-$\Gamma^*$.
+$D$ counted with order. If the open set is a domain, $f$ is not identically
+zero and has no zero on $\Gamma^*$, then $N_D(f)$ is finite and equals
+$\frac1{2\pi i}\int_\Gamma f'/f$, by the argument principle with $g=1$ (the
+winding number is $1$ on $D$ and $0$ at the other points off $\Gamma^*$).
 
 \begin{theorem}[Rouché]
 \label{argument-principle:thm:rouche}
@@ -181,8 +164,10 @@ so $p$ has $n$ zeros in $\ball0r$, like $z^n$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=L, width=6.4cm, height=6.4cm, axis lines=middle,
-  xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, xtick={-4,4}, ytick={-4,4},
+\begin{axis}[name=L, width=6.4cm, height=6.4cm, axis lines=left,
+  xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, xtick={-4,0,4}, ytick={-4,0,4},
+  extra x ticks={0}, extra x tick labels={}, extra y ticks={0},
+  extra y tick labels={}, extra tick style={grid=major},
   axis equal image, title={$p(C(0;1))$}]
   \addplot[thick, bookaccent, domain=0:360, samples=300]
     ({cos(5*x)+3*cos(x)+1},{sin(5*x)+3*sin(x)});
@@ -190,8 +175,10 @@ so $p$ has $n$ zeros in $\ball0r$, like $z^n$.
     coordinates {(0,0)};
 \end{axis}
 \begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=6.4cm,
-  height=6.4cm, axis lines=middle, xmin=-42, xmax=42, ymin=-42, ymax=42,
-  xtick={-30,30}, ytick={-30,30}, axis equal image,
+  height=6.4cm, axis lines=left, xmin=-42, xmax=42, ymin=-42, ymax=42,
+  xtick={-30,0,30}, ytick={-30,0,30}, extra x ticks={0},
+  extra x tick labels={}, extra y ticks={0}, extra y tick labels={},
+  extra tick style={grid=major}, axis equal image,
   title={$p(C(0;2))$}]
   \addplot[thick, bookaccent, domain=0:360, samples=600]
     ({32*cos(5*x)+6*cos(x)+1},{32*sin(5*x)+6*sin(x)});
@@ -259,7 +246,10 @@ $w\ne w_0$, $z_0$ is not one of them, and
 at the others $f'\ne0$, so each is simple.
 \end{proof}
 
-So, near a point where $f'(z_0)\ne0$ ($m=1$), $f$ is one-to-one; near a point
+So, near a point where $f'(z_0)\ne0$ ($m=1$), $f$ is one-to-one: every
+value in $\ball{w_0}\delta$ is taken exactly once in $\ball{z_0}\rho$, so $f$
+is injective on the open neighbourhood $\ball{z_0}\rho\cap
+f^{-1}(\ball{w_0}\delta)$ of $z_0$. Near a point
 where $f'$ has a zero of order $m-1$, $f$ behaves like $z\mapsto z^m$: write
 $f-w_0=(z-z_0)^mh$ with $h(z_0)\ne0$, and $h=k^m$ on a disc
 (\cref{cauchy-formula:cor:log-simply-connected}); then $f=w_0+\varphi^m$ with
@@ -281,9 +271,11 @@ $w_0=f(z_0)$ with $z_0\in V$. By the identity theorem
 (\cref{cauchy-formula:thm:identity}), $f$
 is not constant on any disc around $z_0$.
 With $\rho,\delta$ from \cref{argument-principle:thm:local},
-shrinking $\rho$ so that
-$\ball{z_0}\rho\subseteq V$ (the proof works for every smaller $\rho$, with a
-smaller $\delta$), every $w\in\ball{w_0}\delta$ is a value of $f$ on $V$. So
+we may take $\ball{z_0}\rho\subseteq V$: the three conditions imposed on
+$\rho$ in that proof still hold for every smaller $\rho$, and $\delta$ is
+then defined from the chosen $\rho$. So every
+$w\in\ball{w_0}\delta\setminus\{w_0\}$ is a value of $f$ on $V$, and so is
+$w_0=f(z_0)$. So
 $\ball{w_0}\delta\subseteq f(V)$.
 \end{proof}
 
@@ -360,7 +352,7 @@ contradiction.
 
 (ii) Suppose $f$ is non-constant and $f(a)=f(b)=w$ with $a\ne b$. The functions
 $f_n-f_n(b)$ have no zero in the domain $U\setminus\{b\}$
-(\cref{argument-principle:lem:discrete}; by injectivity), and
+(\cref{laurent:lem:discrete}; by injectivity), and
 converge to $f-w$ uniformly on its compact subsets (since $f_n(b)\to f(b)$).
 By (i), $f-w$, which is not identically zero, has no zero in $U\setminus\{b\}$.
 But $f(a)=w$, a contradiction.

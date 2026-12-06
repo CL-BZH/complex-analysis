@@ -84,9 +84,9 @@ $f$ is $C^\infty$ (\cref{cauchy-formula:thm:taylor}), hence so is $u$, and
 $u_x=\Re f'$, $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic functions.
 \end{proof}
 
-\begin{example}[$\log\abs z$]
+\begin{example}[$\ln\abs z$]
 \label{harmonic:ex:log}
-$u(z)=\log\abs z=\frac12\log(x^2+y^2)$ is
+$u(z)=\ln\abs z=\frac12\ln(x^2+y^2)$ is
 harmonic on $\C\setminus\{0\}$: on any slit
 plane it is the real part of a branch of the logarithm. It has no harmonic
 conjugate on $\C\setminus\{0\}$. If $u+iv$
@@ -299,8 +299,15 @@ near $\zeta_0$; and on $\partial\D$, $u=\varphi$ is
 continuous. Uniqueness is \cref{harmonic:cor:uniqueness}.
 \end{proof}
 
-By scaling and translation, the same holds on any disc $\ball cR$, with the
-kernel $\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}$ for $\zeta\in C(c;R)$.
+By scaling and translation, the same holds on any disc $\ball cR$. Given
+$\varphi$ continuous on $C(c;R)$, solve the problem on $\D$ for
+$\psi(e^{it})=\varphi(c+Re^{it})$, with solution $v$, and put
+$u(z)=v\bigl(\frac{z-c}R\bigr)$. It is harmonic on $\ball cR$, because $z\mapsto
+\frac{z-c}R$ is holomorphic (\cref{harmonic:prop:invariance} below, whose
+proof does not use this paragraph), and continuous up to the boundary with
+boundary values $\varphi$. With $w=\frac{z-c}R$ and $\zeta=c+Re^{it}$, the
+kernel becomes $\frac{1-\abs w^2}{\abs{e^{it}-w}^2}
+=\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}$.
 
 \begin{corollary}[Mean value property characterises harmonicity]
 \label{harmonic:cor:mvp-converse}
@@ -406,7 +413,7 @@ harmonic?
 \label{harmonic:exr:annulus}
 Let $u$ be harmonic on $A(0;r,R)$, $0\le r<R\le\infty$. Show that there are a
 real constant $c$ and a holomorphic $f$ on the annulus with
-$u(z)=c\log\abs z+\Re f(z)$. Express $c$ as an integral of $u_x-iu_y$.
+$u(z)=c\ln\abs z+\Re f(z)$. Express $c$ as an integral of $u_x-iu_y$.
 \end{exercise}
 
 \begin{exercise}[A Liouville theorem]
