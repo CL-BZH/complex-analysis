@@ -70,8 +70,11 @@ Chapter~9).
 \emph{Step 3: linear approximation at $z_0$.}
 Since $f$ is complex differentiable at $z_0$,
 \[
-  f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0),\qquad\eps(z)\to0\ (z\to z_0).
+  f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0),\qquad\eps(z)\to0\ (z\to z_0),
 \]
+where $\eps(z)$ is defined by this equation for $z\ne z_0$ and $\eps(z_0)=0$;
+so $\eps$ is continuous on $U$, and its maxima on the compact sets
+$\partial T_n$ exist.
 The polynomial $f(z_0)+f'(z_0)(z-z_0)$ has a primitive, so its integral
 around the closed path $\partial T_n$ vanishes
 (\cref{contour-integrals:thm:ftc}). Hence, for $z$ on $\partial T_n$, where
@@ -85,8 +88,11 @@ $\abs{z-z_0}\le\diam T_n$,
 \emph{Step 4: conclusion.}
 Combining,
 $\abs{I(T)}\le4^n\abs{I(T_n)}\le\max_{\partial T_n}\abs\eps\,\diam T\,
-L(\partial T)$, and the right side tends to $0$ as $n\to\infty$, because
-$T_n$ shrinks to $z_0$. So $I(T)=0$.
+L(\partial T)$. Given $\eta>0$, there is $\rho>0$ with $\abs\eps<\eta$ on
+$\ball{z_0}\rho$. For $n$ large, $\diam T_n<\rho$, and $z_0\in T_n$, so
+$\partial T_n\subseteq T_n\subseteq\ball{z_0}\rho$ and
+$\max_{\partial T_n}\abs\eps\le\eta$. Hence the right side tends to $0$
+as $n\to\infty$, and $I(T)=0$.
 \end{proof}
 
 \begin{remark}
@@ -133,8 +139,12 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \begin{proof}
 \emph{Step 1: degenerate triangles and $p\notin T$.}
 If the vertices of $T$ are collinear,
-$\int_{\partial T}f=0$ for any continuous $f$:
-the three segments lie on one line and their integrals cancel by additivity. So
+$\int_{\partial T}f=0$ for any continuous $f$: one vertex, say $v$, lies
+on the segment $[u,w]$ joining the other two. Then $[u,v]+[v,w]$ is a
+reparametrisation of $[u,w]$, and the integrals along $\partial T$ reduce
+to $\int_{[u,w]}f+\int_{[w,u]}f=0$ (\cref{contour-integrals:prop:properties}(ii)
+and (iii); the cyclic order in which $\partial T$ visits the vertices does
+not matter, by the same rules). So
 assume $T$ non-degenerate. If $p\notin T$, $T$ is a
 compact subset of the open set $U\setminus\{p\}$ and
 the theorem applies.
@@ -179,8 +189,11 @@ $\int_\gamma f=0$ for every closed contour $\gamma$ in $U$.
 \begin{proof}
 Let $z\in U$ and $\ball zr\subseteq U$. For $\abs h<r$, the segment $[z,z+h]$
 lies in the disc, and every point $w$ of it has $[z_0,w]\subseteq U$; so the
-closed triangle $T$ with vertices $z_0,z,z+h$ lies in $U$ (it is the union of
-the segments $[z_0,w]$, $w\in[z,z+h]$). By
+closed triangle $T$ with vertices $z_0,z,z+h$ lies in $U$. Indeed, a point
+of $T$ is $p=\alpha z_0+\beta z+\gamma(z+h)$ with $\alpha,\beta,\gamma\ge0$
+and $\alpha+\beta+\gamma=1$. If $\beta+\gamma=0$, then $p=z_0$. Otherwise
+$w=\frac{\beta z+\gamma(z+h)}{\beta+\gamma}\in[z,z+h]$ and
+$p=z_0+(\beta+\gamma)(w-z_0)\in[z_0,w]\subseteq U$. By
 \cref{cauchy-theorem:thm:goursat,cauchy-theorem:cor:exceptional},
 $\int_{\partial T}f=0$, that is,
 \[
@@ -197,6 +210,11 @@ $\frac1h\int_{[z,z+h]}f\to f(z)$. So $F'(z)=f(z)$. The last statement is
 A holomorphic function has a primitive on every open disc contained in its
 domain.
 \end{corollary}
+
+\begin{proof}
+An open disc is convex, hence star-shaped with respect to its centre; apply
+\cref{cauchy-theorem:thm:star} on the disc.
+\end{proof}
 
 \begin{example}[The logarithm as an integral]
 \label{cauchy-theorem:ex:log-integral}
@@ -282,13 +300,41 @@ $\int_\gamma f=\Phi(b)-\Phi(a)$ for any primitive $\Phi$ of $f$ along $\gamma$.
 \end{definition}
 
 By \cref{cauchy-theorem:prop:primitive-along} this is well defined and agrees
-with \cref{contour-integrals:def:integral} for contours. For $f(z)=1/(z-c)$ on
-$U=\C\setminus\{c\}$, a primitive along $\gamma$ is
-$\ln\abs{\gamma(t)-c}+i\theta(t)$ with $\theta$ a continuous argument of
-$\gamma-c$ (locally it is a branch of $\log(z-c)$ composed with $\gamma$); so
-$\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}=\wind\gamma c$ for every closed
-continuous path, as for contours
-(\cref{contour-integrals:thm:winding-integral}).
+with \cref{contour-integrals:def:integral} for contours.
+
+\begin{proposition}[Winding numbers of continuous paths]
+\label{cauchy-theorem:prop:winding-continuous}
+For every closed continuous path $\gamma$ and $c\notin\gamma^*$,
+$\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}=\wind\gamma c$, as for
+contours (\cref{contour-integrals:thm:winding-integral}).
+\end{proposition}
+
+\begin{proof}
+Let $\gamma\colon[a,b]\to\C\setminus\{c\}$, let $\theta$ be a continuous
+argument of $\gamma-c$ (\cref{contour-integrals:lem:lifting}), and
+$\Phi(t)=\ln\abs{\gamma(t)-c}+i\theta(t)$.
+
+\emph{Step 1: $\Phi$ is continuous}, as $\abs{\gamma-c}>0$ and $\theta$ are.
+
+\emph{Step 2: $\Phi$ is a primitive of $\frac1{z-c}$ along $\gamma$.} Fix
+$t$, put $q=\gamma(t)-c$ and $D=\ball{\gamma(t)}{\abs q}$. For $z\in D$,
+$\bigl\lvert\frac{z-c}q-1\bigr\rvert=\frac{\abs{z-\gamma(t)}}{\abs q}<1$, so
+$\frac{z-c}q$ has positive real part, and
+\[
+  F(z)=\ln\abs q+i\theta(t)+\Log\frac{z-c}q
+\]
+is holomorphic on $D$ with $F'(z)=\frac1{z-c}$
+(\cref{power-series:thm:log} and the chain rule). Let $J\ni t$ be an
+interval with $\gamma(J)\subseteq D$. On $J$, $\Re F(\gamma(s))=
+\ln\abs{\gamma(s)-c}$, and $\Im F(\gamma(s))=\theta(t)+
+\Arg\frac{\gamma(s)-c}q$ is a continuous argument of $\gamma-c$ that equals
+$\theta$ at $t$. By the uniqueness in \cref{contour-integrals:lem:lifting},
+applied on $J$, it equals $\theta$ on $J$. So $\Phi=F\circ\gamma$ on $J$.
+
+\emph{Step 3: the value.} Since $\gamma(b)=\gamma(a)$,
+$\int_\gamma\frac{\dd z}{z-c}=\Phi(b)-\Phi(a)=i(\theta(b)-\theta(a))
+=2\pi i\wind\gamma c$.
+\end{proof}
 
 % =====================================================================
 \section{Homotopy}
@@ -362,15 +408,17 @@ $\C\setminus\{c\}$, then $\wind{\gamma_0}c=\wind{\gamma_1}c$.
 \end{corollary}
 
 \begin{proof}
-Apply the theorem to $1/(z-c)$, holomorphic on $\C\setminus\{c\}$.
+Apply the theorem to $1/(z-c)$, holomorphic on $\C\setminus\{c\}$, and
+\cref{cauchy-theorem:prop:winding-continuous}.
 \end{proof}
 
 \begin{example}[Deforming a circle]
 \label{cauchy-theorem:ex:deform}
 Let $f$ be holomorphic on $\C\setminus\{c\}$ and $\gamma$ a closed path with
 $\wind\gamma c=1$ that is homotopic to $C(c;r)$ in $\C\setminus\{c\}$, for
-instance any circle containing $c$ inside: $H(s,t)=(1-s)\gamma(t)+s(c+re^{it})$
-is such a homotopy if the segments $[\gamma(t),c+re^{it}]$ avoid $c$. Then
+instance any circle $C(a;\rho)$ with $\abs{c-a}<\rho$: the homotopy
+$H(s,t)=(1-s)(a+\rho e^{it})+s(c+re^{it})$ avoids $c$, because
+$\abs{H(s,t)-c}\ge(1-s)\rho+sr-(1-s)\abs{a-c}>0$. Then
 $\int_\gamma f=\int_{C(c;r)}f$. For $f(z)=1/(z-c)$ the value is $2\pi i$,
 whatever the shape of $\gamma$.
 \end{example}
@@ -409,7 +457,8 @@ Let $U$ be a simply connected domain.
 \begin{proof}
 (i) is \cref{cauchy-theorem:thm:homotopy}, and (ii) follows by
 \cref{contour-integrals:thm:primitive}. (iii) $1/(z-c)$ is holomorphic on $U$
-when $c\notin U$; apply \cref{cauchy-theorem:thm:homotopy} to it.
+when $c\notin U$; apply \cref{cauchy-theorem:thm:homotopy} to it, and
+\cref{cauchy-theorem:prop:winding-continuous}.
 \end{proof}
 
 \begin{remark}
@@ -435,7 +484,8 @@ We compute, for real $\xi$,
 \]
 Complete the square: $-\frac{x^2}2-ix\xi=-\frac{(x+i\xi)^2}2-\frac{\xi^2}2$. So
 the integral is $e^{-\xi^2/2}\int_\R e^{-(x+i\xi)^2/2}\dd x$, and we must show
-that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$: the
+that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$
+(\emph{Measure Theory}, Chapter~8): the
 horizontal line can be moved from $\Im z=\xi$
 to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
 entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$.
@@ -666,6 +716,6 @@ holomorphic $f$.
 Show that $\int_{-\infty}^\infty e^{-x^2/2+zx}\dd x=\sqrt{2\pi}\,e^{z^2/2}$ for
 every $z\in\C$.
 \hint{write $z=\alpha+i\beta$, complete the square, substitute
-$x\mapsto x+\alpha$, and move the line $\Im w=\beta$ as in
+$x\mapsto x+\alpha$, and move the line $\Im w=-\beta$ as in
 \cref{cauchy-theorem:ex:gaussian}.}
 \end{exercise}

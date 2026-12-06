@@ -5,7 +5,8 @@
 \solution{cauchy-theorem:exr:fresnel}
 Let $f(z)=e^{-z^2}$, entire. The boundary of the sector consists of $[0,R]$,
 the arc $\alpha(t)=Re^{it}$ ($0\le t\le\frac\pi4$), and the segment from
-$Re^{i\pi/4}$ back to $0$. The sector is convex, so by
+$Re^{i\pi/4}$ back to $0$. This is a closed contour in $\C$, which is
+star-shaped, and $f$ is entire; so by
 Theorem~\ref*{book-cauchy-theorem:thm:star} the integral around it is $0$. On
 the ray $z=te^{i\pi/4}$, $z^2=it^2$ and $\dd z=e^{i\pi/4}\dd t$, so
 \[
@@ -18,7 +19,8 @@ $\cos2t=\sin2s\ge\frac{4s}\pi$ for $s\in[0,\frac\pi4]$ (concavity of $\sin$ on
 $[0,\frac\pi2]$), so the bound is at most
 $R\int_0^{\pi/4}e^{-4R^2s/\pi}\dd s\le R\cdot\frac\pi{4R^2}\to0$.
 
-Letting $R\to\infty$, with $\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2$, the
+Letting $R\to\infty$, with $\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2$
+(\emph{Measure Theory}, Chapter~8), the
 limit $\int_0^\infty e^{-it^2}\dd t$ exists and equals
 $\frac{\sqrt\pi}2e^{-i\pi/4}=\frac{\sqrt\pi}2\cdot\frac{1-i}{\sqrt2}$. Since
 $e^{-it^2}=\cos t^2-i\sin t^2$, comparing real and imaginary parts gives
@@ -74,8 +76,9 @@ holomorphic and $k^2=e^h=1-z^2$.
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:homotopies}
 Homotopy of closed paths is an equivalence relation on closed paths with a
-given parameter interval (follow one homotopy, then the other, each at double
-speed in $s$), so it suffices to deform a given closed path
+given parameter interval (reflexive with $H(s,t)=\gamma(t)$, symmetric by
+$s\mapsto1-s$, transitive by following one homotopy, then the other, each at
+double speed in $s$), so it suffices to deform a given closed path
 $\gamma\colon[a,b]\to\C\setminus\{0\}$ with $\wind\gamma0=n$ onto the standard
 path $\epsilon_n(t)=e^{2\pi in(t-a)/(b-a)}$.
 

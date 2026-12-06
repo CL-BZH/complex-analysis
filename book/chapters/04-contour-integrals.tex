@@ -153,7 +153,7 @@ happen for a function with a primitive.
   \draw[thick, bookexample] (1,0.5) -- (1,1);
   \fill (0,0) circle (0.8pt) node[below left] {$0$};
   \fill (1,1) circle (0.8pt) node[above right] {$1+i$};
-  \node[bookaccent, font=\small, left] at (0.38,0.55)
+  \node[bookaccent, font=\small, rotate=45, above=4pt] at (0.5,0.5)
     {$\gamma_1$: $\int\conj z\dd z=1$};
   \node[bookexample, font=\small, right] at (1.02,0.4)
     {$\gamma_2$: $\int\conj z\dd z=1+i$};
@@ -213,7 +213,8 @@ $\frac1{z^2+1}=\frac1{2i}\bigl(\frac1{z-i}-\frac1{z+i}\bigr)$, and
 \cref{contour-integrals:thm:winding-integral} below gives
 $\int_\gamma\frac{\dd z}{z^2+1}=\frac{2\pi
 i}{2i}\bigl(\wind\gamma i-\wind\gamma{-i}\bigr)
-=\pi(1-1)=0$.
+=\pi(1-1)=0$, since both $\pm i$ lie inside the circle
+(\cref{contour-integrals:ex:winding-circle}).
 \end{example}
 
 \begin{proposition}[Limits under the integral sign]
@@ -262,8 +263,7 @@ and the sum over $j$ telescopes.
 \label{contour-integrals:cor:no-log}
 The function $1/z$ has no primitive on $\C\setminus\{0\}$. Consequently
 there is no branch of the logarithm, and no continuous argument, on
-$\C\setminus\{0\}$; and no continuous square
-root (\cref{contour-integrals:exr:sqrt}).
+$\C\setminus\{0\}$.
 \end{corollary}
 
 \begin{proof}
@@ -273,6 +273,11 @@ A branch of the logarithm would be a primitive of $1/z$
 (\cref{power-series:thm:log}). A continuous argument $A$ would give the
 branch $\ln\abs z+iA(z)$.
 \end{proof}
+
+\begin{remark}[No continuous square root]
+Nor is there a continuous square root on $\C\setminus\{0\}$
+(\cref{contour-integrals:exr:sqrt}).
+\end{remark}
 
 The converse of \cref{contour-integrals:thm:ftc} holds: vanishing integrals
 along closed contours produce a primitive.
@@ -367,9 +372,13 @@ of $\gamma$ around $c$ is
 \]
 \end{definition}
 
-By \cref{contour-integrals:lem:lifting} the number does not depend on the
-choice of $\theta$, and it is an integer, because
-$e^{i\theta(b)}=e^{i\theta(a)}$ (the path is closed).
+The definition makes sense. A continuous argument $\theta$ exists by
+\cref{contour-integrals:lem:lifting}, applied to the path $\gamma-c$, which
+does not vanish. Two choices differ by a constant, so $\theta(b)-\theta(a)$
+does not depend on the choice. And it lies in $2\pi\Z$: the path is closed,
+so $e^{i\theta(b)}=e^{i\theta(a)}$, that is, $e^{i(\theta(b)-\theta(a))}=1$,
+and \cref{power-series:thm:periodic}(ii) applies. So $\wind\gamma c$ is an
+integer.
 
 \begin{theorem}[Winding number as an integral]
 \label{contour-integrals:thm:winding-integral}
@@ -397,6 +406,47 @@ $h(b)=i\Im h(b)=i(\theta(b)-\theta(a))=2\pi i\,\wind\gamma c$,
 and $h(b)=\int_\gamma\frac{\dd z}{z-c}$.
 \end{proof}
 
+To speak of the regions cut out by a path we need the components of an
+open set.
+
+\begin{definition}[Components]
+\label{contour-integrals:def:component}
+Let $U\subseteq\C$ be open and $z\in U$. The \emph{component} of $U$
+containing $z$ is the set of points of $U$ joined to $z$ by a staircase path
+in $U$ (a polygonal path with horizontal and vertical segments, as in
+\cref{complex-plane:thm:polygonal}).
+\end{definition}
+
+\begin{lemma}[Components of an open set]
+\label{contour-integrals:lem:components}
+Let $U\subseteq\C$ be open.
+\begin{enumerate}[label=(\roman*)]
+  \item The components of $U$ are open and connected, and two of them are
+        either equal or disjoint.
+  \item Every connected subset of $U$ lies in a single component.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Staircase paths can be reversed and concatenated. So if the
+components of $z$ and $z'$ share a point $w$, then $z$ and $z'$ are joined
+through $w$, and the two components are equal. Openness is shown in the
+proof of \cref{complex-plane:thm:polygonal}: if $\ball wr\subseteq U$,
+every point of the disc is joined to $w$ by a staircase path of two
+segments inside it. Let $C$ be the component of $z$. Every point of a
+staircase path in $U$ from $z$ to $w\in C$ is joined to $z$ by the initial
+part of the path, so the path lies in $C$. Hence any two points of $C$ are
+joined through $z$ by a staircase path in $C$, and $C$ is connected by
+\cref{complex-plane:thm:polygonal}.
+(ii) Let $S\subseteq U$ be connected and meet the component $C$. The sets
+$S\cap C$ and $S\setminus C$ are open in $S$, since $C$ and the union of
+the other components are open by (i). They are disjoint and cover $S$, and
+the first is non-empty; so $S\subseteq C$.
+\end{proof}
+
+This is \cref{complex-plane:exr:components} without the countability
+statement.
+
 \begin{theorem}[Properties of the winding number]
 \label{contour-integrals:thm:winding-properties}
 Let $\gamma$ be a closed path.
@@ -423,11 +473,18 @@ is a continuous argument of $\gamma-c$, then $\theta+\alpha$ is one of
 $\gamma-c'$. Since $\gamma$ is closed, $\alpha(b)=\alpha(a)$, so the two winding
 numbers are equal. Thus $\wind\gamma\cdot$ is locally constant on the open
 set $\C\setminus\gamma^*$, hence constant on its components (each component
-is open and connected; \cref{complex-plane:prop:locally-constant}).
+is open and connected by \cref{contour-integrals:lem:components};
+\cref{complex-plane:prop:locally-constant}).
 
-(ii) Let $R=\max_t\abs{\gamma(t)}$. The set $\{\abs c>R\}$ is connected and
-misses $\gamma^*$, so it lies in one component, which is the only unbounded
-one (any unbounded component meets it). For $\abs c>R$,
+(ii) Let $R=\max_t\abs{\gamma(t)}$. The set $E=\{\abs c>R\}$ misses
+$\gamma^*$, and it is connected: two of its points are joined inside $E$ by
+an arc of the circle through the first about $0$, followed by a radial
+segment, and a path-connected set is connected (\emph{Topology},
+Chapter~19). So $E$ lies in one component $C_0$
+(\cref{contour-integrals:lem:components}(ii)), which is unbounded. Every
+other component is disjoint from $C_0$, hence contained in the disc
+$\{\abs c\le R\}$ and bounded. So $C_0$ is
+the only unbounded component. For $\abs c>R$,
 $\frac{\gamma(t)-c}{-c}=1-\frac{\gamma(t)}c$ has positive real part, so
 $\Arg\frac{\gamma(t)-c}{-c}$ (continuous by \cref{power-series:lem:arg})
 plus an argument of $-c$ is a continuous argument
@@ -447,8 +504,10 @@ For $\gamma=C(c;r)$: $\wind\gamma a=1$ if $\abs{a-c}<r$ and $0$ if
 $\abs{a-c}>r$. At $a=c$, $\theta(t)=t$ is a continuous argument of
 $\gamma-c=re^{it}$, with total change $2\pi$; the disc $\ball cr$ is connected
 and misses $\gamma^*$, so the value $1$ holds on it by
-\cref{contour-integrals:thm:winding-properties}; outside, $\{\abs{a-c}>r\}$ is
-the unbounded component. The path $t\mapsto c+re^{ikt}$, $t\in[0,2\pi]$, winds
+\cref{contour-integrals:thm:winding-properties}(i). Outside, the set
+$\{\abs{a-c}>r\}$ is connected (as in the proof of (ii)) and unbounded, so
+it lies in the unbounded component, where the winding number
+is $0$. The path $t\mapsto c+re^{ikt}$, $t\in[0,2\pi]$, winds
 $k$ times around $c$ ($\theta(t)=kt$).
 \end{example}
 
@@ -457,9 +516,9 @@ To compute $\wind\gamma c$ by eye, draw a ray from $c$ to infinity that
 crosses $\gamma$ transversally, and count the crossings: $+1$ for each
 crossing where $\gamma$ goes anticlockwise as seen from $c$, $-1$ for each
 clockwise one. Each crossing changes the argument of $\gamma-c$ by a full
-turn ``through the ray''. \Cref{contour-integrals:exr:jump} proves the local
-version of this rule: crossing the path once changes the winding number by
-one.
+turn ``through the ray''. We do not prove the rule in this generality;
+\cref{contour-integrals:exr:jump} proves its local version: crossing the
+path once changes the winding number by one.
 \end{intuition}
 
 \begin{figure}[ht]
@@ -589,7 +648,8 @@ $g$ along the unit circle.}
 \label{contour-integrals:exr:explicit}
 Compute $\wind\gamma0$ for $\gamma(t)=\cos t+2i\sin t$ (an ellipse) and for
 $\gamma(t)=e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
-\hint{for the second, $\gamma(t)=e^{2it}\bigl(1+\frac12e^{-3it}\bigr)$.}
+\hint{use \cref{contour-integrals:exr:product}; for the second,
+$\gamma(t)=e^{2it}\bigl(1+\frac12e^{-3it}\bigr)$.}
 \end{exercise}
 
 \begin{exercise}[Crossing a path]

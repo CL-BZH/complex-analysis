@@ -48,7 +48,10 @@ $\abs{z-c}<r$,
 
 \begin{proof}
 Since $\cball cr$ is compact in the open set $U$, there is $r'>r$ with
-$\ball c{r'}\subseteq U$ (\cref{cauchy-theorem:lem:radius}). Fix $z$ with
+$\ball c{r'}\subseteq U$. Indeed, take $r_0>0$ with $\ball z{r_0}\subseteq U$
+for all $z\in\cball cr$ (\cref{cauchy-theorem:lem:radius}) and $r'=r+r_0$.
+A point $w$ with $r<\abs{w-c}<r'$ is at distance $\abs{w-c}-r<r_0$ from
+$z=c+r\frac{w-c}{\abs{w-c}}\in\cball cr$, so $w\in U$. Fix $z$ with
 $\abs{z-c}<r$ and define on $\ball c{r'}$
 \[
   g(w)=\frac{f(w)-f(z)}{w-z}\quad(w\ne z),\qquad g(z)=f'(z).
@@ -64,11 +67,24 @@ by \cref{contour-integrals:thm:winding-integral} and
 \cref{contour-integrals:ex:winding-circle}.
 \end{proof}
 
+\begin{corollary}[Mean value property]
+\label{cauchy-formula:cor:mean-value}
+If $f\in\Hol(U)$ and $\cball cr\subseteq U$, then
+$f(c)=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
+\end{corollary}
+
+\begin{proof}
+Take $z=c$ in \cref{cauchy-formula:thm:formula-disc} and parametrise
+$w=c+re^{it}$, $\dd w=ire^{it}\dd t$:
+\[
+  f(c)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(c+re^{it})}{re^{it}}ire^{it}\dd t
+  =\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t .
+\]
+\end{proof}
+
 \begin{intuition}
-With $w=c+re^{it}$, $\dd w=ire^{it}\dd t$, the formula at the centre reads
-$f(c)=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$:
-the value at the centre is the
-average of the values on the circle (the \emph{mean value property}). At
+By \cref{cauchy-formula:cor:mean-value}, the value at the centre is the
+average of the values on the circle. At
 other points of the disc the average is weighted by the kernel
 $\frac{re^{it}}{c+re^{it}-z}$. A holomorphic function is determined inside a
 circle by its values on the circle, a property that real differentiable
@@ -153,7 +169,12 @@ $\sum(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$ the reason is
 visible: $\frac1{1+z^2}$ is holomorphic on $\C\setminus\{i,-i\}$, and the series
 cannot converge on a disc containing $\pm i$, where the function is
 unbounded. By \cref{cauchy-formula:cor:radius}, the Taylor series at $c=1$ has
-radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$ by the same argument.
+radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$. Indeed, if it
+converged on a disc $\ball1\rho$ with $\rho>\sqrt2$, its sum $g$ would be
+continuous there (\cref{power-series:thm:holomorphic}) and equal to
+$\frac1{1+z^2}$ on $\ball1{\sqrt2}$ (\cref{cauchy-formula:thm:taylor}).
+Then $g(z)\to g(i)$ as $z\to i$ inside $\ball1{\sqrt2}$, whereas
+$\abs{\frac1{1+z^2}}\to\infty$.
 \end{example}
 
 \begin{figure}[ht]
@@ -184,7 +205,8 @@ radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$ by the same argument.
 \caption{\Cref{cauchy-formula:ex:radius}. Left: $\frac1{1+x^2}$ (blue)
 and the partial sums $\sum_{n\le N}(-1)^nx^{2n}=\frac{1-(-x^2)^{N+1}}
 {1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed), computed from this closed
-form: they agree with the function for $\abs x<1$ and fly apart beyond.
+form. They differ from the function by $\frac{(-x^2)^{N+1}}{1+x^2}$, which
+tends to $0$ as $N\to\infty$ for $\abs x<1$; beyond, they fly apart.
 Right: the disc of convergence at $0$ (shaded) is limited by the poles
 $\pm i$; the series at $1$ converges on the dashed disc of radius
 $\sqrt2$.}
@@ -203,7 +225,9 @@ $\abs{f^{(n)}(c)}\le\dfrac{n!\,M}{r^n}$ for every $n\ge0$.
 \end{theorem}
 
 \begin{proof}
-By \cref{cauchy-formula:thm:taylor} and the estimation of
+As in the proof of \cref{cauchy-formula:thm:formula-disc}, $\ball
+c{r'}\subseteq U$ for some $r'>r$. By \cref{cauchy-formula:thm:taylor}
+(with $R=r'$) and the estimation of
 \cref{contour-integrals:prop:properties},
 $\abs{f^{(n)}(c)}\le\frac{n!}{2\pi}\cdot\frac M{r^{n+1}}\cdot2\pi r$.
 \end{proof}
@@ -354,8 +378,9 @@ is holomorphic there; on $U\setminus\{c\}$ it is a quotient of holomorphic
 functions.
 
 \emph{Step 3: uniqueness of $m$.}
-Uniqueness: if $(z-c)^mg=(z-c)^{m'}g'$ with $m<m'$, then
-$g=(z-c)^{m'-m}g'$ near $c$, so $g(c)=0$.
+Uniqueness: if $(z-c)^mg=(z-c)^{m'}\tilde g$ with $m<m'$ and
+$\tilde g\in\Hol(U)$, then $g=(z-c)^{m'-m}\tilde g$ on $U\setminus\{c\}$
+(divide by $(z-c)^m$), and by continuity at $c$, $g(c)=0$.
 \end{proof}
 
 \begin{theorem}[Isolated zeros and the identity theorem]
@@ -384,8 +409,9 @@ $K_j=\{z\in U:\abs z\le j,\ \dist(z,\C\setminus U)\ge1/j\}$
 \begin{example}[Using the identity theorem]
 \label{cauchy-formula:ex:identity}
 (a) $\sin^2z+\cos^2z=1$ on $\R$ implies it on $\C$; every identity between
-elementary functions that holds on an interval extends to the domain where
-both sides are holomorphic. (b) There is no $f\in\Hol(\D)$ with
+elementary functions that holds on an interval extends to every domain
+that contains the interval and on which both sides
+are holomorphic. (b) There is no $f\in\Hol(\D)$ with
 $f(\frac1n)=\frac{(-1)^n}n$ for $n\ge2$: $f$ would agree with $z$ on
 $\{\frac1{2k}\}$ and with $-z$ on $\{\frac1{2k+1}\}$, both sets accumulating at
 $0$, so $f(z)=z$ and $f(z)=-z$ on $\D$. (c) The hypothesis that the limit point
@@ -412,8 +438,7 @@ Let $U$ be a domain and $f\in\Hol(U)$.
 \begin{proof}
 (i) Let $\abs{f(z)}\le\abs{f(c)}$ on
 $\ball c\rho\subseteq U$. For $0<r<\rho$, the
-mean value property (the intuition after
-\cref{cauchy-formula:thm:formula-disc}) gives
+mean value property (\cref{cauchy-formula:cor:mean-value}) gives
 \[
   \abs{f(c)}=\Bigl\lvert\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t\Bigr\rvert
   \le\frac1{2\pi}\int_0^{2\pi}\abs{f(c+re^{it})}\dd t\le\abs{f(c)} .
@@ -494,7 +519,10 @@ $\int_\Gamma f=\sum_j\int_{\gamma_j}f$ and
 $\wind\Gamma c=\sum_j\wind{\gamma_j}c$ for
 $c\notin\Gamma^*$. We write $-\gamma$ for the reverse
 path, so that $\int_{-\gamma}f=-\int_\gamma f$
-and $\wind{-\gamma}c=-\wind\gamma c$. A cycle
+and $\wind{-\gamma}c=-\wind\gamma c$
+(\cref{contour-integrals:prop:properties} and
+\cref{contour-integrals:thm:winding-properties}).
+A cycle
 $\Gamma$ in an open set $U$ is \emph{homologous to
 zero} in $U$ if $\wind\Gamma a=0$ for every $a\notin U$.
 \end{definition}
@@ -504,6 +532,16 @@ inner one clockwise) with $r<R$, then
 $\wind\Gamma a$ is $1$ for $r<\abs a<R$ and
 $0$ for $\abs a<r$ and $\abs a>R$; so $\Gamma$ is homologous to zero in every
 open set containing the closed annulus $\{r\le\abs z\le R\}$.
+
+\begin{remark}[Formal sums and concatenation]
+The sum in a cycle is formal: its contours need not share end points. When
+two closed contours do share an end point, their concatenation
+$\gamma_1+\gamma_2$ of \cref{contour-integrals:def:operations} has the same
+integrals and winding numbers as the cycle $\gamma_1+\gamma_2$
+(\cref{contour-integrals:prop:properties}(ii),
+\cref{contour-integrals:thm:winding-properties}(iii)), so the two readings of
+the sign never conflict.
+\end{remark}
 
 \begin{theorem}[Cauchy's theorem and formula, homology version]
 \label{cauchy-formula:thm:homology}
@@ -533,9 +571,12 @@ continuous, by uniform continuity of $g$ on compact sets $K\times\Gamma^*$. For
 fixed $w$, $z\mapsto g(z,w)$ is holomorphic on $U$: away from $w$ it is a
 quotient, and near $w$ it is the power series
 $\sum_{n\ge1}\frac{f^{(n)}(w)}{n!}(z-w)^{n-1}$.
-For a closed triangle $T\subseteq U$,
-exchanging the order of the (Riemann) integrals of the continuous function
-$g$ over the product of the parameter intervals,
+For a closed triangle $T\subseteq U$, each of $\int_{\partial T}$ and
+$\int_\Gamma$ is a finite sum of integrals over the smooth pieces. On each
+pair of pieces the integrand $g$, times the derivatives of the
+parametrisations, is continuous on a product of compact intervals, so the
+order of the two (Riemann) integrals can be exchanged (Fubini for continuous
+functions on rectangles, \cref{background:sec:integration}). Hence
 $\int_{\partial T}h=\int_\Gamma\bigl(\int_{\partial T}g(z,w)\dd z\bigr)\dd w=0$
 by
 Goursat. Morera's theorem gives $h\in\Hol(U)$.
@@ -556,7 +597,14 @@ f\,L(\Gamma)}{\dist(z,\Gamma^*)}\to0$.
 So $H$ is bounded, hence constant, hence $0$. For $z\in U\setminus\Gamma^*$,
 $0=h(z)=\int_\Gamma\frac{f(w)}{w-z}\dd w-2\pi i\wind\Gamma zf(z)$, which is the
 formula. Applying it to $w\mapsto(w-z)f(w)$, which vanishes at $w=z$, gives
-$\int_\Gamma f=0$.
+$\int_\Gamma f=0$, once we know that some $z\in U\setminus\Gamma^*$ exists.
+It does: cut the contours of $\Gamma$ into pieces of length at most
+$L(\Gamma)/N$. Each piece lies in a closed disc of that radius about its
+initial point, and there are at most $N+k$ pieces, $k$ the number of
+contours. The total area of these discs, $(N+k)\pi L(\Gamma)^2/N^2$, is
+smaller than the area of any given disc in $U$ once $N$ is large, so the
+discs do not cover it (area is subadditive; \emph{Measure Theory},
+Chapter~2).
 \end{proof}
 
 \begin{corollary}[Simply connected domains]
