@@ -281,6 +281,33 @@ zero in $(0,2)$. The set of zeros in $[0,2]$ is closed (continuity) and does
 not contain $0$, so it has a smallest element.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=6cm, axis lines=left, xmin=0, xmax=2.6,
+  ymin=-1.3, ymax=1.2, xtick={0,0.5,1,1.5,2,2.5}, ytick={-1,-0.5,0,0.5,1},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=100, domain=0:2.5, legend style={draw=none, font=\small,
+  at={(0.5,-0.15)}, anchor=north}, legend columns=4,
+  legend cell align=left]
+  \addplot[thick, gray] {1-x^2/2};
+  \addplot[thick, bookexample] {1-x^2/2+x^4/24};
+  \addplot[thick, bookpitfall, dashed] {1-x^2/2+x^4/24-x^6/720};
+  \addplot[very thick, bookaccent] {cos(deg(x))};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
+    coordinates {(2,-1/3)};
+  \legend{{$1-\frac{x^2}2$},{$1-\frac{x^2}2+\frac{x^4}{24}$},
+    {$\dots-\frac{x^6}{720}$},{$\cos x$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The proof of \cref{power-series:lem:cos-zero}: on $[0,2]$ the
+alternating series of $\cos x$ lies between consecutive partial sums, so
+$\cos2<1-2+\frac23=-\frac13$ (the marked point). The cosine therefore
+crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
+\cref{power-series:def:pi}. All curves are plotted from their formulas.}
+\label{power-series:fig:cos-zero}
+\end{figure}
+
 \begin{definition}[$\pi$]
 \label{power-series:def:pi}
 $\pi$ is twice the smallest positive zero of $\cos$.
@@ -432,6 +459,32 @@ $2\pi i\Z$, and they agree when $\Arg z+\Arg w\in(-\pi,\pi)$, for instance
 when $\Re z,\Re w>0$. There is no branch of the logarithm on
 $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
 \end{pitfall}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5.6cm, axis lines=middle, xmin=0,
+  xmax=13, ymin=-3.6, ymax=4.2, xtick={3.14159,6.28319,9.42478,12.5664},
+  xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$}, ytick={-3.14159,3.14159},
+  yticklabels={$-\pi$,$\pi$}, xlabel={$t$}, samples=2,
+  legend style={draw=none, font=\small, at={(0.98,0.98)},
+  anchor=north east}, legend cell align=left]
+  \addplot[thick, bookaccent, domain=0:pi] {x};
+  \addplot[thick, bookaccent, domain=pi:3*pi, forget plot] {x-2*pi};
+  \addplot[thick, bookaccent, domain=3*pi:4*pi, forget plot] {x-4*pi};
+  \addplot[thick, bookexample, dashed, domain=0:3.9] {x};
+  \legend{{$\Arg(e^{it})$},{$t$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The argument along the unit circle $t\mapsto e^{it}$: the
+principal value $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
+crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, while the continuous
+choice $t$ (dashed) keeps growing and does not return to its starting value
+after one turn. This is why $\Log$ needs the cut, and why no branch of the
+logarithm exists on $\C\setminus\{0\}$
+(\cref{contour-integrals:cor:no-log}).}
+\label{power-series:fig:arg}
+\end{figure}
 
 \begin{definition}[Complex powers]
 \label{power-series:def:powers}

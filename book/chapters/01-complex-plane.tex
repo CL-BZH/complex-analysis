@@ -226,6 +226,33 @@ is the rotation by a right angle; doing it twice gives the half-turn
 $z\mapsto-z$, which is why $i^2=-1$.
 \end{intuition}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \pgfmathsetmacro{\r}{1.5}\pgfmathsetmacro{\t}{20}
+  \pgfmathsetmacro{\s}{1.2}\pgfmathsetmacro{\p}{50}
+  \pgfmathsetmacro{\rs}{\r*\s}\pgfmathsetmacro{\tp}{\t+\p}
+  \draw[-{Stealth}] (-0.3,0) -- (2.3,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,2.1) node[above] {$\Im$};
+  \draw[thick, bookaccent, -{Stealth}] (0,0) -- (\t:\r)
+    node[right] {$z=re^{i\theta}$};
+  \draw[thick, bookexample, -{Stealth}] (0,0) -- (\p:\s)
+    node[right] {$w=se^{i\varphi}$};
+  \draw[thick, bookpitfall, -{Stealth}] (0,0) -- (\tp:\rs)
+    node[right] {$zw=rs\,e^{i(\theta+\varphi)}$};
+  \draw[bookaccent] (0:0.45) arc (0:\t:0.45);
+  \node[bookaccent, font=\small] at (\t/2:0.62) {$\theta$};
+  \draw[bookexample] (\t:0.8) arc (\t:\tp:0.8);
+  \node[bookexample, font=\small] at (\t+\p/2:0.95) {$\varphi$};
+\end{tikzpicture}
+\caption{Multiplication in polar form
+(\cref{complex-plane:prop:polar-product}), drawn for $r=1.5$,
+$\theta=20^\circ$, $s=1.2$, $\varphi=50^\circ$: the product has modulus
+$rs=1.8$ and argument $\theta+\varphi=70^\circ$. Multiplying by $w$ turns
+$z$ by the angle $\varphi$ and stretches it by the factor $s$.}
+\label{complex-plane:fig:product}
+\end{figure}
+
 \begin{theorem}[$n$-th roots]
 \label{complex-plane:thm:roots}
 Let $n\ge1$ and $w=se^{i\varphi}\ne0$. The equation $z^n=w$ has exactly $n$
@@ -259,6 +286,29 @@ $z_1=2e^{i\pi}=-2$, and $z_2=2e^{5i\pi/3}=1-i\sqrt3$. Check:
 $(1+i\sqrt3)^2=1+2i\sqrt3-3=-2+2i\sqrt3$, and
 $(-2+2i\sqrt3)(1+i\sqrt3)=-2-2i\sqrt3+2i\sqrt3-6=-8$.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[-{Stealth}] (-2.8,0) -- (2.8,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-2.5) -- (0,2.6) node[above] {$\Im$};
+  \draw[gray] (0,0) circle (2);
+  \draw[bookaccent, thick] (60:2) -- (180:2) -- (300:2) -- cycle;
+  \foreach \k in {0,1,2}{
+    \pgfmathsetmacro{\a}{60+120*\k}
+    \fill[bookaccent] (\a:2) circle (1.6pt);
+    \node[font=\small] at (\a+14:2.4) {$z_{\k}$};}
+  \draw[bookexample] (0:0.5) arc (0:60:0.5);
+  \node[bookexample, font=\small] at (30:0.75) {$\frac\pi3$};
+  \node[font=\small, below right] at (2,0) {$2$};
+\end{tikzpicture}
+\caption{The cube roots of $-8$ (\cref{complex-plane:ex:cube-roots}): the
+three points $z_k=2e^{i(\pi+2k\pi)/3}$ on the circle of radius
+$8^{1/3}=2$, at the vertices of an equilateral triangle. The first has
+argument $\pi/3$, one third of the argument $\pi$ of $-8$, and the others
+follow by turns of $2\pi/3$.}
+\label{complex-plane:fig:cube-roots}
+\end{figure}
 
 \begin{mlthread}[Rotations as complex multiplication]
 Signal processing represents a sinusoid of amplitude $A$, frequency $\nu$
@@ -453,6 +503,34 @@ Finally, $\abs{\pi(P)}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}
 =\frac{1+x_3}{1-x_3}$, which tends to $\infty$ iff $x_3\to1$, iff $P\to N$
 on the sphere; and $\abs z>R$ iff $x_3>\frac{R^2-1}{R^2+1}$, a cap around $N$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \draw[-{Stealth}] (-1.6,0) -- (3.3,0) node[right] {$x_1$ (real axis)};
+  \draw[-{Stealth}] (0,-1.3) -- (0,1.5) node[above] {$x_3$};
+  \draw[gray, thick] (0,0) circle (1);
+  \fill (0,1) circle (1.2pt) node[above left] {$N$};
+  \foreach \z/\c in {2.5/bookaccent, 0.5/bookexample}{
+    \pgfmathsetmacro{\px}{2*\z/(\z*\z+1)}
+    \pgfmathsetmacro{\py}{(\z*\z-1)/(\z*\z+1)}
+    \draw[\c] (0,1) -- (\z,0);
+    \fill[\c] (\px,\py) circle (1.3pt);
+    \fill[\c] (\z,0) circle (1.3pt);}
+  \node[bookaccent, below, font=\small] at (2.5,0) {$z=2.5$};
+  \node[bookexample, below, font=\small] at (0.5,-0.05) {$z=0.5$};
+  \node[bookaccent, above right, font=\small] at (0.69,0.72)
+    {$\pi^{-1}(2.5)$};
+  \node[bookexample, right, font=\small] at (0.8,-0.6) {$\pi^{-1}(0.5)$};
+\end{tikzpicture}
+\caption{Stereographic projection (\cref{complex-plane:prop:stereographic}),
+in the plane $x_2=0$: the line through the north pole $N$ and a point $P$ of
+the sphere meets the plane $x_3=0$ at $\pi(P)$. The points of the sphere
+are computed from the formula for $\pi^{-1}$. Points outside the unit circle
+go to the upper hemisphere, points inside to the lower one, and
+$\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
+\label{complex-plane:fig:stereographic}
+\end{figure}
 
 The sphere $S$, seen as a model of $\Chat$, is the \emph{Riemann sphere}.
 The Euclidean distance of $\R^3$ between the corresponding points of $S$

@@ -432,6 +432,39 @@ $t^2$ and $t^2e^{2i\theta}$, at angle $2\theta$. At $z=1+i$, $f'(1+i)=2+2i
 $2\sqrt2\approx2.83$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=5.6cm, height=5.6cm, axis lines=left,
+  xmin=-0.1, xmax=2.2, ymin=-0.1, ymax=2.2, xtick={1,2}, ytick={1,2},
+  title={$z=x+iy$}, axis equal image]
+  \foreach \c in {0.5,1,1.5}{
+    \addplot[thick, bookaccent, domain=0:2, samples=2] ({\c},{x});
+    \addplot[thick, bookexample, domain=0:2, samples=2] ({x},{\c});}
+  \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(1,1)};
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1.2cm, width=7.2cm,
+  height=5.6cm, axis lines=left, xmin=-4.2, xmax=4.2, ymin=-0.2,
+  ymax=6.4, xtick={-4,-2,0,2,4}, ytick={0,2,4,6}, title={$w=z^2$},
+  axis equal image]
+  \foreach \c in {0.5,1,1.5}{
+    \addplot[thick, bookaccent, domain=0:2, samples=60]
+      ({\c*\c-x*x},{2*\c*x});
+    \addplot[thick, bookexample, domain=0:2, samples=60]
+      ({x*x-\c*\c},{2*\c*x});}
+  \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,2)};
+\end{axis}
+\end{tikzpicture}
+\caption{The map $z\mapsto z^2$ (\cref{differentiability:ex:square}) on
+the grid of vertical lines $x=c$ (blue) and horizontal lines $y=c$
+(orange), $c=\frac12,1,\frac32$, $0\le x,y\le2$. Their images are the
+parabolas $(c^2-t^2,2ct)$ and $(t^2-c^2,2ct)$, computed from the formula.
+They still cross at right angles, as \cref{differentiability:thm:conformal}
+predicts away from $0$; the point $1+i$ goes to $2i$. At the origin the
+right angle between the axes is doubled to a straight angle.}
+\label{differentiability:fig:square}
+\end{figure}
+
 \begin{proposition}[Jacobian determinant]
 \label{differentiability:prop:jacobian}
 If $f=u+iv$ is complex differentiable at $a$, the Jacobian determinant of
