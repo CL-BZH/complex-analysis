@@ -121,6 +121,32 @@ instance at $z=\frac12$ the first expansion gives $-2-1-\frac12-\frac14-\cdots=-
 and indeed $f(\frac12)=\frac1{\frac12\cdot(-\frac12)}=-4$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \foreach \k/\t in {0/{$0<\abs z<1$},1/{$\abs z>1$},2/{$0<\abs{z-1}<1$}}{
+    \begin{scope}[shift={(5.2*\k,0)}]
+      \ifnum\k=0 \fill[bookaccent!15] (0,0) circle (1); \fi
+      \ifnum\k=1 \fill[bookaccent!15] (-2.1,-2.1) rectangle (2.4,2.1);
+        \fill[white] (0,0) circle (1); \fi
+      \ifnum\k=2 \fill[bookaccent!15] (1,0) circle (1); \fi
+      \draw[gray] (0,0) circle (1);
+      \draw[-{Stealth}] (-2.1,0) -- (2.4,0);
+      \draw[-{Stealth}] (0,-2.1) -- (0,2.1);
+      \fill[bookpitfall] (0,0) circle (2.5pt);
+      \fill[bookpitfall] (1,0) circle (2.5pt);
+      \node[below right, font=\small] at (1,0) {$1$};
+      \node[font=\small] at (0.2,-2.5) {\t};
+    \end{scope}}
+\end{tikzpicture}
+\caption{The three annuli of \cref{laurent:ex:three} for
+$f(z)=\frac1{z(z-1)}$, whose singularities $0$ and $1$ are marked. On each
+shaded region $f$ has its own Laurent series; the annuli are bounded by
+circles through the singularities, centred at the chosen centre ($0$ for
+the first two, $1$ for the third).}
+\label{laurent:fig:three}
+\end{figure}
+
 \begin{mlthread}[Two-sided sequences and the $z$-transform]
 A filter in signal processing, or a linear layer acting along time in a
 sequence model, is described by its impulse response $(h_n)_{n\in\Z}$ and its

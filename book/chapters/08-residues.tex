@@ -164,6 +164,29 @@ $(z-i)^2R(z)=(z+i)^{-2}$, (iii) gives $\Res(R,i)=\frac d{dz}(z+i)^{-2}\big|_i
 =-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i}$. So the integral is $2\pi i\cdot\frac1{4i}=\frac\pi2$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[-{Stealth}] (-3,0) -- (3.2,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.4) -- (0,3) node[above] {$\Im$};
+  \draw[thick, bookaccent, -{Stealth}] (-2.4,0) -- (1.2,0);
+  \draw[thick, bookaccent] (1.2,0) -- (2.4,0);
+  \draw[thick, bookaccent, -{Stealth}] (2.4,0) arc (0:60:2.4);
+  \draw[thick, bookaccent] (60:2.4) arc (60:180:2.4);
+  \fill[bookpitfall] (0,1) circle (2pt) node[right, font=\small] {$i$};
+  \fill[bookpitfall] (0,-1) circle (2pt) node[right, font=\small] {$-i$};
+  \node[below, font=\small] at (2.4,0) {$r$};
+  \node[below, font=\small] at (-2.4,0) {$-r$};
+  \node[font=\small, above right] at (40:2.4) {$\sigma_r$};
+\end{tikzpicture}
+\caption{The contour for rational functions over $\R$, drawn for
+\cref{residues:ex:rational}: the segment $[-r,r]$ and the upper semicircle
+$\sigma_r$. It encloses the poles in the upper half-plane (here $i$, a
+double pole) once, and not those below; as $r\to\infty$ the integral over
+$\sigma_r$ tends to $0$, leaving $\int_\R R$.}
+\label{residues:fig:semicircle}
+\end{figure}
+
 \paragraph{Fourier-type integrals.} For $\int_\R R(x)e^{i\xi x}\dd x$ with $\xi>0$ and
 only $\deg q\ge\deg p+1$, the estimate on the semicircle needs the decay of
 $e^{i\xi z}$ in the upper half-plane.
@@ -259,6 +282,35 @@ For $a=\frac12$: $\int_0^\infty\frac{\dd x}{\sqrt x(1+x)}=\pi$, which agrees wit
 substitution $x=t^2$, giving $2\int_0^\infty\frac{\dd t}{1+t^2}=\pi$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \pgfmathsetmacro{\d}{8}\pgfmathsetmacro{\R}{2.3}\pgfmathsetmacro{\e}{0.45}
+  \draw[-{Stealth}] (-2.8,0) -- (3,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-2.7) -- (0,2.8) node[above] {$\Im$};
+  \draw[bookpitfall, very thick, dashed] (0,0) -- (2.75,0);
+  \draw[thick, bookaccent, -{Stealth}] (\d:\e) -- (\d:1.4);
+  \draw[thick, bookaccent] (\d:1.4) -- (\d:\R);
+  \draw[thick, bookaccent, -{Stealth}] (\d:\R) arc (\d:120:\R);
+  \draw[thick, bookaccent] (120:\R) arc (120:360-\d:\R);
+  \draw[thick, bookaccent, -{Stealth}] (-\d:\R) -- (-\d:1.4);
+  \draw[thick, bookaccent] (-\d:1.4) -- (-\d:\e);
+  \draw[thick, bookaccent] (-\d:\e) arc (360-\d:\d:\e);
+  \fill[bookpitfall] (-1,0) circle (2pt) node[below, font=\small] {$-1$};
+  \node[font=\small, above left] at (130:\R) {$\abs z=r$};
+  \node[font=\small] at (115:0.72) {$\eps$};
+  \node[bookpitfall, above, font=\small] at (2.65,0.02) {cut};
+\end{tikzpicture}
+\caption{The keyhole contour of \cref{residues:ex:keyhole}, drawn with a
+visible angle $\delta$: out along the ray of argument $\delta$, around the
+circle of radius $r$, back along the ray of argument $2\pi-\delta$, and
+clockwise around the circle of radius $\eps$. It stays off the cut
+$[0,\infty)$ of the branch of $z^{a-1}$ and winds once around the pole
+$-1$. On the two rays the branch differs by the factor $e^{2\pi i(a-1)}$,
+which is why the two contributions do not cancel.}
+\label{residues:fig:keyhole}
+\end{figure}
+
 % =====================================================================
 \section{Summation of series}
 \label{residues:sec:series}
@@ -301,6 +353,29 @@ $\Res(f,0)=-\frac{\pi^2}3$. By the residue theorem on $Q_N$,
 and by \cref{residues:lem:cot-square} the left side is at most
 $\frac1{2\pi}\cdot\frac{\pi B}{(N+\frac12)^2}\cdot8(N+\frac12)\to0$. So $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[-{Stealth}] (-4.2,0) -- (4.4,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-4.2) -- (0,4.4) node[above] {$\Im$};
+  \foreach \n in {-3,...,3}{\fill[bookpitfall] (\n,0) circle (2.5pt);}
+  \draw[thick, bookaccent] (-1.5,-1.5) rectangle (1.5,1.5);
+  \draw[thick, bookaccent] (-2.5,-2.5) rectangle (2.5,2.5);
+  \draw[thick, bookaccent] (-3.5,-3.5) rectangle (3.5,3.5);
+  \node[font=\small, bookaccent, above right] at (1.5,1.5) {$Q_1$};
+  \node[font=\small, bookaccent, above right] at (2.5,2.5) {$Q_2$};
+  \node[font=\small, bookaccent, above right] at (3.5,3.5) {$Q_3$};
+  \foreach \n in {1,2,3}{\node[below, font=\scriptsize] at (\n,-0.05) {$\n$};}
+\end{tikzpicture}
+\caption{The squares $Q_N$ of \cref{residues:lem:cot-square}, with
+vertices $(N+\frac12)(\pm1\pm i)$, and the poles of $\pi\cot\pi z$ at the
+integers (\cref{residues:ex:basel}). The sides pass halfway between
+consecutive integers, where $\abs{\cot\pi z}$ stays bounded by
+$B\approx1.09$, while the length of $Q_N$ grows only like $N$; against the
+factor $1/z^2$ the integrals tend to $0$.}
+\label{residues:fig:squares}
+\end{figure}
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} The residue theorem and its applications to real

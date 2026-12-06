@@ -152,6 +152,41 @@ unbounded. By \cref{cauchy-formula:cor:radius}, the Taylor series at $c=1$ has
 radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$ by the same argument.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7cm, height=5.4cm, axis lines=left,
+  xmin=-1.45, xmax=1.45, ymin=-0.6, ymax=1.6, xtick={-1,0,1},
+  ytick={0,0.5,1}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, samples=200, domain=-1.4:1.4,
+  title={on the real line}]
+  \addplot[very thick, bookaccent] {1/(1+x^2)};
+  \addplot[thick, bookexample] {(1-(-x^2)^5)/(1+x^2)};
+  \addplot[thick, bookpitfall, dashed] {(1-(-x^2)^6)/(1+x^2)};
+\end{axis}
+\begin{scope}[shift={(8.6,2)}, scale=1.05]
+  \fill[bookaccent!12] (0,0) circle (1);
+  \draw[bookaccent, thick] (0,0) circle (1);
+  \draw[bookexample, thick, dashed] (1,0) circle (1.41421);
+  \draw[-{Stealth}] (-1.5,0) -- (2.7,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.7) -- (0,1.8) node[above] {$\Im$};
+  \foreach \y in {1,-1}{\fill[bookpitfall] (0,\y) circle (2pt);}
+  \node[bookpitfall, left, font=\small] at (0,1.12) {$i$};
+  \node[bookpitfall, left, font=\small] at (0,-1.12) {$-i$};
+  \fill (1,0) circle (1pt) node[below, font=\small] {$1$};
+  \node[font=\small] at (1.4,2.0) {in $\C$};
+\end{scope}
+\end{tikzpicture}
+\caption{\Cref{cauchy-formula:ex:radius}. Left: $\frac1{1+x^2}$ (blue)
+and the partial sums $\sum_{n\le N}(-1)^nx^{2n}=\frac{1-(-x^2)^{N+1}}
+{1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed), computed from this closed
+form: they agree with the function for $\abs x<1$ and fly apart beyond.
+Right: the disc of convergence at $0$ (shaded) is limited by the poles
+$\pm i$; the series at $1$ converges on the dashed disc of radius
+$\sqrt2$.}
+\label{cauchy-formula:fig:radius}
+\end{figure}
+
 % =====================================================================
 \section{Cauchy's estimates and Liouville's theorem}
 \label{cauchy-formula:sec:liouville}
