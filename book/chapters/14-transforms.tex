@@ -39,17 +39,23 @@ For $f$ integrable on $\R$ we write
 \[
   \hat f(\xi)=\int_{-\infty}^\infty f(x)e^{-ix\xi}\dd x\qquad(\xi\in\R),
 \]
-the convention of
-\cref{cauchy-theorem:ex:gaussian,residues:ex:cauchy}. For $a>0$
+the convention of \cref{cauchy-theorem:ex:gaussian}
+(\cref{residues:ex:cauchy} computes an integral with $e^{+ix\xi}$, that is,
+an inverse transform). For $a>0$
 let $S_a=\{z:\abs{\Im z}<a\}$, and let
-$\mathcal F_a$ be the class of functions $f$
+$\mathcal F_a$ (for ``Fourier'', at width $a$) be the class of functions $f$
 holomorphic on $S_a$ for which there is $A>0$ with
 \[
   \abs{f(x+iy)}\le\frac A{1+x^2}\qquad(x+iy\in S_a).
 \]
-Examples are $e^{-x^2}$ (in every $\mathcal F_a$),
-$\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$) and
-$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$).
+Examples are $e^{-x^2}$ (in every $\mathcal F_a$, since
+$\abs{e^{-z^2}}=e^{y^2-x^2}\le e^{a^2}e^{-x^2}$),
+$\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$, since
+$\abs{z\mp i}^2=x^2+(y\mp1)^2\ge(1-a)^2(1+x^2)$, so
+$\abs{1+z^2}\ge(1-a)^2(1+x^2)$) and
+$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$, since
+$\abs{\cosh\pi z}^2=\sinh^2\pi x+\cos^2\pi y\ge\sinh^2\pi x+\cos^2\pi a$,
+which is positive and grows exponentially in $\abs x$).
 For $\abs y<a$ let $L_y$ be the horizontal line
 $\Im z=y$, traversed from left to right.
 
@@ -72,6 +78,34 @@ $\int_\R g=\int_{L_{-b}}g$, both converging absolutely. On $L_{-b}$,
 $\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so $\abs{\hat f(\xi)}\le
 e^{-b\xi}\int\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}$. For $\xi\le0$
 shift upwards.
+\end{proof}
+
+\begin{lemma}[Winding numbers of rectangles]
+\label{transforms:lem:rectangle}
+Let $Q$ be a closed rectangle with sides parallel to the axes, and $\partial Q$
+its boundary traversed anticlockwise. Then $\wind{\partial Q}c=1$ for $c$ in
+the interior of $Q$, and $0$ for $c\notin Q$.
+\end{lemma}
+
+\begin{proof}
+If $c\notin Q$, then $Q$ lies in one of the open half-planes $\{\Re z<\Re
+c\}$, $\{\Re z>\Re c\}$, $\{\Im z<\Im c\}$, $\{\Im z>\Im c\}$, which is
+convex and on which $\frac1{z-c}$ is holomorphic; so
+$\int_{\partial Q}\frac{\dd z}{z-c}=0$ (\cref{cauchy-theorem:thm:star}). Let
+$c$ be interior and $0<\rho<\dist(c,\partial Q)$. The horizontal line through
+$c$ cuts the region between $\partial Q$ and $C(c;\rho)$ into an upper and a
+lower part. Let $\gamma_+$ be the closed contour that runs along the part of
+$\partial Q$ above the line, then along the line to $C(c;\rho)$, clockwise
+along the upper half of the circle, and along the line back to $\partial Q$;
+define $\gamma_-$ likewise below. The integrals along the two pieces of the
+line cancel in $\gamma_++\gamma_-$, so
+$\int_{\gamma_+}\frac{\dd z}{z-c}+\int_{\gamma_-}\frac{\dd z}{z-c}
+=\int_{\partial Q}\frac{\dd z}{z-c}-\int_{C(c;\rho)}\frac{\dd z}{z-c}$.
+Now $\gamma_+$ avoids the ray $\{c-it:t\ge0\}$, and $\C$ minus that ray is
+star-shaped with respect to $c+i$; so $\int_{\gamma_+}\frac{\dd z}{z-c}=0$, and
+likewise for $\gamma_-$. Hence $\wind{\partial Q}c=\wind{C(c;\rho)}c=1$
+(\cref{contour-integrals:thm:winding-integral} and
+\cref{contour-integrals:ex:winding-circle}).
 \end{proof}
 
 \begin{theorem}[Fourier inversion]
@@ -103,7 +137,9 @@ $\pm N\pm ib$, traversed anticlockwise, because the vertical sides contribute at
 most $2b\cdot\frac A{1+N^2}\cdot\frac1{N-\abs x}\to0$.
 By Cauchy's formula in its homology form
 (\cref{cauchy-formula:thm:homology}), applied in $S_a$ to the boundary of the
-rectangle, which winds once around $x$, that integral is $2\pi if(x)$. So
+rectangle, that integral is $2\pi if(x)$: the boundary winds once around $x$
+and not around the points outside $S_a$, which lie outside the rectangle
+(\cref{transforms:lem:rectangle}). So
 $\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=2\pi f(x)$.
 \end{proof}
 
@@ -119,7 +155,11 @@ exponentially). Fix $0<b<a$. The function
 $\frac{f(z)}{e^{2\pi iz}-1}$ has simple poles at the
 integers with residues $\frac{f(n)}{2\pi i}$.
 Integrate it around the rectangle with
-vertices $\pm(N+\frac12)\pm ib$. On the vertical
+vertices $\pm(N+\frac12)\pm ib$, which winds once around $-N,\dots,N$, not
+around the other integers, and not around the points outside $S_a$
+(\cref{transforms:lem:rectangle}); by the residue theorem
+(\cref{residues:thm:residue}) the integral is $\sum_{\abs n\le N}f(n)$.
+On the vertical
 sides, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
 $\abs{e^{2\pi iz}-1}\ge1$, and those integrals tend to $0$. Hence
 \[
@@ -155,9 +195,14 @@ $f$ is entire by \cref{entire:lem:integral}, and
 $\abs{e^{i(x+iy)\xi}}=e^{-y\xi}\le e^{M\abs y}$ for $\abs\xi\le M$.
 \end{proof}
 
-So a function whose Fourier transform vanishes outside $[-M,M]$ (a
-\emph{band-limited} signal) is the restriction to $\R$ of an entire function of
-exponential type $M$; in particular it cannot vanish on an interval without
+An entire function $F$ has \emph{exponential type} $M$ if $\abs{F(z)}\le
+Ce^{M\abs z}$ for some $C$. So a continuous integrable $f$ whose Fourier
+transform is continuous and vanishes outside $[-M,M]$ (a \emph{band-limited}
+signal), and which is recovered from $\hat f$ by the inversion formula (true
+under these hypotheses, see Stein \& Shakarchi, Chapter~5; we proved it only
+for $\mathcal F_a$), is the restriction to $\R$ of an entire function of
+exponential type $M$, since $e^{M\abs y}\le e^{M\abs z}$;
+in particular it cannot vanish on an interval without
 vanishing identically. The converse, the full Paley--Wiener theorem, says
 that an entire function of exponential type $M$ that is integrable on $\R$ (in
 a suitable sense) has Fourier transform supported in $[-M,M]$; see Stein \&
@@ -167,6 +212,10 @@ Shakarchi, Chapter~4.
 \section{The Laplace transform}
 \label{transforms:sec:laplace}
 % =====================================================================
+
+If $f\colon[0,\infty)\to\C$ is continuous and $\abs{f(t)}\le Me^{ct}$, then for
+$\Re s>c$ the integral $\int_0^\infty f(t)e^{-st}\dd t$ converges absolutely,
+since $\abs{f(t)e^{-st}}\le Me^{-(\Re s-c)t}$.
 
 \begin{definition}[Laplace transform]
 \label{transforms:def:laplace}
@@ -201,25 +250,38 @@ $tf(t)$ is of
 exponential order $c'$ for every $c'>c$); the bound is
 $\int_0^\infty Me^{-(\Re s-c)t}\dd t$. (ii) Integrate by parts on $[0,R]$:
 $\int_0^Rf'e^{-st}=f(R)e^{-sR}-f(0)+s\int_0^Rfe^{-st}$,
-and $f(R)e^{-sR}\to0$. (iii) $\abs{f*g(t)}\le
-M^2te^{ct}$, with $M$ the larger of the constants
+and $f(R)e^{-sR}\to0$. (iii) $f*g$ is
+continuous: for $t,t'\le T$, $f*g(t')-f*g(t)$ is
+bounded by $\int_t^{t'}\abs{f(u)g(t'-u)}\dd u$ plus
+$\int_0^t\abs{f(u)}\abs{g(t'-u)-g(t-u)}\dd u$, which tend to $0$ as $t'\to t$
+by uniform continuity of $g$ on $[0,T]$. And $\abs{f*g(t)}\le
+M^2te^{ct}\le\frac{M^2}{e(c'-c)}e^{c't}$ for $c'>c$ (as
+$te^{-(c'-c)t}\le\frac1{e(c'-c)}$), with $M$ the larger of the constants
 for $f$ and $g$. By Fubini (the absolute integrand
 $\abs{f(u)}\abs{g(t-u)}e^{-\Re s\,t}$ on $\{0\le u\le t\}$ has finite integral),
 $\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty
 f(u)e^{-su}\int_u^\infty g(t-u)e^{-s(t-u)}\dd t\dd u=FG$.
-(iv) is immediate.
+(iv) $\int_0^\infty e^{at}f(t)e^{-st}\dd t=\int_0^\infty f(t)e^{-(s-a)t}\dd t
+=F(s-a)$, for $\Re(s-a)>c$.
 \end{proof}
 
 \begin{example}[Basic transforms]
 \label{transforms:ex:basic}
-$\Lap(1)=\frac1s$, $\Lap(t^n)=\frac{n!}{s^{n+1}}$, $\Lap(e^{at})=\frac1{s-a}$,
-$\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$,
-$\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$,
-$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$; more generally
-$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for
-$\alpha>-1$ (for $\alpha<0$ the integral still converges at $0$;
-$s>0$ real, then by the identity theorem), substituting $st$
-(\cref{transforms:exr:laplace}).
+For $a\in\C$ and $\Re s>\Re a$, $\Lap(e^{at})(s)=\int_0^\infty
+e^{-(s-a)t}\dd t=\frac1{s-a}$. With $f_m(t)=\frac{t^{m-1}}{(m-1)!}e^{at}$,
+\[
+  \Lap(f_m)=\frac1{(s-a)^m}\qquad(\Re s>\Re a,\ m\ge1),
+\]
+by induction on $m$: $tf_m=mf_{m+1}$, so by (i)
+$\Lap(f_{m+1})=-\frac1m\frac{\dd}{\dd s}(s-a)^{-m}=(s-a)^{-m-1}$. With $a=0$,
+$\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$; with $a=\pm i\omega$
+($\omega$ real) and linearity, $\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$ and
+$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$ for $\Re s>0$. More
+generally, for $\alpha>-1$ and $\Re s>0$,
+$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ (principal power):
+substitute $u=st$ for real $s>0$, then use the identity theorem
+(\cref{transforms:exr:laplace}). For $-1<\alpha<0$, $t^\alpha$ is not
+continuous at $0$, but the integral still converges there.
 \end{example}
 
 \begin{theorem}[Inversion of rational transforms]
@@ -258,7 +320,9 @@ For the Bromwich integral, close the segment
 $[\sigma-iR,\sigma+iR]$ by the half-circle
 $\alpha_R$ of centre $\sigma$ and radius $R$ in
 $\{\Re s\le\sigma\}$, traversed anticlockwise. For
-large $R$ this closed contour winds once around every pole, so the integral
+large $R$ this closed contour winds once around every pole (as for the
+upper half-disc in \cref{residues:sec:integrals}, turned by a quarter
+turn), so by the residue theorem the integral
 over it is $2\pi if(t)$. With $s=\sigma+iw$,
 $\alpha_R$ becomes the upper half-circle
 $\abs w=R$, $\Im w\ge0$, and
@@ -269,7 +333,8 @@ $\max_{\abs w=R}\abs{F(\sigma+iw)}\to0$).
 \end{proof}
 
 In general, the Laplace transform is injective on continuous functions of
-exponential order (Lerch's theorem, which we do not prove), and the Bromwich
+exponential order (Lerch's theorem, which we do not prove; see Widder,
+\emph{The Laplace Transform}, Chapter~II), and the Bromwich
 integral inverts it under suitable conditions on $f$ (Eiderman, Theorem~9.6).
 
 \begin{example}[A differential equation]
@@ -296,9 +361,9 @@ $y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
   \legend{{$y$},{$2e^{-t}$},{$-e^{-2t}$}}
 \end{axis}
 \begin{scope}[shift={(9.2,2.1)}, scale=0.8]
+  \fill[bookaccent!12] (-2.8,-1.5) rectangle (0,1.5);
   \draw[-{Stealth}] (-2.8,0) -- (1.2,0) node[right] {$\Re s$};
   \draw[-{Stealth}] (0,-1.6) -- (0,1.7) node[above] {$\Im s$};
-  \fill[bookaccent!12] (-2.8,-1.5) rectangle (0,1.5);
   \draw[thick] (-1,0) node {$\times$} node[below=2pt, font=\small] {$-1$};
   \draw[thick] (-2,0) node {$\times$} node[below=2pt, font=\small] {$-2$};
 \end{scope}
@@ -311,10 +376,14 @@ so both modes decay.}
 \label{transforms:fig:ode}
 \end{figure}
 
-The poles of $Y$ are the roots of the characteristic polynomial, and the
-solution decays iff they all lie in the left half-plane $\{\Re s<0\}$: the
-continuous-time analogue of the stability condition of
-\cref{argument-principle:exr:ar}.
+The poles of $Y$ are among the roots of the characteristic polynomial (a root
+may cancel against the numerator), and by
+\cref{transforms:thm:bromwich} the solution is a sum of terms
+$t^je^{s_kt}$ over the poles $s_k$. So every solution decays if all the
+roots lie in the left half-plane $\{\Re s<0\}$; and only then, since for a
+root $s_k$ the function $e^{s_kt}$ is itself a solution, which does not decay
+if $\Re s_k\ge0$. This is the continuous-time analogue of the stability
+condition of \cref{argument-principle:exr:ar}.
 
 % =====================================================================
 \section{The \texorpdfstring{$z$}{z}-transform}
@@ -324,10 +393,12 @@ continuous-time analogue of the stability condition of
 \begin{definition}[$z$-transform]
 \label{transforms:def:z}
 Let $(x_n)_{n\ge0}$ be a sequence with $\abs{x_n}\le MR^n$. Its $z$-transform is
-$X(z)=\sum_{n\ge0}x_nz^{-n}$, holomorphic on $\{\abs z>R\}$.
+$X(z)=\sum_{n\ge0}x_nz^{-n}$ for $\abs z>R$.
 \end{definition}
 
-This is a Laurent series on $A(0;R,\infty)$,
+The series converges absolutely for $\abs z>R$, by comparison with
+$\sum M(R/\abs z)^n$, and $X$ is holomorphic there: it is a power series in
+$1/z$ of radius at least $1/R$. This is a Laurent series on $A(0;R,\infty)$,
 with a removable singularity at $\infty$
 and value $x_0$ there. By \cref{laurent:thm:laurent}, for every $\rho>R$,
 \[
@@ -356,7 +427,8 @@ half-plane going to the unit disc.
 
 \begin{example}[Fibonacci numbers]
 \label{transforms:ex:fibonacci}
-Let $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$. The shift rule gives
+Let $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$. By induction $0\le x_n\le2^n$,
+so $X$ is defined on $\abs z>2$. The shift rule gives
 $z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let
 $\phi,\psi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
 For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\psi)}$

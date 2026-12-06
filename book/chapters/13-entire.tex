@@ -79,8 +79,8 @@ to the others.
 
 \begin{theorem}[Products of holomorphic functions]
 \label{entire:thm:holomorphic-product}
-Let $U$ be open, $f_n=1+a_n\in\Hol(U)$, and
-suppose $\sum_n\sup_K\abs{a_n}<\infty$ for every
+Let $U$ be open, $f_n=1+a_n\in\Hol(U)$, none identically zero on a
+component of $U$, and suppose $\sum_n\sup_K\abs{a_n}<\infty$ for every
 compact $K\subseteq U$. Then $F=\prod f_n$
 converges uniformly on compact sets, $F\in\Hol(U)$,
 the order of each zero of $F$ is the sum of its orders as a zero of the $f_n$
@@ -112,8 +112,8 @@ uniformly on compact sets where $F\ne0$
 \label{entire:sec:weierstrass}
 % =====================================================================
 
-The product $\prod(1-z/a_n)$ converges absolutely
-only if $\sum1/\abs{a_n}<\infty$. Weierstrass's idea
+\Cref{entire:prop:product} applies to the product $\prod(1-z/a_n)$ only
+when $\sum1/\abs{a_n}<\infty$. Weierstrass's idea
 is to multiply each factor by an exponential that makes it closer to $1$
 without adding zeros.
 
@@ -147,7 +147,8 @@ z^k\le\abs z^{p+1}\sum\abs{b_k}=\abs z^{p+1}$.
 \begin{theorem}[Weierstrass factorisation]
 \label{entire:thm:weierstrass}
 Let $(a_n)$ be a sequence of non-zero complex numbers (repetitions allowed)
-with $\abs{a_n}\to\infty$. Then $\prod_nE_{n-1}(z/a_n)$
+with $\abs{a_n}\to\infty$, or a finite list (then
+the product is finite). Then $\prod_nE_{n-1}(z/a_n)$
 converges uniformly on compact sets to
 an entire function whose zeros are exactly the $a_n$, each with order equal to
 the number of times it occurs. Every entire
@@ -161,11 +162,14 @@ with multiplicity, and $g$ is entire.
 
 \begin{proof}
 Fix $R>0$. For the $n$ with $\abs{a_n}\ge2R$
-(all but finitely many) and $\abs z\le R$,
+(all but finitely many) and $\abs z\le R$, $\abs{z/a_n}\le\frac12$, so
 \cref{entire:lem:elementary} gives $\abs{1-E_{n-1}(z/a_n)}\le2^{-n}$. So
 \cref{entire:thm:holomorphic-product} applies on $\ball0R$ (the finitely many
 other factors do not affect convergence), and the zeros are as stated. For $f$,
-let $P$ be the product built from its non-zero zeros; then $f/(z^mP)$ is entire
+the non-zero zeros can be listed with multiplicity so that $\abs{a_n}\to\infty$:
+each disc $\ball0R$ contains finitely many of them, since they are isolated
+and have no limit point in $\C$ (\cref{cauchy-formula:thm:identity}). Let
+$P$ be the product built from them; then $f/(z^mP)$ is entire
 without zeros (the singularities are removable and the quotient does not
 vanish there), so it has a holomorphic logarithm $g$ on the simply connected
 $\C$ (\cref{cauchy-formula:cor:log-simply-connected}).
@@ -179,7 +183,7 @@ works, and pairing $n$ with $-n$ even cancels the exponentials.
 \begin{theorem}[Mittag-Leffler]
 \label{entire:thm:mittag-leffler}
 Let $(b_n)$ be distinct complex numbers with
-$\abs{b_n}\to\infty$, and $Q_n$ polynomials
+$\abs{b_n}\to\infty$, and $Q_n$ non-zero polynomials
 without constant term. There is a function meromorphic on $\C$ whose poles are
 the $b_n$, with principal part $Q_n\bigl(\frac1{z-b_n}\bigr)$ at $b_n$.
 \end{theorem}
@@ -191,12 +195,16 @@ holomorphic on $\ball0{\abs{b_n}}$, so its Taylor
 series at $0$ converges uniformly on
 $\cball0{\abs{b_n}/2}$; choose a Taylor polynomial
 $T_n$ with $\abs{h_n-T_n}\le2^{-n}$ there.
-For fixed $R$, all but finitely many $n$
-have $\abs{b_n}/2\ge R$, so $\sum_n(h_n-T_n)$
-converges uniformly on $\ball0R$ after
-removing finitely many terms, and the sum of those terms is holomorphic
-there. So $f=\sum_n(h_n-T_n)$ is holomorphic off the $b_n$, and $f-h_n$ is
-holomorphic near $b_n$.
+Fix $R$ and split $f=\sum_n(h_n-T_n)$ into the finitely many terms with
+$\abs{b_n}<2R$ and the others. The others satisfy
+$\abs{h_n-T_n}\le2^{-n}$ on $\ball0R\subseteq\cball0{\abs{b_n}/2}$, so their
+sum converges uniformly there to a holomorphic function
+(\cref{cauchy-formula:thm:weierstrass}). The finitely many remaining terms
+are holomorphic on $\ball0R$ except at their own $b_n$, where $h_n$ has
+principal part $Q_n\bigl(\frac1{z-b_n}\bigr)$, a pole since $Q_n\ne0$
+(the $b_k$ being distinct, the other terms are holomorphic there). So, on
+every disc, $f$ is meromorphic with the required poles and principal
+parts.
 \end{proof}
 
 \begin{theorem}[Cotangent and sine]
@@ -225,8 +233,9 @@ $\frac1w\cdot\pi\cot\pi w\cdot\frac1{w-z}$ is $-\frac1{z^2}$.
 \emph{Step 2: the cotangent series.}
 On the square $Q_N$ of
 \cref{residues:lem:cot-square} ($N>\abs z$),
-$\abs f\le\frac{\pi B}{(N+\frac12)(N+\frac12-\abs z)}$, so
-$\int_{Q_N}f\to0$. The residue theorem gives
+$\abs f\le\frac{\pi B}{(N+\frac12)(N+\frac12-\abs z)}$, and $Q_N$ has length
+$8(N+\frac12)$, so $\abs{\int_{Q_N}f}\le\frac{8\pi B}{N+\frac12-\abs z}\to0$.
+The residue theorem gives
 \[
   \frac{\pi\cot\pi z}z-\frac1{z^2}+\sum_{0<\abs
   n\le N}\frac1{n(n-z)}\longrightarrow0.
@@ -256,7 +265,10 @@ $\frac2\pi=\prod_{n\ge1}\bigl(1-\frac1{4n^2}\bigr)$,
 and comparing the coefficients of $z^3$ in the
 product and in $\sin\pi z=\pi z-\frac{\pi^3z^3}6+\cdots$
 gives $\sum\frac1{n^2}=\frac{\pi^2}6$ again, Euler's
-original argument.
+original argument. (The partial products converge uniformly near $0$, so
+their Taylor coefficients converge to those of the limit, by
+\cref{cauchy-formula:thm:weierstrass}; the coefficient of $z^3$ in
+$\pi z\prod_{n\le N}(1-\frac{z^2}{n^2})$ is $-\pi\sum_{n\le N}\frac1{n^2}$.)
 
 % =====================================================================
 \section{The Gamma function}
@@ -288,13 +300,16 @@ exchange the integrals by Fubini, and apply
 the same formula to each $\phi(t,\cdot)$.
 \end{proof}
 
+For $\Re z>0$ the integral $\int_0^\infty t^{z-1}e^{-t}\dd t$, where
+$t^{z-1}=e^{(z-1)\ln t}$, converges absolutely, since
+$\abs{t^{z-1}}=t^{\Re z-1}$.
+
 \begin{definition}[Gamma function]
 \label{entire:def:gamma}
-For $\Re z>0$, $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t$,
-where $t^{z-1}=e^{(z-1)\ln t}$.
+For $\Re z>0$, $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t$.
 \end{definition}
 
-The integral converges absolutely: $\abs{t^{z-1}}=t^{\Re z-1}$. On a strip
+On a strip
 $\sigma\le\Re z\le M$ with $\sigma>0$, the integrand
 is dominated by $t^{\sigma-1}e^{-t}$ on $(0,1]$ and
 $t^{M-1}e^{-t}$ on $[1,\infty)$, so the holomorphic
@@ -343,7 +358,12 @@ The series converges uniformly on compact
 sets avoiding $0,-1,-2,\dots$ (its terms
 are bounded by $\frac1{n!\,\delta}$ where $\delta$
 is the distance to these points), so the right
-side is meromorphic on $\C$ with the stated poles and residues. By the
+side is holomorphic there. Near $-n$, isolate the term
+$\frac{(-1)^n}{n!}\cdot\frac1{z+n}$: the remaining series converges
+uniformly on a disc around $-n$ avoiding the other points, so it is
+holomorphic there, and the right side has a simple pole at $-n$ with residue
+$\frac{(-1)^n}{n!}$. So the right side is meromorphic on $\C$ with the
+stated poles and residues. By the
 identity theorem it is the unique extension, and the functional equation,
 true for $\Re z>0$, persists.
 
@@ -404,8 +424,9 @@ For $\Re z>0$, the substitution $t=nu$ and $n$ integrations by parts give
   \int_0^n\Bigl(1-\frac tn\Bigr)^nt^{z-1}\dd
   t=n^z\int_0^1(1-u)^nu^{z-1}\dd u=\frac{n^z\,n!}{z(z+1)\cdots(z+n)}.
 \]
-As $n\to\infty$, $(1-\frac tn)^n\mathbf 1_{[0,n]}(t)$
-increases to $e^{-t}$, so by dominated convergence
+As $n\to\infty$, $(1-\frac tn)^n\mathbf 1_{[0,n]}(t)\to e^{-t}$, and
+$0\le(1-\frac tn)^n\le e^{-t}$ on $[0,n]$ since $1-x\le e^{-x}$; so by
+dominated convergence
 (dominating function $t^{\Re z-1}e^{-t}$) the
 left side tends to $\Gamma(z)$. This is the
 first formula for $\Re z>0$. Next, with $H_n=1+\dots+\frac1n$,
@@ -445,7 +466,9 @@ digamma expressions. Numerical libraries compute $\psi$ from the recurrence
 $\psi(z+1)=\psi(z)+\frac1z$ (\cref{entire:exr:digamma}),
 which shifts the argument to a
 region where the asymptotic series
-$\psi(z)\approx\ln z-\frac1{2z}-\sum\frac{B_{2k}}{2kz^{2k}}$ is accurate;
+$\psi(z)\approx\ln z-\frac1{2z}-\sum\frac{B_{2k}}{2kz^{2k}}$ is accurate
+(not proved here; see the NIST \emph{Digital Library of Mathematical
+Functions}, 5.11.2);
 the Bernoulli numbers there are those of \cref{laurent:exr:bernoulli}.
 \end{mlthread}
 
@@ -454,11 +477,30 @@ the Bernoulli numbers there are those of \cref{laurent:exr:bernoulli}.
 \label{entire:sec:zeta}
 % =====================================================================
 
-Let $\frac t{e^t-1}=\sum_{k\ge0}\frac{B_k}{k!}t^k$
-for $\abs t<2\pi$ (\cref{laurent:exr:bernoulli}:
-$B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, and
-$B_k=0$ for odd $k\ge3$). The series converges
-absolutely at $t=1$, so $\sum_k\frac{\abs{B_k}}{k!}<\infty$.
+\begin{lemma}[Bernoulli numbers]
+\label{entire:lem:bernoulli}
+The function $\frac t{e^t-1}$, with value $1$ at $0$, is holomorphic on
+$\ball0{2\pi}$. Its Taylor series $\sum_{k\ge0}\frac{B_k}{k!}t^k$ converges
+absolutely there; $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, and $B_k=0$ for odd
+$k\ge3$. In particular $\sum_k\frac{\abs{B_k}}{k!}<\infty$.
+\end{lemma}
+
+\begin{proof}
+The zeros of $e^t-1$ are the points of $2\pi i\Z$
+(\cref{power-series:thm:periodic}); the one at $0$ is simple, so
+$\frac t{e^t-1}$ has a removable singularity there, with value
+$\lim\frac t{e^t-1}=1$, and is holomorphic on $\ball0{2\pi}$. Its Taylor
+series converges absolutely on that disc (\cref{cauchy-formula:thm:taylor,%
+power-series:thm:radius}); take $t=1$ for the last claim. Next,
+$\frac t{e^t-1}+\frac t2=\frac t2\cdot\frac{e^t+1}{e^t-1}$ is even (replacing
+$t$ by $-t$ and multiplying numerator and denominator by $e^t$), so
+$B_1+\frac12=0$ and $B_k=0$ for odd $k\ge3$. Finally, from
+$\frac{e^t-1}t=1+\frac t2+\frac{t^2}6+\cdots$, the product
+$\bigl(1+\frac t2+\frac{t^2}6+\cdots\bigr)\bigl(1-\frac t2+\frac{B_2}2t^2
++\cdots\bigr)=1$ gives $\frac{B_2}2-\frac14+\frac16=0$, $B_2=\frac16$.
+\end{proof}
+
+These are the numbers of \cref{laurent:exr:bernoulli}.
 
 \begin{theorem}[Meromorphic continuation of $\zeta$]
 \label{entire:thm:zeta}
@@ -497,7 +539,10 @@ $t^{\sigma-2}\sum_k\frac{\abs{B_k}}{k!}$, integrable on $(0,1]$):
 \]
 As for $\Gamma$, the right side $H(s)$ is
 meromorphic on $\C$, with at most simple
-poles at $s=1-k$, of residue $\frac{B_k}{k!}$. So
+poles at $s=1-k$, of residue $\frac{B_k}{k!}$: the series converges uniformly
+on compact sets avoiding these points (its terms are bounded by
+$\frac{\abs{B_k}}{k!\,\delta}$, with $\delta$ the distance to them), and
+near $1-k$ the term $\frac{B_k}{k!}\cdot\frac1{s+k-1}$ isolates the pole. So
 $\zeta=H\cdot\frac1\Gamma$ extends meromorphically to
 $\C$. At $s=1-k$ with $k\ge1$, $\frac1\Gamma$
 has a simple zero, which cancels the possible
@@ -554,8 +599,9 @@ and functional equation).
         functions converging this way are holomorphic, with logarithmic
         derivative $\sum f_n'/f_n$.
   \item Weierstrass: any zeros without finite accumulation point are the zeros
-        of an entire function $\prod E_p(z/a_n)$; every entire $f$ is
-        $z^me^g\prod E_{n-1}(z/a_n)$. Mittag-Leffler: any principal parts are
+        of an entire function $z^m\prod E_{n-1}(z/a_n)$; every entire
+        $f\not\equiv0$ is $z^me^g\prod E_{n-1}(z/a_n)$.
+        Mittag-Leffler: any principal parts are
         those of a meromorphic function.
   \item $\pi\cot\pi z=\frac1z+\sum\frac{2z}{z^2-n^2}$
   and $\sin\pi z=\pi z\prod(1-\frac{z^2}{n^2})$.

@@ -44,8 +44,10 @@ If $\hat f$ vanishes outside $[-M,M]$, the
 same formula defines an entire function
 of exponential type $M$ (Theorem~\ref*{book-transforms:thm:paley-wiener}): only
 restrictions to $\R$ of entire functions can have compactly supported Fourier
-transforms. For example, $\frac{\sin Mx}{\pi x}$
-has transform $\mathbf 1_{[-M,M]}$.
+transforms. For example, the inversion formula with $\mathbf 1_{[-M,M]}$
+in place of $\hat f$ gives $\frac{\sin Mx}{\pi x}$, an entire function of
+exponential type $M$ (which is not integrable on $\R$, so its own transform
+exists only as an improper integral).
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:theta}
@@ -118,7 +120,9 @@ with double poles at $\pm i$. At $i$,
 $\Res\bigl(Y(s)e^{st},i\bigr)=\frac
 d{ds}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}=\frac{te^{it}}{(2i)^2}-\frac{2e^{it}}{(2i)^3}=-\frac{te^{it}}4+\frac{e^{it}}{4i}$, and
 at $-i$ the conjugate (as $Y$ is real on $\R$). Adding,
-$y(t)=-\frac t2\cos t+\frac12\sin t=\frac12(\sin t-t\cos t)$.
+$y(t)=-\frac t2\cos t+\frac12\sin t=\frac12(\sin t-t\cos t)$. Check:
+$y(0)=0$, $y'=\frac12t\sin t$ vanishes at $0$, and
+$y''+y=\frac12(\sin t+t\cos t)+\frac12(\sin t-t\cos t)=\sin t$.
 The double poles produce the factor $t$:
 the forcing frequency equals the natural frequency, and the amplitude grows
 linearly (resonance). In general a pole of order $m$ at $s_k$ contributes
@@ -126,6 +130,8 @@ $t^{m-1}e^{s_kt}$.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:recurrence}
+By induction $\abs{x_n}\le4^n$ (as $3\cdot4^{n+1}+2\cdot4^n+1\le4^{n+2}$), so
+the $z$-transform is defined on $\abs z>4$.
 The constant sequence $1$ has transform $\frac z{z-1}$. By the shift rule, with
 $x_0=x_1=0$, $(z^2-3z+2)X=\frac z{z-1}$, so
 \[
@@ -137,7 +143,7 @@ For $n\ge0$ the poles are $2$ (simple, residue $2^n$) and $1$ (double), with
     =1}=\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1.
 \]
 So $x_n=2^n-n-1$; check:
-$x_0=x_1=0$, $x_2=1=3x_1-2x_0+1$.
+$x_0=x_1=0$, $x_2=1=3x_1-2x_0+1$, $x_3=4=3x_2-2x_1+1$.
 
 For $\abs z>\abs a$, $\sum_nna^nz^{-n}=-z\frac
 d{dz}\sum_na^nz^{-n}=-z\frac d{dz}\frac z{z-a}=\frac{az}{(z-a)^2}$.

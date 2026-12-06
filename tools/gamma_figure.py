@@ -2,7 +2,8 @@
 
 Writes book/figures/ch13-gamma.tex, which defines \\gammacurve, a list of
 pgfplots coordinates of y = Gamma(x) for -4.5 <= x <= 4.5, with the values
-clipped to |y| <= 6 and a break (nan) at each pole 0, -1, -2, -3, -4.
+cut where |y| reaches 6 (found by bisection) and a break (nan) at each
+pole 0, -1, -2, -3, -4.
 """
 import math
 from pathlib import Path
@@ -11,13 +12,31 @@ OUT = Path(__file__).resolve().parent.parent / "book" / "figures" / "ch13-gamma.
 LIMIT = 6.0
 
 
+def crossing(x0, x1):
+    """Point between x0 and x1 where |Gamma| = LIMIT, by bisection."""
+    inside0 = abs(math.gamma(x0)) <= LIMIT
+    for _ in range(60):
+        xm = (x0 + x1) / 2
+        if (abs(math.gamma(xm)) <= LIMIT) == inside0:
+            x0 = xm
+        else:
+            x1 = xm
+    x = (x0 + x1) / 2
+    return x, math.copysign(LIMIT, math.gamma(x))
+
+
 def segment(a, b, n=240):
+    """Samples of Gamma on [a, b], cut exactly where |Gamma| reaches LIMIT."""
+    xs = [a + (b - a) * k / n for k in range(n + 1)]
     pts = []
-    for k in range(n + 1):
-        x = a + (b - a) * k / n
-        y = math.gamma(x)
-        if abs(y) <= LIMIT:
-            pts.append((x, y))
+    for k, x in enumerate(xs):
+        inside = abs(math.gamma(x)) <= LIMIT
+        if k > 0:
+            prev_inside = abs(math.gamma(xs[k - 1])) <= LIMIT
+            if inside != prev_inside:
+                pts.append(crossing(xs[k - 1], x))
+        if inside:
+            pts.append((x, math.gamma(x)))
     return pts
 
 
