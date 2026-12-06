@@ -128,8 +128,11 @@ $f_n'(z)=f_{n-1}\bigl(\frac{(n-1)z}n\bigr)$, and comment as $n\to\infty$.
 \solutionhead
 $f_n'(z)=n(1+\frac zn)^{n-1}\cdot\frac1n=(1+\frac zn)^{n-1}$, and
 $f_{n-1}\bigl(\frac{(n-1)z}n\bigr)=\bigl(1+\frac zn\bigr)^{n-1}$.
-As $n\to\infty$, $f_n(z)\to e^z$ (locally uniformly) and
-$\frac{(n-1)z}n\to z$, so the relation becomes $\exp'=\exp$.
+Formally, as $n\to\infty$, $f_n(z)\to e^z$ and $\frac{(n-1)z}n\to z$, so
+the relation becomes $\exp'=\exp$. A proof needs the locally uniform
+convergence $f_n\to\exp$ (for $\abs z\le R<n$, $n\Log(1+\frac zn)=z+
+O(R^2/n)$ uniformly, which we do not detail) and
+Theorem~\bookref{cauchy-formula:thm:weierstrass} for $f_n'\to\exp'$.
 
 \begin{stexercise}{4.5}{The square root on the cut plane}
 Let $\C_\pi=\C\setminus(-\infty,0]$. Show that
@@ -305,7 +308,8 @@ so $(1+z)f_\alpha'=\alpha f_\alpha$.
 Let $F=f_\alpha f_\beta-f_{\alpha+\beta}$. Then
 $(1+z)F'=\alpha f_\alpha f_\beta+\beta f_\alpha
 f_\beta-(\alpha+\beta)f_{\alpha+\beta}=(\alpha+\beta)F$ and $F(0)=0$. Writing
-$F=\sum c_nz^n$, this says $(n+1)c_{n+1}+nc_n=(\alpha+\beta)c_n$,
+$F=\sum c_nz^n$ (a product of power series is a power series, their
+Section~3.5), this says $(n+1)c_{n+1}+nc_n=(\alpha+\beta)c_n$,
 so $c_{n+1}=\frac{\alpha+\beta-n}{n+1}c_n$, and $c_0=0$
 gives $F=0$. For $n\in\N$, $f_n(z)=\sum_{k\le n}\binom nkz^k=(1+z)^n$
 by the binomial theorem; $f_0=1$;

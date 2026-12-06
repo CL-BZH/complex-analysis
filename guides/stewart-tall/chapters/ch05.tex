@@ -262,7 +262,10 @@ $u_x=\frac{2\cos2x\,D+2\sin^22x}{D^2}=\frac{2(1+\cos2x\cosh2y)}{D^2}$
 and $v_y=\frac{2\cosh2y\,D-2\sinh^22y}{D^2}=\frac{2(\cos2x\cosh2y+1)}{D^2}$,
 equal;
 $u_y=\frac{-2\sin2x\sinh2y}{D^2}$ and $v_x=\frac{2\sin2x\sinh2y}{D^2}$,
-so $u_y=-v_x$. We do only $\tan$ in full; the others follow,
+so $u_y=-v_x$. For $\cot$, with $E=\cosh2y-\cos2x$:
+$u_x=\frac{2\cos2x\,E-2\sin^22x}{E^2}=\frac{2(\cos2x\cosh2y-1)}{E^2}=v_y$ and
+$u_y=\frac{-2\sin2x\sinh2y}{E^2}=-v_x$. The other four follow the same
+pattern,
 since each is obtained from holomorphic functions by quotients and the
 substitutions above, and holomorphic functions satisfy the equations
 (Theorem~\bookref{differentiability:thm:cr-necessary}
@@ -331,7 +334,8 @@ for $x\notin\pi+2\pi\Z$. Finally
 $\sum_{k=0}^ne^{i(\theta+k\varphi)}=e^{i(\theta+n\varphi/2)}\frac{\sin\frac{(n
   +1)\varphi}2}{\sin\frac\varphi2}$, so (vi)
 $\frac{\cos(\theta+\frac{n\varphi}2)\sin\frac{(n
-  +1)\varphi}2}{\sin\frac\varphi2}$ and (vii) $\frac{\sin(\theta+\frac{n\varphi}2)\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$ for $\varphi\notin2\pi\Z$. (At
+  +1)\varphi}2}{\sin\frac\varphi2}$ and (vii)
+  $\frac{\sin(\theta+\frac{n\varphi}2)\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$ for $\varphi\notin2\pi\Z$. (At
 the excluded values each sum is computed
 directly: for $x\in2\pi\Z$, (i) is $n+1$.)
 
@@ -374,7 +378,9 @@ $\tan^{-1}x$ is $1+x^2$). Integrating from $0$ to $t$,
   t}x^{2n+2}\dd x=\frac{\abs t^{2n+3}}{2n+3},
 \]
 which tends to $0$ for $\abs t\le1$. At $t=1$,
-$\tan^{-1}1=\frac\pi4$ gives Gregory's series.
+$\tan^{-1}1=\frac\pi4$ gives Gregory's series ($\cos\frac\pi4=\sin(\frac\pi2
+-\frac\pi4)=\sin\frac\pi4$, and both are positive on $(0,\frac\pi2)$, so
+$\tan\frac\pi4=1$).
 
 \begin{stexercise}{5.18}{Machin's formula}
 Verify $\frac\pi4=\tan^{-1}\frac12+\tan^{-1}\frac13$ and
@@ -386,7 +392,8 @@ $\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$.
 With $\tan\alpha=\frac12$, $\tan\beta=\frac13$:
 $\frac{5/6}{5/6}=1$, and $\alpha+\beta\in(0,\frac\pi2)$,
 so $\alpha+\beta=\frac\pi4$. With $\tan\alpha=\frac15$: $\tan2\alpha
-  =\frac{2/5}{24/25}=\frac5{12}$, $\tan4\alpha=\frac{5/6}{119/144}=\frac{120}{119}$, and
+  =\frac{2/5}{24/25}=\frac5{12}$,
+  $\tan4\alpha=\frac{5/6}{119/144}=\frac{120}{119}$, and
 $\tan(4\alpha-\frac\pi4)=\frac{120/119-1}{1+120/119}=\frac1{239}$; since
 $4\alpha-\frac\pi4\in(-\frac\pi2,\frac\pi2)$ (as $0<\alpha<\frac15$), we get
 $4\alpha-\frac\pi4=\tan^{-1}\frac1{239}$.

@@ -105,7 +105,8 @@ and $\abs{t_n}\to\infty$ for $\abs z>1$. For $\abs z=1$ write $c=a+1$; then
 $\abs{\binom an}=\prod_{j=1}^n\abs{1-\frac cj}$, and
 $\ln\abs{1-\frac cj}=-\frac{\Re c}j+O(j^{-2})$ for large $j$, so
 $\abs{\binom an}$ behaves like a positive
-constant times $n^{-\Re c}=n^{-\Re a-1}$. Hence:
+constant times $n^{-\Re c}=n^{-\Re a-1}$ (using $\sum_{j\le n}\frac1j=\ln
+n+\gamma+o(1)$ and the convergence of $\sum j^{-2}$). Hence:
 if $\Re a>-1$, $t_n\to0$; if $\Re a<-1$,
 $\abs{t_n}\to\infty$. If $\Re a=-1$, $\abs{t_n}$ tends to a
 non-zero limit, so a limit $L$ would be
@@ -113,9 +114,11 @@ non-zero and force $t_{n+1}/t_n\to1$; but
 $\frac{t_{n+1}}{t_n}=\frac{a-n}{n+1}z\to-z$, so $z=-1$. Then, with $a=-1+ib$,
 $t_n=\prod_{j=1}^n\bigl(1-\frac{ib}j\bigr)$, which
 is $1$ for $b=0$ (convergence) and for $b\ne0$ has
-argument $-\sum_{j\le n}\arctan\frac bj$,
-unbounded, while its modulus converges: no
-convergence. In short, on $\abs z=1$: convergence
+argument $\theta_n=-\sum_{j\le n}\arctan\frac bj$. If $t_n\to L$, then
+$L\ne0$ and $t_n/\abs{t_n}=e^{i\theta_n}$ converges; since $\theta_{n+1}-
+\theta_n\to0$, $\theta_n$ would then converge in $\R$. But it is monotone
+and unbounded, because $\arctan\frac bj\sim\frac bj$:
+no convergence. In short, on $\abs z=1$: convergence
 iff $\Re a>-1$, or $a=-1$ and $z=-1$.
 
 \begin{stexercise}{3.3}{Decimal digits}

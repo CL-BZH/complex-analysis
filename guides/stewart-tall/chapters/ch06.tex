@@ -126,12 +126,12 @@ primitives: (i) $\bigl[-\frac1z\bigr]_1^{-1}=2$.
 compute: $\int_0^\pi\frac{ie^{it}}{e^{it}}\dd t=i\pi$.
 (iii) $\sin(-1)-\sin1=-2\sin1$. (iv)
 $\cosh(-1)-\cosh1=0$. (v) $\cos$ has no zero in the disc
-$\ball0{3/2}$ (its zeros are $\frac\pi2+k\pi$),
-so on this convex set $\cos=e^g$ with $g$
-holomorphic and $g(0)=0$; $-g$ is a primitive
-of $\tan$. Since $z\mapsto g(-z)$ is also a
-logarithm of $\cos$ vanishing at $0$, $g$ is
-even, and the integral $g(1)-g(-1)$ is $0$.
+$\ball0{3/2}$ (its zeros are $\frac\pi2+k\pi$), so $\tan$ is holomorphic on
+this convex set and has a primitive $F$ there with $F(0)=0$ (the book's
+Corollary~\bookref{cauchy-theorem:cor:local}; this anticipates their
+Chapter~8). The function $z\mapsto F(-z)$ has derivative $-\tan(-z)=\tan z$
+and vanishes at $0$, so it equals $F$: $F$ is even, and the integral
+$F(-1)-F(1)$ is $0$.
 (vi) $\bigl[\frac{e^{3z}}3\bigr]_1^{-1}=\frac{e^{-3}-e^3}3=-\frac23\sinh3$.
 
 \begin{stexercise}{6.6}{Length is additive}
@@ -198,8 +198,10 @@ cancel, and
 which for $a=0$ is $\frac12\Im(\bar bc)=\frac12\det\begin{psmallmatrix}\Re
 b&\Re c\\\Im b&\Im c\end{psmallmatrix}$: the area, with sign $+$
 if $0,b,c$ are in anticlockwise order and $-$ otherwise (translate to reduce to
-$a=0$). In general (by Green's theorem, $S=\frac12\oint(x\dd y-y\dd x)$),
-$S=\iint\wind\gamma z\dd x\dd y$: each region
+$a=0$: $S$ is unchanged by $z\mapsto z+w$, since $\int_\gamma\bar w\dd z=0$
+for closed $\gamma$). In general (a standard consequence of Green's theorem,
+$S=\frac12\oint(x\dd y-y\dd x)$, quoted here without proof; see Needham,
+\emph{Visual Complex Analysis}), $S=\iint\wind\gamma z\dd x\dd y$: each region
 of the complement is counted with the winding
 number of $\gamma$ around it. In Figure~6.14 the left loop is traversed
 anticlockwise ($w=+1$), the large right loop and the small loop inside it
