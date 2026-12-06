@@ -155,6 +155,36 @@ and $r>\max(1,\sum\abs{a_k})$, on $\abs z=r$ we have
 $\abs{p(z)-z^n}\le\sum\abs{a_k}r^{n-1}<r^n$; so $p$ has $n$ zeros in $\ball0r$, like $z^n$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=6.4cm, height=6.4cm, axis lines=middle,
+  xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, xtick={-4,4}, ytick={-4,4},
+  axis equal image, title={$p(C(0;1))$}]
+  \addplot[thick, bookaccent, domain=0:360, samples=300]
+    ({cos(5*x)+3*cos(x)+1},{sin(5*x)+3*sin(x)});
+  \addplot[only marks, mark=*, mark size=1.5pt, bookpitfall]
+    coordinates {(0,0)};
+\end{axis}
+\begin{axis}[at={(L.east)}, anchor=west, xshift=1cm, width=6.4cm,
+  height=6.4cm, axis lines=middle, xmin=-42, xmax=42, ymin=-42, ymax=42,
+  xtick={-30,30}, ytick={-30,30}, axis equal image,
+  title={$p(C(0;2))$}]
+  \addplot[thick, bookaccent, domain=0:360, samples=600]
+    ({32*cos(5*x)+6*cos(x)+1},{32*sin(5*x)+6*sin(x)});
+  \addplot[only marks, mark=*, mark size=1.5pt, bookpitfall]
+    coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{\Cref{argument-principle:ex:locating}(a) seen through the argument
+principle: the images of the circles $\abs z=1$ and $\abs z=2$ under
+$p(z)=z^5+3z+1$, plotted from the formula. The first image winds once
+around $0$ (red), the second five times: $p$ has one zero in the unit
+disc and five in $\ball02$. Rouché's theorem reads these numbers off
+without drawing the curves.}
+\label{argument-principle:fig:locating}
+\end{figure}
+
 \begin{mlthread}[Counting eigenvalues with contour integrals]
 If $A$ is an $n\times n$ matrix with characteristic polynomial $p(z)=\det(zI-A)$,
 then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$ (triangularise, or use Jacobi's

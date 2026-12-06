@@ -295,6 +295,27 @@ slit plane, each glued to the next along the slit: an infinite spiral
 staircase.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=7.5cm, view={35}{25}, xlabel={$\Re z$},
+  ylabel={$\Im z$}, zlabel={$\Im w$}, ztick={-6.28319,0,6.28319},
+  zticklabels={$-2\pi$,$0$,$2\pi$}, xtick={-1,1}, ytick={-1,1},
+  colormap={blues}{color=(bookaccent!25) color=(bookaccent)}]
+  \addplot3[surf, shader=faceted interp, opacity=0.9, domain=0.15:1,
+    y domain=-2*pi:2*pi, samples=8, samples y=60, z buffer=sort]
+    ({x*cos(deg(y))},{x*sin(deg(y))},{y});
+\end{axis}
+\end{tikzpicture}
+\caption{The Riemann surface of the logarithm
+(\cref{continuation:ex:log-surface}), drawn over the annulus
+$0.15\le\abs z\le1$ for two turns: above the point $z=re^{it}$ the surface
+has a point at height $\Im w=t+2\pi k$ for every $k$, the values of
+$\Im\log z$. Going once around the origin climbs one level of the spiral
+staircase, from one branch $\Log+2\pi ik$ to the next.}
+\label{continuation:fig:log-surface}
+\end{figure}
+
 In general, an algebraic equation $P(z,w)=0$ defines a surface in $\C^2$ which,
 away from finitely many points, is locally the graph of a holomorphic
 function $w(z)$ (by the holomorphic implicit function theorem, not proved here). An abstract

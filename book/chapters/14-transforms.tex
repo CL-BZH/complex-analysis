@@ -232,6 +232,35 @@ $2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so $y(t)=2e^{-t}-e^{-2t}$. Checking: $
 $y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7.4cm, height=5.4cm, axis lines=left, xmin=0,
+  xmax=5, ymin=-1.1, ymax=2.1, xtick={0,1,2,3,4,5}, ytick={-1,0,1,2},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=150, domain=0:5, xlabel={$t$}, legend style={draw=none,
+  font=\small}, legend cell align=left]
+  \addplot[very thick, bookaccent] {2*exp(-x)-exp(-2*x)};
+  \addplot[thick, bookexample, dashed] {2*exp(-x)};
+  \addplot[thick, bookpitfall, dashed] {-exp(-2*x)};
+  \legend{{$y$},{$2e^{-t}$},{$-e^{-2t}$}}
+\end{axis}
+\begin{scope}[shift={(9.2,2.1)}, scale=0.8]
+  \draw[-{Stealth}] (-2.8,0) -- (1.2,0) node[right] {$\Re s$};
+  \draw[-{Stealth}] (0,-1.6) -- (0,1.7) node[above] {$\Im s$};
+  \fill[bookaccent!12] (-2.8,-1.5) rectangle (0,1.5);
+  \draw[thick] (-1,0) node {$\times$} node[below=2pt, font=\small] {$-1$};
+  \draw[thick] (-2,0) node {$\times$} node[below=2pt, font=\small] {$-2$};
+\end{scope}
+\end{tikzpicture}
+\caption{\Cref{transforms:ex:ode}. Left: the solution
+$y(t)=2e^{-t}-e^{-2t}$ and its two modes, one for each pole of $Y$,
+plotted from the formulas; $y(0)=1$ and $y'(0)=0$. Right: the poles $-1$ and
+$-2$ of $Y(s)=\frac{s+3}{(s+1)(s+2)}$ lie in the left half-plane (shaded),
+so both modes decay.}
+\label{transforms:fig:ode}
+\end{figure}
+
 The poles of $Y$ are the roots of the characteristic polynomial, and the
 solution decays iff they all lie in the left half-plane $\{\Re s<0\}$: the
 continuous-time analogue of the stability condition of
