@@ -49,7 +49,12 @@ $\operatorname{res}(f,\infty)=-a_{-1}$, where $a_{-1}$ is
 the coefficient of $z^{-1}$ in the Laurent expansion on
 $\{\abs z>R\}$. With this sign, a function
 with finitely many singularities has residues
-summing to $0$, including the one at $\infty$.
+summing to $0$, including the one at $\infty$. Indeed, for $\rho$ larger than
+the moduli of all the singularities in $\C$, the residue theorem (book
+Theorem~\bookref{residues:thm:residue}) gives
+$\frac1{2\pi i}\int_{C(0;\rho)}f=\sum_c\operatorname{res}(f,c)$, and the
+left side is $a_{-1}=-\operatorname{res}(f,\infty)$ (integrate the Laurent
+series term by term).
 
 % =====================================================================
 \section{Points to watch}
@@ -168,7 +173,9 @@ $-\frac{2\pi}{\sqrt{a^2-1}}$ (also by $t\mapsto t+\pi$).
 For $-1\le a\le1$ the roots lie on the unit circle, so
 $\int_\gamma$ is undefined, and $a-\cos t$ vanishes
 on $[0,2\pi]$ to first or second order, so the
-real integral diverges.
+real integral diverges: near a zero $t_0$, $\abs{a-\cos t}\le
+\abs{t-t_0}$ (the mean value theorem, $\abs{\sin}\le1$), and
+$\int\frac{\dd t}{\abs{t-t_0}}$ diverges at $t_0$.
 
 \begin{stexercise}{12.5}{Five integrals}
 (i) $\int_0^\pi\frac{\dd t}{1+b\cos^2t}=\frac\pi{\sqrt{b+1}}$
@@ -214,7 +221,8 @@ poles at $\pm1$ on the axis, both of residue $\frac12$
 (e.g.\ at $1$: $\frac{ze^{i\pi z}}{-(z+1)}\big|_1=\frac12$).
 Indent the real axis by small upper semicircles round $\pm1$,
 and close by the arc $\sigma_R$. No poles inside;
-by Lemma~\bookref{residues:lem:small-arc} each
+by Lemma~\bookref{residues:lem:small-arc} (for the reversed arc, with a
+change of sign) each
 small clockwise semicircle contributes $-\pi i\cdot\frac12$,
 and the arc contributes $\to0$ by Jordan's
 lemma (\bookref{residues:lem:jordan}), as $\frac z{1-z^2}\to0$. So
@@ -404,7 +412,8 @@ The function $\frac{e^{imz}}z$ is holomorphic inside $\Gamma_1+C_\varepsilon
 integral is $0$. Now $\int_{\Gamma_1}+\int_{\Gamma_2}
   =\int_\varepsilon^R\frac{e^{imx}-e^{-imx}}x\dd x=2i\int_\varepsilon^R\frac{\sin mx}x\dd x$, and $\int_{C_\varepsilon}\to-\pi i$ (a
 clockwise half-turn round a simple pole of residue $1$,
-Lemma~\bookref{residues:lem:small-arc}). Letting $\varepsilon\to0$,
+Lemma~\bookref{residues:lem:small-arc} for the reversed arc, with a change
+of sign). Letting $\varepsilon\to0$,
 $R\to\infty$: $\int_0^\infty\frac{\sin mx}x\dd x=\frac\pi2$ for $m>0$.
 The integrand is odd in $m$ and $0$ for $m=0$, which gives the other two cases.
 

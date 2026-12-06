@@ -254,7 +254,9 @@ $\sqrt{1-z^3}$; (iii) $\cos^{-1}z$; (iv) $\tan^{-1}z$.
   $k-1$ crosswise along $[1,\infty)$ for $k$ even
   and along $(-\infty,-1]$ for $k$ odd. Over
   $\pm1$ lie the points $k\pi$, simple branch points
-  joining two sheets. Over $\infty$ there is a logarithmic branch point.
+  joining two sheets. Over $\infty$ there are two logarithmic branch points,
+  the ends $\Im w\to+\infty$ and $\Im w\to-\infty$ (along which
+  $\cos w\sim\frac12e^{\mp iw}$).
   \item $z=\tan w$. Each strip $\abs{\Re w-k\pi}<\frac\pi2$
   goes onto the sheet $\C$ cut along the rays
   $i[1,\infty)$ and $-i[1,\infty)$, and the line $\Re w=\frac\pi2+k\pi$
@@ -367,9 +369,12 @@ the diameter $u=it$, $g=it(1-t^2)$: the segments from
 $0$ to $\pm\frac{2i}{3\sqrt3}$, each traversed out and
 back. By the argument principle, $g$ maps $H$
 bijectively onto $G$, the inside of the curve
-minus the two slits. (A value on a slit
-taken inside $H$ would, by the open mapping
-theorem, give nearby values taken twice.) Also $G\subseteq\{\abs{\arg}<\pi\}$.
+minus the two slits. (No slit value is taken in $H$: for
+$0<\tau\le\frac2{3\sqrt3}$, with $u=iv$ the cubic equation $g(u)=\pm i\tau$
+reads $v^3-v\pm\tau=0$, whose discriminant $4-27\tau^2$ is $\ge0$; so its
+three roots, counted with multiplicity, are real, all three solutions $u$
+lie on the imaginary axis, and none lies in
+$H$.) Also $G\subseteq\{\abs{\arg}<\pi\}$.
 
 \emph{The image of $f$.} The principal power
 $w^{2/n}$ is injective on $G$ for $n\ge2$. So
@@ -458,7 +463,11 @@ a}\sin\frac{\pi a}2$, and $1-e^{2\pi ia}=-2ie^{i\pi a}\sin\pi a$. Hence
   a}=\frac{\pi(1-a)}{4\cos\frac{\pi a}2},
 \]
 for $a\ne0,1,2$, and at those values by continuity
-in $a$ (at $a=1$ the right side is $\frac12$).
+in $a$ (at $a=1$ the right side is $\frac12$). Both sides are continuous in
+$a$: the right side clearly, the left by dominated convergence, since for $a$
+in a compact interval $[a_1,a_2]\subset(-1,3)$,
+$\frac{x^a}{(1+x^2)^2}\le\frac{x^{a_1}+x^{a_2}}{(1+x^2)^2}$, which is
+integrable on $(0,\infty)$.
 
 \begin{stexercise}{14.19}{A multiform integrand}
 For $\gamma(t)=(1+\frac12\cos t+i\sin t)^5$, $t\in[0,2\pi]$, find

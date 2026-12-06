@@ -15,7 +15,7 @@ Section & Topic & The book \\
 13.2 & conformal maps preserve angles &
   Theorem~\bookref{differentiability:thm:conformal} \\
 13.3 & critical points multiply angles &
-  Theorem~\bookref{argument-principle:thm:local} \\
+  the discussion after Theorem~\bookref{argument-principle:thm:local} \\
 13.4 & Möbius maps: circles, classification, the sphere &
   Definition~\bookref{conformal:def:mobius},
   Theorem~\bookref{conformal:thm:circles},
@@ -215,9 +215,20 @@ Let $\Omega$ be the slit region and $E=\{\abs w>1\}$.
 $V=\C\setminus([-1,1]\cup[-2i,2i])$: the slits to $\pm1$, $\pm i$ give
 $[-1,1]$, those to $\pm1\pm i$ give $[-2i,2i]$. Suppose
 $\Phi\colon V\to E$ is conformal with $\Phi(v)\sim\kappa v$ at
-$\infty$. Then $\Phi(z^2)\ne0$ on $\Omega$ and grows
-like $z^2$, so it has a square root $f$ on $\Omega$ with
-$f\sim\sqrt\kappa\,z$, and $f$ is odd. Such an $f$ is
+$\infty$. Then $\Phi(z^2)/z^2$ has no zero on $\Omega$ and tends to
+$\kappa\ne0$ at $\infty$. Since $\Omega$ is not simply connected, its square
+root needs an argument: $g(w)=w^2\Phi(w^{-2})$, with $g(0)=\kappa$, is
+holomorphic and non-zero on the plane domain $U=\{1/z:z\in\Omega\}\cup\{0\}$.
+The complement of $U$, the image of the slits (without $0$) under
+$z\mapsto1/z$, is a union of eight closed rays, such as $[1,\infty)$. Each ray
+is connected and unbounded; so for a closed contour in $U$ it lies in the
+unbounded component of the complement of the contour (book
+Lemma~\bookref{contour-integrals:lem:components}), where the winding number
+is $0$. By book Corollary~\bookref{cauchy-formula:cor:simply-connected}, $g$
+has a holomorphic square root $h$ with $h(0)=\sqrt\kappa$. Put
+$f(z)=zh(1/z)$ on $\Omega$: $f^2=\Phi(z^2)$ and $f\sim\sqrt\kappa\,z$. And $f$
+is odd: $h(-w)=\pm h(w)$, the sign is continuous on the connected $U$, and it
+is $+$ at $w=0$. Such an $f$ is
 injective: $f(z_1)=f(z_2)$ gives $z_2=\pm z_1$, and
 $z_2=-z_1$ would give $f(z_1)=0\notin E$. It is onto
 $E$: for $w\in E$, $w^2=\Phi(v)$ with $v=z^2$, and
@@ -275,8 +286,10 @@ with $a=1$, $b=\beta$, $c=1$. Hence
   f(z)=\sqrt{\frac{\sqrt{T^2+1}+\sqrt2}{\sqrt{\beta^2+1}-\sqrt{T^2+1}}},\qquad
   T=\frac{z+i}{z-i},\quad T^2+1=\frac{2(z^2-1)}{(z-i)^2},
 \]
-with the branches of Exercise~13.7. (On the Riemann
-sphere: $i\mapsto T=\infty$ and $\infty\mapsto T=1$.)
+with the branches of Exercise~13.7. (As in Exercise~13.7, the statement is
+on the Riemann sphere: $i\mapsto T=\infty$ and $\infty\mapsto T=1$, and the
+plane region goes onto the half-plane minus the image of $T=1$, that is, of
+$z=\infty$.)
 
 \begin{stexercise}{13.10}{A slit strip}
 Map the strip $0<\Re z<1$ minus the slit $\{\frac12+iy:\ y\ge h\}$
@@ -368,16 +381,24 @@ if $a=0$, $\frac1z$ if $a=\infty$); then $K=M\circ N^{-1}$
 preserves the circle and $K(0)=0$, so
 $K=\frac{\alpha z}{\gamma z+\delta}$. On $\abs z=1$,
 $\abs\alpha^2=\abs\gamma^2+\abs\delta^2+2\Re(\gamma\bar\delta z)$ for all
-$z$, so $\gamma\bar\delta=0$, hence $\gamma=0$, and $K$ is a rotation.
+$z$, so $\gamma\bar\delta=0$. Here $\delta\ne0$, since the determinant
+$\alpha\delta$ of $K$ is non-zero; hence $\gamma=0$, and
+$K(z)=\frac\alpha\delta z$ with $\abs{\frac\alpha\delta}=1$ is a rotation
+$e^{i\theta}z$. So $M=e^{i\theta}N$, which has the stated form with
+$p=e^{i\theta/2}$, $q=-ae^{i\theta/2}$ (multiply numerator and denominator
+of $e^{i\theta}\frac{z-a}{1-\bar az}$ by $e^{-i\theta/2}$), and with $p=0$,
+$q=e^{i\theta/2}$ if $a=\infty$.
 (v) Read as mapping the union of the two axes
 to itself. The axes meet at $0$ and $\infty$,
 so $M$ fixes or swaps them: $M=kz$ or $\frac kz$.
 Then $k\R\in\{\R,i\R\}$, so $k$ is real or purely
 imaginary. (Preserving each axis: $k$ real.)
-(vi) $M(z)=e^{i\theta}\frac{z-a}{z-\bar a}$ with $\Im a>0$.
-If $M(a)=0$, the reflection $\bar a$ of $a$ in $\R$ must go
-to the reflection $\infty$ of $0$ in the circle. So
-$M=k\frac{z-a}{z-\bar a}$, and $\abs{M(0)}=1$ gives $\abs k=1$.
+(vi) $M(z)=e^{i\theta}\frac{z-a}{z-\bar a}$ with $\Im a>0$. Indeed,
+$K(z)=\frac{z-a}{z-\bar a}$ maps $H$ onto $\D$, since $\abs{z-a}<\abs{z-\bar a}$
+iff $z$ is closer to $a$ than to $\bar a$, iff $\Im z>0$. Conversely, if $M$
+maps $H$ onto $\D$, let $a=M^{-1}(0)\in H$; then $M\circ K^{-1}$ is a Möbius
+map of $\D$ onto $\D$ fixing $0$, a rotation by (iv), so
+$M=e^{i\theta}K$.
 
 \begin{stexercise}{13.14}{Cross ratio}
 Show that Möbius maps preserve $\frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)}$.
@@ -505,17 +526,18 @@ and $E$ its outside.
   ($\frac d{dz}\frac1z=-1$ at $-1$). Their real chords are
   $[-1,x_0]$ and $[-1,\frac1{x_0}]$, where $x_0>1$ is the
   second real point of $C$. So $\frac1C$ is the smaller
-  circle, inside $C$. Also $0\in D$, so $\frac1E$ is the
+  circle, inside $C$. Also $0\in D$, so $\frac1E$ lies in the
   inside of $\frac1C$. Hence $\frac1z\in E\cup C$ only for
   $z=-1$, and $J$ is injective on $E\cup C$.
   \item \emph{Smooth except at $-1$.} $J'(z)=1-z^{-2}$
   vanishes only at $\pm1$. On $C$ this is only $-1$,
-  where $J$ doubles angles
-  (Theorem~\bookref{argument-principle:thm:local}). The straight angle $\pi$
+  where $J$ doubles angles (the discussion after
+  Theorem~\bookref{argument-principle:thm:local}). The straight angle $\pi$
   of $C$ at $-1$ becomes $2\pi$ at $J(-1)=-2$: a cusp, the sharp trailing edge.
 \end{itemize}
 So $J(C)$ is a Jordan curve, smooth except for
-one cusp, bounding $J(D)$. If the centre of
+one cusp; it bounds the complement of
+$J(E\cup C)$ (the aerofoil). If the centre of
 $C$ is on $\R$ the aerofoil is symmetric;
 otherwise it is cambered. As $C$ shrinks to the
 unit circle the aerofoil flattens to $[-2,2]$.

@@ -257,10 +257,15 @@ from $q_-$ to $q_+$ meets $\hat\sigma$ only at $p$.
   i}\int_\sigma\bigl(\frac1{\zeta-q_+}-\frac1{\zeta-q_-}\bigr)\dd\zeta$. As
   $\eta\to0$, the part along the edges
   other than $e$ tends to $0$, since $p$ is
-  not on them. The part along $e$ tends to
-  $1$: the argument of $\zeta-q_\pm$ changes by
-  $\approx\pm\pi$ as $\zeta$ runs along $e$. (Book
-  Exercise~\bookref{contour-integrals:exr:jump}.) The
+  not on them. The part along $e$ tends to $1$. To see it, move $e$ by a
+  rotation and a translation (which do not change the integrals, by the
+  substitution $\zeta=p+e^{i\phi}x$) to the segment $[-L_1,L_2]$ of the real
+  axis, traversed to the right, with $p=0$, $\nu=i$ and $q_\pm=\pm i\eta$.
+  Then $\int_{-L_1}^{L_2}\frac{\dd x}{x\mp i\eta}=\int_{-L_1}^{L_2}\frac{x\pm
+  i\eta}{x^2+\eta^2}\dd x$; the real parts are equal, and the imaginary parts
+  are $\pm\bigl(\arctan\frac{L_2}\eta+\arctan\frac{L_1}\eta\bigr)\to\pm\pi$.
+  So the part along $e$ of the difference tends to $\frac{2\pi i}{2\pi i}=1$.
+  (Compare book Exercise~\bookref{contour-integrals:exr:jump}.) The
   difference is an integer and constant in $\eta$, so it equals $1$.
   \item \emph{Two families.} All the points $q_+$
   lie in one component $U_L$, and all the $q_-$
@@ -324,19 +329,32 @@ O(\sigma)$ within $\varepsilon$ of $\hat\sigma$, with the regions between them
 and $\sigma$ connected.
 \end{stexercise}
 \solutionhead
-Take $\varepsilon$ as in Exercise~16.10, and $0<\eta<\min(\delta,\frac\varepsilon2)$ with $\delta$ as in Exercise~16.8. Push each edge
+Take $\varepsilon$ as in Exercise~16.10, and $\eta>0$ smaller than
+$\frac\delta2$, $\frac\varepsilon2$ and half of every edge length, with
+$\delta$ as in Exercise~16.8. Push each edge
 a distance $\eta$ to its left, and lengthen
 or shorten the pushed edges at the corners
 until consecutive ones meet. This gives a step
 loop $\sigma^L$, and pushing to the right
-gives $\sigma^R$. For $\eta<\delta$ these are simple, at distance
+gives $\sigma^R$. These are simple, at distance
 between $\eta$ and $\eta\sqrt2$ from $\hat\sigma$, hence in
-$D$. Each lies in $\C\setminus\hat\sigma$, on one side, so
+$D$. (They are simple: a pushed edge stays within $\eta\sqrt2$ of its own
+edge, and edges that are not consecutive are more than $2\delta$ apart, by
+the choice of $\delta$ in Exercise~16.8, so their pushed copies are more than
+$2\delta-2\sqrt2\eta>0$ apart; consecutive pushed edges meet only at their
+new common corner, since $\eta$ is less than half of each edge length.) Each
+lies in
+$\C\setminus\hat\sigma$, on one side, so
 one is in $I(\sigma)$ (call it $\sigma_I$) and the other in
 $O(\sigma)$ (call it $\sigma_O$). The region between $\sigma$
 and $\sigma_O$ is the union of the thin rectangles swept
-by the edges as they are pushed, adjusted at the corners. Consecutive rectangles
-overlap, so it is connected. The same holds on the inside.
+by the edges as they are pushed, together with, at each corner where the
+pushed side is the outer (three-quarter) side, the square of side $\eta$ at
+the corner, which shares a side with each of the two neighbouring rectangles.
+Consecutive pieces then share a side, so the region is connected. It
+consists of the points of $O(\sigma)$ that can be joined to $\hat\sigma$ by a
+segment of length $<\eta\sqrt2$ missing $\hat\sigma_O$. The same holds on the
+inside.
 
 \begin{stexercise}{16.12}{Two sides inside a domain}
 If $\sigma$ is a simple loop in a domain $D$, show
@@ -346,8 +364,9 @@ $D\cap O(\sigma)$ and $D\cap I(\sigma)$ are connected.
 Let $N$ be the region between $\sigma$ and $\sigma_O$
 (Exercise~16.11). It is connected and contained in
 $D\cap O(\sigma)$. Every $z\in O(\sigma)$ with $\operatorname{dist}(z,\hat\sigma)<\eta$ lies in $N$: the segment from $z$ to a nearest point
-of $\hat\sigma$ misses $\hat\sigma_O$, which
-is at distance $\ge\eta$ from $\hat\sigma$.
+of $\hat\sigma$ has length $<\eta$ and misses $\hat\sigma_O$, which
+is at distance $\ge\eta$ from $\hat\sigma$; so $z$ is in $N$ by the
+description of $N$ at the end of Exercise~16.11.
 
 Let $p,q\in D\cap O(\sigma)$, and $\alpha$ a step path in $D$ from
 $p$ to $q$. If $\alpha$ misses $\hat\sigma$, it lies in $O(\sigma)$
@@ -385,7 +404,9 @@ amounts one at a time, avoiding the finitely
 many values that would make two moved
 lines coincide. In each loop $\omega_j$, replace
 each corner $Q$ by the intersection $Q'$ of the
-moved lines of its two edges. This gives loops
+moved lines of its two edges (first merge consecutive collinear edges, and
+delete an edge followed by its reverse; this changes neither the integrals
+nor the winding numbers). This gives loops
 $\omega_j'$, and $\Gamma'=\sum n_j\omega'_j$ is in general
 position: no two edges are collinear, and then no corner lies on another edge
 either (that edge would share a line with one of the corner's edges).
@@ -419,8 +440,10 @@ coefficient $\pm1$.
   $Q\subseteq D$ round $X$ meeting no other edge.
   Inside $Q$ the cycle consists of four half-edges:
   two arriving and two leaving. Reconnect
-  them without crossing: join each arriving
-  half-edge to the leaving half-edge on its left by an L-turn inside $Q$.
+  them without crossing: join each arriving half-edge to the leaving
+  half-edge of the other edge, by an L-turn inside $Q$ that cuts the corner
+  between them. The two L-turns lie in opposite quadrants of $Q$, so they do
+  not meet.
   \item \emph{Homology.} The new cycle differs
   from the old by closed step loops inside the
   square $Q\subseteq D$, which are in $B$ by $(\ast)$
