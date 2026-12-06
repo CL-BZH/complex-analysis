@@ -50,6 +50,10 @@ such that every $t$ has a $\delta>0$ with
 We say that $(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
 \end{definition}
 
+More generally, we say that an element $(f,D)$ at $\gamma(0)$ \emph{can be
+continued along $\gamma$} if some continuation $(f_t,D_t)$ along $\gamma$ has
+$f_0=f$ near $\gamma(0)$.
+
 Two function elements at the same point
 $c$ define the same \emph{germ} at $c$ if
 they agree on a neighbourhood of $c$, that is (identity theorem) on the
@@ -87,7 +91,15 @@ Since $0\in T$ and $[0,1]$ is connected, $T=[0,1]$.
 So continuation along a path, when it exists, gives a well-defined germ at
 the end point. It need not exist: the element
 $(\frac1{1-z},\ball0{1})$ cannot be continued
-along a path through $1$.
+along a path $\gamma$ from $0$ through $1$. Indeed, suppose $(f_t,D_t)$ is
+such a continuation, and let $t^*$ be the first time with $\gamma(t^*)=1$. For
+$t<t^*$, the elements $\bigl(\frac1{1-z},\ball{\gamma(s)}{\abs{1-\gamma(s)}}
+\bigr)$, $s\in[0,t]$, form another continuation along $\gamma|_{[0,t]}$, so
+$f_t=\frac1{1-z}$ near $\gamma(t)$ (\cref{continuation:thm:uniqueness}). For
+$s<t^*$ close to $t^*$, $f_{t^*}=f_s$ near $\gamma(s)\in D_{t^*}$, so
+$f_{t^*}=\frac1{1-z}$ near $\gamma(s)$, hence on the connected set
+$D_{t^*}\setminus\{1\}$ (\cref{cauchy-formula:thm:identity}). Then $f_{t^*}$
+is unbounded near $1\in D_{t^*}$, which contradicts its continuity there.
 
 \begin{example}[The logarithm around the origin]
 \label{continuation:ex:log}
@@ -123,20 +135,25 @@ particular $R$ is continuous.
 Let $F_t$ be the sum of the Taylor series
 of $f_t$ at $\gamma(t)$, holomorphic on
 $B_t=\ball{\gamma(t)}{R(t)}$ and equal to $f_t$
-on $D_t$ (\cref{cauchy-formula:cor:radius}).
-For $s$ close to $t$, $F_s=F_t$ near $\gamma(s)$
+on $D_t$ (\cref{cauchy-formula:thm:taylor,cauchy-formula:cor:radius}).
+Let $\delta_t$ be the $\delta$ of the definition at $t$. For
+$\abs{s-t}<\delta_t$, $F_s=F_t$ near $\gamma(s)$
 (both equal $f_s=f_t$ there), hence on the
 convex set $B_s\cap B_t$. If $R(t)=\infty$,
 $F_t$ is entire and its Taylor series at
 $\gamma(s)$, which is that of $F_s$, has
-infinite radius; so $R(s)=\infty$. The set where
-$R=\infty$ is therefore open, and by the symmetric argument its complement is
-open too; $[0,1]$ being connected, one of them is empty. If $R$ is finite, $F_t$
+infinite radius; so $R(s)=\infty$. If $R(t)<\infty$ and $R(s)=\infty$, then
+$B_s\cap B_t=B_t$, so $F_t=F_s$ on $B_t$ and the Taylor series of $F_t$ at
+$\gamma(t)$ is that of the entire function $F_s$, of infinite radius: a
+contradiction. So both $\{R=\infty\}$ and $\{R<\infty\}$ are open, and
+$[0,1]$ being connected, one of them is empty. If $R$ is finite, take $s$ with
+$\abs{s-t}<\delta_t$ and $\abs{\gamma(s)-\gamma(t)}<R(t)/2$. Then $F_t$
 is holomorphic on the disc $\ball{\gamma(s)}{R(t)-\abs{\gamma(s)
   -\gamma(t)}}\subseteq B_t$ and equals $F_s$ near
 $\gamma(s)$, so (\cref{cauchy-formula:cor:radius})
-$R(s)\ge R(t)-\abs{\gamma(s)-\gamma(t)}$; exchange $s$
-and $t$.
+$R(s)\ge R(t)-\abs{\gamma(s)-\gamma(t)}>\abs{\gamma(s)-\gamma(t)}$. So
+$\gamma(t)\in B_s$, $F_s=F_t$ near $\gamma(t)$, and the same argument with
+$s$ and $t$ exchanged gives $R(t)\ge R(s)-\abs{\gamma(s)-\gamma(t)}$.
 \end{proof}
 
 % =====================================================================
@@ -146,7 +163,8 @@ and $t$.
 
 A power series with radius $1$ always has at least one singular point on the
 unit circle, a point near which its sum has no holomorphic extension
-(\cref{continuation:exr:singular-point}). It may have nothing else.
+(\cref{continuation:exr:singular-point} proves this). It may have nothing
+else.
 
 \begin{example}[A natural boundary]
 \label{continuation:ex:natural}
@@ -246,9 +264,18 @@ $p\in[z,w]$. So $F$ is holomorphic, and $F=f$ near $z_0$
 \end{proof}
 
 Simple connectivity is essential: $\Log$ can be continued along every path in
-$\C\setminus\{0\}$ (by elements as in
-\cref{continuation:ex:log}), but no holomorphic
-logarithm exists there (\cref{contour-integrals:cor:no-log}).
+$\C\setminus\{0\}$, but no holomorphic
+logarithm exists there (\cref{contour-integrals:cor:no-log}). Along a path
+$\gamma$ starting at $z_0\notin(-\infty,0]$, take a continuous argument
+$\theta$ of $\gamma$ with $\theta(0)=\Arg z_0$
+(\cref{contour-integrals:lem:lifting}) and the elements
+$f_t(z)=\ln\abs{\gamma(t)}+i\theta(t)+\Log\frac z{\gamma(t)}$ on
+$D_t=\ball{\gamma(t)}{\abs{\gamma(t)}}$; as in
+\cref{continuation:ex:log}, $f_s-f_t$ is a constant in $2\pi i\Z$ on
+$D_s\cap D_t$ that vanishes at $\gamma(s)$ for $s$ near $t$ (by the
+uniqueness of continuous arguments, as in the proof of
+\cref{cauchy-theorem:prop:winding-continuous}), and $f_0=\Log$
+near $z_0$.
 
 \begin{mlthread}[Phase unwrapping]
 Signals in radar interferometry, MRI, audio (the phase vocoder) and complex
@@ -301,11 +328,18 @@ over the cuts cancel).
 \emph{Step 3: moving off the line.}
 Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
 $P_\eta=P\cap\{\Im z\ge\eta\}$ for small $\eta>0$,
-a convex polygon in $U\setminus\R$ (or empty), so
-$\int_{\partial P_\eta}F=0$. As $\eta\to0$, $\partial P_\eta$
-converges to $\partial P$: the vertices of $P_\eta$ tend to
-those of $P$, and its edges can be parametrised over fixed intervals so as to
-converge uniformly, with uniformly bounded derivatives. Since $F$ is uniformly
+a compact convex polygon in $U\setminus\R$ (or empty). For $r<\eta$ small,
+its $r$-neighbourhood is convex, open, and contained in $U\cap\Hp$
+(\cref{cauchy-theorem:lem:radius}), so $\int_{\partial P_\eta}F=0$ by
+\cref{cauchy-theorem:thm:star}. As $\eta\to0$, $\partial P_\eta$
+converges to $\partial P$. Each vertex of $P_\eta$ is a vertex of $P$ or the
+point where the line $\Im z=\eta$ crosses an edge of $P$; for small $\eta$
+their number is constant, and listed in order around $P_\eta$ they tend to
+the vertices of $P$ (a vertex of $P$ on $\R$ may be the limit of two of
+them, joined by an edge of length tending to $0$). Parametrise each edge of
+$\partial P_\eta$ linearly over a fixed interval: the parametrisations
+converge uniformly, with uniformly bounded derivatives, to a
+parametrisation of $\partial P$. Since $F$ is uniformly
 continuous on the compact $T$,
 $\int_{\partial P_\eta}F\to\int_{\partial P}F$, which is therefore $0$.
 \end{proof}
@@ -332,7 +366,8 @@ $z\to x\in U^0$ from below, since $f$ is real on $U^0$. Apply
 \cref{continuation:lem:line}.
 \end{proof}
 
-Composing with Möbius maps, the same holds for reflection across a circle:
+Composing with Möbius maps, the same holds for reflection across a circle
+(we state this without writing out the details):
 a function holomorphic on one side of an arc of a circle, continuous up to the
 arc, and taking values on a circle there, extends across it. For example,
 if $f$ is holomorphic on $\D$, continuous on
@@ -387,7 +422,7 @@ staircase.
 \begin{tikzpicture}
 \begin{axis}[width=9cm, height=7.5cm, view={35}{25}, xlabel={$\Re z$},
   ylabel={$\Im z$}, zlabel={$\Im w$}, ztick={-6.28319,0,6.28319},
-  zticklabels={$-2\pi$,$0$,$2\pi$}, xtick={-1,1}, ytick={-1,1},
+  zticklabels={$-2\pi$,$0$,$2\pi$}, xtick={-1,0,1}, ytick={0,1},
   colormap={blues}{color=(bookaccent!25) color=(bookaccent)}]
   \addplot3[surf, shader=faceted interp, opacity=0.9, domain=0.15:1,
     y domain=-2*pi:2*pi, samples=8, samples y=60, z buffer=sort]
@@ -403,10 +438,12 @@ staircase, from one branch $\Log+2\pi ik$ to the next.}
 \label{continuation:fig:log-surface}
 \end{figure}
 
-In general, an algebraic equation $P(z,w)=0$ defines a surface in $\C^2$ which,
+In general, an algebraic equation $P(z,w)=0$, with $P$ an irreducible
+polynomial, defines a surface in $\C^2$ which,
 away from finitely many points, is locally the graph of a holomorphic
 function $w(z)$ (by the holomorphic implicit
-function theorem, not proved here). An abstract
+function theorem; not proved here, see Forster, \emph{Lectures on Riemann
+Surfaces}, Section~8). An abstract
 \emph{Riemann surface} is a connected Hausdorff space with an atlas of charts
 to open subsets of $\C$ whose transition maps are holomorphic. The Riemann
 sphere $\Chat$, with the charts $z$ and $1/z$, is the simplest compact example.

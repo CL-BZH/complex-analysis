@@ -42,12 +42,13 @@ You will learn:
 A \emph{conformal equivalence} (or biholomorphism) between open sets $U$ and
 $V$ is a holomorphic bijection $f\colon U\to V$. If one exists, $U$ and $V$ are
 \emph{conformally equivalent}. A conformal equivalence of $U$ onto itself is an
-\emph{automorphism} of $U$, and these form a group $\operatorname{Aut}(U)$ under
-composition.
+\emph{automorphism} of $U$; their set is written $\operatorname{Aut}(U)$.
 \end{definition}
 
 By \cref{argument-principle:thm:inverse}, a holomorphic bijection has a
-non-vanishing derivative and a holomorphic inverse. So a conformal
+non-vanishing derivative and a holomorphic inverse. So $\operatorname{Aut}(U)$
+is a group under composition: compositions of holomorphic bijections are
+holomorphic bijections, and inverses are holomorphic. So a conformal
 equivalence is conformal at every point, in the sense of
 \cref{differentiability:thm:conformal}, and the inverse of a conformal
 equivalence is one. Harmonic functions on $V$ pull back to harmonic functions
@@ -74,13 +75,7 @@ by $T(\infty)=\infty$ when $c=0$.
 \end{definition}
 
 The condition $ad-bc\ne0$ excludes constant maps. Where $cz+d\ne0$,
-$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$. Composing
-two Möbius maps multiplies their matrices
-$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$
-(check by substitution, including the values
-at $\infty$), and the inverse of $T$ is
-$\frac{dw-b}{-cw+a}$. So the Möbius maps form a
-group, and two matrices define the same map iff they are proportional.
+$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$.
 
 \begin{proposition}[Generators]
 \label{conformal:prop:generators}
@@ -96,19 +91,52 @@ $T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$,
 which is $z\mapsto cz+d$, then $J$, then a
 dilation and a translation. Translations and
 dilations, with $\infty\mapsto\infty$, are
-continuous on $\Chat$ (a neighbourhood of
+continuous on $\Chat$: a neighbourhood of
 $\infty$ is the exterior of a disc together
-with $\infty$), and $J$ is an isometry of the chordal metric
-(\cref{complex-plane:prop:inversion}). So every Möbius map is continuous on
-$\Chat$, and so is its inverse.
+with $\infty$ (\cref{complex-plane:def:extended}), and
+$\abs{az+b}\ge\abs a\abs z-\abs b\to\infty$ as $\abs z\to\infty$. And $J$
+is an isometry of the chordal metric (\cref{complex-plane:prop:inversion}).
+The decomposition also holds at the two special points: for $c\ne0$, the
+point $-d/c$ goes to $0$, then to $\infty$, which the last two maps fix;
+and $\infty$ goes to $\infty$, then $0$, then $\frac ac$. So every Möbius map
+is continuous on $\Chat$. Its inverse is the Möbius map
+$w\mapsto\frac{dw-b}{-cw+a}$ (solve $w=T(z)$ for $z$, and check the two
+special points), so it is continuous too.
+\end{proof}
+
+\begin{proposition}[The Möbius group]
+\label{conformal:prop:group}
+The composition of the Möbius maps with matrices $M_1,M_2$ (in the notation
+$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$) is the Möbius map with
+matrix $M_1M_2$. So the Möbius maps form a group under composition, and two
+matrices define the same map iff they are proportional.
+\end{proposition}
+
+\begin{proof}
+For $z\in\C$ outside the at most three points where a denominator vanishes,
+substituting $\frac{a_2z+b_2}{c_2z+d_2}$ into $\frac{a_1w+b_1}{c_1w+d_1}$ and
+multiplying through by $c_2z+d_2$ gives
+\[
+  \frac{(a_1a_2+b_1c_2)z+(a_1b_2+b_1d_2)}{(c_1a_2+d_1c_2)z+(c_1b_2+d_1d_2)},
+\]
+the map of $M_1M_2$, whose determinant is $\det M_1\det M_2\ne0$. Both sides
+are continuous on $\Chat$ (\cref{conformal:prop:generators}) and agree off
+three points, so they agree everywhere. With the inverses found in that
+proposition, the Möbius maps form a group. Proportional matrices clearly
+give the same map. Conversely, if two matrices give the same map, then
+$M_1^{-1}M_2$ gives the identity: $\frac{az+b}{cz+d}=z$ for all but finitely
+many $z$, so $cz^2+(d-a)z-b=0$ for infinitely many $z$, hence $c=b=0$ and
+$a=d$, and $M_2=aM_1$.
 \end{proof}
 
 Under stereographic projection, $J$ is the rotation of the sphere by the angle
 $\pi$ about the $x_1$-axis, $(x_1,x_2,x_3)\mapsto(x_1,-x_2,-x_3)$
-(\cref{complex-plane:exr:inversion}); more generally one can check that the maps
+(\cref{complex-plane:exr:inversion}). More generally, the maps
 $z\mapsto\frac{az-\bar c}{cz+\bar a}$ with
 $\abs a^2+\abs c^2=1$ are exactly the rotations of the
-sphere ($J$ is the case $a=0$, $c=i$). So the sphere, rather than the plane, is
+sphere ($J$ is the case $a=0$, $c=i$); we do not prove this (see Needham,
+\emph{Visual Complex Analysis}, Chapter~6).
+So the sphere, rather than the plane, is
 the natural home of Möbius maps, and $\infty$
 plays no special role there. In fact
 every conformal bijection of $\Chat$ is a Möbius map: such a map is meromorphic
@@ -116,16 +144,30 @@ on $\C$ with a pole or a removable singularity at $\infty$, hence rational
 (\cref{laurent:thm:rational}), and \cref{conformal:exr:fixed} shows that an
 injective rational map is Möbius.
 
+\begin{definition}[Generalised circle]
+\label{conformal:def:circle}
 A \emph{generalised circle} is a circle in
-$\C$, or a line together with $\infty$. On
-the sphere, both are circles. In the plane, each is the zero set of an
-equation
+$\C$, or a line together with $\infty$.
+\end{definition}
+
+On the sphere, both are circles. In the plane, the circles and lines are
+exactly the zero sets of the equations
 \begin{equation}
 \label{conformal:eq:circle}
-  A\abs z^2+\bar Bz+B\bar z+C=0,\qquad A,C\in\R,\ B\in\C,\ \abs B^2>AC,
+  A\abs z^2+\bar Bz+B\bar z+C=0,\qquad A,C\in\R,\ B\in\C,\ \abs B^2>AC
 \end{equation}
-which is a line when $A=0$ and the circle $C(-B/A;\sqrt{\abs B^2-AC}/\abs A)$
-when $A\ne0$ (complete the square), with $\infty$ added when $A=0$.
+(see also \cref{complex-plane:exr:circles}). Indeed, if $A\ne0$, divide by
+$A$ and complete the square with
+\[
+  \abs{z+B/A}^2=\abs z^2+\frac{\bar Bz+B\bar z}A+\frac{\abs B^2}{A^2}:
+\]
+\eqref{conformal:eq:circle} becomes
+$\abs{z+B/A}^2=\frac{\abs B^2-AC}{A^2}$, the circle
+$C(-B/A;\sqrt{\abs B^2-AC}/\abs A)$. If $A=0$, then $B\ne0$ and the
+equation reads $2\Re(\bar Bz)=-C$: a line. Conversely, $C(c;r)$ is given by
+$A=1$, $B=-c$, $C=\abs c^2-r^2$, and every line has the form
+$\Re(\bar Bz)=t$ with $B\ne0$, $t\in\R$. For a line, $\infty$ is added to the
+zero set to get the generalised circle.
 
 \begin{theorem}[Möbius maps preserve generalised circles]
 \label{conformal:thm:circles}
@@ -138,10 +180,16 @@ Translations, rotations and dilations clearly map circles to circles and
 lines to lines. For $J$, substitute $z=1/w$ in \eqref{conformal:eq:circle} and
 multiply by $\abs w^2$: $A+\bar B\bar w+Bw+C\abs w^2=0$,
 an equation of the same type
-with $(A,B,C)$ replaced by $(C,\bar B,A)$ and the same discriminant. The points
-$0$ and $\infty$ are exchanged consistently:
-$0$ is on the first set iff $C=0$ iff
-$\infty$ is on the image.
+with $(A,B,C)$ replaced by $(C,\bar B,A)$ and the same discriminant. Since
+$w=1/z$ is a bijection of $\C\setminus\{0\}$, a point $z\ne0$ satisfies the
+first equation iff $w=1/z$ satisfies the second; so $J$ maps the first set
+minus $\{0,\infty\}$ onto the second minus $\{0,\infty\}$. The points $0$ and
+$\infty$ are exchanged consistently: $0$ is on the first set iff $C=0$ iff
+the second equation has no $\abs w^2$ term, that is, iff it describes a line,
+whose generalised circle contains $\infty=J(0)$; and symmetrically
+$\infty$ is on the first set iff $A=0$ iff the second equation has no
+constant term, iff $0=J(\infty)$ is on the second.
+So $J$ maps the generalised circle onto a generalised circle.
 \end{proof}
 
 \begin{proposition}[Three points determine a Möbius map]
@@ -166,10 +214,17 @@ $S'\circ T_2\circ S^{-1}$ for any other solution
 $T_2$.
 \end{proof}
 
-The value $S(z)$ is the \emph{cross-ratio}
-$(z,z_1,z_2,z_3)$. Since $S\circ T^{-1}$ sends
-$T(z_1),T(z_2),T(z_3)$ to $0,1,\infty$, the cross-ratio is invariant:
-$(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$. Because three points determine a
+\begin{definition}[Cross-ratio]
+\label{conformal:def:cross-ratio}
+For distinct $z_1,z_2,z_3\in\Chat$, the \emph{cross-ratio}
+$(z,z_1,z_2,z_3)$ is $S(z)$, with $S$ the Möbius map of the proof of
+\cref{conformal:prop:three-points}.
+\end{definition}
+
+The cross-ratio is invariant under every Möbius map $T$:
+$(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$, because $S\circ T^{-1}$ is Möbius
+and sends $T(z_1),T(z_2),T(z_3)$ to
+$0,1,\infty$. Because three points determine a
 generalised circle, and the real line through $0,1,\infty$ is one, four distinct
 points lie on a generalised circle iff their cross-ratio is real
 (\cref{conformal:exr:cross-ratio}).
@@ -187,8 +242,10 @@ Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=L, width=6.6cm, height=5cm, axis lines=middle,
-  xmin=-3.2, xmax=3.2, ymin=-0.2, ymax=3.2, xtick={-2,2}, ytick={1,2},
+\begin{axis}[name=L, width=6.6cm, height=5cm, axis lines=left,
+  xmin=-3.2, xmax=3.2, ymin=-0.2, ymax=3.2, xtick={-2,0,2}, ytick={0,1,2},
+  extra x ticks={0}, extra x tick labels={}, extra y ticks={0},
+  extra y tick labels={}, extra tick style={grid=major},
   title={$\Hp$}, axis equal image]
   \foreach \c in {0.5,1,2}{
     \addplot[thick, bookaccent, domain=-3:3, samples=2] ({x},{\c});}
@@ -197,8 +254,10 @@ Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
   \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,1)};
 \end{axis}
 \begin{axis}[at={(L.east)}, anchor=west, xshift=1.2cm, width=5.4cm,
-  height=5.4cm, axis lines=middle, xmin=-1.15, xmax=1.15, ymin=-1.15,
-  ymax=1.15, xtick={-1,1}, ytick={-1,1}, title={$\D$}, axis equal image]
+  height=5.4cm, axis lines=left, xmin=-1.15, xmax=1.15, ymin=-1.15,
+  ymax=1.15, xtick={-1,0,1}, ytick={-1,0,1}, extra x ticks={0},
+  extra x tick labels={}, extra y ticks={0}, extra y tick labels={},
+  extra tick style={grid=major}, title={$\D$}, axis equal image]
   \addplot[gray, domain=0:360, samples=100] ({cos(x)},{sin(x)});
   \foreach \c in {0.5,1,2}{
     \addplot[thick, bookaccent, domain=-1.55:1.55, samples=200]
@@ -214,8 +273,9 @@ Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \caption{The Cayley map $C(z)=\frac{z-i}{z+i}$ of
 \cref{conformal:ex:cayley}, plotted from the formula: the horizontal lines
 $\Im z=\frac12,1,2$ (blue) and the vertical half-lines $\Re z=-1,0,1$
-(orange) of $\Hp$ go to circles and arcs in $\D$ through $1=C(\infty)$,
-crossing at right angles as conformality requires; $i$ goes to $0$.}
+(orange) of $\Hp$ go to circles through $1=C(\infty)$, minus that point, and
+to arcs from the unit circle to $1$. They cross at right angles, as
+conformality requires; $i$ goes to $0$.}
 \label{conformal:fig:cayley}
 \end{figure}
 
@@ -262,7 +322,8 @@ and $\varphi_a'(a)=\frac1{1-\abs a^2}$.
 \begin{theorem}[Automorphisms of the disc]
 \label{conformal:thm:aut-disc}
 $\operatorname{Aut}(\D)
-  =\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\ a\in\D\}$. In particular every automorphism of
+  =\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\ a\in\D\}$.
+  In particular every automorphism of
 $\D$ is a Möbius map, and those fixing $0$ are the rotations.
 \end{theorem}
 
@@ -280,16 +341,18 @@ $f=g\circ\varphi_a=e^{i\theta}\varphi_a$.
 Conjugating by the Cayley map, $\operatorname{Aut}(\Hp)
   =C^{-1}\circ\operatorname{Aut}(\D)\circ C$ consists of the maps
 $\frac{az+b}{cz+d}$ with $a,b,c,d$ real and
-$ad-bc>0$ (\cref{conformal:exr:half-plane}).
-And $\operatorname{Aut}(\C)$ consists of the maps $az+b$, $a\ne0$
-(\cref{argument-principle:exr:injective}).
+$ad-bc>0$, which may be normalised to $ad-bc=1$ by scaling the matrix
+(\cref{conformal:exr:half-plane} proves this). And
+$\operatorname{Aut}(\C)$ consists of the maps $az+b$, $a\ne0$
+(\cref{argument-principle:exr:injective} proves this).
 
 \begin{mlthread}[Hyperbolic embeddings and the Poincaré disc]
 The disc carries the \emph{Poincaré metric}
 $\dd s=\frac{2\abs{\dd z}}{1-\abs z^2}$, with distance
 $d(z,w)=2\operatorname{artanh}\abs{\varphi_w(z)}$.
 Its isometries are the automorphisms of
-$\D$ and their conjugates, and by the Schwarz--Pick lemma
+$\D$ and their compositions with $z\mapsto\bar z$ (a fact of hyperbolic
+geometry not proved here), and by the Schwarz--Pick lemma
 (\cref{conformal:exr:schwarz-pick}) every holomorphic self-map of $\D$ is a
 contraction for it. Distances blow up near the boundary, so trees embed in
 the disc with low distortion: the number of points at distance $r$ from $0$
@@ -316,14 +379,23 @@ Explicit conformal equivalences are built by composing a few standard maps.
         $re^{i\theta}\mapsto r^\beta e^{i\beta\theta}$ ($r>0$,
         $0<\theta<\alpha$) of $z^\beta$ is a conformal equivalence of
         the sector $\{re^{i\theta}:r>0,\ 0<\theta<\alpha\}$
-        onto the sector of opening $\beta\alpha$. For
+        onto the sector of opening $\beta\alpha$. It is $e^{\beta L(z)}$,
+        with $L$ the branch of the logarithm with argument in $(0,2\pi)$
+        of \cref{residues:ex:keyhole}, so it is holomorphic; it is a
+        bijection because $r\mapsto r^\beta$ is a bijection of $(0,\infty)$,
+        $\theta\mapsto\beta\theta$ one of $(0,\alpha)$ onto $(0,\beta\alpha)$,
+        and $\beta\alpha\le2\pi$ (\cref{power-series:thm:periodic}(iii)). For
         example $z^2$ maps the first quadrant onto $\Hp$.
   \item \emph{Exponential.} $e^z$ maps the
   strip $\{0<\Im z<\pi\}$ onto $\Hp$, and the
-        horizontal lines to rays from $0$; its inverse is $\Log$.
+        horizontal lines to rays from $0$, since $e^{x+iy}=e^xe^{iy}$ with
+        $e^x$ running over $(0,\infty)$ and $y$ over $(0,\pi)$
+        (\cref{power-series:thm:periodic}(iii)); its inverse is $\Log$.
   \item \emph{Möbius maps} move generalised
   circles: $\frac{1+z}{1-z}$ maps $\D$ onto the
-        right half-plane, and a lens bounded by two circular arcs meeting at
+        right half-plane, since
+        $\Re\frac{1+z}{1-z}=\frac{1-\abs z^2}{\abs{1-z}^2}$ and the inverse
+        is $\frac{w-1}{w+1}$; and a lens bounded by two circular arcs meeting at
         $p,q$ onto a sector, by sending $p\mapsto0$ and $q\mapsto\infty$.
 \end{itemize}
 
@@ -349,9 +421,12 @@ conformal equivalence of $U$ onto $\D$ sending $1$ to $0$.
 \label{conformal:sec:riemann}
 % =====================================================================
 
+\begin{definition}[Normal family]
+\label{conformal:def:normal}
 A family $\mathcal F\subseteq\Hol(U)$ is \emph{normal}
 if every sequence in $\mathcal F$ has a subsequence
 that converges uniformly on compact subsets of $U$.
+\end{definition}
 
 \begin{theorem}[Montel]
 \label{conformal:thm:montel}
@@ -429,7 +504,8 @@ Montel's theorem a subsequence converges uniformly on compact sets to a
 holomorphic $f$, and the derivatives converge too
 (\cref{cauchy-formula:thm:weierstrass}), so $\abs{f'(z_0)}=s>0$ and $f$ is not
 constant. By Hurwitz (\cref{argument-principle:thm:hurwitz}), $f$ is injective;
-$\abs f\le1$, and $f$ is open, so $f(U)\subseteq\D$.
+$f(z_0)=\lim f_n(z_0)=0$; $\abs f\le1$, and $f$ is open, so
+$f(U)\subseteq\D$.
 So $f\in\mathcal F$ with $\abs{f'(z_0)}=s$.
 
 \emph{Step 3: the maximiser is onto.} Suppose
@@ -472,7 +548,8 @@ of closed paths from $\D$, which is
 convex; the other implications are
 \cref{cauchy-theorem:thm:simply-connected,cauchy-formula:cor:simply-connected}.)
 The theorem says nothing about the boundary; Carathéodory's theorem
-(not proved here) says that if $\partial U$ is a Jordan curve, $f$ extends to a
+(not proved here; see Pommerenke, \emph{Boundary Behaviour of Conformal
+Maps}, Chapter~2) says that if $\partial U$ is a Jordan curve, $f$ extends to a
 homeomorphism $\cl U\to\cl\D$.
 \end{remark}
 
@@ -552,7 +629,8 @@ identity map.
 
 \begin{exercise}[The Joukowski map]
 \label{conformal:exr:joukowski}
-Let $J(z)=\frac12(z+\frac1z)$. Show that $J$ is a conformal equivalence of
+Let $\Phi(z)=\frac12(z+\frac1z)$. Show that $\Phi$ is a conformal
+equivalence of
 $\{\abs z>1\}$ onto $\C\setminus[-1,1]$, and
 that it maps the circle $\abs z=r>1$ onto an
 ellipse with foci $\pm1$. What is the image of $\D\setminus\{0\}$?

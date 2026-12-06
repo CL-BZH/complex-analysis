@@ -96,38 +96,39 @@ so $f$ has a real matrix $M$. Dividing $M$ by $\sqrt{\abs{\det M}}$ makes
 $\det M=\pm1$; if it were $-1$, the computation above would give
 $\Im f(z)=-\Im z/\abs{cz+d}^2<0$ on $\Hp$. So $\det M=1$.
 
-A matrix gives the identity iff it is $\lambda I$; real entries and $\det=1$
+A matrix gives the identity iff it is $\lambda I$
+(Proposition~\ref*{book-conformal:prop:group}); real entries and $\det=1$
 force $\lambda^2=1$, so $\lambda=\pm1$. Thus
 $\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:joukowski}
-\emph{Injectivity.} $J(z)=J(w)$ iff
+\emph{Injectivity.} $\Phi(z)=\Phi(w)$ iff
 $(z-w)\bigl(1-\frac1{zw}\bigr)=0$, that is $z=w$ or $zw=1$;
 the latter is impossible if $\abs z,\abs w>1$.
 
 \emph{Image.} For $z=re^{i\theta}$,
 \[
-  J(z)=\frac12\Bigl(r+\frac1r\Bigr)\cos\theta+\frac
+  \Phi(z)=\frac12\Bigl(r+\frac1r\Bigr)\cos\theta+\frac
   i2\Bigl(r-\frac1r\Bigr)\sin\theta,
 \]
-so $J$ maps the circle $\abs z=r>1$ onto the ellipse with semi-axes
+so $\Phi$ maps the circle $\abs z=r>1$ onto the ellipse with semi-axes
 $A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)$,
 whose foci are $\pm\sqrt{A^2-B^2}=\pm1$. On the
-unit circle, $J(e^{i\theta})=\cos\theta\in[-1,1]$.
-Given $w\in\C$, the equation $J(z)=w$ is
+unit circle, $\Phi(e^{i\theta})=\cos\theta\in[-1,1]$.
+Given $w\in\C$, the equation $\Phi(z)=w$ is
 $z^2-2wz+1=0$, whose two roots (with multiplicity) have product $1$. If
 $w\notin[-1,1]$, no root lies on the unit
 circle, so exactly one root has modulus
-$>1$. Hence $J$ maps $\{\abs z>1\}$ bijectively
+$>1$. Hence $\Phi$ maps $\{\abs z>1\}$ bijectively
 onto $\C\setminus[-1,1]$, and it is a
 conformal equivalence (a holomorphic bijection). If $w\in[-1,1]$, the roots have
 modulus $1$, so no point of $\{\abs z>1\}$ maps there.
 
-Since $J(1/z)=J(z)$ and $z\mapsto1/z$ maps
-$\D\setminus\{0\}$ onto $\{\abs z>1\}$, $J$ also maps
+Since $\Phi(1/z)=\Phi(z)$ and $z\mapsto1/z$ maps
+$\D\setminus\{0\}$ onto $\{\abs z>1\}$, $\Phi$ also maps
 $\D\setminus\{0\}$ conformally onto
-$\C\setminus[-1,1]$. (In aerodynamics, $J$ maps circles
+$\C\setminus[-1,1]$. (In aerodynamics, $\Phi$ maps circles
 through $-1$ passing near $1$ onto airfoil-shaped curves, the Joukowski
 profiles.)
 
@@ -179,7 +180,9 @@ around $0$, which is outside the domain
 \solution{conformal:exr:fixed}
 (a) Let $T(z)=\frac{az+b}{cz+d}$. If $c\ne0$, then
 $T(\infty)=a/c\ne\infty$, and the finite fixed
-points solve $cz^2+(d-a)z-b=0$, a genuine quadratic: one or two roots. If $c=0$,
+points solve $cz^2+(d-a)z-b=0$, a genuine quadratic: one or two roots. (The
+point $-d/c$, sent to $\infty$, is not fixed, and it is not a root: the
+left side is $\frac{ad-bc}c\ne0$ there.) If $c=0$,
 $\infty$ is fixed and the finite fixed points solve $(a-d)z=-b$: one solution if
 $a\ne d$, none if $a=d$, $b\ne0$ (a
 translation), and every $z$ if $a=d$, $b=0$ (the
