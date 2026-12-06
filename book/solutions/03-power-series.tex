@@ -31,9 +31,15 @@ there is $N$ with $\abs{c_{n+1}}\le\beta'\abs{c_n}$ for $n\ge N$, hence
 $\abs{c_n}\le\abs{c_N}\beta'^{\,n-N}$ for $n\ge N$, and
 $\abs{c_n}^{1/n}\le(\abs{c_N}\beta'^{-N})^{1/n}\beta'\to\beta'$. So
 $\limsup\abs{c_n}^{1/n}\le\beta'$ for every $\beta'>\beta$, that is,
-$\limsup\abs{c_n}^{1/n}\le\beta$. The inequality
-$\liminf\abs{c_{n+1}/c_n}\le\liminf\abs{c_n}^{1/n}$ is proved in the same way
-with $\abs{c_{n+1}}\ge\alpha'\abs{c_n}$ for $\alpha'$ below the $\liminf$. If
+$\limsup\abs{c_n}^{1/n}\le\beta$. For the lower inequality, let
+$\alpha=\liminf\abs{c_{n+1}/c_n}$ and suppose $\alpha>0$ (otherwise there is
+nothing to prove). For $0<\alpha'<\alpha$ there is $N$ with
+$\abs{c_{n+1}}\ge\alpha'\abs{c_n}$ for $n\ge N$, hence
+$\abs{c_n}\ge\abs{c_N}\alpha'^{\,n-N}$ for $n\ge N$, and
+$\abs{c_n}^{1/n}\ge(\abs{c_N}\alpha'^{-N})^{1/n}\alpha'\to\alpha'$ (here
+$c_N\ne0$, as the ratios are defined). So
+$\liminf\abs{c_n}^{1/n}\ge\alpha'$ for every $\alpha'<\alpha$, that is,
+$\liminf\abs{c_{n+1}/c_n}\le\liminf\abs{c_n}^{1/n}$. If
 $\abs{c_n/c_{n+1}}\to\ell$, then
 $\abs{c_{n+1}/c_n}\to1/\ell$ (with $1/0=\infty$,
 $1/\infty=0$), so the four quantities in the chain are equal to $1/\ell$,
@@ -145,7 +151,9 @@ least $\abs z$, for every such $z$.
 For $\abs z<1$, $\Re(1+z)>0$, so $1+z\notin(-\infty,0]$ and $f(z)=\Log(1+z)$
 is holomorphic on $\D$ with $f'(z)=\frac1{1+z}$
 (Theorem~\ref*{book-power-series:thm:log} and the chain rule). The series
-$g(z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ has radius $1$ and, by
+$g(z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ has radius $1$ (the ratio of
+consecutive coefficients has modulus $\frac{n+1}n\to1$,
+Exercise~\ref*{book-power-series:exr:ratio}) and, by
 Theorem~\ref*{book-power-series:thm:holomorphic},
 $g'(z)=\sum_{n\ge1}(-1)^{n+1}z^{n-1}=\sum_{m\ge0}(-z)^m=\frac1{1+z}$. So
 $(f-g)'=0$ on the domain $\D$, $f-g$ is constant

@@ -35,11 +35,16 @@ convergence (\emph{Topology}, Chapter~22); $\limsup$ of real sequences.}
 \label{power-series:sec:uniform}
 % =====================================================================
 
+\begin{definition}[Uniform convergence]
+\label{power-series:def:uniform}
 Let $S\subseteq\C$ and let $f_n$, $f$ be functions from $S$ to $\C$. The
 sequence $(f_n)$ \emph{converges uniformly} to $f$ on $S$ if
-$\sup_{z\in S}\abs{f_n(z)-f(z)}\to0$. A uniform limit of continuous
-functions is continuous (\emph{Topology}, Chapter~22). A series
-$\sum_nf_n$ converges uniformly if its partial sums do.
+$\sup_{z\in S}\abs{f_n(z)-f(z)}\to0$. A series $\sum_nf_n$ converges
+uniformly if its partial sums do.
+\end{definition}
+
+A uniform limit of continuous
+functions is continuous (\emph{Topology}, Chapter~22).
 
 \begin{theorem}[Weierstrass $M$-test]
 \label{power-series:thm:m-test}
@@ -101,7 +106,10 @@ $1/\abs{z-a}<\rho<L$ gives $\abs{c_n(z-a)^n}>(\rho\abs{z-a})^n$ for infinitely
 many $n$, which is unbounded.)
 \end{proof}
 
-The open disc $\ball aR$ is the \emph{disc of convergence}. On its boundary
+Consequently $R=\sup\{\abs{z-a}:\text{the series converges at }z\}$: two
+power series centred at $a$ that converge at the same points have the same
+radius. The open disc $\ball aR$ is the \emph{disc of convergence}. On its
+boundary
 circle anything can happen (\cref{power-series:ex:boundary}). When the limit
 exists, the ratio test gives $R=\lim\abs{c_n/c_{n+1}}$
 (\cref{power-series:exr:ratio}).
@@ -109,14 +117,21 @@ exists, the ratio test gives $R=\lim\abs{c_n/c_{n+1}}$
 \begin{example}[Three radii]
 \label{power-series:ex:radii}
 (a) $\sum z^n$: $c_n=1$, $R=1$; inside the disc, $\sum_{n=0}^Nz^n=
-\frac{1-z^{N+1}}{1-z}\to\frac1{1-z}$. (b) $\sum\frac{z^n}{n!}$: by the ratio
-test $R=\lim(n+1)=\infty$. (c) $\sum n!\,z^n$: $R=\lim\frac1{n+1}=0$; the
-series converges only at $z=0$.
+\frac{1-z^{N+1}}{1-z}\to\frac1{1-z}$. (b) $\sum\frac{z^n}{n!}$: for fixed $z$
+and $n\ge2\abs z$, the ratio of consecutive terms is $\frac{\abs z}{n+1}\le
+\frac12$, so the terms are eventually bounded by a geometric sequence of
+ratio $\frac12$ and the series converges for every $z$; by
+\cref{power-series:thm:radius}(ii), $R=\infty$. (c) $\sum n!\,z^n$: for
+$z\ne0$ the ratio of consecutive terms is $(n+1)\abs z\to\infty$, so
+$\abs{n!\,z^n}\to\infty$ and the series diverges; by
+\cref{power-series:thm:radius}(i), $R=0$, and the series converges only at
+$z=0$.
 \end{example}
 
 \begin{example}[Behaviour on the boundary circle]
 \label{power-series:ex:boundary}
-All three series below have $R=1$. $\sum z^n$ diverges at every point of
+All three series below have $R=1$ (since $n^{1/n}\to1$, see the proof of
+\cref{power-series:thm:holomorphic}). $\sum z^n$ diverges at every point of
 the unit circle (its terms have modulus $1$). $\sum\frac{z^n}{n^2}$ converges
 absolutely at every point of the circle, since $\sum\frac1{n^2}<\infty$. And
 $\sum\frac{z^n}n$ diverges at $z=1$ (the harmonic series) but converges at
@@ -139,8 +154,11 @@ $c_n=\dfrac{f^{(n)}(a)}{n!}$.
 \begin{proof}
 We may take $a=0$.
 
-\emph{Same radius.} $n^{1/n}\to1$ (since $\log n/n\to0$), so
-$\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$; the series
+\emph{Same radius.} $n^{1/n}\to1$ (since $\log n/n\to0$), so for $\eps>0$
+and $n$ large, $(1-\eps)\abs{c_n}^{1/n}\le\abs{nc_n}^{1/n}\le(1+\eps)
+\abs{c_n}^{1/n}$, and
+$\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$ (also when it is $0$ or
+$\infty$); the series
 $\sum nc_nz^{n-1}$ and $\sum nc_nz^n=z\sum nc_nz^{n-1}$ converge for the same
 $z\ne0$, so they have the same radius.
 
@@ -198,7 +216,7 @@ The series has infinite radius of convergence
 (\cref{power-series:ex:radii}), so $\exp$ is entire, and term-by-term
 differentiation gives $\exp'=\exp$. For real $x$ it is the real exponential
 (the real exponential is characterised by $y'=y$, $y(0)=1$, or by the same
-series).
+series); in particular $e^x>0$.
 
 \begin{theorem}[Properties of the exponential]
 \label{power-series:thm:exp}
@@ -230,16 +248,27 @@ $\abs{e^{x+iy}}=\abs{e^x}\abs{e^{iy}}=e^x$.
 \label{power-series:def:trig}
 For $z\in\C$,
 \[
-  \cos z=\frac{e^{iz}+e^{-iz}}2=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},
+  \cos z=\frac{e^{iz}+e^{-iz}}2,
   \qquad
-  \sin z=\frac{e^{iz}-e^{-iz}}{2i}=\sum_{k=0}^\infty
-  \frac{(-1)^kz^{2k+1}}{(2k+1)!}.
+  \sin z=\frac{e^{iz}-e^{-iz}}{2i}.
 \]
 \end{definition}
 
-The series follow from the exponential series: in
-$e^{iz}\pm e^{-iz}=\sum\frac{(i^n\pm(-i)^n)z^n}{n!}$ the odd (respectively
-even) terms cancel. Both functions are entire, $\cos'=-\sin$, $\sin'=\cos$,
+\begin{lemma}[Series of the cosine and the sine]
+\label{power-series:lem:trig-series}
+$\cos z=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}$ and $\sin z=
+\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}$ for $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+Adding or subtracting the two convergent series term by term,
+$e^{iz}\pm e^{-iz}=\sum\frac{(i^n\pm(-i)^n)z^n}{n!}$. For $n=2k$,
+$i^{2k}+(-i)^{2k}=2(-1)^k$ and $i^{2k}-(-i)^{2k}=0$; for $n=2k+1$,
+$i^{2k+1}+(-i)^{2k+1}=0$ and $i^{2k+1}-(-i)^{2k+1}=2i(-1)^k$. Divide by $2$,
+respectively $2i$.
+\end{proof}
+
+Both functions are entire, $\cos'=-\sin$, $\sin'=\cos$,
 and directly from the definitions:
 \[
   e^{iz}=\cos z+i\sin z\quad\text{(Euler's formula)},\qquad
@@ -248,7 +277,8 @@ and directly from the definitions:
 the second because $(\cos z+i\sin z)(\cos z-i\sin z)=e^{iz}e^{-iz}=1$. The
 addition formulas follow from $e^{i(z+w)}=e^{iz}e^{iw}$
 (\cref{power-series:exr:addition}). For real $x$, $\cos x$ and $\sin x$ are
-real (real coefficients) and are the functions of real calculus; so
+real (real coefficients) and are the functions of real calculus (they have
+the same Taylor series); so
 $e^{ix}=\cos x+i\sin x$ is consistent with the notation of
 \cref{ch:complex-plane}, and for $z=x+iy$,
 \[
@@ -270,8 +300,14 @@ For real $x$ with $0<x\le2$, the series of $\cos x$ and $\sin x$ are
 alternating, and from the second term on their terms decrease in modulus:
 the ratio of consecutive terms is $\frac{x^2}{(2k+1)(2k+2)}\le\frac4{12}<1$
 for $\cos$ ($k\ge1$) and $\frac{x^2}{(2k+2)(2k+3)}\le\frac4{6}$ for $\sin$
-($k\ge0$). For such an alternating series the sum lies between any two
-consecutive partial sums. So
+($k\ge0$). Grouping the remaining terms in pairs, with $t_k=\frac{2^{2k}}
+{(2k)!}$ strictly decreasing for $k\ge1$ and $s_k=\frac{x^{2k+1}}{(2k+1)!}$
+strictly decreasing for $k\ge0$,
+\begin{gather*}
+  \cos2-\Bigl(1-2+\frac23\Bigr)=-(t_3-t_4)-(t_5-t_6)-\cdots<0,\\
+  \sin x-\Bigl(x-\frac{x^3}6\Bigr)=(s_2-s_3)+(s_4-s_5)+\cdots>0 .
+\end{gather*}
+So
 \[
   \cos2<1-\frac{2^2}2+\frac{2^4}{24}=1-2+\frac23=-\frac13<0,\qquad
   \sin x>x-\frac{x^3}6=x\Bigl(1-\frac{x^2}6\Bigr)\ge x\cdot\frac13>0 .
@@ -310,7 +346,8 @@ crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
 
 \begin{definition}[$\pi$]
 \label{power-series:def:pi}
-$\pi$ is twice the smallest positive zero of $\cos$.
+$\pi$ is twice the smallest positive zero of $\cos$ (which exists by
+\cref{power-series:lem:cos-zero}).
 \end{definition}
 
 \begin{theorem}[Periodicity of the exponential]
@@ -364,12 +401,54 @@ above is the ratio of the circumference of a circle to its diameter. Part
 \cref{ch:complex-plane}.
 \end{remark}
 
+\begin{corollary}[Zeros of the sine and the cosine]
+\label{power-series:cor:trig-zeros}
+$\sin z=0$ iff $z\in\pi\Z$, and $\cos z=0$ iff $z\in\frac\pi2+\pi\Z$.
+\end{corollary}
+
+\begin{proof}
+$\sin z=\frac{e^{iz}-e^{-iz}}{2i}=0$ iff $e^{2iz}=1$ (multiply by
+$2ie^{iz}\ne0$), iff $2iz\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)),
+iff $z\in\pi\Z$. And $\cos z=0$ iff $e^{2iz}=-1=e^{i\pi}$, iff
+$e^{2iz-i\pi}=1$, iff $2z-\pi\in2\pi\Z$.
+\end{proof}
+
+\begin{lemma}[The principal argument is continuous]
+\label{power-series:lem:arg}
+$\Arg$ is continuous on $\C\setminus(-\infty,0]$.
+\end{lemma}
+
+\begin{proof}
+Let $z_0\in\C\setminus(-\infty,0]$, $w_0=z_0/\abs{z_0}$, $t_0=\Arg z_0\in
+(-\pi,\pi)$, and $\eps>0$ with $\abs{t_0}<\pi-\eps$; put
+$I=[-\pi+\eps,\pi-\eps]$.
+
+\emph{Step 1: near $w_0$, unit vectors have their argument in $I$.} The set
+$L=\{e^{it}:t\in[-\pi,-\pi+\eps]\cup[\pi-\eps,\pi]\}$ is compact (a
+continuous image of compact intervals) and does not contain $w_0$: if
+$e^{it}=e^{it_0}$ with $t$ in these intervals, then $t-t_0\in2\pi\Z$ by
+\cref{power-series:thm:periodic}(ii), and $\abs{t-t_0}<2\pi$ forces $t=t_0$,
+which is not in them. So $\delta=\dist(w_0,L)>0$, and every unit vector $w$
+with $\abs{w-w_0}<\delta$ has $\Arg w\in I$.
+
+\emph{Step 2: continuity on $I$.} Let $w_n\to w$ be unit vectors with
+$\Arg w_n\in I$. Every subsequence of $(\Arg w_n)$ has a further subsequence
+converging to some $s\in I$ (Bolzano--Weierstrass), and $e^{is}=w$ by
+continuity of $t\mapsto e^{it}$; so $s=\Arg w$ by
+\cref{power-series:thm:periodic}(iii). Hence $\Arg w_n\to\Arg w$.
+
+\emph{Step 3: conclusion.} The map $z\mapsto z/\abs z$ is continuous and
+$\Arg z=\Arg(z/\abs z)$; for $z$ near $z_0$,
+$\abs{z/\abs z-w_0}<\delta$, and Steps~1
+and~2 give $\Arg z\to t_0$ as $z\to z_0$.
+\end{proof}
+
 \begin{pitfall}[Complex sine and cosine are unbounded]
 For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$.
 The inequalities $\abs{\cos z}\le1$,
 $\abs{\sin z}\le1$ hold on the real axis but
 not on $\C$. On the other hand, the zeros of $\sin$ and $\cos$ are all real
-(\cref{power-series:exr:trig-zeros}).
+(\cref{power-series:cor:trig-zeros}).
 \end{pitfall}
 
 \begin{mlthread}[Complex-step differentiation]
@@ -442,7 +521,7 @@ bijection $\exp\colon L(W)\to W$ with continuous inverse $L$, gives
 $L'(z)=1/\exp'(L(z))=1/e^{L(z)}=1/z$ on $W$.
 
 (i) $\Log$ is continuous because $\ln\abs z$ and $\Arg$ are
-(\cref{complex-plane:exr:arg}), and
+(\cref{power-series:lem:arg}), and
 $e^{\Log z}=\abs ze^{i\Arg z}=z$. Apply (ii).
 
 (iii) $e^{L_1(z)-L_2(z)}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by
@@ -457,24 +536,29 @@ $\Log(zw)=\Log z+\Log w$ fails in general: for $z=w=e^{3i\pi/4}$,
 $\Log z+\Log w=\frac{3i\pi}2$, but $zw=e^{3i\pi/2}=-i$ and
 $\Log(-i)=-\frac{i\pi}2$. When $zw\notin(-\infty,0]$,
 the two sides differ by an element of
-$2\pi i\Z$, and they agree when $\Arg z+\Arg w\in(-\pi,\pi)$, for instance
-when $\Re z,\Re w>0$. There is no branch of the logarithm on
+$2\pi i\Z$, since both have exponential $zw$
+(\cref{power-series:thm:exp,power-series:thm:periodic}). They agree when
+$\Arg z+\Arg w\in(-\pi,\pi)$, for instance when $\Re z,\Re w>0$: then
+$\Log z+\Log w=\ln\abs{zw}+i(\Arg z+\Arg w)$ is a logarithm of $zw$ with
+imaginary part in $(-\pi,\pi)$, and $\Arg(zw)$ is the only argument of
+$zw$ in that interval. There is no branch of the logarithm on
 $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
 \end{pitfall}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=10cm, height=5.6cm, axis lines=middle, xmin=0,
-  xmax=13, ymin=-3.6, ymax=4.2, xtick={3.14159,6.28319,9.42478,12.5664},
-  xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$}, ytick={-3.14159,3.14159},
-  yticklabels={$-\pi$,$\pi$}, xlabel={$t$}, samples=2,
-  legend style={draw=none, font=\small, at={(0.98,0.98)},
-  anchor=north east}, legend cell align=left]
+\begin{axis}[width=10cm, height=7.5cm, axis lines=middle, xmin=0,
+  xmax=13.2, ymin=-3.6, ymax=13.2, xtick={3.14159,6.28319,9.42478,12.5664},
+  xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$},
+  ytick={-3.14159,3.14159,6.28319,12.5664},
+  yticklabels={$-\pi$,$\pi$,$2\pi$,$4\pi$}, xlabel={$t$}, samples=2,
+  legend style={draw=none, font=\small, at={(0.04,0.98)},
+  anchor=north west}, legend cell align=left]
   \addplot[thick, bookaccent, domain=0:pi] {x};
   \addplot[thick, bookaccent, domain=pi:3*pi, forget plot] {x-2*pi};
   \addplot[thick, bookaccent, domain=3*pi:4*pi, forget plot] {x-4*pi};
-  \addplot[thick, bookexample, dashed, domain=0:3.9] {x};
+  \addplot[thick, bookexample, dashed, domain=0:4*pi] {x};
   \legend{{$\Arg(e^{it})$},{$t$}}
 \end{axis}
 \end{tikzpicture}
@@ -498,7 +582,11 @@ $\log a$ may be used instead of $\Log a$; the choice must be stated).
 \end{definition}
 
 The principal power is holomorphic on $\C\setminus(-\infty,0]$ with
-$\frac d{dz}z^\alpha=\alpha z^{\alpha-1}$ (\cref{power-series:exr:powers}).
+$\frac d{dz}z^\alpha=\alpha z^{\alpha-1}$: by the chain rule
+(\cref{differentiability:prop:rules}) and \cref{power-series:thm:log},
+$\frac d{dz}e^{\alpha\Log z}=e^{\alpha\Log z}\cdot\frac\alpha z
+=\alpha e^{\alpha\Log z}e^{-\Log z}=\alpha e^{(\alpha-1)\Log z}$, using
+$e^{u+v}=e^ue^v$ (\cref{power-series:thm:exp}).
 For integer $\alpha=n$ it agrees with $z^n$, since $e^{n\Log z}=(e^{\Log z})^n$.
 For $\alpha=\frac1n$ it is a holomorphic $n$-th root:
 $(z^{1/n})^n=e^{\Log z}=z$.

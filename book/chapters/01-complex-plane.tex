@@ -124,10 +124,12 @@ For $z,w\in\C$:
 (i) With $z=x+iy$, $w=u+iv$: $zw=(xu-yv)+i(xv+yu)$, so
 $\conj{zw}=(xu-yv)-i(xv+yu)$, while
 $\conj z\,\conj w=(x-iy)(u-iv)=(xu-yv)-i(xv+yu)$. The other two identities
-are immediate. (ii) $z+\conj z=2x$ and $z-\conj z=2iy$. (iii)
+are immediate. (ii) $z+\conj z=2x$ and $z-\conj z=2iy$; so $z=\conj z$ iff
+$y=0$. (iii)
 $(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2$; if $z\ne0$, $z\cdot\conj z/\abs z^2=1$.
 (iv) By (iii) and (i), $\abs{zw}^2=zw\,\conj{zw}=z\conj z\,w\conj w
-=\abs z^2\abs w^2$; take square roots of these non-negative numbers.
+=\abs z^2\abs w^2$; take square roots of these non-negative numbers. And
+$\abs{\conj z}^2=x^2+(-y)^2=\abs z^2$.
 (v) $x^2\le x^2+y^2$ and $y^2\le x^2+y^2$.
 \end{proof}
 
@@ -149,7 +151,9 @@ since $\conj zw=\conj{z\conj w}$. As
 $\Re(z\conj w)\le\abs{z\conj w}=\abs z\abs w$,
 we get $\abs{z+w}^2\le(\abs z+\abs w)^2$, which is the first inequality.
 Equality holds iff $\Re(z\conj w)=\abs{z\conj w}$, that is, iff $z\conj w$ is
-a non-negative real number. If $w=0$ this always holds and $w=0\cdot z$. If
+a non-negative real number (for $u=z\conj w$, $\abs u^2=(\Re u)^2+(\Im u)^2$,
+so $\Re u=\abs u$ iff $\Im u=0$ and $\Re u\ge0$).
+If $w=0$ this always holds and $w=0\cdot z$. If
 $w\ne0$, then $z\conj w=t\ge0$ gives $z=tw/\abs w^2$, a non-negative multiple
 of $w$; conversely $z=sw$ with $s\ge0$ gives $z\conj w=s\abs w^2\ge0$.
 
@@ -180,7 +184,8 @@ up to an integer multiple of $2\pi$.
 \label{complex-plane:def:argument}
 For $z\ne0$, an \emph{argument} of $z$ is a real number $\theta$ with
 $z=\abs z(\cos\theta+i\sin\theta)$. The \emph{principal argument}
-$\Arg z$ is the unique argument in $(-\pi,\pi]$.
+$\Arg z$ is the unique argument in $(-\pi,\pi]$ (existence and uniqueness:
+\cref{power-series:thm:periodic}(ii)--(iii)).
 \end{definition}
 
 That an argument exists, and that exactly one lies in $(-\pi,\pi]$, is a fact
@@ -215,8 +220,9 @@ By the addition formulas of real trigonometry,
   &=\cos(\theta+\varphi)+i\sin(\theta+\varphi).
 \end{align*}
 The formula for $zw$ follows by commutativity. De Moivre's formula follows
-for $n\ge0$ by induction, and for $n<0$ from
-$e^{i\theta}e^{-i\theta}=e^{0}=1$.
+for $n\ge0$ by induction, and for $n=-m<0$ from
+$e^{i\theta}e^{-i\theta}=e^{0}=1$: $(e^{i\theta})^{-m}=(e^{-i\theta})^m=
+e^{-im\theta}$ by the case $m\ge0$ applied to $-\theta$.
 \end{proof}
 
 \begin{intuition}
@@ -268,7 +274,8 @@ unit circle.
 \end{theorem}
 
 \begin{proof}
-Write $z=re^{i\theta}$ with $r>0$. By \cref{complex-plane:prop:polar-product},
+Since $w\ne0$, $z=0$ is not a solution; write $z=re^{i\theta}$ with $r>0$.
+By \cref{complex-plane:prop:polar-product},
 $z^n=r^ne^{in\theta}$, and $z^n=w$ iff $r^n=s$ and $n\theta-\varphi$ is a
 multiple of $2\pi$ (two non-zero numbers are equal iff their moduli are
 equal and their arguments differ by a multiple of $2\pi$). So $r=s^{1/n}$
@@ -369,7 +376,9 @@ then $z_n\to x+iy$. The other two statements are those of $\R^2$
 A series $\sum_nz_n$ of complex numbers converges if its partial sums do. If
 $\sum_n\abs{z_n}<\infty$ the series is \emph{absolutely convergent}; it then
 converges, because its partial sums form a Cauchy sequence:
-$\abs{\sum_{k=m+1}^nz_k}\le\sum_{k=m+1}^n\abs{z_k}$.
+$\abs{\sum_{k=m+1}^nz_k}\le\sum_{k=m+1}^n\abs{z_k}$ (the triangle inequality
+for $n-m$ terms, by induction), and the right side is small for large $m$
+because the partial sums of $\sum\abs{z_k}$ form a Cauchy sequence.
 
 \paragraph{Limits and continuity.} Let $S\subseteq\C$, $f\colon S\to\C$ and
 $a$ a limit point of $S$. We write $\lim_{z\to a}f(z)=L$ if for every
@@ -380,13 +389,19 @@ $f=u+iv$ with $u=\Re f$ and $v=\Im f$ real-valued, $f$ is continuous iff
 $u$ and $v$ are, by the inequalities above. Sums, products, quotients
 (where the denominator does not vanish) and compositions of continuous
 functions are continuous; so are $z\mapsto\conj z$, $z\mapsto\abs z$,
-$\Re$ and $\Im$. Polynomials are continuous on $\C$, and rational functions
-$p/q$ on $\{q\ne0\}$.
+$\Re$ and $\Im$. The same rules hold for limits at a point: if $f\to L$ and
+$g\to M$, then $f+g\to L+M$, $fg\to LM$, and $f/g\to L/M$ when $M\ne0$. The
+proofs are those of real analysis, which use only the triangle inequality
+and $\abs{zw}=\abs z\abs w$ (\emph{Topology}, Chapter~22). Polynomials are
+continuous on $\C$, and rational functions $p/q$ on $\{q\ne0\}$.
 
 \begin{pitfall}[The principal argument is not continuous]
 $\Arg$ is continuous on $\C\setminus(-\infty,0]$
-(\cref{complex-plane:exr:arg}) but jumps across the
-negative real axis: $\Arg(-1+i/n)\to\pi$ while $\Arg(-1-i/n)\to-\pi$. No
+(\cref{power-series:lem:arg}; see also \cref{complex-plane:exr:arg}) but
+jumps across the negative real axis: $\Arg(-1+i/n)\in(0,\pi)$ and
+$\Arg(-1-i/n)\in(-\pi,0)$ (the sign of the imaginary part), while both
+points tend to $-1$, whose only arguments near them are $\pm\pi$; so
+$\Arg(-1+i/n)\to\pi$ and $\Arg(-1-i/n)\to-\pi$. No
 choice of argument can be continuous on all of $\C\setminus\{0\}$
 (\cref{contour-integrals:cor:no-log}). This is the
 origin of \emph{branch cuts}.
@@ -447,8 +462,11 @@ constant on $U$.
 \end{proposition}
 
 \begin{proof}
-Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. By hypothesis $A$ and
-$U\setminus A$ are open, $A$ contains $a$, and $U$ is connected; so $A=U$.
+Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. If $z\in A$, $f$ equals
+$f(z)=f(a)$ on a disc around $z$ contained in $U$, so the disc lies in $A$;
+if $z\in U\setminus A$, $f$ equals $f(z)\ne f(a)$ on such a disc, which lies
+in $U\setminus A$. So $A$ and $U\setminus A$ are open,
+$A$ contains $a$, and $U$ is connected; so $A=U$.
 \end{proof}
 
 % =====================================================================
@@ -466,7 +484,8 @@ The \emph{extended complex plane} is $\Chat=\C\cup\{\infty\}$, where
 $\infty$ is a point not in $\C$. A sequence $(z_n)$ in $\C$ \emph{tends to
 $\infty$} if $\abs{z_n}\to\infty$; the sets
 $\{z:\abs z>R\}\cup\{\infty\}$, $R>0$, are the basic neighbourhoods of
-$\infty$.
+$\infty$: a set $V\subseteq\Chat$ is \emph{open} if $V\cap\C$ is open and,
+when $\infty\in V$, $V$ contains some $\{\abs z>R\}\cup\{\infty\}$.
 \end{definition}
 
 This topology has a concrete model. Let
@@ -502,8 +521,12 @@ $(sa,sb,1-s)$, and this point is on $S$ iff
 $s^2(a^2+b^2)+(1-s)^2=1$, that is, $s\bigl(s(\abs z^2+1)-2\bigr)=0$. The
 root $s=0$ gives $N$; the other, $s=2/(\abs z^2+1)$, gives the formula for
 $\pi^{-1}(z)$, and this point is not $N$ since its third coordinate is
-$<1$. The two formulas are continuous and inverse to each other (each was
-obtained by intersecting the same line with the plane or the sphere).
+$<1$. The two formulas are continuous and inverse to each other. For
+$P\ne N$ on $S$, the line through $N$ and $\pi(P)$ is the line $NP$, which
+by the computation just made meets $S$ only at $N$ and at the point given
+by the second formula; so that point is $P$. Conversely, the point given
+by the second formula lies on the line through $N$ and $(a,b,0)$, whose
+only point with $x_3=0$ is $z$.
 
 \emph{Step 3: neighbourhoods of $N$ and of $\infty$.}
 Finally, $\abs{\pi(P)}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}
@@ -585,6 +608,9 @@ metric, $\Chat$ is isometric to $S$, which is compact (closed and bounded in
 $\R^3$). On $\C$, $\pi^{-1}$ and $\pi$ are continuous, so $\chi$ and
 $\abs{\cdot}$ have the same convergent sequences; and the formula for
 $\chi(z,\infty)$ shows that $\chi(z_n,\infty)\to0$ iff $\abs{z_n}\to\infty$.
+For $0<r<2$ the $\chi$-ball of radius $r$ about $\infty$ is
+$\{\abs z>R\}\cup\{\infty\}$ with $R=\sqrt{4/r^2-1}$; so the open sets of
+$\chi$ are those of \cref{complex-plane:def:extended}.
 \end{proof}
 
 \begin{example}[Distances on the sphere]
@@ -596,12 +622,34 @@ And $\chi(n,n+1)=\frac2{\sqrt{1+n^2}\sqrt{1+(n+1)^2}}\to0$: points at unit
 Euclidean distance become chordally close near $\infty$.
 \end{example}
 
+\begin{proposition}[Inversion]
+\label{complex-plane:prop:inversion}
+The map $J\colon\Chat\to\Chat$, $J(z)=1/z$ for $z\ne0,\infty$, $J(0)=\infty$,
+$J(\infty)=0$, is a bijection that preserves $\chi$; in particular it is
+a homeomorphism.
+\end{proposition}
+
+\begin{proof}
+$J\circ J=\id$, so $J$ is a bijection. For $z,w\in\C\setminus\{0\}$,
+multiplying numerator and denominator by $\abs z\abs w$,
+\[
+  \chi(1/z,1/w)=\frac{2\abs{1/z-1/w}}{\sqrt{1+\abs z^{-2}}\sqrt{1+\abs
+  w^{-2}}}=\frac{2\abs{w-z}}{\sqrt{\abs z^2+1}\sqrt{\abs w^2+1}}=\chi(z,w).
+\]
+Next $\chi(J(z),J(\infty))=\chi(1/z,0)=\frac{2\abs{1/z}}{\sqrt{1+\abs
+z^{-2}}}=\frac2{\sqrt{\abs z^2+1}}=\chi(z,\infty)$, and in the same way
+$\chi(J(z),J(0))=\chi(1/z,\infty)=\frac{2\abs z}{\sqrt{\abs z^2+1}}=
+\chi(z,0)$. Finally $\chi(J(0),J(\infty))=\chi(\infty,0)=2$.
+\end{proof}
+
 \begin{intuition}
 On the Riemann sphere, $\infty$ is a point like any other. A statement such
 as ``$f(z)\to\infty$ as $z\to a$'' becomes ``$f$ is continuous at $a$ as a
 map into $\Chat$ with $f(a)=\infty$''. The map $z\mapsto1/z$, with
-$0\mapsto\infty$ and $\infty\mapsto0$, is a continuous bijection of $\Chat$
-(\cref{complex-plane:exr:inversion}): it exchanges the two hemispheres. We
+$0\mapsto\infty$ and $\infty\mapsto0$, is a homeomorphism of $\Chat$
+(\cref{complex-plane:prop:inversion}): it is the half-turn of the sphere
+about the $x_1$-axis, exchanging the two hemispheres
+(\cref{complex-plane:exr:inversion}). We
 study such maps in \cref{ch:conformal}.
 \end{intuition}
 
@@ -689,10 +737,9 @@ of $\C\setminus\{0\}$ onto itself.
 
 \begin{exercise}[Inversion on the sphere]
 \label{complex-plane:exr:inversion}
-Define $J\colon\Chat\to\Chat$ by $J(z)=1/z$ for $z\ne0,\infty$,
-$J(0)=\infty$, $J(\infty)=0$. Show that $\chi(J(z),J(w))=\chi(z,w)$ for all
-$z,w$, so that $J$ is an isometry of the chordal metric, and describe $J$
-as a map of the sphere $S$.
+Let $J\colon\Chat\to\Chat$ be the inversion of
+\cref{complex-plane:prop:inversion}. Describe $J$ as a map of the sphere
+$S$: show that $\pi^{-1}(J(z))$ is obtained from $\pi^{-1}(z)$ by a rotation.
 \end{exercise}
 
 \begin{exercise}[Staircase paths and the components of an open set]

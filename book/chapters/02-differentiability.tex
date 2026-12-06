@@ -113,8 +113,10 @@ differentiable at $a$ and $(g\circ f)'(a)=g'(f(a))f'(a)$.
 
 \begin{proof}
 The proofs of real calculus apply word for word, since they only use the
-field operations and the limits of \cref{ch:complex-plane}. We give two of
-them. For the product,
+field operations and the limits of \cref{ch:complex-plane}. The difference
+quotient of $f+g$ (of $\lambda f$) is the sum (the $\lambda$-multiple) of
+the quotients, and a constant has derivative $0$. We give the other three
+proofs. For the product,
 \[
   \frac{f(a+h)g(a+h)-f(a)g(a)}h=\frac{f(a+h)-f(a)}h\,g(a+h)
   +f(a)\frac{g(a+h)-g(a)}h,
@@ -198,9 +200,9 @@ differentiable as a map of the plane. Recall that $F\colon U\to\R^2$,
 $U\subseteq\R^2$ open, is \emph{(real) differentiable} at $a$ if there is a
 linear map $L\colon\R^2\to\R^2$ with $F(a+h)=F(a)+L(h)+o(\abs h)$; then $L$
 has the Jacobian matrix of partial derivatives, and a map whose partial
-derivatives exist and are continuous near $a$ is differentiable at $a$ (real
-calculus; compare \emph{Functional Analysis}, Chapter~14, exercise on continuous
-Gateaux derivatives).
+derivatives exist and are continuous near $a$ is differentiable at $a$
+(quoted from real calculus: Rudin, \emph{Principles of Mathematical
+Analysis}, 3rd ed., Theorem~9.21).
 
 \begin{theorem}[Cauchy--Riemann equations, sufficiency]
 \label{differentiability:thm:cr-sufficient}
@@ -230,7 +232,11 @@ So $f(a+h)-f(a)=ch+r(h)$, and $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
 A real-linear map of $\R^2$ with matrix $\begin{pmatrix}p&q\\r&s\end{pmatrix}$
 is multiplication by a complex number $c=\alpha+i\beta$ iff the matrix has
 the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$, that is,
-iff $p=s$ and $q=-r$. The Cauchy--Riemann equations say that the Jacobian
+iff $p=s$ and $q=-r$, since $(\alpha+i\beta)(h_1+ih_2)=(\alpha h_1-\beta h_2)
++i(\beta h_1+\alpha h_2)$. A complex differentiable $f$ is real
+differentiable, with differential $h\mapsto f'(a)h$, by
+\eqref{differentiability:eq:linear}. The
+Cauchy--Riemann equations say that the Jacobian
 matrix of $f$ has this form: $f$ is complex differentiable iff its
 differential is multiplication by a complex number, a rotation composed
 with a dilation (or zero).
@@ -247,14 +253,18 @@ $f(i\pi/2)=i$ and $f'(i\pi/2)=i$.
 
 \paragraph{Wirtinger derivatives.} Since $x=\frac{z+\conj z}2$ and
 $y=\frac{z-\conj z}{2i}$, a function of $(x,y)$ can be thought of as a
-function of $z$ and $\conj z$. This suggests the following definitions,
-for $f$ with partial derivatives $f_x=u_x+iv_x$ and $f_y=u_y+iv_y$:
+function of $z$ and $\conj z$. This suggests the following definitions.
+
+\begin{definition}[Wirtinger derivatives]
+\label{differentiability:def:wirtinger}
+For $f$ with partial derivatives $f_x=u_x+iv_x$ and $f_y=u_y+iv_y$,
 \[
   \frac{\partial f}{\partial z}=\frac12\Bigl(\frac{\partial f}{\partial x}
   -i\frac{\partial f}{\partial y}\Bigr),\qquad
   \frac{\partial f}{\partial\conj z}=\frac12\Bigl(\frac{\partial f}{\partial x}
   +i\frac{\partial f}{\partial y}\Bigr).
 \]
+\end{definition}
 
 \begin{proposition}[Holomorphy as $\partial f/\partial\conj z=0$]
 \label{differentiability:prop:wirtinger}
@@ -285,9 +295,10 @@ The rules $\frac{\partial}{\partial z}z=1$,
 $\frac{\partial}{\partial\conj z}z=0$,
 $\frac{\partial}{\partial z}\conj z=0$,
 $\frac{\partial}{\partial\conj z}\conj z=1$
-follow from the definitions ($z=x+iy$ has $f_x=1$, $f_y=i$). The Wirtinger
-derivatives satisfy the product rule (they are combinations of partial
-derivatives), so for $f(z)=\abs z^2=z\conj z$:
+follow from the definitions ($z=x+iy$ has $f_x=1$, $f_y=i$; $\conj z$ has
+$f_x=1$, $f_y=-i$). The Wirtinger derivatives satisfy the product rule,
+since $(fg)_x=f_xg+fg_x$ and $(fg)_y=f_yg+fg_y$ (the real product rule
+applied to real and imaginary parts), so for $f(z)=\abs z^2=z\conj z$:
 $\frac{\partial f}{\partial z}=\conj z$ and
 $\frac{\partial f}{\partial\conj z}=z$.
 The second vanishes only at $z=0$, as found in
@@ -385,12 +396,15 @@ rotated by $\varphi$ and scaled by $r$. A tiny square becomes, to first
 order, a square. Needham calls this local behaviour an \emph{amplitwist}.
 A consequence is that angles between curves are preserved.
 
+\begin{definition}[Smooth curves and angles]
+\label{differentiability:def:angle}
 A \emph{smooth curve} through $a$ is a map $\gamma\colon(-\delta,\delta)\to U$
 with $\gamma(0)=a$, differentiable at $0$ (as a map of a real variable into
 $\R^2$) and with $\gamma'(0)\ne0$; $\gamma'(0)$ is its tangent vector at
 $a$. The \emph{angle} from a curve $\gamma_1$ to a curve $\gamma_2$ at $a$
 is an argument of $\gamma_2'(0)/\gamma_1'(0)$, the oriented angle from the
 first tangent vector to the second.
+\end{definition}
 
 \begin{lemma}[Chain rule along a curve]
 \label{differentiability:lem:curve}

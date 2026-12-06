@@ -340,7 +340,8 @@ $\abs{u(s)-u(t)}<1$ whenever $\abs{s-t}<\delta$. Choose a partition
 $a=t_0<\dots<t_n=b$ with $t_j-t_{j-1}<\delta$. For $t\in[t_{j-1},t_j]$,
 $w=u(t)/u(t_{j-1})$ has modulus $1$ and $\abs{w-1}=\abs{u(t)-u(t_{j-1})}<1$,
 so $\Re w>0$ and $w\notin(-\infty,0]$; hence $t\mapsto\Arg(u(t)/u(t_{j-1}))$
-is continuous on $[t_{j-1},t_j]$ (\cref{complex-plane:exr:arg}) and vanishes at
+is continuous on $[t_{j-1},t_j]$ (\cref{power-series:lem:arg}) and vanishes
+at
 $t_{j-1}$. Choose $\theta(a)$ with $u(a)=e^{i\theta(a)}$ and define
 recursively, for $t\in[t_{j-1},t_j]$,
 \[
@@ -416,7 +417,8 @@ Let $\gamma$ be a closed path.
 $\frac{\gamma(t)-c'}{\gamma(t)-c}=1-\frac{c'-c}{\gamma(t)-c}$
 has real part $>0$,
 because $\bigl\lvert\frac{c'-c}{\gamma(t)-c}\bigr\rvert<1$. So
-$\alpha(t)=\Arg\frac{\gamma(t)-c'}{\gamma(t)-c}$ is continuous, and if $\theta$
+$\alpha(t)=\Arg\frac{\gamma(t)-c'}{\gamma(t)-c}$ is continuous
+(\cref{power-series:lem:arg}), and if $\theta$
 is a continuous argument of $\gamma-c$, then $\theta+\alpha$ is one of
 $\gamma-c'$. Since $\gamma$ is closed, $\alpha(b)=\alpha(a)$, so the two winding
 numbers are equal. Thus $\wind\gamma\cdot$ is locally constant on the open
@@ -427,7 +429,8 @@ is open and connected; \cref{complex-plane:prop:locally-constant}).
 misses $\gamma^*$, so it lies in one component, which is the only unbounded
 one (any unbounded component meets it). For $\abs c>R$,
 $\frac{\gamma(t)-c}{-c}=1-\frac{\gamma(t)}c$ has positive real part, so
-$\Arg\frac{\gamma(t)-c}{-c}$ plus an argument of $-c$ is a continuous argument
+$\Arg\frac{\gamma(t)-c}{-c}$ (continuous by \cref{power-series:lem:arg})
+plus an argument of $-c$ is a continuous argument
 of $\gamma-c$ that takes the same value at $a$ and $b$; the winding number is
 $0$.
 

@@ -372,8 +372,10 @@ which is why the two contributions do not cancel.}
 \label{residues:sec:series}
 % =====================================================================
 
-The function $\pi\cot\pi z$ has simple poles at the integers with residue $1$
-(\cref{residues:prop:computing} with $g=\pi\cos\pi z$, $h=\sin\pi z$:
+The function $\pi\cot\pi z$ has simple poles at the integers
+(the zeros of $\sin\pi z$, \cref{power-series:cor:trig-zeros}) with
+residue $1$ (\cref{residues:prop:computing}
+with $g=\pi\cos\pi z$, $h=\sin\pi z$:
 $\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$; see also \cref{laurent:exr:cot}).
 So, for a function $g$ holomorphic near the integers,
 the residue of $g(z)\pi\cot\pi z$ at $n$
@@ -405,7 +407,7 @@ $e^{-2\pi iz}$). So $B=\frac{1+e^{-\pi}}{1-e^{-\pi}}
 \begin{example}[$\sum\frac1{n^2}=\frac{\pi^2}6$]
 \label{residues:ex:basel}
 Let $f(z)=\frac{\pi\cot\pi z}{z^2}$. Its poles
-are the integers. At $n\ne0$ the pole is
+are the integers (\cref{power-series:cor:trig-zeros}). At $n\ne0$ the pole is
 simple with residue $\frac1{n^2}$. At $0$,
 $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$
 (from $\cos w=1-\frac{w^2}2+\cdots$, $\sin w=w(1-\frac{w^2}6+\cdots)$, so
