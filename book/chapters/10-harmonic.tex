@@ -35,14 +35,16 @@ You will learn:
 
 \begin{definition}[Harmonic function]
 \label{harmonic:def:harmonic}
-Let $U\subseteq\C$ be open. A function $u\colon U\to\R$ is \emph{harmonic} if it is
+Let $U\subseteq\C$ be open. A function
+$u\colon U\to\R$ is \emph{harmonic} if it is
 $C^2$ and $\Delta u=u_{xx}+u_{yy}=0$ on $U$. A harmonic $v$ is a \emph{harmonic
 conjugate} of $u$ if $f=u+iv$ is holomorphic on $U$.
 \end{definition}
 
 If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$
 (\cref{cauchy-formula:thm:taylor}), and the Cauchy--Riemann equations
-$u_x=v_y$, $u_y=-v_x$ give $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$. So $u=\Re f$ is harmonic,
+$u_x=v_y$, $u_y=-v_x$ give
+$u_{xx}=v_{yx}=v_{xy}=-u_{yy}$. So $u=\Re f$ is harmonic,
 and likewise $v=\Im f=\Re(-if)$. In terms of the Wirtinger derivatives of
 \cref{differentiability:prop:wirtinger}, $\Delta=4\partial_z\partial_{\bar z}$.
 
@@ -55,13 +57,16 @@ up to an additive real constant.
 
 \begin{proof}
 $g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$, and
-$P_x=u_{xx}=-u_{yy}=Q_y$, $P_y=u_{xy}=u_{yx}=-Q_x$. By the Cauchy--Riemann criterion
+$P_x=u_{xx}=-u_{yy}=Q_y$, $P_y=u_{xy}=u_{yx}=-Q_x$.
+By the Cauchy--Riemann criterion
 (\cref{differentiability:thm:cr-sufficient}), $g$ is holomorphic. On a simply
-connected domain, $g$ has a primitive $G$ (\cref{cauchy-theorem:thm:simply-connected}).
+connected domain, $g$ has a primitive $G$
+(\cref{cauchy-theorem:thm:simply-connected}).
 Writing $G=U_1+iV_1$, we have $G'=(U_1)_x-i(U_1)_y=g=u_x-iu_y$, so
 $\nabla(U_1-u)=0$ and $U_1=u+c$ on the domain $U$. Then $f=G-c$ is holomorphic
 with $\Re f=u$, and $v=\Im f$ is a harmonic conjugate. If $v_1,v_2$ are two
-conjugates, $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$ is holomorphic and purely imaginary, so
+conjugates, $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$
+is holomorphic and purely imaginary, so
 constant (\cref{differentiability:prop:rigidity}).
 \end{proof}
 
@@ -73,20 +78,24 @@ derivatives are harmonic.
 \end{corollary}
 
 \begin{proof}
-A disc is simply connected, so \cref{harmonic:thm:conjugate} gives $u=\Re f$ there;
+A disc is simply connected, so
+\cref{harmonic:thm:conjugate} gives $u=\Re f$ there;
 $f$ is $C^\infty$ (\cref{cauchy-formula:thm:taylor}), hence so is $u$, and
 $u_x=\Re f'$, $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic functions.
 \end{proof}
 
 \begin{example}[$\log\abs z$]
 \label{harmonic:ex:log}
-$u(z)=\log\abs z=\frac12\log(x^2+y^2)$ is harmonic on $\C\setminus\{0\}$: on any slit
+$u(z)=\log\abs z=\frac12\log(x^2+y^2)$ is
+harmonic on $\C\setminus\{0\}$: on any slit
 plane it is the real part of a branch of the logarithm. It has no harmonic
-conjugate on $\C\setminus\{0\}$. If $u+iv$ were holomorphic there, its derivative would
+conjugate on $\C\setminus\{0\}$. If $u+iv$
+were holomorphic there, its derivative would
 be $u_x-iu_y=\frac{x-iy}{x^2+y^2}=\frac1z$, and $1/z$ would have a primitive on
 $\C\setminus\{0\}$, contradicting $\int_{C(0;1)}\frac{\dd z}z=2\pi i$
 (\cref{contour-integrals:cor:no-log}). The obstruction is exactly the period
-$\int_{C(0;1)}g$; see \cref{harmonic:exr:annulus} for all harmonic functions on an
+$\int_{C(0;1)}g$; see \cref{harmonic:exr:annulus}
+for all harmonic functions on an
 annulus.
 \end{example}
 
@@ -105,13 +114,16 @@ If $u$ is harmonic on $U$ and $\cball cr\subseteq U$, then
 
 \begin{proof}
 A slightly larger disc $\ball c{r'}$ is contained in $U$ (the distance from the
-compact $\cball cr$ to $\C\setminus U$ is positive), and on it $u=\Re f$ with $f$
+compact $\cball cr$ to $\C\setminus U$ is
+positive), and on it $u=\Re f$ with $f$
 holomorphic (\cref{harmonic:cor:local}). Cauchy's formula on $C(c;r)$ gives
-$f(c)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(c+re^{it})}{re^{it}}ire^{it}\dd t=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
+$f(c)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(c+re^{it})}{re^{it}}ire^{it}\dd
+t=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
 Take real parts.
 \end{proof}
 
-We say that a continuous $u\colon U\to\R$ has the \emph{local mean value property}
+We say that a continuous $u\colon U\to\R$
+has the \emph{local mean value property}
 if every $c\in U$ has a radius $\rho_c>0$ such that the formula holds for all
 $r<\rho_c$. The maximum principle needs only this.
 
@@ -130,12 +142,15 @@ The same holds for minima, applied to $-u$.
 \begin{proof}
 (i) Let $M=\sup u$ and $A=\{z\in U:u(z)=M\}$, non-empty by hypothesis and closed
 in $U$ by continuity. If $c\in A$ and $r<\rho_c$, then
-$0=\frac1{2\pi}\int_0^{2\pi}\bigl(M-u(c+re^{it})\bigr)\dd t$ with a continuous non-negative
-integrand, so $u=M$ on $C(c;r)$; this for all $r<\rho_c$ shows $\ball c{\rho_c}\subseteq A$.
+$0=\frac1{2\pi}\int_0^{2\pi}\bigl(M-u(c+re^{it})\bigr)\dd t$
+with a continuous non-negative
+integrand, so $u=M$ on $C(c;r)$; this for all
+$r<\rho_c$ shows $\ball c{\rho_c}\subseteq A$.
 So $A$ is open, and $A=U$ by connectedness.
 
 (ii) $u$ is continuous on the compact set $\cl U$, so it attains its maximum at
-some $z_0\in\cl U$. If $z_0\in\partial U$, then $u\le u(z_0)\le M$. If $z_0\in U$, (i) shows
+some $z_0\in\cl U$. If $z_0\in\partial U$, then
+$u\le u(z_0)\le M$. If $z_0\in U$, (i) shows
 that $u$ is constant on $U$, hence (by continuity) on $\cl U$, and its value is
 the value at a boundary point ($\partial U\ne\emptyset$ since $U$ is bounded and
 non-empty), which is $\le M$.
@@ -163,7 +178,8 @@ For $z\in\D$ and $\zeta\in\partial\D$, the \emph{Poisson kernel} is
   P_r(\theta)=P(re^{i\theta},1)=\frac{1-r^2}{1-2r\cos\theta+r^2}.
 \]
 The second expression for $P(z,\zeta)$ follows from
-$\frac{\zeta+z}{\zeta-z}=\frac{(\zeta+z)(\bar\zeta-\bar z)}{\abs{\zeta-z}^2}$ and $\zeta\bar\zeta=1$, the numerator having real
+$\frac{\zeta+z}{\zeta-z}=\frac{(\zeta+z)(\bar\zeta-\bar z)}{\abs{\zeta-z}^2}$
+and $\zeta\bar\zeta=1$, the numerator having real
 part $1-\abs z^2$. Note that $P(re^{i\theta},e^{it})=P_r(\theta-t)$.
 
 \begin{theorem}[Poisson integral formula]
@@ -175,17 +191,24 @@ If $u$ is harmonic on a neighbourhood of $\cl\D$, then for $z\in\D$
 \end{theorem}
 
 \begin{proof}
-On a disc $\ball0{1+\eta}$ in the domain of $u$, $u=\Re f$ with $f$ holomorphic. Fix
-$z\in\D$ and write $\zeta=e^{it}$, so $\dd\zeta=i\zeta\dd t$. Cauchy's formula gives
+On a disc $\ball0{1+\eta}$ in the domain of
+$u$, $u=\Re f$ with $f$ holomorphic. Fix
+$z\in\D$ and write $\zeta=e^{it}$, so
+$\dd\zeta=i\zeta\dd t$. Cauchy's formula gives
 $f(z)=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac\zeta{\zeta-z}\dd t$. The function
-$\zeta\mapsto f(\zeta)\frac{\bar z}{1-\bar z\zeta}$ is holomorphic on a disc $\ball0{1+\eta'}$
+$\zeta\mapsto f(\zeta)\frac{\bar z}{1-\bar z\zeta}$
+is holomorphic on a disc $\ball0{1+\eta'}$
 (its pole $1/\bar z$, if $z\ne0$, lies outside), so by Cauchy's theorem
-$0=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z\zeta}{1-\bar z\zeta}\dd t=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z}{\bar\zeta-\bar z}\dd t$, using
+$0=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z\zeta}{1-\bar z\zeta}\dd
+t=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z}{\bar\zeta-\bar z}\dd t$,
+using
 $\bar\zeta=1/\zeta$. Adding,
 \[
-  f(z)=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\Bigl(\frac\zeta{\zeta-z}+\frac{\bar z}{\bar\zeta-\bar z}\Bigr)\dd t,
+  f(z)=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\Bigl(\frac\zeta{\zeta-z}+\frac{\bar
+  z}{\bar\zeta-\bar z}\Bigr)\dd t,
   \qquad
-  \frac\zeta{\zeta-z}+\frac{\bar z}{\bar\zeta-\bar z}=\frac{\zeta(\bar\zeta-\bar z)+\bar z(\zeta-z)}{\abs{\zeta-z}^2}
+  \frac\zeta{\zeta-z}+\frac{\bar z}{\bar\zeta-\bar
+  z}=\frac{\zeta(\bar\zeta-\bar z)+\bar z(\zeta-z)}{\abs{\zeta-z}^2}
   =P(z,\zeta).
 \]
 The kernel is real; taking real parts gives the formula.
@@ -195,13 +218,16 @@ The kernel is real; taking real parts gives the formula.
 \label{harmonic:lem:kernel}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-  \item $P_r(\theta)>0$ for $0\le r<1$, and $\frac1{2\pi}\int_0^{2\pi}P_r(\theta)\dd\theta=1$.
-  \item For $0<\delta<\pi$, $\sup_{\delta\le\abs\theta\le\pi}P_r(\theta)\to0$ as $r\to1^-$.
+  \item $P_r(\theta)>0$ for $0\le r<1$, and
+  $\frac1{2\pi}\int_0^{2\pi}P_r(\theta)\dd\theta=1$.
+  \item For $0<\delta<\pi$,
+  $\sup_{\delta\le\abs\theta\le\pi}P_r(\theta)\to0$ as $r\to1^-$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) Positivity is clear from $P=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and the integral is the
+(i) Positivity is clear from
+$P=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and the integral is the
 Poisson formula for $u=1$. (ii) For $\delta\le\abs\theta\le\pi$,
 $1-2r\cos\theta+r^2=(1-r)^2+2r(1-\cos\theta)\ge2r(1-\cos\delta)$, so
 $P_r(\theta)\le\frac{1-r^2}{2r(1-\cos\delta)}\to0$.
@@ -232,7 +258,8 @@ $r=0.9$) and the kernel tends to $0$ away from it, as in (ii).}
 
 \begin{theorem}[Dirichlet problem on the disc]
 \label{harmonic:thm:dirichlet}
-Let $\varphi\colon\partial\D\to\R$ be continuous. Define $u=\varphi$ on $\partial\D$ and
+Let $\varphi\colon\partial\D\to\R$ be continuous.
+Define $u=\varphi$ on $\partial\D$ and
 \[
   u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,\varphi(e^{it})\dd t\qquad(z\in\D).
 \]
@@ -242,21 +269,33 @@ function equal to $\varphi$ on $\partial\D$.
 
 \begin{proof}
 \emph{Harmonic.} $u=\Re F$, where
-$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{\zeta+z}{\zeta-z}\varphi(\zeta)\dd t=-\frac1{2\pi}\int_0^{2\pi}\varphi\dd t+\frac1{\pi i}\int_{C(0;1)}\frac{\varphi(\zeta)}{\zeta-z}\dd\zeta$
-(using $\frac{\zeta+z}{\zeta-z}=-1+\frac{2\zeta}{\zeta-z}$ and $\dd\zeta=i\zeta\dd t$) is holomorphic on $\D$ by
+$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{\zeta+z}{\zeta-z}\varphi(\zeta)\dd
+t=-\frac1{2\pi}\int_0^{2\pi}\varphi\dd t+\frac1{\pi
+i}\int_{C(0;1)}\frac{\varphi(\zeta)}{\zeta-z}\dd\zeta$
+(using $\frac{\zeta+z}{\zeta-z}=-1+\frac{2\zeta}{\zeta-z}$
+and $\dd\zeta=i\zeta\dd t$) is holomorphic on $\D$ by
 \cref{cauchy-formula:lem:cauchy-type}.
 
-\emph{Continuous at the boundary.} Fix $\zeta_0=e^{i\theta_0}$ and $\eps>0$. By uniform
-continuity choose $\delta\in(0,\pi)$ with $\abs{\varphi(e^{it})-\varphi(e^{is})}<\eps$ when
-$\abs{t-s}\le\delta$ (angles modulo $2\pi$). For $z=re^{i\theta}$, by (i) of the lemma,
+\emph{Continuous at the boundary.} Fix
+$\zeta_0=e^{i\theta_0}$ and $\eps>0$. By uniform
+continuity choose $\delta\in(0,\pi)$ with
+$\abs{\varphi(e^{it})-\varphi(e^{is})}<\eps$ when
+$\abs{t-s}\le\delta$ (angles modulo $2\pi$).
+For $z=re^{i\theta}$, by (i) of the lemma,
 \[
-  u(z)-\varphi(\zeta_0)=\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)\bigl(\varphi(e^{i(\theta-s)})-\varphi(\zeta_0)\bigr)\dd s.
+  u(z)-\varphi(\zeta_0)
+    =\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)\bigl(\varphi(e^{i(\theta-s)})
+    -\varphi(\zeta_0)\bigr)\dd s.
 \]
-Split the integral at $\abs s=\delta/2$. If $\abs{\theta-\theta_0}<\delta/2$, then for $\abs s<\delta/2$ the
-angles $\theta-s$ and $\theta_0$ differ by less than $\delta$, and that part is at most
+Split the integral at $\abs s=\delta/2$. If
+$\abs{\theta-\theta_0}<\delta/2$, then for $\abs s<\delta/2$ the
+angles $\theta-s$ and $\theta_0$ differ by
+less than $\delta$, and that part is at most
 $\eps\frac1{2\pi}\int P_r=\eps$. The other part is at most
-$2\norm\varphi_\infty\sup_{\abs s\ge\delta/2}P_r(s)$, which is $<\eps$ for $r$ close to $1$ by (ii).
-So $\abs{u(z)-\varphi(\zeta_0)}<2\eps$ for $z\in\D$ near $\zeta_0$; and on $\partial\D$, $u=\varphi$ is
+$2\norm\varphi_\infty\sup_{\abs s\ge\delta/2}P_r(s)$,
+which is $<\eps$ for $r$ close to $1$ by (ii).
+So $\abs{u(z)-\varphi(\zeta_0)}<2\eps$ for $z\in\D$
+near $\zeta_0$; and on $\partial\D$, $u=\varphi$ is
 continuous. Uniqueness is \cref{harmonic:cor:uniqueness}.
 \end{proof}
 
@@ -281,12 +320,14 @@ integrals over a circle converge).
 
 \begin{proposition}[Harmonicity is invariant under holomorphic maps]
 \label{harmonic:prop:invariance}
-If $h\colon V\to U$ is holomorphic and $u$ is harmonic on $U$, then $u\circ h$ is
+If $h\colon V\to U$ is holomorphic and $u$
+is harmonic on $U$, then $u\circ h$ is
 harmonic on $V$.
 \end{proposition}
 
 \begin{proof}
-Near $z_0\in V$, choose a disc around $h(z_0)$ on which $u=\Re f$; then $u\circ h=\Re(f\circ h)$
+Near $z_0\in V$, choose a disc around $h(z_0)$ on
+which $u=\Re f$; then $u\circ h=\Re(f\circ h)$
 near $z_0$, the real part of a holomorphic function.
 \end{proof}
 
@@ -297,10 +338,12 @@ proper subdomain of $\C$.
 
 \begin{mlthread}[Harmonic functions on graphs and label propagation]
 On a graph with vertex set $V$ and symmetric weights $w_{ij}\ge0$, a function
-$u\colon V\to\R$ is harmonic at $i$ if $u(i)=\sum_jw_{ij}u(j)/\sum_jw_{ij}$, a weighted mean of
+$u\colon V\to\R$ is harmonic at $i$ if
+$u(i)=\sum_jw_{ij}u(j)/\sum_jw_{ij}$, a weighted mean of
 its neighbours: the discrete mean value property, equivalent to
 $(Lu)(i)=0$ for the graph Laplacian $L=D-W$. In semi-supervised learning
-(Zhu, Ghahramani and Lafferty, 2003) the labels $u=y$ are given on a few vertices,
+(Zhu, Ghahramani and Lafferty, 2003) the
+labels $u=y$ are given on a few vertices,
 and the \emph{harmonic solution} on the others is the prediction. It is the
 discrete Dirichlet problem, with the labelled vertices as the boundary. The
 maximum principle guarantees that predictions stay between the smallest and
@@ -341,7 +384,8 @@ interpretations of vector fields).
   \item Harmonic functions have the mean value property and obey the maximum
         principle; the Dirichlet problem on a bounded domain has at most one
         solution.
-  \item On the disc, $u(z)=\frac1{2\pi}\int P(z,e^{it})u(e^{it})\dd t$, and the Poisson integral
+  \item On the disc, $u(z)=\frac1{2\pi}\int P(z,e^{it})u(e^{it})\dd t$,
+  and the Poisson integral
         of continuous boundary data solves the Dirichlet problem.
   \item The mean value property characterises harmonic functions; composition
         with holomorphic maps preserves harmonicity.
@@ -382,18 +426,23 @@ Deduce that a non-negative harmonic function on $\C$ is constant.
 
 \begin{exercise}[Poisson integrals and Fourier series]
 \label{harmonic:exr:fourier}
-Show that $P_r(\theta)=\sum_{n\in\Z}r^{\abs n}e^{in\theta}$ for $0\le r<1$, and deduce that if $\varphi$ is
+Show that $P_r(\theta)=\sum_{n\in\Z}r^{\abs n}e^{in\theta}$
+for $0\le r<1$, and deduce that if $\varphi$ is
 continuous on $\partial\D$ with Fourier coefficients
-$\hat\varphi(n)=\frac1{2\pi}\int_0^{2\pi}\varphi(e^{it})e^{-int}\dd t$, then the solution of the Dirichlet
-problem is $u(re^{i\theta})=\sum_n\hat\varphi(n)r^{\abs n}e^{in\theta}$. Solve the Dirichlet problem with
+$\hat\varphi(n)=\frac1{2\pi}\int_0^{2\pi}\varphi(e^{it})e^{-int}\dd t$,
+then the solution of the Dirichlet
+problem is $u(re^{i\theta})=\sum_n\hat\varphi(n)r^{\abs n}e^{in\theta}$.
+Solve the Dirichlet problem with
 $\varphi(e^{it})=\cos^2t$.
 \end{exercise}
 
 \begin{exercise}[A discontinuous boundary value]
 \label{harmonic:exr:half}
-Let $u(z)=\frac12+\frac1\pi\Arg\frac{1+z}{1-z}$ for $z\in\D$. Show that $u$ is harmonic on $\D$,
+Let $u(z)=\frac12+\frac1\pi\Arg\frac{1+z}{1-z}$
+for $z\in\D$. Show that $u$ is harmonic on $\D$,
 takes values in $(0,1)$, and tends to $1$ at the points of the upper half of
-$\partial\D$ and to $0$ at the points of the lower half (except $\pm1$). What is $u$
+$\partial\D$ and to $0$ at the points of
+the lower half (except $\pm1$). What is $u$
 on the real segment $(-1,1)$?
 \end{exercise}
 
@@ -408,7 +457,8 @@ $\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$, and deduce
 \label{harmonic:exr:graph}
 Let $G$ be a finite connected graph with positive symmetric weights, and
 $B\subseteq V$ a non-empty set of ``labelled'' vertices. Call $u\colon V\to\R$
-harmonic at $i\notin B$ if $u(i)$ is the weighted mean of its neighbours' values.
+harmonic at $i\notin B$ if $u(i)$ is the
+weighted mean of its neighbours' values.
 Show the maximum principle (if $u$ is harmonic off $B$, then
 $\max_Vu=\max_Bu$), and deduce that for every $y\colon B\to\R$ there is exactly
 one $u$ harmonic off $B$ with $u=y$ on $B$.

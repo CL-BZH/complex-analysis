@@ -1,15 +1,18 @@
 % Chapter 12: Analytic Continuation and Riemann Surfaces
 \chapter{Analytic Continuation and Riemann Surfaces}
 \label{ch:continuation}
-\chaptersubtitle{Extending holomorphic functions, and where multivalued functions live}
+\chaptersubtitle{Extending holomorphic
+functions, and where multivalued functions live}
 
 \begin{chapterintro}
 A power series converges in a disc, but the function it defines often makes
-sense far beyond: $\sum z^n$ is $\frac1{1-z}$, holomorphic on $\C\setminus\{1\}$. \emph{Analytic
+sense far beyond: $\sum z^n$ is $\frac1{1-z}$,
+holomorphic on $\C\setminus\{1\}$. \emph{Analytic
 continuation} extends a holomorphic function step by step, from disc to
 overlapping disc. By the identity theorem each step is forced, so the result
 along a given path is unique. Going around a singular point, however, the
-continuation may come back changed: the logarithm gains $2\pi i$, the square root
+continuation may come back changed: the
+logarithm gains $2\pi i$, the square root
 changes sign. The monodromy theorem says that this cannot happen in a simply
 connected domain. The multivalued ``functions'' that arise become genuine
 functions on a new space, their \emph{Riemann surface}. We also prove the
@@ -35,37 +38,46 @@ You will learn:
 \begin{definition}[Function elements and continuation]
 \label{continuation:def:element}
 A \emph{function element} is a pair $(f,D)$, where $D$ is an open disc and
-$f\in\Hol(D)$. Let $\gamma\colon[0,1]\to\C$ be a path. A \emph{continuation along $\gamma$} is
-a family $(f_t,D_t)_{t\in[0,1]}$ of function elements, with $D_t$ centred at $\gamma(t)$,
+$f\in\Hol(D)$. Let $\gamma\colon[0,1]\to\C$ be
+a path. A \emph{continuation along $\gamma$} is
+a family $(f_t,D_t)_{t\in[0,1]}$ of function
+elements, with $D_t$ centred at $\gamma(t)$,
 such that every $t$ has a $\delta>0$ with
 \[
-  \abs{s-t}<\delta\implies\gamma(s)\in D_t\ \text{and}\ f_s=f_t\ \text{on}\ D_s\cap D_t.
+  \abs{s-t}<\delta\implies\gamma(s)\in
+  D_t\ \text{and}\ f_s=f_t\ \text{on}\ D_s\cap D_t.
 \]
 We say that $(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
 \end{definition}
 
-Two function elements at the same point $c$ define the same \emph{germ} at $c$ if
+Two function elements at the same point
+$c$ define the same \emph{germ} at $c$ if
 they agree on a neighbourhood of $c$, that is (identity theorem) on the
 smaller of the two discs; then they have the same Taylor series at $c$.
 
 \begin{theorem}[Uniqueness of continuation]
 \label{continuation:thm:uniqueness}
-Let $(f_t,D_t)$ and $(g_t,E_t)$ be continuations along the same path $\gamma$ with
+Let $(f_t,D_t)$ and $(g_t,E_t)$ be
+continuations along the same path $\gamma$ with
 $f_0=g_0$ near $\gamma(0)$. Then $f_1=g_1$ near $\gamma(1)$.
 \end{theorem}
 
 \begin{proof}
-Let $T=\{t\in[0,1]:f_t=g_t\text{ near }\gamma(t)\}$. For $t\in T$, $f_t=g_t$ on $D_t\cap E_t$,
+Let $T=\{t\in[0,1]:f_t=g_t\text{ near }\gamma(t)\}$.
+For $t\in T$, $f_t=g_t$ on $D_t\cap E_t$,
 which is convex, hence connected, and contains $\gamma(t)$
 (\cref{cauchy-formula:thm:identity}). Choose $\delta>0$ that works in the
 definition for both continuations at $t$. For $\abs{s-t}<\delta$, the four discs
-$D_s,E_s,D_t,E_t$ contain $\gamma(s)$, and on their intersection, an open convex set,
+$D_s,E_s,D_t,E_t$ contain $\gamma(s)$, and
+on their intersection, an open convex set,
 $f_s=f_t$ and $g_s=g_t$.
 
-\emph{$T$ is open:} if $t\in T$ and $\abs{s-t}<\delta$, then $f_s=f_t=g_t=g_s$ on that
+\emph{$T$ is open:} if $t\in T$ and
+$\abs{s-t}<\delta$, then $f_s=f_t=g_t=g_s$ on that
 intersection, a neighbourhood of $\gamma(s)$; so $s\in T$.
 
-\emph{$T$ is closed:} if $t\in\cl T$, choose $s\in T$ with $\abs{s-t}<\delta$. Then
+\emph{$T$ is closed:} if $t\in\cl T$, choose
+$s\in T$ with $\abs{s-t}<\delta$. Then
 $f_t=f_s=g_s=g_t$ on the intersection, a non-empty open subset of the connected
 set $D_t\cap E_t$, so $f_t=g_t$ on $D_t\cap E_t$, and $t\in T$.
 
@@ -73,40 +85,57 @@ Since $0\in T$ and $[0,1]$ is connected, $T=[0,1]$.
 \end{proof}
 
 So continuation along a path, when it exists, gives a well-defined germ at
-the end point. It need not exist: the element $(\frac1{1-z},\ball0{1})$ cannot be continued
+the end point. It need not exist: the element
+$(\frac1{1-z},\ball0{1})$ cannot be continued
 along a path through $1$.
 
 \begin{example}[The logarithm around the origin]
 \label{continuation:ex:log}
-Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$, and $f_t(z)=2\pi it+\Log(z/\gamma(t))$ for $z\in D_t$;
-here $z/\gamma(t)\in\ball11$, where $\Log$ is holomorphic, and $f_t$ is a branch of the
-logarithm on $D_t$. For $s,t$ given, $f_s-f_t$ is a constant in $2\pi i\Z$ on the
-connected set $D_s\cap D_t$ (two logarithms of $z$). For $\abs{s-t}<\frac16$, $\gamma(s)\in D_s\cap D_t$, and
-there the difference equals $2\pi i(s-t)-\Log e^{2\pi i(s-t)}=0$; so $\delta=\frac16$ works in the
+Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$,
+and $f_t(z)=2\pi it+\Log(z/\gamma(t))$ for $z\in D_t$;
+here $z/\gamma(t)\in\ball11$, where $\Log$
+is holomorphic, and $f_t$ is a branch of the
+logarithm on $D_t$. For $s,t$ given,
+$f_s-f_t$ is a constant in $2\pi i\Z$ on the
+connected set $D_s\cap D_t$ (two logarithms of $z$). For
+$\abs{s-t}<\frac16$, $\gamma(s)\in D_s\cap D_t$, and
+there the difference equals $2\pi i(s-t)-\Log e^{2\pi i(s-t)}=0$;
+so $\delta=\frac16$ works in the
 definition. So $(f_t,D_t)$ is a
 continuation along the circle, starting with $\Log$ near $1$ and ending with
-$\Log+2\pi i$: going once around $0$ adds $2\pi i$. Similarly a branch of $z^\alpha=e^{\alpha\log z}$
+$\Log+2\pi i$: going once around $0$ adds $2\pi i$.
+Similarly a branch of $z^\alpha=e^{\alpha\log z}$
 comes back multiplied by $e^{2\pi i\alpha}$.
 \end{example}
 
 \begin{lemma}[Radius of convergence along a path]
 \label{continuation:lem:radius}
-Let $(f_t,D_t)$ be a continuation along $\gamma$, and $R(t)\in(0,\infty]$ the radius of
-convergence of the Taylor series of $f_t$ at $\gamma(t)$. Either $R\equiv\infty$, or $R$
-is finite everywhere and $\abs{R(s)-R(t)}\le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in
+Let $(f_t,D_t)$ be a continuation along
+$\gamma$, and $R(t)\in(0,\infty]$ the radius of
+convergence of the Taylor series of $f_t$ at
+$\gamma(t)$. Either $R\equiv\infty$, or $R$
+is finite everywhere and
+$\abs{R(s)-R(t)}\le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in
 particular $R$ is continuous.
 \end{lemma}
 
 \begin{proof}
-Let $F_t$ be the sum of the Taylor series of $f_t$ at $\gamma(t)$, holomorphic on
-$B_t=\ball{\gamma(t)}{R(t)}$ and equal to $f_t$ on $D_t$ (\cref{cauchy-formula:cor:radius}).
-For $s$ close to $t$, $F_s=F_t$ near $\gamma(s)$ (both equal $f_s=f_t$ there), hence on the
-convex set $B_s\cap B_t$. If $R(t)=\infty$, $F_t$ is entire and its Taylor series at
-$\gamma(s)$, which is that of $F_s$, has infinite radius; so $R(s)=\infty$. The set where
+Let $F_t$ be the sum of the Taylor series
+of $f_t$ at $\gamma(t)$, holomorphic on
+$B_t=\ball{\gamma(t)}{R(t)}$ and equal to $f_t$
+on $D_t$ (\cref{cauchy-formula:cor:radius}).
+For $s$ close to $t$, $F_s=F_t$ near $\gamma(s)$
+(both equal $f_s=f_t$ there), hence on the
+convex set $B_s\cap B_t$. If $R(t)=\infty$,
+$F_t$ is entire and its Taylor series at
+$\gamma(s)$, which is that of $F_s$, has
+infinite radius; so $R(s)=\infty$. The set where
 $R=\infty$ is therefore open, and by the symmetric argument its complement is
 open too; $[0,1]$ being connected, one of them is empty. If $R$ is finite, $F_t$
-is holomorphic on the disc $\ball{\gamma(s)}{R(t)-\abs{\gamma(s)-\gamma(t)}}\subseteq B_t$ and equals $F_s$ near
-$\gamma(s)$, so (\cref{cauchy-formula:cor:radius}) $R(s)\ge R(t)-\abs{\gamma(s)-\gamma(t)}$; exchange $s$
+is holomorphic on the disc $\ball{\gamma(s)}{R(t)-\abs{\gamma(s)
+  -\gamma(t)}}\subseteq B_t$ and equals $F_s$ near
+$\gamma(s)$, so (\cref{cauchy-formula:cor:radius})
+$R(s)\ge R(t)-\abs{\gamma(s)-\gamma(t)}$; exchange $s$
 and $t$.
 \end{proof}
 
@@ -121,17 +150,22 @@ unit circle, a point near which its sum has no holomorphic extension
 
 \begin{example}[A natural boundary]
 \label{continuation:ex:natural}
-Let $f(z)=\sum_{n\ge0}z^{2^n}$, holomorphic on $\D$. If $\zeta^{2^k}=1$, then for $0<r<1$
+Let $f(z)=\sum_{n\ge0}z^{2^n}$, holomorphic
+on $\D$. If $\zeta^{2^k}=1$, then for $0<r<1$
 \[
   f(r\zeta)=\sum_{n<k}(r\zeta)^{2^n}+\sum_{n\ge k}r^{2^n},
 \]
-because $\zeta^{2^n}=1$ for $n\ge k$. The first sum is bounded by $k$, and the second
-tends to $+\infty$ as $r\to1^-$ (each of its first $N$ terms tends to $1$). So $f$ is
+because $\zeta^{2^n}=1$ for $n\ge k$. The
+first sum is bounded by $k$, and the second
+tends to $+\infty$ as $r\to1^-$ (each of its
+first $N$ terms tends to $1$). So $f$ is
 unbounded near every root of unity of order a power of $2$. These points are
 dense in the circle. If $f$ had a holomorphic extension to a connected open
 set $V$ meeting the circle and containing $\D$, the extension would be bounded
-near the points of $V\cap\partial\D$, which contains such roots of unity. So $f$ cannot
-be continued across any arc of the circle: $\partial\D$ is a \emph{natural boundary}.
+near the points of $V\cap\partial\D$, which
+contains such roots of unity. So $f$ cannot
+be continued across any arc of the circle:
+$\partial\D$ is a \emph{natural boundary}.
 \end{example}
 
 % =====================================================================
@@ -141,70 +175,95 @@ be continued across any arc of the circle: $\partial\D$ is a \emph{natural bound
 
 \begin{lemma}[Continuation along nearby paths]
 \label{continuation:lem:nearby}
-Let $(f_t,D_t)$ be a continuation along $\gamma$ and $\eps=\min_tR(t)$, with $R$ as in
-\cref{continuation:lem:radius} (put $\eps=1$ if $R\equiv\infty$). If $\sigma$ is a path with the
-same end points as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<\eps/2$ for all $t$, then $(f_0,D_0)$
+Let $(f_t,D_t)$ be a continuation along
+$\gamma$ and $\eps=\min_tR(t)$, with $R$ as in
+\cref{continuation:lem:radius} (put $\eps=1$ if
+$R\equiv\infty$). If $\sigma$ is a path with the
+same end points as $\gamma$ and
+$\abs{\sigma(t)-\gamma(t)}<\eps/2$ for all $t$, then $(f_0,D_0)$
 can be continued along $\sigma$, ending with the same germ as along $\gamma$.
 \end{lemma}
 
 \begin{proof}
 $\eps>0$ since $R$ is continuous and positive on the compact $[0,1]$. With $F_t$
 and $B_t$ as in the proof of \cref{continuation:lem:radius}, let
-$E_t=\ball{\sigma(t)}{\eps/2}$; then $E_t\subseteq B_t$, since $\abs{\sigma(t)-\gamma(t)}+\eps/2<\eps\le R(t)$. Let
-$g_t=F_t$ on $E_t$. For $s$ close to $t$, $F_s=F_t$ on $B_s\cap B_t\supseteq E_s\cap E_t$, and
-$\sigma(s)\in E_t$ by continuity; so $(g_t,E_t)$ is a continuation along $\sigma$. At $t=0$
+$E_t=\ball{\sigma(t)}{\eps/2}$; then $E_t\subseteq B_t$,
+since $\abs{\sigma(t)-\gamma(t)}+\eps/2<\eps\le R(t)$. Let
+$g_t=F_t$ on $E_t$. For $s$ close to $t$, $F_s=F_t$
+on $B_s\cap B_t\supseteq E_s\cap E_t$, and
+$\sigma(s)\in E_t$ by continuity; so $(g_t,E_t)$
+is a continuation along $\sigma$. At $t=0$
 and $t=1$, $g_t$ and $f_t$ are both restrictions of $F_t$ near the common end
 point, so they define the same germs.
 \end{proof}
 
 \begin{theorem}[Monodromy theorem]
 \label{continuation:thm:monodromy}
-Let $U$ be a domain, $z_0\in U$, and $(f,D)$ a function element at $z_0$ that can
+Let $U$ be a domain, $z_0\in U$, and $(f,D)$
+a function element at $z_0$ that can
 be continued along every path in $U$ starting at $z_0$.
 \begin{enumerate}[label=(\roman*)]
-  \item If $\gamma_0,\gamma_1$ are paths in $U$ from $z_0$ to $z_1$, homotopic in $U$ with fixed
-        end points, the continuations of $(f,D)$ along $\gamma_0$ and $\gamma_1$ give the same
+  \item If $\gamma_0,\gamma_1$ are paths in $U$
+  from $z_0$ to $z_1$, homotopic in $U$ with fixed
+        end points, the continuations of $(f,D)$
+        along $\gamma_0$ and $\gamma_1$ give the same
         germ at $z_1$.
-  \item If $U$ is simply connected, there is $F\in\Hol(U)$ with $F=f$ near $z_0$.
+  \item If $U$ is simply connected, there
+  is $F\in\Hol(U)$ with $F=f$ near $z_0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) Let $H$ be the homotopy and $\gamma_s=H(s,\cdot)$, a path from $z_0$ to $z_1$, along
+(i) Let $H$ be the homotopy and $\gamma_s=H(s,\cdot)$,
+a path from $z_0$ to $z_1$, along
 which $(f,D)$ can be continued; let $e(s)$ be the resulting germ at $z_1$ (well
 defined by \cref{continuation:thm:uniqueness}). Fix $s$, and let $\eps_s$ be the
-$\eps$ of \cref{continuation:lem:nearby} for $\gamma_s$. By uniform continuity of $H$ on
-the compact square, $\abs{\gamma_{s'}(t)-\gamma_s(t)}<\eps_s/2$ for all $t$ when $s'$ is close to $s$,
+$\eps$ of \cref{continuation:lem:nearby} for
+$\gamma_s$. By uniform continuity of $H$ on
+the compact square, $\abs{\gamma_{s'}(t)-\gamma_s(t)}<\eps_s/2$
+for all $t$ when $s'$ is close to $s$,
 and then $e(s')=e(s)$ by the lemma and uniqueness. So $e$ is locally constant on
 $[0,1]$, hence constant: $e(0)=e(1)$.
 
 (ii) If $U$ is simply connected, then $U=\C$ or $U$ is conformally equivalent to
-$\D$ (\cref{conformal:thm:riemann}); in both cases there is a homeomorphism $\phi$
-of $U$ onto a convex set $K$. Two paths $\gamma_0,\gamma_1$ in $U$ with the same end points
+$\D$ (\cref{conformal:thm:riemann}); in
+both cases there is a homeomorphism $\phi$
+of $U$ onto a convex set $K$. Two paths
+$\gamma_0,\gamma_1$ in $U$ with the same end points
 are then homotopic with fixed end points, by
-$H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma_0(t))+s\phi(\gamma_1(t))\bigr)$. For $z\in U$ choose a path $\gamma$ from
-$z_0$ to $z$, continue $(f,D)$ along it, and let $F(z)$ be the value at $z$ of the
-final element. By (i), $F(z)$ does not depend on $\gamma$. Near $z$, $F$ agrees with
-the final element $f_1$: choose $\rho>0$ with $\ball z\rho\subseteq D_1\cap U$; for $w\in\ball z\rho$,
-extend $\gamma$ by the segment $[z,w]$ with the elements $(f_1,\ball p{\rho-\abs{p-z}})$,
+$H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma_0(t))+s\phi(\gamma_1(t))\bigr)$.
+For $z\in U$ choose a path $\gamma$ from
+$z_0$ to $z$, continue $(f,D)$ along it,
+and let $F(z)$ be the value at $z$ of the
+final element. By (i), $F(z)$ does not depend
+on $\gamma$. Near $z$, $F$ agrees with
+the final element $f_1$: choose $\rho>0$ with
+$\ball z\rho\subseteq D_1\cap U$; for $w\in\ball z\rho$,
+extend $\gamma$ by the segment $[z,w]$ with
+the elements $(f_1,\ball p{\rho-\abs{p-z}})$,
 $p\in[z,w]$. So $F$ is holomorphic, and $F=f$ near $z_0$
 (use constant paths).
 \end{proof}
 
 Simple connectivity is essential: $\Log$ can be continued along every path in
-$\C\setminus\{0\}$ (by elements as in \cref{continuation:ex:log}), but no holomorphic
+$\C\setminus\{0\}$ (by elements as in
+\cref{continuation:ex:log}), but no holomorphic
 logarithm exists there (\cref{contour-integrals:cor:no-log}).
 
 \begin{mlthread}[Phase unwrapping]
 Signals in radar interferometry, MRI, audio (the phase vocoder) and complex
 spectrograms come as samples $z_0,z_1,\dots,z_n$ of a non-vanishing complex
 function, from which one wants a continuous phase. \emph{Phase unwrapping}
-(\texttt{numpy.unwrap}, for instance) adds to each principal argument the multiple
-of $2\pi$ that makes consecutive phases closest. This is analytic continuation of
+(\texttt{numpy.unwrap}, for instance) adds
+to each principal argument the multiple
+of $2\pi$ that makes consecutive phases
+closest. This is analytic continuation of
 the logarithm along the polygonal path through the samples, done one disc at a
-time. The branch of $\log$ near $z_k$ has Taylor series of radius exactly $\abs{z_k}$
+time. The branch of $\log$ near $z_k$ has
+Taylor series of radius exactly $\abs{z_k}$
 (the distance to the singularity $0$), and \cref{continuation:exr:unwrap} shows
-that unwrapping is correct whenever $\abs{z_{k+1}-z_k}<\abs{z_k}$: the sampling must be
+that unwrapping is correct whenever
+$\abs{z_{k+1}-z_k}<\abs{z_k}$: the sampling must be
 fine where the signal passes near $0$. Unwrapping errors in practice come from
 violating exactly this condition, at near-zeros of the signal, where the
 phase is undetermined. Learned models that predict phase, such as
@@ -219,23 +278,36 @@ phase or the phase increments instead of the phase itself.
 
 \begin{lemma}[Holomorphic off a line]
 \label{continuation:lem:line}
-Let $U$ be open and $F\colon U\to\C$ continuous and holomorphic on $U\setminus\R$. Then $F$ is
+Let $U$ be open and $F\colon U\to\C$ continuous
+and holomorphic on $U\setminus\R$. Then $F$ is
 holomorphic on $U$.
 \end{lemma}
 
 \begin{proof}
+\emph{Step 1: reduction to triangles.}
 By Morera's theorem (\cref{cauchy-formula:thm:morera}) it is enough to show
-$\int_{\partial T}F=0$ for every closed triangle $T\subseteq U$. If $T$ does not meet $\R$, this is
+$\int_{\partial T}F=0$ for every closed triangle
+$T\subseteq U$. If $T$ does not meet $\R$, this is
 Cauchy's theorem in a convex neighbourhood of $T$ inside $U\setminus\R$
-(\cref{cauchy-theorem:thm:star}). Otherwise the line $\R$ cuts $T$ into at most two
+(\cref{cauchy-theorem:thm:star}).
+
+\emph{Step 2: cutting along the line.}
+Otherwise the line $\R$ cuts $T$ into at most two
 convex polygons, each contained in the closed upper or lower half-plane, and
-$\int_{\partial T}F$ is the sum of the integrals over their boundaries (the integrals
-over the cuts cancel). Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
-$P_\eta=P\cap\{\Im z\ge\eta\}$ for small $\eta>0$, a convex polygon in $U\setminus\R$ (or empty), so
-$\int_{\partial P_\eta}F=0$. As $\eta\to0$, $\partial P_\eta$ converges to $\partial P$: the vertices of $P_\eta$ tend to
+$\int_{\partial T}F$ is the sum of the
+integrals over their boundaries (the integrals
+over the cuts cancel).
+
+\emph{Step 3: moving off the line.}
+Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
+$P_\eta=P\cap\{\Im z\ge\eta\}$ for small $\eta>0$,
+a convex polygon in $U\setminus\R$ (or empty), so
+$\int_{\partial P_\eta}F=0$. As $\eta\to0$, $\partial P_\eta$
+converges to $\partial P$: the vertices of $P_\eta$ tend to
 those of $P$, and its edges can be parametrised over fixed intervals so as to
 converge uniformly, with uniformly bounded derivatives. Since $F$ is uniformly
-continuous on the compact $T$, $\int_{\partial P_\eta}F\to\int_{\partial P}F$, which is therefore $0$.
+continuous on the compact $T$,
+$\int_{\partial P_\eta}F\to\int_{\partial P}F$, which is therefore $0$.
 \end{proof}
 
 \begin{theorem}[Schwarz reflection principle]
@@ -244,23 +316,29 @@ Let $U$ be an open set symmetric under conjugation, $U^+=U\cap\Hp$ and
 $U^0=U\cap\R$. Let $f$ be continuous on $U^+\cup U^0$, holomorphic on $U^+$, and
 real on $U^0$. Then
 \[
-  F(z)=\begin{cases}f(z),&z\in U^+\cup U^0,\\\overline{f(\bar z)},&z\in U,\ \Im z<0,\end{cases}
+  F(z)=\begin{cases}f(z),&z\in U^+\cup
+  U^0,\\\overline{f(\bar z)},&z\in U,\ \Im z<0,\end{cases}
 \]
 is holomorphic on $U$.
 \end{theorem}
 
 \begin{proof}
-On $\{\Im z<0\}\cap U$, $F$ is holomorphic: if $f(w)=\sum a_n(w-\bar c)^n$ near $\bar c$, then
-$\overline{f(\bar z)}=\sum\bar a_n(z-c)^n$ near $c$. $F$ is continuous on $U$: at points of $U^0$,
-$\overline{f(\bar z)}\to\overline{f(x)}=f(x)$ as $z\to x\in U^0$ from below, since $f$ is real on $U^0$. Apply
+On $\{\Im z<0\}\cap U$, $F$ is holomorphic: if
+$f(w)=\sum a_n(w-\bar c)^n$ near $\bar c$, then
+$\overline{f(\bar z)}=\sum\bar a_n(z-c)^n$ near
+$c$. $F$ is continuous on $U$: at points of $U^0$,
+$\overline{f(\bar z)}\to\overline{f(x)}=f(x)$ as
+$z\to x\in U^0$ from below, since $f$ is real on $U^0$. Apply
 \cref{continuation:lem:line}.
 \end{proof}
 
 Composing with Möbius maps, the same holds for reflection across a circle:
 a function holomorphic on one side of an arc of a circle, continuous up to the
 arc, and taking values on a circle there, extends across it. For example,
-if $f$ is holomorphic on $\D$, continuous on $\cl\D$, and $\abs f=1$ on $\partial\D$, then
-$1/\overline{f(1/\bar z)}$ continues $f$ meromorphically outside the disc (holomorphically if
+if $f$ is holomorphic on $\D$, continuous on
+$\cl\D$, and $\abs f=1$ on $\partial\D$, then
+$1/\overline{f(1/\bar z)}$ continues $f$
+meromorphically outside the disc (holomorphically if
 $f$ has no zero); \cref{continuation:exr:blaschke}
 finds all such $f$.
 
@@ -276,21 +354,30 @@ plane on which all these germs fit together into one single-valued function.
 
 \begin{example}[The square root]
 \label{continuation:ex:sqrt}
-Let $S=\{(z,w)\in\C^2:w^2=z\}$. The map $w\mapsto(w^2,w)$ is a homeomorphism of $\C$ onto $S$,
-so $S$ is a copy of the plane, and the coordinate $w$ is a ``single-valued square
-root'' on $S$. The projection $p(z,w)=z$ is two-to-one over $\C\setminus\{0\}$. Near a point
-$(z_1,w_1)$ with $z_1\ne0$, $S$ is the graph of the branch of $\sqrt z$ near $z_1$ taking the
+Let $S=\{(z,w)\in\C^2:w^2=z\}$. The map
+$w\mapsto(w^2,w)$ is a homeomorphism of $\C$ onto $S$,
+so $S$ is a copy of the plane, and the
+coordinate $w$ is a ``single-valued square
+root'' on $S$. The projection $p(z,w)=z$ is
+two-to-one over $\C\setminus\{0\}$. Near a point
+$(z_1,w_1)$ with $z_1\ne0$, $S$ is the graph of
+the branch of $\sqrt z$ near $z_1$ taking the
 value $w_1$; so $S$ consists of two \emph{sheets} over a slit plane
-$\C\setminus(-\infty,0]$, the graphs of $\pm\sqrt z$, glued crosswise along the slit, plus the
-\emph{branch point} $(0,0)$. Going once around $0$ on $S$ moves from one sheet to the
+$\C\setminus(-\infty,0]$, the graphs of $\pm\sqrt z$,
+glued crosswise along the slit, plus the
+\emph{branch point} $(0,0)$. Going once
+around $0$ on $S$ moves from one sheet to the
 other, which is the sign change of the square root.
 \end{example}
 
 \begin{example}[The logarithm]
 \label{continuation:ex:log-surface}
-Let $S=\{(z,w)\in\C^2:e^w=z\}$. Again $w\mapsto(e^w,w)$ is a homeomorphism of $\C$ onto $S$,
-and $w$ is a single-valued logarithm on $S$. The projection to $z$ is a covering of
-$\C\setminus\{0\}$ with infinitely many sheets, the graphs of $\Log+2\pi ik$, $k\in\Z$, over the
+Let $S=\{(z,w)\in\C^2:e^w=z\}$. Again
+$w\mapsto(e^w,w)$ is a homeomorphism of $\C$ onto $S$,
+and $w$ is a single-valued logarithm on
+$S$. The projection to $z$ is a covering of
+$\C\setminus\{0\}$ with infinitely many sheets,
+the graphs of $\Log+2\pi ik$, $k\in\Z$, over the
 slit plane, each glued to the next along the slit: an infinite spiral
 staircase.
 \end{example}
@@ -318,7 +405,8 @@ staircase, from one branch $\Log+2\pi ik$ to the next.}
 
 In general, an algebraic equation $P(z,w)=0$ defines a surface in $\C^2$ which,
 away from finitely many points, is locally the graph of a holomorphic
-function $w(z)$ (by the holomorphic implicit function theorem, not proved here). An abstract
+function $w(z)$ (by the holomorphic implicit
+function theorem, not proved here). An abstract
 \emph{Riemann surface} is a connected Hausdorff space with an atlas of charts
 to open subsets of $\C$ whose transition maps are holomorphic. The Riemann
 sphere $\Chat$, with the charts $z$ and $1/z$, is the simplest compact example.
@@ -367,17 +455,22 @@ surface) and Section~6.6 (analytic continuations).
 
 \begin{exercise}[Continuing powers and logarithms]
 \label{continuation:exr:log-series}
-(a) For which $\alpha\in\C$ does the continuation of the principal branch of $z^\alpha$
+(a) For which $\alpha\in\C$ does the continuation
+of the principal branch of $z^\alpha$
 around $C(0;1)$ return to the principal branch? (b) The series
-$\sum_{n\ge1}\frac{z^n}n$ defines a function element on $\D$. Show that it can be continued
-along every path in $\C\setminus\{1\}$ starting at $0$, and that the possible values at a
+$\sum_{n\ge1}\frac{z^n}n$ defines a function
+element on $\D$. Show that it can be continued
+along every path in $\C\setminus\{1\}$ starting
+at $0$, and that the possible values at a
 point $z$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$.
 \end{exercise}
 
 \begin{exercise}[A singular point on the circle]
 \label{continuation:exr:singular-point}
-Let $f(z)=\sum a_nz^n$ have radius of convergence $1$. Show that there is a point
-$\zeta\in\partial\D$ such that $f$ has no holomorphic extension to $\D\cup\ball\zeta\eps$ for any $\eps>0$.
+Let $f(z)=\sum a_nz^n$ have radius of
+convergence $1$. Show that there is a point
+$\zeta\in\partial\D$ such that $f$ has no holomorphic
+extension to $\D\cup\ball\zeta\eps$ for any $\eps>0$.
 \hint{otherwise $f$ extends to a disc $\ball0{1+\eta}$.}
 \end{exercise}
 
@@ -389,42 +482,54 @@ Show that $\partial\D$ is a natural boundary for $\sum_{n\ge0}z^{n!}$.
 \begin{exercise}[Using reflection]
 \label{continuation:exr:reflection}
 (a) Show that an entire function that is real on $\R$ satisfies
-$f(\bar z)=\overline{f(z)}$. (b) Let $f$ be holomorphic on the upper half-disc, continuous
+$f(\bar z)=\overline{f(z)}$. (b) Let $f$ be
+holomorphic on the upper half-disc, continuous
 up to $(-1,1)$, and real there. If $f=0$ on a subinterval of $(-1,1)$, show
 that $f\equiv0$.
 \end{exercise}
 
 \begin{exercise}[Branches of $\sqrt{z(z-1)}$]
 \label{continuation:exr:branch}
-Show that there is a holomorphic $g$ on $\C\setminus[0,1]$ with $g(z)^2=z(z-1)$, but none on
+Show that there is a holomorphic $g$ on
+$\C\setminus[0,1]$ with $g(z)^2=z(z-1)$, but none on
 $\C\setminus\{0,1\}$.
-\hint{for the first, use $z\sqrt{1-1/z}$; for the second, integrate $g'/g$ around
+\hint{for the first, use $z\sqrt{1-1/z}$;
+for the second, integrate $g'/g$ around
 $C(0;\frac12)$.}
 \end{exercise}
 
 \begin{exercise}[Phase unwrapping]
 \label{continuation:exr:unwrap}
-Let $z_0,\dots,z_n\in\C\setminus\{0\}$ with $\abs{z_{k+1}-z_k}<\abs{z_k}$ for all $k$, and let $\gamma$ be the
-polygonal path $[z_0,z_1,\dots,z_n]$. Show that $0\notin\gamma^*$. Define $\theta_0=\Arg z_0$ and
-$\theta_{k+1}=\theta_k+\Arg(z_{k+1}/z_k)$. Show that there is a continuous function $\theta$ on
+Let $z_0,\dots,z_n\in\C\setminus\{0\}$ with
+$\abs{z_{k+1}-z_k}<\abs{z_k}$ for all $k$, and let $\gamma$ be the
+polygonal path $[z_0,z_1,\dots,z_n]$. Show that
+$0\notin\gamma^*$. Define $\theta_0=\Arg z_0$ and
+$\theta_{k+1}=\theta_k+\Arg(z_{k+1}/z_k)$. Show
+that there is a continuous function $\theta$ on
 $[0,n]$, where $\gamma(t)=z_k+(t-k)(z_{k+1}-z_k)$ for $t\in[k,k+1]$, with
-$e^{i\theta(t)}=\gamma(t)/\abs{\gamma(t)}$ and $\theta(k)=\theta_k$ for each $k$, and that if $z_n=z_0$, then
+$e^{i\theta(t)}=\gamma(t)/\abs{\gamma(t)}$ and
+$\theta(k)=\theta_k$ for each $k$, and that if $z_n=z_0$, then
 $\theta_n-\theta_0=2\pi\wind\gamma0$.
 \end{exercise}
 
 \begin{exercise}[Finite Blaschke products]
 \label{continuation:exr:blaschke}
-Let $f$ be holomorphic on $\D$, continuous on $\cl\D$, with $\abs f=1$ on $\partial\D$. Show that
-$f(z)=e^{i\theta}\prod_{j=1}^m\varphi_{a_j}(z)$ for some $a_j\in\D$ (with the notation of
+Let $f$ be holomorphic on $\D$, continuous on
+$\cl\D$, with $\abs f=1$ on $\partial\D$. Show that
+$f(z)=e^{i\theta}\prod_{j=1}^m\varphi_{a_j}(z)$
+for some $a_j\in\D$ (with the notation of
 \cref{ch:conformal}).
 \hint{$f$ has finitely many zeros in $\D$; divide by the product $B$ of the
-corresponding $\varphi_{a_j}$, and apply the maximum principle to $f/B$ and $B/f$.}
+corresponding $\varphi_{a_j}$, and apply
+the maximum principle to $f/B$ and $B/f$.}
 \end{exercise}
 
 \begin{exercise}[The Riemann surface of $\sqrt{z(z-1)}$]
 \label{continuation:exr:surface}
-Let $S=\{(z,w)\in\C^2:w^2=z(z-1)\}$ and $p(z,w)=z$. Show that $p$ is two-to-one over
-$\C\setminus\{0,1\}$, and that over $\C\setminus[0,1]$, $S$ is the union of the graphs of $g$ and
+Let $S=\{(z,w)\in\C^2:w^2=z(z-1)\}$ and
+$p(z,w)=z$. Show that $p$ is two-to-one over
+$\C\setminus\{0,1\}$, and that over $\C\setminus[0,1]$,
+$S$ is the union of the graphs of $g$ and
 $-g$, with $g$ from \cref{continuation:exr:branch}. How are the two sheets glued
 along $[0,1]$?
 \end{exercise}

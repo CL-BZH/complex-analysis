@@ -39,30 +39,38 @@ For $f$ integrable on $\R$ we write
 \[
   \hat f(\xi)=\int_{-\infty}^\infty f(x)e^{-ix\xi}\dd x\qquad(\xi\in\R),
 \]
-the convention of \cref{cauchy-theorem:ex:gaussian,residues:ex:cauchy}. For $a>0$
-let $S_a=\{z:\abs{\Im z}<a\}$, and let $\mathcal F_a$ be the class of functions $f$
+the convention of
+\cref{cauchy-theorem:ex:gaussian,residues:ex:cauchy}. For $a>0$
+let $S_a=\{z:\abs{\Im z}<a\}$, and let
+$\mathcal F_a$ be the class of functions $f$
 holomorphic on $S_a$ for which there is $A>0$ with
 \[
   \abs{f(x+iy)}\le\frac A{1+x^2}\qquad(x+iy\in S_a).
 \]
-Examples are $e^{-x^2}$ (in every $\mathcal F_a$), $\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$) and
-$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$). For $\abs y<a$ let $L_y$ be the horizontal line
+Examples are $e^{-x^2}$ (in every $\mathcal F_a$),
+$\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$) and
+$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$).
+For $\abs y<a$ let $L_y$ be the horizontal line
 $\Im z=y$, traversed from left to right.
 
 \begin{lemma}[Shifting the line of integration]
 \label{transforms:lem:shift}
 Let $f\in\mathcal F_a$, $0\le b<a$, and $\xi\in\R$. Then
-$\hat f(\xi)=\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$, and $\hat f(\xi)=\int_{L_b}f(z)e^{-iz\xi}\dd z$ if
+$\hat f(\xi)=\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$,
+and $\hat f(\xi)=\int_{L_b}f(z)e^{-iz\xi}\dd z$ if
 $\xi\le0$. Consequently $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
 \end{lemma}
 
 \begin{proof}
-Let $\xi\ge0$ and integrate $g(z)=f(z)e^{-iz\xi}$ around the rectangle with vertices
+Let $\xi\ge0$ and integrate $g(z)=f(z)e^{-iz\xi}$
+around the rectangle with vertices
 $-N,N,N-ib,-N-ib$; the integral is $0$ (\cref{cauchy-theorem:thm:star}, in a
 slightly larger rectangle inside $S_a$). On the vertical sides,
-$\abs{e^{-iz\xi}}=e^{\xi\Im z}\le1$ and $\abs f\le\frac A{1+N^2}$, so their integrals tend to $0$. So
+$\abs{e^{-iz\xi}}=e^{\xi\Im z}\le1$ and
+$\abs f\le\frac A{1+N^2}$, so their integrals tend to $0$. So
 $\int_\R g=\int_{L_{-b}}g$, both converging absolutely. On $L_{-b}$,
-$\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so $\abs{\hat f(\xi)}\le e^{-b\xi}\int\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}$. For $\xi\le0$
+$\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so $\abs{\hat f(\xi)}\le
+e^{-b\xi}\int\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}$. For $\xi\le0$
 shift upwards.
 \end{proof}
 
@@ -77,17 +85,23 @@ If $f\in\mathcal F_a$, then for every $x\in\R$
 \begin{proof}
 Fix $x$ and $0<b<a$. The integral converges absolutely by the lemma. For
 $\xi>0$, $\hat f(\xi)=\int_\R f(u-ib)e^{-i(u-ib)\xi}\dd u$, and
-$\abs{f(u-ib)e^{-i(u-ib-x)\xi}}\le\frac A{1+u^2}e^{-b\xi}$ is integrable on $\R\times(0,\infty)$; by
+$\abs{f(u-ib)e^{-i(u-ib-x)\xi}}\le\frac A{1+u^2}e^{-b\xi}$
+is integrable on $\R\times(0,\infty)$; by
 Fubini, and $\int_0^\infty e^{-iw\xi}\dd\xi=\frac1{iw}$ for $\Im w<0$,
 \[
-  \int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\int_\R f(u-ib)\int_0^\infty e^{-i(u-ib-x)\xi}\dd\xi\dd u=\frac1i\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
+  \int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\int_\R f(u-ib)\int_0^\infty e^{-i(u
+    -ib-x)\xi}\dd\xi\dd u=\frac1i\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
 \]
-In the same way, using $\int_{-\infty}^0e^{-iw\xi}\dd\xi=-\frac1{iw}$ for $\Im w>0$,
-$\int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi=-\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. Adding,
-$\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i\bigl(\int_{L_{-b}}-\int_{L_b}\bigr)\frac{f(\zeta)}{\zeta-x}\dd\zeta$. This is the limit, as
+In the same way, using
+$\int_{-\infty}^0e^{-iw\xi}\dd\xi=-\frac1{iw}$ for $\Im w>0$,
+$\int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi=
+  -\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. Adding,
+$\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i\bigl(\int_{L_{-b}}
+  -\int_{L_b}\bigr)\frac{f(\zeta)}{\zeta-x}\dd\zeta$. This is the limit, as
 $N\to\infty$, of the integral over the boundary of the rectangle with vertices
 $\pm N\pm ib$, traversed anticlockwise, because the vertical sides contribute at
-most $2b\cdot\frac A{1+N^2}\cdot\frac1{N-\abs x}\to0$. By Cauchy's formula in its homology form
+most $2b\cdot\frac A{1+N^2}\cdot\frac1{N-\abs x}\to0$.
+By Cauchy's formula in its homology form
 (\cref{cauchy-formula:thm:homology}), applied in $S_a$ to the boundary of the
 rectangle, which winds once around $x$, that integral is $2\pi if(x)$. So
 $\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=2\pi f(x)$.
@@ -99,19 +113,27 @@ If $f\in\mathcal F_a$, then $\sum_{n\in\Z}f(n)=\sum_{n\in\Z}\hat f(2\pi n)$.
 \end{theorem}
 
 \begin{proof}
-Both series converge absolutely ($\abs{f(n)}\le\frac A{1+n^2}$, and $\hat f$ decays
-exponentially). Fix $0<b<a$. The function $\frac{f(z)}{e^{2\pi iz}-1}$ has simple poles at the
-integers with residues $\frac{f(n)}{2\pi i}$. Integrate it around the rectangle with
-vertices $\pm(N+\frac12)\pm ib$. On the vertical sides, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
+Both series converge absolutely
+($\abs{f(n)}\le\frac A{1+n^2}$, and $\hat f$ decays
+exponentially). Fix $0<b<a$. The function
+$\frac{f(z)}{e^{2\pi iz}-1}$ has simple poles at the
+integers with residues $\frac{f(n)}{2\pi i}$.
+Integrate it around the rectangle with
+vertices $\pm(N+\frac12)\pm ib$. On the vertical
+sides, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
 $\abs{e^{2\pi iz}-1}\ge1$, and those integrals tend to $0$. Hence
 \[
-  \sum_{n\in\Z}f(n)=\int_{L_{-b}}\frac{f(z)}{e^{2\pi iz}-1}\dd z-\int_{L_b}\frac{f(z)}{e^{2\pi iz}-1}\dd z.
+  \sum_{n\in\Z}f(n)=\int_{L_{-b}}\frac{f(z)}{e^{2\pi
+  iz}-1}\dd z-\int_{L_b}\frac{f(z)}{e^{2\pi iz}-1}\dd z.
 \]
-On $L_{-b}$, $\abs{e^{-2\pi iz}}=e^{-2\pi b}<1$ and $\frac1{e^{2\pi iz}-1}=\sum_{n\ge1}e^{-2\pi inz}$; on $L_b$,
-$\abs{e^{2\pi iz}}=e^{-2\pi b}$ and $\frac1{e^{2\pi iz}-1}=-\sum_{n\ge0}e^{2\pi inz}$, both uniformly convergent.
+On $L_{-b}$, $\abs{e^{-2\pi iz}}=e^{-2\pi b}<1$ and
+$\frac1{e^{2\pi iz}-1}=\sum_{n\ge1}e^{-2\pi inz}$; on $L_b$,
+$\abs{e^{2\pi iz}}=e^{-2\pi b}$ and
+$\frac1{e^{2\pi iz}-1}=-\sum_{n\ge0}e^{2\pi inz}$, both uniformly convergent.
 Integrating term by term and using \cref{transforms:lem:shift},
 \[
-  \sum_{n\in\Z}f(n)=\sum_{n\ge1}\int_{L_{-b}}f(z)e^{-2\pi inz}\dd z+\sum_{n\ge0}\int_{L_b}f(z)e^{2\pi inz}\dd z
+  \sum_{n\in\Z}f(n)=\sum_{n\ge1}\int_{L_{-b}}f(z)e^{-2\pi
+  inz}\dd z+\sum_{n\ge0}\int_{L_b}f(z)e^{2\pi inz}\dd z
   =\sum_{n\ge1}\hat f(2\pi n)+\sum_{n\ge0}\hat f(-2\pi n).\qedhere
 \]
 \end{proof}
@@ -124,7 +146,8 @@ proof of the functional equation of $\zeta$.
 \label{transforms:thm:paley-wiener}
 Let $g$ be continuous on $[-M,M]$ and
 $f(z)=\frac1{2\pi}\int_{-M}^Mg(\xi)e^{iz\xi}\dd\xi$. Then $f$ is entire, and
-$\abs{f(x+iy)}\le\frac{\norm g_1}{2\pi}e^{M\abs y}$, where $\norm g_1=\int_{-M}^M\abs g$.
+$\abs{f(x+iy)}\le\frac{\norm g_1}{2\pi}e^{M\abs y}$,
+where $\norm g_1=\int_{-M}^M\abs g$.
 \end{theorem}
 
 \begin{proof}
@@ -156,9 +179,11 @@ $\Lap f(s)=F(s)=\int_0^\infty f(t)e^{-st}\dd t$ for $\Re s>c$.
 \label{transforms:thm:laplace}
 Let $f,g$ be continuous of exponential order $c$, with transforms $F,G$.
 \begin{enumerate}[label=(\roman*)]
-  \item $F$ is holomorphic on $\{\Re s>c\}$, with $\abs{F(s)}\le\frac M{\Re s-c}$, and
+  \item $F$ is holomorphic on $\{\Re s>c\}$,
+  with $\abs{F(s)}\le\frac M{\Re s-c}$, and
         $F'(s)=-\Lap\bigl(tf(t)\bigr)(s)$.
-  \item If $f$ is $C^1$ and $f'$ has exponential order $c$, then $\Lap(f')(s)=sF(s)-f(0)$.
+  \item If $f$ is $C^1$ and $f'$ has exponential
+  order $c$, then $\Lap(f')(s)=sF(s)-f(0)$.
   \item The convolution $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ has exponential order
         $c'$ for every $c'>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
   \item $\Lap\bigl(e^{at}f(t)\bigr)(s)=F(s-a)$ for $\Re s>c+\Re a$.
@@ -166,25 +191,34 @@ Let $f,g$ be continuous of exponential order $c$, with transforms $F,G$.
 \end{theorem}
 
 \begin{proof}
-(i) On $\{\Re s\ge\sigma\}$, $\sigma>c$, $\abs{f(t)e^{-st}}\le Me^{-(\sigma-c)t}$, so the holomorphic functions
-$\int_0^nf(t)e^{-st}\dd t$ (\cref{entire:lem:integral}) converge uniformly to $F$, which
+(i) On $\{\Re s\ge\sigma\}$, $\sigma>c$,
+$\abs{f(t)e^{-st}}\le Me^{-(\sigma-c)t}$, so the holomorphic functions
+$\int_0^nf(t)e^{-st}\dd t$ (\cref{entire:lem:integral})
+converge uniformly to $F$, which
 is holomorphic with the derivative obtained by differentiating under the
-integral (\cref{entire:lem:integral,cauchy-formula:thm:weierstrass}; $tf(t)$ is of
+integral (\cref{entire:lem:integral,cauchy-formula:thm:weierstrass};
+$tf(t)$ is of
 exponential order $c'$ for every $c'>c$); the bound is
 $\int_0^\infty Me^{-(\Re s-c)t}\dd t$. (ii) Integrate by parts on $[0,R]$:
-$\int_0^Rf'e^{-st}=f(R)e^{-sR}-f(0)+s\int_0^Rfe^{-st}$, and $f(R)e^{-sR}\to0$. (iii) $\abs{f*g(t)}\le
-M^2te^{ct}$, with $M$ the larger of the constants for $f$ and $g$. By Fubini (the absolute integrand
+$\int_0^Rf'e^{-st}=f(R)e^{-sR}-f(0)+s\int_0^Rfe^{-st}$,
+and $f(R)e^{-sR}\to0$. (iii) $\abs{f*g(t)}\le
+M^2te^{ct}$, with $M$ the larger of the constants
+for $f$ and $g$. By Fubini (the absolute integrand
 $\abs{f(u)}\abs{g(t-u)}e^{-\Re s\,t}$ on $\{0\le u\le t\}$ has finite integral),
-$\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty f(u)e^{-su}\int_u^\infty g(t-u)e^{-s(t-u)}\dd t\dd u=FG$.
+$\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty
+f(u)e^{-su}\int_u^\infty g(t-u)e^{-s(t-u)}\dd t\dd u=FG$.
 (iv) is immediate.
 \end{proof}
 
 \begin{example}[Basic transforms]
 \label{transforms:ex:basic}
 $\Lap(1)=\frac1s$, $\Lap(t^n)=\frac{n!}{s^{n+1}}$, $\Lap(e^{at})=\frac1{s-a}$,
-$\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$, $\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$,
-$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$; more generally $\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for
-$\alpha>-1$ (for $\alpha<0$ the integral still converges at $0$; $s>0$ real, then by the identity theorem), substituting $st$
+$\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$,
+$\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$,
+$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$; more generally
+$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for
+$\alpha>-1$ (for $\alpha<0$ the integral still converges at $0$;
+$s>0$ real, then by the identity theorem), substituting $st$
 (\cref{transforms:exr:laplace}).
 \end{example}
 
@@ -194,28 +228,42 @@ Let $F=P/Q$ be a rational function with $\deg P<\deg Q$, and let
 \[
   f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)\qquad(t\ge0),
 \]
-the sum over the poles $s_1,\dots,s_m$ of $F$. Then $f$ is continuous, of exponential
-order $c$ for every $c>\max\Re s_k$, $\Lap f=F$ on $\{\Re s>c\}$, and for every $\sigma>\max\Re s_k$ and
+the sum over the poles $s_1,\dots,s_m$ of
+$F$. Then $f$ is continuous, of exponential
+order $c$ for every $c>\max\Re s_k$, $\Lap f=F$ on
+$\{\Re s>c\}$, and for every $\sigma>\max\Re s_k$ and
 $t>0$,
 \[
-  f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{\sigma-iR}^{\sigma+iR}F(s)e^{st}\dd s\qquad\text{(Bromwich integral)}.
+  f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{\sigma-iR}^{\sigma+iR}F(s)e^{st}\dd
+  s\qquad\text{(Bromwich integral)}.
 \]
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: the inverse transform.}
 By partial fractions (\cref{laurent:thm:rational} and the remark after it),
-$F(s)=\sum_{k,j}\frac{c_{kj}}{(s-s_k)^j}$, a finite sum with $j\ge1$ (no polynomial part, since
-$\deg P<\deg Q$). Since $e^{st}=e^{s_kt}\sum_i\frac{t^i(s-s_k)^i}{i!}$, the residue of $\frac{e^{st}}{(s-s_k)^j}$ at
-$s_k$ is $\frac{t^{j-1}}{(j-1)!}e^{s_kt}$, and the other terms have no pole at $s_k$. So
-$f(t)=\sum_{k,j}c_{kj}\frac{t^{j-1}}{(j-1)!}e^{s_kt}$, which is continuous, of the stated
+$F(s)=\sum_{k,j}\frac{c_{kj}}{(s-s_k)^j}$, a
+finite sum with $j\ge1$ (no polynomial part, since
+$\deg P<\deg Q$). Since $e^{st}=e^{s_kt}\sum_i\frac{t^i(s-s_k)^i}{i!}$,
+the residue of $\frac{e^{st}}{(s-s_k)^j}$ at
+$s_k$ is $\frac{t^{j-1}}{(j-1)!}e^{s_kt}$,
+and the other terms have no pole at $s_k$. So
+$f(t)=\sum_{k,j}c_{kj}\frac{t^{j-1}}{(j-1)!}e^{s_kt}$,
+which is continuous, of the stated
 exponential order, and has transform $F$ by \cref{transforms:ex:basic}.
 
-For the Bromwich integral, close the segment $[\sigma-iR,\sigma+iR]$ by the half-circle
-$\alpha_R$ of centre $\sigma$ and radius $R$ in $\{\Re s\le\sigma\}$, traversed anticlockwise. For
+
+\emph{Step 2: the Bromwich integral.}
+For the Bromwich integral, close the segment
+$[\sigma-iR,\sigma+iR]$ by the half-circle
+$\alpha_R$ of centre $\sigma$ and radius $R$ in
+$\{\Re s\le\sigma\}$, traversed anticlockwise. For
 large $R$ this closed contour winds once around every pole, so the integral
-over it is $2\pi if(t)$. With $s=\sigma+iw$, $\alpha_R$ becomes the upper half-circle
+over it is $2\pi if(t)$. With $s=\sigma+iw$,
+$\alpha_R$ becomes the upper half-circle
 $\abs w=R$, $\Im w\ge0$, and
-$\int_{\alpha_R}F(s)e^{st}\dd s=ie^{\sigma t}\int F(\sigma+iw)e^{itw}\dd w$, which tends to $0$ by
+$\int_{\alpha_R}F(s)e^{st}\dd s=ie^{\sigma t}\int F(\sigma+iw)e^{itw}\dd w$,
+which tends to $0$ by
 Jordan's lemma (\cref{residues:lem:jordan}, with $\xi=t>0$ and
 $\max_{\abs w=R}\abs{F(\sigma+iw)}\to0$).
 \end{proof}
@@ -227,8 +275,10 @@ integral inverts it under suitable conditions on $f$ (Eiderman, Theorem~9.6).
 \begin{example}[A differential equation]
 \label{transforms:ex:ode}
 Solve $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$. Applying (ii) twice,
-$s^2Y-s+3(sY-1)+2Y=0$, so $Y(s)=\frac{s+3}{(s+1)(s+2)}$. The residues of $Y(s)e^{st}$ are
-$2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so $y(t)=2e^{-t}-e^{-2t}$. Checking: $y(0)=1$,
+$s^2Y-s+3(sY-1)+2Y=0$, so $Y(s)=\frac{s+3}{(s+1)(s+2)}$.
+The residues of $Y(s)e^{st}$ are
+$2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so
+$y(t)=2e^{-t}-e^{-2t}$. Checking: $y(0)=1$,
 $y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
 \end{example}
 
@@ -277,46 +327,60 @@ Let $(x_n)_{n\ge0}$ be a sequence with $\abs{x_n}\le MR^n$. Its $z$-transform is
 $X(z)=\sum_{n\ge0}x_nz^{-n}$, holomorphic on $\{\abs z>R\}$.
 \end{definition}
 
-This is a Laurent series on $A(0;R,\infty)$, with a removable singularity at $\infty$
+This is a Laurent series on $A(0;R,\infty)$,
+with a removable singularity at $\infty$
 and value $x_0$ there. By \cref{laurent:thm:laurent}, for every $\rho>R$,
 \[
   x_n=\frac1{2\pi i}\int_{C(0;\rho)}X(z)z^{n-1}\dd z,
 \]
 and when $X$ is rational this is the sum of the residues of $X(z)z^{n-1}$ at its
-poles (all inside $C(0;\rho)$, possibly including $0$). The rules mirror those of
+poles (all inside $C(0;\rho)$, possibly
+including $0$). The rules mirror those of
 the Laplace transform:
 \begin{itemize}
-  \item shift: the transform of $(x_{n+1})_{n\ge0}$ is $zX(z)-zx_0$, and that of $(x_{n+2})$
+  \item shift: the transform of $(x_{n+1})_{n\ge0}$
+  is $zX(z)-zx_0$, and that of $(x_{n+2})$
         is $z^2X(z)-z^2x_0-zx_1$;
-  \item convolution: if $(x*y)_n=\sum_{k=0}^nx_ky_{n-k}$, the transform of $x*y$ is $XY$
+  \item convolution: if $(x*y)_n=\sum_{k=0}^nx_ky_{n-k}$,
+  the transform of $x*y$ is $XY$
         (the Cauchy product of the two series);
-  \item geometric sequences: the transform of $(a^n)$ is $\frac z{z-a}$ on $\abs z>\abs a$.
+  \item geometric sequences: the transform of
+  $(a^n)$ is $\frac z{z-a}$ on $\abs z>\abs a$.
 \end{itemize}
-The substitution $w=1/z$ turns $X$ into the generating function $\sum x_nw^n$; and
-sampling $x_n=f(nT)$ gives $X(e^{sT})=\sum f(nT)e^{-snT}$, a Riemann sum for $\frac1T\Lap f(s)$,
+The substitution $w=1/z$ turns $X$ into
+the generating function $\sum x_nw^n$; and
+sampling $x_n=f(nT)$ gives $X(e^{sT})=\sum f(nT)e^{-snT}$,
+a Riemann sum for $\frac1T\Lap f(s)$,
 so the $z$-plane is the image of the $s$-plane under $z=e^{sT}$, the left
 half-plane going to the unit disc.
 
 \begin{example}[Fibonacci numbers]
 \label{transforms:ex:fibonacci}
 Let $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$. The shift rule gives
-$z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let $\phi,\psi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
-For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\psi)}$ has simple poles at $\phi$ and $\psi$ only, so
+$z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let
+$\phi,\psi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
+For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\psi)}$
+has simple poles at $\phi$ and $\psi$ only, so
 \[
-  x_n=\frac{\phi^n}{\phi-\psi}+\frac{\psi^n}{\psi-\phi}=\frac{\phi^n-\psi^n}{\sqrt5}\qquad\text{(Binet's formula)}.
+  x_n=\frac{\phi^n}{\phi-\psi}+\frac{\psi^n}{\psi-\phi}=\frac{\phi^n
+    -\psi^n}{\sqrt5}\qquad\text{(Binet's formula)}.
 \]
 \end{example}
 
 \begin{mlthread}[Convolution kernels of state-space models]
-A discrete linear state-space model $h_n=Ah_{n-1}+Bu_n$, $y_n=Ch_n$ (with $h_{-1}=0$)
+A discrete linear state-space model
+$h_n=Ah_{n-1}+Bu_n$, $y_n=Ch_n$ (with $h_{-1}=0$)
 maps an input sequence to $y=K*u$, where $K_n=CA^nB$ is its \emph{convolution
 kernel}, and the $z$-transform of $K$ is the transfer function
-$\sum_{n\ge0}CA^nBz^{-n}=zC(zI-A)^{-1}B$, rational with poles at the eigenvalues of $A$.
+$\sum_{n\ge0}CA^nBz^{-n}=zC(zI-A)^{-1}B$,
+rational with poles at the eigenvalues of $A$.
 Structured state-space sequence models (S4 and its successors) train with
-long kernels $K_0,\dots,K_{L-1}$, which are too expensive to compute term by term.
+long kernels $K_0,\dots,K_{L-1}$, which
+are too expensive to compute term by term.
 Instead they evaluate the truncated generating function at the $L$-th roots of
 unity $\omega$, where it has the closed form
-$\sum_{n<L}CA^nB\omega^n=C(I-A^L)(I-\omega A)^{-1}B$ (\cref{transforms:exr:ssm}), and recover
+$\sum_{n<L}CA^nB\omega^n=C(I-A^L)(I-\omega A)^{-1}B$
+(\cref{transforms:exr:ssm}), and recover
 the kernel by an inverse FFT, which is the discrete Cauchy coefficient formula
 of \cref{ch:cauchy-formula}. Stability, all eigenvalues of $A$ in the unit
 disc, is what makes the kernel decay.
@@ -331,7 +395,8 @@ including Fourier-type integrals); Exercise~14 of Section~12.6 is the residue
 inversion formula for the Laplace transform; the Gamma function of
 Section~6.11 is a Laplace transform.
 
-\textbf{Stein \& Shakarchi.} Chapter~4: the class $\mathcal F_a$ (Section~1), the
+\textbf{Stein \& Shakarchi.} Chapter~4:
+the class $\mathcal F_a$ (Section~1), the
 action of the Fourier transform on it, with inversion and Poisson summation
 proved by contour integration (Section~2), and the Paley--Wiener theorem
 (Section~3).
@@ -342,14 +407,17 @@ including inversion (9.2), and applications to differential equations (9.3).
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item For $f$ holomorphic and decaying in a strip $\abs{\Im z}<a$, $\hat f$ decays like
-        $e^{-b\abs\xi}$; inversion and Poisson summation $\sum f(n)=\sum\hat f(2\pi n)$ follow by
+  \item For $f$ holomorphic and decaying in a
+  strip $\abs{\Im z}<a$, $\hat f$ decays like
+        $e^{-b\abs\xi}$; inversion and Poisson
+        summation $\sum f(n)=\sum\hat f(2\pi n)$ follow by
         moving lines of integration and computing residues.
   \item Band-limited functions are entire of exponential type.
   \item The Laplace transform is holomorphic in a half-plane, turns
         derivatives into multiplication by $s$ and convolutions into products,
         and rational transforms are inverted by $f(t)=\sum\Res(F(s)e^{st})$.
-  \item The $z$-transform is a Laurent series at $\infty$; $x_n=\sum\Res(X(z)z^{n-1})$, and
+  \item The $z$-transform is a Laurent series
+  at $\infty$; $x_n=\sum\Res(X(z)z^{n-1})$, and
         it turns linear recurrences into algebra.
 \end{itemize}
 \end{chaptersummary}
@@ -359,26 +427,33 @@ including inversion (9.2), and applications to differential equations (9.3).
 
 \begin{exercise}[A self-dual function]
 \label{transforms:exr:sech}
-Show that $\int_{-\infty}^\infty\frac{e^{-ix\xi}}{\cosh\pi x}\dd x=\frac1{\cosh(\xi/2)}$.
-\hint{integrate $\frac{e^{-iz\xi}}{\cosh\pi z}$ around the rectangle with vertices $\pm R$, $\pm R+i$.}
+Show that
+$\int_{-\infty}^\infty\frac{e^{-ix\xi}}{\cosh\pi
+x}\dd x=\frac1{\cosh(\xi/2)}$.
+\hint{integrate $\frac{e^{-iz\xi}}{\cosh\pi z}$ around
+the rectangle with vertices $\pm R$, $\pm R+i$.}
 \end{exercise}
 
 \begin{exercise}[Decay and holomorphy]
 \label{transforms:exr:decay}
-Let $f$ be continuous and integrable on $\R$, with $\abs{\hat f(\xi)}\le Be^{-a\abs\xi}$ and
-$f(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}\dd\xi$. Show that $f$ extends to a holomorphic function
+Let $f$ be continuous and integrable on $\R$,
+with $\abs{\hat f(\xi)}\le Be^{-a\abs\xi}$ and
+$f(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}\dd\xi$.
+Show that $f$ extends to a holomorphic function
 on the strip $S_a$. Which functions have $\hat f$ of compact support?
 \end{exercise}
 
 \begin{exercise}[The theta function]
 \label{transforms:exr:theta}
-Show that $\sum_{n\in\Z}e^{-\pi n^2t}=\frac1{\sqrt t}\sum_{n\in\Z}e^{-\pi n^2/t}$ for $t>0$.
+Show that $\sum_{n\in\Z}e^{-\pi n^2t}=\frac1{\sqrt
+t}\sum_{n\in\Z}e^{-\pi n^2/t}$ for $t>0$.
 \end{exercise}
 
 \begin{exercise}[Laplace transforms]
 \label{transforms:exr:laplace}
 Prove the formulas of \cref{transforms:ex:basic}, including
-$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for $\Re s>0$ (with the principal power). Show that
+$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$
+for $\Re s>0$ (with the principal power). Show that
 no continuous $f$ of exponential order has $\Lap f=1$.
 \end{exercise}
 
@@ -397,10 +472,13 @@ $z$-transform of $(na^n)_{n\ge0}$.
 
 \begin{exercise}[State-space kernels]
 \label{transforms:exr:ssm}
-Let $A$ be an $N\times N$ matrix, $B$ a column and $C$ a row, $K_n=CA^nB$, and $\omega$ an
+Let $A$ be an $N\times N$ matrix, $B$ a column
+and $C$ a row, $K_n=CA^nB$, and $\omega$ an
 $L$-th root of unity with $I-\omega A$ invertible. Show that
-$\sum_{n=0}^{L-1}K_n\omega^n=C(I-A^L)(I-\omega A)^{-1}B$, and that $\sum_{n\ge0}K_nz^{-n}=zC(zI-A)^{-1}B$ for $\abs z$
-larger than the spectral radius of $A$. Explain how $K_0,\dots,K_{L-1}$ are recovered
+$\sum_{n=0}^{L-1}K_n\omega^n=C(I-A^L)(I-\omega A)^{-1}B$,
+and that $\sum_{n\ge0}K_nz^{-n}=zC(zI-A)^{-1}B$ for $\abs z$
+larger than the spectral radius of $A$.
+Explain how $K_0,\dots,K_{L-1}$ are recovered
 from the values at the $L$ roots of unity.
 \end{exercise}
 

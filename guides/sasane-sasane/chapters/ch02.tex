@@ -44,21 +44,26 @@ reformulation as \eqref{book-differentiability:eq:linear} and takes limits from
 
 \paragraph{$\exp$ and $\Log$ by hand.} Because $\exp$ is defined by
 $e^x(\cos y+i\sin y)$, they check that it is entire with the Cauchy--Riemann
-equations, and they show that $\Log$ is holomorphic off $(-\infty,0]$ by a direct
-$\eps$--$\delta$ argument with the inverse of $\exp$ (an inverse function argument,
+equations, and they show that $\Log$ is
+holomorphic off $(-\infty,0]$ by a direct
+$\eps$--$\delta$ argument with the inverse
+of $\exp$ (an inverse function argument,
 their Exercise~2.14). The book gets both from power series
 (Theorems~\bookref{power-series:thm:exp} and~\bookref{power-series:thm:log}) and
-proves the inverse rule once (Proposition~\bookref{differentiability:prop:inverse}).
+proves the inverse rule once
+(Proposition~\bookref{differentiability:prop:inverse}).
 
 \paragraph{Geometry of the derivative.} Their Section~2.3 explains the
-derivative as a local amplification and twist (Needham's ``amplitwist'': local rotation by $\arg f'(z_0)$ and dilation by
+derivative as a local amplification and twist (Needham's
+``amplitwist'': local rotation by $\arg f'(z_0)$ and dilation by
 $\abs{f'(z_0)}$), in Needham's spirit, with exercises that recover derivatives
 from local behaviour. The book proves the angle-preservation statement
 (Theorem~\bookref{differentiability:thm:conformal}) and computes the Jacobian
 $\abs{f'}^2$ (Proposition~\bookref{differentiability:prop:jacobian}).
 
 \paragraph{Wirtinger derivatives as an exercise.} Their Exercise~2.28
-introduces $\partial/\partial z$ and $\partial/\partial\bar z$; the book does so in the text
+introduces $\partial/\partial z$ and
+$\partial/\partial\bar z$; the book does so in the text
 (Proposition~\bookref{differentiability:prop:wirtinger}).
 
 % =====================================================================
@@ -93,25 +98,39 @@ No. & What is asked & In the book \\
 2.1--2.2 & limits of sums, products and reciprocals & --- \\
 2.3, 2.12 & $\abs z^2$ is complex differentiable at $0$ only &
   Example~\bookref{differentiability:ex:modulus-squared} \\
-2.4 & $z\mapsto\overline{f(\bar z)}$ is holomorphic on the conjugate domain & proof of Theorem~\bookref{continuation:thm:reflection} \\
-2.5, 2.9--2.10 & derivatives of $1/z$, $1/f$, $z^m$ & Proposition~\bookref{differentiability:prop:rules} \\
-2.6--2.7 & differentiability implies continuity; sum and scalar rules & Proposition~\bookref{differentiability:prop:rules} \\
+2.4 & $z\mapsto\overline{f(\bar z)}$ is holomorphic on the conjugate
+domain & proof of Theorem~\bookref{continuation:thm:reflection} \\
+2.5, 2.9--2.10 & derivatives of $1/z$, $1/f$, $z^m$ &
+Proposition~\bookref{differentiability:prop:rules} \\
+2.6--2.7 & differentiability implies continuity; sum and scalar
+rules & Proposition~\bookref{differentiability:prop:rules} \\
 2.8 & $\Hol(\C)$ is infinite-dimensional & --- \\
-2.11 & $\exp\bigl(-\frac{1+z}{1-z}\bigr)$ is holomorphic on $\D$ (chain rule) & Proposition~\bookref{differentiability:prop:rules} \\
-2.13 & $\Log$ is holomorphic off $(-\infty,0]$, by the Cauchy--Riemann equations & Theorem~\bookref{power-series:thm:log} \\
-2.14 & the inverse function rule; $\Log'=1/z$ & Proposition~\bookref{differentiability:prop:inverse} \\
-2.15 & $z^3$ is entire, by the Cauchy--Riemann equations & Exercise~\bookref{differentiability:exr:where} \\
-2.16 & $\Re z$ is nowhere complex differentiable & Example~\bookref{differentiability:ex:conjugate} \\
-2.17--2.19 & real-valued, zero-derivative, or $u=h\circ v$ holomorphic functions are constant &
+2.11 & $\exp\bigl(-\frac{1+z}{1-z}\bigr)$ is holomorphic on $\D$
+(chain rule) & Proposition~\bookref{differentiability:prop:rules} \\
+2.13 & $\Log$ is holomorphic off $(-\infty,0]$, by the
+Cauchy--Riemann equations & Theorem~\bookref{power-series:thm:log} \\
+2.14 & the inverse function rule; $\Log'=1/z$ &
+Proposition~\bookref{differentiability:prop:inverse} \\
+2.15 & $z^3$ is entire, by the Cauchy--Riemann equations
+& Exercise~\bookref{differentiability:exr:where} \\
+2.16 & $\Re z$ is nowhere complex differentiable &
+Example~\bookref{differentiability:ex:conjugate} \\
+2.17--2.19 & real-valued, zero-derivative, or
+$u=h\circ v$ holomorphic functions are constant &
   Propositions~\bookref{differentiability:prop:zero-derivative},
   \bookref{differentiability:prop:rigidity},
   Exercise~\bookref{differentiability:exr:constraints} \\
-2.20 & $x^2-y^2+ikxy$ is entire iff $k=2$ & Exercise~\bookref{differentiability:exr:where} \\
-2.21--2.24 & derivatives of $z^n$, $1/z$, $\exp$, $\Log$ from their local action & Theorem~\bookref{differentiability:thm:conformal} \\
+2.20 & $x^2-y^2+ikxy$ is entire iff $k=2$ &
+Exercise~\bookref{differentiability:exr:where} \\
+2.21--2.24 & derivatives of $z^n$, $1/z$, $\exp$, $\Log$ from their
+local action & Theorem~\bookref{differentiability:thm:conformal} \\
 2.25 & a picture showing that $\Re z$ is not complex differentiable & --- \\
-2.26 & the area ratio of Exercise~1.55 is $\abs{\exp'}^2$ & Proposition~\bookref{differentiability:prop:jacobian} \\
-2.27 & the rotation matrix & the remark after Theorem~\bookref{differentiability:thm:cr-sufficient} \\
-2.28 & the operators $\partial/\partial z$, $\partial/\partial\bar z$ and the Cauchy--Riemann equations &
+2.26 & the area ratio of Exercise~1.55 is $\abs{\exp'}^2$
+& Proposition~\bookref{differentiability:prop:jacobian} \\
+2.27 & the rotation matrix & the remark after
+Theorem~\bookref{differentiability:thm:cr-sufficient} \\
+2.28 & the operators $\partial/\partial z$,
+$\partial/\partial\bar z$ and the Cauchy--Riemann equations &
   Proposition~\bookref{differentiability:prop:wirtinger},
   Exercise~\bookref{differentiability:exr:wirtinger} \\
 \bottomrule

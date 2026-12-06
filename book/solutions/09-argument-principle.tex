@@ -5,12 +5,15 @@
 \solution{argument-principle:exr:count}
 Let $p(z)=z^7-4z^3+z-1$. On $\abs z=1$,
 $\abs{p(z)-(-4z^3)}=\abs{z^7+z-1}\le3<4=\abs{-4z^3}$, so by Rouch\'e
-(Theorem~\ref*{book-argument-principle:thm:rouche}) $p$ has as many zeros in $\ball01$
-as $-4z^3$, namely $3$. On $\abs z=2$, $\abs{p(z)-z^7}\le4\cdot8+2+1=35<128=\abs{z^7}$, so all
+(Theorem~\ref*{book-argument-principle:thm:rouche})
+$p$ has as many zeros in $\ball01$
+as $-4z^3$, namely $3$. On $\abs z=2$,
+$\abs{p(z)-z^7}\le4\cdot8+2+1=35<128=\abs{z^7}$, so all
 $7$ zeros lie in $\ball02$. (Four of them lie in $1<\abs z<2$; there are none on
 $\abs z=1$, where $\abs p\ge4-3$.)
 
-For $e^z-3z$, on $\abs z=1$, $\abs{(e^z-3z)-(-3z)}=\abs{e^z}=e^{\Re z}\le e<3=\abs{-3z}$, so
+For $e^z-3z$, on $\abs z=1$,
+$\abs{(e^z-3z)-(-3z)}=\abs{e^z}=e^{\Re z}\le e<3=\abs{-3z}$, so
 $e^z-3z$ has exactly one zero in $\ball01$, like $-3z$. The real function
 $h(x)=e^x-3x$ satisfies $h(0)=1>0$ and $h(1)=e-3<0$, so it vanishes at some
 $x_0\in(0,1)$; since there is only one zero in the disc, it is $x_0$, which is
@@ -18,10 +21,12 @@ real ($x_0\approx0.619$).
 
 % ---------------------------------------------------------------------
 \solution{argument-principle:exr:fixed}
-A neighbourhood of the compact set $\cball01$ contains a disc $\ball0{1+\eta}$, a
+A neighbourhood of the compact set $\cball01$
+contains a disc $\ball0{1+\eta}$, a
 domain on which $f$ is holomorphic. Let $g(z)=f(z)-z$, whose zeros are the fixed
 points, and compare with $-z$: on $\abs z=1$,
-$\abs{g(z)-(-z)}=\abs{f(z)}<1=\abs{-z}$. By Rouch\'e, $g$ has exactly as many zeros in
+$\abs{g(z)-(-z)}=\abs{f(z)}<1=\abs{-z}$. By
+Rouch\'e, $g$ has exactly as many zeros in
 $\ball01$ as $-z$, that is one (counted with order; so it is a single simple
 zero).
 
@@ -32,31 +37,41 @@ injective; it is not constant. Consider the singularity of $f$ at $\infty$, that
 is, of $g(w)=f(1/w)$ at $w=0$.
 
 It is not essential. Otherwise, by Casorati--Weierstrass
-(Theorem~\ref*{book-laurent:thm:casorati}), $g(A(0;0,1))=f(\{\abs z>1\})$ is dense in
-$\C$. But $f(\ball01)$ is open (Theorem~\ref*{book-argument-principle:thm:open}) and
-non-empty, so it meets $f(\{\abs z>1\})$: $f(z_1)=f(z_2)$ with $\abs{z_1}<1<\abs{z_2}$,
+(Theorem~\ref*{book-laurent:thm:casorati}),
+$g(A(0;0,1))=f(\{\abs z>1\})$ is dense in
+$\C$. But $f(\ball01)$ is open
+(Theorem~\ref*{book-argument-principle:thm:open}) and
+non-empty, so it meets $f(\{\abs z>1\})$:
+$f(z_1)=f(z_2)$ with $\abs{z_1}<1<\abs{z_2}$,
 contradicting injectivity.
 
 So by Proposition~\ref*{book-laurent:prop:entire-pole}, $f$ is a non-constant
 polynomial (a removable singularity would make $f$ constant). By
-Theorem~\ref*{book-argument-principle:thm:inverse}, $f'$ has no zero in $\C$. But $f'$ is
+Theorem~\ref*{book-argument-principle:thm:inverse},
+$f'$ has no zero in $\C$. But $f'$ is
 a polynomial of degree $\deg f-1$, and by the fundamental theorem of algebra
-(Theorem~\ref*{book-cauchy-formula:thm:fta}) it has a zero unless it is constant. So
+(Theorem~\ref*{book-cauchy-formula:thm:fta})
+it has a zero unless it is constant. So
 $\deg f=1$.
 
 % ---------------------------------------------------------------------
 \solution{argument-principle:exr:open-max}
 Let $f$ be holomorphic and non-constant on the domain $U$, and $z_0\in U$. By
-Theorem~\ref*{book-argument-principle:thm:open}, for every disc $\ball{z_0}r\subseteq U$, the set
+Theorem~\ref*{book-argument-principle:thm:open},
+for every disc $\ball{z_0}r\subseteq U$, the set
 $f(\ball{z_0}r)$ is open and contains $w_0=f(z_0)$, hence contains a disc
 $\ball{w_0}\delta$.
 
-(a) $\ball{w_0}\delta$ contains a point of modulus $>\abs{w_0}$: $w_0(1+\frac\delta{2\abs{w_0}})$ if
-$w_0\ne0$, and $\frac\delta2$ if $w_0=0$. So $\abs f$ takes values $>\abs{f(z_0)}$ in every disc
-around $z_0$, and $\abs f$ has no local maximum. Hence if $\abs f$ has a local maximum
+(a) $\ball{w_0}\delta$ contains a point of modulus
+$>\abs{w_0}$: $w_0(1+\frac\delta{2\abs{w_0}})$ if
+$w_0\ne0$, and $\frac\delta2$ if $w_0=0$. So
+$\abs f$ takes values $>\abs{f(z_0)}$ in every disc
+around $z_0$, and $\abs f$ has no local
+maximum. Hence if $\abs f$ has a local maximum
 on a domain, $f$ is constant.
 
-(b) Likewise $w_0+\frac\delta2\in\ball{w_0}\delta$ has real part $>\Re w_0$, so $\Re f$ has no
+(b) Likewise $w_0+\frac\delta2\in\ball{w_0}\delta$
+has real part $>\Re w_0$, so $\Re f$ has no
 local maximum unless $f$ is constant. (Applied to $-f$, $\pm if$: the same holds
 for local minima of $\Re f$ and for $\Im f$.)
 
@@ -65,16 +80,19 @@ circle contains no disc (for a line $\{a+tb:t\in\R\}$, $b\ne0$, the point
 $w+i\eps b$ is off the line for $w$ on it; for a circle $C(c;r)$, the point
 $c+(1+\eps)(w-c)$ is off it). So $f$ is constant. For instance a holomorphic $f$
 with $\abs f$ constant, or with $\Re f$ constant, on a domain is constant, as
-already seen with the Cauchy--Riemann equations in Chapter~\ref*{book-ch:differentiability}.
+already seen with the Cauchy--Riemann equations
+in Chapter~\ref*{book-ch:differentiability}.
 
 % ---------------------------------------------------------------------
 \solution{argument-principle:exr:ar}
-On $\abs z=1$, $\abs{p(z)-z^n}=\abs{\phi_1z^{n-1}+\dots+\phi_n}\le\sum_k\abs{\phi_k}<1=\abs{z^n}$. By
+On $\abs z=1$, $\abs{p(z)-z^n}=\abs{\phi_1z^{n-1}+\dots+\phi_n}
+  \le\sum_k\abs{\phi_k}<1=\abs{z^n}$. By
 Rouch\'e, $p$ has as many zeros in $\ball01$ as $z^n$, namely all $n$ of them.
 
 The condition is not necessary: with $n=2$,
 $p(z)=(z-\frac12)(z-\frac7{10})=z^2-\frac65z+\frac7{20}$ corresponds to
-$\phi_1=\frac65$, $\phi_2=-\frac7{20}$, with $\abs{\phi_1}+\abs{\phi_2}=\frac{31}{20}>1$, yet both zeros are
+$\phi_1=\frac65$, $\phi_2=-\frac7{20}$, with
+$\abs{\phi_1}+\abs{\phi_2}=\frac{31}{20}>1$, yet both zeros are
 in the unit disc. (Rouch\'e gives a sufficient condition, adapted to
 coefficients that are small; the exact condition for $n=2$ is the stationarity
 triangle $\abs{\phi_2}<1$, $\phi_2\pm\phi_1<1$.)
@@ -83,38 +101,49 @@ triangle $\abs{\phi_2}<1$, $\phi_2\pm\phi_1<1$.)
 \solution{argument-principle:exr:partial-sums}
 The partial sums of the exponential series converge to $e^z$ uniformly on
 compact sets (the radius of convergence is infinite,
-Theorem~\ref*{book-power-series:thm:radius}). Fix $R>0$. The function $e^z$ has no
+Theorem~\ref*{book-power-series:thm:radius}).
+Fix $R>0$. The function $e^z$ has no
 zero, in particular none on $C(0;R)$ and none in $\ball0R$. By Hurwitz
-(Theorem~\ref*{book-argument-principle:thm:hurwitz}), for $n$ large, $s_n$ has the same
+(Theorem~\ref*{book-argument-principle:thm:hurwitz}),
+for $n$ large, $s_n$ has the same
 number of zeros in $\ball0R$ as $e^z$, namely none.
 
 So the $n$ zeros of $s_n$ (it has degree $n$) all leave every disc: if $r_n$
 is the smallest modulus of a zero of $s_n$, then $r_n\to\infty$. (A classical
 theorem of Szeg\H{o}, which we do not prove, says more: the zeros of
-$s_n(nz)$ accumulate on the curve $\abs{ze^{1-z}}=1$, $\abs z\le1$; so the zeros of
+$s_n(nz)$ accumulate on the curve
+$\abs{ze^{1-z}}=1$, $\abs z\le1$; so the zeros of
 $s_n$ have modulus of order $n$.)
 
 % ---------------------------------------------------------------------
 \solution{argument-principle:exr:lagrange}
-\emph{The inverse.} $f(z)=z/\varphi(z)$ is holomorphic near $0$ with $f(0)=0$ and
+\emph{The inverse.} $f(z)=z/\varphi(z)$
+is holomorphic near $0$ with $f(0)=0$ and
 $f'(0)=1/\varphi(0)\ne0$. By the local mapping theorem
-(Theorem~\ref*{book-argument-principle:thm:local}) with $m=1$, there are $\rho,\delta>0$ such
-that every $w\in\ball0\delta$ has exactly one preimage in $\ball0\rho$. So $f$ is
-injective on the open set $V=\ball0\rho\cap f^{-1}(\ball0\delta)$, which contains $0$,
+(Theorem~\ref*{book-argument-principle:thm:local})
+with $m=1$, there are $\rho,\delta>0$ such
+that every $w\in\ball0\delta$ has exactly
+one preimage in $\ball0\rho$. So $f$ is
+injective on the open set
+$V=\ball0\rho\cap f^{-1}(\ball0\delta)$, which contains $0$,
 and by Theorem~\ref*{book-argument-principle:thm:inverse} its inverse $z(w)$ is
 holomorphic on $f(V)=\ball0\delta$, with $z(0)=0$.
 
 \emph{The coefficients.} Choose $r>0$ with $\cball0r\subseteq V$, and let
 $\mu=\min_{\abs\zeta=r}\abs{f(\zeta)}>0$ ($f$ vanishes only at $0$ on $V$). For
-$\abs w<\mu$ we have $w\in f(\ball0r)$: by Rouch\'e, $f-w$ has as many zeros in $\ball0r$
+$\abs w<\mu$ we have $w\in f(\ball0r)$: by
+Rouch\'e, $f-w$ has as many zeros in $\ball0r$
 as $f$, one. So Theorem~\ref*{book-argument-principle:thm:inverse} gives
 \[
   z(w)=\frac1{2\pi i}\int_{C(0;r)}\frac{\zeta f'(\zeta)}{f(\zeta)-w}\dd\zeta
-  =\sum_{n\ge0}w^n\,\frac1{2\pi i}\int_{C(0;r)}\frac{\zeta f'(\zeta)}{f(\zeta)^{n+1}}\dd\zeta,
+  =\sum_{n\ge0}w^n\,\frac1{2\pi i}\int_{C(0;r)}\frac{\zeta
+  f'(\zeta)}{f(\zeta)^{n+1}}\dd\zeta,
 \]
-expanding $\frac1{f(\zeta)-w}=\sum_nw^nf(\zeta)^{-n-1}$, which converges uniformly for
+expanding $\frac1{f(\zeta)-w}=\sum_nw^nf(\zeta)^{-n-1}$,
+which converges uniformly for
 $\abs\zeta=r$ since $\abs{w/f(\zeta)}\le\abs w/\mu<1$. For $n\ge1$,
-$\zeta f'f^{-n-1}=-\frac1n\zeta(f^{-n})'=-\frac1n\bigl((\zeta f^{-n})'-f^{-n}\bigr)$, and $\zeta f^{-n}$ is
+$\zeta f'f^{-n-1}=-\frac1n\zeta(f^{-n})'=-\frac1n\bigl((\zeta
+f^{-n})'-f^{-n}\bigr)$, and $\zeta f^{-n}$ is
 holomorphic near the circle, so its derivative integrates to $0$
 (Theorem~\ref*{book-contour-integrals:thm:ftc}). Hence
 \[
@@ -124,26 +153,35 @@ holomorphic near the circle, so its derivative integrates to $0$
 the last step by the Cauchy coefficient formula
 (Theorem~\ref*{book-cauchy-formula:thm:taylor}) applied to $\varphi^n$.
 
-\emph{The example.} $z=we^z$ means $w=ze^{-z}=z/\varphi(z)$ with $\varphi=\exp$. Since
-$\varphi^n=e^{nz}$ has $[z^{n-1}]e^{nz}=\frac{n^{n-1}}{(n-1)!}$, the coefficient of $w^n$ is
-$\frac{n^{n-1}}{n\cdot(n-1)!}=\frac{n^{n-1}}{n!}$. (By Cayley's formula, $n^{n-1}$ is the number of
+\emph{The example.} $z=we^z$ means
+$w=ze^{-z}=z/\varphi(z)$ with $\varphi=\exp$. Since
+$\varphi^n=e^{nz}$ has $[z^{n-1}]e^{nz}=\frac{n^{n-1}}{(n-1)!}$,
+the coefficient of $w^n$ is
+$\frac{n^{n-1}}{n\cdot(n-1)!}=\frac{n^{n-1}}{n!}$.
+(By Cayley's formula, $n^{n-1}$ is the number of
 rooted labelled trees on $n$ vertices; this $z(w)$ is their exponential
 generating function, and $-z(-w)$ is the Lambert $W$ function.)
 
 % ---------------------------------------------------------------------
 \solution{argument-principle:exr:sums}
-Apply the argument principle (Theorem~\ref*{book-argument-principle:thm:argument}) on $\C$
+Apply the argument principle
+(Theorem~\ref*{book-argument-principle:thm:argument}) on $\C$
 to $f=p$, $g(z)=z^k$, and the circle $C(0;R)$, which winds once around each
-$z_j$: the right-hand side is $\sum_{a}\ord_a(p)a^k=\sum_jz_j^k$, each zero repeated
+$z_j$: the right-hand side is
+$\sum_{a}\ord_a(p)a^k=\sum_jz_j^k$, each zero repeated
 according to its order.
 
 For $\abs z>\max_j\abs{z_j}$, in particular on $C(0;R)$,
 \begin{align*}
-  \frac{p'(z)}{p(z)}&=\frac{nz^{n-1}+(n-1)a_{n-1}z^{n-2}+\cdots}{z^n+a_{n-1}z^{n-1}+\cdots}
-  =\frac1z\Bigl(n+\frac{(n-1)a_{n-1}}z+O(z^{-2})\Bigr)\Bigl(1-\frac{a_{n-1}}z+O(z^{-2})\Bigr)\\
+  \frac{p'(z)}{p(z)}&=\frac{nz^{n-1}+(n-1)a_{n-1}z^{n-2}+\cdots}{z^n+a_{n-1}z^{n
+    -1}+\cdots}
+  =\frac1z\Bigl(n+\frac{(n-1)a_{n-1}}z+O(z^{-2})\Bigr)\Bigl(1-\frac{a_{n-1}}z
+    +O(z^{-2})\Bigr)\\
   &=\frac nz-\frac{a_{n-1}}{z^2}+O(z^{-3}),
 \end{align*}
-a Laurent expansion converging uniformly on the circle. So $z\frac{p'}p=n-\frac{a_{n-1}}z+O(z^{-2})$,
-and $\frac1{2\pi i}\int_{C(0;R)}z\frac{p'}p\dd z$ is the coefficient of $z^{-1}$, namely $-a_{n-1}$. Hence
+a Laurent expansion converging uniformly on the
+circle. So $z\frac{p'}p=n-\frac{a_{n-1}}z+O(z^{-2})$,
+and $\frac1{2\pi i}\int_{C(0;R)}z\frac{p'}p\dd z$ is
+the coefficient of $z^{-1}$, namely $-a_{n-1}$. Hence
 $\sum_jz_j=-a_{n-1}$ (one of Vi\`ete's formulas). Similarly, with $k=0$ the
 coefficient $n$ of $z^{-1}$ in $p'/p$ recovers the number of zeros.

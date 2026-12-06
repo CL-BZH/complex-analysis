@@ -102,7 +102,8 @@ $\bigl\lvert\int_a^bg\bigr\rvert\le\int_a^b\abs g$.
 Let $I=\int_a^bg$. If $I=0$ there is nothing to prove. Otherwise write
 $I=\abs Ie^{i\varphi}$. Then
 $\abs I=e^{-i\varphi}I=\int_a^be^{-i\varphi}g$, a real number, so
-$\abs I=\int_a^b\Re(e^{-i\varphi}g)\le\int_a^b\abs{e^{-i\varphi}g}=\int_a^b\abs g$.
+$\abs I=\int_a^b\Re(e^{-i\varphi}g)\le\int_a^b\abs{e^{-i\varphi}g}=\int_a^b\abs
+g$.
 \end{proof}
 
 \begin{definition}[Contour integral]
@@ -184,9 +185,11 @@ traces, $\lambda\in\C$.
 smooth in (ii)--(iv), by summing over the pieces. (ii) For
 $\gamma^-(t)=\gamma(a+b-t)$, $(\gamma^-)'(t)=-\gamma'(a+b-t)$, and the
 substitution $s=a+b-t$ gives
-$\int_a^bf(\gamma(a+b-t))(-\gamma'(a+b-t))\dd t=-\int_a^bf(\gamma(s))\gamma'(s)\dd s$.
+$\int_a^bf(\gamma(a+b-t))(-\gamma'(a+b-t))\dd
+t=-\int_a^bf(\gamma(s))\gamma'(s)\dd s$.
 The formula for sums is additivity of the integral over $[a,c]=[a,b]\cup[b,c]$.
-(iii) By the chain rule $(\gamma\circ\varphi)'(s)=\gamma'(\varphi(s))\varphi'(s)$,
+(iii) By the chain rule
+$(\gamma\circ\varphi)'(s)=\gamma'(\varphi(s))\varphi'(s)$,
 and the substitution $t=\varphi(s)$, applied to real and imaginary parts,
 gives $\int_c^df(\gamma(\varphi(s)))\gamma'(\varphi(s))\varphi'(s)\dd s
 =\int_a^bf(\gamma(t))\gamma'(t)\dd t$. (iv) By
@@ -200,14 +203,16 @@ $\abs{\int_\gamma f}\le\int_a^b\abs{f(\gamma(t))}\abs{\gamma'(t)}\dd t
 Let $R>1$ and $\gamma=C(0;R)$. On $\abs z=R$,
 $\abs{z^2+1}\ge\abs z^2-1=R^2-1$, so
 \[
-  \Bigl\lvert\int_\gamma\frac{\dd z}{z^2+1}\Bigr\rvert\le\frac1{R^2-1}\cdot2\pi R
+  \Bigl\lvert\int_\gamma\frac{\dd
+  z}{z^2+1}\Bigr\rvert\le\frac1{R^2-1}\cdot2\pi R
   \longrightarrow0\qquad(R\to\infty).
 \]
 For $R=10$ the bound is $\frac{20\pi}{99}\approx0.635$. In fact the integral
 is $0$ for every $R>1$: by partial fractions,
 $\frac1{z^2+1}=\frac1{2i}\bigl(\frac1{z-i}-\frac1{z+i}\bigr)$, and
 \cref{contour-integrals:thm:winding-integral} below gives
-$\int_\gamma\frac{\dd z}{z^2+1}=\frac{2\pi i}{2i}\bigl(\wind\gamma i-\wind\gamma{-i}\bigr)
+$\int_\gamma\frac{\dd z}{z^2+1}=\frac{2\pi
+i}{2i}\bigl(\wind\gamma i-\wind\gamma{-i}\bigr)
 =\pi(1-1)=0$.
 \end{example}
 
@@ -220,7 +225,8 @@ $\gamma^*$, then $\int_\gamma\sum_nf_n=\sum_n\int_\gamma f_n$.
 
 \begin{proof}
 $f$ is continuous as a uniform limit, and by the estimation
-$\abs{\int_\gamma f_n-\int_\gamma f}\le\max_{\gamma^*}\abs{f_n-f}\cdot L(\gamma)\to0$.
+$\abs{\int_\gamma f_n-\int_\gamma
+f}\le\max_{\gamma^*}\abs{f_n-f}\cdot L(\gamma)\to0$.
 Apply this to the partial sums for the second statement.
 \end{proof}
 
@@ -247,7 +253,8 @@ On a smooth piece $[t_{j-1},t_j]$, $t\mapsto F(\gamma(t))$ has derivative
 $F'(\gamma(t))\gamma'(t)=f(\gamma(t))\gamma'(t)$ by
 \cref{differentiability:lem:curve} (the same proof gives one-sided derivatives
 at the ends of the piece), a continuous function. So
-$\int_{t_{j-1}}^{t_j}f(\gamma(t))\gamma'(t)\dd t=F(\gamma(t_j))-F(\gamma(t_{j-1}))$,
+$\int_{t_{j-1}}^{t_j}f(\gamma(t))\gamma'(t)\dd
+t=F(\gamma(t_j))-F(\gamma(t_{j-1}))$,
 and the sum over $j$ telescopes.
 \end{proof}
 
@@ -255,7 +262,8 @@ and the sum over $j$ telescopes.
 \label{contour-integrals:cor:no-log}
 The function $1/z$ has no primitive on $\C\setminus\{0\}$. Consequently
 there is no branch of the logarithm, and no continuous argument, on
-$\C\setminus\{0\}$; and no continuous square root (\cref{contour-integrals:exr:sqrt}).
+$\C\setminus\{0\}$; and no continuous square
+root (\cref{contour-integrals:exr:sqrt}).
 \end{corollary}
 
 \begin{proof}
@@ -339,7 +347,8 @@ recursively, for $t\in[t_{j-1},t_j]$,
   \theta(t)=\theta(t_{j-1})+\Arg\frac{u(t)}{u(t_{j-1})}.
 \]
 On each interval $\theta$ is continuous, the definitions agree at the
-partition points, and $e^{i\theta(t)}=e^{i\theta(t_{j-1})}\frac{u(t)}{u(t_{j-1})}
+partition points, and
+$e^{i\theta(t)}=e^{i\theta(t_{j-1})}\frac{u(t)}{u(t_{j-1})}
 =u(t)$ by induction on $j$.
 
 \emph{Uniqueness.} If $\theta_1,\theta_2$ are continuous arguments, then
@@ -382,7 +391,8 @@ Then
 \]
 so $\theta(t)=\theta_0+\Im h(t)$ is a continuous argument of $\gamma-c$, and
 $\abs{\gamma(t)-c}=\rho e^{\Re h(t)}$. At $t=b$, $\gamma(b)=\gamma(a)$ gives
-$\Re h(b)=0$. Hence $h(b)=i\Im h(b)=i(\theta(b)-\theta(a))=2\pi i\,\wind\gamma c$,
+$\Re h(b)=0$. Hence
+$h(b)=i\Im h(b)=i(\theta(b)-\theta(a))=2\pi i\,\wind\gamma c$,
 and $h(b)=\int_\gamma\frac{\dd z}{z-c}$.
 \end{proof}
 
@@ -403,7 +413,8 @@ Let $\gamma$ be a closed path.
 
 \begin{proof}
 (i) Let $c\notin\gamma^*$, $d=\dist(c,\gamma^*)>0$, and $\abs{c'-c}<d$. Then
-$\frac{\gamma(t)-c'}{\gamma(t)-c}=1-\frac{c'-c}{\gamma(t)-c}$ has real part $>0$,
+$\frac{\gamma(t)-c'}{\gamma(t)-c}=1-\frac{c'-c}{\gamma(t)-c}$
+has real part $>0$,
 because $\bigl\lvert\frac{c'-c}{\gamma(t)-c}\bigr\rvert<1$. So
 $\alpha(t)=\Arg\frac{\gamma(t)-c'}{\gamma(t)-c}$ is continuous, and if $\theta$
 is a continuous argument of $\gamma-c$, then $\theta+\alpha$ is one of
@@ -488,7 +499,8 @@ $\wind\gamma c=\frac1{2\pi}\sum_j\Arg\frac{z_j-c}{z_{j-1}-c}$ (seen from $c$, an
 edge subtends an angle less than $\pi$), a sum of signed angles that is $1$
 inside a simple polygon traversed anticlockwise and $0$ outside. For the
 defective meshes and point clouds of real data, which are not closed, the
-same sum (or its 3D analogue with solid angles) is no longer an integer but varies smoothly between $0$
+same sum (or its 3D analogue with solid angles) is
+no longer an integer but varies smoothly between $0$
 and $1$; this \emph{generalised winding number} is a robust soft
 inside--outside indicator, widely used to clean data and to define training
 targets.
@@ -520,14 +532,16 @@ beginning of Chapter~8.
   \item The integral of $f$ along a contour $\gamma$ is
         $\int_a^bf(\gamma(t))\gamma'(t)\dd t$; it is unchanged by
         reparametrisation, changes sign under reversal, is additive under
-        sums, and satisfies $\abs{\int_\gamma f}\le\max_{\gamma^*}\abs f\,L(\gamma)$.
+        sums, and satisfies
+        $\abs{\int_\gamma f}\le\max_{\gamma^*}\abs f\,L(\gamma)$.
   \item If $F'=f$, then $\int_\gamma f=F(\text{end})-F(\text{start})$; on a
         domain, $f$ has a primitive iff its integrals along closed polygons
         vanish.
   \item $\int_{C(c;r)}(z-c)^n\dd z$ is $2\pi i$ for $n=-1$ and $0$ otherwise;
         hence $1/z$ has no primitive and there is no logarithm on
         $\C\setminus\{0\}$.
-  \item The winding number $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$
+  \item The winding number
+  $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$
         is the total change of a continuous argument of $\gamma-c$ divided by
         $2\pi$; it is an integer, constant on the components of
         $\C\setminus\gamma^*$, and zero on the unbounded one.

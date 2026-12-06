@@ -3,137 +3,195 @@
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:log-series}
-(a) With $f_t$ as in Example~\ref*{book-continuation:ex:log}, the elements $(e^{\alpha f_t},D_t)$
-form a continuation along $C(0;1)$ (they agree on overlaps because the $f_t$ do),
+(a) With $f_t$ as in Example~\ref*{book-continuation:ex:log},
+the elements $(e^{\alpha f_t},D_t)$
+form a continuation along $C(0;1)$ (they
+agree on overlaps because the $f_t$ do),
 starting with the principal branch $e^{\alpha\Log z}$ near $1$ and ending with
-$e^{\alpha(\Log z+2\pi i)}=e^{2\pi i\alpha}e^{\alpha\Log z}$. This is the principal branch iff $e^{2\pi i\alpha}=1$, that
+$e^{\alpha(\Log z+2\pi i)}=e^{2\pi i\alpha}e^{\alpha\Log z}$.
+This is the principal branch iff $e^{2\pi i\alpha}=1$, that
 is $\alpha\in\Z$.
 
-(b) On $\D$, $\sum_{n\ge1}\frac{z^n}n=-\Log(1-z)$: both vanish at $0$ and have derivative
-$\sum_{n\ge0}z^n=\frac1{1-z}$. Let $\gamma\colon[0,1]\to\C\setminus\{1\}$ be a path with $\gamma(0)=0$. By
-Lemma~\ref*{book-contour-integrals:lem:lifting} there is a continuous argument $\theta$ of
-$1-\gamma(t)$ with $\theta(0)=0$; put $c_t=\ln\abs{1-\gamma(t)}+i\theta(t)$, a continuous logarithm
+(b) On $\D$, $\sum_{n\ge1}\frac{z^n}n=-\Log(1-z)$:
+both vanish at $0$ and have derivative
+$\sum_{n\ge0}z^n=\frac1{1-z}$. Let
+$\gamma\colon[0,1]\to\C\setminus\{1\}$ be a path with $\gamma(0)=0$. By
+Lemma~\ref*{book-contour-integrals:lem:lifting}
+there is a continuous argument $\theta$ of
+$1-\gamma(t)$ with $\theta(0)=0$; put
+$c_t=\ln\abs{1-\gamma(t)}+i\theta(t)$, a continuous logarithm
 of $1-\gamma(t)$. Let $D_t=\ball{\gamma(t)}{\abs{1-\gamma(t)}}$ and
 \[
   f_t(z)=-c_t-\Log\frac{1-z}{1-\gamma(t)}\qquad(z\in D_t),
 \]
-which makes sense because $\bigl\lvert\frac{1-z}{1-\gamma(t)}-1\bigr\rvert=\frac{\abs{z-\gamma(t)}}{\abs{1-\gamma(t)}}<1$. Each $f_t$ is a
-branch of $-\log(1-z)$, so for given $s,t$ the difference $f_s-f_t$ is a constant in
+which makes sense because $\bigl\lvert\frac{1-z}{1-\gamma(t)}-1\bigr\rvert
+  =\frac{\abs{z-\gamma(t)}}{\abs{1-\gamma(t)}}<1$. Each $f_t$ is a
+branch of $-\log(1-z)$, so for given $s,t$
+the difference $f_s-f_t$ is a constant in
 $2\pi i\Z$ on the convex set $D_s\cap D_t$. At $z=\gamma(s)$ it is
 $-(c_s-c_t)+\Log\frac{1-\gamma(s)}{1-\gamma(t)}$, whose imaginary part
-$-(\theta(s)-\theta(t))+\Arg\frac{1-\gamma(s)}{1-\gamma(t)}$ is small for $s$ near $t$; so the constant is $0$.
-Thus $(f_t,D_t)$ is a continuation along $\gamma$, with $f_0=-\Log(1-z)$ on $D_0=\D$.
+$-(\theta(s)-\theta(t))+\Arg\frac{1-\gamma(s)}{1-\gamma(t)}$
+is small for $s$ near $t$; so the constant is $0$.
+Thus $(f_t,D_t)$ is a continuation along
+$\gamma$, with $f_0=-\Log(1-z)$ on $D_0=\D$.
 
-At the end point $z=\gamma(1)$, the value is $-c_1=-\ln\abs{1-z}-i\theta(1)$, and $\theta(1)$ is an
-argument of $1-z$, so the value is $-\Log(1-z)+2\pi ik$ for some $k\in\Z$. Every $k$
+At the end point $z=\gamma(1)$, the value is
+$-c_1=-\ln\abs{1-z}-i\theta(1)$, and $\theta(1)$ is an
+argument of $1-z$, so the value is
+$-\Log(1-z)+2\pi ik$ for some $k\in\Z$. Every $k$
 occurs: the closed path $t\mapsto1-e^{2\pi ikt}$ starts and ends at $0$, with
-$\theta(t)=2\pi kt$ as argument of $1-\gamma(t)=e^{2\pi ikt}$, so continuing along it gives the value
+$\theta(t)=2\pi kt$ as argument of $1-\gamma(t)=e^{2\pi ikt}$,
+so continuing along it gives the value
 $-2\pi ik$ at $0$; follow it by any path from $0$ to $z$ in $\C\setminus\{1\}$.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:singular-point}
-Suppose that for every $\zeta\in\partial\D$ there are $\eps_\zeta>0$ and $F_\zeta$ holomorphic on
-$\D\cup\ball\zeta{\eps_\zeta}$ with $F_\zeta=f$ on $\D$. By compactness, finitely many discs
-$B_j=\ball{\zeta_j}{\eps_j}$ cover $\partial\D$; write $F_j=F_{\zeta_j}$. If $B_j\cap B_k\ne\emptyset$ with $\zeta_j\ne\zeta_k$, the
-intersection is convex and contains a point of the chord $(\zeta_j,\zeta_k)$, which lies
-in $\D$; so $F_j=f=F_k$ on a non-empty open subset of the connected set $B_j\cap B_k$,
-and $F_j=F_k$ there (identity theorem). So the $F_j$ and $f$ glue to a holomorphic
-$F$ on $V=\D\cup\bigcup_jB_j$. The compact circle has positive distance from the closed
-set $\C\setminus V$, so $V\supseteq\ball0{1+\eta}$ for some $\eta>0$. The Taylor series of $F$ at
+Suppose that for every $\zeta\in\partial\D$ there
+are $\eps_\zeta>0$ and $F_\zeta$ holomorphic on
+$\D\cup\ball\zeta{\eps_\zeta}$ with $F_\zeta=f$
+on $\D$. By compactness, finitely many discs
+$B_j=\ball{\zeta_j}{\eps_j}$ cover $\partial\D$; write $F_j=F_{\zeta_j}$.
+If $B_j\cap B_k\ne\emptyset$ with $\zeta_j\ne\zeta_k$, the
+intersection is convex and contains a point
+of the chord $(\zeta_j,\zeta_k)$, which lies
+in $\D$; so $F_j=f=F_k$ on a non-empty open
+subset of the connected set $B_j\cap B_k$,
+and $F_j=F_k$ there (identity theorem). So
+the $F_j$ and $f$ glue to a holomorphic
+$F$ on $V=\D\cup\bigcup_jB_j$. The compact
+circle has positive distance from the closed
+set $\C\setminus V$, so $V\supseteq\ball0{1+\eta}$
+for some $\eta>0$. The Taylor series of $F$ at
 $0$, which is $\sum a_nz^n$, then has radius at least $1+\eta$
 (Corollary~\ref*{book-cauchy-formula:cor:radius}), a contradiction.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:natural}
-The series converges on $\D$ (its coefficients are $0$ or $1$, and it is dominated
-by $\sum\abs z^n$). Let $\zeta=e^{2\pi ip/q}$ be a root of unity. For $n\ge q$, $q$ divides $n!$, so
+The series converges on $\D$ (its coefficients
+are $0$ or $1$, and it is dominated
+by $\sum\abs z^n$). Let $\zeta=e^{2\pi ip/q}$ be a
+root of unity. For $n\ge q$, $q$ divides $n!$, so
 $\zeta^{n!}=1$, and for $0<r<1$
 \[
   f(r\zeta)=\sum_{n<q}(r\zeta)^{n!}+\sum_{n\ge q}r^{n!}.
 \]
-The first sum is bounded by $q$, and the second tends to $+\infty$ as $r\to1^-$. The
+The first sum is bounded by $q$, and the
+second tends to $+\infty$ as $r\to1^-$. The
 roots of unity are dense in $\partial\D$, so the argument of
-Example~\ref*{book-continuation:ex:natural} applies: no holomorphic extension of $f$
+Example~\ref*{book-continuation:ex:natural}
+applies: no holomorphic extension of $f$
 to a connected open set strictly larger than $\D$ and meeting the circle is
 possible, since it would be bounded near some root of unity.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:reflection}
-(a) $g(z)=\overline{f(\bar z)}$ is entire: if $f(z)=\sum a_nz^n$, then $g(z)=\sum\bar a_nz^n$, with the same
-radius. For real $x$, $g(x)=\overline{f(x)}=f(x)$. So $f=g$ on $\R$, hence on $\C$
+(a) $g(z)=\overline{f(\bar z)}$ is entire: if
+$f(z)=\sum a_nz^n$, then $g(z)=\sum\bar a_nz^n$, with the same
+radius. For real $x$, $g(x)=\overline{f(x)}=f(x)$.
+So $f=g$ on $\R$, hence on $\C$
 (Theorem~\ref*{book-cauchy-formula:thm:identity}).
 
-(b) By the reflection principle (Theorem~\ref*{book-continuation:thm:reflection}) with
+(b) By the reflection principle
+(Theorem~\ref*{book-continuation:thm:reflection}) with
 $U=\D$, $f$ extends to a holomorphic $F$ on $\D$. Then $F=0$ on a subinterval of
 $(-1,1)$, a set with limit points in $\D$, so $F\equiv0$ and $f\equiv0$.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:branch}
-\emph{Existence.} If $z\ne0$ and $1-\frac1z=-t$ with $t\ge0$, then $z=\frac1{1+t}\in(0,1]$.
-Conversely $z\in(0,1]$ gives $1-\frac1z\le0$. So on $\C\setminus[0,1]$ the number $1-\frac1z$ avoids
+\emph{Existence.} If $z\ne0$ and $1-\frac1z=-t$
+with $t\ge0$, then $z=\frac1{1+t}\in(0,1]$.
+Conversely $z\in(0,1]$ gives $1-\frac1z\le0$. So on
+$\C\setminus[0,1]$ the number $1-\frac1z$ avoids
 $(-\infty,0]$, the principal square root of it is holomorphic, and
 $g(z)=z\sqrt{1-1/z}$ is holomorphic with $g(z)^2=z^2(1-\frac1z)=z(z-1)$.
 
-\emph{Non-existence.} Suppose $g$ is holomorphic on $\C\setminus\{0,1\}$ with $g^2=z(z-1)$. Then
+\emph{Non-existence.} Suppose $g$ is holomorphic
+on $\C\setminus\{0,1\}$ with $g^2=z(z-1)$. Then
 $g$ has no zero there, and $2gg'=2z-1$ gives
 \[
   \frac{g'}g=\frac{2z-1}{2z(z-1)}=\frac12\Bigl(\frac1z+\frac1{z-1}\Bigr).
 \]
-Hence $\frac1{2\pi i}\int_{C(0;1/2)}\frac{g'}g=\frac12(1+0)=\frac12$. But this number is the winding
-number of the closed path $g\circ\gamma$ around $0$, where $\gamma$ parametrises $C(0;\frac12)$
-(the remark after Theorem~\ref*{book-argument-principle:thm:argument}), an integer. This
+Hence $\frac1{2\pi i}\int_{C(0;1/2)}\frac{g'}g=\frac12(1+0)=\frac12$.
+But this number is the winding
+number of the closed path $g\circ\gamma$ around
+$0$, where $\gamma$ parametrises $C(0;\frac12)$
+(the remark after
+Theorem~\ref*{book-argument-principle:thm:argument}), an integer. This
 contradiction shows that no such $g$ exists. (Around a large circle the same
-integral is $\frac12(1+1)=1$, consistent with the existence of $g$ on $\C\setminus[0,1]$.)
+integral is $\frac12(1+1)=1$, consistent with
+the existence of $g$ on $\C\setminus[0,1]$.)
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:unwrap}
-The segment $[z_k,z_{k+1}]$ lies in the disc $\ball{z_k}{\abs{z_k}}$, which does not contain
-$0$; so $0\notin\gamma^*$. For $t\in[k,k+1]$, $\gamma(t)/z_k$ lies in $\ball11$, contained in the right
+The segment $[z_k,z_{k+1}]$ lies in the disc
+$\ball{z_k}{\abs{z_k}}$, which does not contain
+$0$; so $0\notin\gamma^*$. For $t\in[k,k+1]$,
+$\gamma(t)/z_k$ lies in $\ball11$, contained in the right
 half-plane, where $\Arg$ is continuous. Define
 \[
   \theta(t)=\theta_k+\Arg\frac{\gamma(t)}{z_k}\qquad(t\in[k,k+1]).
 \]
-At $t=k$ this gives $\theta_k$, and at $t=k+1$ it gives $\theta_k+\Arg(z_{k+1}/z_k)=\theta_{k+1}$, so the
-definitions on consecutive intervals agree and $\theta$ is continuous on $[0,n]$.
+At $t=k$ this gives $\theta_k$, and at $t=k+1$ it gives
+$\theta_k+\Arg(z_{k+1}/z_k)=\theta_{k+1}$, so the
+definitions on consecutive intervals agree
+and $\theta$ is continuous on $[0,n]$.
 By induction, $e^{i\theta_k}=z_k/\abs{z_k}$ (true for $k=0$), and then
-$e^{i\theta(t)}=\frac{z_k}{\abs{z_k}}\cdot\frac{\gamma(t)/z_k}{\abs{\gamma(t)/z_k}}=\frac{\gamma(t)}{\abs{\gamma(t)}}$.
+$e^{i\theta(t)}=\frac{z_k}{\abs{z_k}}
+  \cdot\frac{\gamma(t)/z_k}{\abs{\gamma(t)/z_k}}=\frac{\gamma(t)}{\abs{\gamma(t)}}$.
 
-If $z_n=z_0$: on $\ball{z_k}{\abs{z_k}}$, $z\mapsto\Log(z/z_k)$ is a primitive of $\frac1z$, so
-$\int_{[z_k,z_{k+1}]}\frac{\dd z}z=\ln\abs{\frac{z_{k+1}}{z_k}}+i\Arg\frac{z_{k+1}}{z_k}$. Summing over $k$, the real
+If $z_n=z_0$: on $\ball{z_k}{\abs{z_k}}$,
+$z\mapsto\Log(z/z_k)$ is a primitive of $\frac1z$, so
+$\int_{[z_k,z_{k+1}]}\frac{\dd z}z=\ln\abs{\frac{z_{k+1}}{z_k}}+i\Arg\frac{z_{k
+  +1}}{z_k}$. Summing over $k$, the real
 parts telescope to $\ln\abs{z_n/z_0}=0$ and
 \[
-  2\pi i\wind\gamma0=\int_\gamma\frac{\dd z}z=i\sum_k\Arg\frac{z_{k+1}}{z_k}=i(\theta_n-\theta_0).
+  2\pi i\wind\gamma0=\int_\gamma\frac{\dd
+  z}z=i\sum_k\Arg\frac{z_{k+1}}{z_k}=i(\theta_n-\theta_0).
 \]
 This is the correctness of phase unwrapping: if consecutive samples satisfy
-$\abs{z_{k+1}-z_k}<\abs{z_k}$, the unwrapped phase is a continuous argument along the
+$\abs{z_{k+1}-z_k}<\abs{z_k}$, the unwrapped
+phase is a continuous argument along the
 polygonal interpolation of the samples.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:blaschke}
-$f$ is not identically zero. By uniform continuity of $\abs f$ on $\cl\D$ and $\abs f=1$
-on the circle, there is $\delta>0$ with $\abs f>\frac12$ on $1-\delta\le\abs z\le1$. So the zeros of $f$
-lie in the compact disc $\cball0{1-\delta}$; they are isolated, hence finitely many:
-$a_1,\dots,a_m$, listed with multiplicity. Let $B=\prod_{j=1}^m\varphi_{a_j}$, holomorphic on a
-neighbourhood of $\cl\D$, with $\abs B=1$ on $\partial\D$ and zeros exactly at the $a_j$, with
+$f$ is not identically zero. By uniform
+continuity of $\abs f$ on $\cl\D$ and $\abs f=1$
+on the circle, there is $\delta>0$ with $\abs f>\frac12$
+on $1-\delta\le\abs z\le1$. So the zeros of $f$
+lie in the compact disc $\cball0{1-\delta}$;
+they are isolated, hence finitely many:
+$a_1,\dots,a_m$, listed with multiplicity. Let
+$B=\prod_{j=1}^m\varphi_{a_j}$, holomorphic on a
+neighbourhood of $\cl\D$, with $\abs B=1$ on
+$\partial\D$ and zeros exactly at the $a_j$, with
 the same multiplicities (each $\varphi_a$ has a simple zero at $a$).
 
 Then $g=f/B$ has removable singularities at the $a_j$ and is holomorphic and
-non-vanishing on $\D$, continuous on $\cl\D$ (where $B\ne0$ near the circle), with
+non-vanishing on $\D$, continuous on $\cl\D$
+(where $B\ne0$ near the circle), with
 $\abs g=1$ on $\partial\D$. By the maximum principle
-(Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii)) applied to $g$ and to $1/g$, $\abs g\le1$
+(Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii))
+applied to $g$ and to $1/g$, $\abs g\le1$
 and $\abs{1/g}\le1$ on $\D$. So $\abs g=1$, $g$ is a constant $e^{i\theta}$
-(Proposition~\ref*{book-differentiability:prop:rigidity}), and $f=e^{i\theta}B$. In
-particular $f$ is rational, and the reflection $1/\overline{f(1/\bar z)}$ of the text is $f$
+(Proposition~\ref*{book-differentiability:prop:rigidity}),
+and $f=e^{i\theta}B$. In
+particular $f$ is rational, and the reflection
+$1/\overline{f(1/\bar z)}$ of the text is $f$
 itself.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:surface}
-For $z\notin\{0,1\}$, $z(z-1)\ne0$ has exactly two square roots $\pm w$, which are
-distinct; so $p^{-1}(z)$ has two points. For $z\notin[0,1]$, these are $g(z)$ and $-g(z)$,
-so over $\C\setminus[0,1]$, $S$ is the disjoint union of the graphs of $g$ and $-g$, each
+For $z\notin\{0,1\}$, $z(z-1)\ne0$ has
+exactly two square roots $\pm w$, which are
+distinct; so $p^{-1}(z)$ has two points. For
+$z\notin[0,1]$, these are $g(z)$ and $-g(z)$,
+so over $\C\setminus[0,1]$, $S$ is the disjoint
+union of the graphs of $g$ and $-g$, each
 homeomorphic to $\C\setminus[0,1]$ by $p$.
 
-For $x\in(0,1)$ and small $\eps>0$, $1-\frac1{x\pm i\eps}=1-\frac1x\pm\frac{i\eps}{x^2}+O(\eps^2)$ approaches the
+For $x\in(0,1)$ and small $\eps>0$,
+$1-\frac1{x\pm i\eps}=1-\frac1x\pm\frac{i\eps}{x^2}+O(\eps^2)$ approaches the
 negative number $1-\frac1x$ from above (sign $+$) or from below (sign $-$). The
 principal square root has limits $\pm i\sqrt{\frac1x-1}$ there, so
 \[

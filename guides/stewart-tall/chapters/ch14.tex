@@ -17,7 +17,8 @@ Section & Topic & The book \\
   Lemma~\bookref{continuation:lem:radius} \\
 14.4--14.5 & multiform functions; Riemann surfaces &
   Section~\bookref{continuation:sec:surfaces},
-  Examples~\bookref{continuation:ex:sqrt}, \bookref{continuation:ex:log-surface} \\
+  Examples~\bookref{continuation:ex:sqrt},
+  \bookref{continuation:ex:log-surface} \\
 14.6--14.7 & complex powers; conformal maps by multiform functions &
   \bookch{ch:conformal} \\
 14.8 & contour integrals of multiform functions &
@@ -33,10 +34,13 @@ Ex.~14.4, 14.21 & natural boundaries; Schwarz reflection &
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Riemann surfaces by cutting and gluing.} Stewart and Tall describe Riemann
-surfaces by sheets, cuts and gluing rules, with many pictures. The book builds the
+\paragraph{Riemann surfaces by cutting and
+gluing.} Stewart and Tall describe Riemann
+surfaces by sheets, cuts and gluing rules,
+with many pictures. The book builds the
 surface from function elements (germs) and proves the monodromy theorem
-(Theorem~\bookref{continuation:thm:monodromy}). The two views meet in the exercises
+(Theorem~\bookref{continuation:thm:monodromy}).
+The two views meet in the exercises
 below: a sheet is a domain on which one branch is defined, and crossing a cut is
 analytic continuation along a path that crosses it.
 
@@ -47,10 +51,13 @@ analytic continuation along a path that crosses it.
 \begin{pitfall}[Misprints]
 \begin{itemize}
   \item Ex.~14.2: the conditions should read
-  $\sum_{n\ge m}n(n-1)\cdots(n-m+1)\bigl[a_n(z_0-z_1)^{n-m}-b_n(z_0-z_2)^{n-m}\bigr]=0$, that is
+  $\sum_{n\ge m}n(n-1)\cdots(n-m+1)\bigl[a_n(z_0-z_1)^{n-m}-b_n(z_0-z_2)^{n
+    -m}\bigr]=0$, that is
   $f^{(m)}(z_0)=g^{(m)}(z_0)$.
-  \item Ex.~14.13: with the usual branch of the power the factor is $e^{+i\pi/3}$; the printed
-  $e^{-i\pi/3}$ needs the branch multiplied by $e^{2\pi i/3}$ (see the solution).
+  \item Ex.~14.13: with the usual branch of the
+  power the factor is $e^{+i\pi/3}$; the printed
+  $e^{-i\pi/3}$ needs the branch multiplied
+  by $e^{2\pi i/3}$ (see the solution).
   \item Ex.~14.14 needs $n\ge2$; for $n=1$ the map is not injective.
   \item Ex.~14.18: read $4\cos\frac{\pi a}2$ for the printed $4\cos\frac a2$.
   \item Ex.~14.21: in the hint, $F(z)=\overline{f(\bar z)}$ on the lower half.
@@ -58,7 +65,8 @@ analytic continuation along a path that crosses it.
 \end{pitfall}
 
 \begin{pitfall}[Exercise~14.19]
-The curve winds once round $\frac14$, so the integral is not $0$, as one might expect.
+The curve winds once round $\frac14$, so the
+integral is not $0$, as one might expect.
 \end{pitfall}
 
 % =====================================================================
@@ -66,148 +74,216 @@ The curve winds once round $\frac14$, so the integral is not $0$, as one might e
 % =====================================================================
 
 \begin{stexercise}{14.1}{Three discs}
-Find the discs of convergence of $a=\sum z^n$, $b=\sum i^{n+1}(z-1-i)^n$, $c=\sum(-1)^{n+1}(z-2)^n$; show $a=b$ and
+Find the discs of convergence of $a=\sum z^n$,
+$b=\sum i^{n+1}(z-1-i)^n$, $c=\sum(-1)^{n+1}(z-2)^n$; show $a=b$ and
 $b=c$ on the overlaps. Do the discs of $a$ and $c$ meet?
 \end{stexercise}
 \solutionhead
-$a$ converges on $\abs z<1$, $b$ on $\abs{z-1-i}<1$ (ratio $\abs{i(z-1-i)}$), $c$ on $\abs{z-2}<1$. All three sum to
+$a$ converges on $\abs z<1$, $b$ on $\abs{z-1-i}<1$ (ratio
+$\abs{i(z-1-i)}$), $c$ on $\abs{z-2}<1$. All three sum to
 $\frac1{1-z}$:
 \begin{itemize}
   \item $a=\frac1{1-z}$ directly;
   \item $b=\frac i{1-i(z-1-i)}=\frac i{i(1-z)}$, since $1-i(z-1-i)=i(1-z)$;
   \item $c=\frac{-1}{1+(z-2)}=\frac1{1-z}$.
 \end{itemize}
-So they agree wherever two are defined. The discs of $a$ and $b$ (centres $\sqrt2<2$ apart) meet,
-and so do those of $b$ and $c$. The discs of $a$ and $c$ only touch at $1$, which is in neither:
-they do not intersect. Going $a\to b\to c$ continues $\frac1{1-z}$ round the singularity $1$.
+So they agree wherever two are defined. The discs
+of $a$ and $b$ (centres $\sqrt2<2$ apart) meet,
+and so do those of $b$ and $c$. The discs of $a$
+and $c$ only touch at $1$, which is in neither:
+they do not intersect. Going $a\to b\to c$
+continues $\frac1{1-z}$ round the singularity $1$.
 
 \begin{stexercise}{14.2}{Testing direct continuation}
-For power series $f$ (centre $z_1$) and $g$ (centre $z_2$) with overlapping discs, show $g$ is a
-direct continuation of $f$ iff, at some $z_0$ in both discs, all derivatives agree.
+For power series $f$ (centre $z_1$) and $g$ (centre
+$z_2$) with overlapping discs, show $g$ is a
+direct continuation of $f$ iff, at some
+$z_0$ in both discs, all derivatives agree.
 \end{stexercise}
 \solutionhead
 The overlap $W$ of the two discs is convex, hence connected. $g$ is a direct
-continuation of $f$ iff $f=g$ on $W$. If so, all derivatives agree at every $z_0\in W$.
-Conversely, if $f^{(m)}(z_0)=g^{(m)}(z_0)$ for all $m$, the Taylor series of $f$ and $g$ at $z_0$
+continuation of $f$ iff $f=g$ on $W$. If so,
+all derivatives agree at every $z_0\in W$.
+Conversely, if $f^{(m)}(z_0)=g^{(m)}(z_0)$ for all
+$m$, the Taylor series of $f$ and $g$ at $z_0$
 coincide, so $f=g$ on a disc round $z_0$ inside $W$, hence on $W$
 (Theorem~\bookref{cauchy-formula:thm:identity}). Differentiating term by term,
-$f^{(m)}(z_0)=\sum_{n\ge m}n(n-1)\cdots(n-m+1)a_n(z_0-z_1)^{n-m}$, and similarly for $g$. This gives the
+$f^{(m)}(z_0)=\sum_{n\ge m}n(n-1)\cdots(n-m+1)a_n(z_0-z_1)^{n-m}$,
+and similarly for $g$. This gives the
 corrected form of the printed conditions.
 
 \begin{stexercise}{14.3}{How many stages?}
-A function has singularities exactly at the Gaussian integers. Starting from its Taylor
-series at $\frac12+\frac12i$, how few stages of continuation by power series reach a domain
+A function has singularities exactly at the
+Gaussian integers. Starting from its Taylor
+series at $\frac12+\frac12i$, how few stages
+of continuation by power series reach a domain
 containing $\frac72+\frac52i$?
 \end{stexercise}
 \solutionhead
 The Taylor series at $c$ converges exactly on the disc of radius
-$d(c)=\operatorname{dist}(c,\Z[i])\le\frac1{\sqrt2}$. A chain is $c_0=\frac12+\frac12i$, with each $c_{k+1}$ in the disc of
-$c_k$ ($\abs{c_{k+1}-c_k}<d(c_k)$); the target $T=\frac72+\frac52i$ must lie in the last disc.
+$d(c)=\operatorname{dist}(c,\Z[i])\le\frac1{\sqrt2}$. A chain
+is $c_0=\frac12+\frac12i$, with each $c_{k+1}$ in the disc of
+$c_k$ ($\abs{c_{k+1}-c_k}<d(c_k)$); the target
+$T=\frac72+\frac52i$ must lie in the last disc.
 
-The naive chain alternates square centres and edge midpoints (radii $\frac1{\sqrt2}$ and $\frac12$).
-It needs two stages per edge crossed, and $5$ edges must be crossed: $10$ stages. One can
+The naive chain alternates square centres and edge
+midpoints (radii $\frac1{\sqrt2}$ and $\frac12$).
+It needs two stages per edge crossed, and $5$
+edges must be crossed: $10$ stages. One can
 do better by not stopping at the midpoints. Seven stages suffice: take
 \[
-  c_1,\dots,c_7=1.2+0.5i,\ 1.5+0.9i,\ 1.6+1.38i,\ 2.1+1.5i,\ 2.5+1.8i,\ 2.55+2.3i,\ 3.03+2.5i.
+  c_1,\dots,c_7=1.2+0.5i,\ 1.5+0.9i,\ 1.6+1.38i,\ 2.1+1.5i,\ 2.5+1.8i,\ 2.55
+    +2.3i,\ 3.03+2.5i.
 \]
 Each step is shorter than the current radius, by at least $0.007$. For example,
-$\abs{c_1-c_0}=0.7<\frac1{\sqrt2}$, and $\abs{T-c_7}=0.47<d(c_7)=\sqrt{0.03^2+0.5^2}$. A numerical search over six-stage
-chains finds none: the largest attainable value of $\min_k\bigl(d(c_k)-\abs{c_{k+1}-c_k}\bigr)$ is about
-$-0.04$. So the answer is $7$, the lower bound resting on numerical evidence only. (A
-proved lower bound is $5$: $\abs{T-c_0}=\sqrt{13}$ and each disc has radius $<\frac1{\sqrt2}$.)
+$\abs{c_1-c_0}=0.7<\frac1{\sqrt2}$, and
+$\abs{T-c_7}=0.47<d(c_7)=\sqrt{0.03^2+0.5^2}$.
+A numerical search over six-stage
+chains finds none: the largest attainable value of
+$\min_k\bigl(d(c_k)-\abs{c_{k+1}-c_k}\bigr)$ is about
+$-0.04$. So the answer is $7$, the lower
+bound resting on numerical evidence only. (A
+proved lower bound is $5$: $\abs{T-c_0}=\sqrt{13}$
+and each disc has radius $<\frac1{\sqrt2}$.)
 
 \begin{stexercise}{14.4}{Natural boundaries}
-Show $f=1+\sum_{n\ge0}z^{2^n}$ and $g=1+\sum_{n\ge0}z^{3^n}$ have natural boundary $\abs z=1$.
+Show $f=1+\sum_{n\ge0}z^{2^n}$ and
+$g=1+\sum_{n\ge0}z^{3^n}$ have natural boundary $\abs z=1$.
 \end{stexercise}
 \solutionhead
-$f(z^2)=f(z)-z$, so by induction $f(z)=\sum_{j<k}z^{2^j}+f(z^{2^k})$. Let $\omega^{2^k}=1$. As $r\to1^-$,
-$f(r\omega)=\sum_{j<k}(r\omega)^{2^j}+f(r^{2^k})$, and $f(r^{2^k})\to+\infty$, a series of positive terms with
-infinitely many tending to $1$. So $\abs{f(r\omega)}\to\infty$, and $f$ has no analytic continuation to
-a neighbourhood of $\omega$. Such $\omega$ are dense in the circle and the singular points form a
-closed set, so every point of $\abs z=1$ is singular. For $g$, use $g(z^3)=g(z)-z$ and the
+$f(z^2)=f(z)-z$, so by induction $f(z)=\sum_{j<k}z^{2^j}+f(z^{2^k})$.
+Let $\omega^{2^k}=1$. As $r\to1^-$,
+$f(r\omega)=\sum_{j<k}(r\omega)^{2^j}+f(r^{2^k})$, and
+$f(r^{2^k})\to+\infty$, a series of positive terms with
+infinitely many tending to $1$. So $\abs{f(r\omega)}\to\infty$,
+and $f$ has no analytic continuation to
+a neighbourhood of $\omega$. Such $\omega$ are
+dense in the circle and the singular points form a
+closed set, so every point of $\abs z=1$ is
+singular. For $g$, use $g(z^3)=g(z)-z$ and the
 $3^k$-th roots of unity. (Compare Example~\bookref{continuation:ex:natural}.)
 
 \begin{stexercise}{14.5}{A change of variable}
-If $f=\sum a_nz^n$ has radius $1$ and $z=\frac w{1+w}$, show $F(w)=f(\frac w{1+w})$ has radius $\ge\frac12$, and
+If $f=\sum a_nz^n$ has radius $1$ and $z=\frac w{1+w}$,
+show $F(w)=f(\frac w{1+w})$ has radius $\ge\frac12$, and
 exactly $\frac12$ if $-1$ is a singular point of $f$.
 \end{stexercise}
 \solutionhead
-For $\abs w<\frac12$, $\bigl\lvert\frac w{1+w}\bigr\rvert\le\frac{\abs w}{1-\abs w}<1$, so $F$ is holomorphic on $\abs w<\frac12$, and its Taylor series
-converges there: radius $\ge\frac12$. Suppose the radius is $\rho>\frac12$. The inverse map is
-$w(z)=\frac z{1-z}$, and $V=\{z:\abs{w(z)}<\rho\}$ is a disc (an Apollonius disc) containing $-1$, since
-$w(-1)=-\frac12$. $G=F\circ w$ is holomorphic on $V$. On the set $\{\abs{w(z)}<\frac12\}\subseteq\D$, $G=f$; by the
-identity theorem $G=f$ on the convex set $V\cap\D$. (If $\rho\ge1$, replace it by some $\rho'\in(\frac12,1)$ first, so that $V$ is a disc.) So $G$
+For $\abs w<\frac12$, $\bigl\lvert\frac w{1+w}\bigr\rvert\le\frac{\abs w}{1-\abs
+w}<1$, so $F$ is holomorphic on $\abs w<\frac12$, and its Taylor series
+converges there: radius $\ge\frac12$. Suppose
+the radius is $\rho>\frac12$. The inverse map is
+$w(z)=\frac z{1-z}$, and $V=\{z:\abs{w(z)}<\rho\}$ is
+a disc (an Apollonius disc) containing $-1$, since
+$w(-1)=-\frac12$. $G=F\circ w$ is holomorphic on $V$. On
+the set $\{\abs{w(z)}<\frac12\}\subseteq\D$, $G=f$; by the
+identity theorem $G=f$ on the convex set $V\cap\D$. (If $\rho\ge1$, replace
+it by some $\rho'\in(\frac12,1)$ first, so that $V$ is a disc.) So $G$
 continues $f$ to a neighbourhood
-of $-1$, and $-1$ is not singular. Hence if $-1$ is singular, the radius is exactly $\frac12$.
+of $-1$, and $-1$ is not singular. Hence if $-1$
+is singular, the radius is exactly $\frac12$.
 
 \begin{stexercise}{14.6}{One series, two functions}
-Show $\sum_{n\ge1}\bigl[(1-z^{n+1})^{-1}-(1-z^n)^{-1}\bigr]$ converges for $\abs z\ne1$, but the two functions are not
+Show $\sum_{n\ge1}\bigl[(1-z^{n+1})^{-1}-(1-z^n)^{-1}\bigr]$
+converges for $\abs z\ne1$, but the two functions are not
 continuations of each other.
 \end{stexercise}
 \solutionhead
-The series telescopes: $S_N=(1-z^{N+1})^{-1}-(1-z)^{-1}$. For $\abs z<1$, $S_N\to1-\frac1{1-z}=\frac z{z-1}$; for $\abs z>1$,
-$S_N\to-\frac1{1-z}=\frac1{z-1}$. The continuation of $\frac z{z-1}$ from the disc is the rational function
-$\frac z{z-1}$ itself, which differs from $\frac1{z-1}$ by $1$. So the outer function is not a
+The series telescopes: $S_N=(1-z^{N+1})^{-1}-(1-z)^{-1}$. For
+$\abs z<1$, $S_N\to1-\frac1{1-z}=\frac z{z-1}$; for $\abs z>1$,
+$S_N\to-\frac1{1-z}=\frac1{z-1}$. The continuation of
+$\frac z{z-1}$ from the disc is the rational function
+$\frac z{z-1}$ itself, which differs from
+$\frac1{z-1}$ by $1$. So the outer function is not a
 continuation of the inner one.
 
 \begin{stexercise}{14.7}{Gluing $f$ and $g$}
-For entire $f,g$ and $\Phi(z)=\sum_{n\ge1}\bigl(\frac{1-z^n}{1+z^n}-\frac{1-z^{n-1}}{1+z^{n-1}}\bigr)$, show $\frac12(f+g)+\frac12\Phi(f-g)$ is $f$ on $\abs z<1$ and
+For entire $f,g$ and
+$\Phi(z)=\sum_{n\ge1}\bigl(\frac{1-z^n}{1+z^n}-\frac{1-z^{n-1}}{1+z^{n
+  -1}}\bigr)$, show $\frac12(f+g)+\frac12\Phi(f-g)$ is $f$ on $\abs z<1$ and
 $g$ on $\abs z>1$.
 \end{stexercise}
 \solutionhead
-The series telescopes to $\lim_N\frac{1-z^N}{1+z^N}$ (the $n=1$ term subtracts $\frac{1-1}{1+1}=0$), which is $1$ for
-$\abs z<1$ and $-1$ for $\abs z>1$. So the expression is $\frac12(f+g)\pm\frac12(f-g)$, that is $f$ inside and $g$
-outside. One analytic expression can represent unrelated functions in different regions.
+The series telescopes to $\lim_N\frac{1-z^N}{1+z^N}$ (the
+$n=1$ term subtracts $\frac{1-1}{1+1}=0$), which is $1$ for
+$\abs z<1$ and $-1$ for $\abs z>1$. So the expression is
+$\frac12(f+g)\pm\frac12(f-g)$, that is $f$ inside and $g$
+outside. One analytic expression can represent
+unrelated functions in different regions.
 
 \begin{stexercise}{14.8}{Derivatives at a branch point}
-For $f=z\sqrt z$, show all branches have the same first derivative at $0$, but no finite
+For $f=z\sqrt z$, show all branches have the
+same first derivative at $0$, but no finite
 second derivative. What about $z^2\log z$?
 \end{stexercise}
 \solutionhead
-Set $f(0)=0$. Then $\frac{f(z)-f(0)}z=\sqrt z\to0$ for every branch, so $f'(0)=0$. For $z\ne0$, $f'(z)=\frac32\sqrt z$, and
+Set $f(0)=0$. Then $\frac{f(z)-f(0)}z=\sqrt z\to0$ for every
+branch, so $f'(0)=0$. For $z\ne0$, $f'(z)=\frac32\sqrt z$, and
 $\frac{f'(z)-f'(0)}z=\frac3{2\sqrt z}\to\infty$: no finite second derivative.
-For $z^2\log z$: $\abs{z\log z}\le\abs z(\abs{\log\abs z}+C)\to0$ (on a branch, $\arg$ is bounded), so the first derivative
-is $0$ for all branches. But $\frac{f'(z)}z=2\log z+1\to\infty$: no second derivative.
+For $z^2\log z$: $\abs{z\log z}\le\abs z(\abs{\log\abs z}+C)\to0$
+(on a branch, $\arg$ is bounded), so the first derivative
+is $0$ for all branches. But
+$\frac{f'(z)}z=2\log z+1\to\infty$: no second derivative.
 
 \begin{stexercise}{14.9}{Riemann surfaces}
-Describe the Riemann surfaces of (i) $\sqrt[7]{z+43}$; (ii) $\sqrt{1-z^3}$; (iii) $\cos^{-1}z$; (iv) $\tan^{-1}z$.
+Describe the Riemann surfaces of (i) $\sqrt[7]{z+43}$; (ii)
+$\sqrt{1-z^3}$; (iii) $\cos^{-1}z$; (iv) $\tan^{-1}z$.
 \end{stexercise}
 \solutionhead
 \begin{enumerate}[label=(\roman*)]
-  \item Seven sheets, each $\C$ cut along $(-\infty,-43]$. The upper edge of sheet $k$ is glued to
-  the lower edge of sheet $k+1$ (indices mod $7$). The branch points are $-43$ and $\infty$, each
-  joining all seven sheets. $w=\sqrt[7]{z+43}$ identifies the surface with $\C$ (with $z=w^7-43$), and
+  \item Seven sheets, each $\C$ cut along
+  $(-\infty,-43]$. The upper edge of sheet $k$ is glued to
+  the lower edge of sheet $k+1$ (indices mod $7$).
+  The branch points are $-43$ and $\infty$, each
+  joining all seven sheets. $w=\sqrt[7]{z+43}$
+  identifies the surface with $\C$ (with $z=w^7-43$), and
   its compactification is a sphere.
-  \item Two sheets. The branch points are $1,\omega,\omega^2$ ($\omega=e^{2\pi i/3}$), and also $\infty$, since $1-z^3$ winds
-  three times round $0$ on a large circle. Cut along a segment from $1$ to $\omega$ and a ray
-  from $\omega^2$ to $\infty$, and glue the two sheets crosswise along both cuts. The compact surface
+  \item Two sheets. The branch points are $1,\omega,\omega^2$
+  ($\omega=e^{2\pi i/3}$), and also $\infty$, since $1-z^3$ winds
+  three times round $0$ on a large circle. Cut
+  along a segment from $1$ to $\omega$ and a ray
+  from $\omega^2$ to $\infty$, and glue the two
+  sheets crosswise along both cuts. The compact surface
   is a torus: Riemann--Hurwitz gives $2g-2=2(-2)+4$, so $g=1$.
   \item $z=\cos w$, and the surface is the $w$-plane. $\cos$ maps each strip
-  $S_k=\{k\pi<\Re w<(k+1)\pi\}$ onto the sheet $\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$. It maps the line $\Re w=k\pi$ onto
-  $[1,\infty)$ ($k$ even) or $(-\infty,-1]$ ($k$ odd), covering each point twice ($\pm y$). So
-  infinitely many sheets, sheet $k$ glued to sheet $k-1$ crosswise along $[1,\infty)$ for $k$ even
-  and along $(-\infty,-1]$ for $k$ odd. Over $\pm1$ lie the points $k\pi$, simple branch points
+  $S_k=\{k\pi<\Re w<(k+1)\pi\}$ onto the sheet $\C\setminus\bigl((-\infty,
+    -1]\cup[1,\infty)\bigr)$. It maps the line $\Re w=k\pi$ onto
+  $[1,\infty)$ ($k$ even) or $(-\infty,-1]$ ($k$
+  odd), covering each point twice ($\pm y$). So
+  infinitely many sheets, sheet $k$ glued to sheet
+  $k-1$ crosswise along $[1,\infty)$ for $k$ even
+  and along $(-\infty,-1]$ for $k$ odd. Over
+  $\pm1$ lie the points $k\pi$, simple branch points
   joining two sheets. Over $\infty$ there is a logarithmic branch point.
-  \item $z=\tan w$. Each strip $\abs{\Re w-k\pi}<\frac\pi2$ goes onto the sheet $\C$ cut along the rays
-  $i[1,\infty)$ and $-i[1,\infty)$, and the line $\Re w=\frac\pi2+k\pi$ onto both rays ($\tan(\frac\pi2+iy)=i\coth y$). So
-  sheet $k$ is glued to sheet $k+1$ along both cuts at once. The points $\pm i$ are never
-  reached: logarithmic branch points ($\tan^{-1}z=\frac1{2i}\log\frac{1+iz}{1-iz}$). Over $\infty$ there is one regular
-  point between consecutive sheets ($w=\frac\pi2+k\pi$, a simple pole of $\tan$). The surface is $\C_w$.
+  \item $z=\tan w$. Each strip $\abs{\Re w-k\pi}<\frac\pi2$
+  goes onto the sheet $\C$ cut along the rays
+  $i[1,\infty)$ and $-i[1,\infty)$, and the line $\Re w=\frac\pi2+k\pi$
+  onto both rays ($\tan(\frac\pi2+iy)=i\coth y$). So
+  sheet $k$ is glued to sheet $k+1$ along both
+  cuts at once. The points $\pm i$ are never
+  reached: logarithmic branch points ($\tan^{-1}z=\frac1{2i}\log\frac{1+iz}{1
+    -iz}$). Over $\infty$ there is one regular
+  point between consecutive sheets ($w=\frac\pi2+k\pi$,
+  a simple pole of $\tan$). The surface is $\C_w$.
 \end{enumerate}
 
 \begin{stexercise}{14.10}{A sum of roots}
 Describe the Riemann surface of $[(z-1)(z-2)^{-2}]^{1/3}+(z-3)^{1/2}$.
 \end{stexercise}
 \solutionhead
-Write the function as $u+v$, with $u^3=\frac{z-1}{(z-2)^2}$ and $v^2=z-3$. Going once round a point
+Write the function as $u+v$, with $u^3=\frac{z-1}{(z-2)^2}$
+and $v^2=z-3$. Going once round a point
 multiplies $u$ by a cube root of unity and $v$ by $\pm1$:
 \begin{itemize}
   \item round $1$: $(\omega,1)$; round $2$: $(\omega^{-2},1)=(\omega,1)$;
-  \item round $3$: $(1,-1)$; round $\infty$: $(\omega^{-1},-1)$ (exponent sum $\frac13-\frac23=-\frac13$).
+  \item round $3$: $(1,-1)$; round $\infty$:
+  $(\omega^{-1},-1)$ (exponent sum $\frac13-\frac23=-\frac13$).
 \end{itemize}
 The six pairs $(u,v)$ give six generically distinct values. The monodromy group
-$\Z_3\times\Z_2\cong\Z_6$ acts transitively, so the surface is connected, with $6$ sheets. Over $1$ and
-over $2$ the sheets form two $3$-cycles, over $3$ three $2$-cycles, over $\infty$ one $6$-cycle. With
+$\Z_3\times\Z_2\cong\Z_6$ acts transitively, so the
+surface is connected, with $6$ sheets. Over $1$ and
+over $2$ the sheets form two $3$-cycles, over $3$
+three $2$-cycles, over $\infty$ one $6$-cycle. With
 cuts along $[1,\infty)$:
 \begin{itemize}
   \item crossing $(1,2)$ multiplies $u$ by $\omega$;
@@ -218,151 +294,218 @@ The compact surface has genus $3$: Riemann--Hurwitz gives
 $2g-2=6\cdot(-2)+(4+4+3+5)=4$.
 
 \begin{stexercise}{14.11}{The values of $1^\omega$}
-Show the values of $1^\omega$ form a subgroup $U_\omega$ of $\C^\times$. Show it is cyclic of order $q$ if $\omega=\frac pq$,
+Show the values of $1^\omega$ form a subgroup $U_\omega$ of
+$\C^\times$. Show it is cyclic of order $q$ if $\omega=\frac pq$,
 infinite cyclic otherwise; and describe where it lies.
 \end{stexercise}
 \solutionhead
-$1^\omega=e^{\omega\log1}=e^{2\pi ik\omega}$, $k\in\Z$: the image of the homomorphism $k\mapsto e^{2\pi ik\omega}$, the cyclic group
+$1^\omega=e^{\omega\log1}=e^{2\pi ik\omega}$, $k\in\Z$: the image
+of the homomorphism $k\mapsto e^{2\pi ik\omega}$, the cyclic group
 generated by $e^{2\pi i\omega}$.
 \begin{itemize}
-  \item If $\omega=\frac pq$ in lowest terms, $e^{2\pi ikp/q}=1$ iff $q\mid kp$ iff $q\mid k$: order $q$.
+  \item If $\omega=\frac pq$ in lowest terms,
+  $e^{2\pi ikp/q}=1$ iff $q\mid kp$ iff $q\mid k$: order $q$.
   \item Otherwise $k\omega\in\Z$ only for $k=0$: infinite cyclic.
 \end{itemize}
-$\abs{e^{2\pi ik\omega}}=e^{-2\pi k\Im\omega}=1$ for all $k$ iff $\omega\in\R$. All values are positive reals iff $2\pi k\Re\omega\in2\pi\Z$ for
-all $k$, iff $\Re\omega\in\Z$. In every case the values are $e^{\alpha t}$ at $t=k\in\Z$, with $\alpha=2\pi i\omega$. That is a
-logarithmic spiral $e^{-2\pi t\Im\omega}e^{2\pi it\Re\omega}$, which degenerates to the circle when $\Im\omega=0$ and to the
+$\abs{e^{2\pi ik\omega}}=e^{-2\pi k\Im\omega}=1$ for all $k$ iff $\omega\in\R$.
+All values are positive reals iff $2\pi k\Re\omega\in2\pi\Z$ for
+all $k$, iff $\Re\omega\in\Z$. In every case the values are
+$e^{\alpha t}$ at $t=k\in\Z$, with $\alpha=2\pi i\omega$. That is a
+logarithmic spiral $e^{-2\pi t\Im\omega}e^{2\pi it\Re\omega}$,
+which degenerates to the circle when $\Im\omega=0$ and to the
 ray when $\Re\omega\in\Z$.
 
 \begin{stexercise}{14.12}{A slit plane}
-Show $f(z)=e^{-i\pi/8}\sqrt{z-i}$ maps the plane minus the ray from $i$ along $y=x+1$ (upwards) onto the upper
+Show $f(z)=e^{-i\pi/8}\sqrt{z-i}$ maps the plane minus
+the ray from $i$ along $y=x+1$ (upwards) onto the upper
 half-plane.
 \end{stexercise}
 \solutionhead
-The ray is $\{i+te^{i\pi/4}:t\ge0\}$. On its complement take $\arg(z-i)\in(\frac\pi4,\frac\pi4+2\pi)$. Then $\sqrt{z-i}$
-has argument in $(\frac\pi8,\frac\pi8+\pi)$, and is a bijection onto that half-plane; the factor $e^{-i\pi/8}$
+The ray is $\{i+te^{i\pi/4}:t\ge0\}$. On its complement take
+$\arg(z-i)\in(\frac\pi4,\frac\pi4+2\pi)$. Then $\sqrt{z-i}$
+has argument in $(\frac\pi8,\frac\pi8+\pi)$, and is a
+bijection onto that half-plane; the factor $e^{-i\pi/8}$
 rotates it onto $\{0<\arg<\pi\}$.
 
 \begin{stexercise}{14.13}{Outside a half-disc}
-Show $f(z)=e^{-i\pi/3}\bigl(\frac{z+1}{z-1}\bigr)^{2/3}$ maps the complement of the closed upper half-disc onto the upper
+Show $f(z)=e^{-i\pi/3}\bigl(\frac{z+1}{z-1}\bigr)^{2/3}$ maps
+the complement of the closed upper half-disc onto the upper
 half-plane.
 \end{stexercise}
 \solutionhead
-$m=\frac{z+1}{z-1}$ sends $-1\mapsto0$, $1\mapsto\infty$, $i\mapsto-i$, $0\mapsto-1$.
+$m=\frac{z+1}{z-1}$ sends $-1\mapsto0$,
+$1\mapsto\infty$, $i\mapsto-i$, $0\mapsto-1$.
 \begin{itemize}
-  \item The diameter $[-1,1]$ goes to $(-\infty,0]$; the upper semicircle goes to the negative
+  \item The diameter $[-1,1]$ goes to $(-\infty,0]$;
+  the upper semicircle goes to the negative
   imaginary axis.
-  \item The half-disc goes to the third quadrant, since $m(\frac i2)=\frac{-3-4i}5$.
+  \item The half-disc goes to the third
+  quadrant, since $m(\frac i2)=\frac{-3-4i}5$.
 \end{itemize}
-So the region goes onto $\{-\frac\pi2<\arg m<\pi\}$, an angle of $\frac{3\pi}2$. The power $\frac23$ maps it onto an angle of
-$\pi$. With $\arg m\in(-\frac\pi2,\pi)$ the result has argument in $(-\frac\pi3,\frac{2\pi}3)$, and $e^{+i\pi/3}$ turns it to
-$(0,\pi)$. The three branches of $m^{2/3}$ differ by $1,e^{4\pi i/3},e^{8\pi i/3}=e^{2\pi i/3}$. With the branch
-$e^{2\pi i/3}m^{2/3}$ (argument in $(\frac\pi3,\frac{4\pi}3)$), the printed factor $e^{-i\pi/3}$ gives the upper half-plane. (The region is taken on the
+So the region goes onto $\{-\frac\pi2<\arg m<\pi\}$, an angle
+of $\frac{3\pi}2$. The power $\frac23$ maps it onto an angle of
+$\pi$. With $\arg m\in(-\frac\pi2,\pi)$ the result has argument
+in $(-\frac\pi3,\frac{2\pi}3)$, and $e^{+i\pi/3}$ turns it to
+$(0,\pi)$. The three branches of $m^{2/3}$ differ by
+$1,e^{4\pi i/3},e^{8\pi i/3}=e^{2\pi i/3}$. With the branch
+$e^{2\pi i/3}m^{2/3}$ (argument in $(\frac\pi3,\frac{4\pi}3)$), the printed
+factor $e^{-i\pi/3}$ gives the upper half-plane. (The region is taken on the
 Riemann sphere: it contains $\infty$, where $m=1$.)
 
 \begin{stexercise}{14.14}{A sector}
-Find the image of $\{\abs{\arg z}<\frac\pi n,\ \abs z<1\}$ under $f(z)=z(1+z^n)^{2/n}$.
+Find the image of $\{\abs{\arg z}<\frac\pi n,\ \abs z<1\}$
+under $f(z)=z(1+z^n)^{2/n}$.
 \end{stexercise}
 \solutionhead
-(For $n\ge2$.) Let $u=z^{n/2}$, which maps the sector onto the half-disc $H=\{\abs u<1,\ \Re u>0\}$.
+(For $n\ge2$.) Let $u=z^{n/2}$, which maps the sector
+onto the half-disc $H=\{\abs u<1,\ \Re u>0\}$.
 Then $z^n=u^2$ and $f=g(u)^{2/n}$ with $g(u)=u+u^3$.
 
-\emph{The map $g$.} On the arc $u=e^{i\psi}$, $g=2\cos\psi\,e^{2i\psi}$, the closed curve $\rho=2\cos\frac\varphi2$, $\abs\varphi\le\pi$. On
-the diameter $u=it$, $g=it(1-t^2)$: the segments from $0$ to $\pm\frac{2i}{3\sqrt3}$, each traversed out and
-back. By the argument principle, $g$ maps $H$ bijectively onto $G$, the inside of the curve
-minus the two slits. (A value on a slit taken inside $H$ would, by the open mapping
+\emph{The map $g$.} On the arc $u=e^{i\psi}$, $g=2\cos\psi\,e^{2i\psi}$,
+the closed curve $\rho=2\cos\frac\varphi2$, $\abs\varphi\le\pi$. On
+the diameter $u=it$, $g=it(1-t^2)$: the segments from
+$0$ to $\pm\frac{2i}{3\sqrt3}$, each traversed out and
+back. By the argument principle, $g$ maps $H$
+bijectively onto $G$, the inside of the curve
+minus the two slits. (A value on a slit
+taken inside $H$ would, by the open mapping
 theorem, give nearby values taken twice.) Also $G\subseteq\{\abs{\arg}<\pi\}$.
 
-\emph{The image of $f$.} The principal power $w^{2/n}$ is injective on $G$ for $n\ge2$. So
+\emph{The image of $f$.} The principal power
+$w^{2/n}$ is injective on $G$ for $n\ge2$. So
 \[
-  f(\text{sector})=\Bigl\{\rho e^{i\varphi}:\ \abs\varphi<\tfrac{2\pi}n,\ \rho<\bigl(2\cos\tfrac{n\varphi}4\bigr)^{2/n}\Bigr\}\ \setminus\ \Bigl\{\rho e^{\pm i\pi/n}:\ 0<\rho\le(\tfrac4{27})^{1/n}\Bigr\}.
+  f(\text{sector})
+    =\Bigl\{\rho e^{i\varphi}:\ \abs\varphi<\tfrac{2\pi}n,\ \rho<\bigl(2\cos\tfrac{n\varphi}4\bigr)^{2/n}\Bigr\}\ \setminus\ \Bigl\{\rho e^{\pm i\pi/n}:\ 0<\rho\le(\tfrac4{27})^{1/n}\Bigr\}.
 \]
-Directly: the arc $z=e^{i\theta}$ goes to $(2\cos\frac{n\theta}2)^{2/n}e^{2i\theta}$. The edge $z=re^{\pm i\pi/n}$ goes to
-$r(1-r^n)^{2/n}e^{\pm i\pi/n}$, which runs out to $(\frac4{27})^{1/n}$ (at $r^n=\frac13$, where $f'=0$) and back. For $n=1$ the
+Directly: the arc $z=e^{i\theta}$ goes to
+$(2\cos\frac{n\theta}2)^{2/n}e^{2i\theta}$.
+The edge $z=re^{\pm i\pi/n}$ goes to
+$r(1-r^n)^{2/n}e^{\pm i\pi/n}$, which runs out to $(\frac4{27})^{1/n}$
+(at $r^n=\frac13$, where $f'=0$) and back. For $n=1$ the
 angles would range over $(-2\pi,2\pi)$, and $f$ is not injective.
 
 \begin{stexercise}{14.15}{$\sqrt z$ twice round}
-Compute $\int_\gamma\sqrt z\dd z$ for $\gamma(t)=e^{it}$, $t\in[0,4\pi]$, starting with $\sqrt1=1$.
+Compute $\int_\gamma\sqrt z\dd z$ for $\gamma(t)=e^{it}$,
+$t\in[0,4\pi]$, starting with $\sqrt1=1$.
 \end{stexercise}
 \solutionhead
 Continuing along $\gamma$, $\sqrt{\gamma(t)}=e^{it/2}$, so
-$\int_\gamma\sqrt z\dd z=\int_0^{4\pi}e^{it/2}ie^{it}\dd t=\frac23\bigl(e^{6\pi i}-1\bigr)=0$. (Once round, $[0,2\pi]$, gives $-\frac43$.)
+$\int_\gamma\sqrt z\dd z=\int_0^{4\pi}e^{it/2}ie^{it}\dd t=\frac23\bigl(e^{6\pi
+i}-1\bigr)=0$. (Once round, $[0,2\pi]$, gives $-\frac43$.)
 
 \begin{stexercise}{14.16}{A keyhole}
-Show $\int_0^\infty\frac{x^{-k}}{1+x}\dd x=\pi\operatorname{cosec} k\pi$ for $0<k<1$.
+Show $\int_0^\infty\frac{x^{-k}}{1+x}\dd x=\pi\operatorname{cosec}
+k\pi$ for $0<k<1$.
 \end{stexercise}
 \solutionhead
-Integrate $\frac{z^{-k}}{1+z}$, with $\arg z\in(0,2\pi)$, round the keyhole of Figure~14.22. On the upper
-edge $z^{-k}=x^{-k}$; on the lower edge (traversed from $R$ to $\varepsilon$), $z^{-k}=x^{-k}e^{-2\pi ik}$. The big
-circle contributes $O(R^{-k})\to0$ and the small one $O(\varepsilon^{1-k})\to0$. The residue at $-1=e^{i\pi}$ is
+Integrate $\frac{z^{-k}}{1+z}$, with $\arg z\in(0,2\pi)$,
+round the keyhole of Figure~14.22. On the upper
+edge $z^{-k}=x^{-k}$; on the lower edge (traversed from $R$
+to $\varepsilon$), $z^{-k}=x^{-k}e^{-2\pi ik}$. The big
+circle contributes $O(R^{-k})\to0$ and the small one
+$O(\varepsilon^{1-k})\to0$. The residue at $-1=e^{i\pi}$ is
 $e^{-i\pi k}$. So
 \[
-  (1-e^{-2\pi ik})I=2\pi ie^{-i\pi k},\qquad I=\frac{2\pi i}{e^{i\pi k}-e^{-i\pi k}}=\frac\pi{\sin\pi k}.
+  (1-e^{-2\pi ik})I=2\pi ie^{-i\pi k},\qquad I=\frac{2\pi
+  i}{e^{i\pi k}-e^{-i\pi k}}=\frac\pi{\sin\pi k}.
 \]
 
 \begin{stexercise}{14.17}{A dogbone}
-Show $\int_0^1\frac{\dd x}{(1+ax^2)\sqrt{1-x^2}}=\frac\pi{2\sqrt{1+a}}$ for $a>0$.
+Show $\int_0^1\frac{\dd x}{(1+ax^2)\sqrt{1-x^2}}=\frac\pi{2\sqrt{1+a}}$
+for $a>0$.
 \end{stexercise}
 \solutionhead
-Let $F(z)=\frac1{(1+az^2)\sqrt{z^2-1}}$, with the branch of $\sqrt{z^2-1}$ on $\C\setminus[-1,1]$ that is $\sim z$ at $\infty$ (it is odd). On
-the upper edge of $(-1,1)$, $\sqrt{z^2-1}=i\sqrt{1-x^2}$; on the lower edge, $-i\sqrt{1-x^2}$. Take an
-anticlockwise dogbone round $[-1,1]$ (the small circles at $\pm1$ contribute $O(\varepsilon^{1/2})$). With
-$I$ the required integral, it gives $\int_{-1}^1\frac{\dd x}{(1+ax^2)(-i\sqrt{1-x^2})}-\int_{-1}^1\frac{\dd x}{(1+ax^2)i\sqrt{1-x^2}}=2i\cdot2I$. On a large circle
+Let $F(z)=\frac1{(1+az^2)\sqrt{z^2-1}}$, with the branch of $\sqrt{z^2-1}$
+on $\C\setminus[-1,1]$ that is $\sim z$ at $\infty$ (it is odd). On
+the upper edge of $(-1,1)$, $\sqrt{z^2-1}=i\sqrt{1-x^2}$;
+on the lower edge, $-i\sqrt{1-x^2}$. Take an
+anticlockwise dogbone round $[-1,1]$ (the small circles
+at $\pm1$ contribute $O(\varepsilon^{1/2})$). With
+$I$ the required integral, it gives
+$\int_{-1}^1\frac{\dd x}{(1+ax^2)(-i\sqrt{1-x^2})}-\int_{-1}^1\frac{\dd
+x}{(1+ax^2)i\sqrt{1-x^2}}=2i\cdot2I$. On a large circle
 $F=O(\abs z^{-3})$, so
 \[
-  0=4iI+2\pi i\bigl(\operatorname{res}_{i/\sqrt a}F+\operatorname{res}_{-i/\sqrt a}F\bigr).
+  0=4iI+2\pi i\bigl(\operatorname{res}_{i/\sqrt
+  a}F+\operatorname{res}_{-i/\sqrt a}F\bigr).
 \]
-At $z=i/\sqrt a$, $\sqrt{z^2-1}=i\sqrt{(1+a)/a}$ (continue down the imaginary axis from $\infty$), and $(1+az^2)'=2i\sqrt a$.
-So the residue is $\frac1{2i\sqrt a\cdot i\sqrt{(1+a)/a}}=-\frac1{2\sqrt{1+a}}$, and by oddness the same at $-i/\sqrt a$. Hence
-$4iI=\frac{2\pi i}{\sqrt{1+a}}$. (More quickly: $x=\sin\theta$ and Exercise~12.5(i).)
+At $z=i/\sqrt a$, $\sqrt{z^2-1}=i\sqrt{(1+a)/a}$ (continue down
+the imaginary axis from $\infty$), and $(1+az^2)'=2i\sqrt a$.
+So the residue is $\frac1{2i\sqrt a\cdot i\sqrt{(1+a)/a}}=-\frac1{2\sqrt{1+a}}$,
+and by oddness the same at $-i/\sqrt a$. Hence
+$4iI=\frac{2\pi i}{\sqrt{1+a}}$. (More
+quickly: $x=\sin\theta$ and Exercise~12.5(i).)
 
 \begin{stexercise}{14.18}{Another keyhole}
-Show $\int_0^\infty\frac{x^a}{(1+x^2)^2}\dd x=\frac{\pi(1-a)}{4\cos\frac{\pi a}2}$ for $-1<a<3$.
+Show $\int_0^\infty\frac{x^a}{(1+x^2)^2}\dd
+x=\frac{\pi(1-a)}{4\cos\frac{\pi a}2}$ for $-1<a<3$.
 \end{stexercise}
 \solutionhead
-Integrate $\frac{z^a}{(1+z^2)^2}$, with $\arg z\in(0,2\pi)$, round the keyhole. The circles contribute $O(\varepsilon^{a+1})$ and $O(R^{a-3})$,
-both $\to0$. So $(1-e^{2\pi ia})I=2\pi i(r_i+r_{-i})$. By Exercise~12.3, with $i=e^{i\pi/2}$, $-i=e^{3i\pi/2}$:
+Integrate $\frac{z^a}{(1+z^2)^2}$, with $\arg z\in(0,2\pi)$, round the
+keyhole. The circles contribute $O(\varepsilon^{a+1})$ and $O(R^{a-3})$,
+both $\to0$. So $(1-e^{2\pi ia})I=2\pi i(r_i+r_{-i})$.
+By Exercise~12.3, with $i=e^{i\pi/2}$, $-i=e^{3i\pi/2}$:
 \begin{align*}
-  r_i&=\frac d{dz}\frac{z^a}{(z+i)^2}\Big|_i=\frac{a(-i)e^{i\pi a/2}}{-4}-\frac{2e^{i\pi a/2}}{-8i}=\frac{i(a-1)}4e^{i\pi a/2},\\
-  r_{-i}&=\frac d{dz}\frac{z^a}{(z-i)^2}\Big|_{-i}=\frac{a\,ie^{3i\pi a/2}}{-4}-\frac{2e^{3i\pi a/2}}{8i}=\frac{i(1-a)}4e^{3i\pi a/2}.
+  r_i&=\frac d{dz}\frac{z^a}{(z+i)^2}\Big|_i=\frac{a(-i)e^{i\pi
+  a/2}}{-4}-\frac{2e^{i\pi a/2}}{-8i}=\frac{i(a-1)}4e^{i\pi a/2},\\
+  r_{-i}&=\frac d{dz}\frac{z^a}{(z-i)^2}\Big|_{-i}=\frac{a\,ie^{3i\pi
+  a/2}}{-4}-\frac{2e^{3i\pi a/2}}{8i}=\frac{i(1-a)}4e^{3i\pi a/2}.
 \end{align*}
-The sum is $\frac{i(a-1)}4e^{i\pi a}(-2i\sin\frac{\pi a}2)=\frac{a-1}2e^{i\pi a}\sin\frac{\pi a}2$, and $1-e^{2\pi ia}=-2ie^{i\pi a}\sin\pi a$. Hence
+The sum is $\frac{i(a-1)}4e^{i\pi a}(-2i\sin\frac{\pi a}2)=\frac{a-1}2e^{i\pi
+a}\sin\frac{\pi a}2$, and $1-e^{2\pi ia}=-2ie^{i\pi a}\sin\pi a$. Hence
 \[
-  I=\frac{\pi(1-a)\sin\frac{\pi a}2}{2\sin\pi a}=\frac{\pi(1-a)}{4\cos\frac{\pi a}2},
+  I=\frac{\pi(1-a)\sin\frac{\pi a}2}{2\sin\pi
+  a}=\frac{\pi(1-a)}{4\cos\frac{\pi a}2},
 \]
-for $a\ne0,1,2$, and at those values by continuity in $a$ (at $a=1$ the right side is $\frac12$).
+for $a\ne0,1,2$, and at those values by continuity
+in $a$ (at $a=1$ the right side is $\frac12$).
 
 \begin{stexercise}{14.19}{A multiform integrand}
-For $\gamma(t)=(1+\frac12\cos t+i\sin t)^5$, $t\in[0,2\pi]$, find $\int_\gamma\bigl(z^{99}\log z-\sqrt z+(z-\frac14)^{5/17}\bigr)\dd z$.
+For $\gamma(t)=(1+\frac12\cos t+i\sin t)^5$, $t\in[0,2\pi]$, find
+$\int_\gamma\bigl(z^{99}\log z-\sqrt z+(z-\frac14)^{5/17}\bigr)\dd z$.
 \end{stexercise}
 \solutionhead
-The integrand is continued along $\gamma$ from chosen values at $z_0=\gamma(0)=(\frac32)^5=\frac{243}{32}$; take the
-real ones. Let $\eta(t)=1+\frac12\cos t+i\sin t$, an anticlockwise ellipse with $0$ outside, and $\gamma=\eta^5$.
+The integrand is continued along $\gamma$ from chosen values
+at $z_0=\gamma(0)=(\frac32)^5=\frac{243}{32}$; take the
+real ones. Let $\eta(t)=1+\frac12\cos t+i\sin t$, an
+anticlockwise ellipse with $0$ outside, and $\gamma=\eta^5$.
 \begin{itemize}
-  \item $w(\gamma,0)=5w(\eta,0)=0$, so $\log z$ and $\sqrt z$ return to their initial values. Their
-  primitives $\frac{z^{100}\log z}{100}-\frac{z^{100}}{10^4}$ and $\frac23z^{3/2}$ do too, and these terms contribute $0$.
-  \item $w(\gamma,\frac14)$ is the number of roots of $z^5=\frac14$ inside $\eta$. The roots have modulus
-  $4^{-1/5}\approx0.758$; only the real one lies inside $\eta$ (for the next one,
-  $\bigl(\frac{0.234-1}{1/2}\bigr)^2>1$). So $w(\gamma,\frac14)=1$, and $(z-\frac14)^{5/17}$ comes back multiplied by
-  $e^{2\pi i\cdot5/17}$. Its primitive $\frac{17}{22}(z-\frac14)^{22/17}$ comes back multiplied by $e^{2\pi i\cdot22/17}=e^{10\pi i/17}$.
+  \item $w(\gamma,0)=5w(\eta,0)=0$, so $\log z$ and
+  $\sqrt z$ return to their initial values. Their
+  primitives $\frac{z^{100}\log z}{100}-\frac{z^{100}}{10^4}$
+  and $\frac23z^{3/2}$ do too, and these terms contribute $0$.
+  \item $w(\gamma,\frac14)$ is the number of roots of
+  $z^5=\frac14$ inside $\eta$. The roots have modulus
+  $4^{-1/5}\approx0.758$; only the real
+  one lies inside $\eta$ (for the next one,
+  $\bigl(\frac{0.234-1}{1/2}\bigr)^2>1$). So $w(\gamma,\frac14)=1$,
+  and $(z-\frac14)^{5/17}$ comes back multiplied by
+  $e^{2\pi i\cdot5/17}$. Its primitive $\frac{17}{22}(z-\frac14)^{22/17}$
+  comes back multiplied by $e^{2\pi i\cdot22/17}=e^{10\pi i/17}$.
 \end{itemize}
 Hence
 \[
-  \int_\gamma=\frac{17}{22}\Bigl(\frac{235}{32}\Bigr)^{22/17}\bigl(e^{10\pi i/17}-1\bigr)\approx-12.99+9.81i.
+  \int_\gamma=\frac{17}{22}\Bigl(\frac{235}{32}\Bigr)^{22/17}\bigl(e^{10\pi
+  i/17}-1\bigr)\approx-12.99+9.81i.
 \]
-(A numerical integration confirms this.) The answer depends on the initial branch.
+(A numerical integration confirms this.)
+The answer depends on the initial branch.
 
 \begin{stexercise}{14.20}{A surface over the disc}
 Describe the Riemann surface of $\sqrt{z+z^2+z^4+z^8+\cdots}$.
 \end{stexercise}
 \solutionhead
-$h(z)=\sum_{n\ge0}z^{2^n}$ lives only on $\D$: $\abs z=1$ is a natural boundary (Exercise~14.4). So $\sqrt h$
-has a two-sheeted surface over $\D$, branched exactly over the zeros of odd order of $h$, and
+$h(z)=\sum_{n\ge0}z^{2^n}$ lives only on $\D$: $\abs z=1$
+is a natural boundary (Exercise~14.4). So $\sqrt h$
+has a two-sheeted surface over $\D$, branched
+exactly over the zeros of odd order of $h$, and
 it cannot be extended over any point of the unit circle. Two of these zeros:
 \begin{itemize}
   \item $0$, a simple zero ($h=z(1+z+z^3+\cdots)$);
   \item a real zero in $(-0.8,-0.5)$, since $h(-0.5)<0<h(-0.8)$.
 \end{itemize}
-Away from these zeros the two sheets are glued along cuts joining the branch points in
+Away from these zeros the two sheets are
+glued along cuts joining the branch points in
 pairs, or running from a branch point to the boundary circle.
 
 \begin{stexercise}{14.21}{Schwarz reflection}
@@ -371,12 +514,18 @@ Prove the Schwarz reflection principle.
 \solutionhead
 Define $F=f$ on $U^+\cup U^0$ and $F(z)=\overline{f(\bar z)}$ on $U^-$.
 \begin{itemize}
-  \item $F$ is holomorphic on $U^-$: if $f=\sum a_n(z-c)^n$ near $\bar z_0$, then $F=\sum\bar a_n(z-\bar c)^n$ near $z_0$.
-  \item $F$ is continuous on $U$: on $U^0$, $\overline{f(\bar x)}=f(x)$ because $f$ is real there.
-  \item Let $D\subseteq U$ be a disc centred on $\R$, and $\Delta\subseteq D$ a triangle. Cut $\Delta$ by $\R$ into polygons in
-  the closed upper and lower half-discs. For a polygon $P$ in the closed upper half, the
-  integral over $\partial P$ is the limit, as $\varepsilon\to0^+$, of the integrals over $\partial(P\cap\{\Im z\ge\varepsilon\})$. Those
-  vanish by Cauchy's theorem in $U^+$, and the limit holds by uniform continuity of $F$ on
+  \item $F$ is holomorphic on $U^-$: if $f=\sum a_n(z-c)^n$
+  near $\bar z_0$, then $F=\sum\bar a_n(z-\bar c)^n$ near $z_0$.
+  \item $F$ is continuous on $U$: on $U^0$,
+  $\overline{f(\bar x)}=f(x)$ because $f$ is real there.
+  \item Let $D\subseteq U$ be a disc centred on $\R$, and
+  $\Delta\subseteq D$ a triangle. Cut $\Delta$ by $\R$ into polygons in
+  the closed upper and lower half-discs. For
+  a polygon $P$ in the closed upper half, the
+  integral over $\partial P$ is the limit, as $\varepsilon\to0^+$, of
+  the integrals over $\partial(P\cap\{\Im z\ge\varepsilon\})$. Those
+  vanish by Cauchy's theorem in $U^+$, and the
+  limit holds by uniform continuity of $F$ on
   $P$. Likewise below. So $\int_{\partial\Delta}F=0$.
 \end{itemize}
 By Morera's theorem $F$ is holomorphic on $D$, hence on $U$. (Book

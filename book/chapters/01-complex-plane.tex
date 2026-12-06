@@ -145,7 +145,8 @@ By \cref{complex-plane:prop:rules},
   \abs{z+w}^2=(z+w)(\conj z+\conj w)=\abs z^2+z\conj w+\conj zw+\abs w^2
   =\abs z^2+2\Re(z\conj w)+\abs w^2,
 \]
-since $\conj zw=\conj{z\conj w}$. As $\Re(z\conj w)\le\abs{z\conj w}=\abs z\abs w$,
+since $\conj zw=\conj{z\conj w}$. As
+$\Re(z\conj w)\le\abs{z\conj w}=\abs z\abs w$,
 we get $\abs{z+w}^2\le(\abs z+\abs w)^2$, which is the first inequality.
 Equality holds iff $\Re(z\conj w)=\abs{z\conj w}$, that is, iff $z\conj w$ is
 a non-negative real number. If $w=0$ this always holds and $w=0\cdot z$. If
@@ -489,9 +490,13 @@ the basic neighbourhoods of $\infty$ correspond to the caps around $N$.
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: the formula for $\pi$.}
 The points of the line through $N$ and $P=(x_1,x_2,x_3)$, $x_3\ne1$, are
 $N+t(P-N)=(tx_1,tx_2,1+t(x_3-1))$; the third coordinate vanishes for
-$t=1/(1-x_3)$, which gives the formula for $\pi$. Conversely, given $z=a+ib$,
+$t=1/(1-x_3)$, which gives the formula for $\pi$.
+
+\emph{Step 2: the inverse.}
+Conversely, given $z=a+ib$,
 the points of the line through $N$ and $(a,b,0)$ are
 $(sa,sb,1-s)$, and this point is on $S$ iff
 $s^2(a^2+b^2)+(1-s)^2=1$, that is, $s\bigl(s(\abs z^2+1)-2\bigr)=0$. The
@@ -499,6 +504,8 @@ root $s=0$ gives $N$; the other, $s=2/(\abs z^2+1)$, gives the formula for
 $\pi^{-1}(z)$, and this point is not $N$ since its third coordinate is
 $<1$. The two formulas are continuous and inverse to each other (each was
 obtained by intersecting the same line with the plane or the sphere).
+
+\emph{Step 3: neighbourhoods of $N$ and of $\infty$.}
 Finally, $\abs{\pi(P)}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}
 =\frac{1+x_3}{1-x_3}$, which tends to $\infty$ iff $x_3\to1$, iff $P\to N$
 on the sphere; and $\abs z>R$ iff $x_3>\frac{R^2-1}{R^2+1}$, a cap around $N$.
@@ -549,6 +556,7 @@ the usual topology, and $z_n\to\infty$ iff $\chi(z_n,\infty)\to0$.
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: the formula for finite $z,w$.}
 Let $P=\pi^{-1}(z)$, $Q=\pi^{-1}(w)$. Since $\norm P=\norm Q=1$,
 $\norm{P-Q}^2=2-2P\cdot Q$. With the formula for $\pi^{-1}$,
 \[
@@ -563,9 +571,14 @@ using $\Re z\Re w+\Im z\Im w=\Re(z\conj w)$. Hence
   {(\abs z^2+1)(\abs w^2+1)},
 \end{align*}
 and the numerator is $4\abs{z-w}^2$ by the expansion in the proof of
-\cref{complex-plane:thm:triangle}. For $w=\infty$, $Q=N$ and
+\cref{complex-plane:thm:triangle}.
+
+\emph{Step 2: the formula at $\infty$.}
+For $w=\infty$, $Q=N$ and
 $\norm{P-N}^2=x_1^2+x_2^2+(x_3-1)^2=2-2x_3=\frac4{\abs z^2+1}$.
 
+
+\emph{Step 3: the metric and its topology.}
 $\chi$ is a metric because it is the pull-back of the Euclidean metric by
 the injective map $\pi^{-1}$ (extended by $\infty\mapsto N$). With this
 metric, $\Chat$ is isometric to $S$, which is compact (closed and bounded in

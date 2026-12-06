@@ -48,6 +48,7 @@ $\int_{\partial T}f=0$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: subdivision.}
 Write $I(T)=\int_{\partial T}f$. Join the midpoints of the sides of $T$: this
 cuts $T$ into four triangles $T^{(1)},\dots,T^{(4)}$, each similar to $T$
 with ratio $\frac12$. If their boundaries are oriented like $\partial T$, the
@@ -60,9 +61,14 @@ with
   \abs{I(T_n)}\ge4^{-n}\abs{I(T)},\qquad L(\partial T_n)=2^{-n}L(\partial T),
   \qquad\diam T_n=2^{-n}\diam T .
 \]
+
+\emph{Step 2: the limit point.}
 The $T_n$ are non-empty, compact and nested with diameters tending to $0$, so
 their intersection is a single point $z_0\in T\subseteq U$ (\emph{Topology},
-Chapter~9). Since $f$ is complex differentiable at $z_0$,
+Chapter~9).
+
+\emph{Step 3: linear approximation at $z_0$.}
+Since $f$ is complex differentiable at $z_0$,
 \[
   f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0),\qquad\eps(z)\to0\ (z\to z_0).
 \]
@@ -75,7 +81,10 @@ $\abs{z-z_0}\le\diam T_n$,
   \le\max_{\partial T_n}\abs\eps\cdot\diam T_n\cdot L(\partial T_n)
   =4^{-n}\max_{\partial T_n}\abs\eps\,\diam T\,L(\partial T).
 \]
-Combining, $\abs{I(T)}\le4^n\abs{I(T_n)}\le\max_{\partial T_n}\abs\eps\,\diam T\,
+
+\emph{Step 4: conclusion.}
+Combining,
+$\abs{I(T)}\le4^n\abs{I(T_n)}\le\max_{\partial T_n}\abs\eps\,\diam T\,
 L(\partial T)$, and the right side tends to $0$ as $n\to\infty$, because
 $T_n$ shrinks to $z_0$. So $I(T)=0$.
 \end{proof}
@@ -122,15 +131,24 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \end{corollary}
 
 \begin{proof}
-If the vertices of $T$ are collinear, $\int_{\partial T}f=0$ for any continuous $f$:
+\emph{Step 1: degenerate triangles and $p\notin T$.}
+If the vertices of $T$ are collinear,
+$\int_{\partial T}f=0$ for any continuous $f$:
 the three segments lie on one line and their integrals cancel by additivity. So
-assume $T$ non-degenerate. If $p\notin T$, $T$ is a compact subset of the open set $U\setminus\{p\}$ and
-the theorem applies. If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
+assume $T$ non-degenerate. If $p\notin T$, $T$ is a
+compact subset of the open set $U\setminus\{p\}$ and
+the theorem applies.
+
+\emph{Step 2: $p$ a vertex.}
+If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
 choose points $b'$ on $[p,b]$ and $c'$ on $[p,c]$ close to $p$; $T$ is cut
 into the small triangle $T'$ with vertices $p,b',c'$ and two triangles not
 containing $p$ (with vertices $b',b,c$ and $b',c,c'$), whose integrals vanish.
 So $I(T)=I(T')$, and $\abs{I(T')}\le\max_T\abs f\cdot L(\partial T')$, which
-tends to $0$ as $b',c'\to p$. If $p$ lies on a side or in the interior, cut
+tends to $0$ as $b',c'\to p$.
+
+\emph{Step 3: the other positions of $p$.}
+If $p$ lies on a side or in the interior, cut
 $T$ into two or three triangles having $p$ as a vertex and apply the
 previous case to each.
 \end{proof}
@@ -237,11 +255,14 @@ hence connected, and contains $\gamma(t_j)$; on it $F_{j+1}-F_j$ has zero
 derivative, so it is constant. Adding constants successively to
 $F_2,F_3,\dots$, we may assume $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
 $\Phi=F_j\circ\gamma$ on $[t_{j-1},t_j]$ is well defined at the partition
-points and is a primitive along $\gamma$: near $t_j$, $\gamma(t)\in D_j\cap D_{j+1}$ by
-continuity, where $F_j=F_{j+1}$, so $\Phi=F_j\circ\gamma$ on a neighbourhood of $t_j$.
+points and is a primitive along $\gamma$:
+near $t_j$, $\gamma(t)\in D_j\cap D_{j+1}$ by
+continuity, where $F_j=F_{j+1}$, so
+$\Phi=F_j\circ\gamma$ on a neighbourhood of $t_j$.
 
 \emph{Uniqueness.} If $\Phi_1,\Phi_2$ are primitives along $\gamma$, each $t$
-has a neighbourhood $J$ on which $\Phi_k=G_k\circ\gamma$ with $G_k$ primitives on
+has a neighbourhood $J$ on which
+$\Phi_k=G_k\circ\gamma$ with $G_k$ primitives on
 discs $D_k$; on the convex set $D_1\cap D_2$, $G_1-G_2$ is constant, so
 $\Phi_1-\Phi_2$ is constant on $J$. A locally constant function on the
 connected interval $[a,b]$ is constant.
@@ -266,7 +287,8 @@ $U=\C\setminus\{c\}$, a primitive along $\gamma$ is
 $\ln\abs{\gamma(t)-c}+i\theta(t)$ with $\theta$ a continuous argument of
 $\gamma-c$ (locally it is a branch of $\log(z-c)$ composed with $\gamma$); so
 $\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}=\wind\gamma c$ for every closed
-continuous path, as for contours (\cref{contour-integrals:thm:winding-integral}).
+continuous path, as for contours
+(\cref{contour-integrals:thm:winding-integral}).
 
 % =====================================================================
 \section{Homotopy}
@@ -294,6 +316,7 @@ is null-homotopic in $U$, then $\int_\gamma f=0$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: a fine grid.}
 Let $H$ be the homotopy. Its image $K$ is compact; take $r$ as in
 \cref{cauchy-theorem:lem:radius}, and, by uniform continuity of $H$ on the
 compact rectangle, $\delta>0$ such that points of the rectangle at distance
@@ -302,6 +325,8 @@ $0=s_0<\dots<s_m=1$ and $a=t_0<\dots<t_n=b$ so fine that each small rectangle
 $[s_{i-1},s_i]\times[t_{j-1},t_j]$ has diameter $<\delta$. Then $H$ maps it into
 the disc $D_{ij}=\ball{H(s_{i-1},t_{j-1})}r\subseteq U$.
 
+
+\emph{Step 2: two neighbouring paths.}
 Fix $i$ and write $\gamma=\gamma_{s_{i-1}}$, $\tilde\gamma=\gamma_{s_i}$,
 $D_j=D_{ij}$. Both $\gamma([t_{j-1},t_j])$ and $\tilde\gamma([t_{j-1},t_j])$ lie
 in $D_j$. As in the proof of \cref{cauchy-theorem:prop:primitive-along},
@@ -313,14 +338,19 @@ primitives along $\gamma$ and along $\tilde\gamma$. So
   =\bigl(F_n(\tilde\gamma(b))-F_n(\gamma(b))\bigr)
   -\bigl(F_1(\tilde\gamma(a))-F_1(\gamma(a))\bigr).
 \]
-With fixed end points, $\tilde\gamma(a)=\gamma(a)$ and $\tilde\gamma(b)=\gamma(b)$,
+
+\emph{Step 3: the end points.}
+With fixed end points, $\tilde\gamma(a)=\gamma(a)$
+and $\tilde\gamma(b)=\gamma(b)$,
 and both brackets vanish. For closed paths, $\gamma(b)=\gamma(a)$ and
-$\tilde\gamma(b)=\tilde\gamma(a)$; the points $\gamma(a)$, $\tilde\gamma(a)$ lie in
+$\tilde\gamma(b)=\tilde\gamma(a)$; the
+points $\gamma(a)$, $\tilde\gamma(a)$ lie in
 $D_1$ (images of the first rectangle) and in $D_n$ (as $\gamma(b)$,
 $\tilde\gamma(b)$), so in the convex set $D_1\cap D_n$, on which $F_n-F_1$ is a
 constant $k$; then the first bracket is
 $F_n(\tilde\gamma(a))-F_n(\gamma(a))=F_1(\tilde\gamma(a))-F_1(\gamma(a))$, and
-the difference vanishes again. Thus $\int_{\gamma_{s_i}}f=\int_{\gamma_{s_{i-1}}}f$
+the difference vanishes again. Thus
+$\int_{\gamma_{s_i}}f=\int_{\gamma_{s_{i-1}}}f$
 for every $i$, and $\int_{\gamma_1}f=\int_{\gamma_0}f$. The integral along a
 constant path is $0$.
 \end{proof}
@@ -406,7 +436,8 @@ We compute, for real $\xi$,
 Complete the square: $-\frac{x^2}2-ix\xi=-\frac{(x+i\xi)^2}2-\frac{\xi^2}2$. So
 the integral is $e^{-\xi^2/2}\int_\R e^{-(x+i\xi)^2/2}\dd x$, and we must show
 that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$: the
-horizontal line can be moved from $\Im z=\xi$ to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
+horizontal line can be moved from $\Im z=\xi$
+to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
 entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$.
 By \cref{cauchy-theorem:thm:star} the integral is $0$:
 \[
@@ -480,7 +511,8 @@ $\int_{-R}^{-\eps}\frac{e^{ix}}x\dd x=-\int_\eps^R\frac{e^{-ix}}x\dd x$,
   2i\int_\eps^R\frac{\sin x}x\dd x+\int_{C_R}f-\int_{C_\eps}f=0 .
 \]
 \emph{Large semicircle.} $\abs{\int_{C_R}f}\le\int_0^\pi e^{-R\sin t}\dd t
-=2\int_0^{\pi/2}e^{-R\sin t}\dd t\le2\int_0^{\pi/2}e^{-2Rt/\pi}\dd t<\frac\pi R$,
+=2\int_0^{\pi/2}e^{-R\sin t}\dd
+t\le2\int_0^{\pi/2}e^{-2Rt/\pi}\dd t<\frac\pi R$,
 using $\sin t\ge\frac{2t}\pi$ on $[0,\frac\pi2]$ (concavity). \emph{Small
 semicircle.} $\frac{e^{iz}}z=\frac1z+g(z)$ with $g(z)=\frac{e^{iz}-1}z$ bounded
 near $0$, so $\int_{C_\eps}f=\int_0^\pi\frac{i\eps e^{it}}{\eps e^{it}}\dd t
@@ -606,7 +638,8 @@ holomorphic branch on $\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$.
 \begin{exercise}[Two homotopies]
 \label{cauchy-theorem:exr:homotopies}
 (a) Show that any two closed paths in $\C\setminus\{0\}$, defined on the same
-interval $[a,b]$, with the same winding number around $0$ are homotopic as closed paths in
+interval $[a,b]$, with the same winding number
+around $0$ are homotopic as closed paths in
 $\C\setminus\{0\}$, by first deforming each onto the unit circle.
 (b) Show that the circle $C(0;1)$ is not null-homotopic in $\C\setminus\{0\}$
 but is null-homotopic in $\C\setminus\{2\}$.

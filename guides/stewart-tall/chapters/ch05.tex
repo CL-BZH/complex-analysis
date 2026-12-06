@@ -11,7 +11,8 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-5.1--5.2 & $\exp$ by its power series; $\exp(z+w)=\exp z\exp w$; real $e^x$ and $\ln$ &
+5.1--5.2 & $\exp$ by its power series;
+$\exp(z+w)=\exp z\exp w$; real $e^x$ and $\ln$ &
   Definition~\bookref{power-series:def:exp},
   Theorem~\bookref{power-series:thm:exp} \\
 5.3--5.5 & $\cos$, $\sin$; an analytic definition of $\pi$; the real functions &
@@ -30,12 +31,15 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{The same route as the book.} Both books define $\exp$, $\cos$, $\sin$ by
-power series and $\pi$ as twice the first positive zero of $\cos$. Stewart and Tall
+\paragraph{The same route as the book.}
+Both books define $\exp$, $\cos$, $\sin$ by
+power series and $\pi$ as twice the first
+positive zero of $\cos$. Stewart and Tall
 then check at length that these agree with the geometric functions of
 trigonometry (their Sections~5.5--5.6, with a ``dynamic'' explanation of
 $e^{i\theta}$ as motion on the circle with unit speed). The book proves the
-corresponding facts in Theorem~\bookref{power-series:thm:periodic} and identifies
+corresponding facts in
+Theorem~\bookref{power-series:thm:periodic} and identifies
 $2\pi$ as the length of the circle in \bookch{ch:contour-integrals}.
 
 \paragraph{Logarithm postponed.} The complex logarithm waits for their
@@ -48,11 +52,15 @@ branch in \bookch{ch:power-series} (Theorem~\bookref{power-series:thm:log}).
 
 \begin{pitfall}[Misprints in the exercises]
 Exercise~5.8(i) should read $\sin^2A+\cos^2A=1$. In Exercise~5.15(v) the last
-term should be $(-1)^{n+1}\sin nx$, to continue the pattern $\sin x-\sin2x+\cdots$. In
+term should be $(-1)^{n+1}\sin nx$, to continue
+the pattern $\sin x-\sin2x+\cdots$. In
 Exercise~5.16, equation (5.34) is an equation for $x$, with right side
-$k_1\cos(\omega t+\varepsilon)$, and the solution needs $\lambda\ne\omega^2$. In Exercise~5.17 the series
-converges to $\tan^{-1}t$ (not $\tan t$), and also at $t=\pm1$. In Exercise~5.18,
-Machin's formula is $\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$, with a minus sign.
+$k_1\cos(\omega t+\varepsilon)$, and the solution needs
+$\lambda\ne\omega^2$. In Exercise~5.17 the series
+converges to $\tan^{-1}t$ (not $\tan t$),
+and also at $t=\pm1$. In Exercise~5.18,
+Machin's formula is
+$\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$, with a minus sign.
 \end{pitfall}
 
 % =====================================================================
@@ -63,15 +71,19 @@ Machin's formula is $\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$, with a m
 Write $\exp(i)$, $e^{2+i\pi}$ and $1/\exp(2+i\pi)$ as $a+ib$.
 \end{stexercise}
 \solutionhead
-$\exp(i)=\cos1+i\sin1$; $e^{2+i\pi}=e^2(\cos\pi+i\sin\pi)=-e^2$; $1/\exp(2+i\pi)=\exp(-2-i\pi)=-e^{-2}$.
+$\exp(i)=\cos1+i\sin1$; $e^{2+i\pi}=e^2(\cos\pi+i\sin\pi)=-e^2$;
+$1/\exp(2+i\pi)=\exp(-2-i\pi)=-e^{-2}$.
 
 \begin{stexercise}{5.2}{Values}
-Write $\sin i$, $\cos i$, $\sinh i$, $\cosh i$, $\cos(\frac\pi4-i)$ and $\tan(1+i)$ as $a+ib$.
+Write $\sin i$, $\cos i$, $\sinh i$, $\cosh i$,
+$\cos(\frac\pi4-i)$ and $\tan(1+i)$ as $a+ib$.
 \end{stexercise}
 \solutionhead
-From $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$: $\sin i=i\sinh1$, $\cos i=\cosh1$,
+From $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$:
+$\sin i=i\sinh1$, $\cos i=\cosh1$,
 $\sinh i=i\sin1$, $\cosh i=\cos1$. Next
-$\cos(\frac\pi4-i)=\cos\frac\pi4\cos i+\sin\frac\pi4\sin i=\frac{\sqrt2}2(\cosh1+i\sinh1)$. Finally, by Exercise~5.12,
+$\cos(\frac\pi4-i)=\cos\frac\pi4\cos i+\sin\frac\pi4\sin
+i=\frac{\sqrt2}2(\cosh1+i\sinh1)$. Finally, by Exercise~5.12,
 $\tan(1+i)=\frac{\sin2+i\sinh2}{\cos2+\cosh2}\approx0.2718+1.0839i$.
 
 \begin{stexercise}{5.3}{Derivatives}
@@ -86,90 +98,115 @@ Differentiate $\tan(z^2)$, $\sinh(z+2)\exp(z^3)$, $\sin z\cosh z\exp z$.
 \end{stexercise}
 \solutionhead
 \[
-  \frac{2z}{\cos^2(z^2)},\qquad\bigl(\cosh(z+2)+3z^2\sinh(z+2)\bigr)e^{z^3},\qquad
+  \frac{2z}{\cos^2(z^2)},\qquad\bigl(\cosh(z+2)+3z^2\sinh(z
+    +2)\bigr)e^{z^3},\qquad
   e^z(\cos z\cosh z+\sin z\sinh z+\sin z\cosh z).
 \]
 
 \begin{stexercise}{5.5}{Addition formulas}
-Derive the addition formulas for $\cos$ and $\sin$ from $e^{i\theta}e^{i\varphi}=e^{i(\theta+\varphi)}$, and show
+Derive the addition formulas for $\cos$ and $\sin$ from
+$e^{i\theta}e^{i\varphi}=e^{i(\theta+\varphi)}$, and show
 $1/(\cos\theta+i\sin\theta)=\cos\theta-i\sin\theta$.
 \end{stexercise}
 \solutionhead
 For real $\theta,\varphi$, the left side is
-$(\cos\theta\cos\varphi-\sin\theta\sin\varphi)+i(\sin\theta\cos\varphi+\cos\theta\sin\varphi)$, the right side
-$\cos(\theta+\varphi)+i\sin(\theta+\varphi)$; compare real and imaginary parts. Then
-$\frac1{e^{i\theta}}=e^{-i\theta}=\cos\theta-i\sin\theta$, using that $\cos$ is even and $\sin$ is odd.
+$(\cos\theta\cos\varphi-\sin\theta\sin\varphi)+i(\sin\theta\cos\varphi
+  +\cos\theta\sin\varphi)$, the right side
+$\cos(\theta+\varphi)+i\sin(\theta+\varphi)$;
+compare real and imaginary parts. Then
+$\frac1{e^{i\theta}}=e^{-i\theta}=\cos\theta-i\sin\theta$,
+using that $\cos$ is even and $\sin$ is odd.
 
 \begin{stexercise}{5.6}{Multiple angles}
-From $(e^{i\theta})^3=e^{3i\theta}$ find $\cos3\theta$, $\sin3\theta$; then $\cos4\theta$, $\sin4\theta$, $\cos5\theta$, $\sin5\theta$.
+From $(e^{i\theta})^3=e^{3i\theta}$ find $\cos3\theta$, $\sin3\theta$;
+then $\cos4\theta$, $\sin4\theta$, $\cos5\theta$, $\sin5\theta$.
 \end{stexercise}
 \solutionhead
-With $c=\cos\theta$, $s=\sin\theta$, expand $(c+is)^n$ and take real and imaginary parts:
+With $c=\cos\theta$, $s=\sin\theta$, expand
+$(c+is)^n$ and take real and imaginary parts:
 $\cos3\theta=4c^3-3c$, $\sin3\theta=3s-4s^3$ (Exercise~1.8);
-$\cos4\theta=c^4-6c^2s^2+s^4=8c^4-8c^2+1$, $\sin4\theta=4c^3s-4cs^3=4cs(2c^2-1)$;
+$\cos4\theta=c^4-6c^2s^2+s^4=8c^4-8c^2+1$,
+$\sin4\theta=4c^3s-4cs^3=4cs(2c^2-1)$;
 $\cos5\theta=16c^5-20c^3+5c$, $\sin5\theta=16s^5-20s^3+5s$ (Exercise~1.12).
 
 \begin{stexercise}{5.7}{Drawing paths}
-Draw: (i) $e^{-it}$, $t\in[0,\pi]$; (ii) $1+i+2e^{-it}$, $t\in[0,2\pi]$; (iii) $z_0+re^{-it}$, $t\in[0,2\pi]$;
+Draw: (i) $e^{-it}$, $t\in[0,\pi]$; (ii) $1+i+2e^{-it}$,
+$t\in[0,2\pi]$; (iii) $z_0+re^{-it}$, $t\in[0,2\pi]$;
 (iv) $t+i\cosh t$, $t\in[-1,1]$; (v) $\cosh t+i\sinh t$, $t\in\R$.
 \end{stexercise}
 \solutionhead
-(i) The lower half of the unit circle, from $1$ through $-i$ to $-1$ (clockwise).
+(i) The lower half of the unit circle,
+from $1$ through $-i$ to $-1$ (clockwise).
 (ii) The circle of centre $1+i$ and radius $2$, once clockwise from $3+i$.
 (iii) The circle of centre $z_0$ and radius $r$, once clockwise from $z_0+r$.
 (iv) The arc of the catenary $y=\cosh x$ over $[-1,1]$, from left to right.
 (v) The right branch of the hyperbola $x^2-y^2=1$ ($x\ge1$), traversed upwards.
 
 \begin{stexercise}{5.8}{Osborne's rule}
-Apply Osborne's rule (replace $\cos$ by $\cosh$, $\sin$ by $\sinh$, and change the sign
+Apply Osborne's rule (replace $\cos$ by
+$\cosh$, $\sin$ by $\sinh$, and change the sign
 of every product of two sines) to (i) $\sin^2A+\cos^2A=1$; (ii) the formula for
-$\sin(A-B)$; (iii) the formula for $\cos(A+B)$; verify the results and explain the
+$\sin(A-B)$; (iii) the formula for $\cos(A+B)$;
+verify the results and explain the
 rule.
 \end{stexercise}
 \solutionhead
 The rule gives
 \[
-  \text{(i) }\cosh^2A-\sinh^2A=1,\quad\text{(ii) }\sinh(A-B)=\sinh A\cosh B-\cosh A\sinh B,
+  \text{(i) }\cosh^2A-\sinh^2A=1,\quad\text{(ii)
+  }\sinh(A-B)=\sinh A\cosh B-\cosh A\sinh B,
 \]
 and (iii) $\cosh(A+B)=\cosh A\cosh B+\sinh A\sinh B$. From the definitions:
 \begin{align*}
   \cosh^2A-\sinh^2A&=\tfrac14\bigl((e^A+e^{-A})^2-(e^A-e^{-A})^2\bigr)=1,\\
-  \sinh A\cosh B-\cosh A\sinh B&=\tfrac14\bigl((e^A-e^{-A})(e^B+e^{-B})-(e^A+e^{-A})(e^B-e^{-B})\bigr)\\
+  \sinh A\cosh B-\cosh A\sinh
+  B&=\tfrac14\bigl((e^A-e^{-A})(e^B+e^{-B})-(e^A+e^{-A})(e^B-e^{-B})\bigr)\\
   &=\tfrac14(2e^{A-B}-2e^{B-A})=\sinh(A-B),\\
   \cosh A\cosh B+\sinh A\sinh B&=\tfrac14(2e^{A+B}+2e^{-A-B})=\cosh(A+B).
 \end{align*}
 The explanation: trigonometric
-identities hold for complex arguments (identity theorem); substitute $iA$, $iB$ and
-use $\cos(iz)=\cosh z$, $\sin(iz)=i\sinh z$. Each sine becomes $i\sinh$, so a product of two
-sines becomes $-\sinh\sinh$; in formulas like (ii) every term has one sine, and the
+identities hold for complex arguments
+(identity theorem); substitute $iA$, $iB$ and
+use $\cos(iz)=\cosh z$, $\sin(iz)=i\sinh z$.
+Each sine becomes $i\sinh$, so a product of two
+sines becomes $-\sinh\sinh$; in formulas
+like (ii) every term has one sine, and the
 common factor $i$ cancels.
 
 \begin{stexercise}{5.9}{Moduli}
-Show $\overline{\cos z}=\cos\bar z$, $\overline{\sin z}=\sin\bar z$, and the formulas
+Show $\overline{\cos z}=\cos\bar z$,
+$\overline{\sin z}=\sin\bar z$, and the formulas
 $\abs{\sin z}^2=\frac12(\cosh2y-\cos2x)=\sinh^2y+\sin^2x=\cosh^2y-\cos^2x$ and
 $\abs{\cos z}^2=\frac12(\cosh2y+\cos2x)=\sinh^2y+\cos^2x=\cosh^2y-\sin^2x$.
 \end{stexercise}
 \solutionhead
 The power series of $\cos$ and $\sin$ have real coefficients, and conjugation is
-continuous and respects sums and products, so $\overline{\sum a_nz^n}=\sum a_n\bar z^n$. Next
+continuous and respects sums and products, so
+$\overline{\sum a_nz^n}=\sum a_n\bar z^n$. Next
 $\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$, so
 \begin{align*}
   \abs{\sin z}^2&=\sin^2x\cosh^2y+\cos^2x\sinh^2y\\
   &=\sin^2x(1+\sinh^2y)+(1-\sin^2x)\sinh^2y=\sin^2x+\sinh^2y.
 \end{align*}
-With $\sinh^2y=\cosh^2y-1$ and $\sin^2x=1-\cos^2x$ this is $\cosh^2y-\cos^2x$, and with
-$\sinh^2y=\frac12(\cosh2y-1)$, $\sin^2x=\frac12(1-\cos2x)$ it is $\frac12(\cosh2y-\cos2x)$. Likewise
-$\cos(x+iy)=\cos x\cosh y-i\sin x\sinh y$ gives $\abs{\cos z}^2=\cos^2x+\sinh^2y$ and the other forms.
+With $\sinh^2y=\cosh^2y-1$ and $\sin^2x=1-\cos^2x$
+this is $\cosh^2y-\cos^2x$, and with
+$\sinh^2y=\frac12(\cosh2y-1)$, $\sin^2x=\frac12(1-\cos2x)$
+it is $\frac12(\cosh2y-\cos2x)$. Likewise
+$\cos(x+iy)=\cos x\cosh y-i\sin x\sinh y$ gives
+$\abs{\cos z}^2=\cos^2x+\sinh^2y$ and the other forms.
 
 \begin{stexercise}{5.10}{$\cos$ is unbounded}
-Show that $\abs{\cos z}^2+\abs{\sin z}^2=1$ iff $z$ is real, and that $\cos$ is unbounded on $\C$.
+Show that $\abs{\cos z}^2+\abs{\sin z}^2=1$ iff
+$z$ is real, and that $\cos$ is unbounded on $\C$.
 \end{stexercise}
 \solutionhead
-By Exercise~5.9 the sum is $1+2\sinh^2y$, which equals $1$ iff $y=0$. And $\abs{\cos(iy)}=\cosh y\to\infty$
+By Exercise~5.9 the sum is $1+2\sinh^2y$, which equals
+$1$ iff $y=0$. And $\abs{\cos(iy)}=\cosh y\to\infty$
 as $y\to\infty$ (as it must: a bounded entire function is constant).
 
 \begin{stexercise}{5.11}{Cauchy--Riemann for elementary functions}
-Find the real and imaginary parts of $\exp$, $\sin$, $\cos$, $\sinh$, $\cosh$ and check the
+Find the real and imaginary parts of $\exp$,
+$\sin$, $\cos$, $\sinh$, $\cosh$ and check the
 Cauchy--Riemann equations.
 \end{stexercise}
 \solutionhead
@@ -186,49 +223,65 @@ $\cosh$ & $\cosh x\cos y$ & $\sinh x\sin y$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-For $\exp$: $u_x=e^x\cos y=v_y$, $u_y=-e^x\sin y=-v_x$. For $\sin$: $u_x=\cos x\cosh y=v_y$,
-$u_y=\sin x\sinh y=-v_x$. For $\cos$: $u_x=-\sin x\cosh y=v_y$, $u_y=\cos x\sinh y=-v_x$. For $\sinh$:
-$u_x=\cosh x\cos y=v_y$, $u_y=-\sinh x\sin y=-v_x$. For $\cosh$: $u_x=\sinh x\cos y=v_y$,
+For $\exp$: $u_x=e^x\cos y=v_y$, $u_y=-e^x\sin y=-v_x$.
+For $\sin$: $u_x=\cos x\cosh y=v_y$,
+$u_y=\sin x\sinh y=-v_x$. For $\cos$: $u_x=-\sin x\cosh y=v_y$,
+$u_y=\cos x\sinh y=-v_x$. For $\sinh$:
+$u_x=\cosh x\cos y=v_y$, $u_y=-\sinh x\sin y=-v_x$.
+For $\cosh$: $u_x=\sinh x\cos y=v_y$,
 $u_y=-\cosh x\sin y=-v_x$.
 
 \begin{stexercise}{5.12}{Quotients}
 Find the real and imaginary parts, and the largest domains, of $\tan$, $\tanh$,
-$\operatorname{cosec}$, $\operatorname{cosech}$, $\cot$, $\coth$, and check the Cauchy--Riemann equations.
+$\operatorname{cosec}$, $\operatorname{cosech}$, $\cot$,
+$\coth$, and check the Cauchy--Riemann equations.
 \end{stexercise}
 \solutionhead
 Multiply numerator and denominator by the conjugate of the denominator and
-use $\sin z\cos\bar z=\frac12\bigl(\sin(z+\bar z)+\sin(z-\bar z)\bigr)=\frac12(\sin2x+i\sinh2y)$,
+use $\sin z\cos\bar z=\frac12\bigl(\sin(z+\bar
+z)+\sin(z-\bar z)\bigr)=\frac12(\sin2x+i\sinh2y)$,
 $\cos z\sin\bar z=\frac12(\sin2x-i\sinh2y)$ and Exercise~5.9:
 \begin{align*}
   \tan z&=\frac{\sin2x+i\sinh2y}{\cos2x+\cosh2y}&&(z\notin\tfrac\pi2+\pi\Z),\\
-  \tanh z&=\frac{\sinh2x+i\sin2y}{\cosh2x+\cos2y}&&(z\notin i(\tfrac\pi2+\pi\Z)),\\
-  \operatorname{cosec}z&=\frac{\sin x\cosh y-i\cos x\sinh y}{\sin^2x+\sinh^2y}&&(z\notin\pi\Z),\\
-  \operatorname{cosech}z&=\frac{\sinh x\cos y-i\cosh x\sin y}{\sinh^2x+\sin^2y}&&(z\notin i\pi\Z),\\
+  \tanh z&=\frac{\sinh2x+i\sin2y}{\cosh2x+\cos2y}&&(z\notin
+  i(\tfrac\pi2+\pi\Z)),\\
+  \operatorname{cosec}z&=\frac{\sin x\cosh y-i\cos
+  x\sinh y}{\sin^2x+\sinh^2y}&&(z\notin\pi\Z),\\
+  \operatorname{cosech}z&=\frac{\sinh x\cos y-i\cosh
+  x\sin y}{\sinh^2x+\sin^2y}&&(z\notin i\pi\Z),\\
   \cot z&=\frac{\sin2x-i\sinh2y}{\cosh2y-\cos2x}&&(z\notin\pi\Z),\\
   \coth z&=\frac{\sinh2x-i\sin2y}{\cosh2x-\cos2y}&&(z\notin i\pi\Z).
 \end{align*}
-The hyperbolic ones follow from $\tanh z=-i\tan(iz)$, $\operatorname{cosech}z=i\operatorname{cosec}(iz)$,
+The hyperbolic ones follow from $\tanh z=-i\tan(iz)$,
+$\operatorname{cosech}z=i\operatorname{cosec}(iz)$,
 $\coth z=i\cot(iz)$ with $iz=-y+ix$. The excluded points are the zeros of the
 denominators: for instance $\cos2x+\cosh2y=0$ forces $\cosh2y=1$, $\cos2x=-1$.
 
-Cauchy--Riemann for $\tan$, with $D=\cos2x+\cosh2y$: $u_x=\frac{2\cos2x\,D+2\sin^22x}{D^2}=\frac{2(1+\cos2x\cosh2y)}{D^2}$
-and $v_y=\frac{2\cosh2y\,D-2\sinh^22y}{D^2}=\frac{2(\cos2x\cosh2y+1)}{D^2}$, equal;
-$u_y=\frac{-2\sin2x\sinh2y}{D^2}$ and $v_x=\frac{2\sin2x\sinh2y}{D^2}$, so $u_y=-v_x$. We do only $\tan$ in full; the others follow,
+Cauchy--Riemann for $\tan$, with $D=\cos2x+\cosh2y$:
+$u_x=\frac{2\cos2x\,D+2\sin^22x}{D^2}=\frac{2(1+\cos2x\cosh2y)}{D^2}$
+and $v_y=\frac{2\cosh2y\,D-2\sinh^22y}{D^2}=\frac{2(\cos2x\cosh2y+1)}{D^2}$,
+equal;
+$u_y=\frac{-2\sin2x\sinh2y}{D^2}$ and $v_x=\frac{2\sin2x\sinh2y}{D^2}$,
+so $u_y=-v_x$. We do only $\tan$ in full; the others follow,
 since each is obtained from holomorphic functions by quotients and the
 substitutions above, and holomorphic functions satisfy the equations
-(Theorem~\bookref{differentiability:thm:cr-necessary} of the book); a direct check, as
+(Theorem~\bookref{differentiability:thm:cr-necessary}
+of the book); a direct check, as
 for $\tan$, reduces in each case to $\cosh^2-\sinh^2=1$ and $\cos^2+\sin^2=1$.
 
 \begin{stexercise}{5.13}{When is $\tanh$ real?}
 Show that $\tanh(x+iy)$ is real iff $y\in\frac\pi2\Z$.
 \end{stexercise}
 \solutionhead
-By Exercise~5.12, $\Im\tanh(x+iy)=\frac{\sin2y}{\cosh2x+\cos2y}$, which vanishes iff $\sin2y=0$, that is
-$y\in\frac\pi2\Z$ (at points where $\tanh$ is defined; for $y\in\frac\pi2+\pi\Z$ this requires $x\ne0$, and
+By Exercise~5.12, $\Im\tanh(x+iy)=\frac{\sin2y}{\cosh2x+\cos2y}$,
+which vanishes iff $\sin2y=0$, that is
+$y\in\frac\pi2\Z$ (at points where $\tanh$ is defined;
+for $y\in\frac\pi2+\pi\Z$ this requires $x\ne0$, and
 then $\tanh(x+iy)=\coth x$).
 
 \begin{stexercise}{5.14}{Real and imaginary values}
-For $\exp$, $\cos$, $\sin$, $\tan$, $\cosh$, $\sinh$, $\tanh$, find where the values are real and
+For $\exp$, $\cos$, $\sin$, $\tan$, $\cosh$,
+$\sinh$, $\tanh$, find where the values are real and
 where they are purely imaginary.
 \end{stexercise}
 \solutionhead
@@ -251,64 +304,100 @@ $\tanh$ & $y=\frac{k\pi}2$ & $x=0$ \\
 \end{center}
 
 \begin{stexercise}{5.15}{Trigonometric sums}
-Use $1+z+\dots+z^n=\frac{1-z^{n+1}}{1-z}$ to sum: (i) $\sum_{k=0}^n\cos kx$; (ii) $\sum_{k=1}^n\sin kx$;
-(iii) $\sum_{k=1}^n\cos(2k-1)x$; (iv) $\sum_{k=1}^n\sin(2k-1)x$; (v) $\sum_{k=1}^n(-1)^{k+1}\sin kx$;
-(vi) $\sum_{k=0}^n\cos(\theta+k\varphi)$; (vii) $\sum_{k=0}^n\sin(\theta+k\varphi)$.
+Use $1+z+\dots+z^n=\frac{1-z^{n+1}}{1-z}$ to sum: (i)
+$\sum_{k=0}^n\cos kx$; (ii) $\sum_{k=1}^n\sin kx$;
+(iii) $\sum_{k=1}^n\cos(2k-1)x$; (iv)
+$\sum_{k=1}^n\sin(2k-1)x$; (v) $\sum_{k=1}^n(-1)^{k+1}\sin kx$;
+(vi) $\sum_{k=0}^n\cos(\theta+k\varphi)$;
+(vii) $\sum_{k=0}^n\sin(\theta+k\varphi)$.
 \end{stexercise}
 \solutionhead
-For real $t\notin2\pi\Z$, $1-e^{it}=-2ie^{it/2}\sin\frac t2$. Hence, for $x\notin2\pi\Z$,
+For real $t\notin2\pi\Z$, $1-e^{it}=-2ie^{it/2}\sin\frac t2$.
+Hence, for $x\notin2\pi\Z$,
 \[
-  \sum_{k=0}^ne^{ikx}=\frac{1-e^{i(n+1)x}}{1-e^{ix}}=e^{inx/2}\frac{\sin\frac{(n+1)x}2}{\sin\frac x2}.
+  \sum_{k=0}^ne^{ikx}=\frac{1-e^{i(n+1)x}}{1-e^{ix}}=e^{inx/2}\frac{\sin\frac{(n
+    +1)x}2}{\sin\frac x2}.
 \]
-Real and imaginary parts give (i) $\frac{\cos\frac{nx}2\sin\frac{(n+1)x}2}{\sin\frac x2}$ and (ii) $\frac{\sin\frac{nx}2\sin\frac{(n+1)x}2}{\sin\frac x2}$. Next,
-for $x\notin\pi\Z$, $\sum_{k=1}^ne^{i(2k-1)x}=e^{ix}\frac{1-e^{2inx}}{1-e^{2ix}}=e^{inx}\frac{\sin nx}{\sin x}$, so (iii)
-$\frac{\sin nx\cos nx}{\sin x}=\frac{\sin2nx}{2\sin x}$ and (iv) $\frac{\sin^2nx}{\sin x}$. For (v),
+Real and imaginary parts give (i)
+$\frac{\cos\frac{nx}2\sin\frac{(n+1)x}2}{\sin\frac x2}$ and (ii)
+$\frac{\sin\frac{nx}2\sin\frac{(n+1)x}2}{\sin\frac x2}$. Next,
+for $x\notin\pi\Z$, $\sum_{k=1}^ne^{i(2k-1)x}=e^{ix}\frac{1-e^{2inx}}{1-e^{2ix}}
+  =e^{inx}\frac{\sin nx}{\sin x}$, so (iii)
+$\frac{\sin nx\cos nx}{\sin x}=\frac{\sin2nx}{2\sin x}$
+and (iv) $\frac{\sin^2nx}{\sin x}$. For (v),
 $(-1)^{k+1}\sin kx=-\sin k(x+\pi)$, so by (ii) the sum is
-$-\frac{\sin\frac{n(x+\pi)}2\sin\frac{(n+1)(x+\pi)}2}{\cos\frac x2}$ for $x\notin\pi+2\pi\Z$. Finally
-$\sum_{k=0}^ne^{i(\theta+k\varphi)}=e^{i(\theta+n\varphi/2)}\frac{\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$, so (vi)
-$\frac{\cos(\theta+\frac{n\varphi}2)\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$ and (vii) $\frac{\sin(\theta+\frac{n\varphi}2)\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$ for $\varphi\notin2\pi\Z$. (At
-the excluded values each sum is computed directly: for $x\in2\pi\Z$, (i) is $n+1$.)
+$-\frac{\sin\frac{n(x+\pi)}2\sin\frac{(n+1)(x+\pi)}2}{\cos\frac x2}$
+for $x\notin\pi+2\pi\Z$. Finally
+$\sum_{k=0}^ne^{i(\theta+k\varphi)}=e^{i(\theta+n\varphi/2)}\frac{\sin\frac{(n
+  +1)\varphi}2}{\sin\frac\varphi2}$, so (vi)
+$\frac{\cos(\theta+\frac{n\varphi}2)\sin\frac{(n
+  +1)\varphi}2}{\sin\frac\varphi2}$ and (vii) $\frac{\sin(\theta+\frac{n\varphi}2)\sin\frac{(n+1)\varphi}2}{\sin\frac\varphi2}$ for $\varphi\notin2\pi\Z$. (At
+the excluded values each sum is computed
+directly: for $x\in2\pi\Z$, (i) is $n+1$.)
 
 \begin{stexercise}{5.16}{Forced oscillations}
-If $z''+\lambda z=k_0e^{i\omega t}$ ($\lambda,k_0,\omega$ real), show $x=\Re z$ solves $x''+\lambda x=k_0\cos\omega t$; find a
-solution $ke^{i\omega t}$; for complex $k_0=k_1e^{i\varepsilon}$, solve $x''+\lambda x=k_1\cos(\omega t+\varepsilon)$.
+If $z''+\lambda z=k_0e^{i\omega t}$ ($\lambda,k_0,\omega$ real),
+show $x=\Re z$ solves $x''+\lambda x=k_0\cos\omega t$; find a
+solution $ke^{i\omega t}$; for complex $k_0=k_1e^{i\varepsilon}$,
+solve $x''+\lambda x=k_1\cos(\omega t+\varepsilon)$.
 \end{stexercise}
 \solutionhead
-Taking real parts commutes with differentiation in $t$, so $x''+\lambda x=\Re(k_0e^{i\omega t})=k_0\cos\omega t$.
-For $z=ke^{i\omega t}$, $z''+\lambda z=(\lambda-\omega^2)ke^{i\omega t}$, so $k=\frac{k_0}{\lambda-\omega^2}$ if $\lambda\ne\omega^2$, and
-$x(t)=\frac{k_0\cos\omega t}{\lambda-\omega^2}$. If $k_0=k_1e^{i\varepsilon}$ with $k_1,\varepsilon$ real, the same $z$ works and
-$\Re(k_0e^{i\omega t})=k_1\cos(\omega t+\varepsilon)$, so $x(t)=\Re z(t)=\frac{k_1}{\lambda-\omega^2}\cos(\omega t+\varepsilon)$ solves
-$x''+\lambda x=k_1\cos(\omega t+\varepsilon)$. (When $\lambda=\omega^2$ there is resonance; see the book's
+Taking real parts commutes with differentiation in $t$,
+so $x''+\lambda x=\Re(k_0e^{i\omega t})=k_0\cos\omega t$.
+For $z=ke^{i\omega t}$, $z''+\lambda z=(\lambda-\omega^2)ke^{i\omega t}$,
+so $k=\frac{k_0}{\lambda-\omega^2}$ if $\lambda\ne\omega^2$, and
+$x(t)=\frac{k_0\cos\omega t}{\lambda-\omega^2}$. If $k_0=k_1e^{i\varepsilon}$
+with $k_1,\varepsilon$ real, the same $z$ works and
+$\Re(k_0e^{i\omega t})=k_1\cos(\omega t+\varepsilon)$, so
+$x(t)=\Re z(t)=\frac{k_1}{\lambda-\omega^2}\cos(\omega t+\varepsilon)$ solves
+$x''+\lambda x=k_1\cos(\omega t+\varepsilon)$. (When
+$\lambda=\omega^2$ there is resonance; see the book's
 Exercise~\bookref{transforms:exr:oscillator}.)
 
 \begin{stexercise}{5.17}{Gregory's series}
-Find $A_n$ with $\frac1{1+x^2}=\sum_{k=0}^n(-1)^kx^{2k}+A_n(x)$, show $(\tan^{-1})'(x)=\frac1{1+x^2}$, and deduce
-$\tan^{-1}t=\sum_{k\ge0}\frac{(-1)^kt^{2k+1}}{2k+1}$ for $\abs t\le1$, and $\frac\pi4=1-\frac13+\frac15-\cdots$.
+Find $A_n$ with $\frac1{1+x^2}=\sum_{k=0}^n(-1)^kx^{2k}+A_n(x)$,
+show $(\tan^{-1})'(x)=\frac1{1+x^2}$, and deduce
+$\tan^{-1}t=\sum_{k\ge0}\frac{(-1)^kt^{2k+1}}{2k+1}$ for
+$\abs t\le1$, and $\frac\pi4=1-\frac13+\frac15-\cdots$.
 \end{stexercise}
 \solutionhead
-With $z=-x^2$ in the geometric sum, $\frac1{1-z}=\sum_{k=0}^nz^k+\frac{z^{n+1}}{1-z}$, so
-$A_n(x)=\frac{(-1)^{n+1}x^{2n+2}}{1+x^2}$. Since $\tan'=1+\tan^2>0$ on $(-\frac\pi2,\frac\pi2)$, the
-inverse function rule gives $(\tan^{-1})'(x)=\frac1{1+x^2}$ (the derivative of $\tan$ at
+With $z=-x^2$ in the geometric sum,
+$\frac1{1-z}=\sum_{k=0}^nz^k+\frac{z^{n+1}}{1-z}$, so
+$A_n(x)=\frac{(-1)^{n+1}x^{2n+2}}{1+x^2}$. Since
+$\tan'=1+\tan^2>0$ on $(-\frac\pi2,\frac\pi2)$, the
+inverse function rule gives $(\tan^{-1})'(x)=\frac1{1+x^2}$
+(the derivative of $\tan$ at
 $\tan^{-1}x$ is $1+x^2$). Integrating from $0$ to $t$,
 \[
   \tan^{-1}t=\sum_{k=0}^n\frac{(-1)^kt^{2k+1}}{2k+1}+\int_0^tA_n(x)\dd x,\qquad
-  \Bigl\lvert\int_0^tA_n\Bigr\rvert\le\int_0^{\abs t}x^{2n+2}\dd x=\frac{\abs t^{2n+3}}{2n+3},
+  \Bigl\lvert\int_0^tA_n\Bigr\rvert\le\int_0^{\abs
+  t}x^{2n+2}\dd x=\frac{\abs t^{2n+3}}{2n+3},
 \]
-which tends to $0$ for $\abs t\le1$. At $t=1$, $\tan^{-1}1=\frac\pi4$ gives Gregory's series.
+which tends to $0$ for $\abs t\le1$. At $t=1$,
+$\tan^{-1}1=\frac\pi4$ gives Gregory's series.
 
 \begin{stexercise}{5.18}{Machin's formula}
-Verify $\frac\pi4=\tan^{-1}\frac12+\tan^{-1}\frac13$ and $\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$, and compute $\pi$ to five
+Verify $\frac\pi4=\tan^{-1}\frac12+\tan^{-1}\frac13$ and
+$\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$, and compute $\pi$ to five
 decimal places.
 \end{stexercise}
 \solutionhead
-$\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$. With $\tan\alpha=\frac12$, $\tan\beta=\frac13$: $\frac{5/6}{5/6}=1$, and $\alpha+\beta\in(0,\frac\pi2)$,
-so $\alpha+\beta=\frac\pi4$. With $\tan\alpha=\frac15$: $\tan2\alpha=\frac{2/5}{24/25}=\frac5{12}$, $\tan4\alpha=\frac{5/6}{119/144}=\frac{120}{119}$, and
-$\tan(4\alpha-\frac\pi4)=\frac{120/119-1}{1+120/119}=\frac1{239}$; since $4\alpha-\frac\pi4\in(-\frac\pi2,\frac\pi2)$ (as $0<\alpha<\frac15$), we get
+$\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$.
+With $\tan\alpha=\frac12$, $\tan\beta=\frac13$:
+$\frac{5/6}{5/6}=1$, and $\alpha+\beta\in(0,\frac\pi2)$,
+so $\alpha+\beta=\frac\pi4$. With $\tan\alpha=\frac15$: $\tan2\alpha
+  =\frac{2/5}{24/25}=\frac5{12}$, $\tan4\alpha=\frac{5/6}{119/144}=\frac{120}{119}$, and
+$\tan(4\alpha-\frac\pi4)=\frac{120/119-1}{1+120/119}=\frac1{239}$; since
+$4\alpha-\frac\pi4\in(-\frac\pi2,\frac\pi2)$ (as $0<\alpha<\frac15$), we get
 $4\alpha-\frac\pi4=\tan^{-1}\frac1{239}$.
 
-Five terms of the series of Exercise~5.17 give $\tan^{-1}\frac15\approx0.197395562$ (the
-error is below the next term, $\frac1{11\cdot5^{11}}<2\cdot10^{-9}$), and one term gives
-$\tan^{-1}\frac1{239}\approx0.004184100$ (error below $\frac1{3\cdot239^3}<3\cdot10^{-8}$). So
-$\pi\approx4(4\cdot0.197395562-0.004184100)=3.1415926$, with error below $2\cdot10^{-7}$: $\pi=3.14159$ to
+Five terms of the series of Exercise~5.17 give
+$\tan^{-1}\frac15\approx0.197395562$ (the
+error is below the next term,
+$\frac1{11\cdot5^{11}}<2\cdot10^{-9}$), and one term gives
+$\tan^{-1}\frac1{239}\approx0.004184100$ (error
+below $\frac1{3\cdot239^3}<3\cdot10^{-8}$). So
+$\pi\approx4(4\cdot0.197395562-0.004184100)=3.1415926$,
+with error below $2\cdot10^{-7}$: $\pi=3.14159$ to
 five decimals. (The series alternate with decreasing terms, so the error is
 bounded by the first omitted term.)

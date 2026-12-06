@@ -11,7 +11,8 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-8.1 & Cauchy's theorem for a triangle & Theorem~\bookref{cauchy-theorem:thm:goursat} \\
+8.1 & Cauchy's theorem for a triangle &
+Theorem~\bookref{cauchy-theorem:thm:goursat} \\
 8.2--8.3 & antiderivatives in star domains; the logarithm &
   Definition~\bookref{cauchy-theorem:def:star},
   Theorem~\bookref{cauchy-theorem:thm:star},
@@ -43,17 +44,21 @@ homotopy version first (\bookch{ch:cauchy-theorem}) and the homology version
 with Dixon's proof (Theorem~\bookref{cauchy-formula:thm:homology}), after the
 Cauchy formula.
 
-\paragraph{Simple connectivity by winding numbers.} Their Definition~8.11 calls a
+\paragraph{Simple connectivity by winding
+numbers.} Their Definition~8.11 calls a
 domain simply connected if no closed contour in it winds round a point
 outside it. The book defines it by homotopy
 (Definition~\bookref{cauchy-theorem:def:simply-connected}) and proves that this
 implies the winding-number property
-(Theorem~\bookref{cauchy-theorem:thm:simply-connected}); the converse follows from
+(Theorem~\bookref{cauchy-theorem:thm:simply-connected});
+the converse follows from
 the Riemann mapping theorem (the remark after
 Theorem~\bookref{conformal:thm:riemann}).
 
-\paragraph{Inside and outside.} For a closed contour $\gamma$, their inside $I(\gamma)$ is the
-set of points with $w(\gamma,z)\ne0$ and the outside $O(\gamma)$ the set with $w(\gamma,z)=0$ (off
+\paragraph{Inside and outside.} For a closed
+contour $\gamma$, their inside $I(\gamma)$ is the
+set of points with $w(\gamma,z)\ne0$ and the outside
+$O(\gamma)$ the set with $w(\gamma,z)=0$ (off
 the image). These need not be connected.
 
 % =====================================================================
@@ -62,8 +67,10 @@ the image). These need not be connected.
 
 \begin{pitfall}[Exercise~8.3]
 With $\gamma(t)=2e^{-it}$ (clockwise), their Theorem~8.9 gives
-$\int_\gamma f+\int_{\gamma_1}f+\int_{\gamma_2}f=0$; the printed relation $\int_\gamma f=\int_{\gamma_1}f+\int_{\gamma_2}f$ is the one
-for the anticlockwise circle. For $f=1/(z^2-1)$ all three integrals vanish, so both
+$\int_\gamma f+\int_{\gamma_1}f+\int_{\gamma_2}f=0$; the printed
+relation $\int_\gamma f=\int_{\gamma_1}f+\int_{\gamma_2}f$ is the one
+for the anticlockwise circle. For $f=1/(z^2-1)$
+all three integrals vanish, so both
 hold; see the solution.
 \end{pitfall}
 
@@ -72,202 +79,307 @@ hold; see the solution.
 % =====================================================================
 
 \begin{stexercise}{8.1}{Star domains?}
-Which are star domains: (i) $\C$ minus $\{x\in\R:\abs x\ge1\}$; (ii) $\abs z>1$; (iii) $\C$ minus the
-upper half of the unit circle; (iv) $\{\abs z>1,\ \text{and}\ \Im z>0\text{ or }\Re z>0\}$?
+Which are star domains: (i) $\C$ minus
+$\{x\in\R:\abs x\ge1\}$; (ii) $\abs z>1$; (iii) $\C$ minus the
+upper half of the unit circle; (iv)
+$\{\abs z>1,\ \text{and}\ \Im z>0\text{ or }\Re z>0\}$?
 \end{stexercise}
 \solutionhead
-(i) Yes, with centre $0$: if $tz$ ($0<t\le1$) were real with $\abs{tz}\ge1$, then $z$ would be real
+(i) Yes, with centre $0$: if $tz$ ($0<t\le1$) were
+real with $\abs{tz}\ge1$, then $z$ would be real
 with $\abs z\ge\frac1t\ge1$.
 
-(ii) No: for any $z^*\in D$, the point $-z^*$ is in $D$, but $[z^*,-z^*]$ contains $0\notin D$.
+(ii) No: for any $z^*\in D$, the point $-z^*$ is
+in $D$, but $[z^*,-z^*]$ contains $0\notin D$.
 
-(iii) No: let $z^*\in D$ and $p$ a point of the arc. The ray from $z^*$ through $p$ meets the
-circle in at most two points, so $q=p+\eps(p-z^*)$ is not on the arc for small $\eps>0$:
+(iii) No: let $z^*\in D$ and $p$ a point of the
+arc. The ray from $z^*$ through $p$ meets the
+circle in at most two points, so $q=p+\eps(p-z^*)$
+is not on the arc for small $\eps>0$:
 $q\in D$, but $[z^*,q]$ contains $p\notin D$.
 
-(iv) No. Suppose $z^*$ is a star centre. For small $\eta>0$, $c=-(1+\eta)+i\eta\in D$, and the points
+(iv) No. Suppose $z^*$ is a star centre. For small
+$\eta>0$, $c=-(1+\eta)+i\eta\in D$, and the points
 $c+s(z^*-c)$ of $[c,z^*]$ satisfy
-$\abs{c+s(z^*-c)}^2=\abs c^2+2s\Re\bigl((z^*-c)\bar c\bigr)+s^2\abs{z^*-c}^2$. As $\eta\to0$, $\abs c^2\to1$ and
-$\Re((z^*-c)\bar c)\to-(\Re z^*+1)$. If $\Re z^*>-1$, then for $\eta$ small and a suitable fixed small
-$s>0$ this is $<1$: a point of the segment lies in the unit disc, outside $D$. So
-$\Re z^*\le-1$. Using $d=\eta-(1+\eta)i\in D$ in the same way gives $\Im z^*\le-1$. But then $z^*$ is in the
+$\abs{c+s(z^*-c)}^2=\abs c^2+2s\Re\bigl((z^*-c)\bar c\bigr)+s^2\abs{z^*-c}^2$.
+As $\eta\to0$, $\abs c^2\to1$ and
+$\Re((z^*-c)\bar c)\to-(\Re z^*+1)$. If $\Re z^*>-1$,
+then for $\eta$ small and a suitable fixed small
+$s>0$ this is $<1$: a point of the segment
+lies in the unit disc, outside $D$. So
+$\Re z^*\le-1$. Using $d=\eta-(1+\eta)i\in D$ in the
+same way gives $\Im z^*\le-1$. But then $z^*$ is in the
 closed third quadrant, not in $D$.
 
 \begin{stexercise}{8.2}{Local antiderivatives}
-On $\C\setminus\{0\}$, give an antiderivative near $z_0\ne0$ of $\frac1z$, $\frac1{z^2}$, $\frac{z+1}{z^2}$, $\frac{\cos z}z$, $\frac{\sin z}z$.
+On $\C\setminus\{0\}$, give an antiderivative near $z_0\ne0$ of $\frac1z$,
+$\frac1{z^2}$, $\frac{z+1}{z^2}$, $\frac{\cos z}z$, $\frac{\sin z}z$.
 \end{stexercise}
 \solutionhead
-On the disc $N=\ball{z_0}{\abs{z_0}}$, which does not contain $0$, let $\ell$ be a branch of the
-logarithm (for instance $\log_\alpha$ with the cut along the ray opposite to $z_0$). Then:
-(i) $\ell(z)$; (ii) $-\frac1z$; (iii) $\ell(z)-\frac1z$; (iv) since $\frac{\cos z}z=\frac1z+\sum_{n\ge1}\frac{(-1)^nz^{2n-1}}{(2n)!}$,
-$\ell(z)+\sum_{n\ge1}\frac{(-1)^nz^{2n}}{2n(2n)!}$; (v) $\frac{\sin z}z=\sum_{n\ge0}\frac{(-1)^nz^{2n}}{(2n+1)!}$ has the global antiderivative
+On the disc $N=\ball{z_0}{\abs{z_0}}$, which does
+not contain $0$, let $\ell$ be a branch of the
+logarithm (for instance $\log_\alpha$ with the
+cut along the ray opposite to $z_0$). Then:
+(i) $\ell(z)$; (ii) $-\frac1z$; (iii) $\ell(z)-\frac1z$; (iv) since
+$\frac{\cos z}z=\frac1z+\sum_{n\ge1}\frac{(-1)^nz^{2n-1}}{(2n)!}$,
+$\ell(z)+\sum_{n\ge1}\frac{(-1)^nz^{2n}}{2n(2n)!}$; (v) $\frac{\sin
+z}z=\sum_{n\ge0}\frac{(-1)^nz^{2n}}{(2n+1)!}$ has the global antiderivative
 $\sum_{n\ge0}\frac{(-1)^nz^{2n+1}}{(2n+1)(2n+1)!}$ (an entire function).
 
 \begin{stexercise}{8.3}{Splitting a contour}
-For $\gamma_1(t)=-1+\frac12e^{it}$, $\gamma_2(t)=1+\frac12e^{it}$, $\gamma(t)=2e^{-it}$ ($t\in[0,2\pi]$) and $f=\frac1{z^2-1}$, relate
+For $\gamma_1(t)=-1+\frac12e^{it}$, $\gamma_2(t)=1+\frac12e^{it}$,
+$\gamma(t)=2e^{-it}$ ($t\in[0,2\pi]$) and $f=\frac1{z^2-1}$, relate
 the integrals by their Theorem~8.9 and interpret with winding numbers.
 \end{stexercise}
 \solutionhead
-$D=\C\setminus\{\pm1\}$. The winding numbers are $w(\gamma,\pm1)=-1$ ($\gamma$ is clockwise),
-$w(\gamma_1,-1)=w(\gamma_2,1)=1$, $w(\gamma_1,1)=w(\gamma_2,-1)=0$. So $w(\gamma,z)+w(\gamma_1,z)+w(\gamma_2,z)=0$ at both points
-outside $D$, and Theorem~8.9 gives $\int_\gamma f+\int_{\gamma_1}f+\int_{\gamma_2}f=0$; equivalently, for the
-anticlockwise circle $-\gamma$, $\int_{-\gamma}f=\int_{\gamma_1}f+\int_{\gamma_2}f$: a large circle round both points is
+$D=\C\setminus\{\pm1\}$. The winding numbers are
+$w(\gamma,\pm1)=-1$ ($\gamma$ is clockwise),
+$w(\gamma_1,-1)=w(\gamma_2,1)=1$, $w(\gamma_1,1)=w(\gamma_2,-1)=0$.
+So $w(\gamma,z)+w(\gamma_1,z)+w(\gamma_2,z)=0$ at both points
+outside $D$, and Theorem~8.9 gives
+$\int_\gamma f+\int_{\gamma_1}f+\int_{\gamma_2}f=0$; equivalently, for the
+anticlockwise circle $-\gamma$, $\int_{-\gamma}f=\int_{\gamma_1}f
+  +\int_{\gamma_2}f$: a large circle round both points is
 equivalent to two small circles, one round each. Here
-$f=\frac12\bigl(\frac1{z-1}-\frac1{z+1}\bigr)$ gives $\int_{\gamma_1}f=-\pi i$, $\int_{\gamma_2}f=\pi i$ and $\int_\gamma f=0$, so the printed
+$f=\frac12\bigl(\frac1{z-1}-\frac1{z+1}\bigr)$ gives $\int_{\gamma_1}f=-\pi i$,
+$\int_{\gamma_2}f=\pi i$ and $\int_\gamma f=0$, so the printed
 identity also holds.
 
 \begin{stexercise}{8.4}{Removing two slits}
 Show that $D=\C\setminus\{\pm1\}$ is not simply connected, that
-$D_0=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$ is, whether $D_0$ is a star domain, and whether $\frac1{z^2-1}$ has an
+$D_0=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$ is,
+whether $D_0$ is a star domain, and whether $\frac1{z^2-1}$ has an
 antiderivative on $D_0$.
 \end{stexercise}
 \solutionhead
-The circle $\abs{z-1}=\frac12$ lies in $D$ and winds once round $1\notin D$. $D_0$ is a star domain
+The circle $\abs{z-1}=\frac12$ lies in $D$ and winds
+once round $1\notin D$. $D_0$ is a star domain
 with centre $0$ (Exercise~8.1(i)), hence simply connected (their Corollary~8.4).
-So $f=\frac1{z^2-1}$ has an antiderivative on $D_0$ (their Theorem~8.3). Explicitly,
-$\frac{1-z}{1+z}$ is real and $\le0$ exactly when $z\in(-\infty,-1)\cup[1,\infty)$ (solve $\frac{1-z}{1+z}=-t$, $t\ge0$:
-$z=\frac{1+t}{1-t}$), so $F(z)=\frac12\Log\frac{1-z}{1+z}$ is holomorphic on $D_0$, with
-$F'=\frac12\bigl(\frac{-1}{1-z}-\frac1{1+z}\bigr)=\frac{-1}{1-z^2}=\frac1{z^2-1}$.
+So $f=\frac1{z^2-1}$ has an antiderivative
+on $D_0$ (their Theorem~8.3). Explicitly,
+$\frac{1-z}{1+z}$ is real and $\le0$ exactly when
+$z\in(-\infty,-1)\cup[1,\infty)$ (solve $\frac{1-z}{1+z}=-t$, $t\ge0$:
+$z=\frac{1+t}{1-t}$), so $F(z)=\frac12\Log\frac{1-z}{1+z}$
+is holomorphic on $D_0$, with
+$F'=\frac12\bigl(\frac{-1}{1-z}-\frac1{1+z}\bigr)=\frac{-1}{1-z^2}=\frac1{z^2
+  -1}$.
 
 \begin{stexercise}{8.5}{Polygons}
-Show that every quadrilateral without crossing edges is a star domain. What about
+Show that every quadrilateral without
+crossing edges is a star domain. What about
 pentagons and hexagons?
 \end{stexercise}
 \solutionhead
 (We mean the open region bounded by the polygon.) A simple quadrilateral has a
-diagonal lying inside it: both if it is convex, and the one from the reflex vertex
-otherwise. This diagonal cuts it into two triangles $T_1,T_2$. Let $p$ be an interior
-point of the diagonal. For $z$ in the open triangle $T_1$, the points $p+s(z-p)$, $0<s\le1$,
-are interior to $T_1$ ($p$ lies on a side of $T_1$ but is not a vertex); so $[p,z]$ lies in
-the quadrilateral, and likewise for $T_2$ and for points of the open diagonal. So $p$
+diagonal lying inside it: both if it is
+convex, and the one from the reflex vertex
+otherwise. This diagonal cuts it into two
+triangles $T_1,T_2$. Let $p$ be an interior
+point of the diagonal. For $z$ in the open
+triangle $T_1$, the points $p+s(z-p)$, $0<s\le1$,
+are interior to $T_1$ ($p$ lies on a side of
+$T_1$ but is not a vertex); so $[p,z]$ lies in
+the quadrilateral, and likewise for $T_2$
+and for points of the open diagonal. So $p$
 is a star centre.
 
 Pentagons are also always star domains. Triangulate the pentagon by two
-diagonals inside it. Two non-crossing diagonals of a pentagon share a vertex $v$,
-so the three triangles form a fan at $v$, and each edge not incident to $v$ is the
+diagonals inside it. Two non-crossing
+diagonals of a pentagon share a vertex $v$,
+so the three triangles form a fan at $v$,
+and each edge not incident to $v$ is the
 side opposite $v$ in a fan triangle: $v$ lies strictly on the inner side of its
-line. The inner half-planes of the two edges at $v$ meet in an open wedge with apex
-$v$ (of angle $\alpha$ or $2\pi-\alpha$, $\alpha$ the interior angle), contained in the interior angle
+line. The inner half-planes of the two edges
+at $v$ meet in an open wedge with apex
+$v$ (of angle $\alpha$ or $2\pi-\alpha$, $\alpha$
+the interior angle), contained in the interior angle
 at $v$. So a point $p$ of this wedge close to $v$ lies in the open pentagon and
-strictly on the inner side of all five edge lines. It is a star centre: if $[p,z]$
-($z$ in the region) left the region, it would have to re-enter it across some edge
-$e$, from the outer to the inner side of the line of $e$. Having started strictly on
+strictly on the inner side of all five edge
+lines. It is a star centre: if $[p,z]$
+($z$ in the region) left the region, it
+would have to re-enter it across some edge
+$e$, from the outer to the inner side of
+the line of $e$. Having started strictly on
 the inner side, it would cross that line twice, which a segment cannot do.
 Hexagons need not be. Take the vertices, in anticlockwise order,
-$(0,0)$, $(2,3)$, $(6,0)$, $(6,5)$, $(4,2)$, $(0,5)$: a rectangle with a notch pushed up
+$(0,0)$, $(2,3)$, $(6,0)$, $(6,5)$, $(4,2)$,
+$(0,5)$: a rectangle with a notch pushed up
 from the bottom edge and another pushed down from the top edge. A star
 centre $p$ must lie on the inner side of every edge line: otherwise $p$ and the
 interior points next to the middle of that edge would be on opposite sides of
 the edge, and the segment joining them would cross the edge, leaving the
-region. The edge from $(0,0)$ to $(2,3)$ requires $2y-3x\ge0$, and the parallel edge
-from $(6,5)$ to $(4,2)$ requires $3x-2y-8\ge0$. Adding gives $-8\ge0$: no star centre.
+region. The edge from $(0,0)$ to $(2,3)$
+requires $2y-3x\ge0$, and the parallel edge
+from $(6,5)$ to $(4,2)$ requires $3x-2y-8\ge0$.
+Adding gives $-8\ge0$: no star centre.
 
 \begin{stexercise}{8.6}{Possible values}
-In $D=\C\setminus\{\pm i\}$, find all values of $\int_\gamma\frac{\dd z}{z^2+1}$ over closed contours, and of $\int_\sigma\frac{\dd z}{z^2+1}$
+In $D=\C\setminus\{\pm i\}$, find all values of $\int_\gamma\frac{\dd z}{z^2+1}$
+over closed contours, and of $\int_\sigma\frac{\dd z}{z^2+1}$
 over contours from $0$ to $1$.
 \end{stexercise}
 \solutionhead
 $\frac1{z^2+1}=\frac1{2i}\bigl(\frac1{z-i}-\frac1{z+i}\bigr)$, so
-$\int_\gamma\frac{\dd z}{z^2+1}=\frac{2\pi i}{2i}\bigl(w(\gamma,i)-w(\gamma,-i)\bigr)=\pi\bigl(w(\gamma,i)-w(\gamma,-i)\bigr)$. All values $k\pi$, $k\in\Z$, occur
+$\int_\gamma\frac{\dd z}{z^2+1}=\frac{2\pi
+i}{2i}\bigl(w(\gamma,i)-w(\gamma,-i)\bigr)=\pi\bigl(w(\gamma,i)-w(\gamma,-i)\bigr)$. All values $k\pi$, $k\in\Z$, occur
 (a circle round $i$ traversed $k$ times). Along $[0,1]$ the integral is
-$\int_0^1\frac{\dd x}{1+x^2}=\frac\pi4$; for any other $\sigma$, $\sigma-[0,1]$ is a closed contour, so the values are
+$\int_0^1\frac{\dd x}{1+x^2}=\frac\pi4$; for any other
+$\sigma$, $\sigma-[0,1]$ is a closed contour, so the values are
 $\frac\pi4+k\pi$, $k\in\Z$, and all occur.
 
 \begin{stexercise}{8.7}{Two composite contours}
-With $S_1(t)=e^{it}$, $S_2(t)=2e^{it}$ ($t\in[0,2\pi]$) and $L=[1,2]$, let $\gamma_1=S_1+L-S_2-L$ and
-$\gamma_2=S_1+L+S_2-L$. Describe their insides and outsides and compute $\int\frac{\cos z}z\dd z$
+With $S_1(t)=e^{it}$, $S_2(t)=2e^{it}$ ($t\in[0,2\pi]$)
+and $L=[1,2]$, let $\gamma_1=S_1+L-S_2-L$ and
+$\gamma_2=S_1+L+S_2-L$. Describe their insides and
+outsides and compute $\int\frac{\cos z}z\dd z$
 along them.
 \end{stexercise}
 \solutionhead
-The segments $L$ and $-L$ cancel in winding numbers. For $\gamma_1$: $w=1-1=0$ in $\abs z<1$,
-$w=-1$ in $1<\abs z<2$, $w=0$ in $\abs z>2$. So $I(\gamma_1)$ is the open annulus (minus $L$) and
-$O(\gamma_1)$ is the unit disc together with $\abs z>2$. For $\gamma_2$: $w=2$ in $\abs z<1$, $1$ in $1<\abs z<2$,
+The segments $L$ and $-L$ cancel in winding
+numbers. For $\gamma_1$: $w=1-1=0$ in $\abs z<1$,
+$w=-1$ in $1<\abs z<2$, $w=0$ in $\abs z>2$. So
+$I(\gamma_1)$ is the open annulus (minus $L$) and
+$O(\gamma_1)$ is the unit disc together with $\abs z>2$.
+For $\gamma_2$: $w=2$ in $\abs z<1$, $1$ in $1<\abs z<2$,
 $0$ outside: $I(\gamma_2)$ is the disc $\abs z<2$ minus the image. Writing
-$\frac{\cos z}z=\frac1z+g(z)$ with $g$ entire, $\int g=0$ along closed contours, so
-$\int_{\gamma_1}\frac{\cos z}z\dd z=2\pi i\,w(\gamma_1,0)=0$ and $\int_{\gamma_2}\frac{\cos z}z\dd z=4\pi i$. This matches their
-Theorem~8.10 for $\gamma_1$, whose inside lies in $\C\setminus\{0\}$; the theorem does not apply
+$\frac{\cos z}z=\frac1z+g(z)$ with $g$
+entire, $\int g=0$ along closed contours, so
+$\int_{\gamma_1}\frac{\cos z}z\dd z=2\pi i\,w(\gamma_1,0)=0$ and
+$\int_{\gamma_2}\frac{\cos z}z\dd z=4\pi i$. This matches their
+Theorem~8.10 for $\gamma_1$, whose inside lies in
+$\C\setminus\{0\}$; the theorem does not apply
 to $\gamma_2$, whose inside contains $0$.
 
 \begin{stexercise}{8.8}{Reduction to small circles}
-For $D=\C\setminus\{z_1,\dots,z_k\}$, $f$ holomorphic on $D$ and $\gamma$ a closed contour in $D$, show
-$\int_\gamma f=\sum_rn_r\int_{S_r}f$ with $S_r$ small circles round $z_r$ and $n_r\in\Z$; if $(z-z_r)f(z)\to a_r$,
+For $D=\C\setminus\{z_1,\dots,z_k\}$, $f$ holomorphic
+on $D$ and $\gamma$ a closed contour in $D$, show
+$\int_\gamma f=\sum_rn_r\int_{S_r}f$ with $S_r$ small
+circles round $z_r$ and $n_r\in\Z$; if $(z-z_r)f(z)\to a_r$,
 show $\int_\gamma f=\sum2\pi in_ra_r$.
 \end{stexercise}
 \solutionhead
-Let $n_r=w(\gamma,z_r)$, and $S_r$ anticlockwise circles round $z_r$, so small that their
-closed discs are disjoint. The contours $\gamma$ and $n_r$ copies of $-S_r$ ($r=1,\dots,k$) have
-total winding number $n_s-n_s=0$ round every $z_s$, the only points outside $D$, so
-their Theorem~8.9 gives $\int_\gamma f=\sum_rn_r\int_{S_r}f$. The integral over $S_r$ does not depend on
+Let $n_r=w(\gamma,z_r)$, and $S_r$ anticlockwise
+circles round $z_r$, so small that their
+closed discs are disjoint. The contours $\gamma$
+and $n_r$ copies of $-S_r$ ($r=1,\dots,k$) have
+total winding number $n_s-n_s=0$ round every
+$z_s$, the only points outside $D$, so
+their Theorem~8.9 gives $\int_\gamma f=\sum_rn_r\int_{S_r}f$.
+The integral over $S_r$ does not depend on
 the radius (apply Theorem~8.9 to two such circles, one reversed). Let
 $g(z)=(z-z_r)f(z)$, extended by $g(z_r)=a_r$, continuous near $z_r$. By
-Exercise~6.12(ii), $\int_{S_r}f=\int_{S_r}\frac{g(z)}{z-z_r}\dd z\to2\pi ia_r$ as the radius tends to $0$, so
-$\int_{S_r}f=2\pi ia_r$, and $\int_\gamma f=2\pi i\sum_rn_ra_r$ (a first form of the residue theorem).
+Exercise~6.12(ii), $\int_{S_r}f=\int_{S_r}\frac{g(z)}{z-z_r}\dd z\to2\pi ia_r$
+as the radius tends to $0$, so
+$\int_{S_r}f=2\pi ia_r$, and $\int_\gamma f=2\pi i\sum_rn_ra_r$
+(a first form of the residue theorem).
 
 \begin{stexercise}{8.9}{Jordan's theorem for step paths}
-Let $\sigma$ be a simple closed step path. Show that $\C\setminus\sigma^*$ has exactly two components, a
-bounded one $I(\sigma)$ and an unbounded one $O(\sigma)$; that $w(\sigma,z)$ is $1$ on all of $I(\sigma)$ or $-1$
+Let $\sigma$ be a simple closed step path. Show that
+$\C\setminus\sigma^*$ has exactly two components, a
+bounded one $I(\sigma)$ and an unbounded one $O(\sigma)$;
+that $w(\sigma,z)$ is $1$ on all of $I(\sigma)$ or $-1$
 on all of $I(\sigma)$; and that $w=0$ on $O(\sigma)$.
 \end{stexercise}
 \solutionhead
-\emph{A jump across an edge.} Let $p$ be an interior point of an edge $e$, and $N$ an
-open disc centred at $p$ meeting $\sigma^*$ only in the chord $c=e\cap N$ (possible since $\sigma$ is
-simple and the other edges are at positive distance from $p$). Let $N_L$, $N_R$ be the
-two open half-discs to the left and right of $c$ (with respect to the direction of
-$\sigma$). Replace $c$ in $\sigma$ by the half of $\partial N$ on the right of $c$, with the same end
-points; the new closed path $\sigma_R$ does not meet $N$, so $w(\sigma_R,\cdot)$ is a constant $m$ on
-$N$. Now $w(\sigma,z)-w(\sigma_R,z)$ is the winding number of the closed path made of $c$
+\emph{A jump across an edge.} Let $p$ be an
+interior point of an edge $e$, and $N$ an
+open disc centred at $p$ meeting $\sigma^*$ only in
+the chord $c=e\cap N$ (possible since $\sigma$ is
+simple and the other edges are at positive
+distance from $p$). Let $N_L$, $N_R$ be the
+two open half-discs to the left and right
+of $c$ (with respect to the direction of
+$\sigma$). Replace $c$ in $\sigma$ by the half of
+$\partial N$ on the right of $c$, with the same end
+points; the new closed path $\sigma_R$ does not meet
+$N$, so $w(\sigma_R,\cdot)$ is a constant $m$ on
+$N$. Now $w(\sigma,z)-w(\sigma_R,z)$ is the
+winding number of the closed path made of $c$
 followed by the right half-circle backwards, which goes once clockwise round
 $N_R$ and not round $N_L$. Hence $w=m$ on $N_L$ and $w=m-1$ on $N_R$.
 
-\emph{At most two components.} Every point $z\notin\sigma^*$ can be joined in $\C\setminus\sigma^*$ to a point
-of some $N_L$ or $N_R$: move from $z$ along a segment towards an edge point $p$ until
-the segment first meets $\sigma^*$, choosing $p$ so that the first point met is an
+\emph{At most two components.} Every point $z\notin\sigma^*$
+can be joined in $\C\setminus\sigma^*$ to a point
+of some $N_L$ or $N_R$: move from $z$ along
+a segment towards an edge point $p$ until
+the segment first meets $\sigma^*$, choosing
+$p$ so that the first point met is an
 interior point of an edge (the vertices are finitely many). Next, the points
-on the left of $\sigma$ at small distance $\delta$ form a connected strip running along the
-whole of $\sigma$ (along each edge it is a thin rectangle, and at each corner the
+on the left of $\sigma$ at small distance
+$\delta$ form a connected strip running along the
+whole of $\sigma$ (along each edge it is
+a thin rectangle, and at each corner the
 strips of the two edges are joined through a small quarter or three-quarter
 disc on the left side); so all the $N_L$ (for small discs) lie in one component,
-and likewise all the $N_R$. Hence $\C\setminus\sigma^*$ has at most two components, one
+and likewise all the $N_R$. Hence
+$\C\setminus\sigma^*$ has at most two components, one
 containing the left strip and one containing the right strip.
 
-\emph{Exactly two, and the winding numbers.} Since $w(\sigma,\cdot)$ is constant on
+\emph{Exactly two, and the winding numbers.}
+Since $w(\sigma,\cdot)$ is constant on
 components and differs by $1$ between $N_L$ and $N_R$, the two strips lie in
 different components: there are exactly two. The complement of a large disc
-containing $\sigma^*$ is connected and lies in one of them, where $w=0$; this is $O(\sigma)$,
-and the other one, contained in the large disc, is $I(\sigma)$, bounded. If $O(\sigma)$
-contains the right strip, $w=1$ on $I(\sigma)$; if it contains the left strip, $w=-1$ on
+containing $\sigma^*$ is connected and lies in
+one of them, where $w=0$; this is $O(\sigma)$,
+and the other one, contained in the large
+disc, is $I(\sigma)$, bounded. If $O(\sigma)$
+contains the right strip, $w=1$ on $I(\sigma)$;
+if it contains the left strip, $w=-1$ on
 $I(\sigma)$.
 
 \begin{stexercise}{8.10}{Cauchy for simple closed step paths}
-Prove: if $\sigma$ is a simple closed step path in $D$ not winding round any point outside
-$D$, and $f$ is holomorphic on $D$, then $\int_\sigma f=0$, following the suggested steps.
+Prove: if $\sigma$ is a simple closed step path
+in $D$ not winding round any point outside
+$D$, and $f$ is holomorphic on $D$, then
+$\int_\sigma f=0$, following the suggested steps.
 \end{stexercise}
 \solutionhead
 (1) Extend the edges of $\sigma$ to lines, cutting the plane into finitely many
-bounded rectangles $R_1,\dots,R_k$ and unbounded pieces. (2) The interior of each piece
-lies in one component of $\C\setminus\sigma^*$; a piece is relevant ($w\ne0$ on it) iff it lies in
-$I(\sigma)$ (Exercise~8.9). Unbounded pieces lie in $O(\sigma)$. (3) $I(\sigma)\subseteq D$: if $z\notin D$, then
-$w(\sigma,z)=0$ by hypothesis, so $z\notin I(\sigma)$. Moreover a relevant closed rectangle lies in
-$D$: its interior is in $I(\sigma)$, and its boundary points are on $\sigma^*\subseteq D$ or in the
-closure of its interior off $\sigma^*$, hence in $I(\sigma)$. (4) A closed rectangle in $D$ has a
-convex open neighbourhood in $D$ (a slightly larger rectangle), so $\int_{\partial R_r}f=0$
-(their Lemma~8.6). (5) Let $\varepsilon=w(\sigma,z)$ for $z\in I(\sigma)$, which is $\pm1$ by Exercise~8.9, and
-let $\tau_r=\varepsilon\,\partial R_r$ for each relevant $R_r$. (6) In $\sum_r\tau_r$, each edge between two relevant
+bounded rectangles $R_1,\dots,R_k$ and unbounded
+pieces. (2) The interior of each piece
+lies in one component of $\C\setminus\sigma^*$; a
+piece is relevant ($w\ne0$ on it) iff it lies in
+$I(\sigma)$ (Exercise~8.9). Unbounded pieces lie in
+$O(\sigma)$. (3) $I(\sigma)\subseteq D$: if $z\notin D$, then
+$w(\sigma,z)=0$ by hypothesis, so $z\notin I(\sigma)$.
+Moreover a relevant closed rectangle lies in
+$D$: its interior is in $I(\sigma)$, and its boundary
+points are on $\sigma^*\subseteq D$ or in the
+closure of its interior off $\sigma^*$, hence in
+$I(\sigma)$. (4) A closed rectangle in $D$ has a
+convex open neighbourhood in $D$ (a slightly
+larger rectangle), so $\int_{\partial R_r}f=0$
+(their Lemma~8.6). (5) Let $\varepsilon=w(\sigma,z)$ for
+$z\in I(\sigma)$, which is $\pm1$ by Exercise~8.9, and
+let $\tau_r=\varepsilon\,\partial R_r$ for each relevant
+$R_r$. (6) In $\sum_r\tau_r$, each edge between two relevant
 rectangles occurs twice with opposite directions and cancels; an edge between
-a relevant and an irrelevant piece is part of $\sigma^*$ (otherwise the two sides would
+a relevant and an irrelevant piece is part
+of $\sigma^*$ (otherwise the two sides would
 be in the same component of the complement), and it occurs once, with the
-direction of $\sigma$ (by the jump relation of Exercise~8.9, $\sigma$ has its inside on the
+direction of $\sigma$ (by the jump relation of
+Exercise~8.9, $\sigma$ has its inside on the
 side where $w=\varepsilon$, which is the side of the relevant rectangle). So
-$\sum_r\int_{\tau_r}f=\int_\sigma f$. (7) Hence $\int_\sigma f=\varepsilon\sum_r\int_{\partial R_r}f=0$.
+$\sum_r\int_{\tau_r}f=\int_\sigma f$. (7) Hence
+$\int_\sigma f=\varepsilon\sum_r\int_{\partial R_r}f=0$.
 
 \begin{stexercise}{8.11}{Nested step paths}
-If $\sigma_1,\sigma_2$ are simple closed step paths and $\sigma_1^*\subseteq I(\sigma_2)$, show $I(\sigma_1)\subseteq I(\sigma_2)$.
+If $\sigma_1,\sigma_2$ are simple closed step paths and
+$\sigma_1^*\subseteq I(\sigma_2)$, show $I(\sigma_1)\subseteq I(\sigma_2)$.
 \end{stexercise}
 \solutionhead
-$O(\sigma_2)$ is connected, unbounded and disjoint from $\sigma_1^*$ (which lies in $I(\sigma_2)$),
-so it lies in a single component of $\C\setminus\sigma_1^*$, necessarily the unbounded one:
-$O(\sigma_2)\subseteq O(\sigma_1)$. Hence $I(\sigma_1)\subseteq\C\setminus O(\sigma_1)\subseteq I(\sigma_2)\cup\sigma_2^*$. It remains to see that $I(\sigma_1)$
-does not meet $\sigma_2^*$. Every point $p$ of $\sigma_2^*$ is a limit of points of $O(\sigma_2)$ (near
-interior points of edges, one of the half-discs of Exercise~8.9 lies in $O(\sigma_2)$;
-vertices are limits of such points). If $p\in I(\sigma_1)$, an open set, then points of
-$O(\sigma_2)\subseteq O(\sigma_1)$ would lie in $I(\sigma_1)$, which is disjoint from $O(\sigma_1)$: a contradiction.
+$O(\sigma_2)$ is connected, unbounded and disjoint
+from $\sigma_1^*$ (which lies in $I(\sigma_2)$),
+so it lies in a single component of
+$\C\setminus\sigma_1^*$, necessarily the unbounded one:
+$O(\sigma_2)\subseteq O(\sigma_1)$. Hence
+$I(\sigma_1)\subseteq\C\setminus O(\sigma_1)\subseteq
+I(\sigma_2)\cup\sigma_2^*$. It remains to see that $I(\sigma_1)$
+does not meet $\sigma_2^*$. Every point $p$ of
+$\sigma_2^*$ is a limit of points of $O(\sigma_2)$ (near
+interior points of edges, one of the half-discs
+of Exercise~8.9 lies in $O(\sigma_2)$;
+vertices are limits of such points). If
+$p\in I(\sigma_1)$, an open set, then points of
+$O(\sigma_2)\subseteq O(\sigma_1)$ would lie in $I(\sigma_1)$,
+which is disjoint from $O(\sigma_1)$: a contradiction.

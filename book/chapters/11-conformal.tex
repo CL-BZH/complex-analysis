@@ -1,7 +1,8 @@
 % Chapter 11: Conformal Maps and the Riemann Mapping Theorem
 \chapter{Conformal Maps and the Riemann Mapping Theorem}
 \label{ch:conformal}
-\chaptersubtitle{Möbius maps, the Schwarz lemma, and the classification of simply connected domains}
+\chaptersubtitle{Möbius maps, the Schwarz lemma,
+and the classification of simply connected domains}
 
 \begin{chapterintro}
 A holomorphic bijection between two domains is automatically a
@@ -9,7 +10,8 @@ diffeomorphism that preserves angles. Two domains related by such a map are
 indistinguishable for complex analysis: holomorphic and harmonic functions,
 and the Dirichlet problem, can be transported back and forth. This chapter
 asks which domains are equivalent in this sense. The Möbius maps
-$z\mapsto\frac{az+b}{cz+d}$ provide the basic examples. They are exactly the conformal
+$z\mapsto\frac{az+b}{cz+d}$ provide the basic
+examples. They are exactly the conformal
 bijections of the Riemann sphere, they map circles to circles, and they
 include all the automorphisms of the disc, as the Schwarz lemma shows. The
 chapter ends with the Riemann mapping theorem: every simply connected domain
@@ -52,7 +54,8 @@ equivalence is one. Harmonic functions on $V$ pull back to harmonic functions
 on $U$ (\cref{harmonic:prop:invariance}).
 
 Conformal equivalence is much finer than homeomorphism. The plane $\C$ and the
-disc $\D$ are homeomorphic (by $z\mapsto z/(1+\abs z)$), but not conformally equivalent: a
+disc $\D$ are homeomorphic (by $z\mapsto z/(1+\abs z)$),
+but not conformally equivalent: a
 holomorphic $f\colon\C\to\D$ is a bounded entire function, hence constant by
 Liouville's theorem.
 
@@ -63,29 +66,38 @@ Liouville's theorem.
 
 \begin{definition}[Möbius transformation]
 \label{conformal:def:mobius}
-A \emph{Möbius transformation} is a map $T(z)=\frac{az+b}{cz+d}$ with $a,b,c,d\in\C$ and
-$ad-bc\ne0$, extended to $\Chat$ by $T(-d/c)=\infty$ and $T(\infty)=a/c$ when $c\ne0$, and
+A \emph{Möbius transformation} is a map
+$T(z)=\frac{az+b}{cz+d}$ with $a,b,c,d\in\C$ and
+$ad-bc\ne0$, extended to $\Chat$ by $T(-d/c)=\infty$
+and $T(\infty)=a/c$ when $c\ne0$, and
 by $T(\infty)=\infty$ when $c=0$.
 \end{definition}
 
 The condition $ad-bc\ne0$ excludes constant maps. Where $cz+d\ne0$,
-$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$. Composing two Möbius maps multiplies their matrices
-$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ (check by substitution, including the values
-at $\infty$), and the inverse of $T$ is $\frac{dw-b}{-cw+a}$. So the Möbius maps form a
+$T'(z)=\frac{ad-bc}{(cz+d)^2}\ne0$. Composing
+two Möbius maps multiplies their matrices
+$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$
+(check by substitution, including the values
+at $\infty$), and the inverse of $T$ is
+$\frac{dw-b}{-cw+a}$. So the Möbius maps form a
 group, and two matrices define the same map iff they are proportional.
 
 \begin{proposition}[Generators]
 \label{conformal:prop:generators}
 Every Möbius map is a composition of translations $z\mapsto z+b$, rotations and
-dilations $z\mapsto az$ ($a\ne0$), and the inversion $J(z)=1/z$. Each Möbius map is a
+dilations $z\mapsto az$ ($a\ne0$), and the
+inversion $J(z)=1/z$. Each Möbius map is a
 homeomorphism of $\Chat$.
 \end{proposition}
 
 \begin{proof}
 If $c=0$, $T(z)=\frac adz+\frac bd$. If $c\ne0$,
-$T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$, which is $z\mapsto cz+d$, then $J$, then a
-dilation and a translation. Translations and dilations, with $\infty\mapsto\infty$, are
-continuous on $\Chat$ (a neighbourhood of $\infty$ is the exterior of a disc together
+$T(z)=\frac ac-\frac{ad-bc}{c}\cdot\frac1{cz+d}$,
+which is $z\mapsto cz+d$, then $J$, then a
+dilation and a translation. Translations and
+dilations, with $\infty\mapsto\infty$, are
+continuous on $\Chat$ (a neighbourhood of
+$\infty$ is the exterior of a disc together
 with $\infty$), and $J$ is an isometry of the chordal metric
 (\cref{complex-plane:exr:inversion}). So every Möbius map is continuous on
 $\Chat$, and so is its inverse.
@@ -94,15 +106,18 @@ $\Chat$, and so is its inverse.
 Under stereographic projection, $J$ is the rotation of the sphere by the angle
 $\pi$ about the $x_1$-axis, $(x_1,x_2,x_3)\mapsto(x_1,-x_2,-x_3)$
 (\cref{complex-plane:exr:inversion}); more generally one can check that the maps
-$z\mapsto\frac{az-\bar c}{cz+\bar a}$ with $\abs a^2+\abs c^2=1$ are exactly the rotations of the
+$z\mapsto\frac{az-\bar c}{cz+\bar a}$ with
+$\abs a^2+\abs c^2=1$ are exactly the rotations of the
 sphere ($J$ is the case $a=0$, $c=i$). So the sphere, rather than the plane, is
-the natural home of Möbius maps, and $\infty$ plays no special role there. In fact
+the natural home of Möbius maps, and $\infty$
+plays no special role there. In fact
 every conformal bijection of $\Chat$ is a Möbius map: such a map is meromorphic
 on $\C$ with a pole or a removable singularity at $\infty$, hence rational
 (\cref{laurent:thm:rational}), and \cref{conformal:exr:fixed} shows that an
 injective rational map is Möbius.
 
-A \emph{generalised circle} is a circle in $\C$, or a line together with $\infty$. On
+A \emph{generalised circle} is a circle in
+$\C$, or a line together with $\infty$. On
 the sphere, both are circles. In the plane, each is the zero set of an
 equation
 \begin{equation}
@@ -121,29 +136,38 @@ A Möbius map sends every generalised circle onto a generalised circle.
 By \cref{conformal:prop:generators} it suffices to check the generators.
 Translations, rotations and dilations clearly map circles to circles and
 lines to lines. For $J$, substitute $z=1/w$ in \eqref{conformal:eq:circle} and
-multiply by $\abs w^2$: $A+\bar B\bar w+Bw+C\abs w^2=0$, an equation of the same type
+multiply by $\abs w^2$: $A+\bar B\bar w+Bw+C\abs w^2=0$,
+an equation of the same type
 with $(A,B,C)$ replaced by $(C,\bar B,A)$ and the same discriminant. The points
-$0$ and $\infty$ are exchanged consistently: $0$ is on the first set iff $C=0$ iff
+$0$ and $\infty$ are exchanged consistently:
+$0$ is on the first set iff $C=0$ iff
 $\infty$ is on the image.
 \end{proof}
 
 \begin{proposition}[Three points determine a Möbius map]
 \label{conformal:prop:three-points}
-Given distinct $z_1,z_2,z_3\in\Chat$ and distinct $w_1,w_2,w_3\in\Chat$, there is exactly
+Given distinct $z_1,z_2,z_3\in\Chat$ and
+distinct $w_1,w_2,w_3\in\Chat$, there is exactly
 one Möbius map $T$ with $T(z_j)=w_j$ for $j=1,2,3$.
 \end{proposition}
 
 \begin{proof}
 For $z_1,z_2,z_3\in\C$, the map
-$S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$ is Möbius and sends $z_1,z_2,z_3$ to $0,1,\infty$;
-if one $z_j$ is $\infty$, delete the two factors containing it. If $S'$ does the same
-for the $w_j$, then $T=S'^{-1}\circ S$ works. For uniqueness, a Möbius map $R$ fixing
-$0,1,\infty$ has $R(\infty)=\infty$, so $c=0$, then $R(0)=0$ gives $b=0$, and $R(1)=1$ gives
-$a=d$: $R$ is the identity. Apply this to $S'\circ T_2\circ S^{-1}$ for any other solution
+$S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$
+is Möbius and sends $z_1,z_2,z_3$ to $0,1,\infty$;
+if one $z_j$ is $\infty$, delete the two
+factors containing it. If $S'$ does the same
+for the $w_j$, then $T=S'^{-1}\circ S$ works.
+For uniqueness, a Möbius map $R$ fixing
+$0,1,\infty$ has $R(\infty)=\infty$, so $c=0$,
+then $R(0)=0$ gives $b=0$, and $R(1)=1$ gives
+$a=d$: $R$ is the identity. Apply this to
+$S'\circ T_2\circ S^{-1}$ for any other solution
 $T_2$.
 \end{proof}
 
-The value $S(z)$ is the \emph{cross-ratio} $(z,z_1,z_2,z_3)$. Since $S\circ T^{-1}$ sends
+The value $S(z)$ is the \emph{cross-ratio}
+$(z,z_1,z_2,z_3)$. Since $S\circ T^{-1}$ sends
 $T(z_1),T(z_2),T(z_3)$ to $0,1,\infty$, the cross-ratio is invariant:
 $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$. Because three points determine a
 generalised circle, and the real line through $0,1,\infty$ is one, four distinct
@@ -152,9 +176,12 @@ points lie on a generalised circle iff their cross-ratio is real
 
 \begin{example}[The Cayley map]
 \label{conformal:ex:cayley}
-$C(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\Hp=\{\Im z>0\}$ onto $\D$: $\abs{C(z)}<1$ iff $z$
-is closer to $i$ than to $-i$, iff $\Im z>0$. It sends the real line onto the unit
-circle minus $\{1\}$, and $\infty$ to $1$. Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
+$C(z)=\frac{z-i}{z+i}$ maps the upper half-plane
+$\Hp=\{\Im z>0\}$ onto $\D$: $\abs{C(z)}<1$ iff $z$
+is closer to $i$ than to $-i$, iff $\Im z>0$.
+It sends the real line onto the unit
+circle minus $\{1\}$, and $\infty$ to $1$.
+Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \end{example}
 
 \begin{figure}[ht]
@@ -199,17 +226,22 @@ crossing at right angles as conformality requires; $i$ goes to $0$.}
 
 \begin{theorem}[Schwarz lemma]
 \label{conformal:thm:schwarz}
-Let $f\colon\D\to\D$ be holomorphic with $f(0)=0$. Then $\abs{f(z)}\le\abs z$ for all
-$z\in\D$ and $\abs{f'(0)}\le1$. If $\abs{f(z)}=\abs z$ for some $z\ne0$, or $\abs{f'(0)}=1$,
+Let $f\colon\D\to\D$ be holomorphic with
+$f(0)=0$. Then $\abs{f(z)}\le\abs z$ for all
+$z\in\D$ and $\abs{f'(0)}\le1$. If $\abs{f(z)}=\abs z$
+for some $z\ne0$, or $\abs{f'(0)}=1$,
 then $f(z)=e^{i\theta}z$ for some real $\theta$.
 \end{theorem}
 
 \begin{proof}
 The function $g(z)=f(z)/z$ has a removable singularity at $0$
-(\cref{laurent:thm:riemann}), with $g(0)=f'(0)$. For $0<r<1$, on $C(0;r)$ we have
+(\cref{laurent:thm:riemann}), with
+$g(0)=f'(0)$. For $0<r<1$, on $C(0;r)$ we have
 $\abs g\le1/r$, so by the maximum principle (\cref{cauchy-formula:thm:maximum})
-$\abs g\le1/r$ on $\ball0r$. Letting $r\to1$ gives $\abs g\le1$ on $\D$, which is both
-inequalities. In the equality cases $\abs g$ attains its maximum $1$ inside $\D$,
+$\abs g\le1/r$ on $\ball0r$. Letting $r\to1$
+gives $\abs g\le1$ on $\D$, which is both
+inequalities. In the equality cases $\abs g$
+attains its maximum $1$ inside $\D$,
 so $g$ is a constant of modulus $1$.
 \end{proof}
 
@@ -218,33 +250,45 @@ For $a\in\D$ let
   \varphi_a(z)=\frac{z-a}{1-\bar az}.
 \]
 Then $\varphi_a$ is a Möbius map with $\varphi_a(a)=0$, and
-$1-\abs{\varphi_a(z)}^2=\frac{\abs{1-\bar az}^2-\abs{z-a}^2}{\abs{1-\bar az}^2}=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar az}^2}$. So
-$\abs{\varphi_a(z)}<1$ iff $\abs z<1$, and $\abs{\varphi_a(z)}=1$ iff $\abs z=1$. Since
-$\varphi_{-a}\circ\varphi_a=\mathrm{id}$ (substitute), $\varphi_a$ is an automorphism of $\D$ with inverse
-$\varphi_{-a}$. Moreover $\varphi_a'(0)=1-\abs a^2$ and $\varphi_a'(a)=\frac1{1-\abs a^2}$.
+$1-\abs{\varphi_a(z)}^2=\frac{\abs{1-\bar az}^2-\abs{z-a}^2}{\abs{1-\bar
+az}^2}=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar az}^2}$. So
+$\abs{\varphi_a(z)}<1$ iff $\abs z<1$, and
+$\abs{\varphi_a(z)}=1$ iff $\abs z=1$. Since
+$\varphi_{-a}\circ\varphi_a=\mathrm{id}$ (substitute),
+$\varphi_a$ is an automorphism of $\D$ with inverse
+$\varphi_{-a}$. Moreover $\varphi_a'(0)=1-\abs a^2$
+and $\varphi_a'(a)=\frac1{1-\abs a^2}$.
 
 \begin{theorem}[Automorphisms of the disc]
 \label{conformal:thm:aut-disc}
-$\operatorname{Aut}(\D)=\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\ a\in\D\}$. In particular every automorphism of
+$\operatorname{Aut}(\D)
+  =\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\ a\in\D\}$. In particular every automorphism of
 $\D$ is a Möbius map, and those fixing $0$ are the rotations.
 \end{theorem}
 
 \begin{proof}
-These maps are automorphisms. Conversely, let $f\in\operatorname{Aut}(\D)$, $a=f^{-1}(0)$, and
-$g=f\circ\varphi_{-a}$, an automorphism with $g(0)=0$. By the Schwarz lemma applied
-to $g$ and $g^{-1}$, $\abs{g'(0)}\le1$ and $\abs{1/g'(0)}=\abs{(g^{-1})'(0)}\le1$. So
-$\abs{g'(0)}=1$ and $g(z)=e^{i\theta}z$. Then $f=g\circ\varphi_a=e^{i\theta}\varphi_a$.
+These maps are automorphisms. Conversely, let
+$f\in\operatorname{Aut}(\D)$, $a=f^{-1}(0)$, and
+$g=f\circ\varphi_{-a}$, an automorphism
+with $g(0)=0$. By the Schwarz lemma applied
+to $g$ and $g^{-1}$, $\abs{g'(0)}\le1$ and
+$\abs{1/g'(0)}=\abs{(g^{-1})'(0)}\le1$. So
+$\abs{g'(0)}=1$ and $g(z)=e^{i\theta}z$. Then
+$f=g\circ\varphi_a=e^{i\theta}\varphi_a$.
 \end{proof}
 
-Conjugating by the Cayley map, $\operatorname{Aut}(\Hp)=C^{-1}\circ\operatorname{Aut}(\D)\circ C$ consists of the maps
-$\frac{az+b}{cz+d}$ with $a,b,c,d$ real and $ad-bc>0$ (\cref{conformal:exr:half-plane}).
+Conjugating by the Cayley map, $\operatorname{Aut}(\Hp)
+  =C^{-1}\circ\operatorname{Aut}(\D)\circ C$ consists of the maps
+$\frac{az+b}{cz+d}$ with $a,b,c,d$ real and
+$ad-bc>0$ (\cref{conformal:exr:half-plane}).
 And $\operatorname{Aut}(\C)$ consists of the maps $az+b$, $a\ne0$
 (\cref{argument-principle:exr:injective}).
 
 \begin{mlthread}[Hyperbolic embeddings and the Poincaré disc]
 The disc carries the \emph{Poincaré metric}
 $\dd s=\frac{2\abs{\dd z}}{1-\abs z^2}$, with distance
-$d(z,w)=2\operatorname{artanh}\abs{\varphi_w(z)}$. Its isometries are the automorphisms of
+$d(z,w)=2\operatorname{artanh}\abs{\varphi_w(z)}$.
+Its isometries are the automorphisms of
 $\D$ and their conjugates, and by the Schwarz--Pick lemma
 (\cref{conformal:exr:schwarz-pick}) every holomorphic self-map of $\D$ is a
 contraction for it. Distances blow up near the boundary, so trees embed in
@@ -253,7 +297,8 @@ grows exponentially in $r$, like the number of nodes at depth $r$. This is why
 \emph{Poincaré embeddings} represent hierarchies (taxonomies, graphs with
 tree-like structure) in a hyperbolic ball, and why hyperbolic neural networks
 replace vector addition by \emph{Möbius addition}, which in the complex plane
-is $a\oplus z=\frac{a+z}{1+\bar az}=\varphi_{-a}(z)$: the automorphism that moves $0$ to $a$.
+is $a\oplus z=\frac{a+z}{1+\bar az}=\varphi_{-a}(z)$:
+the automorphism that moves $0$ to $a$.
 In higher dimensions the same formulas use the real inner product in place of
 $\bar az$.
 \end{mlthread}
@@ -266,28 +311,36 @@ $\bar az$.
 Explicit conformal equivalences are built by composing a few standard maps.
 
 \begin{itemize}
-  \item \emph{Powers.} For $0<\alpha\le2\pi$ and $\beta>0$ with $\beta\alpha\le2\pi$, the branch
-        $re^{i\theta}\mapsto r^\beta e^{i\beta\theta}$ ($r>0$, $0<\theta<\alpha$) of $z^\beta$ is a conformal equivalence of
-        the sector $\{re^{i\theta}:r>0,\ 0<\theta<\alpha\}$ onto the sector of opening $\beta\alpha$. For
+  \item \emph{Powers.} For $0<\alpha\le2\pi$ and
+  $\beta>0$ with $\beta\alpha\le2\pi$, the branch
+        $re^{i\theta}\mapsto r^\beta e^{i\beta\theta}$ ($r>0$,
+        $0<\theta<\alpha$) of $z^\beta$ is a conformal equivalence of
+        the sector $\{re^{i\theta}:r>0,\ 0<\theta<\alpha\}$
+        onto the sector of opening $\beta\alpha$. For
         example $z^2$ maps the first quadrant onto $\Hp$.
-  \item \emph{Exponential.} $e^z$ maps the strip $\{0<\Im z<\pi\}$ onto $\Hp$, and the
+  \item \emph{Exponential.} $e^z$ maps the
+  strip $\{0<\Im z<\pi\}$ onto $\Hp$, and the
         horizontal lines to rays from $0$; its inverse is $\Log$.
-  \item \emph{Möbius maps} move generalised circles: $\frac{1+z}{1-z}$ maps $\D$ onto the
+  \item \emph{Möbius maps} move generalised
+  circles: $\frac{1+z}{1-z}$ maps $\D$ onto the
         right half-plane, and a lens bounded by two circular arcs meeting at
         $p,q$ onto a sector, by sending $p\mapsto0$ and $q\mapsto\infty$.
 \end{itemize}
 
 \begin{example}[Strip to disc]
 \label{conformal:ex:strip}
-$z\mapsto\frac{e^z-i}{e^z+i}$, the exponential followed by the Cayley map, is a conformal
-equivalence of $\{0<\Im z<\pi\}$ onto $\D$. It transports the Dirichlet problem from
+$z\mapsto\frac{e^z-i}{e^z+i}$, the exponential
+followed by the Cayley map, is a conformal
+equivalence of $\{0<\Im z<\pi\}$ onto $\D$.
+It transports the Dirichlet problem from
 the disc to the strip, the two ends of the strip going to $\mp1$.
 \end{example}
 
 \begin{example}[Slit plane to disc]
 \label{conformal:ex:slit}
 $U=\C\setminus(-\infty,0]$ is mapped onto the right half-plane by the principal
-square root, then onto $\D$ by $w\mapsto\frac{w-1}{w+1}$. So $z\mapsto\frac{\sqrt z-1}{\sqrt z+1}$ is a
+square root, then onto $\D$ by $w\mapsto\frac{w-1}{w+1}$.
+So $z\mapsto\frac{\sqrt z-1}{\sqrt z+1}$ is a
 conformal equivalence of $U$ onto $\D$ sending $1$ to $0$.
 \end{example}
 
@@ -296,28 +349,37 @@ conformal equivalence of $U$ onto $\D$ sending $1$ to $0$.
 \label{conformal:sec:riemann}
 % =====================================================================
 
-A family $\mathcal F\subseteq\Hol(U)$ is \emph{normal} if every sequence in $\mathcal F$ has a subsequence
+A family $\mathcal F\subseteq\Hol(U)$ is \emph{normal}
+if every sequence in $\mathcal F$ has a subsequence
 that converges uniformly on compact subsets of $U$.
 
 \begin{theorem}[Montel]
 \label{conformal:thm:montel}
-If $\mathcal F\subseteq\Hol(U)$ is uniformly bounded on each compact subset of $U$, then $\mathcal F$ is
+If $\mathcal F\subseteq\Hol(U)$ is uniformly bounded
+on each compact subset of $U$, then $\mathcal F$ is
 normal. The limits are holomorphic.
 \end{theorem}
 
 \begin{proof}
-\emph{Equicontinuity.} Let $K\subseteq U$ be compact, $\delta>0$ with $3\delta<\dist(K,\C\setminus U)$
+\emph{Equicontinuity.} Let $K\subseteq U$ be compact,
+$\delta>0$ with $3\delta<\dist(K,\C\setminus U)$
 (any $\delta$ if $U=\C$), and $K_t=\{z:\dist(z,K)\le t\}$, compact. Let
-$M=\sup_{f\in\mathcal F}\sup_{K_{2\delta}}\abs f$. For $\zeta\in K_\delta$, $\cball\zeta\delta\subseteq K_{2\delta}$, and Cauchy's estimate
-(\cref{cauchy-formula:thm:estimates}) gives $\abs{f'(\zeta)}\le M/\delta$. If $z,w\in K$ with
+$M=\sup_{f\in\mathcal F}\sup_{K_{2\delta}}\abs f$. For $\zeta\in K_\delta$,
+$\cball\zeta\delta\subseteq K_{2\delta}$, and Cauchy's estimate
+(\cref{cauchy-formula:thm:estimates}) gives
+$\abs{f'(\zeta)}\le M/\delta$. If $z,w\in K$ with
 $\abs{z-w}<\delta$, the segment $[z,w]$ lies in $K_\delta$, so
-$\abs{f(z)-f(w)}\le\frac M\delta\abs{z-w}$ for all $f\in\mathcal F$. So $\mathcal F$ is uniformly bounded
+$\abs{f(z)-f(w)}\le\frac M\delta\abs{z-w}$ for all
+$f\in\mathcal F$. So $\mathcal F$ is uniformly bounded
 and equicontinuous on $K$.
 
-\emph{Diagonal argument.} Let $K_n=\{z\in U:\abs z\le n,\ \dist(z,\C\setminus U)\ge1/n\}$
+\emph{Diagonal argument.} Let
+$K_n=\{z\in U:\abs z\le n,\ \dist(z,\C\setminus U)\ge1/n\}$
 (drop the second condition if $U=\C$). Each $K_n$ is compact, and every compact
-$K\subseteq U$ lies in some $K_n$, since $K$ is bounded and $\dist(K,\C\setminus U)>0$. Given a
-sequence $(f_k)$ in $\mathcal F$, by Arzelà--Ascoli (\emph{Topology}, Chapter~22) there
+$K\subseteq U$ lies in some $K_n$, since $K$ is
+bounded and $\dist(K,\C\setminus U)>0$. Given a
+sequence $(f_k)$ in $\mathcal F$, by
+Arzelà--Ascoli (\emph{Topology}, Chapter~22) there
 is a subsequence converging uniformly on $K_1$; from it, a further subsequence
 converging uniformly on $K_2$; and so on. The diagonal sequence (the $n$-th
 term of the $n$-th subsequence) converges uniformly on every $K_n$, hence on
@@ -332,47 +394,66 @@ conformal equivalence $f\colon U\to\D$ with $f(z_0)=0$ and $f'(z_0)>0$.
 \end{theorem}
 
 \begin{proof}
-\emph{Uniqueness.} If $f_1,f_2$ are two such maps, $g=f_2\circ f_1^{-1}\in\operatorname{Aut}(\D)$ fixes $0$,
+\emph{Uniqueness.} If $f_1,f_2$ are two such maps,
+$g=f_2\circ f_1^{-1}\in\operatorname{Aut}(\D)$ fixes $0$,
 so $g(z)=e^{i\theta}z$ (\cref{conformal:thm:aut-disc}), and
 $g'(0)=f_2'(z_0)/f_1'(z_0)>0$ forces $e^{i\theta}=1$.
 
-\emph{Existence.} Let $\mathcal F$ be the set of injective holomorphic $f\colon U\to\D$ with
+\emph{Existence.} Let $\mathcal F$ be the set
+of injective holomorphic $f\colon U\to\D$ with
 $f(z_0)=0$.
 
-\emph{Step 1: $\mathcal F\ne\emptyset$.} Choose $a\notin U$. The function $z-a$ has no zero on $U$, so
+\emph{Step 1: $\mathcal F\ne\emptyset$.} Choose
+$a\notin U$. The function $z-a$ has no zero on $U$, so
 it has a holomorphic square root $h$ on $U$
 (\cref{cauchy-formula:cor:log-simply-connected}). If $h(z_1)=\pm h(z_2)$ then
-$z_1-a=z_2-a$; so $h$ is injective, and $h(z_1)=-h(z_2)$ never holds (it would give
+$z_1-a=z_2-a$; so $h$ is injective, and
+$h(z_1)=-h(z_2)$ never holds (it would give
 $z_1=z_2$ and then $h(z_1)=0$, that is $z_1=a$). The set $h(U)$ is open
 (\cref{argument-principle:thm:open}), so it contains a disc $\ball{w_0}r$ with
-$w_0=h(z_0)\ne0$. Then $-h(U)\supseteq\ball{-w_0}r$, and since $h(U)\cap(-h(U))=\emptyset$, we have
-$\abs{h(z)+w_0}\ge r$ on $U$. The map $g=\frac r{h+w_0}$ is injective and holomorphic with
-$\abs g\le1$; being open, it maps into $\D$. Then $\varphi_{g(z_0)}\circ g\in\mathcal F$.
+$w_0=h(z_0)\ne0$. Then $-h(U)\supseteq\ball{-w_0}r$,
+and since $h(U)\cap(-h(U))=\emptyset$, we have
+$\abs{h(z)+w_0}\ge r$ on $U$. The map
+$g=\frac r{h+w_0}$ is injective and holomorphic with
+$\abs g\le1$; being open, it maps into $\D$.
+Then $\varphi_{g(z_0)}\circ g\in\mathcal F$.
 
-\emph{Step 2: a maximiser.} Choose $\rho>0$ with $\cball{z_0}\rho\subseteq U$. For $f\in\mathcal F$,
-Cauchy's estimate gives $\abs{f'(z_0)}\le1/\rho$. Let $s=\sup_{f\in\mathcal F}\abs{f'(z_0)}$; then
+\emph{Step 2: a maximiser.} Choose $\rho>0$ with
+$\cball{z_0}\rho\subseteq U$. For $f\in\mathcal F$,
+Cauchy's estimate gives $\abs{f'(z_0)}\le1/\rho$.
+Let $s=\sup_{f\in\mathcal F}\abs{f'(z_0)}$; then
 $0<s<\infty$, since the derivatives of injective maps do not vanish
-(\cref{argument-principle:thm:inverse}). Take $f_n\in\mathcal F$ with $\abs{f_n'(z_0)}\to s$. By
+(\cref{argument-principle:thm:inverse}). Take
+$f_n\in\mathcal F$ with $\abs{f_n'(z_0)}\to s$. By
 Montel's theorem a subsequence converges uniformly on compact sets to a
 holomorphic $f$, and the derivatives converge too
 (\cref{cauchy-formula:thm:weierstrass}), so $\abs{f'(z_0)}=s>0$ and $f$ is not
 constant. By Hurwitz (\cref{argument-principle:thm:hurwitz}), $f$ is injective;
-$\abs f\le1$, and $f$ is open, so $f(U)\subseteq\D$. So $f\in\mathcal F$ with $\abs{f'(z_0)}=s$.
+$\abs f\le1$, and $f$ is open, so $f(U)\subseteq\D$.
+So $f\in\mathcal F$ with $\abs{f'(z_0)}=s$.
 
-\emph{Step 3: the maximiser is onto.} Suppose $w\in\D\setminus f(U)$. Then $\varphi_w\circ f$ has no
-zero on $U$ and has a holomorphic square root $g$, with $g(U)\subseteq\D$; $g$ is
-injective, because $g(z_1)=g(z_2)$ implies $\varphi_w(f(z_1))=\varphi_w(f(z_2))$. With $b=g(z_0)$,
+\emph{Step 3: the maximiser is onto.} Suppose
+$w\in\D\setminus f(U)$. Then $\varphi_w\circ f$ has no
+zero on $U$ and has a holomorphic square
+root $g$, with $g(U)\subseteq\D$; $g$ is
+injective, because $g(z_1)=g(z_2)$ implies
+$\varphi_w(f(z_1))=\varphi_w(f(z_2))$. With $b=g(z_0)$,
 the map $F=\varphi_b\circ g$ is in $\mathcal F$. Now $f=\psi\circ F$, where
 \[
   \psi=\varphi_{-w}\circ q\circ\varphi_{-b},\qquad q(\zeta)=\zeta^2,
 \]
-because $\varphi_{-b}\circ F=g$, $q\circ g=\varphi_w\circ f$ and $\varphi_{-w}\circ\varphi_w=\mathrm{id}$. The map $\psi\colon\D\to\D$ is
-holomorphic, $\psi(0)=\psi(F(z_0))=f(z_0)=0$, and $\psi$ is not injective ($q$ is not, and the
-$\varphi$'s are bijections of $\D$). So $\psi$ is not a rotation, and by the Schwarz lemma
-$\abs{\psi'(0)}<1$. Then $\abs{f'(z_0)}=\abs{\psi'(0)}\abs{F'(z_0)}<\abs{F'(z_0)}$, contradicting the
+because $\varphi_{-b}\circ F=g$, $q\circ g=\varphi_w\circ f$ and
+$\varphi_{-w}\circ\varphi_w=\mathrm{id}$. The map $\psi\colon\D\to\D$ is
+holomorphic, $\psi(0)=\psi(F(z_0))=f(z_0)=0$,
+and $\psi$ is not injective ($q$ is not, and the
+$\varphi$'s are bijections of $\D$). So $\psi$
+is not a rotation, and by the Schwarz lemma
+$\abs{\psi'(0)}<1$. Then
+$\abs{f'(z_0)}=\abs{\psi'(0)}\abs{F'(z_0)}<\abs{F'(z_0)}$, contradicting the
 maximality of $s$.
 
-\emph{Normalisation.} Replacing $f$ by $e^{i\theta}f$ with $\theta=-\arg f'(z_0)$ makes
+\emph{Normalisation.} Replacing $f$ by
+$e^{i\theta}f$ with $\theta=-\arg f'(z_0)$ makes
 $f'(z_0)>0$.
 \end{proof}
 
@@ -386,9 +467,11 @@ on $U$ has a primitive; every
 non-vanishing holomorphic function has a logarithm; every non-vanishing
 holomorphic function has a square root; $U$ is $\C$ or conformally equivalent to
 $\D$. (The proof above used only the square roots, and a domain conformally
-equivalent to $\D$ inherits the null-homotopy of closed paths from $\D$, which is
+equivalent to $\D$ inherits the null-homotopy
+of closed paths from $\D$, which is
 convex; the other implications are
-\cref{cauchy-theorem:thm:simply-connected,cauchy-formula:cor:simply-connected}.) The theorem says nothing about the boundary; Carathéodory's theorem
+\cref{cauchy-theorem:thm:simply-connected,cauchy-formula:cor:simply-connected}.)
+The theorem says nothing about the boundary; Carathéodory's theorem
 (not proved here) says that if $\partial U$ is a Jordan curve, $f$ extends to a
 homeomorphism $\cl U\to\cl\D$.
 \end{remark}
@@ -424,7 +507,8 @@ Riemann mapping theorem) and 8.1 (the Schwarz--Christoffel transformation).
         dilations and $1/z$; they map generalised circles to generalised
         circles, are determined by three points, and preserve the
         cross-ratio.
-  \item Schwarz lemma: a self-map of $\D$ fixing $0$ satisfies $\abs{f(z)}\le\abs z$.
+  \item Schwarz lemma: a self-map of $\D$
+  fixing $0$ satisfies $\abs{f(z)}\le\abs z$.
         Hence $\operatorname{Aut}(\D)=\{e^{i\theta}\varphi_a\}$.
   \item Montel: locally bounded families are normal. Riemann: every simply
         connected domain other than $\C$ is conformally equivalent to $\D$, by a
@@ -451,7 +535,8 @@ their cross-ratio is real.
 \label{conformal:exr:schwarz-pick}
 Let $f\colon\D\to\D$ be holomorphic. Show that for $z,w\in\D$,
 \[
-  \Bigl\lvert\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\Bigr\rvert\le\Bigl\lvert\frac{z-w}{1-\bar wz}\Bigr\rvert,
+  \Bigl\lvert\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\Bigr\rvert
+    \le\Bigl\lvert\frac{z-w}{1-\bar wz}\Bigr\rvert,
   \qquad
   \abs{f'(z)}\le\frac{1-\abs{f(z)}^2}{1-\abs z^2}.
 \]
@@ -459,7 +544,8 @@ Let $f\colon\D\to\D$ be holomorphic. Show that for $z,w\in\D$,
 
 \begin{exercise}[Automorphisms of the upper half-plane]
 \label{conformal:exr:half-plane}
-Show that $\operatorname{Aut}(\Hp)$ is the set of maps $\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$ and
+Show that $\operatorname{Aut}(\Hp)$ is the set of
+maps $\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$ and
 $ad-bc=1$, and that $\pm$ the identity matrix are the only matrices giving the
 identity map.
 \end{exercise}
@@ -467,20 +553,23 @@ identity map.
 \begin{exercise}[The Joukowski map]
 \label{conformal:exr:joukowski}
 Let $J(z)=\frac12(z+\frac1z)$. Show that $J$ is a conformal equivalence of
-$\{\abs z>1\}$ onto $\C\setminus[-1,1]$, and that it maps the circle $\abs z=r>1$ onto an
+$\{\abs z>1\}$ onto $\C\setminus[-1,1]$, and
+that it maps the circle $\abs z=r>1$ onto an
 ellipse with foci $\pm1$. What is the image of $\D\setminus\{0\}$?
 \end{exercise}
 
 \begin{exercise}[Explicit Riemann maps]
 \label{conformal:exr:explicit}
 Find conformal equivalences onto $\D$ of: (a) the half-disc
-$\{\abs z<1,\ \Im z>0\}$; (b) the quadrant $\{\Re z>0,\ \Im z>0\}$; (c) the half-strip
+$\{\abs z<1,\ \Im z>0\}$; (b) the quadrant
+$\{\Re z>0,\ \Im z>0\}$; (c) the half-strip
 $\{\Re z<0,\ 0<\Im z<\pi\}$.
 \end{exercise}
 
 \begin{exercise}[Inequivalent domains]
 \label{conformal:exr:inequivalent}
-Show that the punctured disc $\D\setminus\{0\}$ is not conformally equivalent to $\D$,
+Show that the punctured disc $\D\setminus\{0\}$
+is not conformally equivalent to $\D$,
 although both are proper subdomains of $\C$. Which hypothesis of the Riemann
 mapping theorem fails?
 \end{exercise}
@@ -488,7 +577,8 @@ mapping theorem fails?
 \begin{exercise}[Fixed points and injective rational maps]
 \label{conformal:exr:fixed}
 (a) Show that a Möbius map other than the identity has one or two fixed
-points in $\Chat$, and that an automorphism of $\D$ with two fixed points in $\D$
+points in $\Chat$, and that an automorphism
+of $\D$ with two fixed points in $\D$
 is the identity. (b) Show that a rational function that is injective as a map
 $\Chat\to\Chat$ is a Möbius map.
 \hint{for (b), compose with a Möbius map so that $\infty$ is fixed.}

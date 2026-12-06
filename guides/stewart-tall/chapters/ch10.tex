@@ -11,7 +11,8 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-10.1 & Cauchy's integral formula & Theorem~\bookref{cauchy-formula:thm:formula-disc} \\
+10.1 & Cauchy's integral formula &
+Theorem~\bookref{cauchy-formula:thm:formula-disc} \\
 10.2 & Taylor series of differentiable functions; infinite differentiability &
   Theorem~\bookref{cauchy-formula:thm:taylor},
   Corollary~\bookref{cauchy-formula:cor:radius} \\
@@ -19,7 +20,8 @@ Section & Topic & The book \\
 10.4 & Cauchy's estimate; Liouville; fundamental theorem of algebra &
   Theorems~\bookref{cauchy-formula:thm:estimates},
   \bookref{cauchy-formula:thm:liouville}, \bookref{cauchy-formula:thm:fta} \\
-10.5--10.6 & zeros and their orders; identity theorem (``extension functions'') &
+10.5--10.6 & zeros and their orders;
+identity theorem (``extension functions'') &
   Proposition~\bookref{cauchy-formula:prop:order},
   Theorem~\bookref{cauchy-formula:thm:identity} \\
 10.7--10.8 & local maxima and minima; maximum modulus theorem &
@@ -44,10 +46,14 @@ Chapter~8.
 % =====================================================================
 
 \begin{pitfall}[Misprints]
-In Exercise~10.9(iv) the identity is $\alpha^3+\beta^3+\gamma^3-3\alpha\beta\gamma=1$ (at $z$ small,
-$\alpha^3+\beta^3+\gamma^3=1+\frac32z^3+\cdots$). In Exercise~10.15 the integral runs over $[0,2\pi]$ and
-the bound should be $\sum\abs{a_n}^2r^{2n}\le M(r)^2$. In Exercise~10.20 the remainder is
-$(-1)^nn!\int_x^\infty e^{x-t}t^{-(n+1)}\dd t$ (the factor $n!$ and the $-t$ in the exponent are missing).
+In Exercise~10.9(iv) the identity is
+$\alpha^3+\beta^3+\gamma^3-3\alpha\beta\gamma=1$ (at $z$ small,
+$\alpha^3+\beta^3+\gamma^3=1+\frac32z^3+\cdots$). In
+Exercise~10.15 the integral runs over $[0,2\pi]$ and
+the bound should be $\sum\abs{a_n}^2r^{2n}\le M(r)^2$.
+In Exercise~10.20 the remainder is
+$(-1)^nn!\int_x^\infty e^{x-t}t^{-(n+1)}\dd t$ (the
+factor $n!$ and the $-t$ in the exponent are missing).
 \end{pitfall}
 
 % =====================================================================
@@ -59,241 +65,350 @@ Find the Taylor series at $0$ and the disc of convergence of $\Log(1+z)$ and of
 $\exp(\alpha\Log(1+z))$.
 \end{stexercise}
 \solutionhead
-By Exercise~7.15, $\Log(1+z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ on $\abs z<1$. The function
-$g=\exp(\alpha\Log(1+z))$ is holomorphic on $\D$ with $g(0)=1$ and $(1+z)g'=\alpha g$, the equation
-satisfied by the binomial series $f_\alpha=\sum\binom\alpha nz^n$ (Exercise~4.14). The coefficients of
+By Exercise~7.15, $\Log(1+z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$
+on $\abs z<1$. The function
+$g=\exp(\alpha\Log(1+z))$ is holomorphic on $\D$
+with $g(0)=1$ and $(1+z)g'=\alpha g$, the equation
+satisfied by the binomial series $f_\alpha=\sum\binom\alpha nz^n$
+(Exercise~4.14). The coefficients of
 any power series solution satisfy
 \[
   (n+1)c_{n+1}=(\alpha-n)c_n,
 \]
 so $g=f_\alpha$ on $\D$. The radius is
-$1$, unless $\alpha$ is a non-negative integer, when $g$ is a polynomial. (Holomorphy on $\D$
+$1$, unless $\alpha$ is a non-negative integer,
+when $g$ is a polynomial. (Holomorphy on $\D$
 alone gives radius $\ge1$; otherwise the ratio test gives exactly $1$.)
 
 \begin{stexercise}{10.2}{A reciprocal}
-Find the first terms and the radius of the Taylor series of $F(z)=\frac1{1+\Log(1-z)}$.
+Find the first terms and the radius of the
+Taylor series of $F(z)=\frac1{1+\Log(1-z)}$.
 \end{stexercise}
 \solutionhead
-$1+\Log(1-z)=1-u$ with $u=z+\frac{z^2}2+\frac{z^3}3+\cdots$, so $F=1+u+u^2+u^3+\cdots=1+z+\frac32z^2+\frac73z^3+\cdots$.
-$\Log(1-z)=-1$ only at $1-z=e^{-1}$ ($\Log$ is injective), so $F$ is holomorphic on
-$\abs z<1-e^{-1}$ and has a pole at $1-e^{-1}$: the radius is $1-e^{-1}\approx0.632$.
+$1+\Log(1-z)=1-u$ with $u=z+\frac{z^2}2+\frac{z^3}3+\cdots$,
+so $F=1+u+u^2+u^3+\cdots=1+z+\frac32z^2+\frac73z^3+\cdots$.
+$\Log(1-z)=-1$ only at $1-z=e^{-1}$ ($\Log$
+is injective), so $F$ is holomorphic on
+$\abs z<1-e^{-1}$ and has a pole at $1-e^{-1}$:
+the radius is $1-e^{-1}\approx0.632$.
 
 \begin{stexercise}{10.3}{Six expansions}
-Expand at $0$, with radii: (i) $\sin^2z$; (ii) $z^2(z+2)^{-2}$; (iii) $(az+b)^{-1}$, $b\ne0$;
-(iv) $\int_0^ze^{w^2}\dd w$; (v) $\frac{\sin z}z$ (value $1$ at $0$); (vi) $\int_0^z\frac{\sin w}w\dd w$.
+Expand at $0$, with radii: (i) $\sin^2z$; (ii)
+$z^2(z+2)^{-2}$; (iii) $(az+b)^{-1}$, $b\ne0$;
+(iv) $\int_0^ze^{w^2}\dd w$; (v) $\frac{\sin z}z$
+(value $1$ at $0$); (vi) $\int_0^z\frac{\sin w}w\dd w$.
 \end{stexercise}
 \solutionhead
 \begin{align*}
-  &\text{(i)} & \sin^2z&=\tfrac{1-\cos2z}2=\sum_{n\ge1}\tfrac{(-1)^{n+1}2^{2n-1}}{(2n)!}z^{2n}, & R&=\infty;\\
-  &\text{(ii)} & \tfrac{z^2}4\bigl(1+\tfrac z2\bigr)^{-2}&=\sum_{n\ge0}\tfrac{(-1)^n(n+1)}{2^{n+2}}z^{n+2}, & R&=2;\\
-  &\text{(iii)} & (az+b)^{-1}&=\tfrac1b\sum_n\bigl(-\tfrac ab\bigr)^nz^n, & R&=\abs{b/a}\ (\infty\text{ if }a=0);\\
-  &\text{(iv)} & \int_0^ze^{w^2}\dd w&=\sum_n\tfrac{z^{2n+1}}{n!(2n+1)}, & R&=\infty;\\
-  &\text{(v)} & \tfrac{\sin z}z&=\sum_n\tfrac{(-1)^nz^{2n}}{(2n+1)!}, & R&=\infty;\\
-  &\text{(vi)} & \int_0^z\tfrac{\sin w}w\dd w&=\sum_n\tfrac{(-1)^nz^{2n+1}}{(2n+1)(2n+1)!}, & R&=\infty.
+  &\text{(i)} & \sin^2z&=\tfrac{1-\cos2z}2=\sum_{n\ge1}\tfrac{(-1)^{n+1}2^{2n
+    -1}}{(2n)!}z^{2n}, & R&=\infty;\\
+  &\text{(ii)} & \tfrac{z^2}4\bigl(1+\tfrac
+  z2\bigr)^{-2}&=\sum_{n\ge0}\tfrac{(-1)^n(n+1)}{2^{n+2}}z^{n+2}, & R&=2;\\
+  &\text{(iii)} & (az+b)^{-1}&=\tfrac1b\sum_n\bigl(-\tfrac ab\bigr)^nz^n,
+  & R&=\abs{b/a}\ (\infty\text{ if }a=0);\\
+  &\text{(iv)} &
+  \int_0^ze^{w^2}\dd w&=\sum_n\tfrac{z^{2n+1}}{n!(2n+1)}, & R&=\infty;\\
+  &\text{(v)} &
+  \tfrac{\sin z}z&=\sum_n\tfrac{(-1)^nz^{2n}}{(2n+1)!}, & R&=\infty;\\
+  &\text{(vi)} & \int_0^z\tfrac{\sin w}w\dd
+  w&=\sum_n\tfrac{(-1)^nz^{2n+1}}{(2n+1)(2n+1)!}, & R&=\infty.
 \end{align*}
 
 \begin{stexercise}{10.4}{Euler numbers}
-With $\sec z=\sum(-1)^n\frac{c_{2n}}{(2n)!}z^{2n}$, show $c_0=1$, $\sum_{j=0}^n\binom{2n}{2j}c_{2j}=0$ for $n\ge1$, that the $c_{2n}$
+With $\sec z=\sum(-1)^n\frac{c_{2n}}{(2n)!}z^{2n}$, show $c_0=1$,
+$\sum_{j=0}^n\binom{2n}{2j}c_{2j}=0$ for $n\ge1$, that the $c_{2n}$
 are integers, and compute them for $n\le5$.
 \end{stexercise}
 \solutionhead
 $c_0=\sec0=1$. In $\sec z\cos z=1$ the coefficient of $z^{2n}$, $n\ge1$, is
-$\sum_{j+k=n}\frac{(-1)^jc_{2j}}{(2j)!}\cdot\frac{(-1)^k}{(2k)!}=0$; multiplying by $(-1)^n(2n)!$ gives the identity. It
-expresses $c_{2n}$ as $-\sum_{j<n}\binom{2n}{2j}c_{2j}$, an integer by induction. Successively:
-$c_2=-1$, $c_4=-1-6c_2=5$, $c_6=-1-15c_2-15c_4=-61$, $c_8=-1-28c_2-70c_4-28c_6=1385$,
-$c_{10}=-1-45c_2-210c_4-210c_6-45c_8=-50521$. So $\sec z=1+\frac{z^2}2+\frac{5z^4}{24}+\frac{61z^6}{720}+\cdots$.
+$\sum_{j+k=n}\frac{(-1)^jc_{2j}}{(2j)!}\cdot\frac{(-1)^k}{(2k)!}=0$;
+multiplying by $(-1)^n(2n)!$ gives the identity. It
+expresses $c_{2n}$ as $-\sum_{j<n}\binom{2n}{2j}c_{2j}$,
+an integer by induction. Successively:
+$c_2=-1$, $c_4=-1-6c_2=5$, $c_6=-1-15c_2-15c_4=-61$,
+$c_8=-1-28c_2-70c_4-28c_6=1385$,
+$c_{10}=-1-45c_2-210c_4-210c_6-45c_8=-50521$. So
+$\sec z=1+\frac{z^2}2+\frac{5z^4}{24}+\frac{61z^6}{720}+\cdots$.
 
 \begin{stexercise}{10.5}{Fibonacci}
-If $(1-z-z^2)^{-1}=\sum F_nz^n$, show $F_0=F_1=1$, $F_n=F_{n-1}+F_{n-2}$, and Binet's formula.
+If $(1-z-z^2)^{-1}=\sum F_nz^n$, show $F_0=F_1=1$,
+$F_n=F_{n-1}+F_{n-2}$, and Binet's formula.
 \end{stexercise}
 \solutionhead
-Comparing coefficients in $(1-z-z^2)\sum F_nz^n=1$: $F_0=1$, $F_1-F_0=0$, $F_n-F_{n-1}-F_{n-2}=0$
-for $n\ge2$. With $\phi=\frac{1+\sqrt5}2$, $\psi=\frac{1-\sqrt5}2$ (so $\phi+\psi=1$, $\phi\psi=-1$),
+Comparing coefficients in $(1-z-z^2)\sum F_nz^n=1$:
+$F_0=1$, $F_1-F_0=0$, $F_n-F_{n-1}-F_{n-2}=0$
+for $n\ge2$. With $\phi=\frac{1+\sqrt5}2$,
+$\psi=\frac{1-\sqrt5}2$ (so $\phi+\psi=1$, $\phi\psi=-1$),
 $1-z-z^2=(1-\phi z)(1-\psi z)$ and
 \[
-  \frac1{(1-\phi z)(1-\psi z)}=\frac1{\phi-\psi}\Bigl(\frac\phi{1-\phi z}-\frac\psi{1-\psi z}\Bigr)=\sum_n\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}z^n
+  \frac1{(1-\phi z)(1-\psi z)}=\frac1{\phi-\psi}\Bigl(\frac\phi{1-\phi
+  z}-\frac\psi{1-\psi z}\Bigr)=\sum_n\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}z^n
 \]
-for $\abs z<1/\phi$. Uniqueness of coefficients gives $F_n=\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}$.
+for $\abs z<1/\phi$. Uniqueness of coefficients
+gives $F_n=\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}$.
 
 \begin{stexercise}{10.6}{General second-order recurrences}
 Do the same for $(1-az-bz^2)^{-1}$.
 \end{stexercise}
 \solutionhead
-If $(1-az-bz^2)^{-1}=\sum u_nz^n$, then $u_0=1$, $u_1=a$, $u_n=au_{n-1}+bu_{n-2}$. Factor
-$1-az-bz^2=(1-\lambda z)(1-\mu z)$ with $\lambda+\mu=a$, $\lambda\mu=-b$, that is $\lambda,\mu=\frac{a\pm\sqrt{a^2+4b}}2$. If
-$a^2+4b\ne0$, then $\lambda\ne\mu$ and as above $u_n=\frac{\lambda^{n+1}-\mu^{n+1}}{\lambda-\mu}$. If $a^2+4b=0$, then
-$\lambda=\mu=\frac a2$ and $(1-\lambda z)^{-2}=\sum(n+1)\lambda^nz^n$, so $u_n=(n+1)(\frac a2)^n$. The radius is
+If $(1-az-bz^2)^{-1}=\sum u_nz^n$, then $u_0=1$,
+$u_1=a$, $u_n=au_{n-1}+bu_{n-2}$. Factor
+$1-az-bz^2=(1-\lambda z)(1-\mu z)$ with $\lambda+\mu=a$,
+$\lambda\mu=-b$, that is $\lambda,\mu=\frac{a\pm\sqrt{a^2+4b}}2$. If
+$a^2+4b\ne0$, then $\lambda\ne\mu$ and as above
+$u_n=\frac{\lambda^{n+1}-\mu^{n+1}}{\lambda-\mu}$. If $a^2+4b=0$, then
+$\lambda=\mu=\frac a2$ and $(1-\lambda z)^{-2}=\sum(n+1)\lambda^nz^n$,
+so $u_n=(n+1)(\frac a2)^n$. The radius is
 $1/\max(\abs\lambda,\abs\mu)$ ($\infty$ if $a=b=0$).
 
 \begin{stexercise}{10.7}{A composite exponential}
-If $\exp\frac z{1-z}=\sum a_nz^n$, show $a_0=1$ and $a_n=\sum_{s=1}^n\frac1{s!}\binom{n-1}{s-1}$.
+If $\exp\frac z{1-z}=\sum a_nz^n$, show $a_0=1$
+and $a_n=\sum_{s=1}^n\frac1{s!}\binom{n-1}{s-1}$.
 \end{stexercise}
 \solutionhead
 For $\abs z<\frac12$, $\bigl\lvert\frac z{1-z}\bigr\rvert<1$ and
-$\exp\frac z{1-z}=\sum_s\frac1{s!}\frac{z^s}{(1-z)^s}=\sum_s\frac{z^s}{s!}\sum_k\binom{s+k-1}kz^k$; the double series converges
-absolutely (replace $z$ by $\abs z$), so it may be rearranged by powers of $z$. The
+$\exp\frac z{1-z}=\sum_s\frac1{s!}\frac{z^s}{(1-z)^s}
+  =\sum_s\frac{z^s}{s!}\sum_k\binom{s+k-1}kz^k$; the double series converges
+absolutely (replace $z$ by $\abs z$), so
+it may be rearranged by powers of $z$. The
 coefficient of $z^n$, $n\ge1$, comes from $s=1,\dots,n$ and $k=n-s$:
-$\sum_{s=1}^n\frac1{s!}\binom{n-1}{n-s}=\sum_{s=1}^n\frac1{s!}\binom{n-1}{s-1}$. The constant term is $1$ ($s=0$).
+$\sum_{s=1}^n\frac1{s!}\binom{n-1}{n-s}=\sum_{s=1}^n\frac1{s!}\binom{n-1}{s-1}$.
+The constant term is $1$ ($s=0$).
 
 \begin{stexercise}{10.8}{Picking every third coefficient}
-With $\omega=e^{2\pi i/3}$, show $\frac13\bigl(f(z)+f(\omega z)+f(\omega^2z)\bigr)=\sum a_{3n}z^{3n}$, and find the analogues for
+With $\omega=e^{2\pi i/3}$, show $\frac13\bigl(f(z)+f(\omega
+z)+f(\omega^2z)\bigr)=\sum a_{3n}z^{3n}$, and find the analogues for
 $\sum a_{3n+1}z^{3n+1}$ and $\sum a_{3n+2}z^{3n+2}$.
 \end{stexercise}
 \solutionhead
-For $k\in\{0,1,2\}$, $\frac13\sum_{j=0}^2\omega^{-jk}f(\omega^jz)=\sum_na_nz^n\cdot\frac13\sum_{j=0}^2\omega^{j(n-k)}$, and
-$\frac13\sum_j\omega^{jm}$ is $1$ if $3\mid m$ and $0$ otherwise ($1+\omega^m+\omega^{2m}=\frac{1-\omega^{3m}}{1-\omega^m}=0$ when $\omega^m\ne1$).
+For $k\in\{0,1,2\}$, $\frac13\sum_{j=0}^2\omega^{-jk}f(\omega^jz)=\sum_na_nz^n
+  \cdot\frac13\sum_{j=0}^2\omega^{j(n-k)}$, and
+$\frac13\sum_j\omega^{jm}$ is $1$ if $3\mid m$ and $0$ otherwise ($1+\omega^m
+  +\omega^{2m}=\frac{1-\omega^{3m}}{1-\omega^m}=0$ when $\omega^m\ne1$).
 Hence
 \begin{align*}
   \sum a_{3n}z^{3n}&=\tfrac13\bigl(f(z)+f(\omega z)+f(\omega^2z)\bigr),\\
-  \sum a_{3n+1}z^{3n+1}&=\tfrac13\bigl(f(z)+\omega^2f(\omega z)+\omega f(\omega^2z)\bigr),\\
-  \sum a_{3n+2}z^{3n+2}&=\tfrac13\bigl(f(z)+\omega f(\omega z)+\omega^2f(\omega^2z)\bigr).
+  \sum a_{3n+1}z^{3n+1}&=\tfrac13\bigl(f(z)+\omega^2f(\omega
+  z)+\omega f(\omega^2z)\bigr),\\
+  \sum a_{3n+2}z^{3n+2}&=\tfrac13\bigl(f(z)+\omega
+  f(\omega z)+\omega^2f(\omega^2z)\bigr).
 \end{align*}
 
 \begin{stexercise}{10.9}{Three cousins of $\exp$}
-For $\alpha=\sum\frac{z^{3n}}{(3n)!}$, $\beta=\sum\frac{z^{3n+2}}{(3n+2)!}$, $\gamma=\sum\frac{z^{3n+1}}{(3n+1)!}$, show convergence on $\C$ and:
-(i) $\alpha'=\beta$, $\beta'=\gamma$, $\gamma'=\alpha$; (ii) $\alpha=\frac13\bigl(e^z+2e^{-z/2}\cos\frac{\sqrt3z}2\bigr)$, and similar formulas for
-$\beta,\gamma$; (iii) $\alpha(z+w)=\alpha(z)\alpha(w)+\beta(z)\gamma(w)+\gamma(z)\beta(w)$; (iv) the cubic identity; (v) $\alpha(z)=\beta(z)$
+For $\alpha=\sum\frac{z^{3n}}{(3n)!}$, $\beta=\sum\frac{z^{3n+2}}{(3n+2)!}$,
+$\gamma=\sum\frac{z^{3n+1}}{(3n+1)!}$, show convergence on $\C$ and:
+(i) $\alpha'=\beta$, $\beta'=\gamma$, $\gamma'=\alpha$; (ii) $\alpha
+  =\frac13\bigl(e^z+2e^{-z/2}\cos\frac{\sqrt3z}2\bigr)$, and similar formulas for
+$\beta,\gamma$; (iii) $\alpha(z+w)=\alpha(z)\alpha(w)+\beta(z)\gamma(w)
+  +\gamma(z)\beta(w)$; (iv) the cubic identity; (v) $\alpha(z)=\beta(z)$
 iff $z=(3n-1)\frac{2\pi}{3\sqrt3}$, $n\in\Z$.
 \end{stexercise}
 \solutionhead
-They are the three parts of $e^z=\sum\frac{z^n}{n!}$ (Exercise~10.8), so they converge on $\C$.
-(i) Differentiate term by term: $\alpha'=\sum_{n\ge1}\frac{z^{3n-1}}{(3n-1)!}=\beta$, and likewise.
+They are the three parts of $e^z=\sum\frac{z^n}{n!}$
+(Exercise~10.8), so they converge on $\C$.
+(i) Differentiate term by term:
+$\alpha'=\sum_{n\ge1}\frac{z^{3n-1}}{(3n-1)!}=\beta$, and likewise.
 (ii) By Exercise~10.8 with $f=\exp$, and $\omega z=-\frac z2+i\frac{\sqrt3}2z$:
 \begin{align*}
-  \alpha(z)&=\tfrac13\bigl(e^z+e^{\omega z}+e^{\omega^2z}\bigr)=\tfrac13\Bigl(e^z+2e^{-z/2}\cos\tfrac{\sqrt3z}2\Bigr),\\
-  \gamma(z)&=\tfrac13\bigl(e^z+\omega^2e^{\omega z}+\omega e^{\omega^2z}\bigr)=\tfrac13\Bigl(e^z+2e^{-z/2}\cos\bigl(\tfrac{\sqrt3z}2-\tfrac{2\pi}3\bigr)\Bigr),\\
-  \beta(z)&=\tfrac13\bigl(e^z+\omega e^{\omega z}+\omega^2e^{\omega^2z}\bigr)=\tfrac13\Bigl(e^z+2e^{-z/2}\cos\bigl(\tfrac{\sqrt3z}2+\tfrac{2\pi}3\bigr)\Bigr),
+  \alpha(z)&=\tfrac13\bigl(e^z+e^{\omega z}+e^{\omega^2z}\bigr)
+    =\tfrac13\Bigl(e^z+2e^{-z/2}\cos\tfrac{\sqrt3z}2\Bigr),\\
+  \gamma(z)&=\tfrac13\bigl(e^z+\omega^2e^{\omega z}+\omega
+  e^{\omega^2z}\bigr)=\tfrac13\Bigl(e^z+2e^{-z/2}\cos\bigl(\tfrac{\sqrt3z}2
+    -\tfrac{2\pi}3\bigr)\Bigr),\\
+  \beta(z)&=\tfrac13\bigl(e^z+\omega e^{\omega
+  z}+\omega^2e^{\omega^2z}\bigr)=\tfrac13\Bigl(e^z
+    +2e^{-z/2}\cos\bigl(\tfrac{\sqrt3z}2+\tfrac{2\pi}3\bigr)\Bigr),
 \end{align*}
-using $\omega^{\pm1}=e^{\pm2\pi i/3}$ and $e^{i\theta}+e^{-i\theta}=2\cos\theta$ (valid for complex $\theta$).
-(iii) Fix $w$ and let $F(z)=\alpha(z+w)-\alpha(z)\alpha(w)-\beta(z)\gamma(w)-\gamma(z)\beta(w)$. By (i), $F'''=F$, and with
-$\alpha(0)=1$, $\beta(0)=\gamma(0)=0$ one checks $F(0)=F'(0)=F''(0)=0$. The coefficients of $F=\sum c_nz^n$
+using $\omega^{\pm1}=e^{\pm2\pi i/3}$ and
+$e^{i\theta}+e^{-i\theta}=2\cos\theta$ (valid for complex $\theta$).
+(iii) Fix $w$ and let $F(z)=\alpha(z+w)-\alpha(z)\alpha(w)-\beta(z)\gamma(w)
+  -\gamma(z)\beta(w)$. By (i), $F'''=F$, and with
+$\alpha(0)=1$, $\beta(0)=\gamma(0)=0$ one checks
+$F(0)=F'(0)=F''(0)=0$. The coefficients of $F=\sum c_nz^n$
 satisfy $c_{n+3}=\frac{c_n}{(n+1)(n+2)(n+3)}$ and $c_0=c_1=c_2=0$, so $F=0$.
-(iv) $e^z=\alpha+\gamma+\beta$, $e^{\omega z}=\alpha+\omega\gamma+\omega^2\beta$ and $e^{\omega^2z}=\alpha+\omega^2\gamma+\omega\beta$ (sort the terms
+(iv) $e^z=\alpha+\gamma+\beta$, $e^{\omega z}=\alpha+\omega\gamma+\omega^2\beta$
+and $e^{\omega^2z}=\alpha+\omega^2\gamma+\omega\beta$ (sort the terms
 of $\sum\frac{(\omega z)^n}{n!}$ by $n$ modulo $3$). Using the factorisation
-$a^3+b^3+c^3-3abc=(a+b+c)(a+\omega b+\omega^2c)(a+\omega^2b+\omega c)$ with $a=\alpha$, $b=\gamma$, $c=\beta$:
+$a^3+b^3+c^3-3abc=(a+b+c)(a+\omega b+\omega^2c)(a+\omega^2b+\omega c)$
+with $a=\alpha$, $b=\gamma$, $c=\beta$:
 $\alpha^3+\beta^3+\gamma^3-3\alpha\beta\gamma=e^{(1+\omega+\omega^2)z}=1$.
 (v) By (ii), and $\cos A-\cos B=-2\sin\frac{A+B}2\sin\frac{A-B}2$,
-$\alpha-\beta=\frac23e^{-z/2}\bigl(\cos\frac{\sqrt3z}2-\cos(\frac{\sqrt3z}2+\frac{2\pi}3)\bigr)=\frac2{\sqrt3}e^{-z/2}\sin\bigl(\frac{\sqrt3z}2+\frac\pi3\bigr)$. The zeros of $\sin$
-are $n\pi$, $n\in\Z$, so $\alpha=\beta$ iff $\frac{\sqrt3z}2=n\pi-\frac\pi3$, that is $z=(3n-1)\frac{2\pi}{3\sqrt3}$.
+$\alpha-\beta=\frac23e^{-z/2}\bigl(\cos\frac{\sqrt3z}2-\cos(\frac{\sqrt3z}2
+  +\frac{2\pi}3)\bigr)=\frac2{\sqrt3}e^{-z/2}\sin\bigl(\frac{\sqrt3z}2+\frac\pi3\bigr)$. The zeros of $\sin$
+are $n\pi$, $n\in\Z$, so $\alpha=\beta$ iff
+$\frac{\sqrt3z}2=n\pi-\frac\pi3$, that is $z=(3n-1)\frac{2\pi}{3\sqrt3}$.
 
 \begin{stexercise}{10.10}{Every $p$-th coefficient}
 Generalise Exercise~10.8 to $\sum a_{pn+k}z^{pn+k}$.
 \end{stexercise}
 \solutionhead
 With $\omega=e^{2\pi i/p}$ and $0\le k<p$:
-$\sum_na_{pn+k}z^{pn+k}=\frac1p\sum_{j=0}^{p-1}\omega^{-jk}f(\omega^jz)$, because $\frac1p\sum_{j=0}^{p-1}\omega^{jm}$ is $1$ if $p\mid m$ and $0$
+$\sum_na_{pn+k}z^{pn+k}=\frac1p\sum_{j=0}^{p-1}\omega^{-jk}f(\omega^jz)$,
+because $\frac1p\sum_{j=0}^{p-1}\omega^{jm}$ is $1$ if $p\mid m$ and $0$
 otherwise.
 
 \begin{stexercise}{10.11}{When Cauchy's estimate is sharp}
-Show that equality in Cauchy's estimate $\abs{a_n}\le M(r)/r^n$ holds iff $f(z)=Kz^n$.
+Show that equality in Cauchy's estimate
+$\abs{a_n}\le M(r)/r^n$ holds iff $f(z)=Kz^n$.
 \end{stexercise}
 \solutionhead
-(Centre $0$, $f$ holomorphic on a neighbourhood of $\cball0r$, $M(r)=\max_{\abs z=r}\abs f$.) If
-$f=Kz^n$, then $a_n=K$ and $M(r)=\abs Kr^n$: equality. Conversely, by Exercise~10.15,
-$\sum_k\abs{a_k}^2r^{2k}\le M(r)^2$; if $\abs{a_n}r^n=M(r)$, then $a_k=0$ for all $k\ne n$, and $f(z)=a_nz^n$ on the
+(Centre $0$, $f$ holomorphic on a neighbourhood
+of $\cball0r$, $M(r)=\max_{\abs z=r}\abs f$.) If
+$f=Kz^n$, then $a_n=K$ and $M(r)=\abs Kr^n$:
+equality. Conversely, by Exercise~10.15,
+$\sum_k\abs{a_k}^2r^{2k}\le M(r)^2$; if $\abs{a_n}r^n=M(r)$,
+then $a_k=0$ for all $k\ne n$, and $f(z)=a_nz^n$ on the
 disc of convergence, hence (identity theorem) wherever $f$ is defined on the
 domain.
 
 \begin{stexercise}{10.12}{Mean value}
-Show that the mean of $f$ over a circle $\partial D$ centred at $z_0$ is $f(z_0)$.
+Show that the mean of $f$ over a circle
+$\partial D$ centred at $z_0$ is $f(z_0)$.
 \end{stexercise}
 \solutionhead
 By Cauchy's formula with $z=z_0+re^{i\theta}$, $\dd z=ire^{i\theta}\dd\theta$:
-$f(z_0)=\frac1{2\pi i}\int_{\partial D}\frac{f(z)}{z-z_0}\dd z=\frac1{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\dd\theta$.
+$f(z_0)=\frac1{2\pi i}\int_{\partial D}\frac{f(z)}{z-z_0}\dd
+z=\frac1{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\dd\theta$.
 
 \begin{stexercise}{10.13}{Polynomial growth}
-If $f$ is entire with $\abs{f(z)}\le K\abs z^c$, show $f$ is a polynomial of degree $\le c$.
+If $f$ is entire with $\abs{f(z)}\le K\abs z^c$,
+show $f$ is a polynomial of degree $\le c$.
 \end{stexercise}
 \solutionhead
-Cauchy's estimate on $\abs z=r$ gives $\abs{a_n}\le\frac{Kr^c}{r^n}\to0$ as $r\to\infty$ for $n>c$. So $a_n=0$ for $n>c$.
+Cauchy's estimate on $\abs z=r$ gives $\abs{a_n}\le\frac{Kr^c}{r^n}\to0$
+as $r\to\infty$ for $n>c$. So $a_n=0$ for $n>c$.
 
 \begin{stexercise}{10.14}{Propagating equality}
-If $f,g$ are holomorphic on the strip $\abs{\Im z}<2$ and equal on $\abs z<0.01$, show $f=g$ on
+If $f,g$ are holomorphic on the strip $\abs{\Im z}<2$
+and equal on $\abs z<0.01$, show $f=g$ on
 the strip.
 \end{stexercise}
 \solutionhead
-The Taylor series of $f$ and $g$ at a point $c$ converge to them on the largest disc
-centred at $c$ inside the strip (their Taylor theorem), of radius $2-\abs{\Im c}$. At $0$ the
-coefficients agree (they are derivatives at $0$, computed on $\abs z<0.01$), so $f=g$ on
-$\ball02$. Then $f=g$ near $1$, so the series at $1$ agree and $f=g$ on $\ball12$; by
-induction $f=g$ on $\ball k2$ for all $k\in\Z$. These discs cover $\R$, so $f=g$ near every
-real $x$, and then on $\ball x2$; every point $x+iy$ of the strip lies in $\ball x2$.
+The Taylor series of $f$ and $g$ at a point
+$c$ converge to them on the largest disc
+centred at $c$ inside the strip (their Taylor
+theorem), of radius $2-\abs{\Im c}$. At $0$ the
+coefficients agree (they are derivatives at
+$0$, computed on $\abs z<0.01$), so $f=g$ on
+$\ball02$. Then $f=g$ near $1$, so the series
+at $1$ agree and $f=g$ on $\ball12$; by
+induction $f=g$ on $\ball k2$ for all $k\in\Z$.
+These discs cover $\R$, so $f=g$ near every
+real $x$, and then on $\ball x2$; every point
+$x+iy$ of the strip lies in $\ball x2$.
 
 \begin{stexercise}{10.15}{Parseval}
-Show $\frac1{2\pi}\int_0^{2\pi}\abs{f(z_0+re^{i\theta})}^2\dd\theta=\sum\abs{a_n}^2r^{2n}$, deduce $\sum\abs{a_n}^2r^{2n}\le M(r)^2$, and the maximum
+Show $\frac1{2\pi}\int_0^{2\pi}\abs{f(z_0+re^{i\theta})}^2\dd\theta
+  =\sum\abs{a_n}^2r^{2n}$, deduce $\sum\abs{a_n}^2r^{2n}\le M(r)^2$, and the maximum
 modulus theorem.
 \end{stexercise}
 \solutionhead
 $f(z_0+re^{i\theta})=\sum a_nr^ne^{in\theta}$, uniformly in $\theta$, so
-$\abs f^2=\sum_{m,n}a_m\bar a_nr^{m+n}e^{i(m-n)\theta}$ uniformly, and integrating term by term with
-$\frac1{2\pi}\int_0^{2\pi}e^{ik\theta}\dd\theta=\delta_{k0}$ gives Parseval. The left side is at most $M(r)^2$. If $\abs f$ has a
+$\abs f^2=\sum_{m,n}a_m\bar a_nr^{m+n}e^{i(m-n)\theta}$
+uniformly, and integrating term by term with
+$\frac1{2\pi}\int_0^{2\pi}e^{ik\theta}\dd\theta=\delta_{k0}$ gives
+Parseval. The left side is at most $M(r)^2$. If $\abs f$ has a
 local maximum at $z_0$, then for small $r$, $M(r)\le\abs{f(z_0)}=\abs{a_0}$, so
-$\abs{a_0}^2+\sum_{n\ge1}\abs{a_n}^2r^{2n}\le\abs{a_0}^2$, forcing $a_n=0$ for $n\ge1$: $f$ is constant near $z_0$, hence on the
+$\abs{a_0}^2+\sum_{n\ge1}\abs{a_n}^2r^{2n}\le\abs{a_0}^2$, forcing
+$a_n=0$ for $n\ge1$: $f$ is constant near $z_0$, hence on the
 domain (Exercise~10.19, or the identity theorem).
 
 \begin{stexercise}{10.16}{Level curves of polynomials}
-For a polynomial $p$ of degree $n$ and $R>0$, show that $\{\abs{p(z)}=R\}$ has at most $n$
+For a polynomial $p$ of degree $n$ and $R>0$,
+show that $\{\abs{p(z)}=R\}$ has at most $n$
 components.
 \end{stexercise}
 \solutionhead
-Let $U=\{\abs p<R\}$ (open, bounded) and $L=\{\abs p=R\}$. (a) Each component $V$ of $U$
-contains a zero of $p$: otherwise $1/p$ is holomorphic on $V$, continuous on $\cl V$,
-$\abs{1/p}=\frac1R$ on $\partial V\subseteq L$ and $>\frac1R$ inside, contradicting the maximum modulus
-theorem. So $U$ has at most $n$ components $V_1,\dots,V_k$. (b) $L=\bigcup\partial V_j$: clearly
-$\partial V_j\subseteq L$; conversely, near $z_0\in L$ the non-constant $p$ takes values of modulus $<R$
+Let $U=\{\abs p<R\}$ (open, bounded) and
+$L=\{\abs p=R\}$. (a) Each component $V$ of $U$
+contains a zero of $p$: otherwise $1/p$ is
+holomorphic on $V$, continuous on $\cl V$,
+$\abs{1/p}=\frac1R$ on $\partial V\subseteq L$ and
+$>\frac1R$ inside, contradicting the maximum modulus
+theorem. So $U$ has at most $n$ components
+$V_1,\dots,V_k$. (b) $L=\bigcup\partial V_j$: clearly
+$\partial V_j\subseteq L$; conversely, near $z_0\in L$
+the non-constant $p$ takes values of modulus $<R$
 (open mapping, or the maximum modulus theorem for $1/p$), so $z_0\in\cl U$, and
 $z_0\notin U$; so $z_0$ lies in some $\cl V_j\setminus V_j=\partial V_j$.
-(c) Each component of $W=\{\abs p>R\}$ is unbounded: on a bounded one, $\abs p$ would
-exceed $R$ inside and equal $R$ on the boundary, against the maximum modulus theorem.
-(d) $\C\setminus V_j$ is connected. As $V_j$ is bounded, $\C\setminus V_j$ has exactly one unbounded
-component $E$, which is closed. Let $H$ be a bounded component and $z_0\in H$. If
-$\abs{p(z_0)}>R$, the component of $W$ through $z_0$ is connected, unbounded and inside
-$\C\setminus V_j$, so it lies in $E$: impossible. If $\abs{p(z_0)}=R$, points of $W$ accumulate at $z_0$ (open
-mapping), and they lie in $E$ by (c), so $z_0\in\cl E=E$: impossible. Hence $H\subseteq U$, and
-being connected, $H$ lies in one $V_k$; then $V_k\subseteq\C\setminus V_j$ is connected and meets $H$, so
+(c) Each component of $W=\{\abs p>R\}$ is
+unbounded: on a bounded one, $\abs p$ would
+exceed $R$ inside and equal $R$ on the
+boundary, against the maximum modulus theorem.
+(d) $\C\setminus V_j$ is connected. As $V_j$ is
+bounded, $\C\setminus V_j$ has exactly one unbounded
+component $E$, which is closed. Let $H$
+be a bounded component and $z_0\in H$. If
+$\abs{p(z_0)}>R$, the component of $W$ through
+$z_0$ is connected, unbounded and inside
+$\C\setminus V_j$, so it lies in $E$: impossible. If
+$\abs{p(z_0)}=R$, points of $W$ accumulate at $z_0$ (open
+mapping), and they lie in $E$ by (c), so
+$z_0\in\cl E=E$: impossible. Hence $H\subseteq U$, and
+being connected, $H$ lies in one $V_k$; then
+$V_k\subseteq\C\setminus V_j$ is connected and meets $H$, so
 $H=V_k$, a non-empty set both open and closed in $\C$: impossible.
-(e) A standard fact of plane topology (see Newman, \emph{Elements of the Topology of
+(e) A standard fact of plane topology (see
+Newman, \emph{Elements of the Topology of
 Plane Sets of Points}) says that the boundary of a bounded domain
-with connected complement is connected. So each $\partial V_j$ is a connected subset of $L$
-and lies in one component of $L$; by (b) every component of $L$ contains some $\partial V_j$.
+with connected complement is connected. So each
+$\partial V_j$ is a connected subset of $L$
+and lies in one component of $L$; by (b) every
+component of $L$ contains some $\partial V_j$.
 Hence $L$ has at most $k\le n$ components.
 
 \begin{stexercise}{10.17}{A maximum}
 For $x^2+y^2\le a^2$, show $(1+x)^2+y^2$ is largest at $x=a$, $y=0$.
 \end{stexercise}
 \solutionhead
-$(1+x)^2+y^2=\abs{1+z}^2\le(1+\abs z)^2\le(1+a)^2$, with equality at $z=a$. (The maximum modulus
+$(1+x)^2+y^2=\abs{1+z}^2\le(1+\abs z)^2\le(1+a)^2$,
+with equality at $z=a$. (The maximum modulus
 theorem says in advance that the maximum is on $\abs z=a$.)
 
 \begin{stexercise}{10.18}{Another maximum}
 For $x^2+y^2\le1$, show $(x^2-y^2-1)^2+4x^2y^2$ is largest at $x=0$, $y=\pm1$.
 \end{stexercise}
 \solutionhead
-The expression is $\abs{z^2-1}^2$. On $\abs z\le1$, $\abs{z^2-1}\le\abs z^2+1\le2$, with equality iff $\abs z=1$ and
+The expression is $\abs{z^2-1}^2$. On $\abs z\le1$,
+$\abs{z^2-1}\le\abs z^2+1\le2$, with equality iff $\abs z=1$ and
 $z^2=-1$, that is $z=\pm i$. The maximum is $4$.
 
 \begin{stexercise}{10.19}{Zeros}
-Show that the zeros of $f$ holomorphic on a domain are all isolated and of finite
+Show that the zeros of $f$ holomorphic on
+a domain are all isolated and of finite
 order, unless $f\equiv0$.
 \end{stexercise}
 \solutionhead
-Let $A$ be the set of points where all derivatives of $f$ vanish. $A$ is closed (each
-$f^{(n)}$ is continuous), and open (at $a\in A$ the Taylor series is $0$, so $f=0$ on a disc
-around $a$, where all derivatives vanish). As $D$ is connected, $A=\emptyset$ or $A=D$. If
-$A=\emptyset$, every zero $z_0$ has a finite order $m$ (the first non-zero derivative), and
-$f(z)=(z-z_0)^mg(z)$ with $g(z_0)\ne0$; $g\ne0$ near $z_0$ by continuity, so $z_0$ is isolated
+Let $A$ be the set of points where all
+derivatives of $f$ vanish. $A$ is closed (each
+$f^{(n)}$ is continuous), and open (at $a\in A$
+the Taylor series is $0$, so $f=0$ on a disc
+around $a$, where all derivatives vanish). As
+$D$ is connected, $A=\emptyset$ or $A=D$. If
+$A=\emptyset$, every zero $z_0$ has a finite
+order $m$ (the first non-zero derivative), and
+$f(z)=(z-z_0)^mg(z)$ with $g(z_0)\ne0$; $g\ne0$
+near $z_0$ by continuity, so $z_0$ is isolated
 (Proposition~\bookref{cauchy-formula:prop:order} of the book).
 
 \begin{stexercise}{10.20}{An asymptotic series}
-For $f(x)=\int_x^\infty t^{-1}e^{x-t}\dd t$ ($x>0$) and $h_n(x)=(-1)^nn!x^{-(n+1)}$, show
-$f=\sum_{n<N}h_n+R_N$ with $R_N=(-1)^NN!\int_x^\infty e^{x-t}t^{-(N+1)}\dd t$, that $\sum h_n(x)$ diverges, and that
+For $f(x)=\int_x^\infty t^{-1}e^{x-t}\dd t$
+($x>0$) and $h_n(x)=(-1)^nn!x^{-(n+1)}$, show
+$f=\sum_{n<N}h_n+R_N$ with $R_N=(-1)^NN!\int_x^\infty e^{x-t}t^{-(N+1)}\dd t$,
+that $\sum h_n(x)$ diverges, and that
 $\abs{f(x)-\sum_{n=0}^Nh_n(x)}<N!x^{-(N+1)}$.
 \end{stexercise}
 \solutionhead
-Let $I_k=\int_x^\infty t^{-k}e^{x-t}\dd t$. Integrating by parts, $I_k=x^{-k}-kI_{k+1}$. Starting from $f=I_1$
-and iterating gives the expansion with $R_N=(-1)^NN!\,I_{N+1}$. The series diverges since
-$\abs{h_{n+1}/h_n}=\frac{n+1}x\to\infty$. Since $t^{-(N+1)}<x^{-(N+1)}$ for $t>x$ and $\int_x^\infty e^{x-t}\dd t=1$,
-$0<N!I_{N+1}<N!x^{-(N+1)}=\abs{h_N}$; and $R_N$, $h_N$ have the same sign $(-1)^N$. Hence
-$\abs{f-\sum_{n\le N}h_n}=\abs{R_N-h_N}<\abs{h_N}=N!x^{-(N+1)}$ (and also $=\abs{R_{N+1}}<(N+1)!x^{-(N+2)}$). For fixed
-$N$ this tends to $0$ as $x\to\infty$, although for fixed $x$ the terms eventually grow: the
+Let $I_k=\int_x^\infty t^{-k}e^{x-t}\dd t$. Integrating
+by parts, $I_k=x^{-k}-kI_{k+1}$. Starting from $f=I_1$
+and iterating gives the expansion with
+$R_N=(-1)^NN!\,I_{N+1}$. The series diverges since
+$\abs{h_{n+1}/h_n}=\frac{n+1}x\to\infty$. Since
+$t^{-(N+1)}<x^{-(N+1)}$ for $t>x$ and $\int_x^\infty e^{x-t}\dd t=1$,
+$0<N!I_{N+1}<N!x^{-(N+1)}=\abs{h_N}$; and
+$R_N$, $h_N$ have the same sign $(-1)^N$. Hence
+$\abs{f-\sum_{n\le N}h_n}=\abs{R_N-h_N}<\abs{h_N}=N!x^{-(N+1)}$
+(and also $=\abs{R_{N+1}}<(N+1)!x^{-(N+2)}$). For fixed
+$N$ this tends to $0$ as $x\to\infty$, although
+for fixed $x$ the terms eventually grow: the
 best approximation is obtained by stopping near the smallest term, $N\approx x$.

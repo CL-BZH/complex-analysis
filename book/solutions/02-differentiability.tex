@@ -40,7 +40,8 @@ be $0$, but $f(h)/\abs h=\frac1{\sqrt2}$ along the diagonal.)
 \solution{differentiability:exr:polar}
 By the chain rule, with $x=r\cos\theta$, $y=r\sin\theta$,
 \begin{align*}
-  U_r&=u_x\cos\theta+u_y\sin\theta, & U_\theta&=r(-u_x\sin\theta+u_y\cos\theta),\\
+  U_r&=u_x\cos\theta+u_y\sin\theta, &
+  U_\theta&=r(-u_x\sin\theta+u_y\cos\theta),\\
   V_r&=v_x\cos\theta+v_y\sin\theta, & V_\theta&=r(-v_x\sin\theta+v_y\cos\theta).
 \end{align*}
 Put $A=u_x-v_y$ and $B=u_y+v_x$; the Cauchy--Riemann equations say $A=B=0$.
@@ -50,7 +51,8 @@ Then
   V_r+\tfrac1rU_\theta=B\cos\theta-A\sin\theta .
 \]
 If $A=B=0$, both vanish. Conversely, if both vanish, $(A,B)$ is in the kernel
-of the matrix $\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$,
+of the matrix
+$\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}$,
 which has determinant $1$; so $A=B=0$.
 
 For $z^n=r^ne^{in\theta}$: $U=r^n\cos n\theta$, $V=r^n\sin n\theta$, so
@@ -84,7 +86,8 @@ constant, and so is $f$ by the same proposition.
 The Wirtinger derivatives are linear combinations of $\partial_x$ and
 $\partial_y$, so they are linear and satisfy the product rule. With
 $\partial_zz=1$, $\partial_{\conj z}z=0$, $\partial_z\conj z=0$,
-$\partial_{\conj z}\conj z=1$ (Example~\ref*{book-differentiability:ex:wirtinger}):
+$\partial_{\conj z}\conj z=1$
+(Example~\ref*{book-differentiability:ex:wirtinger}):
 
 $z^2\conj z$: $\partial_z=2z\conj z=2\abs z^2$, $\partial_{\conj z}=z^2$.
 
@@ -158,7 +161,8 @@ $(-\infty,0]$ because $2\theta\ne\pm\pi$ and $r\ne0$). It is injective:
 $z_1^2=z_2^2$ means $z_1=\pm z_2$, and $z$ and $-z$ are not both in $U$. So $g$
 is the inverse of $f$. It is continuous because $\abs w$ and $\Arg w$ are
 continuous on $V$ (Exercise~\ref*{book-complex-plane:exr:arg}). Since
-$f'(z)=2z\ne0$ on $U$, Proposition~\ref*{book-differentiability:prop:inverse} gives
+$f'(z)=2z\ne0$ on $U$,
+Proposition~\ref*{book-differentiability:prop:inverse} gives
 \[
   g'(w)=\frac1{f'(g(w))}=\frac1{2g(w)} .
 \]

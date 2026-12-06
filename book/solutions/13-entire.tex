@@ -5,143 +5,202 @@
 \solution{entire:exr:products}
 $1-\frac1{n^2}=\frac{(n-1)(n+1)}{n\cdot n}$, so the partial product telescopes:
 \[
-  \prod_{n=2}^N\Bigl(1-\frac1{n^2}\Bigr)=\frac{1\cdot2\cdots(N-1)}{2\cdot3\cdots N}\cdot\frac{3\cdot4\cdots(N+1)}{2\cdot3\cdots N}=\frac1N\cdot\frac{N+1}2\to\frac12.
+  \prod_{n=2}^N\Bigl(1-\frac1{n^2}\Bigr)=\frac{1\cdot2\cdots(N-1)}{2\cdot3\cdots
+  N}\cdot\frac{3\cdot4\cdots(N+1)}{2\cdot3\cdots
+  N}=\frac1N\cdot\frac{N+1}2\to\frac12.
 \]
 For $\abs z<1$, $(1-z)(1+z)=1-z^2$, $(1-z^2)(1+z^2)=1-z^4$, and by induction
-$(1-z)\prod_{n=0}^N(1+z^{2^n})=1-z^{2^{N+1}}\to1$. So the partial products tend to
-$\frac1{1-z}\ne0$ (and $\sum\abs z^{2^n}<\infty$, as Proposition~\ref*{book-entire:prop:product}
+$(1-z)\prod_{n=0}^N(1+z^{2^n})=1-z^{2^{N+1}}\to1$.
+So the partial products tend to
+$\frac1{1-z}\ne0$ (and $\sum\abs z^{2^n}<\infty$,
+as Proposition~\ref*{book-entire:prop:product}
 predicts). This is the uniqueness of binary expansions in disguise: every
 $m\ge0$ is a sum of distinct powers of $2$ in exactly one way.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:euler-product}
 Let $\Re s=\sigma>1$. For each prime $p$, $\abs{p^{-s}}<1$ and
-$\frac1{1-p^{-s}}=\sum_{k\ge0}p^{-ks}$, absolutely convergent. For $x\ge2$, multiplying the
+$\frac1{1-p^{-s}}=\sum_{k\ge0}p^{-ks}$, absolutely
+convergent. For $x\ge2$, multiplying the
 finitely many absolutely convergent series for $p\le x$ and using unique
 factorisation,
 \[
   \prod_{p\le x}\frac1{1-p^{-s}}=\sum_{n\in N_x}n^{-s},
 \]
-where $N_x$ is the set of $n\ge1$ whose prime factors are all $\le x$. It contains
+where $N_x$ is the set of $n\ge1$ whose
+prime factors are all $\le x$. It contains
 $\{1,\dots,\lfloor x\rfloor\}$, so
-$\abs{\zeta(s)-\sum_{n\in N_x}n^{-s}}\le\sum_{n>x}n^{-\sigma}\to0$ as $x\to\infty$. Hence the partial products
+$\abs{\zeta(s)-\sum_{n\in N_x}n^{-s}}\le\sum_{n>x}n^{-\sigma}\to0$
+as $x\to\infty$. Hence the partial products
 converge to $\zeta(s)$.
 
-The product converges in the sense of Definition~\ref*{book-entire:def:product}: write
-$\frac1{1-p^{-s}}=1+a_p$ with $a_p=\frac{p^{-s}}{1-p^{-s}}$, so $\abs{a_p}\le\frac{p^{-\sigma}}{1-2^{-\sigma}}$ and $\sum_p\abs{a_p}<\infty$.
+The product converges in the sense of
+Definition~\ref*{book-entire:def:product}: write
+$\frac1{1-p^{-s}}=1+a_p$ with $a_p=\frac{p^{-s}}{1-p^{-s}}$, so
+$\abs{a_p}\le\frac{p^{-\sigma}}{1-2^{-\sigma}}$ and $\sum_p\abs{a_p}<\infty$.
 No factor vanishes, so by Proposition~\ref*{book-entire:prop:product} the limit
 $\zeta(s)$ is non-zero.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:cos}
 For $z\notin\frac12+\Z$ (and then everywhere, both sides being entire), use
-$\cos\pi z=\frac{\sin2\pi z}{2\sin\pi z}$ for $z\notin\Z$ and Theorem~\ref*{book-entire:thm:cot-sin} at the
+$\cos\pi z=\frac{\sin2\pi z}{2\sin\pi z}$ for $z\notin\Z$
+and Theorem~\ref*{book-entire:thm:cot-sin} at the
 level of partial products:
 \[
-  \frac{2\pi z\prod_{n\le2N}\bigl(1-\frac{4z^2}{n^2}\bigr)}{2\pi z\prod_{m\le N}\bigl(1-\frac{z^2}{m^2}\bigr)}
+  \frac{2\pi z\prod_{n\le2N}\bigl(1-\frac{4z^2}{n^2}\bigr)}{2\pi
+  z\prod_{m\le N}\bigl(1-\frac{z^2}{m^2}\bigr)}
   =\prod_{k=1}^N\Bigl(1-\frac{4z^2}{(2k-1)^2}\Bigr),
 \]
-because the even indices $n=2m$ in the numerator give the factors $1-\frac{z^2}{m^2}$ of
-the denominator. Letting $N\to\infty$ gives the product for $\cos\pi z$ on $\C\setminus\Z$
+because the even indices $n=2m$ in the numerator
+give the factors $1-\frac{z^2}{m^2}$ of
+the denominator. Letting $N\to\infty$ gives
+the product for $\cos\pi z$ on $\C\setminus\Z$
 (off the zeros of $\sin\pi z$); both sides are entire (the product converges by
-Theorem~\ref*{book-entire:thm:holomorphic-product}), so the identity holds on $\C$. At
-$z=\frac14$: $\cos\frac\pi4=\frac1{\sqrt2}=\prod_{n\ge1}\bigl(1-\frac1{4(2n-1)^2}\bigr)$.
+Theorem~\ref*{book-entire:thm:holomorphic-product}),
+so the identity holds on $\C$. At
+$z=\frac14$:
+$\cos\frac\pi4=\frac1{\sqrt2}=\prod_{n\ge1}\bigl(1-\frac1{4(2n-1)^2}\bigr)$.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:prescribed}
-Fix $R>0$. For the $n$ with $\abs{a_n}\ge R$ (all but finitely many) and $\abs z\le R$,
+Fix $R>0$. For the $n$ with $\abs{a_n}\ge R$
+(all but finitely many) and $\abs z\le R$,
 Lemma~\ref*{book-entire:lem:elementary} gives
-$\abs{1-E_p(z/a_n)}\le\abs{z/a_n}^{p+1}\le R^{p+1}\abs{a_n}^{-p-1}$, a summable bound. By
-Theorem~\ref*{book-entire:thm:holomorphic-product} the product converges uniformly on
+$\abs{1-E_p(z/a_n)}\le\abs{z/a_n}^{p+1}\le R^{p+1}\abs{a_n}^{-p-1}$,
+a summable bound. By
+Theorem~\ref*{book-entire:thm:holomorphic-product}
+the product converges uniformly on
 $\ball0R$ to a holomorphic function whose zeros are the zeros of the factors,
-that is the $a_n$ with their multiplicities ($E_p$ vanishes only at $1$, simply).
+that is the $a_n$ with their multiplicities
+($E_p$ vanishes only at $1$, simply).
 
 For $a_n=\sqrt n$: $\sum n^{-(p+1)/2}<\infty$ iff $p\ge2$. So
 \[
-  f(z)=\prod_{n\ge1}E_2\Bigl(\frac z{\sqrt n}\Bigr)=\prod_{n\ge1}\Bigl(1-\frac z{\sqrt n}\Bigr)\exp\Bigl(\frac z{\sqrt n}+\frac{z^2}{2n}\Bigr)
+  f(z)=\prod_{n\ge1}E_2\Bigl(\frac z{\sqrt n}\Bigr)=\prod_{n\ge1}\Bigl(1-\frac
+  z{\sqrt n}\Bigr)\exp\Bigl(\frac z{\sqrt n}+\frac{z^2}{2n}\Bigr)
 \]
-works. (With $p=1$ the factors $(1-\frac z{\sqrt n})e^{z/\sqrt n}=1-\frac{z^2}{2n}+\cdots$ would give the
+works. (With $p=1$ the factors
+$(1-\frac z{\sqrt n})e^{z/\sqrt n}=1-\frac{z^2}{2n}+\cdots$ would give the
 divergent $\sum\frac{\abs z^2}{2n}$.)
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:sin-squared}
-By Theorem~\ref*{book-entire:thm:cot-sin}, $\pi\cot\pi z=\lim_{N}\sum_{\abs n\le N}\frac1{z-n}$ uniformly on compact
-subsets of $\C\setminus\Z$ (pairing $n$ and $-n$ gives $\frac{2z}{z^2-n^2}$). Differentiating
-(Theorem~\ref*{book-cauchy-formula:thm:weierstrass}) and using $(\cot w)'=-\frac1{\sin^2w}$,
+By Theorem~\ref*{book-entire:thm:cot-sin},
+$\pi\cot\pi z=\lim_{N}\sum_{\abs n\le N}\frac1{z-n}$ uniformly on compact
+subsets of $\C\setminus\Z$ (pairing $n$ and $-n$
+gives $\frac{2z}{z^2-n^2}$). Differentiating
+(Theorem~\ref*{book-cauchy-formula:thm:weierstrass})
+and using $(\cot w)'=-\frac1{\sin^2w}$,
 \[
-  -\frac{\pi^2}{\sin^2\pi z}=-\lim_N\sum_{\abs n\le N}\frac1{(z-n)^2}=-\sum_{n\in\Z}\frac1{(z-n)^2},
+  -\frac{\pi^2}{\sin^2\pi z}=-\lim_N\sum_{\abs n\le
+  N}\frac1{(z-n)^2}=-\sum_{n\in\Z}\frac1{(z-n)^2},
 \]
 the last series converging absolutely. Hence
-$\frac{\pi^2}{\sin^2\pi z}-\frac1{z^2}=\sum_{n\ne0}\frac1{(z-n)^2}$, and the right side is continuous at $0$
-(uniform convergence near $0$) with value $2\sum_{n\ge1}\frac1{n^2}$. On the left, from
+$\frac{\pi^2}{\sin^2\pi z}-\frac1{z^2}=\sum_{n\ne0}\frac1{(z-n)^2}$,
+and the right side is continuous at $0$
+(uniform convergence near $0$) with value
+$2\sum_{n\ge1}\frac1{n^2}$. On the left, from
 $\sin\pi z=\pi z\bigl(1-\frac{\pi^2z^2}6+O(z^4)\bigr)$,
-$\frac{\pi^2}{\sin^2\pi z}=\frac1{z^2}\bigl(1+\frac{\pi^2z^2}3+O(z^4)\bigr)$, so the limit is $\frac{\pi^2}3$. Thus
+$\frac{\pi^2}{\sin^2\pi z}=\frac1{z^2}\bigl(1+\frac{\pi^2z^2}3+O(z^4)\bigr)$,
+so the limit is $\frac{\pi^2}3$. Thus
 $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:gamma-values}
-The reflection formula at $z=\frac12$ gives $\Gamma(\frac12)^2=\frac\pi{\sin(\pi/2)}=\pi$, and
-$\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t>0$, so $\Gamma(\frac12)=\sqrt\pi$. With $t=x^2$,
-$\Gamma(\frac12)=\int_0^\infty x^{-1}e^{-x^2}2x\dd x=2\int_0^\infty e^{-x^2}\dd x$, so $\int_\R e^{-x^2}\dd x=\sqrt\pi$. By the
+The reflection formula at $z=\frac12$ gives
+$\Gamma(\frac12)^2=\frac\pi{\sin(\pi/2)}=\pi$, and
+$\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t>0$,
+so $\Gamma(\frac12)=\sqrt\pi$. With $t=x^2$,
+$\Gamma(\frac12)=\int_0^\infty x^{-1}e^{-x^2}2x\dd x=2\int_0^\infty
+e^{-x^2}\dd x$, so $\int_\R e^{-x^2}\dd x=\sqrt\pi$. By the
 functional equation,
 \[
-  \Gamma\bigl(n+\tfrac12\bigr)=\bigl(n-\tfrac12\bigr)\bigl(n-\tfrac32\bigr)\cdots\tfrac12\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi.
+  \Gamma\bigl(n+\tfrac12\bigr)=\bigl(n-\tfrac12\bigr)\bigl(n-\tfrac32\bigr)
+    \cdots\tfrac12\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi.
 \]
-For real $y\ne0$: since $\overline{t^{z-1}}=t^{\bar z-1}$ for $t>0$, the integral gives
-$\Gamma(\bar z)=\overline{\Gamma(z)}$ for $\Re z>0$. The function $z\mapsto\overline{\Gamma(\bar z)}$ is meromorphic on $\C$
-(as in the proof of Theorem~\ref*{book-continuation:thm:reflection}), so the identity
-holds on the connected set $\C\setminus\{0,-1,\dots\}$. Then, using $\Gamma(1-iy)=-iy\Gamma(-iy)$ and the reflection
+For real $y\ne0$: since $\overline{t^{z-1}}=t^{\bar z-1}$
+for $t>0$, the integral gives
+$\Gamma(\bar z)=\overline{\Gamma(z)}$ for $\Re z>0$. The function
+$z\mapsto\overline{\Gamma(\bar z)}$ is meromorphic on $\C$
+(as in the proof of
+Theorem~\ref*{book-continuation:thm:reflection}), so the identity
+holds on the connected set $\C\setminus\{0,-1,\dots\}$.
+Then, using $\Gamma(1-iy)=-iy\Gamma(-iy)$ and the reflection
 formula with $\sin(i\pi y)=i\sinh\pi y$,
 \[
-  \abs{\Gamma(iy)}^2=\Gamma(iy)\Gamma(-iy)=\frac{\Gamma(iy)\Gamma(1-iy)}{-iy}=\frac{\pi}{-iy\cdot i\sinh\pi y}=\frac\pi{y\sinh\pi y}.
+  \abs{\Gamma(iy)}^2=\Gamma(iy)\Gamma(-iy)=\frac{\Gamma(iy)\Gamma(1-iy)}{-iy}
+    =\frac{\pi}{-iy\cdot i\sinh\pi y}=\frac\pi{y\sinh\pi y}.
 \]
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:digamma}
-From $\psi(z)=-\gamma-\frac1z+\sum_{k\ge1}\bigl(\frac1k-\frac1{z+k}\bigr)$: at $z=1$ the series telescopes,
+From $\psi(z)=-\gamma-\frac1z+\sum_{k\ge1}\bigl(\frac1k-\frac1{z+k}\bigr)$:
+at $z=1$ the series telescopes,
 $\sum_{k\ge1}(\frac1k-\frac1{k+1})=1$, so $\psi(1)=-\gamma-1+1=-\gamma$. Next,
 \[
-  \psi(z+1)-\psi(z)=-\frac1{z+1}+\frac1z+\sum_{k\ge1}\Bigl(\frac1{z+k}-\frac1{z+k+1}\Bigr)=-\frac1{z+1}+\frac1z+\frac1{z+1}=\frac1z
+  \psi(z+1)-\psi(z)=-\frac1{z+1}+\frac1z+\sum_{k\ge1}\Bigl(\frac1{z+k}-\frac1{z
+    +k+1}\Bigr)=-\frac1{z+1}+\frac1z+\frac1{z+1}=\frac1z
 \]
-(again a telescoping series). This also follows from $\Gamma(z+1)=z\Gamma(z)$ by taking
-logarithmic derivatives. The series for $\psi$ converges uniformly on compact sets
-off $0,-1,\dots$ (its terms are $\frac z{k(z+k)}=O(k^{-2})$), so it may be differentiated
-term by term: $\psi'(z)=\frac1{z^2}+\sum_{k\ge1}\frac1{(z+k)^2}=\sum_{k\ge0}\frac1{(z+k)^2}$. At $z=1$,
-$\psi'(1)=\sum_{m\ge1}\frac1{m^2}=\frac{\pi^2}6$. Finally $\Gamma'(1)=\psi(1)\Gamma(1)=-\gamma$, that is,
-$\int_0^\infty e^{-t}\ln t\dd t=-\gamma$ (differentiating under the integral sign).
+(again a telescoping series). This also follows
+from $\Gamma(z+1)=z\Gamma(z)$ by taking
+logarithmic derivatives. The series for
+$\psi$ converges uniformly on compact sets
+off $0,-1,\dots$ (its terms are
+$\frac z{k(z+k)}=O(k^{-2})$), so it may be differentiated
+term by term: $\psi'(z)=\frac1{z^2}+\sum_{k\ge1}\frac1{(z+k)^2}=\sum_{k
+  \ge0}\frac1{(z+k)^2}$. At $z=1$,
+$\psi'(1)=\sum_{m\ge1}\frac1{m^2}=\frac{\pi^2}6$.
+Finally $\Gamma'(1)=\psi(1)\Gamma(1)=-\gamma$, that is,
+$\int_0^\infty e^{-t}\ln t\dd t=-\gamma$
+(differentiating under the integral sign).
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:duplication}
-Let $\Re z>0$, $D_1=z(z+1)\cdots(z+n)$ and $D_2=(z+\frac12)(z+\frac32)\cdots(z+n+\frac12)$. Gauss's
+Let $\Re z>0$, $D_1=z(z+1)\cdots(z+n)$ and
+$D_2=(z+\frac12)(z+\frac32)\cdots(z+n+\frac12)$. Gauss's
 formula (Theorem~\ref*{book-entire:thm:gauss}) gives
-$\Gamma(z)=\lim\frac{n!\,n^z}{D_1}$, $\Gamma(z+\frac12)=\lim\frac{n!\,n^{z+1/2}}{D_2}$, and, with $2n+1$ in place
+$\Gamma(z)=\lim\frac{n!\,n^z}{D_1}$,
+$\Gamma(z+\frac12)=\lim\frac{n!\,n^{z+1/2}}{D_2}$, and, with $2n+1$ in place
 of $n$,
 \[
-  \Gamma(2z)=\lim\frac{(2n+1)!\,(2n+1)^{2z}}{2z(2z+1)\cdots(2z+2n+1)}=\lim\frac{(2n+1)!\,(2n+1)^{2z}}{2^{2n+2}D_1D_2},
+  \Gamma(2z)=\lim\frac{(2n+1)!\,(2n+1)^{2z}}{2z(2z+1)\cdots(2z+2n+1)}
+    =\lim\frac{(2n+1)!\,(2n+1)^{2z}}{2^{2n+2}D_1D_2},
 \]
 since the $2n+2$ factors $2z+j$ are $2(z+\frac j2)$, $j=0,\dots,2n+1$. Dividing,
 \[
-  \frac{\Gamma(z)\Gamma(z+\frac12)}{\Gamma(2z)}=\lim_n\Bigl(\frac n{2n+1}\Bigr)^{2z}\cdot\frac{(n!)^2\,2^{2n+2}\sqrt n}{(2n+1)!}.
+  \frac{\Gamma(z)\Gamma(z+\frac12)}{\Gamma(2z)}=\lim_n\Bigl(\frac
+  n{2n+1}\Bigr)^{2z}\cdot\frac{(n!)^2\,2^{2n+2}\sqrt n}{(2n+1)!}.
 \]
 The first factor tends to $2^{-2z}$, so the second factor has a limit $C$ (the
 whole expression converges), independent of $z$:
-$\Gamma(z)\Gamma(z+\frac12)=C\,2^{-2z}\Gamma(2z)$. At $z=\frac12$: $\sqrt\pi\cdot1=C\cdot\frac12\cdot1$, so $C=2\sqrt\pi$, and
-$\Gamma(z)\Gamma(z+\frac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)$ for $\Re z>0$, hence on the whole domain of
+$\Gamma(z)\Gamma(z+\frac12)=C\,2^{-2z}\Gamma(2z)$. At $z=\frac12$:
+$\sqrt\pi\cdot1=C\cdot\frac12\cdot1$, so $C=2\sqrt\pi$, and
+$\Gamma(z)\Gamma(z+\frac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)$
+for $\Re z>0$, hence on the whole domain of
 meromorphy by the identity theorem.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:zeta-values}
 From the expansion, $B_4/4!=-\frac1{720}$, so $B_4=-\frac1{30}$, and
-Theorem~\ref*{book-entire:thm:zeta} with $k=4$ gives $\zeta(-3)=(-1)^3\frac{B_4}4=\frac1{120}$.
+Theorem~\ref*{book-entire:thm:zeta} with $k=4$
+gives $\zeta(-3)=(-1)^3\frac{B_4}4=\frac1{120}$.
 
-For the sign on $(0,1)$, let $\eta(s)=\sum_{n\ge1}(-1)^{n+1}n^{-s}$. For $\Re s>1$,
+For the sign on $(0,1)$, let
+$\eta(s)=\sum_{n\ge1}(-1)^{n+1}n^{-s}$. For $\Re s>1$,
 \[
-  \zeta(s)-\eta(s)=2\sum_{m\ge1}(2m)^{-s}=2^{1-s}\zeta(s),\qquad\text{so}\qquad(1-2^{1-s})\zeta(s)=\eta(s).
+  \zeta(s)-\eta(s)=2\sum_{m\ge1}(2m)^{-s}=2^{1
+    -s}\zeta(s),\qquad\text{so}\qquad(1-2^{1-s})\zeta(s)=\eta(s).
 \]
-Grouping terms in pairs, $\eta(s)=\sum_{m\ge1}\bigl((2m-1)^{-s}-(2m)^{-s}\bigr)$, and
-$\abs{(2m-1)^{-s}-(2m)^{-s}}=\abs{s\int_{2m-1}^{2m}t^{-s-1}\dd t}\le\abs s(2m-1)^{-\Re s-1}$, so the grouped
-series converges uniformly on compact subsets of $\{\Re s>0\}$ and $\eta$ extends
+Grouping terms in pairs,
+$\eta(s)=\sum_{m\ge1}\bigl((2m-1)^{-s}-(2m)^{-s}\bigr)$, and
+$\abs{(2m-1)^{-s}-(2m)^{-s}}=\abs{s\int_{2m-1}^{2m}t^{-s-1}\dd
+t}\le\abs s(2m-1)^{-\Re s-1}$, so the grouped
+series converges uniformly on compact
+subsets of $\{\Re s>0\}$ and $\eta$ extends
 holomorphically there. By the identity theorem, $(1-2^{1-s})\zeta(s)=\eta(s)$ on
-$\{\Re s>0\}\setminus\{1\}$. For real $0<s<1$, every grouped term is positive, so $\eta(s)>0$,
-while $1-2^{1-s}<0$. Hence $\zeta(s)<0$. (The same identity shows $\zeta(s)\ne0$ on
+$\{\Re s>0\}\setminus\{1\}$. For real $0<s<1$,
+every grouped term is positive, so $\eta(s)>0$,
+while $1-2^{1-s}<0$. Hence $\zeta(s)<0$.
+(The same identity shows $\zeta(s)\ne0$ on
 $(0,1)$, so $\zeta$ has no real zero in $(0,1)$.)

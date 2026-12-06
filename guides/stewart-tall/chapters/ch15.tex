@@ -15,9 +15,11 @@ Section & Topic & The book \\
   expansions; critical points &
   Theorem~\bookref{differentiability:thm:conformal},
   Theorem~\bookref{argument-principle:thm:local} \\
-15.4--15.8 & ordered field extensions of $\R$; the structure theorem; standard part;
+15.4--15.8 & ordered field extensions of
+$\R$; the structure theorem; standard part;
   lenses; super complex fields & not in the book \\
-15.9--15.12 & hyperreals, transfer, hypercomplex numbers; history & not in the book \\
+15.9--15.12 & hyperreals, transfer, hypercomplex
+numbers; history & not in the book \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -26,24 +28,35 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{A chapter with no counterpart.} The book is written in $\varepsilon$--$\delta$ throughout
-and never uses infinitesimals. This chapter shows that an ordered field $K\supsetneq\R$
-(a \emph{super ordered field}) contains infinite and infinitesimal elements, and that each
-finite element is a real number plus an infinitesimal (Theorem~15.9). It then uses the
-\emph{standard part} $\mathrm{st}$ to read off derivatives and limits. The two concrete fields are:
+\paragraph{A chapter with no counterpart.} The book
+is written in $\varepsilon$--$\delta$ throughout
+and never uses infinitesimals. This chapter
+shows that an ordered field $K\supsetneq\R$
+(a \emph{super ordered field}) contains infinite
+and infinitesimal elements, and that each
+finite element is a real number plus an
+infinitesimal (Theorem~15.9). It then uses the
+\emph{standard part} $\mathrm{st}$ to read off
+derivatives and limits. The two concrete fields are:
 \begin{itemize}
-  \item the \emph{superreals} $\R_\varepsilon$: formal series $\sum_{r\ge n}a_r\varepsilon^r$ with finitely many negative
+  \item the \emph{superreals} $\R_\varepsilon$: formal series
+  $\sum_{r\ge n}a_r\varepsilon^r$ with finitely many negative
   powers, ordered by the sign of the leading coefficient;
   \item the hyperreals ${}^*\R$, which satisfy the transfer principle.
 \end{itemize}
 For complex analysis the point is the one made in the book's
-Theorem~\bookref{argument-principle:thm:local}: near a point where $f'(z_0)\ne0$, $f$ looks
-like the linear map $h\mapsto f'(z_0)h$ (an ``optical microscope'' sees a rotation and
+Theorem~\bookref{argument-principle:thm:local}:
+near a point where $f'(z_0)\ne0$, $f$ looks
+like the linear map $h\mapsto f'(z_0)h$ (an
+``optical microscope'' sees a rotation and
 scaling); at a zero of $f'$ of order $m-1$, it looks like $h\mapsto ch^m$.
 
-\paragraph{Conventions used below.} In $\R(v)$, the field of real rational functions, we
-order by the sign near $0^+$: $p/q>0$ iff $p(v)/q(v)>0$ for all small $v>0$. Then $v$ is a positive
-infinitesimal. Following Stewart and Tall, ``infinitesimal'' excludes $0$, and $I$ denotes the
+\paragraph{Conventions used below.} In $\R(v)$,
+the field of real rational functions, we
+order by the sign near $0^+$: $p/q>0$ iff $p(v)/q(v)>0$
+for all small $v>0$. Then $v$ is a positive
+infinitesimal. Following Stewart and Tall,
+``infinitesimal'' excludes $0$, and $I$ denotes the
 set of elements that are zero or infinitesimal.
 
 % =====================================================================
@@ -63,7 +76,8 @@ set of elements that are zero or infinitesimal.
 % =====================================================================
 
 \begin{stexercise}{15.1}{$\cos$ along a diagonal}
-For $\gamma(t)=t+it$, $t\in[-\pi,\pi]$, and $f=\cos$, compute $f\gamma$, $\gamma'$, $(f\gamma)'$, and explain what happens in the
+For $\gamma(t)=t+it$, $t\in[-\pi,\pi]$, and $f=\cos$, compute
+$f\gamma$, $\gamma'$, $(f\gamma)'$, and explain what happens in the
 $w$-plane as $t$ passes $0$.
 \end{stexercise}
 \solutionhead
@@ -72,31 +86,45 @@ $\gamma'(t)=1+i$. Further
   f\gamma(t)&=\cos(t+it)=\cos t\cosh t-i\sin t\sinh t,\\
   (f\gamma)'(t)&=-(1+i)\sin(t+it)=-(1+i)(\sin t\cosh t+i\cos t\sinh t).
 \end{align*}
-Since $\cos$ is even, $f\gamma(-t)=f\gamma(t)$. For $t\in[-\pi,0]$ the point moves from $-\cosh\pi\approx-11.6$, below the real
-axis ($\Im=-\sin t\sinh t\le0$), to $1$. It arrives at $t=0$ with velocity $(f\gamma)'(0)=0$, turns
-back, and retraces the same curve for $t\in[0,\pi]$. The reason: $0$ is a critical point of
-$\cos$, and $\cos z\approx1-\frac{z^2}2=1-it^2$ there. Angles at $0$ are doubled, so the straight line
-through $0$ (angle $\pi$) becomes a path that folds back on itself (angle $2\pi$).
+Since $\cos$ is even, $f\gamma(-t)=f\gamma(t)$. For $t\in[-\pi,0]$
+the point moves from $-\cosh\pi\approx-11.6$, below the real
+axis ($\Im=-\sin t\sinh t\le0$), to $1$. It arrives
+at $t=0$ with velocity $(f\gamma)'(0)=0$, turns
+back, and retraces the same curve for $t\in[0,\pi]$.
+The reason: $0$ is a critical point of
+$\cos$, and $\cos z\approx1-\frac{z^2}2=1-it^2$ there.
+Angles at $0$ are doubled, so the straight line
+through $0$ (angle $\pi$) becomes a path
+that folds back on itself (angle $2\pi$).
 
 \begin{stexercise}{15.2}{A cusp under the microscope}
-Plot $\gamma(t)=t^3+it^2$, $t\in[-1,1]$, magnify near $t=0$ and $t\ne0$, and consider the scales $10^{-3}$ and $10^{-6}$.
+Plot $\gamma(t)=t^3+it^2$, $t\in[-1,1]$, magnify near $t=0$
+and $t\ne0$, and consider the scales $10^{-3}$ and $10^{-6}$.
 \end{stexercise}
 \solutionhead
-The graph is $y=\abs x^{2/3}$, with a cusp at $0$; $\gamma'(t)=3t^2+2it$ vanishes only at $t=0$.
+The graph is $y=\abs x^{2/3}$, with a cusp at $0$;
+$\gamma'(t)=3t^2+2it$ vanishes only at $t=0$.
 \begin{itemize}
-  \item At $t_0\ne0$, $\gamma'(t_0)\ne0$, and high magnification shows a straight segment in the
+  \item At $t_0\ne0$, $\gamma'(t_0)\ne0$, and high
+  magnification shows a straight segment in the
   direction $\gamma'(t_0)$.
-  \item At $0$, magnifying by a factor $k$ turns $y=\abs x^{2/3}$ into $Y=k^{1/3}\abs X^{2/3}$, which gets
-  steeper. The curve looks like the vertical half-line $\{x=0,\ y\ge0\}$, traversed down and back
+  \item At $0$, magnifying by a factor $k$ turns
+  $y=\abs x^{2/3}$ into $Y=k^{1/3}\abs X^{2/3}$, which gets
+  steeper. The curve looks like the vertical
+  half-line $\{x=0,\ y\ge0\}$, traversed down and back
   up.
 \end{itemize}
-Numerically $\gamma(\pm0.001)=\pm10^{-9}+10^{-6}i$ and $\gamma(0)=0$. On a page whose height represents $10^{-6}$, the
-horizontal spread is a thousandth of the height: a vertical segment traced down to $0$ and
-back. For $t\in[-10^{-6},10^{-6}]$ the ratio is $10^{-18}:10^{-12}$, a millionth: the picture is
+Numerically $\gamma(\pm0.001)=\pm10^{-9}+10^{-6}i$ and
+$\gamma(0)=0$. On a page whose height represents $10^{-6}$, the
+horizontal spread is a thousandth of the height:
+a vertical segment traced down to $0$ and
+back. For $t\in[-10^{-6},10^{-6}]$ the ratio is
+$10^{-18}:10^{-12}$, a millionth: the picture is
 indistinguishable from a doubled vertical segment.
 
 \begin{stexercise}{15.3}{$z^2$ on three segments}
-Plot $f\gamma_j$ for $f=z^2$ and $\gamma_1=1+it$, $\gamma_2=-1+it$, $\gamma_3=it$ ($\abs t\le1$). Which behaves differently, and why?
+Plot $f\gamma_j$ for $f=z^2$ and $\gamma_1=1+it$, $\gamma_2=-1+it$,
+$\gamma_3=it$ ($\abs t\le1$). Which behaves differently, and why?
 \end{stexercise}
 \solutionhead
 \begin{itemize}
@@ -104,79 +132,111 @@ Plot $f\gamma_j$ for $f=z^2$ and $\gamma_1=1+it$, $\gamma_2=-1+it$, $\gamma_3=it
   \item $f\gamma_2=1-t^2-2it$ runs down the same parabola;
   \item $f\gamma_3=-t^2$ runs from $-1$ to $0$, stops, and runs back to $-1$.
 \end{itemize}
-$\gamma_3$ is the odd one out: it passes through the critical point $0$ of $z^2$ ($f'(0)=0$), where
-angles double, so the straight path folds back. The other two avoid it, and $f$ is
+$\gamma_3$ is the odd one out: it passes through
+the critical point $0$ of $z^2$ ($f'(0)=0$), where
+angles double, so the straight path folds
+back. The other two avoid it, and $f$ is
 conformal along them.
 
 \begin{stexercise}{15.4}{Orders of the variable part}
-Expand $f(z_0+h)$ and find the order in $h$ of $f(z_0+h)-f(z_0)$: (i) $\sin z-z$ at $0$; (ii) $\cos z$ at $0$ and $i$;
+Expand $f(z_0+h)$ and find the order in $h$ of $f(z_0+h)-f(z_0)$:
+(i) $\sin z-z$ at $0$; (ii) $\cos z$ at $0$ and $i$;
 (iii) $z^5$ at $0$ and $z_0\ne0$; (iv) $\Log z$ at $1$.
 \end{stexercise}
 \solutionhead
 \begin{enumerate}[label=(\roman*)]
   \item $-\frac{h^3}6+\frac{h^5}{120}-\cdots$: order $3$.
   \item At $0$, $\cos h-1=-\frac{h^2}2+\cdots$: order $2$. At $i$,
-  $\cos(i+h)-\cos i=-i\sinh1\,h-\frac{\cosh1}2h^2+\cdots$ (as $\sin i=i\sinh1$): order $1$.
-  \item At $0$: $h^5$, order $5$. At $z_0\ne0$: $5z_0^4h+10z_0^3h^2+10z_0^2h^3+5z_0h^4+h^5$, order $1$.
+  $\cos(i+h)-\cos i=-i\sinh1\,h-\frac{\cosh1}2h^2+\cdots$
+  (as $\sin i=i\sinh1$): order $1$.
+  \item At $0$: $h^5$, order $5$. At $z_0\ne0$:
+  $5z_0^4h+10z_0^3h^2+10z_0^2h^3+5z_0h^4+h^5$, order $1$.
   \item $\Log(1+h)=h-\frac{h^2}2+\frac{h^3}3-\cdots$: order $1$.
 \end{enumerate}
-The order is the multiplicity $m$ of the zero of $f-f(z_0)$, and near $z_0$ the map looks like
+The order is the multiplicity $m$ of the zero of
+$f-f(z_0)$, and near $z_0$ the map looks like
 $h\mapsto ch^m$.
 
 \begin{stexercise}{15.5}{Finite, infinite, infinitesimal}
-Define the kinds of elements of a super ordered field $K$, and decide: (i) $x$ negative
-infinite implies $\frac1x$ negative infinitesimal; (ii) $x$ infinite implies $\frac1x$ infinitesimal;
-(iii) $x$ infinitesimal implies $\frac1x$ infinite; (iv) $x$ finite and $y$ infinitesimal imply $xy$
-finite; (v) $x$ finite and non-zero, $y$ infinitesimal imply $xy$ infinitesimal; (vi) $x,y$
-infinitesimal imply $\frac xy$ infinitesimal; (vii) $x$ finite and $y$ infinite imply $xy$ infinite.
+Define the kinds of elements of a super ordered
+field $K$, and decide: (i) $x$ negative
+infinite implies $\frac1x$ negative infinitesimal;
+(ii) $x$ infinite implies $\frac1x$ infinitesimal;
+(iii) $x$ infinitesimal implies $\frac1x$ infinite;
+(iv) $x$ finite and $y$ infinitesimal imply $xy$
+finite; (v) $x$ finite and non-zero, $y$
+infinitesimal imply $xy$ infinitesimal; (vi) $x,y$
+infinitesimal imply $\frac xy$ infinitesimal; (vii)
+$x$ finite and $y$ infinite imply $xy$ infinite.
 \end{stexercise}
 \solutionhead
 $x\in K$ is:
 \begin{itemize}
   \item \emph{finite} if $a<x<b$ for some $a,b\in\R$;
-  \item \emph{positive infinite} if $x>r$ for all $r\in\R$; \emph{negative infinite} if $x<r$ for all $r\in\R$;
+  \item \emph{positive infinite} if $x>r$ for all $r\in\R$;
+  \emph{negative infinite} if $x<r$ for all $r\in\R$;
   \emph{infinite} if either;
-  \item \emph{positive infinitesimal} if $0<x<r$ for all real $r>0$; \emph{negative infinitesimal} if $-x$ is
+  \item \emph{positive infinitesimal} if $0<x<r$ for all
+  real $r>0$; \emph{negative infinitesimal} if $-x$ is
   a positive infinitesimal; \emph{infinitesimal} if either.
 \end{itemize}
 Write $\abs x=\max(x,-x)$.
 \begin{enumerate}[label=(\roman*)]
-  \item True. $x<0$, so $\frac1x<0$; and for real $r>0$, $x<-\frac1r$ gives $\abs{\frac1x}<r$.
+  \item True. $x<0$, so $\frac1x<0$; and for real
+  $r>0$, $x<-\frac1r$ gives $\abs{\frac1x}<r$.
   \item True: as (i), using $\abs x>\frac1r$.
-  \item True: $\abs x<r$ for all real $r>0$ gives $\abs{\frac1x}>\frac1r$ for all $r$, so $\abs{\frac1x}$ exceeds every real.
+  \item True: $\abs x<r$ for all real $r>0$ gives $\abs{\frac1x}>\frac1r$
+  for all $r$, so $\abs{\frac1x}$ exceeds every real.
   \item True: $\abs x<M$ and $\abs y<1$ give $\abs{xy}<M$.
-  \item True: $\abs x<M$, and $\abs y<\frac rM$ for each real $r>0$, give $0<\abs{xy}<r$.
-  \item False: $x=y=v$ in $\R(v)$ gives $\frac xy=1$ (and $x=v$, $y=v^2$ gives $\frac1v$, infinite).
-  \item False: $x=v$, $y=\frac1v$ give $xy=1$ (or take $x=0$). It is true when $\mathrm{st}(x)\ne0$.
+  \item True: $\abs x<M$, and $\abs y<\frac rM$
+  for each real $r>0$, give $0<\abs{xy}<r$.
+  \item False: $x=y=v$ in $\R(v)$ gives $\frac xy=1$
+  (and $x=v$, $y=v^2$ gives $\frac1v$, infinite).
+  \item False: $x=v$, $y=\frac1v$ give $xy=1$ (or
+  take $x=0$). It is true when $\mathrm{st}(x)\ne0$.
 \end{enumerate}
 
 \begin{stexercise}{15.6}{The complex case}
-Define finite, infinite, infinitesimal in $K[i]$, and decide: (i) $z$ infinite implies $\frac1z$
-infinitesimal; (ii) $z$ infinitesimal implies $\frac1z$ infinite; (iii) $z$ finite and $w$
-infinitesimal imply $zw$ finite; (iv) $z$ finite and $w$ infinitesimal imply $zw$
-infinitesimal; (v) $z,w$ infinitesimal imply $\frac zw$ infinitesimal; (vi) $z$ finite and $w$
+Define finite, infinite, infinitesimal in $K[i]$,
+and decide: (i) $z$ infinite implies $\frac1z$
+infinitesimal; (ii) $z$ infinitesimal implies
+$\frac1z$ infinite; (iii) $z$ finite and $w$
+infinitesimal imply $zw$ finite; (iv) $z$
+finite and $w$ infinitesimal imply $zw$
+infinitesimal; (v) $z,w$ infinitesimal imply
+$\frac zw$ infinitesimal; (vi) $z$ finite and $w$
 infinite imply $zw$ infinite.
 \end{stexercise}
 \solutionhead
-$z=x+iy$ is \emph{finite} if $x,y$ are finite; \emph{infinite} if $x$ or $y$ is infinite; \emph{infinitesimal}
-if $z\ne0$ and $x,y\in I$. Let $N=x^2+y^2$. Then $z$ is infinitesimal iff $N$ is, and infinite iff $N$
+$z=x+iy$ is \emph{finite} if $x,y$ are finite; \emph{infinite}
+if $x$ or $y$ is infinite; \emph{infinitesimal}
+if $z\ne0$ and $x,y\in I$. Let $N=x^2+y^2$. Then $z$
+is infinitesimal iff $N$ is, and infinite iff $N$
 is. Also $\frac1z=\frac xN-i\frac yN$.
 \begin{enumerate}[label=(\roman*)]
-  \item True. $N$ is positive infinite. If $x$ is finite, $\abs{\frac xN}<\frac MN\in I$. If $x$ is infinite,
-  $\abs{\frac xN}\le\frac{\abs x}{x^2}=\frac1{\abs x}\in I$. Likewise for $y$, so $\frac1z$ is infinitesimal.
-  \item True. Say $\abs x\ge\abs y$; then $N\le2x^2$ and $\abs{\frac xN}\ge\frac1{2\abs x}$, which is infinite.
-  \item True: the parts of $zw$ are $ac-bd$ and $ad+bc$, finite by Exercise~15.5(iv).
-  \item False as stated (take $z=0$); true for $z\ne0$, by Proposition~15.11 on the parts and
+  \item True. $N$ is positive infinite. If $x$ is finite,
+  $\abs{\frac xN}<\frac MN\in I$. If $x$ is infinite,
+  $\abs{\frac xN}\le\frac{\abs x}{x^2}=\frac1{\abs x}\in I$.
+  Likewise for $y$, so $\frac1z$ is infinitesimal.
+  \item True. Say $\abs x\ge\abs y$; then $N\le2x^2$ and
+  $\abs{\frac xN}\ge\frac1{2\abs x}$, which is infinite.
+  \item True: the parts of $zw$ are $ac-bd$
+  and $ad+bc$, finite by Exercise~15.5(iv).
+  \item False as stated (take $z=0$); true for
+  $z\ne0$, by Proposition~15.11 on the parts and
   $zw\ne0$.
   \item False: $z=w$.
-  \item False: $z=\frac1w$ is infinitesimal, hence finite, and $zw=1$. True when $\mathrm{st}(z)\ne0$.
+  \item False: $z=\frac1w$ is infinitesimal, hence
+  finite, and $zw=1$. True when $\mathrm{st}(z)\ne0$.
 \end{enumerate}
 
 \begin{stexercise}{15.7}{Ordering rational functions}
-Order $v$, $1-v$, $\frac1{1-v}$, $-\frac1v$, $\frac v{v-1}$ in $\R(v)$, linearly and by order of infinitesimality.
+Order $v$, $1-v$, $\frac1{1-v}$, $-\frac1v$, $\frac v{v-1}$
+in $\R(v)$, linearly and by order of infinitesimality.
 \end{stexercise}
 \solutionhead
-Near $0^+$: $v\approx0^+$, $1-v\approx1^-$, $\frac1{1-v}=1+v+\cdots\approx1^+$, $-\frac1v$ is negative infinite, and
+Near $0^+$: $v\approx0^+$, $1-v\approx1^-$,
+$\frac1{1-v}=1+v+\cdots\approx1^+$, $-\frac1v$ is negative infinite, and
 $\frac v{v-1}=-v-v^2-\cdots\approx0^-$. Linear order:
 \[
   -\frac1v<\frac v{v-1}<v<1-v<\frac1{1-v}.
@@ -187,124 +247,177 @@ Order of infinitesimality (the exponent of the leading power of $v$):
   \item $1-v$ and $\frac1{1-v}$ have order $0$ (finite, not infinitesimal);
   \item $v$ and $\frac v{v-1}$ have order $1$.
 \end{itemize}
-From largest to smallest: $-\frac1v$; then $1-v$ and $\frac1{1-v}$ (same order); then $v$ and $\frac v{v-1}$
+From largest to smallest: $-\frac1v$; then $1-v$ and
+$\frac1{1-v}$ (same order); then $v$ and $\frac v{v-1}$
 (same order).
 
 \begin{stexercise}{15.8}{Proposition 15.11}
 For finite $a,b$ and $c,d\in I$: $a\pm b$, $ab$ finite; $c\pm d$, $cd$ in $I$.
 \end{stexercise}
 \solutionhead
-If $\abs a<A$ and $\abs b<B$ ($A,B\in\R$), then $\abs{a\pm b}\le\abs a+\abs b<A+B$ and $\abs{ab}<AB$. If $c,d\in I$ and $r>0$
-is real, then $\abs c,\abs d<\frac r2$, so $\abs{c\pm d}<r$; and $\abs c<r$, $\abs d<1$ give $\abs{cd}<r$. So $c\pm d,cd\in I$. Also
+If $\abs a<A$ and $\abs b<B$ ($A,B\in\R$), then
+$\abs{a\pm b}\le\abs a+\abs b<A+B$ and $\abs{ab}<AB$. If $c,d\in I$ and $r>0$
+is real, then $\abs c,\abs d<\frac r2$, so $\abs{c\pm d}<r$; and
+$\abs c<r$, $\abs d<1$ give $\abs{cd}<r$. So $c\pm d,cd\in I$. Also
 $ac\in I$: $\abs{ac}<A\cdot\frac rA$.
 
 \begin{stexercise}{15.9}{Proposition 15.12}
-Show $\mathrm{st}$ is additive and multiplicative on finite elements, and $\mathrm{st}(x/y)=\mathrm{st}(x)/\mathrm{st}(y)$ if $\mathrm{st}(y)\ne0$.
+Show $\mathrm{st}$ is additive and multiplicative on finite elements, and
+$\mathrm{st}(x/y)=\mathrm{st}(x)/\mathrm{st}(y)$ if $\mathrm{st}(y)\ne0$.
 \end{stexercise}
 \solutionhead
-Write $x=a+h$, $y=b+k$ with $a=\mathrm{st}(x)$, $b=\mathrm{st}(y)$ and $h,k\in I$. Then $x\pm y=(a\pm b)+(h\pm k)$ and
+Write $x=a+h$, $y=b+k$ with $a=\mathrm{st}(x)$, $b=\mathrm{st}(y)$
+and $h,k\in I$. Then $x\pm y=(a\pm b)+(h\pm k)$ and
 $xy=ab+(ak+bh+hk)$, with the brackets in $I$ (Exercise~15.8). By uniqueness in
-Theorem~15.9, $\mathrm{st}(x\pm y)=a\pm b$ and $\mathrm{st}(xy)=ab$. If $b\ne0$, then $\abs y>\frac{\abs b}2$ (since $\abs k<\frac{\abs b}2$),
+Theorem~15.9, $\mathrm{st}(x\pm y)=a\pm b$ and $\mathrm{st}(xy)=ab$. If
+$b\ne0$, then $\abs y>\frac{\abs b}2$ (since $\abs k<\frac{\abs b}2$),
 so $\frac1{by}$ is finite, and
 \[
   \frac xy-\frac ab=\frac{bh-ak}{by}\in I .
 \]
 
 \begin{stexercise}{15.10}{Division of superreals}
-Find the first four coefficients of the quotient $\bigl(\sum_{r\ge m}a_r\varepsilon^r\bigr)/\bigl(\sum_{r\ge n}b_r\varepsilon^r\bigr)$.
+Find the first four coefficients of the quotient $\bigl(\sum_{r\ge
+m}a_r\varepsilon^r\bigr)/\bigl(\sum_{r\ge n}b_r\varepsilon^r\bigr)$.
 \end{stexercise}
 \solutionhead
-($a_m,b_n\ne0$.) The quotient starts at $\varepsilon^{m-n}$. Write $A_j=a_{m+j}$, $B_j=b_{n+j}$, $C_j=c_{m-n+j}$.
-Comparing coefficients of $\varepsilon^{m+j}$ in $\bigl(\sum C_j\varepsilon^{m-n+j}\bigr)\bigl(\sum B_j\varepsilon^{n+j}\bigr)=\sum A_j\varepsilon^{m+j}$ gives
+($a_m,b_n\ne0$.) The quotient starts at $\varepsilon^{m-n}$.
+Write $A_j=a_{m+j}$, $B_j=b_{n+j}$, $C_j=c_{m-n+j}$.
+Comparing coefficients of $\varepsilon^{m+j}$ in
+$\bigl(\sum C_j\varepsilon^{m-n+j}\bigr)\bigl(\sum
+B_j\varepsilon^{n+j}\bigr)=\sum A_j\varepsilon^{m+j}$ gives
 $\sum_{i=0}^jC_iB_{j-i}=A_j$. Solving successively:
 \begin{align*}
   C_0&=\frac{A_0}{B_0},\qquad C_1=\frac{A_1B_0-A_0B_1}{B_0^2},\qquad
   C_2=\frac{A_2B_0^2-A_1B_0B_1-A_0B_0B_2+A_0B_1^2}{B_0^3},\\
-  C_3&=\frac{A_3B_0^3-A_2B_0^2B_1-A_1B_0^2B_2+A_1B_0B_1^2-A_0B_0^2B_3+2A_0B_0B_1B_2-A_0B_1^3}{B_0^4}.
+  C_3&=\frac{A_3B_0^3-A_2B_0^2B_1-A_1B_0^2B_2+A_1B_0B_1^2-A_0B_0^2B_3
+    +2A_0B_0B_1B_2-A_0B_1^3}{B_0^4}.
 \end{align*}
 The same formulas hold in $\C_\varepsilon$.
 
 \begin{stexercise}{15.11}{Square roots in $\R_\varepsilon$}
-Show some positive infinitesimals have no square root in $\R_\varepsilon$, but $\sqrt{x^2+y^2}\in\R_\varepsilon$ for $x,y\in\R_\varepsilon$.
+Show some positive infinitesimals have no square root in $\R_\varepsilon$,
+but $\sqrt{x^2+y^2}\in\R_\varepsilon$ for $x,y\in\R_\varepsilon$.
 \end{stexercise}
 \solutionhead
-If $s=\sum_{r\ge k}s_r\varepsilon^r$ with $s_k\ne0$, then $s^2$ has leading term $s_k^2\varepsilon^{2k}$, of even order. So $\varepsilon$ (order $1$) is
+If $s=\sum_{r\ge k}s_r\varepsilon^r$ with $s_k\ne0$, then $s^2$ has leading
+term $s_k^2\varepsilon^{2k}$, of even order. So $\varepsilon$ (order $1$) is
 not a square.
 
-Every non-zero element is $a\varepsilon^n(1+\delta)$ with $a\in\R\setminus\{0\}$ and $\delta\in I$ a series with no constant
-term. Let $x=a\varepsilon^n(1+\delta_1)$ and $y=b\varepsilon^m(1+\delta_2)$, with $n\le m$ (the case $y=0$ being like $n<m$).
+Every non-zero element is $a\varepsilon^n(1+\delta)$ with
+$a\in\R\setminus\{0\}$ and $\delta\in I$ a series with no constant
+term. Let $x=a\varepsilon^n(1+\delta_1)$ and $y=b\varepsilon^m(1+\delta_2)$,
+with $n\le m$ (the case $y=0$ being like $n<m$).
 \begin{itemize}
-  \item If $n<m$: $x^2+y^2=a^2\varepsilon^{2n}(1+\eta)$, with $\eta=(1+\delta_1)^2-1+\frac{b^2}{a^2}\varepsilon^{2(m-n)}(1+\delta_2)^2$.
-  \item If $n=m$: $x^2+y^2=(a^2+b^2)\varepsilon^{2n}(1+\eta)$, with $\eta=\frac{a^2(2\delta_1+\delta_1^2)+b^2(2\delta_2+\delta_2^2)}{a^2+b^2}$.
+  \item If $n<m$: $x^2+y^2=a^2\varepsilon^{2n}(1+\eta)$, with
+  $\eta=(1+\delta_1)^2-1+\frac{b^2}{a^2}\varepsilon^{2(m-n)}(1+\delta_2)^2$.
+  \item If $n=m$: $x^2+y^2=(a^2+b^2)\varepsilon^{2n}(1+\eta)$, with
+  $\eta=\frac{a^2(2\delta_1+\delta_1^2)+b^2(2\delta_2+\delta_2^2)}{a^2+b^2}$.
 \end{itemize}
-In both cases $\eta$ has no constant term. So $(1+\eta)^{1/2}=\sum_k\binom{1/2}k\eta^k$ is a well-defined element of $\R_\varepsilon$:
+In both cases $\eta$ has no constant term. So $(1+\eta)^{1/2}
+  =\sum_k\binom{1/2}k\eta^k$ is a well-defined element of $\R_\varepsilon$:
 each power of $\varepsilon$ receives finitely many contributions. Hence
-$\abs z=\abs a\,\varepsilon^n(1+\eta)^{1/2}$ (case $n<m$) or $\sqrt{a^2+b^2}\,\varepsilon^n(1+\eta)^{1/2}$ (case $n=m$), which is
+$\abs z=\abs a\,\varepsilon^n(1+\eta)^{1/2}$ (case $n<m$) or
+$\sqrt{a^2+b^2}\,\varepsilon^n(1+\eta)^{1/2}$ (case $n=m$), which is
 positive and squares to $x^2+y^2$; and $\abs z=0$ if $x=y=0$.
 
 \begin{stexercise}{15.12}{Finite or infinite?}
-For infinitesimal $\delta$: (i) $3\delta+\frac1\delta$; (ii), (iv) $\sin(i\pi+\delta)$; (iii) $\delta^2\sin\frac1\delta$; (v) $e^{i\pi+\delta}$; (vi) $e^{i\pi+k\delta}$.
+For infinitesimal $\delta$: (i) $3\delta+\frac1\delta$;
+(ii), (iv) $\sin(i\pi+\delta)$; (iii) $\delta^2\sin\frac1\delta$;
+(v) $e^{i\pi+\delta}$; (vi) $e^{i\pi+k\delta}$.
 \end{stexercise}
 \solutionhead
 \begin{enumerate}[label=(\roman*)]
   \item Infinite: $\frac1\delta$ is infinite and $3\delta$ is infinitesimal.
-  \item and (iv): $\sin(i\pi+\delta)=i\sinh\pi\cos\delta+\cosh\pi\sin\delta$ is finite, with standard part $i\sinh\pi$.
+  \item and (iv): $\sin(i\pi+\delta)=i\sinh\pi\cos\delta+\cosh\pi\sin\delta$
+  is finite, with standard part $i\sinh\pi$.
   (Had (iv) been $\cos(i\pi+\delta)$: finite, standard part $\cosh\pi$.)
-  \item $\sin\frac1\delta$ is not a series in $\delta$ (it has all negative powers), so this lives in the
-  hyperreals. For real $\delta$, transfer of $\abs{\sin x}\le1$ gives $\abs{\delta^2\sin\frac1\delta}\le\delta^2$: finite, with standard
-  part $0$. For $\delta=i\varepsilon$ with $\varepsilon>0$ real, $\delta^2\sin\frac1\delta=i\varepsilon^2\sinh\frac1\varepsilon$, which is infinite.
-  \item[(v)] $e^{i\pi+\delta}=-e^\delta=-(1+\delta+\cdots)$: finite, standard part $-1$.
+  \item $\sin\frac1\delta$ is not a series in $\delta$
+  (it has all negative powers), so this lives in the
+  hyperreals. For real $\delta$, transfer of $\abs{\sin x}\le1$ gives
+  $\abs{\delta^2\sin\frac1\delta}\le\delta^2$: finite, with standard
+  part $0$. For $\delta
+    =i\varepsilon$ with $\varepsilon>0$ real, $\delta^2\sin\frac1\delta=i\varepsilon^2\sinh\frac1\varepsilon$, which is infinite.
+  \item[(v)] $e^{i\pi+\delta}=-e^\delta=-(1+\delta+\cdots)$:
+  finite, standard part $-1$.
   \item[(vi)] $-e^{k\delta}$, with $k\delta\in I$: finite, standard part $-1$.
 \end{enumerate}
 
 \begin{stexercise}{15.13}{Derivatives as standard parts}
-Compute $\mathrm{st}\frac{f(z+h)-f(z)}h$ for (i) $z^3-2z^2$; (ii) $\frac1{z-2}$; (iii) $(1+z^3)^n$; (iv) $\sin z$; (v) $z^2\sin z$.
+Compute $\mathrm{st}\frac{f(z+h)-f(z)}h$ for (i) $z^3-2z^2$; (ii)
+$\frac1{z-2}$; (iii) $(1+z^3)^n$; (iv) $\sin z$; (v) $z^2\sin z$.
 \end{stexercise}
 \solutionhead
 \begin{enumerate}[label=(\roman*)]
   \item $3z^2+3zh+h^2-4z-2h$; standard part $3z^2-4z$.
-  \item $-\frac1{(z+h-2)(z-2)}$; by Exercise~15.9 (since $\mathrm{st}(z+h-2)=z-2\ne0$), standard part $-\frac1{(z-2)^2}$.
-  \item With $A=1+z^3$ and $k=h(3z^2+3zh+h^2)$, $\frac{(A+k)^n-A^n}h=\sum_{j\ge1}\binom njA^{n-j}\frac{k^j}h$. The term $j=1$ has
-  standard part $3nz^2A^{n-1}$, and the terms $j\ge2$ are in $I$. So: $3nz^2(1+z^3)^{n-1}$.
-  \item $\sin z\cdot\frac{\cos h-1}h+\cos z\cdot\frac{\sin h}h$, where $\frac{\cos h-1}h=-\frac h2+\cdots\in I$ and $\mathrm{st}\frac{\sin h}h=1$. So: $\cos z$.
-  \item $(z+h)^2\frac{\sin(z+h)-\sin z}h+\sin z\,\frac{(z+h)^2-z^2}h$; standard part $z^2\cos z+2z\sin z$.
+  \item $-\frac1{(z+h-2)(z-2)}$; by Exercise~15.9 (since
+  $\mathrm{st}(z+h-2)=z-2\ne0$), standard part $-\frac1{(z-2)^2}$.
+  \item With $A=1+z^3$ and $k=h(3z^2+3zh+h^2)$, $\frac{(A+k)^n-A^n}h=\sum_{j
+    \ge1}\binom njA^{n-j}\frac{k^j}h$. The term $j=1$ has
+  standard part $3nz^2A^{n-1}$, and the terms
+  $j\ge2$ are in $I$. So: $3nz^2(1+z^3)^{n-1}$.
+  \item $\sin z\cdot\frac{\cos h-1}h+\cos z\cdot\frac{\sin h}h$,
+  where $\frac{\cos h-1}h=-\frac h2+\cdots\in I$
+  and $\mathrm{st}\frac{\sin h}h=1$. So: $\cos z$.
+  \item $(z+h)^2\frac{\sin(z+h)-\sin z}h+\sin z\,\frac{(z+h)^2-z^2}h$;
+  standard part $z^2\cos z+2z\sin z$.
 \end{enumerate}
 
 \begin{stexercise}{15.14}{Hyperreals and transfer}
-State the definitions and transfer; show (i) ${}^*\N$ has infinite elements; (ii) $m-n$ is infinite for
-$m$ infinite, $n\in\N$; (iii) every infinite $N$ is even or odd, and $N$ is even iff $N+1$ is odd.
+State the definitions and transfer; show (i) ${}^*\N$
+has infinite elements; (ii) $m-n$ is infinite for
+$m$ infinite, $n\in\N$; (iii) every infinite $N$
+is even or odd, and $N$ is even iff $N+1$ is odd.
 \end{stexercise}
 \solutionhead
-${}^*\R$ is a proper ordered field extension of $\R$ in which every $D\subseteq\R$ has an extension
-${}^*D\supseteq D$ and every $f\colon D\to\R$ extends to $f\colon{}^*D\to{}^*\R$. \emph{Transfer}: every first-order
-statement true in $\R$ (quantifiers over elements, not subsets) is true when its sets and
-functions are replaced by their extensions. ${}^*\C=\{a+ib:\ a,b\in{}^*\R\}$, with sets and functions of a
-complex variable extended through their real and imaginary parts, satisfies transfer
+${}^*\R$ is a proper ordered field extension of
+$\R$ in which every $D\subseteq\R$ has an extension
+${}^*D\supseteq D$ and every $f\colon D\to\R$ extends to
+$f\colon{}^*D\to{}^*\R$. \emph{Transfer}: every first-order
+statement true in $\R$ (quantifiers over
+elements, not subsets) is true when its sets and
+functions are replaced by their extensions.
+${}^*\C=\{a+ib:\ a,b\in{}^*\R\}$, with sets and functions of a
+complex variable extended through their real
+and imaginary parts, satisfies transfer
 for first-order statements about $\C$.
 \begin{enumerate}[label=(\roman*)]
-  \item ${}^*\R$ contains an infinite element $H$. Indeed, take $x\in{}^*\R\setminus\R$. If $x$ is infinite we are done.
-  Otherwise $x-\mathrm{st}(x)$ is infinitesimal (Theorem~15.9), and its reciprocal is infinite. Transfer
-  gives $n\in{}^*\N$ with $n>\abs H$, and such an $n$ is infinite, so $n\notin\N$.
-  \item Transfer gives $\forall m,n\in{}^*\N:\ m>n\Rightarrow m-n\in{}^*\N$. If $m$ is infinite and $n\in\N$, then $m>n$, so
+  \item ${}^*\R$ contains an infinite element $H$. Indeed,
+  take $x\in{}^*\R\setminus\R$. If $x$ is infinite we are done.
+  Otherwise $x-\mathrm{st}(x)$ is infinitesimal
+  (Theorem~15.9), and its reciprocal is infinite. Transfer
+  gives $n\in{}^*\N$ with $n>\abs H$, and
+  such an $n$ is infinite, so $n\notin\N$.
+  \item Transfer gives $\forall m,n\in{}^*\N:\ m>n\Rightarrow m-n\in{}^*\N$.
+  If $m$ is infinite and $n\in\N$, then $m>n$, so
   $m-n\in{}^*\N$. And $m-n>r$ for every real $r$, since $m>r+n$.
-  \item In $\N$: $\forall n\ (n\in E\vee n\in O)\wedge\neg(n\in E\wedge n\in O)$, and $\forall n\ (n\in E\Leftrightarrow n+1\in O)$. Transfer gives the
+  \item In $\N$: $\forall n\ (n\in E\vee n\in O)\wedge\neg(n\in E\wedge n\in
+  O)$, and $\forall n\ (n\in E\Leftrightarrow n+1\in O)$. Transfer gives the
   same for ${}^*\N$, ${}^*E$, ${}^*O$.
 \end{enumerate}
 
 \begin{stexercise}{15.15}{Limits by standard parts}
-Decide convergence via $\mathrm{st}(z_N)$, $N$ infinite: (i) $\frac{n^3+\sin n}{n^3-2n^2}$; (ii) $1+k+\cdots+k^{n-1}$; (iii) $\sum_{k<n}2^{-k}$ for odd $n$,
-$\frac{2n^3+3n-17}{(n^2+3n)(n+1)}$ for even $n$; (iv) $\frac{n^3+\sin n}{n^3-2n^2}$ for odd $n$, $2+\frac1n$ for even $n$.
+Decide convergence via $\mathrm{st}(z_N)$, $N$ infinite: (i) $\frac{n^3+\sin
+n}{n^3-2n^2}$; (ii) $1+k+\cdots+k^{n-1}$;
+(iii) $\sum_{k<n}2^{-k}$ for odd $n$,
+$\frac{2n^3+3n-17}{(n^2+3n)(n+1)}$ for even $n$; (iv)
+$\frac{n^3+\sin n}{n^3-2n^2}$ for odd $n$, $2+\frac1n$ for even $n$.
 \end{stexercise}
 \solutionhead
-$(z_n)$ converges to $L$ iff $z_N$ is finite with $\mathrm{st}(z_N)=L$ for every infinite $N$.
+$(z_n)$ converges to $L$ iff $z_N$ is finite with
+$\mathrm{st}(z_N)=L$ for every infinite $N$.
 \begin{enumerate}[label=(\roman*)]
-  \item $\frac{1+\sin N/N^3}{1-2/N}$, with $\abs{\sin N}\le1$ by transfer: standard part $1$. The limit is $1$.
-  \item ($\abs k<1$.) $z_N=\frac{1-k^N}{1-k}$, and $\abs k^N\in I$: for real $r>0$ pick $n_0\in\N$ with $\abs k^{n_0}<r$; by transfer
+  \item $\frac{1+\sin N/N^3}{1-2/N}$, with $\abs{\sin N}\le1$
+  by transfer: standard part $1$. The limit is $1$.
+  \item ($\abs k<1$.) $z_N=\frac{1-k^N}{1-k}$, and $\abs k^N\in I$:
+  for real $r>0$ pick $n_0\in\N$ with $\abs k^{n_0}<r$; by transfer
   $\abs k^N\le\abs k^{n_0}$ for $N>n_0$. The limit is $\frac1{1-k}$.
   \item For odd $N$, $z_N=2-2^{1-N}$, with standard part $2$. For even $N$,
-  $z_N=\frac{2N^3+3N-17}{N^3+4N^2+3N}=\frac{2+3/N^2-17/N^3}{1+4/N+3/N^2}$, also standard part $2$. Every infinite $N$ is odd or even
+  $z_N=\frac{2N^3+3N-17}{N^3+4N^2+3N}=\frac{2+3/N^2-17/N^3}{1+4/N+3/N^2}$,
+  also standard part $2$. Every infinite $N$ is odd or even
   (Exercise~15.14(iii)), so the limit is $2$.
-  \item Odd infinite $N$ give standard part $1$; even ones give $\mathrm{st}(2+\frac1N)=2$. No limit.
+  \item Odd infinite $N$ give standard part $1$;
+  even ones give $\mathrm{st}(2+\frac1N)=2$. No limit.
 \end{enumerate}
 
 \begin{stexercise}{15.16}{GeoGebra}
@@ -312,5 +425,6 @@ Explore curves with GeoGebra.
 \end{stexercise}
 \solutionhead
 An invitation to experiment: nothing to prove. Good candidates are the paths of
-Exercises~15.1--15.3 and the images of grids under $z^2$, $e^z$ and $\cos z$, magnified near
+Exercises~15.1--15.3 and the images of grids
+under $z^2$, $e^z$ and $\cos z$, magnified near
 critical points.

@@ -261,11 +261,13 @@ for $f$ with partial derivatives $f_x=u_x+iv_x$ and $f_y=u_y+iv_y$:
 Let $f$ be real differentiable at $a$. Then $f$ is complex differentiable
 at $a$ iff $\frac{\partial f}{\partial\conj z}(a)=0$, and then
 $f'(a)=\frac{\partial f}{\partial z}(a)$. In general,
-$f(a+h)=f(a)+\frac{\partial f}{\partial z}(a)h+\frac{\partial f}{\partial\conj z}(a)\conj h+o(\abs h)$.
+$f(a+h)=f(a)+\frac{\partial f}{\partial z}(a)h+\frac{\partial
+f}{\partial\conj z}(a)\conj h+o(\abs h)$.
 \end{proposition}
 
 \begin{proof}
-$2\frac{\partial f}{\partial\conj z}=(u_x+iv_x)+i(u_y+iv_y)=(u_x-v_y)+i(v_x+u_y)$,
+$2\frac{\partial f}{\partial\conj
+z}=(u_x+iv_x)+i(u_y+iv_y)=(u_x-v_y)+i(v_x+u_y)$,
 which vanishes iff both Cauchy--Riemann equations hold; then apply
 \cref{differentiability:thm:cr-sufficient,differentiability:thm:cr-necessary}.
 When it vanishes, $\frac{\partial f}{\partial z}=\frac12(f_x-if_y)
@@ -279,12 +281,15 @@ $h_1=\frac{h+\conj h}2$, $h_2=\frac{h-\conj h}{2i}$,
 
 \begin{example}[Wirtinger derivatives of simple functions]
 \label{differentiability:ex:wirtinger}
-The rules $\frac{\partial}{\partial z}z=1$, $\frac{\partial}{\partial\conj z}z=0$,
-$\frac{\partial}{\partial z}\conj z=0$, $\frac{\partial}{\partial\conj z}\conj z=1$
+The rules $\frac{\partial}{\partial z}z=1$,
+$\frac{\partial}{\partial\conj z}z=0$,
+$\frac{\partial}{\partial z}\conj z=0$,
+$\frac{\partial}{\partial\conj z}\conj z=1$
 follow from the definitions ($z=x+iy$ has $f_x=1$, $f_y=i$). The Wirtinger
 derivatives satisfy the product rule (they are combinations of partial
 derivatives), so for $f(z)=\abs z^2=z\conj z$:
-$\frac{\partial f}{\partial z}=\conj z$ and $\frac{\partial f}{\partial\conj z}=z$.
+$\frac{\partial f}{\partial z}=\conj z$ and
+$\frac{\partial f}{\partial\conj z}=z$.
 The second vanishes only at $z=0$, as found in
 \cref{differentiability:ex:modulus-squared}.
 \end{example}
@@ -297,7 +302,8 @@ real loss $L(z)$, which is never holomorphic in $z$ unless it is constant
 right tool. For real-valued $L=L(x,y)$, $\frac{\partial L}{\partial z}$ and
 $\frac{\partial L}{\partial\conj z}$ are conjugate, and by
 \cref{differentiability:prop:wirtinger},
-$L(z+h)=L(z)+2\Re\bigl(\frac{\partial L}{\partial\conj z}\conj h\bigr)+o(\abs h)$.
+$L(z+h)=L(z)+2\Re\bigl(\frac{\partial
+L}{\partial\conj z}\conj h\bigr)+o(\abs h)$.
 By the Cauchy--Schwarz inequality in $\C=\R^2$, the direction of steepest
 ascent is $h=\frac{\partial L}{\partial\conj z}$, so gradient descent reads
 $z\leftarrow z-2\eta\frac{\partial L}{\partial\conj z}$, which is the
@@ -417,7 +423,8 @@ By \cref{differentiability:lem:curve}, $(f\circ\gamma_k)'(0)=f'(a)\gamma_k'(0)$,
 which is non-zero, so the image curves are smooth, and
 \[
   \frac{(f\circ\gamma_2)'(0)}{(f\circ\gamma_1)'(0)}
-  =\frac{f'(a)\gamma_2'(0)}{f'(a)\gamma_1'(0)}=\frac{\gamma_2'(0)}{\gamma_1'(0)} .
+  =\frac{f'(a)\gamma_2'(0)}{f'(a)\gamma_1'(0)}=\frac{\gamma_2'(0)}{\gamma_1'(0)}
+  .
 \]
 The moduli satisfy $\abs{(f\circ\gamma_k)'(0)}=\abs{f'(a)}\abs{\gamma_k'(0)}$.
 \end{proof}
@@ -517,7 +524,8 @@ Cauchy--Riemann equations mean.
         of an inverse.
   \item For $f=u+iv$ real differentiable, complex differentiability is
         equivalent to the Cauchy--Riemann equations $u_x=v_y$, $u_y=-v_x$,
-        and to $\partial f/\partial\conj z=0$; then $f'=u_x+iv_x=\partial f/\partial z$.
+        and to $\partial f/\partial\conj z=0$;
+        then $f'=u_x+iv_x=\partial f/\partial z$.
   \item On a domain, a holomorphic function with zero derivative, constant
         real or imaginary part, real values or constant modulus is
         constant.

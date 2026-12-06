@@ -11,16 +11,20 @@
 \toprule
 Section & Topic & The book \\
 \midrule
-4.1 & series of complex numbers & Section~\bookref{complex-plane:sec:topology} \\
+4.1 & series of complex numbers &
+Section~\bookref{complex-plane:sec:topology} \\
 4.2 & power series, radius of convergence, holomorphy of the sum &
   Theorems~\bookref{power-series:thm:radius},
   \bookref{power-series:thm:holomorphic} \\
 4.3 & Taylor series of holomorphic functions; Cauchy's inequality &
   Theorems~\bookref{cauchy-formula:thm:taylor},
   \bookref{cauchy-formula:thm:estimates} \\
-4.4 & order of zeros (Theorem~4.11) & Proposition~\bookref{cauchy-formula:prop:order} \\
-4.5 & identity theorem (Theorems~4.12, 4.13) & Theorem~\bookref{cauchy-formula:thm:identity} \\
-4.6 & maximum modulus theorem (Theorem~4.14) & Theorem~\bookref{cauchy-formula:thm:maximum} \\
+4.4 & order of zeros (Theorem~4.11) &
+Proposition~\bookref{cauchy-formula:prop:order} \\
+4.5 & identity theorem (Theorems~4.12, 4.13) &
+Theorem~\bookref{cauchy-formula:thm:identity} \\
+4.6 & maximum modulus theorem (Theorem~4.14) &
+Theorem~\bookref{cauchy-formula:thm:maximum} \\
 4.7 & Laurent series in annuli & Theorem~\bookref{laurent:thm:laurent} \\
 4.8 & removable singularities, poles, essential singularities;
       characterisations by limits (Theorem~4.16) and by coefficients
@@ -42,7 +46,8 @@ Section & Topic & The book \\
 \paragraph{Power series after Cauchy.} Their power series appear after the
 Cauchy theory, as the Taylor expansion of functions already known to be
 infinitely differentiable. The book introduces power series first
-(\bookch{ch:power-series}), because it defines $\exp$, $\cos$, $\sin$ and $\pi$ by
+(\bookch{ch:power-series}), because it
+defines $\exp$, $\cos$, $\sin$ and $\pi$ by
 them, and then shows in \bookch{ch:cauchy-formula} that every holomorphic
 function is a power series.
 
@@ -53,8 +58,10 @@ in Theorem~\bookref{power-series:thm:radius}.
 
 \paragraph{Residue theorem for homotopically trivial paths.} Their residue
 theorem (Theorem~4.20) is for finitely many poles and a closed path that, for
-each pole $p_k$, is homotopic in $D\setminus\{p_k\}$ to a small circle around $p_k$: the
-winding numbers are all $1$ and are hidden in the statement. The book proves it for cycles homologous to zero,
+each pole $p_k$, is homotopic in $D\setminus\{p_k\}$
+to a small circle around $p_k$: the
+winding numbers are all $1$ and are hidden in the statement.
+The book proves it for cycles homologous to zero,
 with winding numbers (Theorem~\bookref{residues:thm:residue}).
 
 \paragraph{The argument principle and zeta in exercises.} The argument principle
@@ -89,46 +96,86 @@ $x_n=f_{n-1}$.
 No. & What is asked & In the book \\
 \midrule
 \endhead
-4.1--4.3 & terms of a convergent series tend to $0$; absolute convergence; tails & Section~\bookref{complex-plane:sec:topology} \\
-4.4--4.5, 4.16 & geometric series and its derivatives; $\sum n^2z^{n-1}$ & Theorem~\bookref{power-series:thm:holomorphic} \\
-4.6 & $\sum n^{-s}$ converges for $\Re s>1$ & Example~\bookref{cauchy-formula:ex:zeta} \\
-4.7, 4.9, 4.13 & properties of the radius; the root test; the $\limsup$ formula & Theorem~\bookref{power-series:thm:radius} \\
-4.8, 4.10--4.12, 4.20 & radii of $\sum z^{n!}$, $\sum z^n/n^n$, $\sum n^nz^n$ and others & Example~\bookref{power-series:ex:radii}, Exercise~\bookref{power-series:exr:radii} \\
-4.14 & the Cauchy product of absolutely convergent series & Exercise~\bookref{power-series:exr:cauchy-product} \\
+4.1--4.3 & terms of a convergent series tend to $0$; absolute
+convergence; tails & Section~\bookref{complex-plane:sec:topology} \\
+4.4--4.5, 4.16 & geometric series and its derivatives;
+$\sum n^2z^{n-1}$ & Theorem~\bookref{power-series:thm:holomorphic} \\
+4.6 & $\sum n^{-s}$ converges for $\Re s>1$ &
+Example~\bookref{cauchy-formula:ex:zeta} \\
+4.7, 4.9, 4.13 & properties of the radius; the root test; the
+$\limsup$ formula & Theorem~\bookref{power-series:thm:radius} \\
+4.8, 4.10--4.12, 4.20 & radii of $\sum z^{n!}$, $\sum z^n/n^n$,
+$\sum n^nz^n$ and others & Example~\bookref{power-series:ex:radii},
+Exercise~\bookref{power-series:exr:radii} \\
+4.14 & the Cauchy product of absolutely convergent series
+& Exercise~\bookref{power-series:exr:cauchy-product} \\
 4.15 & a frog on an octagon: counting paths with a generating function & --- \\
-4.17 & true or false about sets of convergence & Example~\bookref{power-series:ex:boundary} \\
+4.17 & true or false about sets of convergence
+& Example~\bookref{power-series:ex:boundary} \\
 4.18 & the binomial series & Definition~\bookref{power-series:def:powers} \\
-4.19 & the Bessel function $J_0$ is entire & Theorem~\bookref{power-series:thm:radius} \\
-4.21--4.23 & Taylor series of $\sin$, $\cos$, a polynomial at $1$, $\int_0^ze^{\zeta^2}\dd\zeta$, $\frac z{(z+1)^2}$ & Theorem~\bookref{cauchy-formula:thm:taylor} \\
-4.24--4.25, 4.28 & Cauchy's inequality: $\abs{c_n}\le1$; no $f$ with $f^{(n)}(0)=(n!)^2$; polynomial growth gives polynomials &
-  Theorem~\bookref{cauchy-formula:thm:estimates}, Exercise~\bookref{cauchy-formula:exr:growth} \\
-4.26 & entire $f$ with $f(z^2)=f(z)$ & Theorem~\bookref{cauchy-formula:thm:identity} \\
-4.27 & bounds on all derivatives at points $a_k\to\infty$ force $f=ce^{-z}$ & Theorem~\bookref{cauchy-formula:thm:taylor} \\
-4.29 & $\int_{C(0;1)}\frac{\sin z}{z^{2023}}\dd z$ & Theorem~\bookref{cauchy-formula:thm:taylor} \\
-4.30--4.31, 4.33--4.34 & orders of zeros; zeros of $f^2$, $f'$, $\cos f-1$ & Proposition~\bookref{cauchy-formula:prop:order} \\
-4.32 & a simple zero as $\frac1{2\pi i}\int\frac{zf'}f$ & Exercise~\bookref{argument-principle:exr:sums} \\
-4.35--4.36, 4.39--4.45 & applications of the identity theorem: vanishing on a sequence, $\cos(z+w)$, functional equations, interpolation at $\frac1n$, extensions of real functions &
-  Theorem~\bookref{cauchy-formula:thm:identity}, Exercise~\bookref{cauchy-formula:exr:interpolation} \\
-4.37--4.38 & $\Hol(D)$ is an integral domain; zero sets are countable & Theorem~\bookref{cauchy-formula:thm:identity} \\
-4.46 & the argument principle for zeros in a disc & Theorem~\bookref{argument-principle:thm:argument} \\
-4.47--4.50 & maximum and minimum modulus; $\abs{z^2-2}$ on $\cball01$; no $f$ with $\abs f=e^{\abs z}$ &
-  Theorem~\bookref{cauchy-formula:thm:maximum}, Corollary~\bookref{cauchy-formula:cor:minimum} \\
-4.51, 4.53 & Laurent expansions in several annuli; an integral from a Laurent series & Exercise~\bookref{laurent:exr:expansions} \\
-4.52 & Bessel functions as Laurent coefficients of $e^{\frac w2(z-\frac1z)}$ & Theorem~\bookref{laurent:thm:laurent} \\
-4.54--4.57, 4.62 & classifying singularities: $\cos(e^{1/z})$, $\frac{\Log(1+z)}{z^2}$, $\frac z{e^z-1}$, $\sin z/z^2$, \dots &
-  Example~\bookref{laurent:ex:singularities}, Exercises~\bookref{laurent:exr:classify}, \bookref{laurent:exr:bernoulli} \\
-4.58--4.60, 4.63 & poles as zeros of $1/f$; the residue formula at a pole of order $m$ &
-  Theorem~\bookref{laurent:thm:poles}, Proposition~\bookref{residues:prop:computing} \\
-4.61, 4.64, 4.66--4.67 & true or false about Laurent series and singularities & Theorem~\bookref{laurent:thm:poles} \\
+4.19 & the Bessel function $J_0$ is entire &
+Theorem~\bookref{power-series:thm:radius} \\
+4.21--4.23 & Taylor series of $\sin$, $\cos$, a polynomial
+at $1$, $\int_0^ze^{\zeta^2}\dd\zeta$, $\frac z{(z+1)^2}$
+& Theorem~\bookref{cauchy-formula:thm:taylor} \\
+4.24--4.25, 4.28 & Cauchy's inequality: $\abs{c_n}\le1$; no $f$
+with $f^{(n)}(0)=(n!)^2$; polynomial growth gives polynomials &
+  Theorem~\bookref{cauchy-formula:thm:estimates},
+  Exercise~\bookref{cauchy-formula:exr:growth} \\
+4.26 & entire $f$ with $f(z^2)=f(z)$ &
+Theorem~\bookref{cauchy-formula:thm:identity} \\
+4.27 & bounds on all derivatives at points $a_k\to\infty$ force
+$f=ce^{-z}$ & Theorem~\bookref{cauchy-formula:thm:taylor} \\
+4.29 & $\int_{C(0;1)}\frac{\sin z}{z^{2023}}\dd z$
+& Theorem~\bookref{cauchy-formula:thm:taylor} \\
+4.30--4.31, 4.33--4.34 & orders of zeros; zeros of $f^2$, $f'$,
+$\cos f-1$ & Proposition~\bookref{cauchy-formula:prop:order} \\
+4.32 & a simple zero as $\frac1{2\pi i}\int\frac{zf'}f$
+& Exercise~\bookref{argument-principle:exr:sums} \\
+4.35--4.36, 4.39--4.45 & applications of the identity theorem:
+vanishing on a sequence, $\cos(z+w)$, functional equations,
+interpolation at $\frac1n$, extensions of real functions &
+  Theorem~\bookref{cauchy-formula:thm:identity},
+  Exercise~\bookref{cauchy-formula:exr:interpolation} \\
+4.37--4.38 & $\Hol(D)$ is an integral domain; zero sets are
+countable & Theorem~\bookref{cauchy-formula:thm:identity} \\
+4.46 & the argument principle for zeros in a disc &
+Theorem~\bookref{argument-principle:thm:argument} \\
+4.47--4.50 & maximum and minimum modulus; $\abs{z^2-2}$
+on $\cball01$; no $f$ with $\abs f=e^{\abs z}$ &
+  Theorem~\bookref{cauchy-formula:thm:maximum},
+  Corollary~\bookref{cauchy-formula:cor:minimum} \\
+4.51, 4.53 & Laurent expansions in several annuli; an integral from
+a Laurent series & Exercise~\bookref{laurent:exr:expansions} \\
+4.52 & Bessel functions as Laurent coefficients of
+$e^{\frac w2(z-\frac1z)}$ & Theorem~\bookref{laurent:thm:laurent} \\
+4.54--4.57, 4.62 & classifying singularities: $\cos(e^{1/z})$,
+$\frac{\Log(1+z)}{z^2}$, $\frac z{e^z-1}$, $\sin z/z^2$, \dots &
+  Example~\bookref{laurent:ex:singularities},
+  Exercises~\bookref{laurent:exr:classify}, \bookref{laurent:exr:bernoulli} \\
+4.58--4.60, 4.63 & poles as zeros of $1/f$;
+the residue formula at a pole of order $m$ &
+  Theorem~\bookref{laurent:thm:poles},
+  Proposition~\bookref{residues:prop:computing} \\
+4.61, 4.64, 4.66--4.67 & true or false about Laurent series
+and singularities & Theorem~\bookref{laurent:thm:poles} \\
 4.65 & essential singularities at $0$ and $1$ & --- \\
-4.68--4.69 & Casorati--Weierstrass by sequences; entire non-polynomials near $\infty$ &
-  Theorem~\bookref{laurent:thm:casorati}, Proposition~\bookref{laurent:prop:entire-pole} \\
-4.70, 4.79 & integrals by residues; residues of $\frac1{z^{2022}-1}$ & Theorem~\bookref{residues:thm:residue}, Exercise~\bookref{residues:exr:infinity} \\
-4.71--4.73, 4.76--4.77 & trigonometric integrals by residues & Example~\bookref{residues:ex:trig}, Exercise~\bookref{residues:exr:trig} \\
-4.74--4.75 & residues at simple poles; $\Res(\frac1{\sin z},k\pi)=(-1)^k$ & Proposition~\bookref{residues:prop:computing} \\
-4.78 & the generating function of the Fibonacci numbers & Example~\bookref{transforms:ex:fibonacci} \\
-4.80--4.81 & rational integrals over $\R$; $\int_\R\frac{e^{-i\xi x}}{1+x^2}\dd x=\pi e^{-\abs\xi}$ &
+4.68--4.69 & Casorati--Weierstrass by sequences;
+entire non-polynomials near $\infty$ &
+  Theorem~\bookref{laurent:thm:casorati},
+  Proposition~\bookref{laurent:prop:entire-pole} \\
+4.70, 4.79 & integrals by residues; residues of $\frac1{z^{2022}
+  -1}$ & Theorem~\bookref{residues:thm:residue}, Exercise~\bookref{residues:exr:infinity} \\
+4.71--4.73, 4.76--4.77 & trigonometric integrals by residues &
+Example~\bookref{residues:ex:trig}, Exercise~\bookref{residues:exr:trig} \\
+4.74--4.75 & residues at simple poles; $\Res(\frac1{\sin z},k\pi)=(-1)^k$
+& Proposition~\bookref{residues:prop:computing} \\
+4.78 & the generating function of the Fibonacci
+numbers & Example~\bookref{transforms:ex:fibonacci} \\
+4.80--4.81 & rational integrals over $\R$;
+$\int_\R\frac{e^{-i\xi x}}{1+x^2}\dd x=\pi e^{-\abs\xi}$ &
   Examples~\bookref{residues:ex:rational}, \bookref{residues:ex:cauchy} \\
-4.82 & $\sum\frac1{n^2}=\frac{\pi^2}6$ with $\frac{\cos\pi z}{z^2\sin\pi z}$ & Example~\bookref{residues:ex:basel} \\
+4.82 & $\sum\frac1{n^2}=\frac{\pi^2}6$ with
+$\frac{\cos\pi z}{z^2\sin\pi z}$ & Example~\bookref{residues:ex:basel} \\
 \bottomrule
 \end{longtable}}

@@ -33,7 +33,8 @@ Section & Topic & The book \\
 % =====================================================================
 
 \paragraph{Boundaries of continuous rectangles.} Their key step is that
-$\int_{\partial\varphi}f=0$ when $\varphi$ is a continuous map of a rectangle into the domain
+$\int_{\partial\varphi}f=0$ when $\varphi$ is a
+continuous map of a rectangle into the domain
 (their Theorem~9.6): subdivide the rectangle so that each small piece is mapped
 into a disc, where $f$ has a primitive. A homotopy is such a map, and both
 homotopy versions follow. The book's proof of
@@ -41,161 +42,243 @@ Theorem~\bookref{cauchy-theorem:thm:homotopy} is the same argument, written
 directly for the homotopy.
 
 \paragraph{Algebraic topology in the exercises.} Their exercises introduce the
-fundamental group and the group of ``periods'' $\{\int_\gamma f\}$ of a function, which the
+fundamental group and the group of ``periods''
+$\{\int_\gamma f\}$ of a function, which the
 book does not discuss.
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-Throughout, $\partial R$ is the boundary of a rectangle traversed anticlockwise, and
+Throughout, $\partial R$ is the boundary of
+a rectangle traversed anticlockwise, and
 $\partial\varphi=\varphi\circ\partial R$.
 
 \begin{stexercise}{9.1}{Two circles}
-For $D=\C\setminus\{0\}$ and $S_r(t)=re^{it}$, find a continuous $\varphi\colon R\to D$ with
-$\int_{\partial\varphi}f=\int_{S_1}f-\int_{S_2}f$, deduce $\int_{S_1}f=\int_{S_2}f$, and give a homotopy from $S_1$ to $S_2$.
+For $D=\C\setminus\{0\}$ and $S_r(t)=re^{it}$,
+find a continuous $\varphi\colon R\to D$ with
+$\int_{\partial\varphi}f=\int_{S_1}f-\int_{S_2}f$, deduce
+$\int_{S_1}f=\int_{S_2}f$, and give a homotopy from $S_1$ to $S_2$.
 \end{stexercise}
 \solutionhead
-Let $R=\{t+is:0\le t\le2\pi,\ 1\le s\le2\}$ and $\varphi(t+is)=se^{it}$. Traversing $\partial R$
-anticlockwise, the bottom side ($s=1$) gives $S_1$, the right side gives $[1,2]$,
+Let $R=\{t+is:0\le t\le2\pi,\ 1\le s\le2\}$ and
+$\varphi(t+is)=se^{it}$. Traversing $\partial R$
+anticlockwise, the bottom side ($s=1$)
+gives $S_1$, the right side gives $[1,2]$,
 the top side gives $-S_2$ and the left side gives $[2,1]$. So
-$\partial\varphi=S_1+[1,2]-S_2-[1,2]$ and $\int_{\partial\varphi}f=\int_{S_1}f-\int_{S_2}f$. By their Theorem~9.6 this is $0$.
+$\partial\varphi=S_1+[1,2]-S_2-[1,2]$ and $\int_{\partial\varphi}f=\int_{S_1}f
+  -\int_{S_2}f$. By their Theorem~9.6 this is $0$.
 A homotopy via closed paths: $\gamma_s(t)=(1+s)e^{it}$, $s\in[0,1]$.
 
 \begin{stexercise}{9.2}{From closed-path homotopy to fixed end points}
-If closed paths $\gamma_1,\gamma_2$ are homotopic via closed paths, describe a fixed end point
-homotopy from $\gamma_1$ to $\sigma+\gamma_2-\sigma$ for a suitable cut $\sigma$.
+If closed paths $\gamma_1,\gamma_2$ are homotopic
+via closed paths, describe a fixed end point
+homotopy from $\gamma_1$ to $\sigma+\gamma_2-\sigma$
+for a suitable cut $\sigma$.
 \end{stexercise}
 \solutionhead
-Let $H\colon[a,b]\times[0,1]\to D$ be the homotopy, with $\gamma_u=H(\cdot,u)$ closed, and let
-$\sigma(u)=H(a,u)$, the path traced by the initial point. For $u\in[0,1]$ let $\Gamma_u$ go along
-$\sigma$ from $\sigma(0)$ to $\sigma(u)$, round the loop $\gamma_u$, and back along $\sigma$ to $\sigma(0)$: on $[0,3]$,
+Let $H\colon[a,b]\times[0,1]\to D$ be the homotopy,
+with $\gamma_u=H(\cdot,u)$ closed, and let
+$\sigma(u)=H(a,u)$, the path traced by the initial
+point. For $u\in[0,1]$ let $\Gamma_u$ go along
+$\sigma$ from $\sigma(0)$ to $\sigma(u)$, round the loop
+$\gamma_u$, and back along $\sigma$ to $\sigma(0)$: on $[0,3]$,
 \[
-  \Gamma_u(t)=\begin{cases}\sigma(ut),&0\le t\le1,\\H\bigl(a+(t-1)(b-a),u\bigr),&1\le t\le2,\\\sigma\bigl(u(3-t)\bigr),&2\le t\le3.\end{cases}
+  \Gamma_u(t)=\begin{cases}\sigma(ut),&0\le t\le1,\\H\bigl(a+(t-1)(b
+    -a),u\bigr),&1\le t\le2,\\\sigma\bigl(u(3-t)\bigr),&2\le t\le3.\end{cases}
 \]
-This is continuous in $(t,u)$, every $\Gamma_u$ starts and ends at $\gamma_1(a)$, $\Gamma_1=\sigma+\gamma_2-\sigma$, and $\Gamma_0$
-is $\gamma_1$ preceded and followed by constant paths, which is a reparametrisation of
-$\gamma_1$ (and fixed end point homotopic to it). Picture: the loop $\gamma_1$ is pulled
-along the cut $\sigma$ while it deforms, remaining attached to its base point by a
+This is continuous in $(t,u)$, every $\Gamma_u$ starts and ends at
+$\gamma_1(a)$, $\Gamma_1=\sigma+\gamma_2-\sigma$, and $\Gamma_0$
+is $\gamma_1$ preceded and followed by constant
+paths, which is a reparametrisation of
+$\gamma_1$ (and fixed end point homotopic to
+it). Picture: the loop $\gamma_1$ is pulled
+along the cut $\sigma$ while it deforms,
+remaining attached to its base point by a
 ``string'' traversed out and back.
 
 \begin{stexercise}{9.3}{Two halves of a boundary}
-If $\partial\varphi=\gamma_1+\gamma_2$, describe a fixed end point homotopy from $\gamma_1$ to $-\gamma_2$.
+If $\partial\varphi=\gamma_1+\gamma_2$, describe a fixed
+end point homotopy from $\gamma_1$ to $-\gamma_2$.
 \end{stexercise}
 \solutionhead
-$\gamma_1=\varphi\circ\alpha_1$ and $-\gamma_2=\varphi\circ\alpha_2$, where $\alpha_1,\alpha_2$ are the two arcs of $\partial R$ from a point $P$ to
+$\gamma_1=\varphi\circ\alpha_1$ and $-\gamma_2=\varphi\circ\alpha_2$, where
+$\alpha_1,\alpha_2$ are the two arcs of $\partial R$ from a point $P$ to
 a point $Q$, parametrised on $[0,1]$. Since $R$ is convex,
-$H(t,s)=\varphi\bigl((1-s)\alpha_1(t)+s\alpha_2(t)\bigr)$ is defined and continuous, with $H(\cdot,0)=\gamma_1$,
-$H(\cdot,1)=-\gamma_2$, $H(0,s)=\varphi(P)$, $H(1,s)=\varphi(Q)$: the path sweeps across the image $\varphi(R)$
+$H(t,s)=\varphi\bigl((1-s)\alpha_1(t)+s\alpha_2(t)\bigr)$
+is defined and continuous, with $H(\cdot,0)=\gamma_1$,
+$H(\cdot,1)=-\gamma_2$, $H(0,s)=\varphi(P)$, $H(1,s)=\varphi(Q)$:
+the path sweeps across the image $\varphi(R)$
 from one half of the boundary to the other.
 
 \begin{stexercise}{9.4}{Equivalent and inequivalent polygons}
-For $\gamma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$, in $\C\setminus\{0\}$, give polygonal paths $\lambda_1,\lambda_2$ from $-i$ to $i$ with
-$\int_{\lambda_1}f=\int_\gamma f$ for all holomorphic $f$ but not for $\lambda_2$.
+For $\gamma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$, in $\C\setminus\{0\}$,
+give polygonal paths $\lambda_1,\lambda_2$ from $-i$ to $i$ with
+$\int_{\lambda_1}f=\int_\gamma f$ for all
+holomorphic $f$ but not for $\lambda_2$.
 \end{stexercise}
 \solutionhead
-$\lambda_1=[-i,1-i]+[1-i,1+i]+[1+i,i]$ and $\lambda_2=[-i,-1-i]+[-1-i,-1+i]+[-1+i,i]$. The closed path
-$\gamma-\lambda_1$ lies in $\{\Re z\ge0\}\setminus\{0\}$, which is contained in the star domain $\C_\pi$; so $\int_{\gamma-\lambda_1}f=0$
-for every $f$ holomorphic on $\C\setminus\{0\}$. For $f=\frac1z$: $\int_\gamma f=i\pi$, while $\gamma-\lambda_2$ winds once
+$\lambda_1=[-i,1-i]+[1-i,1+i]+[1+i,i]$ and
+$\lambda_2=[-i,-1-i]+[-1-i,-1+i]+[-1+i,i]$. The closed path
+$\gamma-\lambda_1$ lies in $\{\Re z\ge0\}\setminus\{0\}$, which is
+contained in the star domain $\C_\pi$; so $\int_{\gamma-\lambda_1}f=0$
+for every $f$ holomorphic on $\C\setminus\{0\}$. For $f=\frac1z$:
+$\int_\gamma f=i\pi$, while $\gamma-\lambda_2$ winds once
 anticlockwise round $0$, so $\int_{\lambda_2}\frac{\dd z}z=i\pi-2\pi i=-i\pi$.
 
 \begin{stexercise}{9.5}{A wild closed path}
-Show that $\gamma(t)=t+it\sin\frac\pi t$ on $(0,\frac12]$, $\gamma(t)=(1-t)+i(1-t)\sin\frac\pi{1-t}$ on $[\frac12,1)$,
+Show that $\gamma(t)=t+it\sin\frac\pi t$ on $(0,\frac12]$,
+$\gamma(t)=(1-t)+i(1-t)\sin\frac\pi{1-t}$ on $[\frac12,1)$,
 $\gamma(0)=\gamma(1)=0$, is a closed path but not a contour.
 \end{stexercise}
 \solutionhead
-The two formulas agree at $t=\frac12$ (both give $\frac12$), and $\abs{\gamma(t)}\le\sqrt2\min(t,1-t)\to0$ at the
-ends, so $\gamma$ is continuous and closed. In fact $\gamma(1-t)=\gamma(t)$: the path runs out
-along the curve $y=x\sin\frac\pi x$, $0<x\le\frac12$, and back along the same curve. It is not
-a contour, because it has infinite length: at $t_n=\frac2{2n+1}$, $\Im\gamma(t_n)=\pm t_n$ with
+The two formulas agree at $t=\frac12$ (both give $\frac12$),
+and $\abs{\gamma(t)}\le\sqrt2\min(t,1-t)\to0$ at the
+ends, so $\gamma$ is continuous and closed. In
+fact $\gamma(1-t)=\gamma(t)$: the path runs out
+along the curve $y=x\sin\frac\pi x$, $0<x\le\frac12$,
+and back along the same curve. It is not
+a contour, because it has infinite length: at
+$t_n=\frac2{2n+1}$, $\Im\gamma(t_n)=\pm t_n$ with
 alternating signs, so the length of the first half is at least
-$\sum_n\abs{\Im\gamma(t_n)-\Im\gamma(t_{n+1})}=\sum_n(t_n+t_{n+1})\ge\sum_n\frac2{2n+1}=\infty$,
+$\sum_n\abs{\Im\gamma(t_n)-\Im\gamma(t_{n+1})}=\sum_n(t_n+t_{n+1})
+  \ge\sum_n\frac2{2n+1}=\infty$,
 whereas a contour has finite length. Sketch: a curve oscillating ever faster
 between the lines $y=\pm x$ as it approaches $0$.
 
 \begin{stexercise}{9.6}{Integrals along it}
-Integrate $\cos^3(z^2)$, $\sum_{n\ge1}\frac{z^n}n$ and $\frac1{z-\sqrt2/3}$ around the path of Exercise~9.5.
+Integrate $\cos^3(z^2)$, $\sum_{n\ge1}\frac{z^n}n$ and
+$\frac1{z-\sqrt2/3}$ around the path of Exercise~9.5.
 \end{stexercise}
 \solutionhead
 All three are holomorphic on an open set containing the image: the second on
-$\D$, which contains the image ($\abs{\gamma(t)}\le\frac{\sqrt2}2$); the third off the point $\frac{\sqrt2}3$,
-which is not on the image (a real point $\gamma(t)$ has $\Re\gamma(t)=\frac1n$, and $\frac{\sqrt2}3$ is not of
-that form). Since $\gamma=\alpha-\alpha$ with $\alpha=\gamma|_{[0,1/2]}$, and the integral along a continuous
-path changes sign when the path is reversed, each integral is $0$. (For the first
+$\D$, which contains the image ($\abs{\gamma(t)}\le\frac{\sqrt2}2$);
+the third off the point $\frac{\sqrt2}3$,
+which is not on the image (a real point $\gamma(t)$ has
+$\Re\gamma(t)=\frac1n$, and $\frac{\sqrt2}3$ is not of
+that form). Since $\gamma=\alpha-\alpha$ with
+$\alpha=\gamma|_{[0,1/2]}$, and the integral along a continuous
+path changes sign when the path is reversed,
+each integral is $0$. (For the first
 two, Cauchy's theorem for closed paths in a disc also gives $0$.)
 
 \begin{stexercise}{9.7}{The group of periods}
-For $f$ holomorphic on $D$, show that the values $I_\gamma=\int_\gamma f$ over closed paths at $z_0$ form an
-additive group $I(f,D)$, and find it for: (i) $\frac1z$ on $\C\setminus\{0\}$; (ii) $\cos z$ on $\C\setminus\{0\}$;
-(iii) $\frac2{z-1}+\frac3{z+1}$ and (iv) $\frac1{z-1}+\frac2{z+1}$ on $\C\setminus\{\pm1\}$.
+For $f$ holomorphic on $D$, show that the values
+$I_\gamma=\int_\gamma f$ over closed paths at $z_0$ form an
+additive group $I(f,D)$, and find it for: (i) $\frac1z$ on
+$\C\setminus\{0\}$; (ii) $\cos z$ on $\C\setminus\{0\}$;
+(iii) $\frac2{z-1}+\frac3{z+1}$ and (iv)
+$\frac1{z-1}+\frac2{z+1}$ on $\C\setminus\{\pm1\}$.
 \end{stexercise}
 \solutionhead
-$I_\gamma+I_\delta=I_{\gamma+\delta}$, $-I_\gamma=I_{-\gamma}$ and $0=I_{\text{const}}$, so the values form a subgroup of $(\C,+)$,
-which is commutative. (It does not depend on $z_0$: $I_{-\sigma+\gamma+\sigma}=I_\gamma$ for any path $\sigma$.) By
+$I_\gamma+I_\delta=I_{\gamma+\delta}$, $-I_\gamma=I_{-\gamma}$ and
+$0=I_{\text{const}}$, so the values form a subgroup of $(\C,+)$,
+which is commutative. (It does not depend on $z_0$:
+$I_{-\sigma+\gamma+\sigma}=I_\gamma$ for any path $\sigma$.) By
 Exercise~8.8 (whose argument applies to closed paths, by their Section~9.2),
-$I_\gamma=2\pi i\sum_ra_rw(\gamma,z_r)$, and in $\C\setminus\{\pm1\}$ the winding numbers $(w(\gamma,1),w(\gamma,-1))$ can be
+$I_\gamma=2\pi i\sum_ra_rw(\gamma,z_r)$, and in $\C\setminus\{\pm1\}$
+the winding numbers $(w(\gamma,1),w(\gamma,-1))$ can be
 any pair $(m,n)\in\Z^2$ (go $m$ times round $1$ and $n$ times round $-1$). So:
-(i) $2\pi i\Z$; (ii) $\{0\}$, since $\cos$ is entire; (iii) $\{2\pi i(2m+3n)\}=2\pi i\Z$, since
+(i) $2\pi i\Z$; (ii) $\{0\}$, since $\cos$ is
+entire; (iii) $\{2\pi i(2m+3n)\}=2\pi i\Z$, since
 $\gcd(2,3)=1$; (iv) $\{2\pi i(m+2n)\}=2\pi i\Z$.
 
 \begin{stexercise}{9.8}{The fundamental group}
-Show that fixed end point homotopy $\simeq$ of loops at $z_0$ is an equivalence relation,
-that $[\gamma]*[\delta]=[\gamma+\delta]$ makes the classes a group $\pi(D,z_0)$, and that $[\gamma]\mapsto[-\sigma+\gamma+\sigma]$
-is an isomorphism $\pi(D,z_0)\to\pi(D,z_1)$ for a path $\sigma$ from $z_0$ to $z_1$.
+Show that fixed end point homotopy $\simeq$
+of loops at $z_0$ is an equivalence relation,
+that $[\gamma]*[\delta]=[\gamma+\delta]$ makes the classes a group
+$\pi(D,z_0)$, and that $[\gamma]\mapsto[-\sigma+\gamma+\sigma]$
+is an isomorphism $\pi(D,z_0)\to\pi(D,z_1)$
+for a path $\sigma$ from $z_0$ to $z_1$.
 \end{stexercise}
 \solutionhead
-Parametrise loops on $[0,1]$; $\gamma+\delta$ runs $\gamma$ on $[0,\frac12]$ and $\delta$ on $[\frac12,1]$ at double
-speed. \emph{Equivalence.} $H(t,s)=\gamma(t)$ gives $\gamma\simeq\gamma$; if $H$ goes from $\gamma$ to $\delta$, then
-$H(t,1-s)$ goes from $\delta$ to $\gamma$; homotopies from $\gamma$ to $\delta$ and from $\delta$ to $\varepsilon$, run one after the
+Parametrise loops on $[0,1]$; $\gamma+\delta$ runs $\gamma$
+on $[0,\frac12]$ and $\delta$ on $[\frac12,1]$ at double
+speed. \emph{Equivalence.} $H(t,s)=\gamma(t)$ gives
+$\gamma\simeq\gamma$; if $H$ goes from $\gamma$ to $\delta$, then
+$H(t,1-s)$ goes from $\delta$ to $\gamma$; homotopies from $\gamma$
+to $\delta$ and from $\delta$ to $\varepsilon$, run one after the
 other in $s$, give one from $\gamma$ to $\varepsilon$.
-\emph{Well defined.} If $H$ joins $\gamma$ to $\gamma'$ and $K$ joins $\delta$ to $\delta'$, then $H(2t,s)$ for $t\le\frac12$ and
-$K(2t-1,s)$ for $t\ge\frac12$ joins $\gamma+\delta$ to $\gamma'+\delta'$; it is continuous because both are $z_0$ at
+\emph{Well defined.} If $H$ joins $\gamma$ to $\gamma'$ and $K$
+joins $\delta$ to $\delta'$, then $H(2t,s)$ for $t\le\frac12$ and
+$K(2t-1,s)$ for $t\ge\frac12$ joins $\gamma+\delta$ to
+$\gamma'+\delta'$; it is continuous because both are $z_0$ at
 $t=\frac12$.
-\emph{Group.} Every reparametrisation $\gamma\circ\rho$, with $\rho\colon[0,1]\to[0,1]$ continuous, $\rho(0)=0$,
-$\rho(1)=1$, is homotopic to $\gamma$ by $\gamma\bigl((1-s)\rho(t)+st\bigr)$. Since $(\gamma+\delta)+\varepsilon$ is a reparametrisation
-of $\gamma+(\delta+\varepsilon)$, and $\gamma+e$ (with $e$ the constant loop) a reparametrisation of $\gamma$, the
-operation is associative with identity $[e]$. Finally $\gamma-\gamma\simeq e$ by the homotopy that
-runs $\gamma$ only up to time $1-s$ and back: $H(t,s)=\gamma(2t(1-s))$ for $t\le\frac12$,
+\emph{Group.} Every reparametrisation $\gamma\circ\rho$,
+with $\rho\colon[0,1]\to[0,1]$ continuous, $\rho(0)=0$,
+$\rho(1)=1$, is homotopic to $\gamma$ by $\gamma\bigl((1-s)\rho(t)+st\bigr)$.
+Since $(\gamma+\delta)+\varepsilon$ is a reparametrisation
+of $\gamma+(\delta+\varepsilon)$, and $\gamma+e$ (with $e$
+the constant loop) a reparametrisation of $\gamma$, the
+operation is associative with identity $[e]$.
+Finally $\gamma-\gamma\simeq e$ by the homotopy that
+runs $\gamma$ only up to time $1-s$ and back:
+$H(t,s)=\gamma(2t(1-s))$ for $t\le\frac12$,
 $H(t,s)=\gamma(2(1-t)(1-s))$ for $t\ge\frac12$. So $[\gamma]^{-1}=[-\gamma]$.
-\emph{Change of base point.} $g([\gamma])=[-\sigma+\gamma+\sigma]$ is well defined (homotope the middle
-part), and $g([\gamma][\delta])=[-\sigma+\gamma+\sigma-\sigma+\delta+\sigma]=g([\gamma])g([\delta])$, because $\sigma-\sigma\simeq e$ (as for
-loops). The map $[\gamma']\mapsto[\sigma+\gamma'-\sigma]$ is its inverse, by the same cancellation. Since a
+\emph{Change of base point.} $g([\gamma])=[-\sigma+\gamma+\sigma]$
+is well defined (homotope the middle
+part), and $g([\gamma][\delta])=[-\sigma+\gamma+\sigma-\sigma+\delta+\sigma]
+  =g([\gamma])g([\delta])$, because $\sigma-\sigma\simeq e$ (as for
+loops). The map $[\gamma']\mapsto[\sigma+\gamma'-\sigma]$
+is its inverse, by the same cancellation. Since a
 domain is path-connected, all $\pi(D,z_0)$ are isomorphic.
 
 \begin{stexercise}{9.9}{Some fundamental groups}
-Describe the fundamental groups of $\C$, $\D$, $\{1<\abs z<2\}$, $\C\setminus\{0\}$, $\C\setminus\{\pm1\}$ and $\C\setminus\Z$.
+Describe the fundamental groups of $\C$, $\D$, $\{1<\abs z<2\}$,
+$\C\setminus\{0\}$, $\C\setminus\{\pm1\}$ and $\C\setminus\Z$.
 \end{stexercise}
 \solutionhead
 $\C$ and $\D$ are convex, so every loop is homotopic to the constant by the
-straight-line homotopy: trivial group. The annulus and $\C\setminus\{0\}$: $\Z$, a loop
-being classified by its winding number round $0$. $\C\setminus\{\pm1\}$: the free group on two
-generators (loops round $1$ and round $-1$), which is not commutative. $\C\setminus\Z$: the
+straight-line homotopy: trivial group. The
+annulus and $\C\setminus\{0\}$: $\Z$, a loop
+being classified by its winding number round $0$.
+$\C\setminus\{\pm1\}$: the free group on two
+generators (loops round $1$ and round $-1$),
+which is not commutative. $\C\setminus\Z$: the
 free group on countably many generators, one loop round each integer.
 
 \begin{stexercise}{9.10}{Periods from the fundamental group}
-Show that $I_\gamma=I_\delta$ when $\gamma\simeq\delta$, that $h([\gamma])=I_\gamma$ is a homomorphism $\pi(D)\to I(f,D)$, and
+Show that $I_\gamma=I_\delta$ when $\gamma\simeq\delta$, that
+$h([\gamma])=I_\gamma$ is a homomorphism $\pi(D)\to I(f,D)$, and
 describe $h$ for Exercise~9.7.
 \end{stexercise}
 \solutionhead
-Their Theorem~9.10 (the book's Theorem~\bookref{cauchy-theorem:thm:homotopy}) gives $I_\gamma=I_\delta$,
-so $h$ is well defined, and $h([\gamma][\delta])=I_{\gamma+\delta}=I_\gamma+I_\delta$. (i) $h$ sends the class of winding
-number $k$ to $2\pi ik$: an isomorphism $\Z\to2\pi i\Z$. (ii) $h=0$. (iii) With $a,b$ the loops round
-$1$ and $-1$, $h(a)=4\pi i$, $h(b)=6\pi i$; a word in $a,b$ with exponent sums $m$ and $n$ goes
-to $2\pi i(2m+3n)$, so $h$ is onto $2\pi i\Z$ and factors through the abelianisation
+Their Theorem~9.10 (the book's
+Theorem~\bookref{cauchy-theorem:thm:homotopy}) gives $I_\gamma=I_\delta$,
+so $h$ is well defined, and $h([\gamma][\delta])=I_{\gamma+\delta}=I_\gamma
+  +I_\delta$. (i) $h$ sends the class of winding
+number $k$ to $2\pi ik$: an isomorphism $\Z\to2\pi i\Z$.
+(ii) $h=0$. (iii) With $a,b$ the loops round
+$1$ and $-1$, $h(a)=4\pi i$, $h(b)=6\pi i$; a
+word in $a,b$ with exponent sums $m$ and $n$ goes
+to $2\pi i(2m+3n)$, so $h$ is onto $2\pi i\Z$
+and factors through the abelianisation
 $\Z^2$. (iv) The same with $h(a)=2\pi i$, $h(b)=4\pi i$.
 
 \begin{stexercise}{9.11}{Integrals along arbitrary paths}
-For paths $\gamma,\gamma_0$ from $z_1$ to $z_2$, show $\int_\gamma f=\int_{\gamma_0}f+I_\sigma$ with $I_\sigma\in I(f,D)$, constant under
-homotopy; find all values of $\int_\gamma f$ from $-i$ to $i$ for the cases of Exercise~9.7.
+For paths $\gamma,\gamma_0$ from $z_1$ to $z_2$, show $\int_\gamma
+f=\int_{\gamma_0}f+I_\sigma$ with $I_\sigma\in I(f,D)$, constant under
+homotopy; find all values of $\int_\gamma f$
+from $-i$ to $i$ for the cases of Exercise~9.7.
 \end{stexercise}
 \solutionhead
-$\sigma=\gamma-\gamma_0$ is a closed path at $z_1$, and $\int_\gamma f=\int_{\gamma_0}f+I_\sigma$; $I_\sigma\in I(f,D)$ (independent of
-the base point, Exercise~9.7), and it is unchanged by homotopies of $\sigma$ via closed
+$\sigma=\gamma-\gamma_0$ is a closed path at $z_1$, and
+$\int_\gamma f=\int_{\gamma_0}f+I_\sigma$;
+$I_\sigma\in I(f,D)$ (independent of
+the base point, Exercise~9.7), and it is
+unchanged by homotopies of $\sigma$ via closed
 paths (their Theorem~9.13). So the values are $\int_{\gamma_0}f+I(f,D)$.
-(i) With $\gamma_0(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$: $i\pi+2\pi i\Z$, the odd multiples of $i\pi$.
+(i) With $\gamma_0(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$:
+$i\pi+2\pi i\Z$, the odd multiples of $i\pi$.
 (ii) $\sin i-\sin(-i)=2i\sinh1$, the only value.
-(iii), (iv) With $\gamma_0=[-i,i]$: as $z$ goes up the imaginary axis, a continuous
-argument of $z-1$ goes from $\frac{5\pi}4$ to $\frac{3\pi}4$ and one of $z+1$ from $-\frac\pi4$ to $\frac\pi4$, while the
-moduli return to their initial values. So $\int_{\gamma_0}\frac{\dd z}{z-1}=-\frac{i\pi}2$ and
-$\int_{\gamma_0}\frac{\dd z}{z+1}=\frac{i\pi}2$, giving $\int_{\gamma_0}f=2(-\frac{i\pi}2)+3\cdot\frac{i\pi}2=\frac{i\pi}2$ in (iii) and
-$-\frac{i\pi}2+2\cdot\frac{i\pi}2=\frac{i\pi}2$ in (iv). In both cases the values are $\frac{i\pi}2+2\pi i\Z$.
+(iii), (iv) With $\gamma_0=[-i,i]$: as $z$
+goes up the imaginary axis, a continuous
+argument of $z-1$ goes from $\frac{5\pi}4$ to $\frac{3\pi}4$
+and one of $z+1$ from $-\frac\pi4$ to $\frac\pi4$, while the
+moduli return to their initial values. So
+$\int_{\gamma_0}\frac{\dd z}{z-1}=-\frac{i\pi}2$ and
+$\int_{\gamma_0}\frac{\dd z}{z+1}=\frac{i\pi}2$, giving
+$\int_{\gamma_0}f=2(-\frac{i\pi}2)+3\cdot\frac{i\pi}2=\frac{i\pi}2$
+in (iii) and
+$-\frac{i\pi}2+2\cdot\frac{i\pi}2=\frac{i\pi}2$ in (iv).
+In both cases the values are $\frac{i\pi}2+2\pi i\Z$.

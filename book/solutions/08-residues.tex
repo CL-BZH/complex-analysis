@@ -5,32 +5,44 @@
 \solution{residues:exr:residues}
 The poles of $\frac z{z^4+1}$ are the four simple zeros $z_k=e^{i\pi(2k+1)/4}$,
 $k=0,1,2,3$, of $z^4+1$. By Proposition~\ref*{book-residues:prop:computing}(ii),
-$\Res=\frac{z_k}{4z_k^3}=\frac1{4z_k^2}$. Since $z_k^2=e^{i\pi(2k+1)/2}$ is $i,-i,i,-i$ for
+$\Res=\frac{z_k}{4z_k^3}=\frac1{4z_k^2}$. Since
+$z_k^2=e^{i\pi(2k+1)/2}$ is $i,-i,i,-i$ for
 $k=0,1,2,3$, the residues are $-\frac i4,\frac i4,-\frac i4,\frac i4$ at
 $e^{i\pi/4},e^{3i\pi/4},e^{5i\pi/4},e^{7i\pi/4}$.
 
 From $\sin z=z\bigl(1-\frac{z^2}6+O(z^4)\bigr)$ we get
 $\frac1{\sin z}=\frac1z\bigl(1+\frac{z^2}6+O(z^4)\bigr)$, hence
-$\frac1{z^2\sin z}=\frac1{z^3}+\frac1{6z}+O(z)$ and the residue at $0$ is $\frac16$.
+$\frac1{z^2\sin z}=\frac1{z^3}+\frac1{6z}+O(z)$
+and the residue at $0$ is $\frac16$.
 
-$z^3e^{1/z}=\sum_{n\ge0}\frac{z^{3-n}}{n!}$ on $\abs z>0$; the coefficient of $z^{-1}$
-comes from $n=4$, so the residue is $\frac1{24}$. The only singularity is $0$, around
-which $C(0;2)$ winds once, so $\int_{C(0;2)}z^3e^{1/z}\dd z=\frac{2\pi i}{24}=\frac{\pi i}{12}$
+$z^3e^{1/z}=\sum_{n\ge0}\frac{z^{3-n}}{n!}$
+on $\abs z>0$; the coefficient of $z^{-1}$
+comes from $n=4$, so the residue is $\frac1{24}$.
+The only singularity is $0$, around
+which $C(0;2)$ winds once, so
+$\int_{C(0;2)}z^3e^{1/z}\dd z=\frac{2\pi i}{24}=\frac{\pi i}{12}$
 (Theorem~\ref*{book-residues:thm:residue}).
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:trig}
-First, $I(a,b)=\int_0^{2\pi}\frac{\dd\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}$ for $a>\abs b$. For
-$b=0$ this is clear. For $b>0$, Example~\ref*{book-residues:ex:trig} with $a/b>1$
-gives $\frac1b\cdot\frac{2\pi}{\sqrt{(a/b)^2-1}}=\frac{2\pi}{\sqrt{a^2-b^2}}$. For $b<0$, the
-substitution $\theta\mapsto\theta+\pi$ (the integrand has period $2\pi$) replaces $b$ by $-b$.
+First, $I(a,b)=\int_0^{2\pi}\frac{\dd\theta}{a+b\cos\theta}
+  =\frac{2\pi}{\sqrt{a^2-b^2}}$ for $a>\abs b$. For
+$b=0$ this is clear. For $b>0$,
+Example~\ref*{book-residues:ex:trig} with $a/b>1$
+gives $\frac1b\cdot\frac{2\pi}{\sqrt{(a/b)^2-1}}=\frac{2\pi}{\sqrt{a^2-b^2}}$.
+For $b<0$, the
+substitution $\theta\mapsto\theta+\pi$ (the
+integrand has period $2\pi$) replaces $b$ by $-b$.
 
-Fix $b$. For $a$ in a compact interval $[a_0,a_1]$ with $a_0>\abs b$, the integrand
+Fix $b$. For $a$ in a compact interval
+$[a_0,a_1]$ with $a_0>\abs b$, the integrand
 $(a+b\cos\theta)^{-1}$ is smooth in $(a,\theta)$ and its $a$-derivative
-$-(a+b\cos\theta)^{-2}$ is bounded by $(a_0-\abs b)^{-2}$, so we may differentiate
+$-(a+b\cos\theta)^{-2}$ is bounded by
+$(a_0-\abs b)^{-2}$, so we may differentiate
 under the integral sign (\emph{Measure Theory}, Chapter~6):
 \[
-  -\int_0^{2\pi}\frac{\dd\theta}{(a+b\cos\theta)^2}=\frac{\partial}{\partial a}\frac{2\pi}{\sqrt{a^2-b^2}}
+  -\int_0^{2\pi}\frac{\dd\theta}{(a+b\cos\theta)^2}=\frac{\partial}{\partial
+  a}\frac{2\pi}{\sqrt{a^2-b^2}}
   =-\frac{2\pi a}{(a^2-b^2)^{3/2}}.
 \]
 Alternatively, with $b\ne0$ and $z=e^{i\theta}$ the integrand becomes
@@ -42,15 +54,18 @@ value.
 \solution{residues:exr:rational}
 Both integrands are rational, with denominator of degree at least $2$ more
 than the numerator and no real poles, so the formula
-$\int_\R R=2\pi i\sum_{\Im c>0}\Res(R,c)$ of Section~\ref*{book-residues:sec:integrals}
+$\int_\R R=2\pi i\sum_{\Im c>0}\Res(R,c)$ of
+Section~\ref*{book-residues:sec:integrals}
 applies.
 
 For $\frac1{1+z^4}$, the poles in the upper half-plane are $e^{i\pi/4}$ and
-$e^{3i\pi/4}$, simple, with residue $\frac1{4z^3}=\frac z{4z^4}=-\frac z4$. Their sum is
+$e^{3i\pi/4}$, simple, with residue
+$\frac1{4z^3}=\frac z{4z^4}=-\frac z4$. Their sum is
 $-\frac14\bigl(e^{i\pi/4}+e^{3i\pi/4}\bigr)=-\frac14\cdot i\sqrt2$, and
 $2\pi i\cdot\bigl(-\frac{i\sqrt2}4\bigr)=\frac{\pi\sqrt2}2=\frac\pi{\sqrt2}$.
 
-For $\frac{z^2}{(z^2+1)(z^2+4)}$, the poles in the upper half-plane are $i$ and $2i$:
+For $\frac{z^2}{(z^2+1)(z^2+4)}$, the poles
+in the upper half-plane are $i$ and $2i$:
 \[
   \Res(R,i)=\frac{i^2}{2i\,(i^2+4)}=\frac{-1}{6i},\qquad
   \Res(R,2i)=\frac{(2i)^2}{((2i)^2+1)\,4i}=\frac{-4}{-12i}=\frac1{3i}.
@@ -59,92 +74,125 @@ The sum is $\frac1{6i}$, and the integral is $2\pi i\cdot\frac1{6i}=\frac\pi3$.
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:fourier}
-Let $a>0$ and integrate $f(z)=\frac{e^{iz}}{z^2+a^2}$ over $[-r,r]$ followed by the upper
+Let $a>0$ and integrate $f(z)=\frac{e^{iz}}{z^2+a^2}$
+over $[-r,r]$ followed by the upper
 semicircle $\sigma_r$, $r>a$. The only pole inside is $ia$, with residue
-$\frac{e^{-a}}{2ia}$, and by Jordan's lemma (Lemma~\ref*{book-residues:lem:jordan}, $\xi=1$,
+$\frac{e^{-a}}{2ia}$, and by Jordan's lemma
+(Lemma~\ref*{book-residues:lem:jordan}, $\xi=1$,
 $g=\frac1{z^2+a^2}$) the semicircle contributes $\to0$. So
 \[
-  \int_{-\infty}^\infty\frac{e^{ix}}{x^2+a^2}\dd x=2\pi i\frac{e^{-a}}{2ia}=\frac\pi ae^{-a}.
+  \int_{-\infty}^\infty\frac{e^{ix}}{x^2+a^2}\dd
+  x=2\pi i\frac{e^{-a}}{2ia}=\frac\pi ae^{-a}.
 \]
 (The integral converges absolutely.) Taking real parts gives the first formula
-(the imaginary part $\int\frac{\sin x}{x^2+a^2}$ is $0$, the integrand being odd).
+(the imaginary part $\int\frac{\sin x}{x^2+a^2}$
+is $0$, the integrand being odd).
 
 For the second, use $f(z)=\frac{ze^{iz}}{z^2+a^2}$ with the same contour. Now
-$g(z)=\frac z{z^2+a^2}$ satisfies $\max_{\sigma_r}\abs g\le\frac r{r^2-a^2}\to0$, so Jordan's lemma
+$g(z)=\frac z{z^2+a^2}$ satisfies
+$\max_{\sigma_r}\abs g\le\frac r{r^2-a^2}\to0$, so Jordan's lemma
 still applies, and $\Res(f,ia)=\frac{ia\,e^{-a}}{2ia}=\frac{e^{-a}}2$. Hence
-$\int_{-r}^r\frac{xe^{ix}}{x^2+a^2}\dd x\to\pi ie^{-a}$. The real part of the integrand,
-$\frac{x\cos x}{x^2+a^2}$, is odd and integrates to $0$ over $[-r,r]$; the imaginary part
-gives $\int_{-r}^r\frac{x\sin x}{x^2+a^2}\dd x\to\pi e^{-a}$. (The improper integral
-$\int_0^\infty\frac{x\sin x}{x^2+a^2}\dd x$ converges, since $\frac x{x^2+a^2}$ decreases to $0$
+$\int_{-r}^r\frac{xe^{ix}}{x^2+a^2}\dd x\to\pi ie^{-a}$.
+The real part of the integrand,
+$\frac{x\cos x}{x^2+a^2}$, is odd and integrates
+to $0$ over $[-r,r]$; the imaginary part
+gives $\int_{-r}^r\frac{x\sin x}{x^2+a^2}\dd x\to\pi e^{-a}$.
+(The improper integral
+$\int_0^\infty\frac{x\sin x}{x^2+a^2}\dd x$
+converges, since $\frac x{x^2+a^2}$ decreases to $0$
 for $x\ge a$, by the alternating-series argument; so the symmetric limit is the
 integral.)
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:pv}
-\emph{First integral.} Let $f(z)=\frac1{(z-1)(z^2+1)}$, with simple poles at $1$, $i$,
+\emph{First integral.} Let $f(z)=\frac1{(z-1)(z^2+1)}$,
+with simple poles at $1$, $i$,
 $-i$. For $0<\eps<1<r$, take the closed contour: $[-r,1-\eps]$, the upper
-semicircle $\alpha_\eps$ from $1-\eps$ to $1+\eps$ (centre $1$, traversed clockwise),
-$[1+\eps,r]$, and $\sigma_r$. It winds once around $i$ and not around $1$ or $-i$.
+semicircle $\alpha_\eps$ from $1-\eps$ to
+$1+\eps$ (centre $1$, traversed clockwise),
+$[1+\eps,r]$, and $\sigma_r$. It winds once
+around $i$ and not around $1$ or $-i$.
 $\Res(f,i)=\frac1{(i-1)2i}=\frac1{-2-2i}=-\frac{1-i}4$ and $\Res(f,1)=\frac12$.
-Lemma~\ref*{book-residues:lem:small-arc}, with the angle running from $\pi$ to $0$,
-gives $\int_{\alpha_\eps}f\to-i\pi\cdot\frac12$, and $\abs{\int_{\sigma_r}f}\le\frac{\pi r}{(r-1)(r^2-1)}\to0$.
+Lemma~\ref*{book-residues:lem:small-arc},
+with the angle running from $\pi$ to $0$,
+gives $\int_{\alpha_\eps}f\to-i\pi\cdot\frac12$, and
+$\abs{\int_{\sigma_r}f}\le\frac{\pi r}{(r-1)(r^2-1)}\to0$.
 Hence
 \[
-  \mathrm{PV}\int_{-\infty}^\infty f-\frac{i\pi}2=2\pi i\cdot\Bigl(-\frac{1-i}4\Bigr)=-\frac{\pi}2-\frac{i\pi}2,
+  \mathrm{PV}\int_{-\infty}^\infty f-\frac{i\pi}2=2\pi
+  i\cdot\Bigl(-\frac{1-i}4\Bigr)=-\frac{\pi}2-\frac{i\pi}2,
   \qquad\mathrm{PV}\int_{-\infty}^\infty f=-\frac\pi2.
 \]
 Check by partial fractions:
-$f(x)=\frac1{2(x-1)}-\frac{x+1}{2(x^2+1)}$; the principal value of the first term is
+$f(x)=\frac1{2(x-1)}-\frac{x+1}{2(x^2+1)}$;
+the principal value of the first term is
 $\lim\frac12\ln\frac{r-1}{r+1}=0$, the term $\frac x{x^2+1}$ is odd, and
 $-\frac12\int_\R\frac{\dd x}{x^2+1}=-\frac\pi2$.
 
-\emph{Second integral.} Let $f(z)=\frac{e^{iz}}z$, holomorphic on $\C\setminus\{0\}$, with a
+\emph{Second integral.} Let $f(z)=\frac{e^{iz}}z$,
+holomorphic on $\C\setminus\{0\}$, with a
 simple pole at $0$ of residue $1$. Use the contour $[-r,-\eps]$, the upper
-semicircle of radius $\eps$ around $0$ clockwise, $[\eps,r]$, $\sigma_r$. There is
+semicircle of radius $\eps$ around $0$
+clockwise, $[\eps,r]$, $\sigma_r$. There is
 no pole inside, so the integral is $0$. The small arc contributes $\to-i\pi$
 (Lemma~\ref*{book-residues:lem:small-arc}), and $\sigma_r$ contributes $\to0$ by
 Jordan's lemma with $g=\frac1z$. Therefore
-$\lim_{\eps\to0,r\to\infty}\bigl(\int_{-r}^{-\eps}+\int_\eps^r\bigr)\frac{e^{ix}}x\dd x=i\pi$. The
-imaginary part is $\bigl(\int_{-r}^{-\eps}+\int_\eps^r\bigr)\frac{\sin x}x\dd x=2\int_\eps^r\frac{\sin x}x\dd x$, so
-$\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$, as in Example~\ref*{book-cauchy-theorem:ex:sinc}. (The
+$\lim_{\eps\to0,r\to\infty}\bigl(\int_{-r}^{-\eps}
+  +\int_\eps^r\bigr)\frac{e^{ix}}x\dd x=i\pi$. The
+imaginary part is $\bigl(\int_{-r}^{-\eps}+\int_\eps^r\bigr)\frac{\sin
+x}x\dd x=2\int_\eps^r\frac{\sin x}x\dd x$, so
+$\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$, as in
+Example~\ref*{book-cauchy-theorem:ex:sinc}. (The
 real part $\frac{\cos x}x$ is odd, consistent with the real part $0$.)
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:keyhole}
 Proceed as in Example~\ref*{book-residues:ex:keyhole}, with
-$f(z)=\frac{z^{1/2}}{1+z^2}$ and $z^{1/2}=e^{\frac12L(z)}$, $L$ the branch of the logarithm
+$f(z)=\frac{z^{1/2}}{1+z^2}$ and
+$z^{1/2}=e^{\frac12L(z)}$, $L$ the branch of the logarithm
 with argument in $(0,2\pi)$. On the large circle,
 $\abs f\le\frac{r^{1/2}}{r^2-1}$, so its integral is at most
-$\frac{2\pi r^{3/2}}{r^2-1}\to0$; on the small one, $\abs f\le\frac{\eps^{1/2}}{1-\eps^2}$ and the
-integral is $\to0$. On the lower edge, $z^{1/2}=\sqrt xe^{i\pi}=-\sqrt x$, so with
+$\frac{2\pi r^{3/2}}{r^2-1}\to0$; on the small one,
+$\abs f\le\frac{\eps^{1/2}}{1-\eps^2}$ and the
+integral is $\to0$. On the lower edge,
+$z^{1/2}=\sqrt xe^{i\pi}=-\sqrt x$, so with
 $I=\int_0^\infty\frac{\sqrt x}{1+x^2}\dd x$, the two edges give $I-(-I)=2I$.
 
 The poles are $i=e^{i\pi/2}$ and $-i=e^{3i\pi/2}$, both encircled once, with
 residues $\frac{z^{1/2}}{2z}$:
 \[
-  \frac{e^{i\pi/4}}{2i}+\frac{e^{3i\pi/4}}{-2i}=\frac{e^{i\pi/4}-e^{3i\pi/4}}{2i}
+  \frac{e^{i\pi/4}}{2i}+\frac{e^{3i\pi/4}}{-2i}=\frac{e^{i\pi/4}
+    -e^{3i\pi/4}}{2i}
   =\frac{\sqrt2}{2i}.
 \]
 Hence $2I=2\pi i\cdot\frac{\sqrt2}{2i}=\pi\sqrt2$ and $I=\frac\pi{\sqrt2}$.
 
-Check: with $x=t^2$, $I=2\int_0^\infty\frac{t^2}{1+t^4}\dd t=\int_\R\frac{t^2}{1+t^4}\dd t$, and the
+Check: with $x=t^2$,
+$I=2\int_0^\infty\frac{t^2}{1+t^4}\dd t=\int_\R\frac{t^2}{1+t^4}\dd t$,
+and the
 residues $\frac{z^2}{4z^3}=\frac1{4z}$ at $e^{i\pi/4}$, $e^{3i\pi/4}$ sum to
-$\frac14(e^{-i\pi/4}+e^{-3i\pi/4})=-\frac{i\sqrt2}4$, giving $2\pi i\cdot(-\frac{i\sqrt2}4)=\frac\pi{\sqrt2}$.
+$\frac14(e^{-i\pi/4}+e^{-3i\pi/4})=-\frac{i\sqrt2}4$,
+giving $2\pi i\cdot(-\frac{i\sqrt2}4)=\frac\pi{\sqrt2}$.
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:series}
-\emph{First series.} Let $f(z)=\frac{\pi\cot\pi z}{z^2+a^2}$. Its poles are the integers,
+\emph{First series.} Let $f(z)=\frac{\pi\cot\pi z}{z^2+a^2}$.
+Its poles are the integers,
 with residue $\frac1{n^2+a^2}$ (the residue of $\pi\cot\pi z$ is $1$ by
 Exercise~\ref*{book-laurent:exr:cot}, and the other factor is holomorphic and
 nonzero there), and $\pm ia$, simple, with
 \[
   \Res(f,\pm ia)=\frac{\pi\cot(\pm i\pi a)}{\pm2ia}.
 \]
-Since $\cot(iw)=\frac{\cos iw}{\sin iw}=\frac{\cosh w}{i\sinh w}=-i\coth w$ and $\cot$ is odd,
+Since $\cot(iw)=\frac{\cos iw}{\sin iw}=\frac{\cosh w}{i\sinh w}=-i\coth w$
+and $\cot$ is odd,
 $\cot(\pm i\pi a)=\mp i\coth\pi a$, and both residues equal
-$\frac{\mp i\pi\coth\pi a}{\pm2ia}=-\frac{\pi\coth\pi a}{2a}$. For $N+\frac12>a$, the square $Q_N$ of
-Lemma~\ref*{book-residues:lem:cot-square} encloses $-N,\dots,N$ and $\pm ia$, and on $Q_N$,
-$\abs f\le\frac{\pi B}{(N+\frac12)^2-a^2}$, so $\abs{\int_{Q_N}f}\le\frac{8(N+\frac12)\pi B}{(N+\frac12)^2-a^2}\to0$.
+$\frac{\mp i\pi\coth\pi a}{\pm2ia}=-\frac{\pi\coth\pi a}{2a}$.
+For $N+\frac12>a$, the square $Q_N$ of
+Lemma~\ref*{book-residues:lem:cot-square}
+encloses $-N,\dots,N$ and $\pm ia$, and on $Q_N$,
+$\abs f\le\frac{\pi B}{(N+\frac12)^2-a^2}$, so
+$\abs{\int_{Q_N}f}\le\frac{8(N+\frac12)\pi B}{(N+\frac12)^2-a^2}\to0$.
 By the residue theorem,
 \[
   \sum_{n=-N}^N\frac1{n^2+a^2}-\frac{\pi\coth\pi a}a\to0,\qquad\text{so}\qquad
@@ -154,7 +202,8 @@ By the residue theorem,
 \emph{Second series.} Let $f(z)=\frac\pi{z^2\sin\pi z}$. Since
 $\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$, on the vertical sides of $Q_N$, where
 $\sin^2\pi x=1$, we get $\abs{\sin\pi z}\ge1$; on the horizontal sides
-$\abs{\sin\pi z}\ge\sinh\bigl(\pi(N+\frac12)\bigr)\ge\sinh\frac\pi2$. So $\frac\pi{\sin\pi z}$ is bounded on all
+$\abs{\sin\pi z}\ge\sinh\bigl(\pi(N+\frac12)\bigr)\ge\sinh\frac\pi2$.
+So $\frac\pi{\sin\pi z}$ is bounded on all
 $Q_N$ by a constant $B'$, and as before $\int_{Q_N}f\to0$. At $n\ne0$,
 $\Res(f,n)=\frac\pi{n^2\cdot\pi\cos\pi n}=\frac{(-1)^n}{n^2}$. At $0$,
 $\frac{\pi}{\sin\pi z}=\frac1z\bigl(1+\frac{\pi^2z^2}6+O(z^4)\bigr)$, so
@@ -163,28 +212,35 @@ $f(z)=\frac1{z^3}+\frac{\pi^2}{6z}+O(z)$ and $\Res(f,0)=\frac{\pi^2}6$. Hence
   \frac{\pi^2}6+2\sum_{n\ge1}\frac{(-1)^n}{n^2}=0,\qquad
   \sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.
 \]
-(Consistently, this is $\sum\frac1{n^2}-2\sum\frac1{(2n)^2}=\frac12\cdot\frac{\pi^2}6$.)
+(Consistently, this is
+$\sum\frac1{n^2}-2\sum\frac1{(2n)^2}=\frac12\cdot\frac{\pi^2}6$.)
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:infinity}
 On $\{\abs z>R\}$, $f(z)=\sum_{n\in\Z}a_nz^n$ converges uniformly on $C(0;\rho)$
-(Theorem~\ref*{book-laurent:thm:laurent}), and $\int_{C(0;\rho)}z^n\dd z$ is $2\pi i$ for
-$n=-1$ and $0$ otherwise. So $\int_{C(0;\rho)}f=2\pi ia_{-1}$ and $\Res(f,\infty)=-a_{-1}$.
+(Theorem~\ref*{book-laurent:thm:laurent}), and
+$\int_{C(0;\rho)}z^n\dd z$ is $2\pi i$ for
+$n=-1$ and $0$ otherwise. So $\int_{C(0;\rho)}f=2\pi ia_{-1}$
+and $\Res(f,\infty)=-a_{-1}$.
 (The sign is chosen because $C(0;\rho)$, seen from $\infty$, is traversed
 clockwise; with $w=1/z$, $\Res(f,\infty)=\Res\bigl(-w^{-2}f(1/w),0\bigr)$.)
 
-Let $f$ be rational with poles $c_1,\dots,c_k$, and $\rho>\max\abs{c_j}$. The circle
+Let $f$ be rational with poles $c_1,\dots,c_k$,
+and $\rho>\max\abs{c_j}$. The circle
 $C(0;\rho)$ is a cycle homologous to zero in $\C$ and winds once around each
 $c_j$, so by Theorem~\ref*{book-residues:thm:residue},
 $\int_{C(0;\rho)}f=2\pi i\sum_j\Res(f,c_j)$. Comparing with the definition,
 $\sum_j\Res(f,c_j)+\Res(f,\infty)=0$.
 
-For $f(z)=\frac{z^7}{z^8-1}$, all the poles (the eighth roots of unity) lie inside
+For $f(z)=\frac{z^7}{z^8-1}$, all the poles
+(the eighth roots of unity) lie inside
 $C(0;2)$, and on $\abs z>1$,
-$f(z)=\frac1z\cdot\frac1{1-z^{-8}}=\frac1z+\frac1{z^9}+\cdots$, so $a_{-1}=1$ and
+$f(z)=\frac1z\cdot\frac1{1-z^{-8}}=\frac1z+\frac1{z^9}+\cdots$,
+so $a_{-1}=1$ and
 \[
   \int_{C(0;2)}\frac{z^7}{z^8-1}\dd z=-2\pi i\Res(f,\infty)=2\pi i.
 \]
 Directly: each of the eight simple poles $\omega$ has residue
-$\frac{\omega^7}{8\omega^7}=\frac18$, and $2\pi i\cdot8\cdot\frac18=2\pi i$. The point at infinity replaces
+$\frac{\omega^7}{8\omega^7}=\frac18$, and
+$2\pi i\cdot8\cdot\frac18=2\pi i$. The point at infinity replaces
 eight residue computations by one.

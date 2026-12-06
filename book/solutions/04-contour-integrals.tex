@@ -1,5 +1,6 @@
 % Solutions to the exercises of Chapter 4: Paths, Contour Integrals and the Winding Number
-\solchapter{ch:contour-integrals}{Paths, Contour Integrals and the Winding Number}
+\solchapter{ch:contour-integrals}{Paths,
+Contour Integrals and the Winding Number}
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:compute}
@@ -23,7 +24,8 @@ $\int z^2\dd z=\frac{(-1)^3-1^3}3=-\frac23$
 On $\gamma$, $z=x+iy$ with $y\ge0$, so $\abs{e^{iz}}=e^{-y}\le1$, and
 $\abs{z^2+4}\ge\abs z^2-4=R^2-4>0$. The length is $\pi R$. By the estimation
 of Proposition~\ref*{book-contour-integrals:prop:properties},
-$\bigl\lvert\int_\gamma\frac{e^{iz}}{z^2+4}\dd z\bigr\rvert\le\frac1{R^2-4}\cdot\pi R$.
+$\bigl\lvert\int_\gamma\frac{e^{iz}}{z^2+4}\dd
+z\bigr\rvert\le\frac1{R^2-4}\cdot\pi R$.
 
 On $[i,2+i]$, $\Im z=1$, so $\abs z\ge1$ and $\abs{z^{-4}}\le1$; the length is
 $2$; the integral has modulus at most $2$. (The primitive $-\frac1{3z^3}$ gives
@@ -72,7 +74,8 @@ $\wind\gamma0=2+0=2$.
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:jump}
 For small $\eps$, $c_\pm$ are not on $\gamma^*$: they are at distance exactly
-$\eps\abs{q-p}$ from the midpoint $m$, off the line through $p,q$ (since $i(q-p)$
+$\eps\abs{q-p}$ from the midpoint $m$, off
+the line through $p,q$ (since $i(q-p)$
 is orthogonal to $q-p$); and $m$ lies at positive distance from the
 compact set $\gamma_1^*$ (the segment meets $\gamma_1^*$ only at its end
 points). By Theorem~\ref*{book-contour-integrals:thm:winding-integral},
@@ -84,14 +87,16 @@ the integrals along $\gamma_1$ and along $[p,q]$.
 
 \emph{Along $\gamma_1$.} Let $d=\dist(m,\gamma_1^*)>0$. For $\eps\abs{q-p}<d/2$,
 $\abs{z-c_\pm}\ge d/2$ on $\gamma_1^*$, and
-$\bigl\lvert\frac1{z-c_+}-\frac1{z-c_-}\bigr\rvert=\frac{\abs{c_+-c_-}}{\abs{z-c_+}\abs{z-c_-}}
+$\bigl\lvert\frac1{z-c_+}-\frac1{z-c_-}\bigr\rvert=\frac{\abs{c_+-c_-}}{\abs{z
+  -c_+}\abs{z-c_-}}
 \le\frac{2\eps\abs{q-p}}{(d/2)^2}$, so $\abs{I_1(\eps)}\le
 \frac{8\eps\abs{q-p}L(\gamma_1)}{2\pi d^2}\to0$.
 
 \emph{Along $[p,q]$.} Parametrise by $z=m+s(q-p)$, $s\in[-\frac12,\frac12]$, so
 $\dd z=(q-p)\dd s$ and $z-c_\pm=(q-p)(s\mp i\eps)$. Then
 \[
-  2\pi iI_2(\eps)=\int_{-1/2}^{1/2}\Bigl(\frac1{s-i\eps}-\frac1{s+i\eps}\Bigr)\dd s
+  2\pi iI_2(\eps)=\int_{-1/2}^{1/2}\Bigl(\frac1{s-i\eps}-\frac1{s
+    +i\eps}\Bigr)\dd s
   =\int_{-1/2}^{1/2}\frac{2i\eps}{s^2+\eps^2}\dd s
   =4i\arctan\frac1{2\eps}\longrightarrow2\pi i .
 \]
@@ -102,7 +107,8 @@ integer, so it equals $1$ for all small $\eps$.
 \solution{contour-integrals:exr:product}
 Let $\theta_1,\theta_2$ be continuous arguments of $\gamma_1,\gamma_2$. Then
 $\gamma_1\gamma_2=\abs{\gamma_1\gamma_2}e^{i(\theta_1+\theta_2)}$, so
-$\theta_1+\theta_2$ is a continuous argument of the closed path $\gamma_1\gamma_2$,
+$\theta_1+\theta_2$ is a continuous argument
+of the closed path $\gamma_1\gamma_2$,
 and its total change is the sum of the two total changes. This is the first
 formula.
 
@@ -115,13 +121,17 @@ owner's distance to a tree goes around the tree as many times as its owner.)
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:continuity}
-Let $M=\max_{\gamma^*}\abs\varphi$ and $z_0\notin\gamma^*$, $d=\dist(z_0,\gamma^*)>0$.
+Let $M=\max_{\gamma^*}\abs\varphi$ and
+$z_0\notin\gamma^*$, $d=\dist(z_0,\gamma^*)>0$.
 For $\abs{z-z_0}<d/2$ and $w\in\gamma^*$, $\abs{w-z}\ge d/2$, so
 \[
   \Bigl\lvert\frac{\varphi(w)}{w-z}-\frac{\varphi(w)}{w-z_0}\Bigr\rvert
-  =\frac{\abs{\varphi(w)}\abs{z-z_0}}{\abs{w-z}\abs{w-z_0}}\le\frac{2M\abs{z-z_0}}{d^2},
+  =\frac{\abs{\varphi(w)}\abs{z-z_0}}{\abs{w-z}\abs{w-z_0}}\le\frac{2M\abs{z
+    -z_0}}{d^2},
 \]
-and by the estimation, $\abs{F(z)-F(z_0)}\le\frac{2ML(\gamma)}{d^2}\abs{z-z_0}\to0$.
+and by the estimation,
+$\abs{F(z)-F(z_0)}\le\frac{2ML(\gamma)}{d^2}\abs{z-z_0}\to0$.
 So $F$ is continuous at $z_0$. Finally, for $z\notin\gamma^*$,
 $\abs{F(z)}\le\frac{ML(\gamma)}{\dist(z,\gamma^*)}$, and
-$\dist(z,\gamma^*)\ge\abs z-\max_{\gamma^*}\abs w\to\infty$ as $\abs z\to\infty$.
+$\dist(z,\gamma^*)\ge\abs z-\max_{\gamma^*}\abs w\to\infty$
+as $\abs z\to\infty$.
