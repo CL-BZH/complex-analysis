@@ -92,7 +92,8 @@ $\gamma_1(a)$, $\Gamma_1=\sigma+\gamma_2-\sigma$, and $\Gamma_0$
 is $\gamma_1$ preceded and followed by constant
 paths, which is a reparametrisation of
 $\gamma_1$ (and fixed end point homotopic to
-it). Picture: the loop $\gamma_1$ is pulled
+it, by the reparametrisation homotopy in the solution of
+Exercise~9.8). Picture: the loop $\gamma_1$ is pulled
 along the cut $\sigma$ while it deforms,
 remaining attached to its base point by a
 ``string'' traversed out and back.
@@ -139,10 +140,11 @@ fact $\gamma(1-t)=\gamma(t)$: the path runs out
 along the curve $y=x\sin\frac\pi x$, $0<x\le\frac12$,
 and back along the same curve. It is not
 a contour, because it has infinite length: at
-$t_n=\frac2{2n+1}$, $\Im\gamma(t_n)=\pm t_n$ with
+$t_n=\frac2{2n+1}$ ($n\ge2$, so that $t_n\le\frac12$),
+$\Im\gamma(t_n)=\pm t_n$ with
 alternating signs, so the length of the first half is at least
-$\sum_n\abs{\Im\gamma(t_n)-\Im\gamma(t_{n+1})}=\sum_n(t_n+t_{n+1})
-  \ge\sum_n\frac2{2n+1}=\infty$,
+$\sum_{n\ge2}\abs{\Im\gamma(t_n)-\Im\gamma(t_{n+1})}=\sum_{n\ge2}(t_n+t_{n+1})
+  \ge\sum_{n\ge2}\frac2{2n+1}=\infty$,
 whereas a contour has finite length. Sketch: a curve oscillating ever faster
 between the lines $y=\pm x$ as it approaches $0$.
 
@@ -231,11 +233,24 @@ $\C\setminus\{0\}$, $\C\setminus\{\pm1\}$ and $\C\setminus\Z$.
 $\C$ and $\D$ are convex, so every loop is homotopic to the constant by the
 straight-line homotopy: trivial group. The
 annulus and $\C\setminus\{0\}$: $\Z$, a loop
-being classified by its winding number round $0$.
+being classified by its winding number round $0$. Indeed
+$[\gamma]\mapsto w(\gamma,0)$ is well defined (book
+Corollary~\bookref{cauchy-theorem:cor:winding-homotopy}), a homomorphism
+(winding numbers add), onto (the circles traversed $n$ times), and injective:
+in $\C\setminus\{0\}$ two loops with the same winding number are homotopic
+(book Exercise~\bookref{cauchy-theorem:exr:homotopies}, whose deformations
+fix the base point after a rotation; for loops at $z_0$, conjugate by a
+path as in Exercise~9.8). In the annulus $\{1<\abs z<2\}$ the same
+deformations work after replacing the first one by
+$\gamma(t)\abs{\gamma(t)}^{-s}(\frac32)^s$, whose modulus stays between that
+of $\gamma(t)$ and $\frac32$, with the circle $\abs z=\frac32$ in place of
+the unit circle.
 $\C\setminus\{\pm1\}$: the free group on two
 generators (loops round $1$ and round $-1$),
 which is not commutative. $\C\setminus\Z$: the
 free group on countably many generators, one loop round each integer.
+These two follow from the Seifert--van Kampen theorem (Hatcher,
+\emph{Algebraic Topology}, Section~1.2), which we do not prove.
 
 \begin{stexercise}{9.10}{Periods from the fundamental group}
 Show that $I_\gamma=I_\delta$ when $\gamma\simeq\delta$, that

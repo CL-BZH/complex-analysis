@@ -98,6 +98,9 @@ $\Log(z^{10})$ for $z=2e^{i\pi/3}$, and $\Log x$ for real
 $x\ne0$.
 \end{stexercise}
 \solutionhead
+Here $\Log z=\ln\abs z+i\arg z$ with $\arg z\in(-\pi,\pi]$ on all of
+$\C\setminus\{0\}$, as in Stewart and Tall; the book defines $\Log$ only off
+$(-\infty,0]$, where it is holomorphic. The values are
 $\ln3+\frac{i\pi}2$; $\ln2-\frac{i\pi}2$; $\frac12\ln2+\frac{i\pi}4$;
 $i\pi$. Next $z^{10}=2^{10}e^{10i\pi/3}=1024e^{-2i\pi/3}$, so
 $\Log(z^{10})=10\ln2-\frac{2\pi i}3$ (not
@@ -277,7 +280,7 @@ modulus unless $v=0$. For $z=re^{i\theta}$,
 $\theta\in(-\pi,\pi)$, the principal $z^{m/n}$ is
 $r^{m/n}e^{im\theta/n}$: it maps the ray of angle $\theta$ onto the
 ray of angle $\frac{m\theta}n$, raising distances
-to the power $\frac mn$. For $m<n$ it maps $\C_\pi$
+to the power $\frac mn$ (integers $m,n\ge1$). For $m<n$ it maps $\C_\pi$
 bijectively onto the sector $\abs{\arg w}<\frac{m\pi}n$;
 for $m\ge n$ the angles $\frac{m\theta}n$ cover more than
 a full turn and the map is onto $\C\setminus\{0\}$
@@ -311,8 +314,18 @@ $\tan\theta=-i\frac{e^{2i\theta}-1}{e^{2i\theta}+1}=-i\frac{1-u}{1+u}=-i
   \cdot\frac{-2z}{2i}=z$ (with $1-u=\frac{-2z}{i-z}$, $1+u=\frac{2i}{i-z}$).
 Hence $\cos^{-1}z=-i\log(z+\sqrt{z^2-1})$,
 $\sin^{-1}z=-i\log\bigl(iz+\sqrt{1-z^2}\bigr)$ and
-$\tan^{-1}z=\frac i2\log\frac{i+z}{i-z}=\frac1{2i}\log\frac{1+iz}{1-iz}$,
-each value of the right sides being a solution.
+$\tan^{-1}z=\frac i2\log\frac{i+z}{i-z}=\frac1{2i}\log\frac{1+iz}{1-iz}$
+(for $z\ne\pm i$), each value of the right sides being a solution.
+Conversely, every solution is such a value. If $\cos\theta=z$, then
+$w=e^{i\theta}$ satisfies $w^2-2zw+1=0$, so $w=z+s$ for a square root $s$ of
+$z^2-1$, and $\theta=-i\log w$ for some value of the logarithm. If
+$\sin\theta=z$, then $\cos(\theta-\frac\pi2)=z$, and with $\theta-\frac\pi2
+=-i\log(z+s)$ we get $\theta=-i\log(i(z+s))$, of the stated form since
+$i(z+s)=iz+\sqrt{1-z^2}$ for one of the two roots. If $\tan\theta=z$, then
+$e^{2i\theta}=\frac{1+iz}{1-iz}$ (solve
+$-i\frac{e^{2i\theta}-1}{e^{2i\theta}+1}=z$;
+this needs $z\ne\pm i$, and $\tan$ never takes the values $\pm i$), so
+$\theta=\frac1{2i}\log\frac{1+iz}{1-iz}$.
 
 \begin{stexercise}{7.17}{Inverse hyperbolic functions}
 Show that the solutions of $\cosh w=z$ are
@@ -368,7 +381,8 @@ first quadrant, where $\Arg$ is continuous:
 $\theta_0=\Arg\gamma$, from $\frac\pi2$ to $0$; $w=-\frac14$.
 (iii) The path stays in the closed upper
 half-plane, meeting the real axis only at
-$-1$ ($t=0$), and $\Arg$ is continuous on $\{\Im z\ge0\}\setminus\{0\}$
+$-1$ ($t=0$), and $\Arg$ is continuous on $\{\Im z\ge0\}\setminus\{0\}$,
+where $\Arg z=\arccos\frac{\Re z}{\abs z}$
 (values in $[0,\pi]$): $\theta_0=\Arg\gamma$,
 from $\Arg(-2+i)=\pi-\arctan\frac12$ to $\Arg i=\frac\pi2$;
 $w=-\frac{\arctan2}{2\pi}\approx-0.176$.
@@ -430,7 +444,7 @@ closed paths of their Figure~7.11.
 \solutionhead
 Use the rule that crossing the path from its right-hand side to its
 left-hand side (relative to the direction of travel) increases the winding
-number by $1$
+number by $1$ (book Exercise~\bookref{contour-integrals:exr:jump})
 (Theorem~\bookref{contour-integrals:thm:winding-properties} of the book
 gives constancy on components); the unbounded region has $0$.
 \begin{itemize}

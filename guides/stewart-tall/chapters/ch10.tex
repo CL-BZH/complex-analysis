@@ -223,9 +223,14 @@ $\alpha'=\sum_{n\ge1}\frac{z^{3n-1}}{(3n-1)!}=\beta$, and likewise.
 using $\omega^{\pm1}=e^{\pm2\pi i/3}$ and
 $e^{i\theta}+e^{-i\theta}=2\cos\theta$ (valid for complex $\theta$).
 (iii) Fix $w$ and let $F(z)=\alpha(z+w)-\alpha(z)\alpha(w)-\beta(z)\gamma(w)
-  -\gamma(z)\beta(w)$. By (i), $F'''=F$, and with
-$\alpha(0)=1$, $\beta(0)=\gamma(0)=0$ one checks
-$F(0)=F'(0)=F''(0)=0$. The coefficients of $F=\sum c_nz^n$
+  -\gamma(z)\beta(w)$. By (i),
+\begin{align*}
+  F'(z)&=\beta(z+w)-\beta(z)\alpha(w)-\gamma(z)\gamma(w)-\alpha(z)\beta(w),\\
+  F''(z)&=\gamma(z+w)-\gamma(z)\alpha(w)-\alpha(z)\gamma(w)-\beta(z)\beta(w),
+\end{align*}
+and $F'''=F$. With $\alpha(0)=1$, $\beta(0)=\gamma(0)=0$:
+$F(0)=\alpha(w)-\alpha(w)=0$, $F'(0)=\beta(w)-\beta(w)=0$,
+$F''(0)=\gamma(w)-\gamma(w)=0$. The coefficients of $F=\sum c_nz^n$
 satisfy $c_{n+3}=\frac{c_n}{(n+1)(n+2)(n+3)}$ and $c_0=c_1=c_2=0$, so $F=0$.
 (iv) $e^z=\alpha+\gamma+\beta$, $e^{\omega z}=\alpha+\omega\gamma+\omega^2\beta$
 and $e^{\omega^2z}=\alpha+\omega^2\gamma+\omega\beta$ (sort the terms
@@ -328,8 +333,11 @@ holomorphic on $V$, continuous on $\cl V$,
 $\abs{1/p}=\frac1R$ on $\partial V\subseteq L$ and
 $>\frac1R$ inside, contradicting the maximum modulus
 theorem. So $U$ has at most $n$ components
-$V_1,\dots,V_k$. (b) $L=\bigcup\partial V_j$: clearly
-$\partial V_j\subseteq L$; conversely, near $z_0\in L$
+$V_1,\dots,V_k$. (b) $L=\bigcup\partial V_j$. First
+$\partial V_j\subseteq L$: a point of $\partial V_j$ is not in $V_j$ (open),
+nor in another $V_k$ (an open set disjoint from $V_j$, so disjoint from its
+closure), so it is not in $U$; it is in $\cl U$,
+so $\abs p=R$ there; conversely, near $z_0\in L$
 the non-constant $p$ takes values of modulus $<R$
 (open mapping, or the maximum modulus theorem for $1/p$), so $z_0\in\cl U$, and
 $z_0\notin U$; so $z_0$ lies in some $\cl V_j\setminus V_j=\partial V_j$.

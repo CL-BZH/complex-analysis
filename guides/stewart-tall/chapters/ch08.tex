@@ -69,9 +69,9 @@ the image). These need not be connected.
 With $\gamma(t)=2e^{-it}$ (clockwise), their Theorem~8.9 gives
 $\int_\gamma f+\int_{\gamma_1}f+\int_{\gamma_2}f=0$; the printed
 relation $\int_\gamma f=\int_{\gamma_1}f+\int_{\gamma_2}f$ is the one
-for the anticlockwise circle. For $f=1/(z^2-1)$
-all three integrals vanish, so both
-hold; see the solution.
+for the anticlockwise circle. For $f=1/(z^2-1)$ the integrals along
+$\gamma_1$, $\gamma_2$ and $\gamma$ are $-\pi i$, $\pi i$ and $0$, so
+both hold; see the solution.
 \end{pitfall}
 
 % =====================================================================
@@ -184,7 +184,9 @@ and for points of the open diagonal. So $p$
 is a star centre.
 
 Pentagons are also always star domains. Triangulate the pentagon by two
-diagonals inside it. Two non-crossing
+diagonals inside it (every simple polygon can be triangulated by diagonals:
+de Berg, Cheong, van Kreveld and Overmars, \emph{Computational Geometry},
+Theorem~3.1). Two non-crossing
 diagonals of a pentagon share a vertex $v$,
 so the three triangles form a fan at $v$,
 and each edge not incident to $v$ is the
@@ -197,10 +199,14 @@ at $v$. So a point $p$ of this wedge close to $v$ lies in the open pentagon and
 strictly on the inner side of all five edge
 lines. It is a star centre: if $[p,z]$
 ($z$ in the region) left the region, it
-would have to re-enter it across some edge
-$e$, from the outer to the inner side of
-the line of $e$. Having started strictly on
-the inner side, it would cross that line twice, which a segment cannot do.
+would have to re-enter it at some point $q'$. Just before $q'$ the segment
+is strictly on the outer side of the line of some edge $e$ through $q'$: of
+the edge containing $q'$ if $q'$ is interior to an edge, and of one of the
+two edges at $q'$ if $q'$ is a vertex (near a vertex, the outside of the
+pentagon lies on the outer side of at least one of the two edge lines).
+Since $p$ is strictly on the inner side, the segment meets the line of $e$
+before that point, and again at $q'$; a segment meeting a line in two points
+lies in it, which $p$ does not.
 Hexagons need not be. Take the vertices, in anticlockwise order,
 $(0,0)$, $(2,3)$, $(6,0)$, $(6,5)$, $(4,2)$,
 $(0,5)$: a rectangle with a notch pushed up
@@ -261,7 +267,8 @@ show $\int_\gamma f=\sum2\pi in_ra_r$.
 Let $n_r=w(\gamma,z_r)$, and $S_r$ anticlockwise
 circles round $z_r$, so small that their
 closed discs are disjoint. The contours $\gamma$
-and $n_r$ copies of $-S_r$ ($r=1,\dots,k$) have
+and $\abs{n_r}$ copies of $-S_r$ if $n_r\ge0$, of $S_r$ if $n_r<0$
+($r=1,\dots,k$), have
 total winding number $n_s-n_s=0$ round every
 $z_s$, the only points outside $D$, so
 their Theorem~8.9 gives $\int_\gamma f=\sum_rn_r\int_{S_r}f$.
@@ -307,7 +314,9 @@ $p$ so that the first point met is an
 interior point of an edge (the vertices are finitely many). Next, the points
 on the left of $\sigma$ at small distance
 $\delta$ form a connected strip running along the
-whole of $\sigma$ (along each edge it is
+whole of $\sigma$ and missing $\sigma^*$ (take $\delta$ less than half of
+every edge length and of the distance between any two non-adjacent edges;
+along each edge it is
 a thin rectangle, and at each corner the
 strips of the two edges are joined through a small quarter or three-quarter
 disc on the left side); so all the $N_L$ (for small discs) lie in one component,
@@ -356,7 +365,12 @@ $R_r$. (6) In $\sum_r\tau_r$, each edge between two relevant
 rectangles occurs twice with opposite directions and cancels; an edge between
 a relevant and an irrelevant piece is part
 of $\sigma^*$ (otherwise the two sides would
-be in the same component of the complement), and it occurs once, with the
+be in the same component of the complement). Conversely, each segment of
+$\sigma^*$ between grid points separates a relevant from an irrelevant
+piece: $w$ jumps by $1$ across it (Exercise~8.9), so its two sides lie in
+different components, one in $I(\sigma)$ and one in $O(\sigma)$. Such a
+segment occurs once in $\sum_r\tau_r$ (here $\partial R_r$ is traversed
+anticlockwise, with $R_r$ on its left), with the
 direction of $\sigma$ (by the jump relation of
 Exercise~8.9, $\sigma$ has its inside on the
 side where $w=\varepsilon$, which is the side of the relevant rectangle). So
