@@ -1,0 +1,190 @@
+% Essentials of Chapter 10: Harmonic Functions
+\esschapter{ch:harmonic}{Harmonic Functions}{Real parts of holomorphic
+functions are harmonic, and $u_x-iu_y$ is holomorphic for every harmonic
+$u$; on a simply connected domain every harmonic function is a real part,
+so harmonic functions are $C^\infty$. They have the mean value property
+and obey the maximum principle, so the Dirichlet problem on a bounded
+domain has at most one solution. On the disc, the Poisson integral of
+continuous boundary data is the solution. Continuous functions with the
+local mean value property are harmonic, and harmonicity is preserved by
+composition with holomorphic maps.}
+
+\esssection{Harmonic functions and conjugates}
+
+\begin{essdef}[3]{Harmonic function, harmonic conjugate}{harmonic:def:harmonic}
+Let $U\subseteq\C$ be open. A function $u\colon U\to\R$ is harmonic if it
+is $C^2$ and $\Delta u=u_{xx}+u_{yy}=0$ on $U$. A harmonic $v$ is a
+harmonic conjugate of $u$ if $u+iv$ is holomorphic on $U$.
+\end{essdef}
+
+\begin{essthm}[3]{Existence of harmonic conjugates}{harmonic:thm:conjugate}
+Let $U$ be open. If $f=u+iv\in\Hol(U)$, then $u$ and $v$ are harmonic.
+Let $u$ be harmonic on $U$. Then $g=u_x-iu_y$ is holomorphic on $U$. If $U$ is a
+simply connected domain, $u$ has a harmonic conjugate,
+unique up to an additive real constant. In particular a harmonic function
+is, on every disc in its domain, the real part of a holomorphic function;
+it is $C^\infty$, and all its partial derivatives are harmonic
+(\bk{harmonic:cor:local}).
+\end{essthm}
+
+\begin{essproof}[3]{Integrate $u_x-iu_y$}{harmonic:thm:conjugate}
+$g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$ with $P_x=u_{xx}=-u_{yy}=Q_y$
+and $P_y=u_{xy}=-Q_x$, so $g$ is holomorphic
+(\bk{differentiability:thm:cr-sufficient}). On a simply connected domain
+$g$ has a primitive $G=U_1+iV_1$; $G'=(U_1)_x-i(U_1)_y=u_x-iu_y$, so
+$U_1=u+c$, and $f=G-c$ has $\Re f=u$. Two conjugates differ by a purely
+imaginary holomorphic function, which is constant
+(\bk{differentiability:prop:rigidity}).
+\end{essproof}
+
+\begin{essex}[2]{$\ln\abs z$}{harmonic:ex:log}
+$\ln\abs z$ is harmonic on $\C\setminus\{0\}$, the real part of a branch
+of the logarithm on each slit plane, but it has no harmonic conjugate on
+$\C\setminus\{0\}$: the derivative of $u+iv$ would be $u_x-iu_y=1/z$,
+which has no primitive there.
+\end{essex}
+
+\begin{essmethod}[2]{find a harmonic conjugate}
+\begin{steps}
+  \item Check $\Delta u=0$.
+  \item Compute $g=u_x-iu_y$ and express it as a function of $z$.
+  \item Find a primitive $G$ of $g$; then $f=G+c$, with the real constant
+        $c$ chosen so that $\Re f=u$, and $v=\Im f$.
+\end{steps}
+\end{essmethod}
+
+\esssection{Mean values and the maximum principle}
+
+\begin{essthm}[3]{Mean value property}{harmonic:thm:mvp}
+Let $U$ be open. If $u$ is harmonic on $U$ and $\cball cr\subseteq U$,
+then
+$u(c)=\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$.
+\end{essthm}
+
+\begin{essdef}[1]{Local mean value property}{}
+Let $U$ be open. A continuous $u\colon U\to\R$ has the local mean value
+property if every $c\in U$ has a radius $\rho_c>0$ such that $u(c)=
+\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$ for all $0<r<\rho_c$.
+\end{essdef}
+
+\begin{essthm}[3]{Maximum principle}{harmonic:thm:maximum}
+Let $U$ be a domain and $u\colon U\to\R$ continuous with the local mean
+value property, for instance harmonic. If $u$ attains its supremum on
+$U$, then $u$ is constant. If $U$ is bounded, $u$ extends continuously to
+$\cl U$, and $u\le M$ on $\partial U$, then $u\le M$ on $U$. The same
+holds for minima, applied to $-u$.
+\end{essthm}
+
+\begin{essproof}[3]{The set where the supremum is attained is open and closed}{harmonic:thm:maximum}
+Let $M=\sup u$ and $A=\{u=M\}$, non-empty and closed in $U$. For $c\in A$
+and $r<\rho_c$, $\frac1{2\pi}\int_0^{2\pi}(M-u(c+re^{it}))\dd t=0$ with a
+continuous non-negative integrand, so $u=M$ on $C(c;r)$; hence
+$\ball c{\rho_c}\subseteq A$, $A$ is open, and $A=U$. For the second
+statement, $u$ attains its maximum on the compact $\cl U$, at a boundary
+point or, by the first, at every point.
+\end{essproof}
+
+\begin{essthm}[2]{Uniqueness for the Dirichlet problem}{harmonic:cor:uniqueness}
+If $U$ is a bounded domain and $u_1$, $u_2$ are continuous on $\cl U$,
+harmonic on $U$ and equal on $\partial U$, then $u_1=u_2$.
+\end{essthm}
+
+\esssection{The Poisson integral}
+
+\begin{essdef}[3]{Poisson kernel}{}
+For $z\in\D$ and $\zeta\in\partial\D$, $P(z,\zeta)=\frac{1-\abs z^2}
+{\abs{\zeta-z}^2}$, and $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$.
+\end{essdef}
+
+\begin{essthm}[2]{Properties of the Poisson kernel}{harmonic:lem:kernel}
+$P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z}$,
+$P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$ and $P(re^{i\theta},e^{it})
+=P_r(\theta-t)$. For $0\le r<1$, $P_r(\theta)>0$ and
+$\frac1{2\pi}\int_0^{2\pi}P_r(\theta)
+\dd\theta=1$. For $0<\delta<\pi$, $\sup_{\delta\le\abs\theta\le\pi}
+P_r(\theta)\to0$ as $r\to1^-$.
+\end{essthm}
+
+\begin{essthm}[3]{Poisson integral formula}{harmonic:thm:poisson}
+If $u$ is harmonic on a neighbourhood of $\cl\D$, then
+$u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,u(e^{it})\dd t$ for $z\in\D$.
+\end{essthm}
+
+\begin{essthm}[3]{Dirichlet problem on the disc}{harmonic:thm:dirichlet}
+Let $\varphi\colon\partial\D\to\R$ be continuous. Let $u=\varphi$ on
+$\partial\D$ and $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,\varphi
+(e^{it})\dd t$ for $z\in\D$. Then $u$ is harmonic on $\D$ and continuous on
+$\cl\D$, and it is the only such function equal to $\varphi$ on
+$\partial\D$.
+\end{essthm}
+
+\begin{essproof}[3]{A real part, then an approximate identity}{harmonic:thm:dirichlet}
+\emph{Step 1: harmonic.} $u=\Re F$ with $F(z)=\frac1{2\pi}\int_0^{2\pi}
+\frac{\zeta+z}{\zeta-z}\varphi(\zeta)\dd t$, $\zeta=e^{it}$, which is a
+constant plus an integral of Cauchy type, hence holomorphic on $\D$
+(\bk{cauchy-formula:lem:cauchy-type}).
+
+\emph{Step 2: boundary values.} Fix $\zeta_0=e^{i\theta_0}$ and $\eps>0$,
+and $\delta$ from the uniform continuity of $\varphi$. Since $P_r$ has
+mean $1$, $u(re^{i\theta})-\varphi(\zeta_0)=\frac1{2\pi}\int_{-\pi}^\pi
+P_r(s)(\varphi(e^{i(\theta-s)})-\varphi(\zeta_0))\dd s$. For
+$\abs{\theta-\theta_0}<\delta/2$ the part $\abs s<\delta/2$ is at most
+$\eps$; the rest is at most $2\norm\varphi_\infty\sup_{\abs s\ge\delta/2}
+P_r(s)<\eps$ for $r$ near $1$.
+
+\emph{Step 3: uniqueness} is \bk{harmonic:cor:uniqueness}.
+\end{essproof}
+
+\begin{essthm}[2]{Dirichlet problem on any disc}{}
+By scaling and translation the same holds on any disc $\ball cR$: for
+$\varphi$ continuous on $C(c;R)$, the Poisson integral with kernel
+$\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}$, $\zeta=c+Re^{it}$, is harmonic
+on $\ball cR$, continuous up to the boundary, and equal to $\varphi$
+there.
+\end{essthm}
+
+\begin{essthm}[2]{Mean value property characterises harmonicity}{harmonic:cor:mvp-converse}
+Let $U$ be open. A continuous function on $U$ with the local mean value
+property is harmonic. In particular, a locally uniform limit of harmonic
+functions on $U$ is harmonic.
+\end{essthm}
+
+\begin{essthm}[2]{Harmonicity is invariant under holomorphic maps}{harmonic:prop:invariance}
+Let $U$, $V$ be open. If $h\colon V\to U$ is holomorphic and $u$ is
+harmonic on $U$, then
+$u\circ h$ is harmonic on $V$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Harmonic conjugates need simple connectivity: $\ln\abs z$ has none
+        on $\C\setminus\{0\}$.
+  \item Discontinuous boundary data give a harmonic function without a
+        continuous extension: $\frac12+\frac1\pi\Arg\frac{1+z}{1-z}$
+        tends to $1$ on the upper half circle and to $0$ on the lower one,
+        except at $\pm1$ (\exr{harmonic:exr:half}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{harmonic:exr:conjugate}: holomorphic functions with real parts
+        $x^3-3xy^2+2y$ and $e^x\cos y+x$; when $x^2+ay^2$ is harmonic
+        (\stars{3}).
+  \item \exr{harmonic:exr:annulus}: on an annulus, $u=c\ln\abs z+\Re f$
+        (\stars{2}).
+  \item \exr{harmonic:exr:liouville}: a harmonic function on $\C$ bounded
+        above is constant (\stars{2}).
+  \item \exr{harmonic:exr:harnack}: Harnack's inequality for non-negative
+        harmonic functions on the disc (\stars{2}).
+  \item \exr{harmonic:exr:fourier}: $P_r(\theta)=\sum r^{\abs n}e^{in
+        \theta}$, and the Dirichlet solution as a Fourier series
+        (\stars{1}).
+  \item \exr{harmonic:exr:half}: a harmonic function on $\D$ with
+        boundary values $1$ and $0$ on the two half circles.
+  \item \exr{harmonic:exr:composition}: $\Delta(u\circ h)=\abs{h'}^2
+        (\Delta u)\circ h$ (\stars{1}).
+  \item \exr{harmonic:exr:graph}: the maximum principle and the Dirichlet
+        problem on a weighted graph.
+\end{tight}
+\end{essexercises}

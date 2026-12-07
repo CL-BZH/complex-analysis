@@ -1,0 +1,222 @@
+% Essentials of Chapter 1: The Complex Plane
+\esschapter{ch:complex-plane}{The Complex Plane}{$\C$ is the plane $\R^2$
+made into a field. Moduli multiply and arguments add, so the $n$-th roots
+of a non-zero number are the vertices of a regular $n$-gon. Open connected
+sets are exactly those in which any two points are joined by a staircase
+path, and locally constant functions on them are constant. Adding one
+point $\infty$ gives the Riemann sphere $\Chat$, a compact metric space on
+which $z\mapsto1/z$ is an isometry.}
+
+\esssection{The field of complex numbers}
+
+\begin{essdef}[0]{Complex numbers}{complex-plane:def:complex}
+The set of complex numbers is $\C=\R^2$ with the operations
+$(a,b)+(c,d)=(a+c,b+d)$ and $(a,b)\cdot(c,d)=(ac-bd,ad+bc)$. One writes
+$a+ib$ for $(a,b)$, so that $i^2=-1$.
+\end{essdef}
+
+\begin{essthm}[0]{$\C$ is a field}{complex-plane:thm:field}
+With the operations $(a,b)+(c,d)=(a+c,b+d)$ and $(a,b)\cdot(c,d)=
+(ac-bd,ad+bc)$, $\C=\R^2$ is a field, with neutral elements $0=(0,0)$ and
+$1=(1,0)$; every $(a,b)\ne(0,0)$ has the inverse
+$\bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)$.
+\end{essthm}
+
+\begin{essdef}[0]{Real and imaginary parts, conjugate, modulus}{complex-plane:def:parts}
+For $z=x+iy$ with $x,y\in\R$: $\Re z=x$, $\Im z=y$, $\conj z=x-iy$ and
+$\abs z=\sqrt{x^2+y^2}$.
+\end{essdef}
+
+\begin{essthm}[1]{Rules for conjugate and modulus}{complex-plane:prop:rules}
+For $z,w\in\C$: conjugation is additive, multiplicative and involutive;
+$\Re z=\frac{z+\conj z}2$ and $\Im z=\frac{z-\conj z}{2i}$, and $z$ is real
+if and only if $z=\conj z$; $z\conj z=\abs z^2$, so $z^{-1}=\conj z/\abs
+z^2$ for $z\ne0$; $\abs{zw}=\abs z\abs w$ and $\abs{\conj z}=\abs z$;
+$\abs{\Re z}\le\abs z$ and $\abs{\Im z}\le\abs z$.
+\end{essthm}
+
+\begin{essthm}[1]{Triangle inequality}{complex-plane:thm:triangle}
+For $z,w\in\C$, $\abs{z+w}\le\abs z+\abs w$ and $\bigl\lvert\abs z-\abs
+w\bigr\rvert\le\abs{z-w}$. Equality holds in the first inequality if and
+only if one of $z$, $w$ is a non-negative real multiple of the other.
+\end{essthm}
+
+\esssection{Polar form and roots}
+
+\begin{essdef}[0]{Argument}{complex-plane:def:argument}
+For $z\ne0$, an argument of $z$ is a real number $\theta$ with $z=\abs
+z(\cos\theta+i\sin\theta)$. The principal argument $\Arg z$ is the argument
+that lies in $(-\pi,\pi]$; that it exists and is unique is
+\bk{power-series:thm:periodic}. For $\theta\in\R$ one writes
+$e^{i\theta}=\cos\theta+i\sin\theta$.
+\end{essdef}
+
+\begin{essthm}[2]{Multiplication in polar form}{complex-plane:prop:polar-product}
+For real $\theta$, $\varphi$, $e^{i\theta}e^{i\varphi}=e^{i(\theta+
+\varphi)}$. Hence if $z=re^{i\theta}$ and $w=se^{i\varphi}$ with $r,s\ge0$,
+then $zw=rs\,e^{i(\theta+\varphi)}$: moduli multiply and arguments add. In
+particular $(e^{i\theta})^n=e^{in\theta}$ for every $n\in\Z$ (de Moivre).
+\end{essthm}
+
+\begin{essthm}[2]{$n$-th roots}{complex-plane:thm:roots}
+Let $n\ge1$ and $w=se^{i\varphi}\ne0$ with $s>0$. The equation $z^n=w$ has
+exactly $n$ solutions, $z_k=s^{1/n}e^{i(\varphi+2k\pi)/n}$ for
+$k=0,\dots,n-1$, where $s^{1/n}$ is the positive real $n$-th root. The
+$n$-th roots of unity are $\omega^k$, $k=0,\dots,n-1$, with $\omega=e^{2\pi
+i/n}$: the vertices of a regular $n$-gon inscribed in the unit circle.
+\end{essthm}
+
+\begin{essex}[1]{Cube roots of $-8$}{complex-plane:ex:cube-roots}
+Write $-8=8e^{i\pi}$; the roots are $z_k=2e^{i(\pi+2k\pi)/3}$, namely
+$z_0=1+i\sqrt3$, $z_1=-2$ and $z_2=1-i\sqrt3$.
+\end{essex}
+
+\begin{essmethod}[2]{solve $z^n=w$}
+\begin{steps}
+  \item Write $w$ in polar form $se^{i\varphi}$ with $s=\abs w>0$.
+  \item Take the real root $s^{1/n}$ and the angles $(\varphi+2k\pi)/n$
+        for $k=0,\dots,n-1$.
+  \item Convert back to $a+ib$ with known values of $\cos$ and $\sin$.
+\end{steps}
+\end{essmethod}
+
+\esssection{Topology of the plane}
+
+\begin{essdef}[0]{Discs, open and closed sets}{complex-plane:def:discs}
+For $a\in\C$ and $r>0$, the open disc is $\ball ar=\{z:\abs{z-a}<r\}$, the
+closed disc is $\cball ar=\{z:\abs{z-a}\le r\}$, and $\D=\ball01$ is the
+unit disc. A set $U\subseteq\C$ is open if every point of $U$ is the centre
+of an open disc contained in $U$, and closed if its complement is open.
+\end{essdef}
+
+\begin{essthm}[0]{Completeness and compactness}{complex-plane:prop:complete}
+$\C$ is complete: every Cauchy sequence converges. A subset of $\C$ is
+compact if and only if it is closed and bounded (Heine--Borel), and every
+bounded sequence in $\C$ has a convergent subsequence
+(Bolzano--Weierstrass).
+\end{essthm}
+
+\begin{essdef}[2]{Domain, polygonal path}{complex-plane:def:domain}
+A domain (or region) is a non-empty open connected subset of $\C$. A
+polygonal path is a finite chain of segments $[z_0,z_1]\cup\dots\cup
+[z_{n-1},z_n]$, where $[a,b]=\{(1-t)a+tb:t\in[0,1]\}$; a staircase path is a
+polygonal path whose segments are horizontal or vertical.
+\end{essdef}
+
+\begin{essthm}[2]{Open connected sets are polygonally connected}{complex-plane:thm:polygonal}
+For a non-empty open set $U\subseteq\C$, the following are equivalent:
+$U$ is connected; any two points of $U$ are joined by a polygonal path in
+$U$; any two points of $U$ are joined by a staircase path in $U$. So for
+open subsets of $\C$, connected and path-connected mean the same.
+\end{essthm}
+
+\begin{essproof}[2]{The set of points reachable from $a$ is open and closed}{complex-plane:thm:polygonal}
+A staircase path is polygonal, and a polygonal path is a path, so it
+remains to show that a connected $U$ is joined by staircase paths. Fix
+$a\in U$ and let $A$ be the set of points of $U$ joined to $a$ by a
+staircase path in $U$; $a\in A$. Let $z\in U$ and $\ball zr\subseteq U$.
+Each $w\in\ball zr$ is joined to $z$ by the two segments $[z,c]$ and
+$[c,w]$ with corner $c=\Re w+i\Im z$; since $\abs{c-z}\le\abs{w-z}<r$, both
+lie in the convex disc. So if $z\in A$ the whole disc lies in $A$, and if
+$z\notin A$ the disc misses $A$. Thus $A$ and $U\setminus A$ are open, and
+$A=U$ because $U$ is connected.
+\end{essproof}
+
+\begin{essthm}[3]{Locally constant functions}{complex-plane:prop:locally-constant}
+Let $U$ be a domain and $f\colon U\to X$ a map into any set. If every
+point of $U$ has a disc around it on which $f$ is constant, then $f$ is
+constant on $U$.
+\end{essthm}
+
+\begin{essproof}[3]{The level set of $f(a)$ is open and closed}{complex-plane:prop:locally-constant}
+Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. If $z\in A$, $f$ equals
+$f(a)$ on a disc around $z$, which therefore lies in $A$; if $z\notin A$,
+$f$ equals $f(z)\ne f(a)$ on such a disc, which lies in $U\setminus A$. So
+$A$ and $U\setminus A$ are open, $a\in A$, and $A=U$ since $U$ is
+connected.
+\end{essproof}
+
+\esssection{The Riemann sphere}
+
+\begin{essdef}[3]{Extended plane}{complex-plane:def:extended}
+The extended complex plane is $\Chat=\C\cup\{\infty\}$, where $\infty$ is
+a point not in $\C$. A sequence $(z_n)$ in $\C$ tends to $\infty$ if
+$\abs{z_n}\to\infty$. A set $V\subseteq\Chat$ is open if $V\cap\C$ is open
+and, when $\infty\in V$, $V$ contains a set $\{z:\abs z>R\}\cup\{\infty\}$
+for some $R>0$.
+\end{essdef}
+
+\begin{essthm}[2]{Stereographic projection}{complex-plane:prop:stereographic}
+Let $S$ be the unit sphere of $\R^3$ and $N=(0,0,1)$. The map
+$\pi(x_1,x_2,x_3)=\frac{x_1+ix_2}{1-x_3}$ is a bijection of $S\setminus
+\{N\}$ onto $\C$ with inverse $\pi^{-1}(z)=\bigl(\frac{2\Re z}{\abs z^2+1},
+\frac{2\Im z}{\abs z^2+1},\frac{\abs z^2-1}{\abs z^2+1}\bigr)$; both maps
+are continuous, and $\abs{\pi(P)}\to\infty$ if and only if $P\to N$.
+Setting $\pi(N)=\infty$ gives a bijection $S\to\Chat$ under which the
+neighbourhoods $\{\abs z>R\}\cup\{\infty\}$ correspond to the caps around
+$N$.
+\end{essthm}
+
+\begin{essthm}[1]{Chordal metric}{complex-plane:prop:chordal}
+Let $\pi\colon S\to\Chat$ be the stereographic projection, with
+$\pi(N)=\infty$ (\bk{complex-plane:prop:stereographic}). The chordal
+distance $\chi(z,w)=\norm{\pi^{-1}(z)-\pi^{-1}(w)}_{\R^3}$ on $\Chat$ is
+given, for $z,w\in\C$, by
+\[
+\chi(z,w)=\frac{2\abs{z-w}}{\sqrt{1+\abs z^2}\sqrt{1+\abs w^2}},\qquad
+\chi(z,\infty)=\frac2{\sqrt{1+\abs z^2}}.
+\]
+It is a metric that makes $\Chat$ compact; on $\C$ it induces the usual
+topology, and $z_n\to\infty$ if and only if $\chi(z_n,\infty)\to0$.
+Examples (\bk{complex-plane:ex:chordal}): $\chi(0,\infty)=2$,
+$\chi(1,-1)=2$ and $\chi(1,i)=\sqrt2$.
+\end{essthm}
+
+\begin{essthm}[2]{Inversion}{complex-plane:prop:inversion}
+The map $J\colon\Chat\to\Chat$ given by $J(z)=1/z$ for $z\ne0,\infty$,
+$J(0)=\infty$ and $J(\infty)=0$ is a bijection that preserves the chordal
+distance $\chi$ (\bk{complex-plane:prop:chordal}); in
+particular it is a homeomorphism of $\Chat$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item There is no order on $\C$ compatible with its field operations: in
+        an ordered field every non-zero square is positive, but $i^2=-1$
+        and $1^2=1$ cannot both be positive. An inequality $z\le w$ means
+        nothing unless both sides are real.
+  \item $\Arg$ is not continuous on $\C\setminus\{0\}$: it jumps across the
+        negative real axis. The points $-1+i/n$ and $-1-i/n$ both tend to
+        $-1$, but $\Arg(-1+i/n)\to\pi$ and $\Arg(-1-i/n)\to-\pi$. It is
+        continuous on $\C\setminus(-\infty,0]$.
+  \item The equation $z^n=w$ has $n$ solutions, not one: $z^3=-8$ has
+        the three solutions $-2$ and $1\pm i\sqrt3$
+        (\bk{complex-plane:ex:cube-roots}); $s^{1/n}$ denotes the positive
+        real root of $s>0$ only.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{complex-plane:exr:order}: in an ordered field non-zero
+        squares are positive, so $\C$ cannot be ordered (\stars{1}).
+  \item \exr{complex-plane:exr:parallelogram}: the parallelogram identity
+        and the polarisation formula for $\Re(z\conj w)$.
+  \item \exr{complex-plane:exr:roots}: the roots of $z^4=-16$ and
+        $z^3=8i$; the $n$-th roots of unity sum to $0$ for $n\ge2$
+        (\stars{1}).
+  \item \exr{complex-plane:exr:disc}: for $a\in\D$,
+        $\abs{(z-a)/(1-\conj az)}$ is $1$ on the unit circle and $<1$ in
+        $\D$ (\stars{2}).
+  \item \exr{complex-plane:exr:circles}: circles and lines are the
+        solution sets of $\alpha\abs z^2+\conj\beta z+\beta\conj
+        z+\gamma=0$, so $z\mapsto1/z$ maps the family of circles and lines
+        of $\C\setminus\{0\}$ onto itself.
+  \item \exr{complex-plane:exr:inversion}: on the sphere, the inversion
+        $J$ is a rotation.
+  \item \exr{complex-plane:exr:components}: an open set is a disjoint
+        union of at most countably many domains.
+  \item \exr{complex-plane:exr:arg}: $\Arg z=2\arctan\frac y{\abs z+x}$
+        off $(-\infty,0]$, so $\Arg$ is continuous there.
+\end{tight}
+\end{essexercises}

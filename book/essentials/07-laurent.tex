@@ -1,0 +1,227 @@
+% Essentials of Chapter 7: Laurent Series and Isolated Singularities
+\esschapter{ch:laurent}{Laurent Series and Isolated Singularities}{On an
+annulus a holomorphic function is the sum of a unique Laurent series, with
+coefficients given by Cauchy-type integrals. At an isolated singularity
+the negative part of the series classifies it: removable (no negative
+powers; equivalently $f$ is bounded nearby), a pole of order $m$
+($\abs f\to\infty$, and $f=g/(z-c)^m$ with $g(c)\ne0$), or essential (the
+image of every punctured disc is dense). Meromorphic functions on $\C$
+with at most a pole at $\infty$ are rational.}
+
+Throughout, $A(c;r,R)=\{z:r<\abs{z-c}<R\}$, with $0\le r<R\le\infty$; for
+$r=0$ it is a punctured disc.
+
+\esssection{Laurent series}
+
+\begin{essdef}[1]{Laurent series}{laurent:def:laurent}
+A Laurent series centred at $c$ is a series $\sum_{n=-\infty}^\infty
+a_n(z-c)^n$. It converges at $z$ if both $\sum_{n\ge0}a_n(z-c)^n$ and
+$\sum_{n\ge1}a_{-n}(z-c)^{-n}$ converge, and its sum is then the sum of the
+two.
+\end{essdef}
+
+\begin{essthm}[3]{Laurent expansion}{laurent:thm:laurent}
+Let $0\le r<R\le\infty$, $A=A(c;r,R)=\{z:r<\abs{z-c}<R\}$, and $f$
+holomorphic on $A$. Then $f(z)=\sum_{n=-\infty}
+^\infty a_n(z-c)^n$ for $z\in A$, with
+\[
+a_n=\frac1{2\pi i}\int_{C(c;\rho)}\frac{f(w)}{(w-c)^{n+1}}\dd w
+\]
+for any $\rho\in(r,R)$, the integral not depending on $\rho$. The series
+converges absolutely on $A$ and uniformly on closed sub-annuli, and the
+coefficients are unique: if $f=\sum b_n(z-c)^n$ on $A$, then $b_n=a_n$.
+\end{essthm}
+
+\begin{essex}[2]{One function, three expansions}{laurent:ex:three}
+$f(z)=\frac1{z(z-1)}=\frac1{z-1}-\frac1z$ is holomorphic on
+$\C\setminus\{0,1\}$. On $0<\abs z<1$, $f(z)=-\frac1z-1-z-z^2-\cdots$; on
+$\abs z>1$, $f(z)=\frac1{z^2}+\frac1{z^3}+\cdots$; on $0<\abs{z-1}<1$,
+$f(z)=\frac1{z-1}-1+(z-1)-(z-1)^2+\cdots$.
+\end{essex}
+
+\begin{essmethod}[3]{find a Laurent expansion on a given annulus}
+\begin{steps}
+  \item Split $f$ into partial fractions $\frac1{z-b}$ (and powers).
+  \item On the annulus, for each pole $b$: if $\abs{z-c}<\abs{b-c}$, write
+        $\frac1{z-b}=\frac{-1}{b-c}\cdot\frac1{1-\frac{z-c}{b-c}}$ and
+        expand in powers of $z-c$; if $\abs{z-c}>\abs{b-c}$, write
+        $\frac1{z-b}=\frac1{z-c}\cdot\frac1{1-\frac{b-c}{z-c}}$ and expand in
+        powers of $\frac1{z-c}$.
+  \item For $e^{g}$, $\sin g$, \dots\ with $g$ a power of $\frac1{z-c}$,
+        substitute in the Taylor series. By uniqueness, any method that
+        gives a Laurent series converging on the annulus is correct.
+\end{steps}
+\end{essmethod}
+
+\esssection{Isolated singularities}
+
+\begin{essdef}[3]{Isolated singularity}{laurent:def:singularity}
+If $f$ is holomorphic on a punctured disc $A(c;0,R)=\ball cR\setminus
+\{c\}$, $c$ is an isolated singularity of $f$. Let $\sum a_n(z-c)^n$ be
+the Laurent expansion of $f$ there (\bk{laurent:thm:laurent}). The singularity
+is removable if $a_n=0$ for all $n<0$; a pole of
+order $m\ge1$ if $a_{-m}\ne0$ and $a_n=0$ for all $n<-m$ (simple if
+$m=1$); essential if $a_n\ne0$ for infinitely many $n<0$. The principal
+part of $f$ at $c$ is $\sum_{n<0}a_n(z-c)^n$.
+\end{essdef}
+
+\begin{essthm}[3]{Removable singularities, Riemann}{laurent:thm:riemann}
+Let $f$ be holomorphic on the punctured disc $A(c;0,R)=\ball cR\setminus
+\{c\}$. The following are equivalent: $c$ is removable; $f$ extends to a
+holomorphic
+function on $\ball cR$; $f$ is bounded on some punctured disc around $c$;
+$(z-c)f(z)\to0$ as $z\to c$.
+\end{essthm}
+
+\begin{essproof}[3]{Estimate the negative coefficients on small circles}{laurent:thm:riemann}
+The first three conditions each imply the next (the Taylor part converges
+on $\ball cR$; a continuous extension is bounded near $c$; boundedness
+gives $\abs{(z-c)f}\le M\abs{z-c}$). For the last implies the first, let
+$\eps>0$ and $\rho_\eps\le\min(R,1)$ with $\abs{(z-c)f(z)}\le\eps$ for
+$0<\abs{z-c}<\rho_\eps$. For $n\le-1$ and $\rho<\rho_\eps$, the
+estimation on $C(c;\rho)$ gives $\abs{a_n}\le\frac1{2\pi}\cdot\frac\eps
+\rho\,\rho^{-n-1}\cdot2\pi\rho=\eps\rho^{-n-1}\le\eps$. So $a_n=0$.
+\end{essproof}
+
+\begin{essthm}[3]{Poles}{laurent:thm:poles}
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and $m\ge1$.
+The following are equivalent: $c$ is a pole of order $m$; $f(z)=g(z)/(z-c)^m$
+near $c$,
+with $g$ holomorphic at $c$ and $g(c)\ne0$; $1/f$, defined near $c$, has a
+removable singularity at $c$ whose extension has a zero of order $m$. In
+particular $c$ is a pole if and only if $\abs{f(z)}\to\infty$ as $z\to c$.
+\end{essthm}
+
+\begin{essthm}[2]{Casorati--Weierstrass}{laurent:thm:casorati}
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$. If $c$ is
+an essential singularity of $f$, then for
+every $\rho\in(0,R]$ the image $f(A(c;0,\rho))$ is dense in $\C$.
+\end{essthm}
+
+\begin{essproof}[2]{Otherwise $1/(f-w_0)$ is bounded}{laurent:thm:casorati}
+If $\abs{f-w_0}\ge\delta>0$ on $A(c;0,\rho)$, then $g=1/(f-w_0)$ is
+bounded there, so it has a removable singularity at $c$. If its extension
+has $g(c)\ne0$, $f=w_0+1/g$ is holomorphic at $c$; if $g(c)=0$, then
+$f-w_0=1/g$ has a pole at $c$, and so does $f$. Either way $c$ is not
+essential.
+\end{essproof}
+
+\begin{essex}[2]{Three singularities at $0$}{laurent:ex:singularities}
+$\frac{\sin z}z=1-\frac{z^2}{3!}+\cdots$ has a removable singularity,
+with value $1$. $\frac{e^z}{z^2}=\frac1{z^2}+\frac1z+\frac12+\cdots$ has a
+pole of order $2$. $e^{1/z}=\sum_{n\ge0}\frac1{n!}z^{-n}$ has an
+essential singularity: $e^{1/x}\to\infty$ as $x\to0^+$, $e^{1/x}\to0$ as
+$x\to0^-$, $\abs{e^{1/(iy)}}=1$, and $e^{1/z}$ takes every non-zero value
+in every punctured disc around $0$.
+\end{essex}
+
+\begin{essmethod}[3]{classify an isolated singularity}
+\begin{steps}
+  \item If $f=g/h$ with $g$, $h$ holomorphic at $c$, not identically zero
+        near $c$, with zeros of orders $k\ge0$ and $\ell\ge1$ at $c$ (order
+        $0$ meaning $g(c)\ne0$): a pole of order $\ell-k$ if $\ell>k$,
+        removable otherwise (\exr{laurent:exr:quotient}).
+  \item Otherwise look at the behaviour of $\abs f$ near $c$: bounded means
+        removable, tending to $\infty$ means a pole, neither means
+        essential.
+  \item Or compute the Laurent series and count the negative powers.
+\end{steps}
+\end{essmethod}
+
+\esssection{The point at infinity and meromorphic functions}
+
+\begin{essdef}[1]{Behaviour at infinity}{laurent:def:infinity}
+Let $f$ be holomorphic on $\{\abs z>R\}$ and $g(w)=f(1/w)$ on
+$A(0;0,1/R)$. Then $f$ has a removable singularity, a pole of order $m$,
+or an essential singularity at $\infty$ if $g$ has one at $0$.
+\end{essdef}
+
+\begin{essthm}[2]{Singularities at infinity from the Laurent series}{}
+Let $f=\sum a_nz^n$ be the Laurent expansion of $f$ on $\{\abs z>R\}$.
+Then $\infty$ is removable if and only if $a_n=0$ for all $n>0$, a pole
+of order $m$ if and only if $a_m\ne0$ and $a_n=0$ for $n>m$, and
+essential if and only if infinitely many $a_n$ with $n>0$ are non-zero. A
+polynomial of degree $m\ge1$ has a pole of order $m$ at $\infty$; $e^z$,
+$\sin z$ and $\cos z$ have essential singularities at $\infty$.
+\end{essthm}
+
+\begin{essthm}[1]{Entire functions with a pole at infinity}{laurent:prop:entire-pole}
+An entire function has a removable singularity at $\infty$ if and only if
+it is constant, and a pole at $\infty$ if and only if it is a
+non-constant polynomial.
+\end{essthm}
+
+\begin{essthm}[2]{Removing a discrete set}{laurent:lem:discrete}
+If $U$ is a domain and $S\subseteq U$ has no limit point in $U$, then
+$U\setminus S$ is a domain.
+\end{essthm}
+
+\begin{essdef}[3]{Meromorphic function}{laurent:def:meromorphic}
+A function $f$ is meromorphic on an open set $U$ if there is a set
+$P\subseteq U$ without limit point in $U$ such that $f$ is holomorphic on
+$U\setminus P$ and has a pole at each point of $P$.
+\end{essdef}
+
+\begin{essex}[2]{Meromorphic functions}{}
+Rational functions $p/q$, with $p$, $q$ polynomials without common root,
+are meromorphic on $\C$ with poles at the roots of $q$; so are $\tan z$
+and $\frac1{\sin z}$, with poles at $\frac\pi2+\pi\Z$ and $\pi\Z$. On a
+domain, sums, products and quotients (by a function not identically zero)
+of meromorphic functions are meromorphic, after removing the removable
+singularities.
+\end{essex}
+
+\begin{essthm}[2]{Meromorphic functions on the sphere}{laurent:thm:rational}
+Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at
+$\infty$. Then $f$ is a rational function: it is a constant plus the
+polynomial part of its expansion at $\infty$ plus the sum of its
+principal parts at its finitely many poles.
+\end{essthm}
+
+\begin{essproof}[2]{Subtract the principal parts and use Liouville}{laurent:thm:rational}
+$f$ is holomorphic on some $\{\abs z>R\}$, so its poles lie in a bounded
+set without limit point; an infinite bounded set has a limit point
+(Bolzano--Weierstrass), so there are finitely many, $c_1,\dots,c_k$, with
+principal parts $P_j$. Let $P_\infty=\sum_{n=1}^ma_nz^n$ be the
+polynomial part of the Laurent expansion $\sum a_nz^n$ on $\{\abs z>R\}$
+(zero if $\infty$ is removable). Then
+$g=f-P_\infty-\sum_jP_j$ has removable singularities at the $c_j$ and is
+bounded near $\infty$, since each $P_j\to0$ there and $f-P_\infty\to a_0$.
+So $g$ is a bounded entire function, the constant $a_0$ by Liouville.
+\end{essproof}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The Laurent coefficients depend on the annulus, not only on the
+        function: for $\frac1{z(z-1)}$ the coefficient of $z^{-1}$ is $-1$
+        on $0<\abs z<1$ and $0$ on $\abs z>1$.
+  \item An essential singularity has no limit, even in $\Chat$: $e^{1/z}$
+        tends to $\infty$, to $0$, or stays of modulus $1$, depending on
+        the direction of approach.
+  \item Not every singularity is isolated: $\pi\cot\pi z$ has poles at all
+        integers, so it has no isolated singularity at $\infty$
+        (\exr{laurent:exr:cot}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{laurent:exr:expansions}: the expansions of $\frac1{(z-1)(z-2)}$
+        on its three annuli, and of $z^2e^{1/z}$, $\sin\frac1z$ (\stars{3}).
+  \item \exr{laurent:exr:classify}: classify the singularities, including
+        $\infty$, of five functions (\stars{3}).
+  \item \exr{laurent:exr:exp-pole}: if $f$ has a pole at $c$, $e^f$ has an
+        essential singularity there (\stars{1}).
+  \item \exr{laurent:exr:bernoulli}: $\frac z{e^z-1}$ has Taylor radius
+        $2\pi$; the first Bernoulli numbers (\stars{1}).
+  \item \exr{laurent:exr:bounds}: $\abs{a_n}\le M\rho^{-n}$; a bound
+        $C\abs z^{-1/2}$ makes $0$ removable (\stars{2}).
+  \item \exr{laurent:exr:quotient}: the order of the pole of $g/h$ from the
+        orders of the zeros (\stars{2}).
+  \item \exr{laurent:exr:cot}: $\pi\cot\pi z$ is meromorphic with principal
+        part $\frac1{z-k}$ at each integer $k$ (\stars{2}).
+  \item \exr{laurent:exr:rational}: the meromorphic $f$ on $\C$ tending to
+        $0$ at $\infty$ with principal parts $\frac1{z^2}$ at $0$ and
+        $\frac{-1}{z-1}$ at $1$ and no other pole (\stars{1}).
+\end{tight}
+\end{essexercises}

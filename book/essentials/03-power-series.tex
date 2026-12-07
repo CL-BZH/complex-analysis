@@ -1,0 +1,227 @@
+% Essentials of Chapter 3: Power Series and the Elementary Functions
+\esschapter{ch:power-series}{Power Series and the Elementary
+Functions}{A power series converges on the disc of radius
+$R=1/\limsup\abs{c_n}^{1/n}$ and diverges outside it; inside, it is
+holomorphic and may be differentiated term by term, so its coefficients
+are $f^{(n)}(a)/n!$. The exponential, cosine and sine are defined by
+series; $\pi$ comes from the first positive zero of the cosine, and
+$\exp$ has period $2\pi i$. A logarithm is a continuous inverse of
+$\exp$: it exists on $\C\setminus(-\infty,0]$, is holomorphic with
+derivative $1/z$, and is unique up to a constant in $2\pi i\Z$ on a
+domain.}
+
+\esssection{Uniform convergence and power series}
+
+\begin{essdef}[1]{Uniform convergence}{power-series:def:uniform}
+Let $S\subseteq\C$ and $f_n,f\colon S\to\C$. The sequence $(f_n)$
+converges uniformly to $f$ on $S$ if $\sup_{z\in S}\abs{f_n(z)-f(z)}\to0$.
+A series $\sum_nf_n$ converges uniformly if its partial sums do.
+\end{essdef}
+
+\begin{essthm}[1]{Weierstrass $M$-test}{power-series:thm:m-test}
+Let $f_n\colon S\to\C$ and $M_n\ge0$ with $\abs{f_n(z)}\le M_n$ for all
+$z\in S$ and $\sum_nM_n<\infty$. Then $\sum_nf_n$ converges absolutely and
+uniformly on $S$.
+\end{essthm}
+
+\begin{essdef}[2]{Power series, radius of convergence}{power-series:def:power-series}
+A power series centred at $a\in\C$ is a series $\sum_{n\ge0}c_n(z-a)^n$
+with $c_n\in\C$. Its radius of convergence is
+$R=1/\limsup_n\abs{c_n}^{1/n}\in[0,\infty]$, with $1/0=\infty$ and
+$1/\infty=0$.
+\end{essdef}
+
+\begin{essthm}[3]{Cauchy--Hadamard}{power-series:thm:radius}
+Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$. If
+$\abs{z-a}<R$ the series converges absolutely, and for every $r<R$ it
+converges uniformly on $\cball ar$. If $\abs{z-a}>R$ the terms
+$c_n(z-a)^n$ are unbounded and the series diverges.
+\end{essthm}
+
+\begin{essex}[1]{Three radii, and the boundary circle}{power-series:ex:radii}
+\begin{tight}
+  \item $\sum z^n$ has $R=1$ and sum $\frac1{1-z}$; $\sum\frac{z^n}{n!}$
+        has $R=\infty$; $\sum n!\,z^n$ has $R=0$ and converges only at $0$.
+  \item On $\abs z=1$ anything can happen
+        (\bk{power-series:ex:boundary}): $\sum z^n$ diverges everywhere,
+        $\sum\frac{z^n}{n^2}$ converges everywhere, and $\sum\frac{z^n}n$
+        diverges at $1$ only.
+\end{tight}
+\end{essex}
+
+\begin{essthm}[2]{Power series are holomorphic}{power-series:thm:holomorphic}
+Let $f(z)=\sum_{n\ge0}c_n(z-a)^n$ have radius of convergence $R>0$. The
+series $\sum_{n\ge1}nc_n(z-a)^{n-1}$ has the same radius $R$, $f$ is
+holomorphic on $\ball aR$, and $f'(z)=\sum_{n\ge1}nc_n(z-a)^{n-1}$ for
+$\abs{z-a}<R$. So $f$ has complex derivatives of all orders on $\ball aR$,
+obtained by term-by-term differentiation, and $c_n=f^{(n)}(a)/n!$.
+\end{essthm}
+
+\begin{essproof}[2]{Same radius, then an $O(\abs h)$ bound}{power-series:thm:holomorphic}
+Take $a=0$.
+
+\emph{Step 1: same radius.} $n^{1/n}\to1$, so $\limsup\abs{nc_n}^{1/n}=
+\limsup\abs{c_n}^{1/n}$, and $\sum nc_nz^{n-1}$ has radius $R$.
+
+\emph{Step 2: the derivative.} Let $g(z)=\sum nc_nz^{n-1}$, $\abs z<r<R$
+and $0<\abs h<r-\abs z$. Applying $u^n-w^n=(u-w)\sum_{k<n}u^kw^{n-1-k}$
+twice gives $\bigl\lvert\frac{(z+h)^n-z^n}h-nz^{n-1}\bigr\rvert\le\abs h
+\frac{n(n-1)}2r^{n-2}$. Hence $\bigl\lvert\frac{f(z+h)-f(z)}h-g(z)\bigr
+\rvert\le\abs h\sum_{n\ge2}\frac{n(n-1)}2\abs{c_n}r^{n-2}$, a convergent
+series by Step 1 applied twice; so the quotient tends to $g(z)$.
+
+\emph{Step 3: higher derivatives.} Apply this to $g$, and so on; at $z=0$
+only the term $n=k$ of $f^{(k)}$ survives, so $f^{(k)}(0)=k!\,c_k$.
+\end{essproof}
+
+\begin{essthm}[1]{Uniqueness of coefficients}{power-series:cor:uniqueness}
+If $\sum c_n(z-a)^n=\sum d_n(z-a)^n$ for all $z$ in a disc $\ball ar$
+with $r>0$, then $c_n=d_n$ for all $n$.
+\end{essthm}
+
+\begin{essmethod}[2]{find a radius of convergence}
+\begin{steps}
+  \item Compute $\limsup\abs{c_n}^{1/n}$ (Cauchy--Hadamard), or the limit
+        of $\abs{c_n/c_{n+1}}$ if it exists (\exr{power-series:exr:ratio}).
+  \item Or compare with a series known to converge or diverge at a point:
+        convergence at $z_0$ gives $R\ge\abs{z_0-a}$, unbounded terms give
+        $R\le\abs{z_0-a}$.
+  \item Treat the boundary circle separately, point by point.
+\end{steps}
+\end{essmethod}
+
+\esssection{The exponential and the trigonometric functions}
+
+\begin{essdef}[2]{Exponential, cosine and sine}{power-series:def:exp}
+For $z\in\C$, $e^z=\exp z=\sum_{n\ge0}\frac{z^n}{n!}$ (the series has
+radius $\infty$, \bk{power-series:ex:radii}), and
+$\cos z=\frac{e^{iz}+e^{-iz}}2$, $\sin z=\frac{e^{iz}-e^{-iz}}{2i}$
+(\bk{power-series:def:trig}).
+\end{essdef}
+
+\begin{essthm}[2]{Properties of the exponential}{power-series:thm:exp}
+For $z,w\in\C$ and $x,y\in\R$: $e^{z+w}=e^ze^w$, so $e^z\ne0$ and
+$e^{-z}=1/e^z$; $e^{\conj z}=\conj{e^z}$; $\abs{e^{x+iy}}=e^x$ and
+$\abs{e^{iy}}=1$. The cosine and the sine have the series
+$\sum_k\frac{(-1)^kz^{2k}}{(2k)!}$ and $\sum_k\frac{(-1)^kz^{2k+1}}
+{(2k+1)!}$ (\bk{power-series:lem:trig-series}).
+\end{essthm}
+
+\begin{essthm}[3]{Derivatives and Euler's formula}{}
+$\exp$, $\cos$ and $\sin$ are entire, with $\exp'=\exp$, $\cos'=-\sin$
+and $\sin'=\cos$. For $z\in\C$, $e^{iz}=\cos z+i\sin z$ (Euler's formula)
+and $\cos^2z+\sin^2z=1$; for real $x$, $y$, $e^{x+iy}=e^x(\cos y+i\sin
+y)$, and $\cos x$, $\sin x$ are the functions of real calculus.
+\end{essthm}
+
+\begin{essthm}[2]{A zero of the cosine}{power-series:lem:cos-zero}
+$\cos2<0$, and $\sin x>0$ for $0<x\le2$. Hence the cosine has a smallest
+positive zero, which lies in $(0,2)$.
+\end{essthm}
+
+\begin{essdef}[2]{$\pi$}{power-series:def:pi}
+$\pi$ is twice the smallest positive zero of the cosine, which exists by
+\bk{power-series:lem:cos-zero}.
+\end{essdef}
+
+\begin{essthm}[3]{Periodicity of the exponential}{power-series:thm:periodic}
+$e^{i\pi/2}=i$, $e^{i\pi}=-1$, $e^{2\pi i}=1$, and $e^{z+2\pi i}=e^z$ for
+all $z\in\C$. Moreover $e^z=1$ if and only if $z\in2\pi i\Z$, and
+$t\mapsto e^{it}$ is a bijection of $(-\pi,\pi]$ onto the unit circle.
+\end{essthm}
+
+\begin{essthm}[3]{Solving $e^z=w$}{}
+$\exp$ maps $\C$ onto $\C\setminus\{0\}$: for $w=\abs we^{i\theta}\ne0$,
+the solutions of $e^z=w$ are exactly $\ln\abs w+i(\theta+2\pi k)$,
+$k\in\Z$.
+\end{essthm}
+
+\begin{essthm}[3]{Zeros of the sine and the cosine}{power-series:cor:trig-zeros}
+$\sin z=0$ if and only if $z\in\pi\Z$, and $\cos z=0$ if and only if
+$z\in\frac\pi2+\pi\Z$: all zeros are real.
+\end{essthm}
+
+\esssection{Logarithms and powers}
+
+\begin{essthm}[3]{The principal argument is continuous}{power-series:lem:arg}
+$\Arg$ is continuous on $\C\setminus(-\infty,0]$.
+\end{essthm}
+
+\begin{essdef}[3]{Branch of the logarithm}{power-series:def:branch}
+Let $U\subseteq\C\setminus\{0\}$ be open. A branch of the logarithm on
+$U$ is a continuous function $L\colon U\to\C$ with $e^{L(z)}=z$ for all
+$z\in U$. The principal logarithm is $\Log z=\ln\abs z+i\Arg z$ for
+$z\in\C\setminus(-\infty,0]$.
+\end{essdef}
+
+\begin{essthm}[3]{Branches of the logarithm}{power-series:thm:log}
+$\Log$ is a branch of the logarithm on $\C\setminus(-\infty,0]$. Every
+branch $L$ of the logarithm on an open set $U\subseteq\C\setminus\{0\}$
+is holomorphic, with $L'(z)=1/z$. If $L_1$, $L_2$ are branches of the
+logarithm on a domain $U\subseteq\C\setminus\{0\}$, then $L_1-L_2$ is a constant
+in $2\pi i\Z$.
+\end{essthm}
+
+\begin{essproof}[3]{Two branches differ by a constant}{power-series:thm:log}
+$e^{L_1-L_2}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by periodicity. The
+function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence
+locally constant, hence constant on the domain $U$
+(\bk{complex-plane:prop:locally-constant}).
+\end{essproof}
+
+\begin{essdef}[1]{Complex powers}{power-series:def:powers}
+For $\alpha\in\C$ and $z\in\C\setminus(-\infty,0]$, the principal power
+is $z^\alpha=e^{\alpha\Log z}$. For fixed $a\in\C\setminus(-\infty,0]$,
+$a^z=e^{z\Log a}$; another value of $\log a$ may be used, but the choice
+must be stated.
+\end{essdef}
+
+\begin{essthm}[2]{Principal powers are holomorphic}{}
+For $\alpha\in\C$, $z\mapsto z^\alpha$ is holomorphic on
+$\C\setminus(-\infty,0]$ with derivative $\alpha z^{\alpha-1}$; for
+$\alpha=n\in\Z$ it is $z^n$, and $z^{1/n}$ is a holomorphic $n$-th root.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The complex sine and cosine are unbounded: $\cos(iy)=\cosh y\to
+        \infty$ as $y\to\infty$, so the inequalities $\abs{\cos z}\le1$,
+        $\abs{\sin z}\le1$, true on $\R$, fail on $\C$.
+  \item $\Log(zw)\ne\Log z+\Log w$ in general: for $z=w=e^{3i\pi/4}$, the
+        right side is $\frac{3i\pi}2$, while $zw=-i$ and
+        $\Log(-i)=-\frac{i\pi}2$. When $z$, $w$ and $zw$ all lie off
+        $(-\infty,0]$, the two sides differ by an element of $2\pi i\Z$;
+        they agree when $\Re z,\Re w>0$.
+  \item There is no branch of the logarithm on $\C\setminus\{0\}$: it
+        would be a primitive of $1/z$, but $\int_{C(0;1)}\frac{\dd z}z=2\pi
+        i\ne0$ (\bk{contour-integrals:cor:no-log}).
+  \item A complex power $a^z$ depends on the choice of $\log a$: $i^i$ has
+        infinitely many values: $e^{-\pi/2}$ with the principal branch, and
+        $e^{-\pi/2-2\pi k}$, $k\in\Z$, with the others
+        (\bk{power-series:ex:ii}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{power-series:exr:radii}: radii of $\sum n^3z^n$,
+        $\sum z^n/n^n$, $\sum(2^n+3^n)z^n$, $\sum z^{n!}$ and
+        $\sum\frac{(n!)^2}{(2n)!}z^n$ (\stars{2}).
+  \item \exr{power-series:exr:ratio}: if $c_n\ne0$ for large $n$ and
+        $\abs{c_n/c_{n+1}}\to\ell$, the
+        radius is $\ell$ (\stars{2}).
+  \item \exr{power-series:exr:dirichlet}: $\sum z^n/n$ converges on the
+        unit circle except at $1$, by summation by parts (\stars{1}).
+  \item \exr{power-series:exr:addition}: the addition formulas for $\cos$
+        and $\sin$, and $\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$.
+  \item \exr{power-series:exr:trig-zeros}: the zeros of $\sin$ and $\cos$;
+        solving $\cos z=2$ and $e^z=-1-i$ (\stars{2}).
+  \item \exr{power-series:exr:powers}: $z^\alpha$ is holomorphic with
+        derivative $\alpha z^{\alpha-1}$; the values of $(-1)^{1/3}$ and
+        $2^i$; $(zw)^{1/2}\ne z^{1/2}w^{1/2}$ in general (\stars{1}).
+  \item \exr{power-series:exr:cauchy-product}: the Cauchy product of two
+        absolutely convergent series, hence $e^{z+w}=e^ze^w$ again.
+  \item \exr{power-series:exr:log-series}: $\Log(1+z)=\sum_{n\ge1}
+        \frac{(-1)^{n+1}}nz^n$ for $\abs z<1$ (\stars{2}).
+\end{tight}
+\end{essexercises}

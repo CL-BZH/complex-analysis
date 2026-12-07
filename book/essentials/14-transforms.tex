@@ -1,0 +1,201 @@
+% Essentials of Chapter 14: Fourier, Laplace and z-Transforms
+\esschapter{ch:transforms}{Fourier, Laplace and
+\texorpdfstring{$z$}{z}-Transforms}{For functions holomorphic and
+decaying like $\frac1{1+x^2}$ on a horizontal strip, the Fourier transform
+decays exponentially, the inversion formula holds by Cauchy's formula on
+rectangles, and so does Poisson summation. Fourier transforms of
+compactly supported data are entire of exponential type. The Laplace
+transform of a function of exponential order is holomorphic on a
+half-plane and turns derivatives into multiplication by $s$ and
+convolutions into products; rational transforms are inverted by residues
+(the Bromwich integral). The $z$-transform plays the same role for
+sequences and recurrences.}
+
+\esssection{The Fourier transform on a strip}
+
+\begin{essdef}[2]{Fourier transform; the class $\mathcal F_a$}{}
+For $f$ integrable on $\R$, $\hat f(\xi)=\int_{-\infty}^\infty f(x)
+e^{-ix\xi}\dd x$ for $\xi\in\R$. For $a>0$, $S_a=\{z:\abs{\Im z}<a\}$,
+and $\mathcal F_a$ is the class of functions $f$ holomorphic on $S_a$ for
+which there is $A>0$ with $\abs{f(x+iy)}\le\frac A{1+x^2}$ on $S_a$. For
+$\abs y<a$, $L_y$ is the line $\Im z=y$ traversed from left to right.
+\end{essdef}
+
+\begin{essex}[2]{Members of $\mathcal F_a$}{}
+$e^{-x^2}$ is in every $\mathcal F_a$; $\frac1{1+x^2}$ is in
+$\mathcal F_a$ for $a<1$; $\frac1{\cosh\pi x}$ is in $\mathcal F_a$ for
+$a<\frac12$.
+\end{essex}
+
+\begin{essthm}[2]{Shifting the line of integration}{transforms:lem:shift}
+Let $f\in\mathcal F_a$, with $\abs{f(x+iy)}\le\frac A{1+x^2}$ on $S_a$,
+$0\le b<a$, and $\xi\in\R$. Then $\hat f(\xi)=
+\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$, and $\hat f(\xi)=
+\int_{L_b}f(z)e^{-iz\xi}\dd z$ if $\xi\le0$. Consequently
+$\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
+\end{essthm}
+
+\begin{essthm}[1]{Winding numbers of rectangles}{transforms:lem:rectangle}
+Let $Q$ be a closed rectangle with sides parallel to the axes, and
+$\partial Q$ its boundary traversed anticlockwise. Then $\wind{\partial Q}
+c=1$ for $c$ in the interior of $Q$, and $0$ for $c\notin Q$.
+\end{essthm}
+
+\begin{essthm}[3]{Fourier inversion}{transforms:thm:inversion}
+Let $f$ be holomorphic on the strip $S_a=\{\abs{\Im z}<a\}$ with
+$\abs{f(x+iy)}\le\frac A{1+x^2}$ there, that is, $f\in\mathcal F_a$. Then
+$f(x)=\frac1{2\pi}\int_{-\infty}^\infty\hat
+f(\xi)e^{ix\xi}\dd\xi$ for every $x\in\R$.
+\end{essthm}
+
+\begin{essproof}[2]{Fubini on shifted lines, then Cauchy on a rectangle}{transforms:thm:inversion}
+Fix $x$ and $0<b<a$. For $\xi>0$ write $\hat f(\xi)$ as an integral over
+$L_{-b}$; Fubini and $\int_0^\infty e^{-iw\xi}\dd\xi=\frac1{iw}$ for
+$\Im w<0$ give $\int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i
+\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. Likewise the integral over
+$\xi<0$ is $-\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. The
+difference of the two line integrals is the limit of the integral over
+the boundary of the rectangle with vertices $\pm N\pm ib$, the vertical
+sides contributing $O(N^{-3})$, and by Cauchy's formula that integral is
+$2\pi if(x)$.
+\end{essproof}
+
+\begin{essthm}[2]{Poisson summation formula}{transforms:thm:poisson}
+Let $f$ be holomorphic on the strip $S_a=\{\abs{\Im z}<a\}$ with
+$\abs{f(x+iy)}\le\frac A{1+x^2}$ there. Then $\sum_{n\in\Z}f(n)=
+\sum_{n\in\Z}\hat
+f(2\pi n)$.
+\end{essthm}
+
+\begin{essthm}[2]{Paley--Wiener, easy half}{transforms:thm:paley-wiener}
+Let $g$ be continuous on $[-M,M]$ and $f(z)=\frac1{2\pi}\int_{-M}^M
+g(\xi)e^{iz\xi}\dd\xi$. Then $f$ is entire, and $\abs{f(x+iy)}\le\frac
+{\norm g_1}{2\pi}e^{M\abs y}$, where $\norm g_1=\int_{-M}^M\abs g$. In
+particular $f$ has exponential type $M$: $\abs{f(z)}\le Ce^{M\abs z}$.
+\end{essthm}
+
+\esssection{The Laplace transform}
+
+\begin{essdef}[3]{Laplace transform}{transforms:def:laplace}
+Let $f\colon[0,\infty)\to\C$ be continuous and of exponential order $c$:
+$\abs{f(t)}\le Me^{ct}$ for some $M$. Its Laplace transform is $\Lap
+f(s)=F(s)=\int_0^\infty f(t)e^{-st}\dd t$ for $\Re s>c$.
+\end{essdef}
+
+\begin{essthm}[3]{Basic properties}{transforms:thm:laplace}
+Let $f,g\colon[0,\infty)\to\C$ be continuous, with $\abs{f(t)},\abs{g(t)}
+\le Me^{ct}$, and Laplace transforms $F=\Lap f$, $G=\Lap g$.
+\begin{tight}
+  \item $F$ is holomorphic on $\{\Re s>c\}$, with $\abs{F(s)}\le\frac M
+        {\Re s-c}$, and $F'(s)=-\Lap\bigl(tf(t)\bigr)(s)$.
+  \item If $f$ is $C^1$ and $f'$ has exponential order $c$, then
+        $\Lap(f')(s)=sF(s)-f(0)$.
+  \item $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ has exponential order $c'$ for
+        every $c'>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
+  \item $\Lap\bigl(e^{at}f(t)\bigr)(s)=F(s-a)$ for $\Re s>c+\Re a$.
+\end{tight}
+\end{essthm}
+
+\begin{essex}[3]{Basic transforms}{transforms:ex:basic}
+For $a\in\C$, $m\ge1$ and $\Re s>\Re a$, $\Lap\bigl(\frac{t^{m-1}}
+{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$. In particular $\Lap(1)=\frac1s$,
+$\Lap(t^n)=\frac{n!}{s^{n+1}}$, and for real $\omega$ and $\Re s>0$,
+$\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$ and $\Lap(\sin\omega t)=
+\frac\omega{s^2+\omega^2}$.
+\end{essex}
+
+\begin{essthm}[3]{Inversion of rational transforms}{transforms:thm:bromwich}
+Let $F=P/Q$ be a rational function with $\deg P<\deg Q$, with poles
+$s_1,\dots,s_m$, and let $f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)$ for
+$t\ge0$. Then $f$ is continuous, of exponential order $c$ for every
+$c>\max\Re s_k$, and $\Lap f=F$ on $\{\Re s>c\}$. For every $\sigma>\max
+\Re s_k$ and $t>0$,
+\[
+f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{\sigma-iR}^{\sigma+iR}F(s)
+e^{st}\dd s\qquad\text{(Bromwich integral)}.
+\]
+\end{essthm}
+
+\begin{essex}[2]{A differential equation}{transforms:ex:ode}
+For $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$, the derivative rule twice gives
+$Y(s)=\frac{s+3}{(s+1)(s+2)}$. The residues of $Y(s)e^{st}$ are $2e^{-t}$
+at $-1$ and $-e^{-2t}$ at $-2$, so $y(t)=2e^{-t}-e^{-2t}$.
+\end{essex}
+
+\begin{essthm}[2]{Stability}{}
+The solutions of a linear ODE with constant coefficients are sums of
+terms $t^je^{s_kt}$ over the roots $s_k$ of the characteristic polynomial.
+Every solution decays if and only if all the roots lie in the left
+half-plane $\{\Re s<0\}$.
+\end{essthm}
+
+\begin{essmethod}[3]{solve a linear ODE with constant coefficients}
+\begin{steps}
+  \item Transform both sides with $\Lap(y')=sY-y(0)$ and
+        $\Lap(y'')=s^2Y-sy(0)-y'(0)$, and the table of basic transforms.
+  \item Solve the algebraic equation for $Y=P/Q$, with $\deg P<\deg Q$.
+  \item Invert by residues: $y(t)=\sum_k\Res(Y(s)e^{st},s_k)$, using the
+        order-$m$ formula at multiple poles.
+\end{steps}
+\end{essmethod}
+
+\esssection{The $z$-transform}
+
+\begin{essdef}[2]{$z$-transform}{transforms:def:z}
+Let $(x_n)_{n\ge0}$ be a sequence with $\abs{x_n}\le MR^n$. Its
+$z$-transform is $X(z)=\sum_{n\ge0}x_nz^{-n}$ for $\abs z>R$.
+\end{essdef}
+
+\begin{essthm}[2]{Inversion and rules of the $z$-transform}{}
+Let $\abs{x_n}\le MR^n$ and $X(z)=\sum_{n\ge0}x_nz^{-n}$. Then $X$ is
+holomorphic on $\abs z>R$, with a removable singularity at
+$\infty$ and value $x_0$ there, and $x_n=\frac1{2\pi i}\int_{C(0;\rho)}
+X(z)z^{n-1}\dd z$ for every $\rho>R$: for rational $X$, the sum of the
+residues of $X(z)z^{n-1}$. The transform of $(x_{n+1})$ is $zX-zx_0$, that
+of $(x_{n+2})$ is $z^2X-z^2x_0-zx_1$, that of the convolution
+$\sum_{k\le n}x_ky_{n-k}$ is $XY$, and that of $(a^n)$ is $\frac z{z-a}$ on
+$\abs z>\abs a$.
+\end{essthm}
+
+\begin{essex}[2]{Fibonacci numbers}{transforms:ex:fibonacci}
+For $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$, the shift rule gives
+$X(z)=\frac z{z^2-z-1}$. With $\phi,\psi=\frac{1\pm\sqrt5}2$, the residues
+of $X(z)z^{n-1}$ give Binet's formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
+\end{essex}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Sign conventions differ: here $\hat f(\xi)=\int f(x)e^{-ix\xi}
+        \dd x$ and the inverse carries $\frac1{2\pi}$; the computation of
+        \bk{residues:ex:cauchy} uses $e^{+ix\xi}$, an inverse transform.
+  \item Laplace transforms vanish at infinity: $\abs F\le\frac M{\Re s-
+        c}$, so no continuous $f$ of exponential order has $\Lap f=1$
+        (\exr{transforms:exr:laplace}).
+  \item A double pole on the imaginary axis signals growth: $y''+y=\sin
+        t$ resonates, the transform of the solution having double poles at
+        $\pm i$ (\exr{transforms:exr:oscillator}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{transforms:exr:sech}: $\int_\R\frac{e^{-ix\xi}}{\cosh\pi x}
+        \dd x=\frac1{\cosh(\xi/2)}$ (\stars{1}).
+  \item \exr{transforms:exr:decay}: exponential decay of $\hat f$ makes
+        $f$ holomorphic on a strip.
+  \item \exr{transforms:exr:theta}: $\sum_ne^{-\pi n^2t}=t^{-1/2}\sum_n
+        e^{-\pi n^2/t}$ for $t>0$, by Poisson summation (\stars{2}).
+  \item \exr{transforms:exr:laplace}: the basic Laplace transforms and
+        $\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ (\stars{3}).
+  \item \exr{transforms:exr:oscillator}: a forced oscillator, and
+        resonance (\stars{3}).
+  \item \exr{transforms:exr:recurrence}: $x_{n+2}-3x_{n+1}+2x_n=1$,
+        $x_0=x_1=0$, solved with the $z$-transform; the transform of
+        $(na^n)$ (\stars{2}).
+  \item \exr{transforms:exr:ssm}: for $K_n=CA^nB$, $\sum_nK_nz^{-n}=zC(zI-
+        A)^{-1}B$, and $K_0,\dots,K_{L-1}$ are recovered from values at the
+        $L$-th roots of unity.
+  \item \exr{transforms:exr:double}: inverting $\frac s{(s^2+1)^2}$
+        (\stars{2}).
+\end{tight}
+\end{essexercises}

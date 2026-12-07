@@ -1,0 +1,255 @@
+% Essentials of Chapter 11: Conformal Maps and the Riemann Mapping Theorem
+\esschapter{ch:conformal}{Conformal Maps and the Riemann Mapping
+Theorem}{Möbius maps $\frac{az+b}{cz+d}$ are the compositions of
+translations, dilations and $1/z$; they map generalised circles to
+generalised circles, and three points determine one. The Schwarz lemma
+bounds a self-map of $\D$ fixing $0$ by $\abs{f(z)}\le\abs z$, and gives
+$\operatorname{Aut}(\D)=\{e^{i\theta}\varphi_a\}$. Montel's theorem makes
+locally bounded families normal. The Riemann mapping theorem: every simply
+connected domain other than $\C$ is conformally equivalent to $\D$, by a
+unique map normalised at one point.}
+
+\esssection{Conformal equivalence and Möbius maps}
+
+\begin{essdef}[3]{Conformal equivalence}{conformal:def:equivalence}
+A conformal equivalence (or biholomorphism) between open sets $U$ and $V$
+is a holomorphic bijection $f\colon U\to V$; if one exists, $U$ and $V$
+are conformally equivalent. A conformal equivalence of $U$ onto itself is
+an automorphism of $U$; their set is $\operatorname{Aut}(U)$. The inverse
+of a conformal equivalence is holomorphic
+(\bk{argument-principle:thm:inverse}).
+\end{essdef}
+
+\begin{essdef}[3]{Möbius transformation}{conformal:def:mobius}
+A Möbius transformation is a map $T(z)=\frac{az+b}{cz+d}$ with $a,b,c,d
+\in\C$ and $ad-bc\ne0$, extended to $\Chat$ by $T(-d/c)=\infty$ and
+$T(\infty)=a/c$ if $c\ne0$, and by $T(\infty)=\infty$ if $c=0$.
+\end{essdef}
+
+\begin{essthm}[2]{Generators and the Möbius group}{conformal:prop:generators}
+Every Möbius map is a composition of translations $z\mapsto z+b$,
+rotations and dilations $z\mapsto az$ ($a\ne0$), and the inversion
+$z\mapsto1/z$; it is a homeomorphism of $\Chat$. Composition corresponds
+to the product of the matrices $\left(\begin{smallmatrix}a&b\\c&d
+\end{smallmatrix}\right)$, so the Möbius maps form a group, and two
+matrices define the same map if and only if they are proportional
+(\bk{conformal:prop:group}).
+\end{essthm}
+
+\begin{essdef}[1]{Generalised circle}{conformal:def:circle}
+A generalised circle is a circle in $\C$, or a line together with
+$\infty$.
+\end{essdef}
+
+\begin{essthm}[2]{Möbius maps preserve generalised circles}{conformal:thm:circles}
+A Möbius map sends every generalised circle onto a generalised circle.
+\end{essthm}
+
+\begin{essthm}[2]{Three points determine a Möbius map}{conformal:prop:three-points}
+Given distinct $z_1,z_2,z_3\in\Chat$ and distinct $w_1,w_2,w_3\in\Chat$,
+there is exactly one Möbius map $T$ with $T(z_j)=w_j$ for $j=1,2,3$.
+\end{essthm}
+
+\begin{essproof}[2]{Send both triples to $0,1,\infty$}{conformal:prop:three-points}
+For finite $z_j$, $S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$ sends
+$z_1,z_2,z_3$ to $0,1,\infty$; if one $z_j$ is $\infty$, delete the two
+factors containing it. With $S'$ doing the same for the $w_j$,
+$T=S'^{-1}\circ S$ works. A Möbius map fixing $0,1,\infty$ has $c=0$,
+then $b=0$, then $a=d$: it is the identity. Apply this to $S'\circ
+T_2\circ S^{-1}$ for another solution $T_2$.
+\end{essproof}
+
+\begin{essdef}[1]{Cross-ratio}{conformal:def:cross-ratio}
+For distinct $z_1,z_2,z_3\in\Chat$, the cross-ratio $(z,z_1,z_2,z_3)$ is
+$S(z)$, where $S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$ is the
+Möbius map sending $z_1,z_2,z_3$ to $0,1,\infty$ (if one $z_j$ is
+$\infty$, delete the two factors containing it).
+\end{essdef}
+
+\begin{essthm}[1]{Invariance of the cross-ratio}{}
+For every Möbius map $T$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$. Four
+distinct points of $\Chat$ lie on one generalised circle if and only if
+their cross-ratio is real (\exr{conformal:exr:cross-ratio}).
+\end{essthm}
+
+\begin{essex}[3]{The Cayley map}{conformal:ex:cayley}
+$C(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\Hp=\{\Im z>0\}$ onto
+$\D$, since $\abs{C(z)}<1$ if and only if $z$ is closer to $i$ than to
+$-i$. It sends $\R$ onto the unit circle minus $\{1\}$, and $\infty$ to
+$1$; its inverse is $w\mapsto i\frac{1+w}{1-w}$.
+\end{essex}
+
+\begin{essmethod}[3]{find a Möbius map between two regions}
+\begin{steps}
+  \item Pick three points on the boundary circle (or line) of the first
+        region and three on the second.
+  \item Write the map that sends them to each other through $0,1,\infty$.
+  \item Check one interior point: the image of the region is the side of
+        the image circle that contains its image.
+\end{steps}
+\end{essmethod}
+
+\esssection{The Schwarz lemma and the automorphisms of the disc}
+
+\begin{essthm}[3]{Schwarz lemma}{conformal:thm:schwarz}
+Let $f\colon\D\to\D$ be holomorphic with $f(0)=0$. Then $\abs{f(z)}\le
+\abs z$ for all $z\in\D$ and $\abs{f'(0)}\le1$. If $\abs{f(z)}=\abs z$ for
+some $z\ne0$, or $\abs{f'(0)}=1$, then $f(z)=e^{i\theta}z$ for some real
+$\theta$.
+\end{essthm}
+
+\begin{essproof}[3]{Maximum principle for $f(z)/z$}{conformal:thm:schwarz}
+$g(z)=f(z)/z$ has a removable singularity at $0$, with $g(0)=f'(0)$. On
+$C(0;r)$, $\abs g\le1/r$, so $\abs g\le1/r$ on $\ball0r$ by the maximum
+principle; letting $r\to1$, $\abs g\le1$ on $\D$, which is both
+inequalities. In the equality cases $\abs g$ attains its maximum $1$
+inside $\D$, so $g$ is a constant of modulus $1$.
+\end{essproof}
+
+\begin{essdef}[3]{The maps $\varphi_a$}{}
+For $a\in\D$, $\varphi_a(z)=\frac{z-a}{1-\bar az}$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of $\varphi_a$}{}
+For $a\in\D$, $\varphi_a$ is a Möbius map with $\varphi_a(a)=0$ and
+$1-\abs{\varphi_a(z)}^2=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar
+az}^2}$; so it maps $\D$ onto $\D$ and the unit circle onto itself. It is
+an automorphism of $\D$ with inverse $\varphi_{-a}$, and $\varphi_a'(0)=
+1-\abs a^2$, $\varphi_a'(a)=\frac1{1-\abs a^2}$.
+\end{essthm}
+
+\begin{essthm}[2]{Automorphisms of the disc}{conformal:thm:aut-disc}
+$\operatorname{Aut}(\D)=\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\
+a\in\D\}$. In particular every automorphism of $\D$ is a Möbius map, and
+those fixing $0$ are the rotations.
+\end{essthm}
+
+\begin{essproof}[2]{Schwarz both ways}{conformal:thm:aut-disc}
+Let $f\in\operatorname{Aut}(\D)$, $a=f^{-1}(0)$ and $g=f\circ
+\varphi_{-a}$, an automorphism fixing $0$. Schwarz applied to $g$ and to
+$g^{-1}$ gives $\abs{g'(0)}\le1$ and $\abs{1/g'(0)}\le1$, so
+$\abs{g'(0)}=1$ and $g(z)=e^{i\theta}z$. Then $f=g\circ\varphi_a=e^{i
+\theta}\varphi_a$.
+\end{essproof}
+
+\begin{essthm}[1]{Automorphisms of the plane}{}
+$\operatorname{Aut}(\C)$ consists of the maps $z\mapsto az+b$ with
+$a\ne0$ (\exr{argument-principle:exr:injective}).
+\end{essthm}
+
+\begin{essex}[2]{A gallery of conformal maps}{}
+\begin{tight}
+  \item For $0<\alpha\le2\pi$ and $\beta>0$ with $\beta\alpha\le2\pi$,
+        $re^{i\theta}\mapsto r^\beta e^{i\beta\theta}$ maps the sector
+        $\{re^{i\theta}:r>0,\ 0<\theta<\alpha\}$ conformally onto the sector
+        of opening $\beta\alpha$; for example $z^2$ maps the first quadrant
+        onto $\Hp$.
+  \item $e^z$ maps the strip $\{0<\Im z<\pi\}$ onto $\Hp$, horizontal lines
+        to rays from $0$; its inverse is $\Log$.
+  \item $\frac{1+z}{1-z}$ maps $\D$ onto the right half-plane, with inverse
+        $\frac{w-1}{w+1}$.
+\end{tight}
+\end{essex}
+
+\begin{essex}[2]{Strip and slit plane to disc}{conformal:ex:strip}
+$z\mapsto\frac{e^z-i}{e^z+i}$, the exponential followed by the Cayley
+map, maps the strip $\{0<\Im z<\pi\}$ conformally onto $\D$, the two ends
+going to $\mp1$. The principal square root maps $\C\setminus(-\infty,0]$
+onto the right half-plane, and $w\mapsto\frac{w-1}{w+1}$ maps that onto
+$\D$; so $\frac{\sqrt z-1}{\sqrt z+1}$ is a conformal equivalence of the
+slit plane onto $\D$ sending $1$ to $0$ (\bk{conformal:ex:slit}).
+\end{essex}
+
+\esssection{The Riemann mapping theorem}
+
+\begin{essdef}[2]{Normal family}{conformal:def:normal}
+Let $U$ be open. A family $\mathcal F\subseteq\Hol(U)$ is normal if every
+sequence in
+$\mathcal F$ has a subsequence that converges uniformly on compact
+subsets of $U$.
+\end{essdef}
+
+\begin{essthm}[3]{Montel}{conformal:thm:montel}
+Let $U$ be open. If $\mathcal F\subseteq\Hol(U)$ is uniformly bounded on
+each compact
+subset of $U$, then $\mathcal F$ is normal, and the limits are
+holomorphic.
+\end{essthm}
+
+\begin{essthm}[3]{Riemann mapping theorem}{conformal:thm:riemann}
+Let $U\ne\C$ be a simply connected domain and $z_0\in U$. There is exactly
+one conformal equivalence $f\colon U\to\D$ with $f(z_0)=0$ and
+$f'(z_0)>0$.
+\end{essthm}
+
+\begin{essproof}[3]{Maximise $\abs{f'(z_0)}$ over injective maps into $\D$}{conformal:thm:riemann}
+\emph{Step 0: uniqueness.} For two such maps, $f_2\circ f_1^{-1}$ is an
+automorphism of $\D$ fixing $0$, a rotation, with positive derivative at
+$0$: the identity.
+
+Let $\mathcal F$ be the set of injective holomorphic $f\colon U\to\D$
+with $f(z_0)=0$.
+
+\emph{Step 1: $\mathcal F\ne\emptyset$.} Take $a\notin U$ and a
+holomorphic square root $h$ of $z-a$ on $U$. It is injective, and $h(U)$
+is disjoint from $-h(U)$; $h(U)$ is open, so it contains a disc
+$\ball{w_0}r$ with $w_0=h(z_0)$, and $-h(U)\supseteq\ball{-w_0}r$; so
+$\abs{h+w_0}\ge r$ on $U$, and $g=\frac r{h+w_0}$ maps $U$
+injectively into $\D$. Then $\varphi_{g(z_0)}\circ g\in\mathcal F$.
+
+\emph{Step 2: a maximiser.} With $\cball{z_0}\rho\subseteq U$, Cauchy's
+estimate gives $\abs{f'(z_0)}\le1/\rho$ on $\mathcal F$; let
+$s=\sup\abs{f'(z_0)}>0$ and $f_n\in\mathcal F$ with
+$\abs{f_n'(z_0)}\to s$. By Montel a subsequence converges to $f$ with
+$\abs{f'(z_0)}=s$; $f$ is not constant, so it is injective by Hurwitz,
+and maps into $\D$ because it is open. So $f\in\mathcal F$.
+
+\emph{Step 3: $f$ is onto.} If $w\in\D\setminus f(U)$, let $g$ be a
+holomorphic square root of $\varphi_w\circ f$ and $F=\varphi_b\circ g\in
+\mathcal F$ with $b=g(z_0)$. Then $f=\psi\circ F$ with $\psi=\varphi_{-w}
+\circ q\circ\varphi_{-b}$, $q(\zeta)=\zeta^2$, a self-map of $\D$ fixing
+$0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
+<\abs{F'(z_0)}$, contradicting maximality.
+
+\emph{Step 4: normalisation.} Multiply $f$ by $e^{-i\arg f'(z_0)}$.
+\end{essproof}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $U\ne\C$ is needed: an entire function from $\C$ into $\D$ is
+        bounded, hence constant by Liouville.
+  \item Simple connectivity is needed: $\D\setminus\{0\}$ is not
+        conformally equivalent to $\D$ (\exr{conformal:exr:inequivalent}).
+  \item A Möbius map may send a line to a circle, and it sends a circle
+        through its pole $-d/c$ to a line: the Cayley map sends $\R$ to the
+        unit circle minus $\{1\}$.
+  \item Matrices are defined up to a factor: $\left(\begin{smallmatrix}
+        a&b\\c&d\end{smallmatrix}\right)$ and $\lambda\left(
+        \begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ give the same
+        map.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{conformal:exr:find}: the Möbius map sending $1,i,-1$ to
+        $0,1,\infty$; the Möbius maps of $\D$ onto the right half-plane
+        sending $0$ to $1$ (\stars{3}).
+  \item \exr{conformal:exr:cross-ratio}: four points lie on a generalised
+        circle if and only if their cross-ratio is real (\stars{1}).
+  \item \exr{conformal:exr:schwarz-pick}: for holomorphic $f\colon\D\to
+        \D$, $\abs{f'(z)}\le\frac{1-\abs{f(z)}^2}{1-\abs z^2}$ and the
+        corresponding bound for $f(z)$, $f(w)$ (Schwarz--Pick) (\stars{2}).
+  \item \exr{conformal:exr:half-plane}: $\operatorname{Aut}(\Hp)$ is given
+        by real matrices of determinant $1$ (\stars{2}).
+  \item \exr{conformal:exr:joukowski}: $\frac12(z+\frac1z)$ maps
+        $\{\abs z>1\}$ conformally onto $\C\setminus[-1,1]$, and circles
+        $\abs z=r>1$ onto ellipses with foci $\pm1$ (\stars{1}).
+  \item \exr{conformal:exr:explicit}: Riemann maps of a half-disc, a
+        quadrant and a half-strip (\stars{3}).
+  \item \exr{conformal:exr:inequivalent}: the punctured disc is not
+        equivalent to the disc (\stars{1}).
+  \item \exr{conformal:exr:fixed}: fixed points of Möbius maps; injective
+        rational maps of $\Chat$ are Möbius.
+\end{tight}
+\end{essexercises}

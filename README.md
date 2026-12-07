@@ -17,7 +17,7 @@ Analysis*, for geometric pictures; and Eiderman, *An Introduction to
 Complex Analysis and the Laplace Transform*, for conformal mappings in
 applications and for the Laplace transform.
 
-The repository holds the same two kinds of documents as the other books
+The repository holds the same three kinds of documents as the other books
 of the series.
 
 - **The book** (`book/`) explains each topic once. Each chapter ends with a
@@ -30,6 +30,11 @@ of the series.
   textbook's exercises. Sasane & Sasane solve all their exercises, so that
   guide points to their solutions; Stewart & Tall give few solutions, so
   that guide solves their exercises in full.
+- **The Essentials** (`book/essentials.tex`), a revision volume: for each
+  chapter of the book, the definitions, statements, methods, proofs worth
+  knowing, classic examples, pitfalls and typical exercises, ranked by
+  stars (0 to 3), without the full proofs. Every box can be read on its
+  own; its corner gives the number and page of the result in the book.
 
 **Prerequisites.** The book builds on others of the series and cites
 their results instead of proving them again:
@@ -52,6 +57,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Complex_Analysis.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Complex_Analysis_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Complex_Analysis_Essentials.pdf) (revision volume)
 - [reading guide to Sasane & Sasane](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Guide_Sasane_Sasane.pdf)
 - [reading guide to Stewart & Tall](https://github.com/CL-BZH/complex-analysis/releases/download/latest/Guide_Stewart_Tall.pdf)
 
@@ -94,12 +100,15 @@ book/
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
+  essentials.tex      the Essentials volume (reads numbers from main.aux)
+  essentials/         one file of Essentials per chapter
 guides/               the reading guides
 tex/                  packages and macros shared by all documents
 STYLE.md              conventions
 ```
 
-Build with `make` in `book/` (and `make solutions` for the solutions).
+Build with `make` in `book/` (and `make solutions` for the solutions,
+`make essentials` for the Essentials).
 
 ## Conventions
 

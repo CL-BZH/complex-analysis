@@ -1,0 +1,223 @@
+% Essentials of Chapter 13: Entire and Meromorphic Functions
+\esschapter{ch:entire}{Entire and Meromorphic Functions}{An infinite
+product $\prod(1+a_n)$ converges when $\sum\abs{a_n}<\infty$, and
+$\sum\sup_K\abs{a_n}<\infty$ on every compact $K$ gives holomorphic
+products whose
+logarithmic derivative is the sum of those of the factors. With the
+elementary factors $E_p$, Weierstrass builds an entire function with any
+prescribed zeros tending to $\infty$, and Mittag-Leffler a meromorphic
+function with any prescribed principal parts. Residues give
+$\pi\cot\pi z=\frac1z+\sum\frac{2z}{z^2-n^2}$ and
+$\sin\pi z=\pi z\prod(1-\frac{z^2}{n^2})$. The Gamma function extends to
+a meromorphic function with simple poles at $0,-1,-2,\dots$, satisfies the
+reflection formula, and $1/\Gamma$ is entire. Zeta extends to $\C$ with a
+single pole at $1$, and its values at negative integers are Bernoulli
+numbers.}
+
+\esssection{Infinite products}
+
+\begin{essdef}[2]{Convergent product}{entire:def:product}
+Let $(a_n)$ be complex numbers. The product $\prod_{n\ge1}(1+a_n)$
+converges if only finitely many factors vanish and the partial products
+of the remaining factors converge to a non-zero limit. Its value is then
+the limit of the partial products $P_N=\prod_{n\le N}(1+a_n)$.
+\end{essdef}
+
+\begin{essthm}[2]{Absolute convergence}{entire:prop:product}
+If $\sum\abs{a_n}<\infty$, then $\prod(1+a_n)$ converges. If
+$a_n=a_n(z)$ are functions on a set $K$ with $\sum\sup_K\abs{a_n}<\infty$,
+the partial products converge uniformly on $K$.
+\end{essthm}
+
+\begin{essthm}[3]{Products of holomorphic functions}{entire:thm:holomorphic-product}
+Let $U$ be open, $f_n=1+a_n\in\Hol(U)$, none identically zero on a
+component of $U$, with $\sum_n\sup_K\abs{a_n}<\infty$ for every compact
+$K\subseteq U$. Then $F=\prod f_n$ converges uniformly on compact sets,
+$F\in\Hol(U)$, the order of each zero of $F$ is the sum of its orders as
+a zero of the $f_n$ (finitely many of which vanish there), and off the
+zeros of $F$, $\frac{F'}F=\sum_n\frac{f_n'}{f_n}$, uniformly on compact
+sets containing no zero of $F$.
+\end{essthm}
+
+\esssection{Weierstrass and Mittag-Leffler}
+
+\begin{essdef}[2]{Elementary factors}{entire:def:elementary}
+$E_0(z)=1-z$ and, for $p\ge1$, $E_p(z)=(1-z)\exp\bigl(z+\frac{z^2}2+\dots
++\frac{z^p}p\bigr)$.
+\end{essdef}
+
+\begin{essthm}[2]{Estimate of $E_p$}{entire:lem:elementary}
+For $p\ge0$ and $\abs z\le1$, $\abs{1-E_p(z)}\le\abs z^{p+1}$.
+\end{essthm}
+
+\begin{essthm}[2]{Weierstrass factorisation}{entire:thm:weierstrass}
+Let $(a_n)$ be a finite list or a sequence of non-zero complex numbers,
+with repetitions allowed and $\abs{a_n}\to\infty$ in the second case.
+Then $\prod_nE_{n-1}(z/a_n)$ converges uniformly on compact sets to an
+entire function whose zeros are exactly the $a_n$, each with order the
+number of times it occurs. Every entire $f\not\equiv0$ can be written
+$f(z)=z^me^{g(z)}\prod_nE_{n-1}(z/a_n)$, where $m$ is the order of the
+zero of $f$ at $0$, $(a_n)$ lists the other zeros with multiplicity, and
+$g$ is entire.
+\end{essthm}
+
+\begin{essthm}[2]{Mittag-Leffler}{entire:thm:mittag-leffler}
+Let $(b_n)$ be distinct complex numbers with $\abs{b_n}\to\infty$, and
+$Q_n$ non-zero polynomials without constant term. There is a function
+meromorphic on $\C$ whose poles are the $b_n$, with principal part
+$Q_n\bigl(\frac1{z-b_n}\bigr)$ at $b_n$.
+\end{essthm}
+
+\begin{essthm}[2]{Cotangent and sine}{entire:thm:cot-sin}
+For $z\in\C\setminus\Z$, $\pi\cot\pi z=\frac1z+\sum_{n\ge1}\frac{2z}
+{z^2-n^2}$, and for all $z\in\C$, $\sin\pi z=\pi z\prod_{n\ge1}\bigl(1-
+\frac{z^2}{n^2}\bigr)$. Both converge uniformly on compact sets (of
+$\C\setminus\Z$ for the first).
+\end{essthm}
+
+\begin{essproof}[2]{Residues on squares, then logarithmic derivatives}{entire:thm:cot-sin}
+\emph{Step 1: residues.} For fixed $z\notin\Z$, $f(w)=\frac{\pi\cot\pi w}
+{w(w-z)}$ has residues $\frac1{n(n-z)}$ at $n\ne0$, $\frac{\pi\cot\pi z}z$
+at $z$, and $-\frac1{z^2}$ at $0$.
+
+\emph{Step 2: the cotangent.} On the squares $Q_N$
+(\bk{residues:lem:cot-square}) with $N>\abs z$, $\abs{\int_{Q_N}f}\le\frac{8\pi
+B}{N+\frac12-
+\abs z}\to0$, so $\frac{\pi\cot\pi z}z-\frac1{z^2}+\sum_{0<\abs n\le N}
+\frac1{n(n-z)}\to0$. Pairing $n$ and $-n$ gives $\frac2{n^2-z^2}$; multiply
+by $z$.
+
+\emph{Step 3: the sine.} $P(z)=\pi z\prod(1-\frac{z^2}{n^2})$ is entire
+with simple zeros at the integers, and $\frac{P'}P=\frac1z+\sum
+\frac{2z}{z^2-n^2}=\pi\cot\pi z=\frac{(\sin\pi z)'}{\sin\pi z}$ on
+$\C\setminus\Z$. So $(\sin\pi z/P)'=0$ on this connected set, and the
+constant is $1$ by letting $z\to0$.
+\end{essproof}
+
+\esssection{The Gamma and zeta functions}
+
+\begin{essthm}[3]{Holomorphic integrals}{entire:lem:integral}
+Let $U$ be open, $[a,b]$ compact, and $\phi\colon[a,b]\times U\to\C$
+continuous and holomorphic in $z$ for each $t$. Then $\Phi(z)=\int_a^b
+\phi(t,z)\dd t$ is holomorphic on $U$; if moreover $\partial_z\phi$ is
+continuous on $[a,b]\times U$, then $\Phi'(z)=\int_a^b\partial_z\phi(t,z)
+\dd t$.
+\end{essthm}
+
+\begin{essdef}[3]{Gamma function}{entire:def:gamma}
+For $\Re z>0$, $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of $\Gamma$}{entire:thm:gamma}
+\begin{tight}
+  \item The integral converges absolutely for $\Re z>0$, and $\Gamma$ is
+        holomorphic on $\{\Re z>0\}$.
+  \item $\Gamma(z+1)=z\Gamma(z)$ for $\Re z>0$, and $\Gamma(n+1)=n!$.
+  \item $\Gamma$ extends to a meromorphic function on $\C$ with simple
+        poles at $0,-1,-2,\dots$ and $\Res(\Gamma,-n)=\frac{(-1)^n}{n!}$;
+        the functional equation holds on $\C\setminus\{0,-1,\dots\}$.
+  \item (Reflection formula) $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}$
+        for $z\notin\Z$.
+  \item $\Gamma$ has no zeros, and $1/\Gamma$ is entire with simple zeros
+        at $0,-1,-2,\dots$.
+\end{tight}
+\end{essthm}
+
+\begin{essproof}[2]{Split the integral at $1$}{entire:thm:gamma}
+The functional equation comes from an integration by parts. For the
+extension, $\int_1^\infty t^{z-1}e^{-t}\dd t$ is entire, and expanding
+$e^{-t}$ in $\int_0^1$ gives, for $\Re z>0$,
+$\Gamma(z)=\sum_{n\ge0}\frac{(-1)^n}{n!}\frac1{z+n}+\int_1^\infty
+t^{z-1}e^{-t}\dd t$. The series converges uniformly on compact sets
+avoiding $0,-1,\dots$, and near $-n$ only the term $\frac{(-1)^n}{n!}
+\frac1{z+n}$ is singular; by the identity theorem this is the unique
+meromorphic extension. For the reflection formula, both sides are
+meromorphic, so it suffices to take $0<z=a<1$; Tonelli and $s=tx$ give
+$\Gamma(a)\Gamma(1-a)=\int_0^\infty\frac{x^{a-1}}{1+x}\dd x=\frac\pi{\sin
+\pi a}$ (\bk{residues:ex:keyhole}). Hence $\Gamma\ne0$, and $1/\Gamma$ has
+removable singularities, with simple zeros, at the poles of $\Gamma$.
+\end{essproof}
+
+\begin{essthm}[2]{Gauss's formula and the Weierstrass product}{entire:thm:gauss}
+For all $z\in\C$,
+\[
+\frac1{\Gamma(z)}=\lim_{n\to\infty}\frac{z(z+1)\cdots(z+n)}{n!\,n^z}=
+ze^{\gamma z}\prod_{k\ge1}\Bigl(1+\frac zk\Bigr)e^{-z/k},
+\]
+where $\gamma=\lim(1+\frac12+\dots+\frac1n-\ln n)$ is Euler's constant.
+Taking logarithmic derivatives gives the digamma function $\psi=
+\frac{\Gamma'}\Gamma=-\gamma-\frac1z+\sum_{k\ge1}\bigl(\frac1k-\frac1
+{z+k}\bigr)$.
+\end{essthm}
+
+\begin{essthm}[1]{Bernoulli numbers}{entire:lem:bernoulli}
+The function $\frac t{e^t-1}$, with value $1$ at $0$, is holomorphic on
+$\ball0{2\pi}$; its Taylor series $\sum_{k\ge0}\frac{B_k}{k!}t^k$
+converges absolutely there, $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, and
+$B_k=0$ for odd $k\ge3$.
+\end{essthm}
+
+\begin{essthm}[2]{Meromorphic continuation of $\zeta$}{entire:thm:zeta}
+The function $\zeta(s)=\sum_{n\ge1}n^{-s}$, defined for $\Re s>1$ in
+\bk{cauchy-formula:ex:zeta}, extends to a meromorphic function on $\C$
+whose only pole is a simple pole at $s=1$ with residue $1$. For $\Re s>1$,
+$\Gamma(s)\zeta(s)=\int_0^\infty\frac{t^{s-1}}{e^t-1}\dd t$, and for every
+integer $k\ge1$, $\zeta(1-k)=(-1)^{k-1}\frac{B_k}k$. In particular
+$\zeta(0)=-\frac12$, $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for
+$m\ge1$.
+\end{essthm}
+
+\begin{essmethod}[2]{build an entire function with given zeros}
+\begin{steps}
+  \item List the non-zero zeros $a_n$ with multiplicity, and find $p$ with
+        $\sum\abs{a_n}^{-p-1}<\infty$ (\exr{entire:exr:prescribed}), and
+        take $z^m\prod E_p(z/a_n)$, with $m$ the order at $0$.
+  \item Without such a $p$, take $z^m\prod E_{n-1}(z/a_n)$, which always
+        converges.
+  \item To identify a known function, compare logarithmic derivatives
+        and fix the constant at one point, as for $\sin\pi z$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item A product whose partial products tend to $0$ does not converge:
+        $\prod_{n\ge2}(1-\frac1n)$ has partial products $\frac1N$.
+  \item Convergence factors are needed: $\sum\frac{\abs z}n$ diverges, so
+        $\prod(1-\frac zn)$ is not covered by the absolute convergence
+        criterion, whereas pairing $\pm n$ in $\sin\pi z$ gives
+        $\sum\frac{\abs z^2}{n^2}<\infty$.
+  \item The zeros do not determine an entire function: $e^{g}$ times it
+        has the same zeros, for every entire $g$.
+  \item $\zeta(-1)=-\frac1{12}$ is a value of the continuation, not a sum:
+        $\sum n$ diverges.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{entire:exr:products}: $\prod_{n\ge2}(1-\frac1{n^2})=\frac12$
+        and $\prod_{n\ge0}(1+z^{2^n})=\frac1{1-z}$ for $\abs z<1$
+        (\stars{2}).
+  \item \exr{entire:exr:euler-product}: $\zeta(s)=\prod_j(1-p_j^{-s})^{-1}$
+        over the primes for $\Re s>1$, so $\zeta$ has no zero there
+        (\stars{2}).
+  \item \exr{entire:exr:cos}: $\cos\pi z=\prod_{n\ge1}\bigl(1-\frac{4z^2}
+        {(2n-1)^2}\bigr)$, and $\prod_{n\ge1}\bigl(1-\frac1{4(2n-1)^2}
+        \bigr)=\frac1{\sqrt2}$ (\stars{1}).
+  \item \exr{entire:exr:prescribed}: $\prod E_p(z/a_n)$ when
+        $\sum\abs{a_n}^{-p-1}<\infty$ (\stars{2}).
+  \item \exr{entire:exr:sin-squared}: $\frac{\pi^2}{\sin^2\pi z}=\sum_n
+        \frac1{(z-n)^2}$, and $\sum\frac1{n^2}=\frac{\pi^2}6$ again
+        (\stars{2}).
+  \item \exr{entire:exr:gamma-values}: $\Gamma(\frac12)=\sqrt\pi$, the
+        Gaussian integral, $\Gamma(n+\frac12)$, $\abs{\Gamma(iy)}^2$
+        (\stars{3}).
+  \item \exr{entire:exr:digamma}: the digamma function; $\Gamma'(1)=
+        -\gamma$ (\stars{1}).
+  \item \exr{entire:exr:duplication}: $\Gamma(z)\Gamma(z+\frac12)=
+        2^{1-2z}\sqrt\pi\,\Gamma(2z)$ (\stars{1}).
+  \item \exr{entire:exr:zeta-values}: $\zeta(-3)$, and $\zeta<0$ on
+        $(0,1)$.
+\end{tight}
+\end{essexercises}
