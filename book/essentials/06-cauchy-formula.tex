@@ -15,22 +15,22 @@ around every point outside $U$, Cauchy's theorem and formula hold.}
 \esssection{The formula and analyticity}
 
 \begin{essthm}[3]{Cauchy integral formula on a disc}{cauchy-formula:thm:formula-disc}
-Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$.
-Then for every $z$ with $\abs{z-c}<r$,
-$f(z)=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}{w-z}\dd w$.
-In particular (mean value property) $f(c)=\frac1{2\pi}\int_0^
-{2\pi}f(c+re^{it})\dd t$ (\bk{cauchy-formula:cor:mean-value}).
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. Then for
+every $z$ with $\abs{z-c}<r$, $f(z)=\frac1{2\pi
+i}\int_{C(c;r)}\frac{f(w)}{w-z}\dd w$. In particular (mean value property)
+$f(c)=\frac1{2\pi}\int_0^ {2\pi}f(c+re^{it})\dd t$
+(\bk{cauchy-formula:cor:mean-value}).
 \end{essthm}
 
 \begin{essproof}[3]{Apply Cauchy to the difference quotient}{cauchy-formula:thm:formula-disc}
-Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$.
-There is $r'>r$ with $\ball c{r'}\subseteq U$
-(\bk{cauchy-theorem:lem:radius}). Fix $z$ with $\abs{z-c}<r$ and let
-$g(w)=\frac{f(w)-f(z)}{w-z}$ for $w\ne z$, $g(z)=f'(z)$: it is
-holomorphic on $\ball c{r'}\setminus\{z\}$ and continuous at $z$. The
-disc is convex, so $\int_{C(c;r)}g=0$ (\bk{cauchy-theorem:thm:star}).
-Hence $\int_{C(c;r)}\frac{f(w)}{w-z}\dd w=f(z)\int_{C(c;r)}\frac{\dd w}
-{w-z}=2\pi i\,\wind{C(c;r)}z\,f(z)=2\pi if(z)$.
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. There is
+$r'>r$ with $\ball c{r'}\subseteq U$ (\bk{cauchy-theorem:lem:radius}). Fix $z$
+with $\abs{z-c}<r$ and let $g(w)=\frac{f(w)-f(z)}{w-z}$ for $w\ne z$,
+$g(z)=f'(z)$: it is holomorphic on $\ball c{r'}\setminus\{z\}$ and continuous
+at $z$. The disc is convex, so $\int_{C(c;r)}g=0$
+(\bk{cauchy-theorem:thm:star}). Hence $\int_{C(c;r)}\frac{f(w)}{w-z}\dd
+w=f(z)\int_{C(c;r)}\frac{\dd w} {w-z}=2\pi i\,\wind{C(c;r)}z\,f(z)=2\pi
+if(z)$.
 \end{essproof}
 
 \begin{essthm}[3]{Integrals of Cauchy type}{cauchy-formula:lem:cauchy-type}
@@ -49,12 +49,11 @@ Then $f(z)=\sum_{n\ge0}a_n(z-c)^n$ for all $z\in\ball cR$, with
 a_n=\frac{f^{(n)}(c)}{n!}=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}
 {(w-c)^{n+1}}\dd w\quad\text{for any }0<r<R.
 \]
-So $f'$ is holomorphic on $U$, $f$ has complex derivatives of all orders,
-and
-$f^{(n)}(z)=\frac{n!}{2\pi i}\int_{C(c;r)}\frac{f(w)}{(w-z)^{n+1}}\dd w$
-for $\abs{z-c}<r$ (Cauchy's formula for derivatives). The Taylor series of
-$f$ at $c$ has radius at least $\dist(c,\C\setminus U)$, read as $\infty$
-if $U=\C$ (\bk{cauchy-formula:cor:radius}).
+So $f'$ is holomorphic on $U$, $f$ has complex derivatives of all orders, and
+$f^{(n)}(z)=\frac{n!}{2\pi i}\int_{C(c;r)}\frac{f(w)}{(w-z)^{n+1}}\dd w$ for
+$\abs{z-c}<r$ (Cauchy's formula for derivatives). The Taylor series of $f$ at
+$c$ has radius at least $\dist(c,\C\setminus U)$, read as $\infty$ if $U=\C$
+(\bk{cauchy-formula:cor:radius}).
 \end{essthm}
 
 \begin{essproof}[3]{The formula is an integral of Cauchy type}{cauchy-formula:thm:taylor}
@@ -89,10 +88,9 @@ A bounded entire function is constant.
 
 \begin{essproof}[3]{Let $r\to\infty$ in Cauchy's estimate}{cauchy-formula:thm:liouville}
 If $f$ is entire and $\abs f\le M$ on $\C$, Cauchy's estimate
-$\abs{f^{(n)}(c)}\le n!\,M/r^n$ (\bk{cauchy-formula:thm:estimates}) with
-$n=1$ gives $\abs{f'(c)}\le M/r$ for every $c\in\C$ and every $r>0$, so
-$f'=0$ and $f$ is constant
-(\bk{differentiability:prop:zero-derivative}).
+$\abs{f^{(n)}(c)}\le n!\,M/r^n$ (\bk{cauchy-formula:thm:estimates}) with $n=1$
+gives $\abs{f'(c)}\le M/r$ for every $c\in\C$ and every $r>0$, so $f'=0$ and
+$f$ is constant (\bk{differentiability:prop:zero-derivative}).
 \end{essproof}
 
 \begin{essthm}[3]{Fundamental theorem of algebra}{cauchy-formula:thm:fta}
@@ -122,13 +120,12 @@ $f_n^{(k)}\to f^{(k)}$ uniformly on every compact subset of $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Morera, then Cauchy's estimates}{cauchy-formula:thm:weierstrass}
-Let $U\subseteq\C$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly
-on every compact subset of $U$.
-Then $f$ is continuous, and for a closed triangle $T\subseteq U$,
-$\int_{\partial T}f=\lim\int_{\partial T}f_n=0$; so $f$ is holomorphic by
-Morera. For a compact $K\subseteq U$, take $r>0$ with $\cball z{2r}
-\subseteq U$ for $z\in K$; $K'=\{w:\dist(w,K)\le r\}$ is a compact subset
-of $U$, and Cauchy's estimate on $\cball zr$ gives $\abs{f_n^{(k)}(z)-
+Let $U\subseteq\C$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly on
+every compact subset of $U$. Then $f$ is continuous, and for a closed triangle
+$T\subseteq U$, $\int_{\partial T}f=\lim\int_{\partial T}f_n=0$; so $f$ is
+holomorphic by Morera. For a compact $K\subseteq U$, take $r>0$ with $\cball
+z{2r} \subseteq U$ for $z\in K$; $K'=\{w:\dist(w,K)\le r\}$ is a compact
+subset of $U$, and Cauchy's estimate on $\cball zr$ gives $\abs{f_n^{(k)}(z)-
 f^{(k)}(z)}\le k!\,r^{-k}\max_{K'}\abs{f_n-f}$ for all $z\in K$.
 \end{essproof}
 
@@ -142,10 +139,9 @@ holomorphic there and $\zeta'(z)=-\sum_n\frac{\ln n}{n^z}$.
 \esssection{Zeros and the maximum modulus}
 
 \begin{essthm}[2]{Order of a zero}{cauchy-formula:prop:order}
-Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $c\in U$
-with $f(c)=0$.
-There are a unique integer $m\ge1$ and a $g\in\Hol(U)$ with $g(c)\ne0$
-and $f(z)=(z-c)^mg(z)$ on $U$; $m$, the order of the zero, is the
+Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $c\in U$ with
+$f(c)=0$. There are a unique integer $m\ge1$ and a $g\in\Hol(U)$ with
+$g(c)\ne0$ and $f(z)=(z-c)^mg(z)$ on $U$; $m$, the order of the zero, is the
 smallest $n$ with $f^{(n)}(c)\ne0$.
 \end{essthm}
 
@@ -158,15 +154,13 @@ on $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Factor out the zero}{cauchy-formula:thm:identity}
-Let $U$ be a domain, $f\in\Hol(U)$ not identically zero and $c\in U$ a
-zero of $f$.
-By \bk{cauchy-formula:prop:order}, $f=(z-c)^mh$ with $h\in\Hol(U)$ and
-$h(c)\ne0$; by continuity $h\ne0$ on some
-$\ball c\rho$, so $f\ne0$ on $\ball c\rho\setminus\{c\}$. A limit point
-$a\in U$ of the zero set would be a zero, by continuity, that is not
-isolated. $U$ is a countable union of compact sets, each containing
-finitely many zeros. For the identity theorem ($f,g\in\Hol(U)$ equal on
-a set with a limit point in $U$), apply this to $f-g$.
+Let $U$ be a domain, $f\in\Hol(U)$ not identically zero and $c\in U$ a zero of
+$f$. By \bk{cauchy-formula:prop:order}, $f=(z-c)^mh$ with $h\in\Hol(U)$ and
+$h(c)\ne0$; by continuity $h\ne0$ on some $\ball c\rho$, so $f\ne0$ on $\ball
+c\rho\setminus\{c\}$. A limit point $a\in U$ of the zero set would be a zero,
+by continuity, that is not isolated. $U$ is a countable union of compact sets,
+each containing finitely many zeros. For the identity theorem ($f,g\in\Hol(U)$
+equal on a set with a limit point in $U$), apply this to $f-g$.
 \end{essproof}
 
 \begin{essex}[1]{Using the identity theorem}{cauchy-formula:ex:identity}
@@ -214,9 +208,9 @@ $2\pi i\Z$, and for every $n\ge1$ there is $k\in\Hol(U)$ with $k^n=g$.
 A cycle is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of closed
 contours; its trace is $\Gamma^*=\bigcup\gamma_j^*$, $\int_\Gamma f=
 \sum_j\int_{\gamma_j}f$, and $\wind\Gamma c=\sum_j\wind{\gamma_j}c$ for
-$c\notin\Gamma^*$; $-\gamma$ denotes the reverse path. A cycle $\Gamma$
-in an open set $U$ is homologous to
-zero in $U$ if $\wind\Gamma a=0$ for every $a\notin U$.
+$c\notin\Gamma^*$; $-\gamma$ denotes the reverse path. A cycle $\Gamma$ in an
+open set $U$ is homologous to zero in $U$ if $\wind\Gamma a=0$ for every
+$a\notin U$.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy's theorem and formula, homology version}{cauchy-formula:thm:homology}
@@ -224,9 +218,9 @@ Let $U\subseteq\C$ be open, $f\in\Hol(U)$, and $\Gamma$ a cycle in $U$
 homologous to zero in $U$: $\wind\Gamma a=0$ for every $a\notin U$. Then
 $\int_\Gamma f=0$, and $\wind\Gamma z\,f(z)=\frac1{2\pi
 i}\int_\Gamma\frac{f(w)}{w-z}\dd w$ for $z\in U\setminus\Gamma^*$.
-Consequently, on a domain in which every closed contour has winding
-number $0$ around every point outside it, every holomorphic function has a
-primitive and every non-vanishing one a logarithm
+Consequently, on a domain in which every closed contour has winding number $0$
+around every point outside it, every holomorphic function has a primitive and
+every non-vanishing one a logarithm
 (\bk{cauchy-formula:cor:simply-connected}).
 \end{essthm}
 

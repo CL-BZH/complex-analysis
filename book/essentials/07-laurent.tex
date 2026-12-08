@@ -8,23 +8,18 @@ powers; equivalently $f$ is bounded nearby), a pole of order $m$
 image of every punctured disc is dense). Meromorphic functions on $\C$
 with at most a pole at $\infty$ are rational.}
 
-Throughout, $A(c;r,R)=\{z:r<\abs{z-c}<R\}$, with $0\le r<R\le\infty$; for
-$r=0$ it is a punctured disc.
-
 \esssection{Laurent series}
 
 \begin{essdef}[1]{Laurent series}{laurent:def:laurent}
 A Laurent series centred at $c\in\C$ is a series $\sum_{n=-\infty}^\infty
 a_n(z-c)^n$ with $a_n\in\C$. It converges at $z\ne c$ if both
-$\sum_{n\ge0}a_n(z-c)^n$ and
-$\sum_{n\ge1}a_{-n}(z-c)^{-n}$ converge, and its sum is then the sum of the
-two.
+$\sum_{n\ge0}a_n(z-c)^n$ and $\sum_{n\ge1}a_{-n}(z-c)^{-n}$ converge, and its
+sum is then the sum of the two.
 \end{essdef}
 
 \begin{essthm}[3]{Laurent expansion}{laurent:thm:laurent}
-Let $0\le r<R\le\infty$, $A=A(c;r,R)=\{z:r<\abs{z-c}<R\}$, and $f$
-holomorphic on $A$. Then $f(z)=\sum_{n=-\infty}
-^\infty a_n(z-c)^n$ for $z\in A$, with
+Let $0\le r<R\le\infty$, $A=A(c;r,R)=\{z:r<\abs{z-c}<R\}$, and $f$ holomorphic
+on $A$. Then $f(z)=\sum_{n=-\infty} ^\infty a_n(z-c)^n$ for $z\in A$, with
 \[
 a_n=\frac1{2\pi i}\int_{C(c;\rho)}\frac{f(w)}{(w-c)^{n+1}}\dd w
 \]
@@ -59,60 +54,57 @@ $f(z)=\frac1{z-1}-1+(z-1)-(z-1)^2+\cdots$.
 \esssection{Isolated singularities}
 
 \begin{essdef}[3]{Isolated singularity}{laurent:def:singularity}
-If $f$ is holomorphic on a punctured disc $A(c;0,R)=\ball cR\setminus
-\{c\}$, $c$ is an isolated singularity of $f$. Let $\sum a_n(z-c)^n$ be
-the Laurent expansion of $f$ there (\bk{laurent:thm:laurent}). The singularity
-is removable if $a_n=0$ for all $n<0$; a pole of
-order $m\ge1$ if $a_{-m}\ne0$ and $a_n=0$ for all $n<-m$ (simple if
-$m=1$); essential if $a_n\ne0$ for infinitely many $n<0$. The principal
-part of $f$ at $c$ is $\sum_{n<0}a_n(z-c)^n$.
+If $f$ is holomorphic on a punctured disc $A(c;0,R)=\ball cR\setminus \{c\}$,
+$c$ is an isolated singularity of $f$. Let $\sum a_n(z-c)^n$ be the Laurent
+expansion of $f$ there (\bk{laurent:thm:laurent}). The singularity is
+removable if $a_n=0$ for all $n<0$; a pole of order $m\ge1$ if $a_{-m}\ne0$
+and $a_n=0$ for all $n<-m$ (simple if $m=1$); essential if $a_n\ne0$ for
+infinitely many $n<0$. The principal part of $f$ at $c$ is
+$\sum_{n<0}a_n(z-c)^n$.
 \end{essdef}
 
 \begin{essthm}[3]{Removable singularities, Riemann}{laurent:thm:riemann}
 Let $f$ be holomorphic on the punctured disc $A(c;0,R)=\ball cR\setminus
 \{c\}$. The following are equivalent: $c$ is removable; $f$ extends to a
-holomorphic
-function on $\ball cR$; $f$ is bounded on some punctured disc around $c$;
-$(z-c)f(z)\to0$ as $z\to c$.
+holomorphic function on $\ball cR$; $f$ is bounded on some punctured disc
+around $c$; $(z-c)f(z)\to0$ as $z\to c$.
 \end{essthm}
 
 \begin{essproof}[3]{Estimate the negative coefficients on small circles}{laurent:thm:riemann}
 Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$, with Laurent
-expansion $\sum a_n(z-c)^n$ there; the four conditions are: $c$ is
-removable, $f$ extends holomorphically to $\ball cR$, $f$ is bounded near
-$c$, and $(z-c)f(z)\to0$ as $z\to c$.
-The first three conditions each imply the next (the Taylor part converges
-on $\ball cR$; a continuous extension is bounded near $c$; boundedness
-gives $\abs{(z-c)f}\le M\abs{z-c}$). For the last implies the first, let
-$\eps>0$ and $\rho_\eps\le\min(R,1)$ with $\abs{(z-c)f(z)}\le\eps$ for
-$0<\abs{z-c}<\rho_\eps$. For $n\le-1$ and $\rho<\rho_\eps$, the
-estimation on $C(c;\rho)$ gives $\abs{a_n}\le\frac1{2\pi}\cdot\frac\eps
+expansion $\sum a_n(z-c)^n$ there; the four conditions are: $c$ is removable,
+$f$ extends holomorphically to $\ball cR$, $f$ is bounded near $c$, and
+$(z-c)f(z)\to0$ as $z\to c$. The first three conditions each imply the next
+(the Taylor part converges on $\ball cR$; a continuous extension is bounded
+near $c$; boundedness gives $\abs{(z-c)f}\le M\abs{z-c}$). For the last
+implies the first, let $\eps>0$ and $\rho_\eps\le\min(R,1)$ with
+$\abs{(z-c)f(z)}\le\eps$ for $0<\abs{z-c}<\rho_\eps$. For $n\le-1$ and
+$\rho<\rho_\eps$, the estimation on $C(c;\rho)$ gives
+$\abs{a_n}\le\frac1{2\pi}\cdot\frac\eps
 \rho\,\rho^{-n-1}\cdot2\pi\rho=\eps\rho^{-n-1}\le\eps$. So $a_n=0$.
 \end{essproof}
 
 \begin{essthm}[3]{Poles}{laurent:thm:poles}
-Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and $m\ge1$.
-The following are equivalent: $c$ is a pole of order $m$; $f(z)=g(z)/(z-c)^m$
-near $c$,
-with $g$ holomorphic at $c$ and $g(c)\ne0$; $1/f$, defined near $c$, has a
-removable singularity at $c$ whose extension has a zero of order $m$. In
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and $m\ge1$. The
+following are equivalent: $c$ is a pole of order $m$; $f(z)=g(z)/(z-c)^m$ near
+$c$, with $g$ holomorphic at $c$ and $g(c)\ne0$; $1/f$, defined near $c$, has
+a removable singularity at $c$ whose extension has a zero of order $m$. In
 particular $c$ is a pole if and only if $\abs{f(z)}\to\infty$ as $z\to c$.
 \end{essthm}
 
 \begin{essthm}[2]{Casorati--Weierstrass}{laurent:thm:casorati}
-Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$. If $c$ is
-an essential singularity of $f$, then for
-every $\rho\in(0,R]$ the image $f(A(c;0,\rho))$ is dense in $\C$.
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$. If $c$ is an
+essential singularity of $f$, then for every $\rho\in(0,R]$ the image
+$f(A(c;0,\rho))$ is dense in $\C$.
 \end{essthm}
 
 \begin{essproof}[2]{Otherwise $1/(f-w_0)$ is bounded}{laurent:thm:casorati}
-Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and suppose
-that $f(A(c;0,\rho))$ is not dense in $\C$ for some $\rho\in(0,R]$: there
-are $w_0\in\C$ and $\delta>0$ with
-$\abs{f-w_0}\ge\delta$ on $A(c;0,\rho)$. Then $g=1/(f-w_0)$ is
-bounded there, so it has a removable singularity at $c$. If its extension
-has $g(c)\ne0$, $f=w_0+1/g$ is holomorphic at $c$; if $g(c)=0$, then
-$f-w_0=1/g$ has a pole at $c$, and so does $f$. Either way $c$ is not
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and suppose that
+$f(A(c;0,\rho))$ is not dense in $\C$ for some $\rho\in(0,R]$: there are
+$w_0\in\C$ and $\delta>0$ with $\abs{f-w_0}\ge\delta$ on $A(c;0,\rho)$. Then
+$g=1/(f-w_0)$ is bounded there, so it has a removable singularity at $c$. If
+its extension has $g(c)\ne0$, $f=w_0+1/g$ is holomorphic at $c$; if $g(c)=0$,
+then $f-w_0=1/g$ has a pole at $c$, and so does $f$. Either way $c$ is not
 essential.
 \end{essproof}
 
@@ -143,10 +135,9 @@ in every punctured disc around $0$.
 \esssection{The point at infinity and meromorphic functions}
 
 \begin{essdef}[1]{Behaviour at infinity}{laurent:def:infinity}
-Let $f$ be holomorphic on $\{\abs z>R\}$ for some $R>0$, and
-$g(w)=f(1/w)$ on $A(0;0,1/R)=\{w:0<\abs w<1/R\}$.
-Then $f$ has a removable singularity, a pole of order $m$,
-or an essential singularity at $\infty$ if $g$ has one at $0$.
+Let $f$ be holomorphic on $\{\abs z>R\}$ for some $R>0$, and $g(w)=f(1/w)$ on
+$A(0;0,1/R)=\{w:0<\abs w<1/R\}$. Then $f$ has a removable singularity, a pole
+of order $m$, or an essential singularity at $\infty$ if $g$ has one at $0$.
 \end{essdef}
 
 \begin{essthm}[2]{Singularities at infinity from the Laurent series}{}
@@ -194,16 +185,15 @@ principal parts at its finitely many poles.
 
 \begin{essproof}[2]{Subtract the principal parts and use Liouville}{laurent:thm:rational}
 Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at
-$\infty$. Then
-$f$ is holomorphic on some $\{\abs z>R\}$, so its poles lie in a bounded
-set without limit point; an infinite bounded set has a limit point
+$\infty$. Then $f$ is holomorphic on some $\{\abs z>R\}$, so its poles lie in
+a bounded set without limit point; an infinite bounded set has a limit point
 (Bolzano--Weierstrass), so there are finitely many, $c_1,\dots,c_k$, with
-principal parts $P_j$. Let $P_\infty=\sum_{n=1}^ma_nz^n$ be the
-polynomial part of the Laurent expansion $\sum a_nz^n$ on $\{\abs z>R\}$
-(zero if $\infty$ is removable). Then
-$g=f-P_\infty-\sum_jP_j$ has removable singularities at the $c_j$ and is
-bounded near $\infty$, since each $P_j\to0$ there and $f-P_\infty\to a_0$.
-So $g$ is a bounded entire function, the constant $a_0$ by Liouville.
+principal parts $P_j$. Let $P_\infty=\sum_{n=1}^ma_nz^n$ be the polynomial
+part of the Laurent expansion $\sum a_nz^n$ on $\{\abs z>R\}$ (zero if
+$\infty$ is removable). Then $g=f-P_\infty-\sum_jP_j$ has removable
+singularities at the $c_j$ and is bounded near $\infty$, since each $P_j\to0$
+there and $f-P_\infty\to a_0$. So $g$ is a bounded entire function, the
+constant $a_0$ by Liouville.
 \end{essproof}
 
 \begin{esspitfall}

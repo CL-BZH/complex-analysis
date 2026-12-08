@@ -44,11 +44,10 @@ $e^{2\pi i\alpha}$.
 \begin{essthm}[2]{Radius of convergence along a path}{continuation:lem:radius}
 Let $(f_t,D_t)_{t\in[0,1]}$ be a continuation along a path
 $\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), and
-$R(t)\in(0,\infty]$ the radius of convergence of the Taylor series of
-$f_t$ at $\gamma(t)$.
-Either $R\equiv\infty$, or $R$ is finite everywhere and $\abs{R(s)-R(t)}
-\le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in particular $R$ is
-continuous.
+$R(t)\in(0,\infty]$ the radius of convergence of the Taylor series of $f_t$ at
+$\gamma(t)$. Either $R\equiv\infty$, or $R$ is finite everywhere and
+$\abs{R(s)-R(t)} \le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in particular
+$R$ is continuous.
 \end{essthm}
 
 \begin{essex}[2]{A natural boundary}{continuation:ex:natural}
@@ -63,24 +62,22 @@ the circle: $\partial\D$ is a natural boundary.
 
 \begin{essthm}[1]{Continuation along nearby paths}{continuation:lem:nearby}
 Let $(f_t,D_t)_{t\in[0,1]}$ be a continuation along a path
-$\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), $R(t)$ the
-radius of convergence of the Taylor series of $f_t$ at $\gamma(t)$, and
-$\eps=\min_tR(t)$ ($\eps=1$ if $R\equiv\infty$). If
-$\sigma\colon[0,1]\to\C$ is a path
-with the same end points as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<
-\eps/2$ for all $t$, then $(f_0,D_0)$ can be continued along $\sigma$,
-ending with the same germ as along $\gamma$.
+$\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), $R(t)$ the radius of
+convergence of the Taylor series of $f_t$ at $\gamma(t)$, and
+$\eps=\min_tR(t)$ ($\eps=1$ if $R\equiv\infty$). If $\sigma\colon[0,1]\to\C$
+is a path with the same end points as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<
+\eps/2$ for all $t$, then $(f_0,D_0)$ can be continued along $\sigma$, ending
+with the same germ as along $\gamma$.
 \end{essthm}
 
 \begin{essthm}[2]{Monodromy theorem}{continuation:thm:monodromy}
-Let $U$ be a domain, $z_0\in U$, and $(f,D)$ a function element at $z_0$
-($D$ an open disc centred at $z_0$, $f\in\Hol(D)$)
-that can be continued along every path in $U$ starting at $z_0$
-(\bk{continuation:def:element}). If
-$\gamma_0$, $\gamma_1$ are paths in $U$ from $z_0$ to $z_1$, homotopic in
-$U$ with fixed end points, the continuations of $(f,D)$ along them give
-the same germ at $z_1$. If $U$ is simply connected, there is $F\in
-\Hol(U)$ with $F=f$ near $z_0$.
+Let $U$ be a domain, $z_0\in U$, and $(f,D)$ a function element at $z_0$ ($D$
+an open disc centred at $z_0$, $f\in\Hol(D)$) that can be continued along
+every path in $U$ starting at $z_0$ (\bk{continuation:def:element}). If
+$\gamma_0$, $\gamma_1$ are paths in $U$ from $z_0$ to $z_1$, homotopic in $U$
+with fixed end points, the continuations of $(f,D)$ along them give the same
+germ at $z_1$. If $U$ is simply connected, there is $F\in \Hol(U)$ with $F=f$
+near $z_0$.
 \end{essthm}
 
 \esssection{Reflection}
@@ -91,26 +88,23 @@ holomorphic on $U\setminus\R$. Then $F$ is holomorphic on $U$.
 \end{essthm}
 
 \begin{essthm}[3]{Schwarz reflection principle}{continuation:thm:reflection}
-Let $U\subseteq\C$ be an open set symmetric under conjugation,
-$U^+=\{z\in U:\Im z>0\}$ and
-$U^0=U\cap\R$. Let $f$ be continuous on $U^+\cup U^0$, holomorphic on
-$U^+$, and real on $U^0$. Then $F=f$ on $U^+\cup U^0$ and
-$F(z)=\overline{f(\bar z)}$ for $z\in U$ with $\Im z<0$ defines a
-holomorphic function on $U$.
+Let $U\subseteq\C$ be an open set symmetric under conjugation, $U^+=\{z\in
+U:\Im z>0\}$ and $U^0=U\cap\R$. Let $f$ be continuous on $U^+\cup U^0$,
+holomorphic on $U^+$, and real on $U^0$. Then $F=f$ on $U^+\cup U^0$ and
+$F(z)=\overline{f(\bar z)}$ for $z\in U$ with $\Im z<0$ defines a holomorphic
+function on $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Holomorphic below, continuous across, then the lemma}{continuation:thm:reflection}
-Let $U\subseteq\C$ be open and symmetric under conjugation,
-$U^+=\{z\in U:\Im z>0\}$, $U^0=U\cap\R$, and $f$ continuous on
-$U^+\cup U^0$, holomorphic on $U^+$ and real on $U^0$; let $F=f$ on
-$U^+\cup U^0$ and $F(z)=\overline{f(\bar z)}$ for $z\in U$, $\Im z<0$.
-Below the axis, at $c\in U$ with $\Im c<0$, conjugating the coefficients
-of the expansion
-$f(w)=\sum a_n(w-\bar c)^n$ near $\bar c$ gives $\overline{f(\bar z)}=
-\sum\bar a_n(z-c)^n$ near $c$, so $F$ is holomorphic there. At $x\in
-U^0$, $\overline{f(\bar z)}\to\overline{f(x)}=f(x)$ as $z\to x$ from
-below, since $f$ is real on $U^0$; so $F$ is continuous on $U$, and
-\bk{continuation:lem:line} applies.
+Let $U\subseteq\C$ be open and symmetric under conjugation, $U^+=\{z\in U:\Im
+z>0\}$, $U^0=U\cap\R$, and $f$ continuous on $U^+\cup U^0$, holomorphic on
+$U^+$ and real on $U^0$; let $F=f$ on $U^+\cup U^0$ and $F(z)=\overline{f(\bar
+z)}$ for $z\in U$, $\Im z<0$. Below the axis, at $c\in U$ with $\Im c<0$,
+conjugating the coefficients of the expansion $f(w)=\sum a_n(w-\bar c)^n$ near
+$\bar c$ gives $\overline{f(\bar z)}= \sum\bar a_n(z-c)^n$ near $c$, so $F$ is
+holomorphic there. At $x\in U^0$, $\overline{f(\bar
+z)}\to\overline{f(x)}=f(x)$ as $z\to x$ from below, since $f$ is real on
+$U^0$; so $F$ is continuous on $U$, and \bk{continuation:lem:line} applies.
 \end{essproof}
 
 \begin{essthm}[1]{Reflection across a circle}{}
@@ -125,13 +119,12 @@ meromorphically outside the disc.
 \esssection{Riemann surfaces}
 
 \begin{essex}[2]{The square root and the logarithm}{continuation:ex:sqrt}
-$S=\{(z,w)\in\C^2:w^2=z\}$ is homeomorphic to $\C$ by $w\mapsto(w^2,w)$,
-and $w$ is a single-valued square root on $S$; the projection
-$(z,w)\mapsto z$ is two-to-one over $\C\setminus\{0\}$, with two sheets
-over a slit plane. Likewise $\{(z,w):e^w=z\}$ is a copy of $\C$ on which
-$w$ is a single-valued logarithm, and the projection is a covering of
-$\C\setminus\{0\}$ with infinitely many sheets
-(\bk{continuation:ex:log-surface}).
+$S=\{(z,w)\in\C^2:w^2=z\}$ is homeomorphic to $\C$ by $w\mapsto(w^2,w)$, and
+$w$ is a single-valued square root on $S$; the projection $(z,w)\mapsto z$ is
+two-to-one over $\C\setminus\{0\}$, with two sheets over a slit plane.
+Likewise $\{(z,w):e^w=z\}$ is a copy of $\C$ on which $w$ is a single-valued
+logarithm, and the projection is a covering of $\C\setminus\{0\}$ with
+infinitely many sheets (\bk{continuation:ex:log-surface}).
 \end{essex}
 
 \begin{esspitfall}
@@ -154,9 +147,9 @@ $\C\setminus\{0\}$ with infinitely many sheets
         \frac{z^n}n$ along the paths in $\C\setminus\{1\}$ starting at
         $0$ (\stars{2}).
   \item \exr{continuation:exr:singular-point}: if $f(z)=\sum a_nz^n$ has
-        radius of convergence $1$, there is $\zeta\in\partial\D$ such
-        that $f$ has no holomorphic extension to
-        $\D\cup\ball\zeta\eps$ for any $\eps>0$ (\stars{1}).
+        radius of convergence $1$, there is $\zeta\in\partial\D$ such that $f$
+        has no holomorphic extension to $\D\cup\ball\zeta\eps$ for any
+        $\eps>0$ (\stars{1}).
   \item \exr{continuation:exr:natural}: $\partial\D$ is a natural boundary
         for $\sum z^{n!}$ (\stars{1}).
   \item \exr{continuation:exr:reflection}: an entire function real on $\R$
@@ -169,11 +162,10 @@ $\C\setminus\{0\}$ with infinitely many sheets
         $\abs{z_{k+1}-z_k}<\abs{z_k}$: with $\theta_0=\Arg z_0$ and
         $\theta_{k+1}=\theta_k+\Arg(z_{k+1}/z_k)$, a closed polygon
         ($z_n=z_0$) has $\theta_n-\theta_0=2\pi\wind\gamma0$.
-  \item \exr{continuation:exr:blaschke}: a function $f$ holomorphic on
-        $\D$, continuous on $\cl\D$, with $\abs f=1$ on $\partial\D$ is a
-        finite Blaschke product $e^{i\theta}\prod_{j=1}^m
-        \varphi_{a_j}$, with $a_j\in\D$ and
-        $\varphi_a(z)=\frac{z-a}{1-\bar az}$ (\stars{1}).
+  \item \exr{continuation:exr:blaschke}: a function $f$ holomorphic on $\D$,
+        continuous on $\cl\D$, with $\abs f=1$ on $\partial\D$ is a finite
+        Blaschke product $e^{i\theta}\prod_{j=1}^m \varphi_{a_j}$, with
+        $a_j\in\D$ and $\varphi_a(z)=\frac{z-a}{1-\bar az}$ (\stars{1}).
   \item \exr{continuation:exr:surface}: the Riemann surface
         $\{(z,w)\in\C^2:w^2=z(z-1)\}$ projects two-to-one onto
         $\C\setminus\{0,1\}$ by $(z,w)\mapsto z$; over

@@ -13,12 +13,11 @@ $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$.}
 \esssection{Triangles and star-shaped sets}
 
 \begin{essthm}[3]{Goursat's lemma}{cauchy-theorem:thm:goursat}
-Let $U\subseteq\C$ be open, $T\subseteq U$ a closed triangle (the convex
-hull of three points $a,b,c$, with $\partial T$ the closed polygon
-$[a,b,c,a]$) and $f\in\Hol(U)$. Then $\int_{\partial T}f=0$. The
-conclusion still holds if $f$ is only continuous on $U$ and holomorphic
-on $U\setminus\{p\}$ for one point $p$
-(\bk{cauchy-theorem:cor:exceptional}).
+Let $U\subseteq\C$ be open, $T\subseteq U$ a closed triangle (the convex hull
+of three points $a,b,c$, with $\partial T$ the closed polygon $[a,b,c,a]$) and
+$f\in\Hol(U)$. Then $\int_{\partial T}f=0$. The conclusion still holds if $f$
+is only continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point
+$p$ (\bk{cauchy-theorem:cor:exceptional}).
 \end{essthm}
 
 \begin{essproof}[3]{Quarter the triangle}{cauchy-theorem:thm:goursat}
@@ -52,26 +51,22 @@ $[z_0,z]\subseteq U$ for every $z\in U$.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy's theorem for star-shaped sets}{cauchy-theorem:thm:star}
-Let $U\subseteq\C$ be open and star-shaped with respect to $z_0$, and let
-$f$ be continuous on $U$ and holomorphic on $U$ except possibly at one
-point.
-Then $F(z)=\int_{[z_0,z]}f$ is a primitive of $f$ on $U$, so
-$\int_\gamma f=0$ for every closed contour $\gamma$ in $U$. In
-particular a holomorphic function has a primitive on every open disc in
-its domain (\bk{cauchy-theorem:cor:local}).
+Let $U\subseteq\C$ be open and star-shaped with respect to $z_0$, and let $f$
+be continuous on $U$ and holomorphic on $U$ except possibly at one point. Then
+$F(z)=\int_{[z_0,z]}f$ is a primitive of $f$ on $U$, so $\int_\gamma f=0$ for
+every closed contour $\gamma$ in $U$. In particular a holomorphic function has
+a primitive on every open disc in its domain (\bk{cauchy-theorem:cor:local}).
 \end{essthm}
 
 \begin{essproof}[3]{Goursat on the triangle $z_0,z,z+h$}{cauchy-theorem:thm:star}
 Let $U\subseteq\C$ be open and star-shaped with respect to $z_0$, $f$
-continuous on $U$ and holomorphic on $U$ except possibly at one point,
-and $F(z)=\int_{[z_0,z]}f$.
-Let $\ball zr\subseteq U$ and $\abs h<r$. Every point $w$ of $[z,z+h]$
-has $[z_0,w]\subseteq U$, so the closed triangle with vertices $z_0$, $z$,
-$z+h$ lies in $U$. By Goursat's lemma with one exceptional point
-(\bk{cauchy-theorem:cor:exceptional}) its boundary integral vanishes,
-which says
-$F(z+h)-F(z)=\int_{[z,z+h]}f$. As in the existence of a primitive
-(\bk{contour-integrals:thm:primitive}), continuity of $f$ gives
+continuous on $U$ and holomorphic on $U$ except possibly at one point, and
+$F(z)=\int_{[z_0,z]}f$. Let $\ball zr\subseteq U$ and $\abs h<r$. Every point
+$w$ of $[z,z+h]$ has $[z_0,w]\subseteq U$, so the closed triangle with
+vertices $z_0$, $z$, $z+h$ lies in $U$. By Goursat's lemma with one
+exceptional point (\bk{cauchy-theorem:cor:exceptional}) its boundary integral
+vanishes, which says $F(z+h)-F(z)=\int_{[z,z+h]}f$. As in the existence of a
+primitive (\bk{contour-integrals:thm:primitive}), continuity of $f$ gives
 $F'(z)=f(z)$.
 \end{essproof}
 
@@ -84,25 +79,23 @@ $1/z$ vanishing at $1$.
 \esssection{Integrals along continuous paths}
 
 \begin{essthm}[3]{A radius for a compact set}{cauchy-theorem:lem:radius}
-If $U\subseteq\C$ is open and $K\subseteq U$ is compact, there is $r>0$
-with
+If $U\subseteq\C$ is open and $K\subseteq U$ is compact, there is $r>0$ with
 $\ball zr\subseteq U$ for every $z\in K$.
 \end{essthm}
 
 \begin{essdef}[1]{Primitive along a path}{cauchy-theorem:def:primitive-along}
 Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$
 continuous. A primitive of $f$ along $\gamma$ is a continuous
-$\Phi\colon[a,b]\to\C$ such that every
-$t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ and a primitive $F$ of $f$
-on a disc $D\subseteq U$ with $\gamma(J)\subseteq D$ and $\Phi=F\circ
-\gamma$ on $J$.
+$\Phi\colon[a,b]\to\C$ such that every $t\in[a,b]$ has a neighbourhood $J$ in
+$[a,b]$ and a primitive $F$ of $f$ on a disc $D\subseteq U$ with
+$\gamma(J)\subseteq D$ and $\Phi=F\circ \gamma$ on $J$.
 \end{essdef}
 
 \begin{essthm}[2]{Existence and uniqueness}{cauchy-theorem:prop:primitive-along}
 Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$
-continuous. A primitive $\Phi$ of $f$ along $\gamma$ exists, and any two differ
-by a constant. If
-$\gamma$ is a contour, $\Phi(b)-\Phi(a)=\int_\gamma f$.
+continuous. A primitive $\Phi$ of $f$ along $\gamma$ exists, and any two
+differ by a constant. If $\gamma$ is a contour, $\Phi(b)-\Phi(a)=\int_\gamma
+f$.
 \end{essthm}
 
 \begin{essdef}[2]{Integral along a continuous path}{cauchy-theorem:def:integral-continuous}
@@ -122,25 +115,22 @@ being taken in the sense of \bk{cauchy-theorem:def:integral-continuous}.
 \esssection{Homotopy and simple connectivity}
 
 \begin{essdef}[2]{Homotopy}{cauchy-theorem:def:homotopy}
-Let $U\subseteq\C$ be open and $\gamma_0,\gamma_1\colon[a,b]\to U$ paths.
-A homotopy from
-$\gamma_0$ to $\gamma_1$ in $U$ is a continuous $H\colon[0,1]\times[a,b]
-\to U$ with $H(0,\cdot)=\gamma_0$ and $H(1,\cdot)=\gamma_1$; write
-$\gamma_s=H(s,\cdot)$. It has fixed end points if $\gamma_s(a)$ and
-$\gamma_s(b)$ do not depend on $s$, and it is a homotopy of closed paths
-if every $\gamma_s$ is closed. A closed path is null-homotopic in $U$ if
-it is homotopic, as a closed path, to a constant path.
+Let $U\subseteq\C$ be open and $\gamma_0,\gamma_1\colon[a,b]\to U$ paths. A
+homotopy from $\gamma_0$ to $\gamma_1$ in $U$ is a continuous
+$H\colon[0,1]\times[a,b] \to U$ with $H(0,\cdot)=\gamma_0$ and
+$H(1,\cdot)=\gamma_1$; write $\gamma_s=H(s,\cdot)$. It has fixed end points if
+$\gamma_s(a)$ and $\gamma_s(b)$ do not depend on $s$, and it is a homotopy of
+closed paths if every $\gamma_s$ is closed. A closed path is null-homotopic in
+$U$ if it is homotopic, as a closed path, to a constant path.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy's theorem, homotopy version}{cauchy-theorem:thm:homotopy}
-Let $U\subseteq\C$ be open, $f\in\Hol(U)$, and $\gamma_0$, $\gamma_1$
-paths in $U$ that are
-homotopic in $U$ with fixed end points, or as closed paths. Then
-$\int_{\gamma_0}f=\int_{\gamma_1}f$. In particular $\int_\gamma f=0$ for
-every closed path $\gamma$ null-homotopic in $U$. Taking
-$f(z)=\frac1{z-c}$: closed paths homotopic as closed paths in
-$\C\setminus\{c\}$ have the same winding number around $c$
-(\bk{cauchy-theorem:cor:winding-homotopy}).
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$, and $\gamma_0$, $\gamma_1$ paths in
+$U$ that are homotopic in $U$ with fixed end points, or as closed paths. Then
+$\int_{\gamma_0}f=\int_{\gamma_1}f$. In particular $\int_\gamma f=0$ for every
+closed path $\gamma$ null-homotopic in $U$. Taking $f(z)=\frac1{z-c}$: closed
+paths homotopic as closed paths in $\C\setminus\{c\}$ have the same winding
+number around $c$ (\bk{cauchy-theorem:cor:winding-homotopy}).
 \end{essthm}
 
 \begin{essex}[1]{Deforming a circle}{cauchy-theorem:ex:deform}

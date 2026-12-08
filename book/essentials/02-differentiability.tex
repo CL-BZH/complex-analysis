@@ -11,8 +11,8 @@ real part, imaginary part or modulus, is constant.}
 \esssection{The complex derivative}
 
 \begin{essdef}[3]{Complex derivative, holomorphic function}{differentiability:def:holomorphic}
-Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. The function
-$f$ is complex differentiable at $a$ if the limit
+Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. The function $f$ is
+complex differentiable at $a$ if the limit
 $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$, over $h\in\C\setminus\{0\}$ with
 $a+h\in U$, exists in $\C$. It is holomorphic on $U$ if it is complex
 differentiable at every point of $U$; $\Hol(U)$ is the set of holomorphic
@@ -26,27 +26,25 @@ functions on $U$. A function holomorphic on all of $\C$ is entire.
   \item $\conj z$ is nowhere complex differentiable: the quotient
         $\conj h/h$ is $1$ for real $h$ and $-1$ for imaginary $h$
         (\bk{differentiability:ex:conjugate}).
-  \item $\abs z^2$ is complex differentiable at $0$ only, with derivative
-        $0$, so it is holomorphic on no open set
+  \item $\abs z^2$ is complex differentiable at $0$ only, with derivative $0$,
+        so it is holomorphic on no open set
         (\bk{differentiability:ex:modulus-squared}).
 \end{tight}
 \end{essex}
 
 \begin{essthm}[1]{Rules of differentiation}{differentiability:prop:rules}
-Let $U\subseteq\C$ be open, $f,g\colon U\to\C$ complex differentiable at
-$a\in U$, and $\lambda\in\C$. Then
-$f+g$, $\lambda f$, $fg$ and, if $g(a)\ne0$, $f/g$ are complex
-differentiable at $a$, with the usual formulas $(fg)'=f'g+fg'$ and
-$(f/g)'=(f'g-fg')/g^2$. If $f$ is complex differentiable at $a$ and $g$,
-defined on an open set containing the values of $f$, is complex
-differentiable at $f(a)$, then $(g\circ f)'(a)=g'(f(a))f'(a)$.
+Let $U\subseteq\C$ be open, $f,g\colon U\to\C$ complex differentiable at $a\in
+U$, and $\lambda\in\C$. Then $f+g$, $\lambda f$, $fg$ and, if $g(a)\ne0$,
+$f/g$ are complex differentiable at $a$, with the usual formulas
+$(fg)'=f'g+fg'$ and $(f/g)'=(f'g-fg')/g^2$. If $f$ is complex differentiable
+at $a$ and $g$, defined on an open set containing the values of $f$, is
+complex differentiable at $f(a)$, then $(g\circ f)'(a)=g'(f(a))f'(a)$.
 \end{essthm}
 
 \begin{essthm}[3]{Derivative of an inverse function}{differentiability:prop:inverse}
 Let $U$, $V$ be open subsets of $\C$, $f\colon U\to V$ a bijection with
 continuous inverse $g$, and $b\in V$. If $f$ is complex differentiable at
-$a=g(b)$
-with $f'(a)\ne0$, then $g$ is complex differentiable at $b$ and
+$a=g(b)$ with $f'(a)\ne0$, then $g$ is complex differentiable at $b$ and
 $g'(b)=1/f'(g(b))$.
 \end{essthm}
 
@@ -91,21 +89,21 @@ complex number: a rotation composed with a dilation, or zero.
 \end{essthm}
 
 \begin{essdef}[1]{Wirtinger derivatives}{differentiability:def:wirtinger}
-Let $U\subseteq\C$ be open and $f\colon U\to\C$. At a point where the
-partial derivatives $f_x$ and $f_y$ exist,
-$\frac{\partial f}{\partial z}=\frac12(f_x-if_y)$ and
-$\frac{\partial f}{\partial\conj z}=\frac12(f_x+if_y)$.
+Let $U\subseteq\C$ be open and $f\colon U\to\C$. At a point where the partial
+derivatives $f_x$ and $f_y$ exist, $\frac{\partial f}{\partial
+z}=\frac12(f_x-if_y)$ and $\frac{\partial f}{\partial\conj
+z}=\frac12(f_x+if_y)$.
 \end{essdef}
 
 \begin{essthm}[1]{Holomorphy as $\partial f/\partial\conj z=0$}{differentiability:prop:wirtinger}
-Let $U\subseteq\C$ be open, $f\colon U\to\C$, and $f$ real
-differentiable at $a\in U$. Then $f(a+h)=f(a)+
-\frac{\partial f}{\partial z}(a)h+\frac{\partial f}{\partial\conj z}(a)
-\conj h+o(\abs h)$, and $f$ is complex differentiable at $a$ if and only
-if $\frac{\partial f}{\partial\conj z}(a)=0$; then $f'(a)=\frac{\partial
-f}{\partial z}(a)$. For instance $\frac{\partial}{\partial z}z=1$,
-$\frac{\partial}{\partial\conj z}z=0$, $\frac{\partial}{\partial
-z}\conj z=0$ and $\frac{\partial}{\partial\conj z}\conj z=1$.
+Let $U\subseteq\C$ be open, $f\colon U\to\C$, and $f$ real differentiable at
+$a\in U$. Then $f(a+h)=f(a)+ \frac{\partial f}{\partial z}(a)h+\frac{\partial
+f}{\partial\conj z}(a) \conj h+o(\abs h)$, and $f$ is complex differentiable
+at $a$ if and only if $\frac{\partial f}{\partial\conj z}(a)=0$; then
+$f'(a)=\frac{\partial f}{\partial z}(a)$. For instance
+$\frac{\partial}{\partial z}z=1$, $\frac{\partial}{\partial\conj z}z=0$,
+$\frac{\partial}{\partial z}\conj z=0$ and $\frac{\partial}{\partial\conj
+z}\conj z=1$.
 \end{essthm}
 
 \begin{essmethod}[2]{decide where $f$ is complex differentiable}
@@ -144,25 +142,23 @@ constant on $U$, or if $f$ takes only real values, then $f$ is constant.
 \end{essthm}
 
 \begin{essproof}[3]{Show $f'=0$}{differentiability:prop:rigidity}
-Let $U$ be a domain and $f=u+iv\in\Hol(U)$.
-If $u$ is constant, $f'=v_y-iu_y=u_x-iu_y=0$. If $v$ is constant, apply
-this to $-if=v-iu$; if $f$ is real, $v=0$. If $\abs f=c$ is constant: if $c=0$,
-$f=0$; otherwise differentiate
-$u^2+v^2=c^2$: $uu_x+vv_x=0$ and, with the Cauchy--Riemann equations,
-$vu_x-uv_x=0$. This linear system in $(u_x,v_x)$ has determinant
-$-u^2-v^2=-c^2\ne0$, so $u_x=v_x=0$ and $f'=0$. In every case $f$ is
-constant by \bk{differentiability:prop:zero-derivative}.
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$. If $u$ is constant,
+$f'=v_y-iu_y=u_x-iu_y=0$. If $v$ is constant, apply this to $-if=v-iu$; if $f$
+is real, $v=0$. If $\abs f=c$ is constant: if $c=0$, $f=0$; otherwise
+differentiate $u^2+v^2=c^2$: $uu_x+vv_x=0$ and, with the Cauchy--Riemann
+equations, $vu_x-uv_x=0$. This linear system in $(u_x,v_x)$ has determinant
+$-u^2-v^2=-c^2\ne0$, so $u_x=v_x=0$ and $f'=0$. In every case $f$ is constant
+by \bk{differentiability:prop:zero-derivative}.
 \end{essproof}
 
 \esssection{Conformality}
 
 \begin{essdef}[1]{Smooth curves and angles}{differentiability:def:angle}
 Let $U\subseteq\C$ be open. A smooth curve through $a\in U$ is a map
-$\gamma\colon(-\delta,\delta)\to
-U$ with $\gamma(0)=a$, differentiable at $0$ with $\gamma'(0)\ne0$; its
-tangent vector at $a$ is $\gamma'(0)$. The angle at $a$ from a smooth
-curve $\gamma_1$ through $a$ to another one, $\gamma_2$, is an argument
-of $\gamma_2'(0)/\gamma_1'(0)$.
+$\gamma\colon(-\delta,\delta)\to U$ with $\gamma(0)=a$, differentiable at $0$
+with $\gamma'(0)\ne0$; its tangent vector at $a$ is $\gamma'(0)$. The angle at
+$a$ from a smooth curve $\gamma_1$ through $a$ to another one, $\gamma_2$, is
+an argument of $\gamma_2'(0)/\gamma_1'(0)$.
 \end{essdef}
 
 \begin{essthm}[1]{Chain rule along a curve}{differentiability:lem:curve}
@@ -173,13 +169,12 @@ differentiable at $0$ and $(f\circ\gamma)'(0)=f'(a)\gamma'(0)$.
 \end{essthm}
 
 \begin{essthm}[3]{Conformality}{differentiability:thm:conformal}
-Let $U\subseteq\C$ be open, $f\colon U\to\C$ complex differentiable at
-$a\in U$ with $f'(a)\ne0$. For smooth
-curves $\gamma_1$, $\gamma_2$ through $a$, the curves $f\circ\gamma_1$ and
-$f\circ\gamma_2$ are smooth through $f(a)$, and the angle between them
-equals the angle between $\gamma_1$ and $\gamma_2$; all tangent vectors
-are scaled by the same factor $\abs{f'(a)}$. Example: at $1+i$, $z^2$
-rotates by $\pi/4$ and scales by $2\sqrt2$
+Let $U\subseteq\C$ be open, $f\colon U\to\C$ complex differentiable at $a\in
+U$ with $f'(a)\ne0$. For smooth curves $\gamma_1$, $\gamma_2$ through $a$, the
+curves $f\circ\gamma_1$ and $f\circ\gamma_2$ are smooth through $f(a)$, and
+the angle between them equals the angle between $\gamma_1$ and $\gamma_2$; all
+tangent vectors are scaled by the same factor $\abs{f'(a)}$. Example: at
+$1+i$, $z^2$ rotates by $\pi/4$ and scales by $2\sqrt2$
 (\bk{differentiability:ex:square}).
 \end{essthm}
 

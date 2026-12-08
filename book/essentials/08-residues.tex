@@ -177,16 +177,15 @@ $\abs{\cot\pi z}\le B$ on $Q_N$.
 \end{essthm}
 
 \begin{essex}[2]{$\sum\frac1{n^2}=\frac{\pi^2}6$}{residues:ex:basel}
-Let $Q_N$ be the boundary of the square with vertices
-$(N+\frac12)(\pm1\pm i)$, $N\in\N$, traversed anticlockwise, and $B$ a
-constant with $\abs{\cot\pi z}\le B$ on every $Q_N$
-(\bk{residues:lem:cot-square}).
-$f(z)=\frac{\pi\cot\pi z}{z^2}$ has a simple pole with residue
-$\frac1{n^2}$ at each integer $n\ne0$, and $\Res(f,0)=-\frac{\pi^2}3$
-from $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$. By the residue theorem
-on $Q_N$, $\frac1{2\pi i}\int_{Q_N}f=-\frac{\pi^2}3+2\sum_{n=1}^N
-\frac1{n^2}$, and the left side tends to $0$ since $\abs f\le
-B\pi/(N+\frac12)^2$ on $Q_N$, whose length is $8(N+\frac12)$.
+Let $Q_N$ be the boundary of the square with vertices $(N+\frac12)(\pm1\pm
+i)$, $N\in\N$, traversed anticlockwise, and $B$ a constant with $\abs{\cot\pi
+z}\le B$ on every $Q_N$ (\bk{residues:lem:cot-square}). $f(z)=\frac{\pi\cot\pi
+z}{z^2}$ has a simple pole with residue $\frac1{n^2}$ at each integer $n\ne0$,
+and $\Res(f,0)=-\frac{\pi^2}3$ from $\pi\cot\pi
+z=\frac1z-\frac{\pi^2z}3+O(z^3)$. By the residue theorem on $Q_N$,
+$\frac1{2\pi i}\int_{Q_N}f=-\frac{\pi^2}3+2\sum_{n=1}^N \frac1{n^2}$, and the
+left side tends to $0$ since $\abs f\le B\pi/(N+\frac12)^2$ on $Q_N$, whose
+length is $8(N+\frac12)$.
 \end{essex}
 
 \begin{essmethod}[2]{sum a series $\sum_nf(n)$}
@@ -243,8 +242,7 @@ B\pi/(N+\frac12)^2$ on $Q_N$, whose length is $8(N+\frac12)$.
         \dd x=\frac\pi{\sqrt2}$ (\stars{2}).
   \item \exr{residues:exr:series}: $\sum_{n\in\Z}\frac1{n^2+a^2}=\frac\pi
         a\coth\pi a$ for $a>0$, and
-        $\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$
-        (\stars{2}).
+        $\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$ (\stars{2}).
   \item \exr{residues:exr:infinity}: for $f$ holomorphic on
         $\{\abs z>R\}$, the residue at $\infty$ is $\Res(f,\infty)=
         -\frac1{2\pi i}\int_{C(0;\rho)}f$, $\rho>R$; the residues of a

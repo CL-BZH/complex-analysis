@@ -56,14 +56,13 @@ the number of zeros of $f$ in $D$, counted with order.
 \end{essdef}
 
 \begin{essthm}[2]{Counting zeros in a bounded set}{}
-Let $V\subseteq\C$ be open, and let a cycle $\Gamma$ in $V$ bound $D$ in
-$V$: $\wind\Gamma a=0$ for every $a\notin V$, $\wind\Gamma z\in\{0,1\}$
-for all $z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$.
-A circle $C(c;r)$ with $\cball cr\subseteq V$ bounds $\ball cr$ in $V$.
-If $V$ is a domain, $f\in\Hol(V)$ is not identically zero and has no
-zero on $\Gamma^*$, then the number $N_D(f)$ of zeros of $f$ in $D$,
-counted with order, is finite and equals
-$\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
+Let $V\subseteq\C$ be open, and let a cycle $\Gamma$ in $V$ bound $D$ in $V$:
+$\wind\Gamma a=0$ for every $a\notin V$, $\wind\Gamma z\in\{0,1\}$ for all
+$z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. A circle
+$C(c;r)$ with $\cball cr\subseteq V$ bounds $\ball cr$ in $V$. If $V$ is a
+domain, $f\in\Hol(V)$ is not identically zero and has no zero on $\Gamma^*$,
+then the number $N_D(f)$ of zeros of $f$ in $D$, counted with order, is finite
+and equals $\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
 \end{essthm}
 
 \begin{essthm}[3]{Rouché}{argument-principle:thm:rouche}
@@ -78,23 +77,21 @@ with order: $N_D(f)=N_D(g)$.
 \end{essthm}
 
 \begin{essproof}[3]{The quotient $g/f$ stays in $\ball11$}{argument-principle:thm:rouche}
-Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle bounding $D$
-in $U$ with $\abs{f-g}<\abs f$ on $\Gamma^*$; $N_D$ counts the zeros in
-$D$ with order.
-On $\Gamma^*$, $f\ne0$, and $g\ne0$ since $g=0$ would give $\abs
-f<\abs f$. So $h=g/f$ is holomorphic near $\Gamma^*$ with $\abs{1-h}<1$ on
-an open set $W\supseteq\Gamma^*$. There $\Log\circ h$ is a primitive of
+Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle bounding $D$ in $U$
+with $\abs{f-g}<\abs f$ on $\Gamma^*$; $N_D$ counts the zeros in $D$ with
+order. On $\Gamma^*$, $f\ne0$, and $g\ne0$ since $g=0$ would give $\abs f<\abs
+f$. So $h=g/f$ is holomorphic near $\Gamma^*$ with $\abs{1-h}<1$ on an open
+set $W\supseteq\Gamma^*$. There $\Log\circ h$ is a primitive of
 $h'/h=\frac{g'}g-\frac{f'}f$, so $\int_\Gamma h'/h=0$, and the argument
 principle gives $N_D(g)-N_D(f)=0$.
 \end{essproof}
 
 \begin{essex}[3]{Locating zeros}{argument-principle:ex:locating}
-For $p(z)=z^5+3z+1$: on $\abs z=1$, $\abs{p-3z}\le2<3=\abs{3z}$, so $p$
-has one zero in $\D$; on $\abs z=2$, $\abs{p-z^5}\le7<32$, so all five
-zeros are in $\ball02$, and four lie in $1<\abs z<2$. For
-$p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ and $r>\max(1,\sum\abs{a_k})$,
-comparing with $z^n$ on $\abs
-z=r$ gives $n$ zeros in $\ball0r$.
+For $p(z)=z^5+3z+1$: on $\abs z=1$, $\abs{p-3z}\le2<3=\abs{3z}$, so $p$ has
+one zero in $\D$; on $\abs z=2$, $\abs{p-z^5}\le7<32$, so all five zeros are
+in $\ball02$, and four lie in $1<\abs z<2$. For
+$p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ and $r>\max(1,\sum\abs{a_k})$, comparing
+with $z^n$ on $\abs z=r$ gives $n$ zeros in $\ball0r$.
 \end{essex}
 
 \begin{essmethod}[3]{count the zeros of $g$ in a disc with Rouché}
@@ -103,9 +100,8 @@ z=r$ gives $n$ zeros in $\ball0r$.
         $\cball cr$, split $g=f+(g-f)$ with $f$ a dominant term,
         holomorphic on the same domain, whose zeros in the disc
         $D=\ball cr$ are known (often a single monomial).
-  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above with
-        the triangle
-        inequality and $\abs f$ from below, and check the strict
+  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above with the
+        triangle inequality and $\abs f$ from below, and check the strict
         inequality $\abs{g-f}<\abs f$.
   \item Conclude $N_D(g)=N_D(f)$; for an annulus, subtract the counts for
         two discs.
@@ -122,14 +118,14 @@ $f(z)=w$ has exactly $m$ solutions in $\ball{z_0}\rho$, all simple.
 \end{essthm}
 
 \begin{essproof}[3]{Rouché on a small circle}{argument-principle:thm:local}
-Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and
-$m$ the order of the zero of $f-w_0$ at $z_0$.
-Choose $\rho$ so that $f$ is holomorphic near $\cball{z_0}\rho$ and
-$f\ne w_0$, $f'\ne0$ on $0<\abs{z-z_0}\le\rho$ (zeros are isolated). Let
-$\delta=\min_{\abs{z-z_0}=\rho}\abs{f-w_0}>0$. For $\abs{w-w_0}<\delta$,
-on the circle $\abs{(f-w)-(f-w_0)}<\abs{f-w_0}$, so $f-w$ has $m$ zeros
-in $\ball{z_0}\rho$ by Rouché; for $w\ne w_0$ none is $z_0$, and $f'\ne0$
-at the others, so they are simple.
+Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and $m$ the
+order of the zero of $f-w_0$ at $z_0$. Choose $\rho$ so that $f$ is
+holomorphic near $\cball{z_0}\rho$ and $f\ne w_0$, $f'\ne0$ on
+$0<\abs{z-z_0}\le\rho$ (zeros are isolated). Let
+$\delta=\min_{\abs{z-z_0}=\rho}\abs{f-w_0}>0$. For $\abs{w-w_0}<\delta$, on
+the circle $\abs{(f-w)-(f-w_0)}<\abs{f-w_0}$, so $f-w$ has $m$ zeros in
+$\ball{z_0}\rho$ by Rouché; for $w\ne w_0$ none is $z_0$, and $f'\ne0$ at the
+others, so they are simple.
 \end{essproof}
 
 \begin{essthm}[3]{Open mapping theorem}{argument-principle:thm:open}
@@ -139,11 +135,10 @@ open map: it sends open subsets of $U$ to open subsets of $\C$.
 
 \begin{essthm}[3]{Inverse functions}{argument-principle:thm:inverse}
 Let $f$ be holomorphic and injective on an open set $U\subseteq\C$. Then
-$f'(z)\ne0$
-for all $z\in U$, $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is
-holomorphic with $(f^{-1})'(w)=1/f'(f^{-1}(w))$. If $\cball{z_0}\rho
-\subseteq U$, then for $w\in f(\ball{z_0}\rho)$,
-$f^{-1}(w)=\frac1{2\pi i}\int_{C(z_0;\rho)}\frac{zf'(z)}{f(z)-w}\dd z$.
+$f'(z)\ne0$ for all $z\in U$, $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is
+holomorphic with $(f^{-1})'(w)=1/f'(f^{-1}(w))$. If $\cball{z_0}\rho \subseteq
+U$, then for $w\in f(\ball{z_0}\rho)$, $f^{-1}(w)=\frac1{2\pi
+i}\int_{C(z_0;\rho)}\frac{zf'(z)}{f(z)-w}\dd z$.
 \end{essthm}
 
 \begin{essthm}[2]{Hurwitz}{argument-principle:thm:hurwitz}

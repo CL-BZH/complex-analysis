@@ -40,10 +40,10 @@ bijection. The length of a contour is $L(\gamma)=\int_a^b\abs{\gamma'(t)}
 \end{essdef}
 
 \begin{essdef}[3]{Contour integral}{contour-integrals:def:integral}
-Let $\gamma\colon[a,b]\to\C$ be a contour and $f$ continuous on
-$\gamma^*$. The integral of $f$ along $\gamma$ is
-$\int_\gamma f=\int_\gamma f(z)\dd z=\int_a^bf(\gamma(t))\gamma'(t)\dd t$,
-computed as the sum of the integrals over the smooth pieces.
+Let $\gamma\colon[a,b]\to\C$ be a contour and $f$ continuous on $\gamma^*$.
+The integral of $f$ along $\gamma$ is $\int_\gamma f=\int_\gamma f(z)\dd
+z=\int_a^bf(\gamma(t))\gamma'(t)\dd t$, computed as the sum of the integrals
+over the smooth pieces.
 \end{essdef}
 
 \begin{essex}[3]{Powers on a circle}{contour-integrals:ex:powers}
@@ -52,14 +52,14 @@ e^{i(n+1)t}\dd t$, which is $2\pi i$ for $n=-1$ and $0$ for $n\ne-1$.
 \end{essex}
 
 \begin{essthm}[3]{Properties of the contour integral}{contour-integrals:prop:properties}
-Let $\gamma$, $\gamma_1$, $\gamma_2$ be contours, $f$, $g$ continuous on
-their traces and $\lambda\in\C$. The integral is linear in $f$;
+Let $\gamma$, $\gamma_1$, $\gamma_2$ be contours, $f$, $g$ continuous on their
+traces and $\lambda\in\C$. The integral is linear in $f$;
 $\int_{\gamma^-}f=-\int_\gamma f$ and $\int_{\gamma_1+\gamma_2}f=
-\int_{\gamma_1}f+\int_{\gamma_2}f$; it is unchanged by reparametrisation;
-and (estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le\max_{\gamma^*}
-\abs f\cdot L(\gamma)$, which rests on $\bigl\lvert\int_a^b\varphi\bigr
-\rvert\le\int_a^b\abs\varphi$ for a continuous
-$\varphi\colon[a,b]\to\C$ (\bk{contour-integrals:lem:modulus}).
+\int_{\gamma_1}f+\int_{\gamma_2}f$; it is unchanged by reparametrisation; and
+(estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le\max_{\gamma^*} \abs
+f\cdot L(\gamma)$, which rests on $\bigl\lvert\int_a^b\varphi\bigr
+\rvert\le\int_a^b\abs\varphi$ for a continuous $\varphi\colon[a,b]\to\C$
+(\bk{contour-integrals:lem:modulus}).
 \end{essthm}
 
 \begin{essex}[1]{An estimate on a large circle}{contour-integrals:ex:estimate}
@@ -97,10 +97,9 @@ of $f$ on $U$ is a holomorphic $F\colon U\to\C$ with $F'=f$.
 
 \begin{essthm}[3]{Fundamental theorem of contour integration}{contour-integrals:thm:ftc}
 Let $U\subseteq\C$ be open and $f\colon U\to\C$ continuous. If $f$ has a
-primitive
-$F$ on $U$ and $\gamma\colon[a,b]\to U$ is a contour, then $\int_\gamma
-f=F(\gamma(b))-F(\gamma(a))$. In particular $\int_\gamma f=0$ for every
-closed contour $\gamma$ in $U$.
+primitive $F$ on $U$ and $\gamma\colon[a,b]\to U$ is a contour, then
+$\int_\gamma f=F(\gamma(b))-F(\gamma(a))$. In particular $\int_\gamma f=0$ for
+every closed contour $\gamma$ in $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Chain rule on each smooth piece}{contour-integrals:thm:ftc}
@@ -135,16 +134,16 @@ $\gamma$ in $U$.
 \end{essthm}
 
 \begin{essproof}[2]{Integrate from a base point along polygons}{contour-integrals:thm:primitive}
-Let $U$ be a domain and $f\colon U\to\C$ continuous with $\int_\gamma
-f=0$ for every closed polygon $\gamma$ in $U$; only that this gives a
-primitive needs proof. Fix $z_0\in U$ and
-set $F(z)=\int_{\gamma_z}f$ for a polygon $\gamma_z$ in $U$ from $z_0$ to
-$z$ (\bk{complex-plane:thm:polygonal}); two such polygons give the same
-value, since together they form a closed polygon. For $\ball zr\subseteq
-U$ and $0<\abs h<r$, $F(z+h)-F(z)=\int_{[z,z+h]}f=hf(z)+\int_{[z,z+h]}
-(f(w)-f(z))\dd w$, and by the estimation the last integral is at most
-$\abs h\max_{[z,z+h]}\abs{f-f(z)}$, which is $o(\abs h)$ by continuity of
-$f$. So $F'(z)=f(z)$.
+Let $U$ be a domain and $f\colon U\to\C$ continuous with $\int_\gamma f=0$ for
+every closed polygon $\gamma$ in $U$; only that this gives a primitive needs
+proof. Fix $z_0\in U$ and set $F(z)=\int_{\gamma_z}f$ for a polygon $\gamma_z$
+in $U$ from $z_0$ to $z$ (\bk{complex-plane:thm:polygonal}); two such polygons
+give the same value, since together they form a closed polygon. For $\ball
+zr\subseteq U$ and $0<\abs h<r$,
+$F(z+h)-F(z)=\int_{[z,z+h]}f=hf(z)+\int_{[z,z+h]} (f(w)-f(z))\dd w$, and by
+the estimation the last integral is at most $\abs
+h\max_{[z,z+h]}\abs{f-f(z)}$, which is $o(\abs h)$ by continuity of $f$. So
+$F'(z)=f(z)$.
 \end{essproof}
 
 \esssection{The winding number}
@@ -172,14 +171,14 @@ $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$.
 
 \begin{essproof}[3]{Solve $g'=0$ for $g=(\gamma-c)e^{-h}$}{contour-integrals:thm:winding-integral}
 Let $\gamma\colon[a,b]\to\C$ be a closed contour, $c\notin\gamma^*$ and
-$\theta$ a continuous argument of $\gamma-c$.
-Let $h(t)=\int_a^t\frac{\gamma'(s)}{\gamma(s)-c}\dd s$, continuous with
-$h'=\gamma'/(\gamma-c)$ off the break points. Then
-$g=(\gamma-c)e^{-h}$ has $g'=0$ off the break points and is continuous,
-so $\gamma(t)-c=(\gamma(a)-c)e^{h(t)}$. Writing $\gamma(a)-c=\rho
-e^{i\theta_0}$, $\theta_0+\Im h$ is a continuous argument of $\gamma-c$
-and $\abs{\gamma-c}=\rho e^{\Re h}$. As $\gamma(b)=\gamma(a)$, $\Re h(b)=0$,
-so $h(b)=i(\theta(b)-\theta(a))=2\pi i\wind\gamma c$, and
+$\theta$ a continuous argument of $\gamma-c$. Let
+$h(t)=\int_a^t\frac{\gamma'(s)}{\gamma(s)-c}\dd s$, continuous with
+$h'=\gamma'/(\gamma-c)$ off the break points. Then $g=(\gamma-c)e^{-h}$ has
+$g'=0$ off the break points and is continuous, so
+$\gamma(t)-c=(\gamma(a)-c)e^{h(t)}$. Writing $\gamma(a)-c=\rho e^{i\theta_0}$,
+$\theta_0+\Im h$ is a continuous argument of $\gamma-c$ and
+$\abs{\gamma-c}=\rho e^{\Re h}$. As $\gamma(b)=\gamma(a)$, $\Re h(b)=0$, so
+$h(b)=i(\theta(b)-\theta(a))=2\pi i\wind\gamma c$, and
 $h(b)=\int_\gamma\frac{\dd z}{z-c}$.
 \end{essproof}
 
@@ -215,9 +214,9 @@ unbounded component.
   \item For a closed path $\gamma$ and $c\notin\gamma^*$, find the
         component of $\C\setminus\gamma^*$ containing $c$ and a
         convenient point in it; the winding number is the same there.
-  \item Follow a continuous argument of $\gamma-c$ and count its total
-        change in multiples of $2\pi$; or compute
-        $\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$.
+  \item Follow a continuous argument of $\gamma-c$ and count its total change
+        in multiples of $2\pi$; or compute $\frac1{2\pi i}\int_\gamma\frac{\dd
+        z}{z-c}$.
   \item Split $\gamma$ into a sum of simpler closed paths, or factor it as
         a product (\exr{contour-integrals:exr:product}).
 \end{steps}
@@ -230,9 +229,9 @@ unbounded component.
         $[0,1]+[1,1+i]$ (\bk{contour-integrals:ex:path-dependence}).
   \item Holomorphic does not imply a primitive: $1/z$ is holomorphic on
         $\C\setminus\{0\}$ but has none there.
-  \item The winding number $\wind\gamma c$ is defined only for $c$ off
-        the trace, and it is not continuous across it: for $C(0;1)$ it is
-        $1$ for $\abs c<1$ and $0$ for $\abs c>1$
+  \item The winding number $\wind\gamma c$ is defined only for $c$ off the
+        trace, and it is not continuous across it: for $C(0;1)$ it is $1$ for
+        $\abs c<1$ and $0$ for $\abs c>1$
         (\bk{contour-integrals:ex:winding-circle}; see
         \exr{contour-integrals:exr:jump} for a crossing in general).
   \item The estimation gives a bound, not the value: on $C(0;10)$ it
@@ -266,8 +265,8 @@ unbounded component.
         $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$,
         then $\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash''
         lemma) (\stars{2}).
-  \item \exr{contour-integrals:exr:continuity}: for a contour $\gamma$
-        and $\varphi$ continuous on $\gamma^*$,
+  \item \exr{contour-integrals:exr:continuity}: for a contour $\gamma$ and
+        $\varphi$ continuous on $\gamma^*$,
         $z\mapsto\int_\gamma\frac{\varphi(w)}{w-z}\dd w$ is continuous on
         $\C\setminus\gamma^*$ and tends to $0$ as $\abs z\to\infty$
         (\stars{1}).

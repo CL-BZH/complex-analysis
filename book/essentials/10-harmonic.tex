@@ -19,23 +19,22 @@ harmonic conjugate of $u$ if $u+iv$ is holomorphic on $U$.
 
 \begin{essthm}[3]{Existence of harmonic conjugates}{harmonic:thm:conjugate}
 Let $U\subseteq\C$ be open. If $f=u+iv\in\Hol(U)$, then $u$ and $v$ are
-harmonic on $U$. Let $u$ be harmonic on $U$. Then $g=u_x-iu_y$ is
-holomorphic on $U$. If $U$ is a simply connected domain, $u$ has a
-harmonic conjugate on $U$, unique up to an additive real constant. In
-particular a harmonic function
-is, on every disc in its domain, the real part of a holomorphic function;
-it is $C^\infty$, and all its partial derivatives are harmonic
+harmonic on $U$. Let $u$ be harmonic on $U$. Then $g=u_x-iu_y$ is holomorphic
+on $U$. If $U$ is a simply connected domain, $u$ has a harmonic conjugate on
+$U$, unique up to an additive real constant. In particular a harmonic function
+is, on every disc in its domain, the real part of a holomorphic function; it
+is $C^\infty$, and all its partial derivatives are harmonic
 (\bk{harmonic:cor:local}).
 \end{essthm}
 
 \begin{essproof}[3]{Integrate $u_x-iu_y$}{harmonic:thm:conjugate}
 Let $u$ be harmonic on an open set $U\subseteq\C$ and $g=u_x-iu_y$. Then
-$g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$ with $P_x=u_{xx}=-u_{yy}=Q_y$
-and $P_y=u_{xy}=-Q_x$, so $g$ is holomorphic
-(\bk{differentiability:thm:cr-sufficient}). On a simply connected domain
-$g$ has a primitive $G=U_1+iV_1$; $G'=(U_1)_x-i(U_1)_y=u_x-iu_y$, so
-$U_1=u+c$, and $f=G-c$ has $\Re f=u$. Two conjugates differ by a purely
-imaginary holomorphic function, which is constant
+$g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$ with $P_x=u_{xx}=-u_{yy}=Q_y$ and
+$P_y=u_{xy}=-Q_x$, so $g$ is holomorphic
+(\bk{differentiability:thm:cr-sufficient}). On a simply connected domain $g$
+has a primitive $G=U_1+iV_1$; $G'=(U_1)_x-i(U_1)_y=u_x-iu_y$, so $U_1=u+c$,
+and $f=G-c$ has $\Re f=u$. Two conjugates differ by a purely imaginary
+holomorphic function, which is constant
 (\bk{differentiability:prop:rigidity}).
 \end{essproof}
 
@@ -64,20 +63,18 @@ cr\subseteq U$, then $u(c)=\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$.
 \end{essthm}
 
 \begin{essdef}[1]{Local mean value property}{}
-Let $U\subseteq\C$ be open. A continuous $u\colon U\to\R$ has the local
-mean value property if every $c\in U$ has a radius $\rho_c>0$ such that
-$u(c)=
+Let $U\subseteq\C$ be open. A continuous $u\colon U\to\R$ has the local mean
+value property if every $c\in U$ has a radius $\rho_c>0$ such that $u(c)=
 \frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$ for all $0<r<\rho_c$.
 \end{essdef}
 
 \begin{essthm}[3]{Maximum principle}{harmonic:thm:maximum}
-Let $U$ be a domain and $u\colon U\to\R$ continuous with the local mean
-value property (every $c\in U$ has a $\rho_c>0$ with $u(c)=\frac1{2\pi}
-\int_0^{2\pi}u(c+re^{it})\dd t$ for $0<r<\rho_c$), for instance
-harmonic. If $u$ attains its supremum on
-$U$, then $u$ is constant. If $U$ is bounded, $u$ extends continuously to
-$\cl U$, and $u\le M$ on $\partial U$, then $u\le M$ on $U$. The same
-holds for minima, applied to $-u$.
+Let $U$ be a domain and $u\colon U\to\R$ continuous with the local mean value
+property (every $c\in U$ has a $\rho_c>0$ with $u(c)=\frac1{2\pi}
+\int_0^{2\pi}u(c+re^{it})\dd t$ for $0<r<\rho_c$), for instance harmonic. If
+$u$ attains its supremum on $U$, then $u$ is constant. If $U$ is bounded, $u$
+extends continuously to $\cl U$, and $u\le M$ on $\partial U$, then $u\le M$
+on $U$. The same holds for minima, applied to $-u$.
 \end{essthm}
 
 \begin{essproof}[3]{The set where the supremum is attained is open and closed}{harmonic:thm:maximum}
@@ -108,30 +105,26 @@ $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and $\theta\in\R$.
 
 \begin{essthm}[2]{Properties of the Poisson kernel}{harmonic:lem:kernel}
 Let $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$ and
-$\zeta\in\partial\D$, and $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$
-and $\theta\in\R$. Then $P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z}$,
+$\zeta\in\partial\D$, and $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and
+$\theta\in\R$. Then $P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z}$,
 $P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$ and $P(re^{i\theta},e^{it})
 =P_r(\theta-t)$. For $0\le r<1$, $P_r(\theta)>0$ and
-$\frac1{2\pi}\int_0^{2\pi}P_r(\theta)
-\dd\theta=1$. For $0<\delta<\pi$, $\sup_{\delta\le\abs\theta\le\pi}
-P_r(\theta)\to0$ as $r\to1^-$.
+$\frac1{2\pi}\int_0^{2\pi}P_r(\theta) \dd\theta=1$. For $0<\delta<\pi$,
+$\sup_{\delta\le\abs\theta\le\pi} P_r(\theta)\to0$ as $r\to1^-$.
 \end{essthm}
 
 \begin{essthm}[3]{Poisson integral formula}{harmonic:thm:poisson}
 Let $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$ and
-$\zeta\in\partial\D$. If $u$ is harmonic on an open set containing
-$\cl\D$, then
-$u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,u(e^{it})\dd t$ for $z\in\D$.
+$\zeta\in\partial\D$. If $u$ is harmonic on an open set containing $\cl\D$,
+then $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,u(e^{it})\dd t$ for $z\in\D$.
 \end{essthm}
 
 \begin{essthm}[3]{Dirichlet problem on the disc}{harmonic:thm:dirichlet}
-Let $\varphi\colon\partial\D\to\R$ be continuous and
-$P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$,
-$\zeta\in\partial\D$. Let $u=\varphi$ on
+Let $\varphi\colon\partial\D\to\R$ be continuous and $P(z,\zeta)=\frac{1-\abs
+z^2}{\abs{\zeta-z}^2}$ for $z\in\D$, $\zeta\in\partial\D$. Let $u=\varphi$ on
 $\partial\D$ and $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,\varphi
 (e^{it})\dd t$ for $z\in\D$. Then $u$ is harmonic on $\D$ and continuous on
-$\cl\D$, and it is the only such function equal to $\varphi$ on
-$\partial\D$.
+$\cl\D$, and it is the only such function equal to $\varphi$ on $\partial\D$.
 \end{essthm}
 
 \begin{essproof}[3]{A real part, then an approximate identity}{harmonic:thm:dirichlet}

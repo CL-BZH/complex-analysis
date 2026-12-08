@@ -12,13 +12,11 @@ unique map normalised at one point.}
 \esssection{Conformal equivalence and Möbius maps}
 
 \begin{essdef}[3]{Conformal equivalence}{conformal:def:equivalence}
-A conformal equivalence (or biholomorphism) between open sets $U$ and $V$
-of $\C$ is a holomorphic bijection $f\colon U\to V$; if one exists, $U$
-and $V$
-are conformally equivalent. A conformal equivalence of $U$ onto itself is
-an automorphism of $U$; their set is $\operatorname{Aut}(U)$. The inverse
-of a conformal equivalence is holomorphic
-(\bk{argument-principle:thm:inverse}).
+A conformal equivalence (or biholomorphism) between open sets $U$ and $V$ of
+$\C$ is a holomorphic bijection $f\colon U\to V$; if one exists, $U$ and $V$
+are conformally equivalent. A conformal equivalence of $U$ onto itself is an
+automorphism of $U$; their set is $\operatorname{Aut}(U)$. The inverse of a
+conformal equivalence is holomorphic (\bk{argument-principle:thm:inverse}).
 \end{essdef}
 
 \begin{essdef}[3]{Möbius transformation}{conformal:def:mobius}
@@ -111,13 +109,12 @@ $\theta$.
 \end{essthm}
 
 \begin{essproof}[3]{Maximum principle for $f(z)/z$}{conformal:thm:schwarz}
-Let $f\colon\D\to\D$ be holomorphic with $f(0)=0$. Then
-$g(z)=f(z)/z$ has a removable singularity at $0$, with $g(0)=f'(0)$. On
-$C(0;r)$, $0<r<1$, $\abs g\le1/r$, so $\abs g\le1/r$ on $\ball0r$ by the
-maximum
-principle; letting $r\to1$, $\abs g\le1$ on $\D$, which is both
-inequalities. In the equality cases $\abs g$ attains its maximum $1$
-inside $\D$, so $g$ is a constant of modulus $1$.
+Let $f\colon\D\to\D$ be holomorphic with $f(0)=0$. Then $g(z)=f(z)/z$ has a
+removable singularity at $0$, with $g(0)=f'(0)$. On $C(0;r)$, $0<r<1$, $\abs
+g\le1/r$, so $\abs g\le1/r$ on $\ball0r$ by the maximum principle; letting
+$r\to1$, $\abs g\le1$ on $\D$, which is both inequalities. In the equality
+cases $\abs g$ attains its maximum $1$ inside $\D$, so $g$ is a constant of
+modulus $1$.
 \end{essproof}
 
 \begin{essdef}[3]{The maps $\varphi_a$}{}
@@ -126,20 +123,18 @@ For $a\in\D$, $\varphi_a(z)=\frac{z-a}{1-\bar az}$.
 
 \begin{essthm}[3]{Properties of $\varphi_a$}{}
 For $a\in\D$, $\varphi_a(z)=\frac{z-a}{1-\bar az}$ is a Möbius map with
-$\varphi_a(a)=0$ and
-$1-\abs{\varphi_a(z)}^2=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar
-az}^2}$; so it maps $\D$ onto $\D$ and the unit circle onto itself. It is
-an automorphism of $\D$ with inverse $\varphi_{-a}$, and $\varphi_a'(0)=
-1-\abs a^2$, $\varphi_a'(a)=\frac1{1-\abs a^2}$.
+$\varphi_a(a)=0$ and $1-\abs{\varphi_a(z)}^2=\frac{(1-\abs a^2)(1-\abs
+z^2)}{\abs{1-\bar az}^2}$; so it maps $\D$ onto $\D$ and the unit circle onto
+itself. It is an automorphism of $\D$ with inverse $\varphi_{-a}$, and
+$\varphi_a'(0)= 1-\abs a^2$, $\varphi_a'(a)=\frac1{1-\abs a^2}$.
 \end{essthm}
 
 \begin{essthm}[2]{Automorphisms of the disc}{conformal:thm:aut-disc}
-The automorphisms of $\D$, the holomorphic bijections of $\D$ onto
-itself, are given by
-$\operatorname{Aut}(\D)=\{z\mapsto e^{i\theta}\varphi_a(z):\theta\in\R,\
-a\in\D\}$, where $\varphi_a(z)=\frac{z-a}{1-\bar az}$. In particular
-every automorphism of $\D$ is a Möbius map, and those fixing $0$ are the
-rotations.
+The automorphisms of $\D$, the holomorphic bijections of $\D$ onto itself, are
+given by $\operatorname{Aut}(\D)=\{z\mapsto
+e^{i\theta}\varphi_a(z):\theta\in\R,\ a\in\D\}$, where
+$\varphi_a(z)=\frac{z-a}{1-\bar az}$. In particular every automorphism of $\D$
+is a Möbius map, and those fixing $0$ are the rotations.
 \end{essthm}
 
 \begin{essproof}[2]{Schwarz both ways}{conformal:thm:aut-disc}

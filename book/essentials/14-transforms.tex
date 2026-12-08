@@ -1,15 +1,14 @@
 % Essentials of Chapter 14: Fourier, Laplace and z-Transforms
 \esschapter{ch:transforms}{Fourier, Laplace and
-\texorpdfstring{$z$}{z}-Transforms}{For functions holomorphic and
-decaying like $\frac1{1+x^2}$ on a horizontal strip, the Fourier transform
-decays exponentially, the inversion formula holds by Cauchy's formula on
-rectangles, and so does Poisson summation. Fourier transforms of
-compactly supported data are entire of exponential type. The Laplace
-transform of a function of exponential order is holomorphic on a
-half-plane and turns derivatives into multiplication by $s$ and
-convolutions into products; rational transforms are inverted by residues
-(the Bromwich integral). The $z$-transform plays the same role for
-sequences and recurrences.}
+\texorpdfstring{$z$}{z}-Transforms}{For functions holomorphic and decaying
+like $\frac1{1+x^2}$ on a horizontal strip, the Fourier transform decays
+exponentially, the inversion formula holds by Cauchy's formula on rectangles,
+and so does Poisson summation. Fourier transforms of compactly supported data
+are entire of exponential type. The Laplace transform of a function of
+exponential order is holomorphic on a half-plane and turns derivatives into
+multiplication by $s$ and convolutions into products; rational transforms are
+inverted by residues (the Bromwich integral). The $z$-transform plays the same
+role for sequences and recurrences.}
 
 \esssection{The Fourier transform on a strip}
 
@@ -47,30 +46,27 @@ c=1$ for $c$ in the interior of $Q$, and $0$ for $c\notin Q$.
 \end{essthm}
 
 \begin{essthm}[3]{Fourier inversion}{transforms:thm:inversion}
-Let $a>0$ and $f$ be holomorphic on the strip $S_a=\{\abs{\Im z}<a\}$
-with $\abs{f(x+iy)}\le\frac A{1+x^2}$ there for some $A>0$, that is,
-$f\in\mathcal F_a$; let $\hat f(\xi)=\int_{-\infty}^\infty f(x)
-e^{-ix\xi}\dd x$ for $\xi\in\R$. Then
-$f(x)=\frac1{2\pi}\int_{-\infty}^\infty\hat
+Let $a>0$ and $f$ be holomorphic on the strip $S_a=\{\abs{\Im z}<a\}$ with
+$\abs{f(x+iy)}\le\frac A{1+x^2}$ there for some $A>0$, that is, $f\in\mathcal
+F_a$; let $\hat f(\xi)=\int_{-\infty}^\infty f(x) e^{-ix\xi}\dd x$ for
+$\xi\in\R$. Then $f(x)=\frac1{2\pi}\int_{-\infty}^\infty\hat
 f(\xi)e^{ix\xi}\dd\xi$ for every $x\in\R$.
 \end{essthm}
 
 \begin{essproof}[2]{Fubini on shifted lines, then Cauchy on a rectangle}{transforms:thm:inversion}
-Let $f$ be holomorphic on $S_a=\{\abs{\Im z}<a\}$ with
-$\abs{f(x+iy)}\le\frac A{1+x^2}$ there, $\hat f(\xi)=\int_{-\infty}
-^\infty f(x)e^{-ix\xi}\dd x$, and $L_y$ the line $\Im z=y$ traversed
-from left to right.
-Fix $x\in\R$ and $0<b<a$. For $\xi>0$ write $\hat f(\xi)$ as the
-integral $\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$
-(\bk{transforms:lem:shift}); Fubini and
-$\int_0^\infty e^{-iw\xi}\dd\xi=\frac1{iw}$ for
-$\Im w<0$ give $\int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i
+Let $f$ be holomorphic on $S_a=\{\abs{\Im z}<a\}$ with $\abs{f(x+iy)}\le\frac
+A{1+x^2}$ there, $\hat f(\xi)=\int_{-\infty} ^\infty f(x)e^{-ix\xi}\dd x$, and
+$L_y$ the line $\Im z=y$ traversed from left to right. Fix $x\in\R$ and
+$0<b<a$. For $\xi>0$ write $\hat f(\xi)$ as the integral
+$\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ (\bk{transforms:lem:shift}); Fubini and
+$\int_0^\infty e^{-iw\xi}\dd\xi=\frac1{iw}$ for $\Im w<0$ give
+$\int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i
 \int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. Likewise the integral over
 $\xi<0$ is $-\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. The
-difference of the two line integrals is the limit of the integral over
-the boundary of the rectangle with vertices $\pm N\pm ib$, the vertical
-sides contributing $O(N^{-3})$, and by Cauchy's formula that integral is
-$2\pi if(x)$.
+difference of the two line integrals is the limit of the integral over the
+boundary of the rectangle with vertices $\pm N\pm ib$, the vertical sides
+contributing $O(N^{-3})$, and by Cauchy's formula that integral is $2\pi
+if(x)$.
 \end{essproof}
 
 \begin{essthm}[2]{Poisson summation formula}{transforms:thm:poisson}
@@ -90,9 +86,8 @@ particular $f$ has exponential type $M$: $\abs{f(z)}\le Ce^{M\abs z}$.
 \esssection{The Laplace transform}
 
 \begin{essdef}[3]{Laplace transform}{transforms:def:laplace}
-Let $f\colon[0,\infty)\to\C$ be continuous and of exponential order
-$c\in\R$: $\abs{f(t)}\le Me^{ct}$ for some $M$. Its Laplace transform is
-$\Lap
+Let $f\colon[0,\infty)\to\C$ be continuous and of exponential order $c\in\R$:
+$\abs{f(t)}\le Me^{ct}$ for some $M$. Its Laplace transform is $\Lap
 f(s)=F(s)=\int_0^\infty f(t)e^{-st}\dd t$ for $\Re s>c$.
 \end{essdef}
 
@@ -112,24 +107,21 @@ Let $f,g\colon[0,\infty)\to\C$ be continuous, with $\abs{f(t)},\abs{g(t)}
 \end{essthm}
 
 \begin{essex}[3]{Basic transforms}{transforms:ex:basic}
-Let $\Lap f(s)=\int_0^\infty f(t)e^{-st}\dd t$ be the Laplace transform.
-For $a\in\C$, an integer $m\ge1$ and $\Re s>\Re a$,
-$\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$. In
-particular, for $\Re s>0$, $\Lap(1)=\frac1s$ and
-$\Lap(t^n)=\frac{n!}{s^{n+1}}$ for an integer $n\ge0$, and for real
-$\omega$ and $\Re s>0$,
-$\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$ and $\Lap(\sin\omega t)=
-\frac\omega{s^2+\omega^2}$.
+Let $\Lap f(s)=\int_0^\infty f(t)e^{-st}\dd t$ be the Laplace transform. For
+$a\in\C$, an integer $m\ge1$ and $\Re s>\Re a$,
+$\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$. In particular,
+for $\Re s>0$, $\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$ for an
+integer $n\ge0$, and for real $\omega$ and $\Re s>0$, $\Lap(\cos\omega
+t)=\frac s{s^2+\omega^2}$ and $\Lap(\sin\omega t)= \frac\omega{s^2+\omega^2}$.
 \end{essex}
 
 \begin{essthm}[3]{Inversion of rational transforms}{transforms:thm:bromwich}
 Let $F=P/Q$ be a rational function with $\deg P<\deg Q$, with poles
 $s_1,\dots,s_m$, and let $f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)$ for
-$t\ge0$. Then $f$ is continuous, of exponential order $c$ for every
-$c>\max\Re s_k$ ($\abs{f(t)}\le Me^{ct}$ for some $M$), and its Laplace
-transform $\Lap f(s)=\int_0^\infty f(t)e^{-st}\dd t$ equals $F$ on
-$\{\Re s>c\}$. For every $\sigma>\max
-\Re s_k$ and $t>0$,
+$t\ge0$. Then $f$ is continuous, of exponential order $c$ for every $c>\max\Re
+s_k$ ($\abs{f(t)}\le Me^{ct}$ for some $M$), and its Laplace transform $\Lap
+f(s)=\int_0^\infty f(t)e^{-st}\dd t$ equals $F$ on $\{\Re s>c\}$. For every
+$\sigma>\max \Re s_k$ and $t>0$,
 \[
 f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{\sigma-iR}^{\sigma+iR}F(s)
 e^{st}\dd s\qquad\text{(Bromwich integral)}.
@@ -139,9 +131,9 @@ e^{st}\dd s\qquad\text{(Bromwich integral)}.
 \begin{essex}[2]{A differential equation}{transforms:ex:ode}
 For $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$, the derivative rule
 $\Lap(f')(s)=s\Lap f(s)-f(0)$ applied twice gives the Laplace transform
-$Y=\Lap y$: $Y(s)=\frac{s+3}{(s+1)(s+2)}$. By
-\bk{transforms:thm:bromwich}, the residues of $Y(s)e^{st}$ are $2e^{-t}$
-at $-1$ and $-e^{-2t}$ at $-2$, so $y(t)=2e^{-t}-e^{-2t}$.
+$Y=\Lap y$: $Y(s)=\frac{s+3}{(s+1)(s+2)}$. By \bk{transforms:thm:bromwich},
+the residues of $Y(s)e^{st}$ are $2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so
+$y(t)=2e^{-t}-e^{-2t}$.
 \end{essex}
 
 \begin{essthm}[2]{Stability}{}
@@ -185,11 +177,11 @@ $(a^n)$, $a\in\C$, is $\frac z{z-a}$ on $\abs z>\abs a$.
 \end{essthm}
 
 \begin{essex}[2]{Fibonacci numbers}{transforms:ex:fibonacci}
-For $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$, one has $0\le x_n\le2^n$,
-and the $z$-transform $X(z)=\sum_{n\ge0}x_nz^{-n}$, $\abs z>2$,
-satisfies $z^2X-z=zX+X$ by the shift rule, so
-$X(z)=\frac z{z^2-z-1}$. With $\phi,\psi=\frac{1\pm\sqrt5}2$, the residues
-of $X(z)z^{n-1}$ give Binet's formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
+For $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$, one has $0\le x_n\le2^n$, and the
+$z$-transform $X(z)=\sum_{n\ge0}x_nz^{-n}$, $\abs z>2$, satisfies
+$z^2X-z=zX+X$ by the shift rule, so $X(z)=\frac z{z^2-z-1}$. With
+$\phi,\psi=\frac{1\pm\sqrt5}2$, the residues of $X(z)z^{n-1}$ give Binet's
+formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
 \end{essex}
 
 \begin{esspitfall}
@@ -224,11 +216,11 @@ of $X(z)z^{n-1}$ give Binet's formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
   \item \exr{transforms:exr:recurrence}: $x_{n+2}-3x_{n+1}+2x_n=1$,
         $x_0=x_1=0$, solved with the $z$-transform; the transform of
         $(na^n)$ (\stars{2}).
-  \item \exr{transforms:exr:ssm}: for an $N\times N$ matrix $A$, a
-        column $B$, a row $C$ and $K_n=CA^nB$,
-        $\sum_{n\ge0}K_nz^{-n}=zC(zI-A)^{-1}B$ for $\abs z$ larger than
-        the spectral radius of $A$, and $K_0,\dots,K_{L-1}$ are recovered
-        from values at the $L$-th roots of unity.
+  \item \exr{transforms:exr:ssm}: for an $N\times N$ matrix $A$, a column $B$,
+        a row $C$ and $K_n=CA^nB$, $\sum_{n\ge0}K_nz^{-n}=zC(zI-A)^{-1}B$ for
+        $\abs z$ larger than the spectral radius of $A$, and
+        $K_0,\dots,K_{L-1}$ are recovered from values at the $L$-th roots of
+        unity.
   \item \exr{transforms:exr:double}: finding $f$ with
         $\Lap f(s)=\frac s{(s^2+1)^2}$, by residues (\stars{2}).
 \end{tight}

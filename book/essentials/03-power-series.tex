@@ -25,8 +25,8 @@ $\sum_nf_n$ converges absolutely and uniformly on $S$.
 \end{essthm}
 
 \begin{essdef}[2]{Power series, radius of convergence}{power-series:def:power-series}
-A power series centred at $a\in\C$ is a series $\sum_{n\ge0}c_n(z-a)^n$
-with $c_n\in\C$. Its radius of convergence is
+A power series centred at $a\in\C$ is a series $\sum_{n\ge0}c_n(z-a)^n$ with
+$c_n\in\C$. Its radius of convergence is
 $R=1/\limsup_n\abs{c_n}^{1/n}\in[0,\infty]$, with $1/0=\infty$ and
 $1/\infty=0$.
 \end{essdef}
@@ -43,10 +43,9 @@ $c_n(z-a)^n$ are unbounded and the series diverges.
 \begin{tight}
   \item $\sum z^n$ has $R=1$ and sum $\frac1{1-z}$; $\sum\frac{z^n}{n!}$
         has $R=\infty$; $\sum n!\,z^n$ has $R=0$ and converges only at $0$.
-  \item On $\abs z=1$ anything can happen
-        (\bk{power-series:ex:boundary}): $\sum z^n$ diverges everywhere,
-        $\sum\frac{z^n}{n^2}$ converges everywhere, and $\sum\frac{z^n}n$
-        diverges at $1$ only.
+  \item On $\abs z=1$ anything can happen (\bk{power-series:ex:boundary}):
+        $\sum z^n$ diverges everywhere, $\sum\frac{z^n}{n^2}$ converges
+        everywhere, and $\sum\frac{z^n}n$ diverges at $1$ only.
 \end{tight}
 \end{essex}
 
@@ -97,10 +96,9 @@ with $r>0$, then $c_n=d_n$ for all $n$.
 \esssection{The exponential and the trigonometric functions}
 
 \begin{essdef}[2]{Exponential, cosine and sine}{power-series:def:exp}
-For $z\in\C$, $e^z=\exp z=\sum_{n\ge0}\frac{z^n}{n!}$ (the series has
-radius $\infty$, \bk{power-series:ex:radii}), and
-$\cos z=\frac{e^{iz}+e^{-iz}}2$, $\sin z=\frac{e^{iz}-e^{-iz}}{2i}$
-(\bk{power-series:def:trig}).
+For $z\in\C$, $e^z=\exp z=\sum_{n\ge0}\frac{z^n}{n!}$ (the series has radius
+$\infty$, \bk{power-series:ex:radii}), and $\cos z=\frac{e^{iz}+e^{-iz}}2$,
+$\sin z=\frac{e^{iz}-e^{-iz}}{2i}$ (\bk{power-series:def:trig}).
 \end{essdef}
 
 \begin{essthm}[2]{Properties of the exponential}{power-series:thm:exp}
@@ -168,11 +166,10 @@ in $2\pi i\Z$.
 
 \begin{essproof}[3]{Two branches differ by a constant}{power-series:thm:log}
 Let $L_1$, $L_2$ be branches of the logarithm on a domain
-$U\subseteq\C\setminus\{0\}$: continuous, with $e^{L_j(z)}=z$ on $U$.
-Then
+$U\subseteq\C\setminus\{0\}$: continuous, with $e^{L_j(z)}=z$ on $U$. Then
 $e^{L_1-L_2}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by periodicity. The
-function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence
-locally constant, hence constant on the domain $U$
+function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence locally
+constant, hence constant on the domain $U$
 (\bk{complex-plane:prop:locally-constant}).
 \end{essproof}
 

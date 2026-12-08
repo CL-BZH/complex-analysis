@@ -18,8 +18,8 @@ $a+ib$ for $(a,b)$, so that $i^2=-1$.
 \begin{essthm}[0]{$\C$ is a field}{complex-plane:thm:field}
 With the operations $(a,b)+(c,d)=(a+c,b+d)$ and $(a,b)\cdot(c,d)=
 (ac-bd,ad+bc)$, $\C=\R^2$ is a field, with neutral elements $0=(0,0)$ and
-$1=(1,0)$; every $(a,b)\ne(0,0)$ has the inverse
-$\bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)$.
+$1=(1,0)$; every $(a,b)\ne(0,0)$ has the inverse $\bigl(\frac
+a{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)$.
 \end{essthm}
 
 \begin{essdef}[0]{Real and imaginary parts, conjugate, modulus}{complex-plane:def:parts}
@@ -112,16 +112,15 @@ open subsets of $\C$, connected and path-connected mean the same.
 \end{essthm}
 
 \begin{essproof}[2]{The set of points reachable from $a$ is open and closed}{complex-plane:thm:polygonal}
-Let $U\subseteq\C$ be a non-empty open set.
-A staircase path is polygonal, and a polygonal path is a path, so it
-remains to show that a connected $U$ is joined by staircase paths. Fix
-$a\in U$ and let $A$ be the set of points of $U$ joined to $a$ by a
-staircase path in $U$; $a\in A$. Let $z\in U$ and $\ball zr\subseteq U$.
-Each $w\in\ball zr$ is joined to $z$ by the two segments $[z,c]$ and
-$[c,w]$ with corner $c=\Re w+i\Im z$; since $\abs{c-z}\le\abs{w-z}<r$, both
-lie in the convex disc. So if $z\in A$ the whole disc lies in $A$, and if
-$z\notin A$ the disc misses $A$. Thus $A$ and $U\setminus A$ are open, and
-$A=U$ because $U$ is connected.
+Let $U\subseteq\C$ be a non-empty open set. A staircase path is polygonal, and
+a polygonal path is a path, so it remains to show that a connected $U$ is
+joined by staircase paths. Fix $a\in U$ and let $A$ be the set of points of
+$U$ joined to $a$ by a staircase path in $U$; $a\in A$. Let $z\in U$ and
+$\ball zr\subseteq U$. Each $w\in\ball zr$ is joined to $z$ by the two
+segments $[z,c]$ and $[c,w]$ with corner $c=\Re w+i\Im z$; since
+$\abs{c-z}\le\abs{w-z}<r$, both lie in the convex disc. So if $z\in A$ the
+whole disc lies in $A$, and if $z\notin A$ the disc misses $A$. Thus $A$ and
+$U\setminus A$ are open, and $A=U$ because $U$ is connected.
 \end{essproof}
 
 \begin{essthm}[3]{Locally constant functions}{complex-plane:prop:locally-constant}
@@ -131,13 +130,12 @@ constant on $U$.
 \end{essthm}
 
 \begin{essproof}[3]{The level set of $f(a)$ is open and closed}{complex-plane:prop:locally-constant}
-Let $U$ be a domain and $f\colon U\to X$ a map that is constant on a
-disc around each point of $U$.
-Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. If $z\in A$, $f$ equals
-$f(a)$ on a disc around $z$, which therefore lies in $A$; if $z\notin A$,
-$f$ equals $f(z)\ne f(a)$ on such a disc, which lies in $U\setminus A$. So
-$A$ and $U\setminus A$ are open, $a\in A$, and $A=U$ since $U$ is
-connected.
+Let $U$ be a domain and $f\colon U\to X$ a map that is constant on a disc
+around each point of $U$. Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. If
+$z\in A$, $f$ equals $f(a)$ on a disc around $z$, which therefore lies in $A$;
+if $z\notin A$, $f$ equals $f(z)\ne f(a)$ on such a disc, which lies in
+$U\setminus A$. So $A$ and $U\setminus A$ are open, $a\in A$, and $A=U$ since
+$U$ is connected.
 \end{essproof}
 
 \esssection{The Riemann sphere}
@@ -205,9 +203,9 @@ particular it is a homeomorphism of $\Chat$.
   \item \exr{complex-plane:exr:order}: in an ordered field non-zero
         squares are positive, so $\C$ cannot be ordered (\stars{1}).
   \item \exr{complex-plane:exr:parallelogram}: for $z,w\in\C$, the
-        parallelogram identity $\abs{z+w}^2+\abs{z-w}^2=2\abs z^2+2\abs
-        w^2$ and the polarisation formula
-        $\Re(z\conj w)=\frac14\bigl(\abs{z+w}^2-\abs{z-w}^2\bigr)$.
+        parallelogram identity $\abs{z+w}^2+\abs{z-w}^2=2\abs z^2+2\abs w^2$
+        and the polarisation formula $\Re(z\conj
+        w)=\frac14\bigl(\abs{z+w}^2-\abs{z-w}^2\bigr)$.
   \item \exr{complex-plane:exr:roots}: the roots of $z^4=-16$ and
         $z^3=8i$; the $n$-th roots of unity sum to $0$ for $n\ge2$
         (\stars{1}).
@@ -219,9 +217,9 @@ particular it is a homeomorphism of $\Chat$.
         z+\gamma=0$ with $\alpha,\gamma\in\R$, $\beta\in\C$ and
         $\abs\beta^2>\alpha\gamma$, so $z\mapsto1/z$ maps the family of
         circles and lines of $\C\setminus\{0\}$ onto itself.
-  \item \exr{complex-plane:exr:inversion}: on the sphere $S$, the
-        inversion $J(z)=1/z$ of $\Chat$
-        (\bk{complex-plane:prop:inversion}) is a rotation.
+  \item \exr{complex-plane:exr:inversion}: on the sphere $S$, the inversion
+        $J(z)=1/z$ of $\Chat$ (\bk{complex-plane:prop:inversion}) is a
+        rotation.
   \item \exr{complex-plane:exr:components}: an open set $U\subseteq\C$ is
         a disjoint union of at most countably many domains.
   \item \exr{complex-plane:exr:arg}: for $z=x+iy\in\C\setminus
