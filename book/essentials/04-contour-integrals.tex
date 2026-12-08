@@ -57,8 +57,9 @@ their traces and $\lambda\in\C$. The integral is linear in $f$;
 $\int_{\gamma^-}f=-\int_\gamma f$ and $\int_{\gamma_1+\gamma_2}f=
 \int_{\gamma_1}f+\int_{\gamma_2}f$; it is unchanged by reparametrisation;
 and (estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le\max_{\gamma^*}
-\abs f\cdot L(\gamma)$, which rests on $\bigl\lvert\int_a^bg\bigr\rvert\le
-\int_a^b\abs g$ for complex-valued $g$ (\bk{contour-integrals:lem:modulus}).
+\abs f\cdot L(\gamma)$, which rests on $\bigl\lvert\int_a^b\varphi\bigr
+\rvert\le\int_a^b\abs\varphi$ for a continuous
+$\varphi\colon[a,b]\to\C$ (\bk{contour-integrals:lem:modulus}).
 \end{essthm}
 
 \begin{essex}[1]{An estimate on a large circle}{contour-integrals:ex:estimate}
@@ -69,8 +70,10 @@ R}{R^2-1}\to0$ as $R\to\infty$.
 
 \begin{essmethod}[3]{bound an integral over an arc}
 \begin{steps}
-  \item Compute the length $L(\gamma)$: $2\pi r$ for a circle, $\pi R$ for
-        a half circle, $\abs{w-z}$ for a segment.
+  \item For a contour $\gamma$ and $f$ continuous on $\gamma^*$, compute
+        the length $L(\gamma)$: $2\pi r$ for a circle of radius $r$,
+        $\pi R$ for a half circle of radius $R$, $\abs{w-z}$ for the
+        segment $[z,w]$.
   \item Bound $\abs f$ on the trace from above, bounding denominators from
         below with $\abs{z+w}\ge\abs z-\abs w$.
   \item Multiply: $\abs{\int_\gamma f}\le\max_{\gamma^*}\abs f\cdot
@@ -88,18 +91,22 @@ then $\int_\gamma\sum_nf_n=\sum_n\int_\gamma f_n$.
 \esssection{Primitives}
 
 \begin{essdef}[1]{Primitive}{contour-integrals:def:primitive}
-Let $U$ be open and $f\colon U\to\C$ continuous. A primitive of $f$ on $U$
-is a holomorphic $F\colon U\to\C$ with $F'=f$.
+Let $U\subseteq\C$ be open and $f\colon U\to\C$ continuous. A primitive
+of $f$ on $U$ is a holomorphic $F\colon U\to\C$ with $F'=f$.
 \end{essdef}
 
 \begin{essthm}[3]{Fundamental theorem of contour integration}{contour-integrals:thm:ftc}
-Let $U$ be open and $f\colon U\to\C$ continuous. If $f$ has a primitive
+Let $U\subseteq\C$ be open and $f\colon U\to\C$ continuous. If $f$ has a
+primitive
 $F$ on $U$ and $\gamma\colon[a,b]\to U$ is a contour, then $\int_\gamma
 f=F(\gamma(b))-F(\gamma(a))$. In particular $\int_\gamma f=0$ for every
 closed contour $\gamma$ in $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Chain rule on each smooth piece}{contour-integrals:thm:ftc}
+Let $U\subseteq\C$ be open, $F$ a primitive of the continuous $f\colon
+U\to\C$, and $\gamma\colon[a,b]\to U$ a contour, smooth on each
+$[t_{j-1},t_j]$ of a partition $a=t_0<\dots<t_n=b$.
 On a smooth piece $[t_{j-1},t_j]$, $t\mapsto F(\gamma(t))$ has the
 continuous derivative $F'(\gamma(t))\gamma'(t)=f(\gamma(t))\gamma'(t)$
 (\bk{differentiability:lem:curve}), so its integral over the piece is
@@ -113,10 +120,11 @@ $\C\setminus\{0\}$.
 \end{essthm}
 
 \begin{essproof}[3]{$\int_{C(0;1)}\dd z/z=2\pi i\ne0$}{contour-integrals:cor:no-log}
-A primitive would make the integral over the closed contour $C(0;1)$ zero,
-but it is $2\pi i$. A branch of the logarithm would be a primitive of
-$1/z$ (\bk{power-series:thm:log}), and a continuous argument $A$ would
-give the branch $\ln\abs z+iA(z)$.
+A primitive of $1/z$ on $\C\setminus\{0\}$ would make the integral of
+$1/z$ over the closed contour $C(0;1)$ zero, but it is $2\pi i$. A branch
+of the logarithm on $\C\setminus\{0\}$ would be a primitive of $1/z$
+(\bk{power-series:thm:log}), and a continuous argument $A$ on
+$\C\setminus\{0\}$ would give the branch $\ln\abs z+iA(z)$.
 \end{essproof}
 
 \begin{essthm}[2]{Existence of a primitive}{contour-integrals:thm:primitive}
@@ -127,7 +135,9 @@ $\gamma$ in $U$.
 \end{essthm}
 
 \begin{essproof}[2]{Integrate from a base point along polygons}{contour-integrals:thm:primitive}
-Only the last condition implies the first needs proof. Fix $z_0\in U$ and
+Let $U$ be a domain and $f\colon U\to\C$ continuous with $\int_\gamma
+f=0$ for every closed polygon $\gamma$ in $U$; only that this gives a
+primitive needs proof. Fix $z_0\in U$ and
 set $F(z)=\int_{\gamma_z}f$ for a polygon $\gamma_z$ in $U$ from $z_0$ to
 $z$ (\bk{complex-plane:thm:polygonal}); two such polygons give the same
 value, since together they form a closed polygon. For $\ball zr\subseteq
@@ -161,6 +171,8 @@ $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$.
 \end{essthm}
 
 \begin{essproof}[3]{Solve $g'=0$ for $g=(\gamma-c)e^{-h}$}{contour-integrals:thm:winding-integral}
+Let $\gamma\colon[a,b]\to\C$ be a closed contour, $c\notin\gamma^*$ and
+$\theta$ a continuous argument of $\gamma-c$.
 Let $h(t)=\int_a^t\frac{\gamma'(s)}{\gamma(s)-c}\dd s$, continuous with
 $h'=\gamma'/(\gamma-c)$ off the break points. Then
 $g=(\gamma-c)e^{-h}$ has $g'=0$ off the break points and is continuous,
@@ -200,7 +212,8 @@ unbounded component.
 
 \begin{essmethod}[2]{compute a winding number}
 \begin{steps}
-  \item Find a component of $\C\setminus\gamma^*$ containing $c$ and a
+  \item For a closed path $\gamma$ and $c\notin\gamma^*$, find the
+        component of $\C\setminus\gamma^*$ containing $c$ and a
         convenient point in it; the winding number is the same there.
   \item Follow a continuous argument of $\gamma-c$ and count its total
         change in multiples of $2\pi$; or compute
@@ -235,19 +248,28 @@ unbounded component.
         from $1$ to $-1$ (\stars{1}).
   \item \exr{contour-integrals:exr:estimates}: bounds for an integral on a
         half circle and on a segment (\stars{2}).
-  \item \exr{contour-integrals:exr:primitives}: $(z-c)^n$, $n\ne-1$, and
-        polynomials have primitives, so their integrals over closed
-        contours vanish.
+  \item \exr{contour-integrals:exr:primitives}: $(z-c)^n$, $n\ne-1$, has
+        a primitive on $\C\setminus\{c\}$ and polynomials have primitives
+        on $\C$, so their integrals over closed contours (avoiding $c$
+        for the powers) vanish.
   \item \exr{contour-integrals:exr:sqrt}: there is no continuous square
         root on $\C\setminus\{0\}$ (\stars{1}).
   \item \exr{contour-integrals:exr:explicit}: the winding numbers around
-        $0$ of an ellipse and of $e^{2it}+\frac12e^{-it}$.
-  \item \exr{contour-integrals:exr:jump}: crossing a segment of a closed
-        contour changes the winding number by $1$ (\stars{1}).
-  \item \exr{contour-integrals:exr:product}: winding numbers add under
-        products of paths; the ``dog on a leash'' lemma (\stars{2}).
-  \item \exr{contour-integrals:exr:continuity}:
-        $\int_\gamma\frac{\varphi(w)}{w-z}\dd w$ is continuous off
-        $\gamma^*$ and tends to $0$ at infinity (\stars{1}).
+        $0$ of the ellipse $\cos t+2i\sin t$ and of
+        $e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
+  \item \exr{contour-integrals:exr:jump}: crossing a segment $[p,q]$ of
+        a closed contour, which the rest of the contour meets only at $p$
+        and $q$, changes the winding number by $1$ (\stars{1}).
+  \item \exr{contour-integrals:exr:product}: for closed paths
+        $\gamma_1,\gamma_2\colon[a,b]\to\C\setminus\{0\}$,
+        $\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$; if
+        $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$,
+        then $\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash''
+        lemma) (\stars{2}).
+  \item \exr{contour-integrals:exr:continuity}: for a contour $\gamma$
+        and $\varphi$ continuous on $\gamma^*$,
+        $z\mapsto\int_\gamma\frac{\varphi(w)}{w-z}\dd w$ is continuous on
+        $\C\setminus\gamma^*$ and tends to $0$ as $\abs z\to\infty$
+        (\stars{1}).
 \end{tight}
 \end{essexercises}

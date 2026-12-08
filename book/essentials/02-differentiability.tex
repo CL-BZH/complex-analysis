@@ -43,8 +43,9 @@ differentiable at $f(a)$, then $(g\circ f)'(a)=g'(f(a))f'(a)$.
 \end{essthm}
 
 \begin{essthm}[3]{Derivative of an inverse function}{differentiability:prop:inverse}
-Let $U$, $V$ be open, $f\colon U\to V$ a bijection with continuous
-inverse $g$, and $b\in V$. If $f$ is complex differentiable at $a=g(b)$
+Let $U$, $V$ be open subsets of $\C$, $f\colon U\to V$ a bijection with
+continuous inverse $g$, and $b\in V$. If $f$ is complex differentiable at
+$a=g(b)$
 with $f'(a)\ne0$, then $g$ is complex differentiable at $b$ and
 $g'(b)=1/f'(g(b))$.
 \end{essthm}
@@ -59,8 +60,10 @@ $u_x=v_y$ and $u_y=-v_x$ there; moreover $f'(a)=u_x+iv_x=v_y-iu_y$.
 \end{essthm}
 
 \begin{essproof}[2]{Let $h$ tend to $0$ along two directions}{differentiability:thm:cr-necessary}
-Let $c=f'(a)$. Along real $h=t$, the real and imaginary parts of the
-quotient tend to $u_x$ and $v_x$, so these exist and $c=u_x+iv_x$. Along
+Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$ complex
+differentiable at $a\in U$, with $c=f'(a)$ the limit of the quotient
+$\frac{f(a+h)-f(a)}h$. Along real $h=t$, the real and imaginary parts of
+the quotient tend to $u_x$ and $v_x$, so these exist and $c=u_x+iv_x$. Along
 imaginary $h=it$, the quotient tends to $\frac1i(u_y+iv_y)=v_y-iu_y$.
 Comparing real and imaginary parts of the two expressions of $c$ gives
 $u_x=v_y$ and $v_x=-u_y$.
@@ -127,6 +130,7 @@ constant.
 \end{essthm}
 
 \begin{essproof}[3]{Constant on discs, hence on $U$}{differentiability:prop:zero-derivative}
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$ with $f'=0$ on $U$.
 By the Cauchy--Riemann equations all four partial derivatives of $u$ and
 $v$ vanish on $U$. In a disc $\ball ar\subseteq U$, join $a$ to $z$ by a
 horizontal and then a vertical segment; on each, $u$ and $v$ are constant
@@ -140,6 +144,7 @@ constant on $U$, or if $f$ takes only real values, then $f$ is constant.
 \end{essthm}
 
 \begin{essproof}[3]{Show $f'=0$}{differentiability:prop:rigidity}
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$.
 If $u$ is constant, $f'=v_y-iu_y=u_x-iu_y=0$. If $v$ is constant, apply
 this to $-if=v-iu$; if $f$ is real, $v=0$. If $\abs f=c$ is constant: if $c=0$,
 $f=0$; otherwise differentiate
@@ -155,8 +160,9 @@ constant by \bk{differentiability:prop:zero-derivative}.
 Let $U\subseteq\C$ be open. A smooth curve through $a\in U$ is a map
 $\gamma\colon(-\delta,\delta)\to
 U$ with $\gamma(0)=a$, differentiable at $0$ with $\gamma'(0)\ne0$; its
-tangent vector at $a$ is $\gamma'(0)$. The angle from $\gamma_1$ to
-$\gamma_2$ at $a$ is an argument of $\gamma_2'(0)/\gamma_1'(0)$.
+tangent vector at $a$ is $\gamma'(0)$. The angle at $a$ from a smooth
+curve $\gamma_1$ through $a$ to another one, $\gamma_2$, is an argument
+of $\gamma_2'(0)/\gamma_1'(0)$.
 \end{essdef}
 
 \begin{essthm}[1]{Chain rule along a curve}{differentiability:lem:curve}
@@ -187,14 +193,15 @@ preserves orientation wherever $f'\ne0$.
 \begin{esspitfall}
 \begin{tight}
   \item The Cauchy--Riemann equations at a point do not give complex
-        differentiability: $\sqrt{\abs{xy}}$ satisfies them at $0$ but is
-        not complex differentiable there
+        differentiability: $f(x+iy)=\sqrt{\abs{xy}}$ satisfies them at
+        $0$ but is not complex differentiable there
         (\exr{differentiability:exr:cr-not-enough}). Real
         differentiability is needed.
   \item Complex differentiable at a point is not holomorphic near it:
         $\abs z^2$ is complex differentiable at $0$ only.
   \item Conformality needs $f'(a)\ne0$: $z^2$ maps rays from $0$ at angle
-        $\theta$ to rays at angle $2\theta$.
+        $\theta$ to rays at angle $2\theta$
+        (\bk{differentiability:ex:square}).
   \item Smooth in $x$ and $y$ is not holomorphic: $\conj z$ is real-linear
         but nowhere complex differentiable.
 \end{tight}
@@ -202,27 +209,36 @@ preserves orientation wherever $f'\ne0$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{differentiability:exr:where}: where $x^2+iy^2$, $z\Re z$ and
-        $x^3-3xy^2+i(3x^2y-y^3)$ are complex differentiable, and their
+  \item \exr{differentiability:exr:where}: where the functions
+        $x+iy\mapsto x^2+iy^2$, $z\mapsto z\Re z$ and $x+iy\mapsto
+        x^3-3xy^2+i(3x^2y-y^3)$ are complex differentiable, and their
         derivatives there (\stars{2}).
-  \item \exr{differentiability:exr:cr-not-enough}: $\sqrt{\abs{xy}}$
-        satisfies the Cauchy--Riemann equations at $0$ without being
-        complex differentiable there (\stars{2}).
-  \item \exr{differentiability:exr:polar}: the Cauchy--Riemann equations in
-        polar coordinates, $U_r=\frac1rV_\theta$, $V_r=-\frac1rU_\theta$
-        (\stars{1}).
-  \item \exr{differentiability:exr:constraints}: $f$ holomorphic on a
-        domain is constant if $v=u^2$, if its values lie on a line, or if
-        $\conj f$ is holomorphic too (\stars{2}).
+  \item \exr{differentiability:exr:cr-not-enough}: the function
+        $f(x+iy)=\sqrt{\abs{xy}}$ satisfies the Cauchy--Riemann equations
+        at $0$ without being complex differentiable there (\stars{2}).
+  \item \exr{differentiability:exr:polar}: for $f=u+iv$ with continuous
+        partial derivatives on an open set not containing $0$, and
+        $U(r,\theta)=u(r\cos\theta,r\sin\theta)$,
+        $V(r,\theta)=v(r\cos\theta,r\sin\theta)$, the Cauchy--Riemann
+        equations are equivalent to $U_r=\frac1rV_\theta$,
+        $V_r=-\frac1rU_\theta$ (\stars{1}).
+  \item \exr{differentiability:exr:constraints}: $f=u+iv$ holomorphic on
+        a domain $U$ is constant if $v=u^2$ on $U$, if its values lie on
+        a line, or if $\conj f$ is holomorphic on $U$ too (\stars{2}).
   \item \exr{differentiability:exr:wirtinger}: Wirtinger derivatives of
-        simple functions, and $\Delta f=4\,\partial_z\partial_{\conj z}f$.
-  \item \exr{differentiability:exr:parabolas}: $z^2$ maps the coordinate
-        lines to parabolas that meet at right angles.
+        simple functions, and $\Delta f=4\,\partial_z\partial_{\conj z}f$
+        for $f$ of class $C^2$.
+  \item \exr{differentiability:exr:parabolas}: $z\mapsto z^2$ maps the
+        lines $x=a>0$ and $y=b>0$ onto two parabolas that meet at right
+        angles.
   \item \exr{differentiability:exr:converse}: a map that is real
-        differentiable with invertible differential and preserves oriented
-        angles is complex differentiable.
-  \item \exr{differentiability:exr:inverse}: the square root
-        $\sqrt{\abs w}e^{i\Arg(w)/2}$ is holomorphic off $(-\infty,0]$,
-        with derivative computed by the inverse function rule.
+        differentiable with invertible differential at a point $a$ and
+        preserves oriented angles between smooth curves through $a$ is
+        complex differentiable at $a$.
+  \item \exr{differentiability:exr:inverse}: $z\mapsto z^2$ is a
+        bijection of $\{z:\Re z>0\}$ onto $\C\setminus(-\infty,0]$; its
+        inverse, the square root $g(w)=\sqrt{\abs w}e^{i\Arg(w)/2}$, is
+        holomorphic on $\C\setminus(-\infty,0]$, with derivative computed
+        by the inverse function rule (\bk{differentiability:prop:inverse}).
 \end{tight}
 \end{essexercises}

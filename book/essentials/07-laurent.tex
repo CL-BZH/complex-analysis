@@ -14,8 +14,9 @@ $r=0$ it is a punctured disc.
 \esssection{Laurent series}
 
 \begin{essdef}[1]{Laurent series}{laurent:def:laurent}
-A Laurent series centred at $c$ is a series $\sum_{n=-\infty}^\infty
-a_n(z-c)^n$. It converges at $z$ if both $\sum_{n\ge0}a_n(z-c)^n$ and
+A Laurent series centred at $c\in\C$ is a series $\sum_{n=-\infty}^\infty
+a_n(z-c)^n$ with $a_n\in\C$. It converges at $z\ne c$ if both
+$\sum_{n\ge0}a_n(z-c)^n$ and
 $\sum_{n\ge1}a_{-n}(z-c)^{-n}$ converge, and its sum is then the sum of the
 two.
 \end{essdef}
@@ -41,7 +42,9 @@ $f(z)=\frac1{z-1}-1+(z-1)-(z-1)^2+\cdots$.
 
 \begin{essmethod}[3]{find a Laurent expansion on a given annulus}
 \begin{steps}
-  \item Split $f$ into partial fractions $\frac1{z-b}$ (and powers).
+  \item For a rational $f$ and an annulus $\{z:r<\abs{z-c}<R\}$ on which
+        it is holomorphic, split $f$ into partial fractions
+        $\frac1{z-b}$ (and powers).
   \item On the annulus, for each pole $b$: if $\abs{z-c}<\abs{b-c}$, write
         $\frac1{z-b}=\frac{-1}{b-c}\cdot\frac1{1-\frac{z-c}{b-c}}$ and
         expand in powers of $z-c$; if $\abs{z-c}>\abs{b-c}$, write
@@ -74,6 +77,10 @@ $(z-c)f(z)\to0$ as $z\to c$.
 \end{essthm}
 
 \begin{essproof}[3]{Estimate the negative coefficients on small circles}{laurent:thm:riemann}
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$, with Laurent
+expansion $\sum a_n(z-c)^n$ there; the four conditions are: $c$ is
+removable, $f$ extends holomorphically to $\ball cR$, $f$ is bounded near
+$c$, and $(z-c)f(z)\to0$ as $z\to c$.
 The first three conditions each imply the next (the Taylor part converges
 on $\ball cR$; a continuous extension is bounded near $c$; boundedness
 gives $\abs{(z-c)f}\le M\abs{z-c}$). For the last implies the first, let
@@ -99,7 +106,10 @@ every $\rho\in(0,R]$ the image $f(A(c;0,\rho))$ is dense in $\C$.
 \end{essthm}
 
 \begin{essproof}[2]{Otherwise $1/(f-w_0)$ is bounded}{laurent:thm:casorati}
-If $\abs{f-w_0}\ge\delta>0$ on $A(c;0,\rho)$, then $g=1/(f-w_0)$ is
+Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and suppose
+that $f(A(c;0,\rho))$ is not dense in $\C$ for some $\rho\in(0,R]$: there
+are $w_0\in\C$ and $\delta>0$ with
+$\abs{f-w_0}\ge\delta$ on $A(c;0,\rho)$. Then $g=1/(f-w_0)$ is
 bounded there, so it has a removable singularity at $c$. If its extension
 has $g(c)\ne0$, $f=w_0+1/g$ is holomorphic at $c$; if $g(c)=0$, then
 $f-w_0=1/g$ has a pole at $c$, and so does $f$. Either way $c$ is not
@@ -117,7 +127,9 @@ in every punctured disc around $0$.
 
 \begin{essmethod}[3]{classify an isolated singularity}
 \begin{steps}
-  \item If $f=g/h$ with $g$, $h$ holomorphic at $c$, not identically zero
+  \item Let $c$ be an isolated singularity of $f$: $f$ is holomorphic on
+        a punctured disc $\ball cR\setminus\{c\}$.
+        If $f=g/h$ with $g$, $h$ holomorphic at $c$, not identically zero
         near $c$, with zeros of orders $k\ge0$ and $\ell\ge1$ at $c$ (order
         $0$ meaning $g(c)\ne0$): a pole of order $\ell-k$ if $\ell>k$,
         removable otherwise (\exr{laurent:exr:quotient}).
@@ -131,13 +143,15 @@ in every punctured disc around $0$.
 \esssection{The point at infinity and meromorphic functions}
 
 \begin{essdef}[1]{Behaviour at infinity}{laurent:def:infinity}
-Let $f$ be holomorphic on $\{\abs z>R\}$ and $g(w)=f(1/w)$ on
-$A(0;0,1/R)$. Then $f$ has a removable singularity, a pole of order $m$,
+Let $f$ be holomorphic on $\{\abs z>R\}$ for some $R>0$, and
+$g(w)=f(1/w)$ on $A(0;0,1/R)=\{w:0<\abs w<1/R\}$.
+Then $f$ has a removable singularity, a pole of order $m$,
 or an essential singularity at $\infty$ if $g$ has one at $0$.
 \end{essdef}
 
 \begin{essthm}[2]{Singularities at infinity from the Laurent series}{}
-Let $f=\sum a_nz^n$ be the Laurent expansion of $f$ on $\{\abs z>R\}$.
+Let $f$ be holomorphic on $\{\abs z>R\}$ for some $R>0$, with Laurent
+expansion $f=\sum_{n\in\Z}a_nz^n$ there (\bk{laurent:thm:laurent}).
 Then $\infty$ is removable if and only if $a_n=0$ for all $n>0$, a pole
 of order $m$ if and only if $a_m\ne0$ and $a_n=0$ for $n>m$, and
 essential if and only if infinitely many $a_n$ with $n>0$ are non-zero. A
@@ -179,6 +193,8 @@ principal parts at its finitely many poles.
 \end{essthm}
 
 \begin{essproof}[2]{Subtract the principal parts and use Liouville}{laurent:thm:rational}
+Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at
+$\infty$. Then
 $f$ is holomorphic on some $\{\abs z>R\}$, so its poles lie in a bounded
 set without limit point; an infinite bounded set has a limit point
 (Bolzano--Weierstrass), so there are finitely many, $c_1,\dots,c_k$, with
@@ -214,10 +230,14 @@ So $g$ is a bounded entire function, the constant $a_0$ by Liouville.
         essential singularity there (\stars{1}).
   \item \exr{laurent:exr:bernoulli}: $\frac z{e^z-1}$ has Taylor radius
         $2\pi$; the first Bernoulli numbers (\stars{1}).
-  \item \exr{laurent:exr:bounds}: $\abs{a_n}\le M\rho^{-n}$; a bound
-        $C\abs z^{-1/2}$ makes $0$ removable (\stars{2}).
-  \item \exr{laurent:exr:quotient}: the order of the pole of $g/h$ from the
-        orders of the zeros (\stars{2}).
+  \item \exr{laurent:exr:bounds}: if $f$ is holomorphic on
+        $\{r<\abs z<R\}$ with $\abs f\le M$, its Laurent coefficients
+        satisfy $\abs{a_n}\le M\rho^{-n}$ for $\rho\in(r,R)$ and
+        $n\in\Z$; a bound $\abs{f(z)}\le C\abs z^{-1/2}$ on
+        $0<\abs z<1$ makes $0$ removable (\stars{2}).
+  \item \exr{laurent:exr:quotient}: the order of the pole at $c$ of
+        $g/h$, for $g$, $h$ holomorphic at $c$, from the orders of their
+        zeros at $c$ (\stars{2}).
   \item \exr{laurent:exr:cot}: $\pi\cot\pi z$ is meromorphic with principal
         part $\frac1{z-k}$ at each integer $k$ (\stars{2}).
   \item \exr{laurent:exr:rational}: the meromorphic $f$ on $\C$ tending to

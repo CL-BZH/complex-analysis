@@ -29,8 +29,10 @@ m\,g(a)$.
 
 \begin{essthm}[3]{Argument principle}{argument-principle:thm:argument}
 Let $U$ be a domain, $f$ meromorphic on $U$ and not identically zero, $g$
-holomorphic on $U$, and $\Gamma$ a cycle homologous to zero in $U$ that
-passes through no zero or pole of $f$. Then
+holomorphic on $U$, and $\Gamma$ a cycle in $U$, homologous to zero in
+$U$ ($\wind\Gamma a=0$ for every $a\notin U$), that passes through no
+zero or pole of $f$. Write $\ord_a(f)=m$ at a zero of order $m$, $-m$ at
+a pole of order $m$, and $0$ elsewhere. Then
 \[
 \frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum_{a\in U\setminus\Gamma^*}
 \wind\Gamma a\,\ord_a(f)\,g(a),
@@ -46,27 +48,39 @@ $z$ runs along $\gamma$.
 \esssection{Rouché's theorem}
 
 \begin{essdef}[2]{A cycle bounding a set}{}
-Let $V$ be open. A cycle $\Gamma$ bounds $D$ in $V$ if it is homologous
-to zero in $V$, $\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
-$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. For holomorphic $f$, $N_D(f)$ is
+Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ bounds $D$ in $V$ if
+it is homologous to zero in $V$ ($\wind\Gamma a=0$ for every
+$a\notin V$), $\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
+$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. For $f\in\Hol(V)$, $N_D(f)$ is
 the number of zeros of $f$ in $D$, counted with order.
 \end{essdef}
 
 \begin{essthm}[2]{Counting zeros in a bounded set}{}
+Let $V\subseteq\C$ be open, and let a cycle $\Gamma$ in $V$ bound $D$ in
+$V$: $\wind\Gamma a=0$ for every $a\notin V$, $\wind\Gamma z\in\{0,1\}$
+for all $z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$.
 A circle $C(c;r)$ with $\cball cr\subseteq V$ bounds $\ball cr$ in $V$.
-If $V$ is a domain, $\Gamma$ bounds $D$ in $V$, $f\in\Hol(V)$ is not
-identically zero and has no zero on $\Gamma^*$, then $N_D(f)$ is finite
-and equals $\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
+If $V$ is a domain, $f\in\Hol(V)$ is not identically zero and has no
+zero on $\Gamma^*$, then the number $N_D(f)$ of zeros of $f$ in $D$,
+counted with order, is finite and equals
+$\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
 \end{essthm}
 
 \begin{essthm}[3]{Rouché}{argument-principle:thm:rouche}
-Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle bounding $D$
-in $U$. If $\abs{f(z)-g(z)}<\abs{f(z)}$ for all $z\in\Gamma^*$, then $f$
-and $g$ have no zero on $\Gamma^*$ and the same number of zeros in $D$:
-$N_D(f)=N_D(g)$.
+Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle in $U$
+bounding $D$ in $U$: $\wind\Gamma a=0$ for every $a\notin U$,
+$\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
+$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$ (for instance $\Gamma=C(c;r)$
+and $D=\ball cr$, with $\cball cr\subseteq U$). If
+$\abs{f(z)-g(z)}<\abs{f(z)}$ for all $z\in\Gamma^*$, then $f$ and $g$
+have no zero on $\Gamma^*$ and the same number of zeros in $D$, counted
+with order: $N_D(f)=N_D(g)$.
 \end{essthm}
 
 \begin{essproof}[3]{The quotient $g/f$ stays in $\ball11$}{argument-principle:thm:rouche}
+Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle bounding $D$
+in $U$ with $\abs{f-g}<\abs f$ on $\Gamma^*$; $N_D$ counts the zeros in
+$D$ with order.
 On $\Gamma^*$, $f\ne0$, and $g\ne0$ since $g=0$ would give $\abs
 f<\abs f$. So $h=g/f$ is holomorphic near $\Gamma^*$ with $\abs{1-h}<1$ on
 an open set $W\supseteq\Gamma^*$. There $\Log\circ h$ is a primitive of
@@ -85,9 +99,12 @@ z=r$ gives $n$ zeros in $\ball0r$.
 
 \begin{essmethod}[3]{count the zeros of $g$ in a disc with Rouché}
 \begin{steps}
-  \item Split $g=f+(g-f)$ with $f$ a dominant term whose zeros in the
-        disc are known (often a single monomial).
-  \item On the circle, bound $\abs{g-f}$ from above with the triangle
+  \item For $g$ holomorphic on a domain containing the closed disc
+        $\cball cr$, split $g=f+(g-f)$ with $f$ a dominant term,
+        holomorphic on the same domain, whose zeros in the disc
+        $D=\ball cr$ are known (often a single monomial).
+  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above with
+        the triangle
         inequality and $\abs f$ from below, and check the strict
         inequality $\abs{g-f}<\abs f$.
   \item Conclude $N_D(g)=N_D(f)$; for an annulus, subtract the counts for
@@ -105,6 +122,8 @@ $f(z)=w$ has exactly $m$ solutions in $\ball{z_0}\rho$, all simple.
 \end{essthm}
 
 \begin{essproof}[3]{Rouché on a small circle}{argument-principle:thm:local}
+Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and
+$m$ the order of the zero of $f-w_0$ at $z_0$.
 Choose $\rho$ so that $f$ is holomorphic near $\cball{z_0}\rho$ and
 $f\ne w_0$, $f'\ne0$ on $0<\abs{z-z_0}\le\rho$ (zeros are isolated). Let
 $\delta=\min_{\abs{z-z_0}=\rho}\abs{f-w_0}>0$. For $\abs{w-w_0}<\delta$,
@@ -114,12 +133,13 @@ at the others, so they are simple.
 \end{essproof}
 
 \begin{essthm}[3]{Open mapping theorem}{argument-principle:thm:open}
-A non-constant holomorphic function on a domain is an open map: it sends
-open sets to open sets.
+A non-constant holomorphic function on a domain $U\subseteq\C$ is an
+open map: it sends open subsets of $U$ to open subsets of $\C$.
 \end{essthm}
 
 \begin{essthm}[3]{Inverse functions}{argument-principle:thm:inverse}
-Let $f$ be holomorphic and injective on an open set $U$. Then $f'(z)\ne0$
+Let $f$ be holomorphic and injective on an open set $U\subseteq\C$. Then
+$f'(z)\ne0$
 for all $z\in U$, $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is
 holomorphic with $(f^{-1})'(w)=1/f'(f^{-1}(w))$. If $\cball{z_0}\rho
 \subseteq U$, then for $w\in f(\ball{z_0}\rho)$,
@@ -156,16 +176,25 @@ injective or constant.
   \item \exr{argument-principle:exr:injective}: injective entire functions
         are $az+b$, $a\ne0$ (\stars{2}).
   \item \exr{argument-principle:exr:open-max}: from the open mapping
-        theorem, the maximum principle, and $f$ is constant if $\Re f$ has a
-        local maximum or if $f(U)$ lies on a line or a circle (\stars{1}).
-  \item \exr{argument-principle:exr:ar}: an autoregressive model is
-        stationary when $\sum\abs{\phi_k}<1$, a condition that is not
-        necessary (\stars{1}).
-  \item \exr{argument-principle:exr:partial-sums}: the zeros of the
-        partial sums of $e^z$ leave every disc.
-  \item \exr{argument-principle:exr:lagrange}: Lagrange inversion,
-        $[w^n]z(w)=\frac1n[z^{n-1}]\varphi(z)^n$ (\stars{1}).
-  \item \exr{argument-principle:exr:sums}: power sums of the zeros of a
-        polynomial by contour integrals.
+        theorem, the maximum principle, and $f$ holomorphic on a domain
+        $U$ is constant if $\Re f$ has a local maximum or if $f(U)$ lies
+        on a line or a circle (\stars{1}).
+  \item \exr{argument-principle:exr:ar}: all the zeros of
+        $z^n-\phi_1z^{n-1}-\dots-\phi_n$ lie in $\ball01$ (the
+        autoregressive model with coefficients $\phi_k$ is stationary)
+        when $\sum\abs{\phi_k}<1$, a condition that is not necessary
+        (\stars{1}).
+  \item \exr{argument-principle:exr:partial-sums}: for every $R>0$, the
+        partial sum $\sum_{k=0}^n\frac{z^k}{k!}$ of $e^z$ has no zero in
+        $\ball0R$ for $n$ large enough.
+  \item \exr{argument-principle:exr:lagrange}: Lagrange inversion: for
+        $\varphi$ holomorphic near $0$ with $\varphi(0)\ne0$, the
+        inverse $z(w)$ of $z/\varphi(z)$ near $0$ has
+        $[w^n]z(w)=\frac1n[z^{n-1}]\varphi(z)^n$ for $n\ge1$, where
+        $[w^n]$ is the coefficient of $w^n$ (\stars{1}).
+  \item \exr{argument-principle:exr:sums}: for a polynomial $p$ with
+        zeros $z_1,\dots,z_n$ (repeated according to order) in
+        $\ball0R$, $\frac1{2\pi i}\int_{C(0;R)}z^k\frac{p'(z)}{p(z)}\dd
+        z=\sum_jz_j^k$ for $k\ge0$.
 \end{tight}
 \end{essexercises}

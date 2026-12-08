@@ -12,9 +12,9 @@ $\sum f(n)$ (with $\pi\cot\pi z$ on squares).}
 \esssection{Residues and the theorem}
 
 \begin{essdef}[3]{Residue}{residues:def:residue}
-If $c$ is an isolated singularity of $f$, with Laurent expansion $\sum
-a_n(z-c)^n$ on $A(c;0,R)$, the residue of $f$ at $c$ is $\Res(f,c)=
-a_{-1}$.
+Let $c$ be an isolated singularity of $f$: $f$ is holomorphic on a
+punctured disc $A(c;0,R)=\ball cR\setminus\{c\}$, with Laurent expansion
+$\sum a_n(z-c)^n$ there. The residue of $f$ at $c$ is $\Res(f,c)=a_{-1}$.
 \end{essdef}
 
 \begin{essthm}[3]{Residue as an integral}{}
@@ -24,9 +24,10 @@ $\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$
 \end{essthm}
 
 \begin{essthm}[3]{Residue theorem}{residues:thm:residue}
-Let $U$ be open, $S\subseteq U$ a set without limit point in $U$, $f$
-holomorphic on $U\setminus S$, and $\Gamma$ a cycle in $U\setminus S$
-that is homologous to zero in $U$. Then only finitely many $c\in S$ have
+Let $U\subseteq\C$ be open, $S\subseteq U$ a set without limit point in
+$U$, $f$ holomorphic on $U\setminus S$, and $\Gamma$ a cycle in
+$U\setminus S$ that is homologous to zero in $U$: $\wind\Gamma a=0$ for
+every $a\notin U$. Then only finitely many $c\in S$ have
 $\wind\Gamma c\ne0$, and
 \[
 \int_\Gamma f=2\pi i\sum_{c\in S}\wind\Gamma c\,\Res(f,c).
@@ -34,6 +35,10 @@ $\wind\Gamma c\ne0$, and
 \end{essthm}
 
 \begin{essproof}[3]{Subtract the principal parts}{residues:thm:residue}
+Let $U\subseteq\C$ be open, $S\subseteq U$ without limit point in $U$,
+$f$ holomorphic on $U\setminus S$, and $\Gamma$ a cycle in $U\setminus
+S$ with $\wind\Gamma a=0$ for every $a\notin U$.
+
 \emph{Step 1: finiteness.} $K=\Gamma^*\cup\{z:\wind\Gamma z\ne0\}$ is
 closed (winding numbers are locally constant), bounded (they vanish on the
 unbounded component) and contained in $U$ (they vanish outside $U$). So
@@ -52,7 +57,8 @@ term $n=1$ gives $2\pi i\wind\Gamma{c_j}$. So $\int_\Gamma P_j=2\pi i
 \end{essproof}
 
 \begin{essthm}[3]{Residues at poles}{residues:prop:computing}
-Let $c$ be an isolated singularity of $f$.
+Let $c$ be an isolated singularity of $f$: $f$ is holomorphic on a
+punctured disc $\ball cR\setminus\{c\}$.
 \begin{tight}
   \item If $c$ is a simple pole, $\Res(f,c)=\lim_{z\to c}(z-c)f(z)$.
   \item If $f=g/h$ with $g$, $h$ holomorphic at $c$, $g(c)\ne0$ and $h$
@@ -74,7 +80,9 @@ the Laurent series, at an essential singularity.
 
 \begin{essmethod}[3]{integrate $R(\cos\theta,\sin\theta)$ over $[0,2\pi]$}
 \begin{steps}
-  \item Check that the rational function $R$ is finite on the circle.
+  \item Check that the rational function $R$ of two variables is finite
+        on the unit circle: $R(\cos\theta,\sin\theta)$ is defined for
+        every real $\theta$.
   \item Put $z=e^{i\theta}$: $\cos\theta=\frac12(z+z^{-1})$,
         $\sin\theta=\frac1{2i}(z-z^{-1})$, $\dd\theta=\frac{\dd z}{iz}$.
   \item The integral becomes $\int_{C(0;1)}$ of a rational function of $z$;
@@ -92,34 +100,38 @@ $\frac{2\pi}{\sqrt{a^2-1}}$.
 \begin{essthm}[3]{Rational functions over $\R$}{}
 Let $R=p/q$ with polynomials $p$, $q$, $\deg q\ge\deg p+2$ and $q$
 without real roots. Then $\int_{-\infty}^\infty R(x)\dd x=2\pi i\sum
-_{\Im c>0}\Res(R,c)$: on the upper semicircle $\sigma_r(t)=re^{it}$,
+_{\Im c>0}\Res(R,c)$, the sum being over the poles $c$ of $R$ in the
+upper half-plane: on the upper semicircle $\sigma_r(t)=re^{it}$,
 $t\in[0,\pi]$, $\abs R\le C/r^2$ for large $r$, so $\int_{\sigma_r}R\to
 0$, and $[-r,r]+\sigma_r$ winds once around each pole in the upper
 half-plane of modulus $<r$ and not around the others.
 \end{essthm}
 
 \begin{essex}[2]{$\int\frac{\dd x}{(1+x^2)^2}$}{residues:ex:rational}
-The only pole in the upper half-plane is $i$, of order $2$, with residue
-$\frac d{dz}(z+i)^{-2}\big|_{z=i}=\frac1{4i}$; the integral is
-$\frac\pi2$.
+$\int_{-\infty}^\infty\frac{\dd x}{(1+x^2)^2}=\frac\pi2$. The only pole
+of $R(z)=\frac1{(1+z^2)^2}$ in the upper half-plane is $i$, of order
+$2$, with residue $\frac d{dz}(z+i)^{-2}\big|_{z=i}=\frac1{4i}$; the
+integral is $2\pi i\cdot\frac1{4i}=\frac\pi2$.
 \end{essex}
 
 \begin{essthm}[3]{Jordan's lemma}{residues:lem:jordan}
 For $\xi>0$ and $r>0$, $\int_0^\pi e^{-\xi r\sin t}\dd t<\frac\pi{\xi r}$.
-Consequently, if $g$ is continuous on the semicircles $\sigma_r$ for
-large $r$ and $\max_{\sigma_r}\abs g\to0$ as $r\to\infty$, then
-$\int_{\sigma_r}g(z)e^{i\xi z}\dd z\to0$.
+Consequently, let $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$, be the upper
+semicircle of radius $r$ and $\xi>0$: if $g$ is continuous on the traces
+$\sigma_r^*$ for large $r$ and $\max_{\sigma_r^*}\abs g\to0$ as
+$r\to\infty$, then $\int_{\sigma_r}g(z)e^{i\xi z}\dd z\to0$.
 \end{essthm}
 
 \begin{essex}[2]{The Laplace kernel and the Cauchy distribution}{residues:ex:cauchy}
 For real $x$, $\int_\R\frac{e^{i\omega x}}{\pi(1+\omega^2)}\dd\omega=
-e^{-\abs x}$. For $x>0$, close in the upper half-plane; Jordan's lemma
-kills the semicircle, and the residue at $i$ is $\frac{e^{-x}}{2\pi i}$.
+e^{-\abs x}$. For $x>0$, close $[-r,r]$ by the upper semicircle of
+radius $r$; Jordan's lemma (\bk{residues:lem:jordan}) kills the
+semicircle, and the residue at $i$ is $\frac{e^{-x}}{2\pi i}$.
 For $x<0$ close in the lower half-plane; for $x=0$ use $\arctan$.
 \end{essex}
 
 \begin{essthm}[2]{Small arcs around a simple pole}{residues:lem:small-arc}
-If $f$ has a simple pole at $c$ and $\alpha_\eps(t)=c+\eps e^{it}$,
+If $f$ has a simple pole at $c\in\C$ and $\alpha_\eps(t)=c+\eps e^{it}$,
 $t\in[\theta_1,\theta_2]$, then $\int_{\alpha_\eps}f\to i(\theta_2-
 \theta_1)\Res(f,c)$ as $\eps\to0$. In particular an indentation by a half
 circle above a simple pole on $\R$, traversed clockwise, contributes
@@ -141,8 +153,8 @@ $\delta\to0$ the two rays give $(1-e^{2\pi i(a-1)})\int_\eps^r\frac{x^{a-1}}
 
 \begin{essmethod}[3]{choose a contour for $\int_\R$ or $\int_0^\infty$}
 \begin{steps}
-  \item Rational $R$ with $\deg q\ge\deg p+2$: semicircle, residues in the
-        upper half-plane.
+  \item Rational $R=p/q$ with $\deg q\ge\deg p+2$ and $q$ without real
+        roots: semicircle, residues in the upper half-plane.
   \item $R(x)e^{i\xi x}$ with $\xi>0$ and $R\to0$ at infinity: semicircle
         in the upper half-plane and Jordan's lemma; take real or imaginary
         parts for $\cos$ and $\sin$.
@@ -165,6 +177,10 @@ $\abs{\cot\pi z}\le B$ on $Q_N$.
 \end{essthm}
 
 \begin{essex}[2]{$\sum\frac1{n^2}=\frac{\pi^2}6$}{residues:ex:basel}
+Let $Q_N$ be the boundary of the square with vertices
+$(N+\frac12)(\pm1\pm i)$, $N\in\N$, traversed anticlockwise, and $B$ a
+constant with $\abs{\cot\pi z}\le B$ on every $Q_N$
+(\bk{residues:lem:cot-square}).
 $f(z)=\frac{\pi\cot\pi z}{z^2}$ has a simple pole with residue
 $\frac1{n^2}$ at each integer $n\ne0$, and $\Res(f,0)=-\frac{\pi^2}3$
 from $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$. By the residue theorem
@@ -175,11 +191,15 @@ B\pi/(N+\frac12)^2$ on $Q_N$, whose length is $8(N+\frac12)$.
 
 \begin{essmethod}[2]{sum a series $\sum_nf(n)$}
 \begin{steps}
-  \item Multiply $f$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
-        $\frac\pi{\sin\pi z}$ (residue $(-1)^n$) for alternating series.
+  \item For $f$ meromorphic on $\C$ with finitely many poles, multiply
+        $f$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
+        $\frac\pi{\sin\pi z}$ (residue $(-1)^n$ at $n$) for alternating
+        series.
   \item Compute the residues at the integers and at the poles of $f$.
-  \item Integrate over $Q_N$, bound with the lemma on squares, and let
-        $N\to\infty$.
+  \item Integrate over the boundary $Q_N$ of the square with vertices
+        $(N+\frac12)(\pm1\pm i)$, bound the integral with
+        $\abs{\cot\pi z}\le B$ on $Q_N$ (\bk{residues:lem:cot-square})
+        and the decay of $f$, and let $N\to\infty$.
 \end{steps}
 \end{essmethod}
 
@@ -223,9 +243,12 @@ B\pi/(N+\frac12)^2$ on $Q_N$, whose length is $8(N+\frac12)$.
         \dd x=\frac\pi{\sqrt2}$ (\stars{2}).
   \item \exr{residues:exr:series}: $\sum_{n\in\Z}\frac1{n^2+a^2}=\frac\pi
         a\coth\pi a$ for $a>0$, and
-        $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$
+        $\sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$
         (\stars{2}).
-  \item \exr{residues:exr:infinity}: the residue at $\infty$; the residues
-        of a rational function sum to $0$ (\stars{1}).
+  \item \exr{residues:exr:infinity}: for $f$ holomorphic on
+        $\{\abs z>R\}$, the residue at $\infty$ is $\Res(f,\infty)=
+        -\frac1{2\pi i}\int_{C(0;\rho)}f$, $\rho>R$; the residues of a
+        rational function, including the one at $\infty$, sum to $0$
+        (\stars{1}).
 \end{tight}
 \end{essexercises}

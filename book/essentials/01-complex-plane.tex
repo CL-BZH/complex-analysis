@@ -67,8 +67,9 @@ i/n}$: the vertices of a regular $n$-gon inscribed in the unit circle.
 \end{essthm}
 
 \begin{essex}[1]{Cube roots of $-8$}{complex-plane:ex:cube-roots}
-Write $-8=8e^{i\pi}$; the roots are $z_k=2e^{i(\pi+2k\pi)/3}$, namely
-$z_0=1+i\sqrt3$, $z_1=-2$ and $z_2=1-i\sqrt3$.
+To solve $z^3=-8$, write $-8=8e^{i\pi}$; the solutions are
+$z_k=2e^{i(\pi+2k\pi)/3}$ for $k=0,1,2$, namely $z_0=1+i\sqrt3$, $z_1=-2$
+and $z_2=1-i\sqrt3$.
 \end{essex}
 
 \begin{essmethod}[2]{solve $z^n=w$}
@@ -111,6 +112,7 @@ open subsets of $\C$, connected and path-connected mean the same.
 \end{essthm}
 
 \begin{essproof}[2]{The set of points reachable from $a$ is open and closed}{complex-plane:thm:polygonal}
+Let $U\subseteq\C$ be a non-empty open set.
 A staircase path is polygonal, and a polygonal path is a path, so it
 remains to show that a connected $U$ is joined by staircase paths. Fix
 $a\in U$ and let $A$ be the set of points of $U$ joined to $a$ by a
@@ -129,6 +131,8 @@ constant on $U$.
 \end{essthm}
 
 \begin{essproof}[3]{The level set of $f(a)$ is open and closed}{complex-plane:prop:locally-constant}
+Let $U$ be a domain and $f\colon U\to X$ a map that is constant on a
+disc around each point of $U$.
 Fix $a\in U$ and let $A=\{z\in U:f(z)=f(a)\}$. If $z\in A$, $f$ equals
 $f(a)$ on a disc around $z$, which therefore lies in $A$; if $z\notin A$,
 $f$ equals $f(z)\ne f(a)$ on such a disc, which lies in $U\setminus A$. So
@@ -200,8 +204,10 @@ particular it is a homeomorphism of $\Chat$.
 \begin{tight}
   \item \exr{complex-plane:exr:order}: in an ordered field non-zero
         squares are positive, so $\C$ cannot be ordered (\stars{1}).
-  \item \exr{complex-plane:exr:parallelogram}: the parallelogram identity
-        and the polarisation formula for $\Re(z\conj w)$.
+  \item \exr{complex-plane:exr:parallelogram}: for $z,w\in\C$, the
+        parallelogram identity $\abs{z+w}^2+\abs{z-w}^2=2\abs z^2+2\abs
+        w^2$ and the polarisation formula
+        $\Re(z\conj w)=\frac14\bigl(\abs{z+w}^2-\abs{z-w}^2\bigr)$.
   \item \exr{complex-plane:exr:roots}: the roots of $z^4=-16$ and
         $z^3=8i$; the $n$-th roots of unity sum to $0$ for $n\ge2$
         (\stars{1}).
@@ -210,13 +216,16 @@ particular it is a homeomorphism of $\Chat$.
         $\D$ (\stars{2}).
   \item \exr{complex-plane:exr:circles}: circles and lines are the
         solution sets of $\alpha\abs z^2+\conj\beta z+\beta\conj
-        z+\gamma=0$, so $z\mapsto1/z$ maps the family of circles and lines
-        of $\C\setminus\{0\}$ onto itself.
-  \item \exr{complex-plane:exr:inversion}: on the sphere, the inversion
-        $J$ is a rotation.
-  \item \exr{complex-plane:exr:components}: an open set is a disjoint
-        union of at most countably many domains.
-  \item \exr{complex-plane:exr:arg}: $\Arg z=2\arctan\frac y{\abs z+x}$
-        off $(-\infty,0]$, so $\Arg$ is continuous there.
+        z+\gamma=0$ with $\alpha,\gamma\in\R$, $\beta\in\C$ and
+        $\abs\beta^2>\alpha\gamma$, so $z\mapsto1/z$ maps the family of
+        circles and lines of $\C\setminus\{0\}$ onto itself.
+  \item \exr{complex-plane:exr:inversion}: on the sphere $S$, the
+        inversion $J(z)=1/z$ of $\Chat$
+        (\bk{complex-plane:prop:inversion}) is a rotation.
+  \item \exr{complex-plane:exr:components}: an open set $U\subseteq\C$ is
+        a disjoint union of at most countably many domains.
+  \item \exr{complex-plane:exr:arg}: for $z=x+iy\in\C\setminus
+        (-\infty,0]$, $\Arg z=2\arctan\frac y{\abs z+x}$, so $\Arg$ is
+        continuous on $\C\setminus(-\infty,0]$.
 \end{tight}
 \end{essexercises}

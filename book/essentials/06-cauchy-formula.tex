@@ -15,13 +15,15 @@ around every point outside $U$, Cauchy's theorem and formula hold.}
 \esssection{The formula and analyticity}
 
 \begin{essthm}[3]{Cauchy integral formula on a disc}{cauchy-formula:thm:formula-disc}
-Let $U$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. Then for every
-$z$ with $\abs{z-c}<r$, $f(z)=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}{w-z}
-\dd w$. In particular (mean value property) $f(c)=\frac1{2\pi}\int_0^
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$.
+Then for every $z$ with $\abs{z-c}<r$,
+$f(z)=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}{w-z}\dd w$.
+In particular (mean value property) $f(c)=\frac1{2\pi}\int_0^
 {2\pi}f(c+re^{it})\dd t$ (\bk{cauchy-formula:cor:mean-value}).
 \end{essthm}
 
 \begin{essproof}[3]{Apply Cauchy to the difference quotient}{cauchy-formula:thm:formula-disc}
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$.
 There is $r'>r$ with $\ball c{r'}\subseteq U$
 (\bk{cauchy-theorem:lem:radius}). Fix $z$ with $\abs{z-c}<r$ and let
 $g(w)=\frac{f(w)-f(z)}{w-z}$ for $w\ne z$, $g(z)=f'(z)$: it is
@@ -41,13 +43,14 @@ holomorphic on $\C\setminus\gamma^*$ and $F_1^{(n)}(z_0)=n!\,F_{n+1}
 \end{essthm}
 
 \begin{essthm}[3]{Holomorphic functions are analytic}{cauchy-formula:thm:taylor}
-Let $U$ be open, $f\in\Hol(U)$ and $\ball cR\subseteq U$. Then
-$f(z)=\sum_{n\ge0}a_n(z-c)^n$ for all $z\in\ball cR$, with
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\ball cR\subseteq U$.
+Then $f(z)=\sum_{n\ge0}a_n(z-c)^n$ for all $z\in\ball cR$, with
 \[
 a_n=\frac{f^{(n)}(c)}{n!}=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}
 {(w-c)^{n+1}}\dd w\quad\text{for any }0<r<R.
 \]
-So $f'$ is holomorphic, $f$ has complex derivatives of all orders, and
+So $f'$ is holomorphic on $U$, $f$ has complex derivatives of all orders,
+and
 $f^{(n)}(z)=\frac{n!}{2\pi i}\int_{C(c;r)}\frac{f(w)}{(w-z)^{n+1}}\dd w$
 for $\abs{z-c}<r$ (Cauchy's formula for derivatives). The Taylor series of
 $f$ at $c$ has radius at least $\dist(c,\C\setminus U)$, read as $\infty$
@@ -55,7 +58,8 @@ if $U=\C$ (\bk{cauchy-formula:cor:radius}).
 \end{essthm}
 
 \begin{essproof}[3]{The formula is an integral of Cauchy type}{cauchy-formula:thm:taylor}
-Fix $r<R$. By \bk{cauchy-formula:thm:formula-disc}, $f=\frac1{2\pi
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\ball cR\subseteq U$.
+Fix $0<r<R$. By \bk{cauchy-formula:thm:formula-disc}, $f=\frac1{2\pi
 i}F_1$ on $\ball cr$, where $F_k(z)=\int_{C(c;r)}\frac{f(w)}{(w-z)^k}\dd
 w$. \bk{cauchy-formula:lem:cauchy-type} with $z_0=c$ and $d=r$ gives the
 expansion on $\ball cr$ and $a_n=f^{(n)}(c)/n!$; with
@@ -74,9 +78,9 @@ has radius $1$ at $0$ and exactly $\sqrt2=\abs{1-i}$ at $1$.
 \esssection{Estimates and their consequences}
 
 \begin{essthm}[2]{Cauchy's estimates}{cauchy-formula:thm:estimates}
-Let $U$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. If $\abs f\le
-M$ on the circle $\abs{z-c}=r$, then $\abs{f^{(n)}(c)}\le n!\,M/r^n$ for
-every $n\ge0$.
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. If
+$\abs f\le M$ on the circle $\abs{z-c}=r$, then $\abs{f^{(n)}(c)}\le
+n!\,M/r^n$ for every $n\ge0$.
 \end{essthm}
 
 \begin{essthm}[3]{Liouville}{cauchy-formula:thm:liouville}
@@ -84,15 +88,17 @@ A bounded entire function is constant.
 \end{essthm}
 
 \begin{essproof}[3]{Let $r\to\infty$ in Cauchy's estimate}{cauchy-formula:thm:liouville}
-If $\abs f\le M$ on $\C$, Cauchy's estimate with $n=1$ gives $\abs{f'(c)}
-\le M/r$ for every $r>0$, so $f'=0$ and $f$ is constant
+If $f$ is entire and $\abs f\le M$ on $\C$, Cauchy's estimate
+$\abs{f^{(n)}(c)}\le n!\,M/r^n$ (\bk{cauchy-formula:thm:estimates}) with
+$n=1$ gives $\abs{f'(c)}\le M/r$ for every $c\in\C$ and every $r>0$, so
+$f'=0$ and $f$ is constant
 (\bk{differentiability:prop:zero-derivative}).
 \end{essproof}
 
 \begin{essthm}[3]{Fundamental theorem of algebra}{cauchy-formula:thm:fta}
 Every non-constant polynomial with complex coefficients has a root in
-$\C$. Consequently a polynomial of degree $n\ge1$ factors as
-$p(z)=a\prod_{k=1}^n(z-z_k)$.
+$\C$. Consequently a polynomial $p$ of degree $n\ge1$ factors as
+$p(z)=a\prod_{k=1}^n(z-z_k)$ with $a,z_1,\dots,z_n\in\C$.
 \end{essthm}
 
 \begin{essproof}[3]{Otherwise $1/p$ is bounded and entire}{cauchy-formula:thm:fta}
@@ -105,18 +111,20 @@ dividing by $z-z_1$ at a root $z_1$.
 \end{essproof}
 
 \begin{essthm}[2]{Morera}{cauchy-formula:thm:morera}
-Let $f$ be continuous on an open set $U$ with $\int_{\partial T}f=0$ for
-every closed triangle $T\subseteq U$. Then $f\in\Hol(U)$.
+Let $f$ be continuous on an open set $U\subseteq\C$ with $\int_{\partial
+T}f=0$ for every closed triangle $T\subseteq U$. Then $f\in\Hol(U)$.
 \end{essthm}
 
 \begin{essthm}[3]{Weierstrass: limits of holomorphic functions}{cauchy-formula:thm:weierstrass}
-Let $U$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly on every
-compact subset of $U$. Then $f\in\Hol(U)$, and for every $k\ge1$,
+Let $U\subseteq\C$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly
+on every compact subset of $U$. Then $f\in\Hol(U)$, and for every $k\ge1$,
 $f_n^{(k)}\to f^{(k)}$ uniformly on every compact subset of $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Morera, then Cauchy's estimates}{cauchy-formula:thm:weierstrass}
-$f$ is continuous, and for a closed triangle $T\subseteq U$,
+Let $U\subseteq\C$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly
+on every compact subset of $U$.
+Then $f$ is continuous, and for a closed triangle $T\subseteq U$,
 $\int_{\partial T}f=\lim\int_{\partial T}f_n=0$; so $f$ is holomorphic by
 Morera. For a compact $K\subseteq U$, take $r>0$ with $\cball z{2r}
 \subseteq U$ for $z\in K$; $K'=\{w:\dist(w,K)\le r\}$ is a compact subset
@@ -134,7 +142,8 @@ holomorphic there and $\zeta'(z)=-\sum_n\frac{\ln n}{n^z}$.
 \esssection{Zeros and the maximum modulus}
 
 \begin{essthm}[2]{Order of a zero}{cauchy-formula:prop:order}
-Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $f(c)=0$.
+Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $c\in U$
+with $f(c)=0$.
 There are a unique integer $m\ge1$ and a $g\in\Hol(U)$ with $g(c)\ne0$
 and $f(z)=(z-c)^mg(z)$ on $U$; $m$, the order of the zero, is the
 smallest $n$ with $f^{(n)}(c)\ne0$.
@@ -149,12 +158,15 @@ on $U$.
 \end{essthm}
 
 \begin{essproof}[3]{Factor out the zero}{cauchy-formula:thm:identity}
+Let $U$ be a domain, $f\in\Hol(U)$ not identically zero and $c\in U$ a
+zero of $f$.
 By \bk{cauchy-formula:prop:order}, $f=(z-c)^mh$ with $h\in\Hol(U)$ and
 $h(c)\ne0$; by continuity $h\ne0$ on some
 $\ball c\rho$, so $f\ne0$ on $\ball c\rho\setminus\{c\}$. A limit point
 $a\in U$ of the zero set would be a zero, by continuity, that is not
 isolated. $U$ is a countable union of compact sets, each containing
-finitely many zeros. For the identity theorem, apply this to $f-g$.
+finitely many zeros. For the identity theorem ($f,g\in\Hol(U)$ equal on
+a set with a limit point in $U$), apply this to $f-g$.
 \end{essproof}
 
 \begin{essex}[1]{Using the identity theorem}{cauchy-formula:ex:identity}
@@ -172,14 +184,16 @@ then $f$ is constant (\bk{cauchy-formula:cor:minimum}).
 \end{essthm}
 
 \begin{essproof}[3]{Mean value property and rigidity}{cauchy-formula:thm:maximum}
-Let $\abs f\le\abs{f(c)}$ on $\ball c\rho\subseteq U$. For $r<\rho$ the
+Let $U$ be a domain, $f\in\Hol(U)$ and $c\in U$ with
+$\abs f\le\abs{f(c)}$ on $\ball c\rho\subseteq U$. For $0<r<\rho$ the
 mean value property gives $\abs{f(c)}\le\frac1{2\pi}\int_0^{2\pi}
 \abs{f(c+re^{it})}\dd t\le\abs{f(c)}$, so the continuous non-negative
 function $\abs{f(c)}-\abs{f(c+re^{it})}$ has integral $0$ and vanishes.
 Thus $\abs f$ is constant on $\ball c\rho$, so $f$ is constant there
 (\bk{differentiability:prop:rigidity}), and on $U$ by the identity
-theorem. For the second statement, $\abs f$ attains its maximum on the
-compact $\cl U$; at a point of $U$ only if $f$ is constant.
+theorem. For the second statement ($U$ bounded, $f$ continuous on
+$\cl U$), $\abs f$ attains its maximum on the compact $\cl U$; at a point
+of $U$ only if $f$ is constant.
 \end{essproof}
 
 \begin{essex}[0]{A maximum on the boundary}{cauchy-formula:ex:max}
@@ -206,8 +220,9 @@ zero in $U$ if $\wind\Gamma a=0$ for every $a\notin U$.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy's theorem and formula, homology version}{cauchy-formula:thm:homology}
-Let $U$ be open, $f\in\Hol(U)$, and $\Gamma$ a cycle in $U$ homologous to
-zero in $U$. Then $\int_\Gamma f=0$, and $\wind\Gamma z\,f(z)=\frac1{2\pi
+Let $U\subseteq\C$ be open, $f\in\Hol(U)$, and $\Gamma$ a cycle in $U$
+homologous to zero in $U$: $\wind\Gamma a=0$ for every $a\notin U$. Then
+$\int_\Gamma f=0$, and $\wind\Gamma z\,f(z)=\frac1{2\pi
 i}\int_\Gamma\frac{f(w)}{w-z}\dd w$ for $z\in U\setminus\Gamma^*$.
 Consequently, on a domain in which every closed contour has winding
 number $0$ around every point outside it, every holomorphic function has a
@@ -216,7 +231,7 @@ primitive and every non-vanishing one a logarithm
 \end{essthm}
 
 \begin{essex}[2]{An annulus}{}
-For $r<R$, the cycle $\Gamma=C(0;R)-C(0;r)$ (outer circle anticlockwise,
+For $0<r<R$, the cycle $\Gamma=C(0;R)-C(0;r)$ (outer circle anticlockwise,
 inner one clockwise) has $\wind\Gamma a=1$ for $r<\abs a<R$ and $0$ for
 $\abs a<r$ and $\abs a>R$. So it is homologous to zero in every open set
 containing the closed annulus $\{r\le\abs z\le R\}$.
@@ -225,7 +240,8 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
 \begin{essmethod}[3]{compute $\int_\gamma\frac{g(w)}{(w-a)^{n+1}}\dd w$}
 \begin{steps}
   \item Check that $g$ is holomorphic on an open set containing the closed
-        disc bounded by $\gamma=C(c;r)$, and that $\abs{a-c}<r$.
+        disc bounded by $\gamma=C(c;r)$, and that $\abs{a-c}<r$; here
+        $n\ge0$ is an integer.
   \item The integral is $\frac{2\pi i}{n!}g^{(n)}(a)$.
   \item If the integrand has several singular points inside, split it by
         partial fractions or use the residue theorem
@@ -241,7 +257,8 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
   \item Smooth on $\R$ does not give a large radius: $\frac1{1+x^2}$ has
         Taylor radius $1$ at $0$, because $\frac1{1+z^2}$ is unbounded near
         $\pm i$ (\bk{cauchy-formula:ex:radius}).
-  \item The limit point must lie in $U$: $\sin(\pi/z)$ is holomorphic on
+  \item In the identity theorem (\bk{cauchy-formula:thm:identity}) the
+        limit point must lie in $U$: $\sin(\pi/z)$ is holomorphic on
         $\C\setminus\{0\}$, vanishes at every $\frac1n$, and is not zero.
   \item Liouville needs boundedness on all of $\C$: $\cos z$ is entire
         and bounded on $\R$, but $\cos(iy)=\cosh y\to\infty$.
@@ -253,25 +270,26 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
   \item \exr{cauchy-formula:exr:compute}: $\int_{C(0;2)}\frac{e^z}
         {(z-1)^3}\dd z$, $\int_{C(0;1)}\frac{\cos z}{z(z-3)}\dd z$ and
         $\int_{C(0;2)}\frac{\dd z}{z^2+1}$ (\stars{3}).
-  \item \exr{cauchy-formula:exr:growth}: an entire function with $\abs
-        f\le A+B\abs z^k$ is a polynomial of degree at most $k$
-        (\stars{3}).
+  \item \exr{cauchy-formula:exr:growth}: an entire function $f$ with
+        $\abs{f(z)}\le A+B\abs z^k$ for all $z\in\C$ is a polynomial of
+        degree at most $k$ (\stars{3}).
   \item \exr{cauchy-formula:exr:one-sided}: an entire function with
-        $\Re f\le M$ is constant (\stars{2}).
-  \item \exr{cauchy-formula:exr:periodic}: a doubly periodic entire
-        function is constant (\stars{1}).
+        $\Re f\le M$ on $\C$ is constant (\stars{2}).
+  \item \exr{cauchy-formula:exr:periodic}: an entire function $f$ with
+        $f(z+1)=f(z)$ and $f(z+i)=f(z)$ for all $z$ (doubly periodic) is
+        constant (\stars{1}).
   \item \exr{cauchy-formula:exr:interpolation}: which values at the
         points $\frac1n$, or which growth of $f^{(n)}(0)$, a holomorphic
         function on $\D$ can have (\stars{2}).
   \item \exr{cauchy-formula:exr:annulus}: if $f$ is holomorphic near
         $\{1\le\abs z\le2\}$ with $\abs f\le1$ on $\abs z=1$ and $\abs
         f\le4$ on $\abs z=2$, then $\abs{f(z)}\le\abs z^2$ on the annulus.
-  \item \exr{cauchy-formula:exr:schwarz-preview}: if $\abs f\le1$ on $\D$
-        and $f(0)=0$, then $\abs{f'(0)}\le1$ and $\abs{f(z)}\le\abs z$
-        (\stars{2}).
-  \item \exr{cauchy-formula:exr:parameter}: $\int_0^1\frac{\dd t}{1+tz}$
-        is holomorphic off $(-\infty,-1]$.
-  \item \exr{cauchy-formula:exr:real-part}: the real part determines $f$
-        up to an imaginary constant.
+  \item \exr{cauchy-formula:exr:schwarz-preview}: if $f\in\Hol(\D)$,
+        $\abs f\le1$ on $\D$ and $f(0)=0$, then $\abs{f'(0)}\le1$ and
+        $\abs{f(z)}\le\abs z$ on $\D$ (\stars{2}).
+  \item \exr{cauchy-formula:exr:parameter}: $z\mapsto\int_0^1\frac{\dd
+        t}{1+tz}$ is holomorphic on $\C\setminus(-\infty,-1]$.
+  \item \exr{cauchy-formula:exr:real-part}: for $f\in\Hol(\ball0R)$, the
+        real part of $f$ determines $f$ up to an imaginary constant.
 \end{tight}
 \end{essexercises}

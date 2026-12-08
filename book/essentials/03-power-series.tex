@@ -19,9 +19,9 @@ A series $\sum_nf_n$ converges uniformly if its partial sums do.
 \end{essdef}
 
 \begin{essthm}[1]{Weierstrass $M$-test}{power-series:thm:m-test}
-Let $f_n\colon S\to\C$ and $M_n\ge0$ with $\abs{f_n(z)}\le M_n$ for all
-$z\in S$ and $\sum_nM_n<\infty$. Then $\sum_nf_n$ converges absolutely and
-uniformly on $S$.
+Let $S\subseteq\C$, $f_n\colon S\to\C$ and $M_n\ge0$ with
+$\abs{f_n(z)}\le M_n$ for all $z\in S$ and $\sum_nM_n<\infty$. Then
+$\sum_nf_n$ converges absolutely and uniformly on $S$.
 \end{essthm}
 
 \begin{essdef}[2]{Power series, radius of convergence}{power-series:def:power-series}
@@ -32,7 +32,8 @@ $1/\infty=0$.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy--Hadamard}{power-series:thm:radius}
-Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$. If
+Let $R=1/\limsup_n\abs{c_n}^{1/n}$ be the radius of convergence of the
+power series $\sum c_n(z-a)^n$, with $a,c_n\in\C$. If
 $\abs{z-a}<R$ the series converges absolutely, and for every $r<R$ it
 converges uniformly on $\cball ar$. If $\abs{z-a}>R$ the terms
 $c_n(z-a)^n$ are unbounded and the series diverges.
@@ -58,7 +59,8 @@ obtained by term-by-term differentiation, and $c_n=f^{(n)}(a)/n!$.
 \end{essthm}
 
 \begin{essproof}[2]{Same radius, then an $O(\abs h)$ bound}{power-series:thm:holomorphic}
-Take $a=0$.
+Let $f(z)=\sum_{n\ge0}c_n(z-a)^n$ have radius of convergence $R>0$; take
+$a=0$.
 
 \emph{Step 1: same radius.} $n^{1/n}\to1$, so $\limsup\abs{nc_n}^{1/n}=
 \limsup\abs{c_n}^{1/n}$, and $\sum nc_nz^{n-1}$ has radius $R$.
@@ -81,8 +83,10 @@ with $r>0$, then $c_n=d_n$ for all $n$.
 
 \begin{essmethod}[2]{find a radius of convergence}
 \begin{steps}
-  \item Compute $\limsup\abs{c_n}^{1/n}$ (Cauchy--Hadamard), or the limit
-        of $\abs{c_n/c_{n+1}}$ if it exists (\exr{power-series:exr:ratio}).
+  \item For the radius $R$ of $\sum c_n(z-a)^n$, compute
+        $1/\limsup\abs{c_n}^{1/n}$ (Cauchy--Hadamard), or the limit of
+        $\abs{c_n/c_{n+1}}$ if $c_n\ne0$ for large $n$ and the limit
+        exists (\exr{power-series:exr:ratio}).
   \item Or compare with a series known to converge or diverge at a point:
         convergence at $z_0$ gives $R\ge\abs{z_0-a}$, unbounded terms give
         $R\le\abs{z_0-a}$.
@@ -163,6 +167,9 @@ in $2\pi i\Z$.
 \end{essthm}
 
 \begin{essproof}[3]{Two branches differ by a constant}{power-series:thm:log}
+Let $L_1$, $L_2$ be branches of the logarithm on a domain
+$U\subseteq\C\setminus\{0\}$: continuous, with $e^{L_j(z)}=z$ on $U$.
+Then
 $e^{L_1-L_2}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by periodicity. The
 function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence
 locally constant, hence constant on the domain $U$
@@ -177,9 +184,10 @@ must be stated.
 \end{essdef}
 
 \begin{essthm}[2]{Principal powers are holomorphic}{}
-For $\alpha\in\C$, $z\mapsto z^\alpha$ is holomorphic on
-$\C\setminus(-\infty,0]$ with derivative $\alpha z^{\alpha-1}$; for
-$\alpha=n\in\Z$ it is $z^n$, and $z^{1/n}$ is a holomorphic $n$-th root.
+For $\alpha\in\C$, the principal power $z\mapsto z^\alpha=e^{\alpha\Log
+z}$ is holomorphic on $\C\setminus(-\infty,0]$ with derivative $\alpha
+z^{\alpha-1}$; for $\alpha=n\in\Z$ it is $z^n$, and for an integer
+$n\ge1$, $z^{1/n}$ is a holomorphic $n$-th root.
 \end{essthm}
 
 \begin{esspitfall}
@@ -208,16 +216,17 @@ $\alpha=n\in\Z$ it is $z^n$, and $z^{1/n}$ is a holomorphic $n$-th root.
         $\sum z^n/n^n$, $\sum(2^n+3^n)z^n$, $\sum z^{n!}$ and
         $\sum\frac{(n!)^2}{(2n)!}z^n$ (\stars{2}).
   \item \exr{power-series:exr:ratio}: if $c_n\ne0$ for large $n$ and
-        $\abs{c_n/c_{n+1}}\to\ell$, the
-        radius is $\ell$ (\stars{2}).
+        $\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$, the radius of
+        convergence of $\sum c_nz^n$ is $\ell$ (\stars{2}).
   \item \exr{power-series:exr:dirichlet}: $\sum z^n/n$ converges on the
         unit circle except at $1$, by summation by parts (\stars{1}).
   \item \exr{power-series:exr:addition}: the addition formulas for $\cos$
         and $\sin$, and $\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$.
   \item \exr{power-series:exr:trig-zeros}: the zeros of $\sin$ and $\cos$;
         solving $\cos z=2$ and $e^z=-1-i$ (\stars{2}).
-  \item \exr{power-series:exr:powers}: $z^\alpha$ is holomorphic with
-        derivative $\alpha z^{\alpha-1}$; the values of $(-1)^{1/3}$ and
+  \item \exr{power-series:exr:powers}: the principal power $z^\alpha$ is
+        holomorphic on $\C\setminus(-\infty,0]$ with derivative
+        $\alpha z^{\alpha-1}$; the values of $(-1)^{1/3}$ and
         $2^i$; $(zw)^{1/2}\ne z^{1/2}w^{1/2}$ in general (\stars{1}).
   \item \exr{power-series:exr:cauchy-product}: the Cauchy product of two
         absolutely convergent series, hence $e^{z+w}=e^ze^w$ again.
