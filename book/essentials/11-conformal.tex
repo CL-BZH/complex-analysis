@@ -71,20 +71,31 @@ Möbius map sending $z_1,z_2,z_3$ to $0,1,\infty$ (if one $z_j$ is
 $\infty$, delete the two factors containing it).
 \end{essdef}
 
-\begin{essthm}[1]{Invariance of the cross-ratio}{}
+\begin{essthm}[1]{Cross-ratio and generalised circles}{conformal:prop:cross-ratio}
 For distinct $z_1,z_2,z_3\in\Chat$ and $z\in\Chat$, let $(z,z_1,z_2,z_3)$
 be the cross-ratio: the image of $z$ under the Möbius map sending
 $z_1,z_2,z_3$ to $0,1,\infty$ (\bk{conformal:def:cross-ratio}).
-For every Möbius map $T$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$. Four
-distinct points of $\Chat$ lie on one generalised circle (a circle in
-$\C$, or a line together with $\infty$) if and only if their cross-ratio
-is real (\exr{conformal:exr:cross-ratio}).
+For every Möbius map $T$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$. Through
+three distinct points of $\Chat$ passes exactly one generalised circle (a
+circle in $\C$, or a line together with $\infty$), and four distinct
+points lie on one generalised circle if and only if their cross-ratio is
+real.
+\end{essthm}
+
+\begin{essthm}[2]{The two sides of a generalised circle}{conformal:cor:sides}
+The complement in $\Chat$ of a generalised circle $\Gamma$ has two
+components, its sides: for $\Gamma=C(c;r)$ the disc $\{\abs{z-c}<r\}$ and
+$\{\abs{z-c}>r\}\cup\{\infty\}$, for a line the two open half-planes. A
+Möbius map $T$ sends each side of $\Gamma$ onto the side of $T(\Gamma)$
+that contains the image of any one of its points.
 \end{essthm}
 
 \begin{essex}[3]{The Cayley map}{conformal:ex:cayley}
 $C(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\Hp=\{\Im z>0\}$ onto
 $\D$, since $\abs{C(z)}<1$ if and only if $z$ is closer to $i$ than to
-$-i$. It sends $\R$ onto the unit circle minus $\{1\}$, and $\infty$ to
+$-i$, and $C$ is a bijection of $\Chat$ with $C(\infty)=1$,
+$C(-i)=\infty$. It sends $\R$ onto the unit circle minus $\{1\}$, and $\infty$
+to
 $1$; its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \end{essex}
 
@@ -95,7 +106,8 @@ $1$; its inverse is $w\mapsto i\frac{1+w}{1-w}$.
         on the second.
   \item Write the map that sends them to each other through $0,1,\infty$.
   \item Check one interior point: the image of the region is the side of
-        the image circle that contains its image.
+        the image circle that contains its image
+        (\bk{conformal:cor:sides}).
 \end{steps}
 \end{essmethod}
 
@@ -117,11 +129,11 @@ cases $\abs g$ attains its maximum $1$ inside $\D$, so $g$ is a constant of
 modulus $1$.
 \end{essproof}
 
-\begin{essdef}[3]{The maps $\varphi_a$}{}
+\begin{essdef}[3]{The maps $\varphi_a$}{conformal:def:phi}
 For $a\in\D$, $\varphi_a(z)=\frac{z-a}{1-\bar az}$.
 \end{essdef}
 
-\begin{essthm}[3]{Properties of $\varphi_a$}{}
+\begin{essthm}[3]{Properties of $\varphi_a$}{conformal:lem:phi}
 For $a\in\D$, $\varphi_a(z)=\frac{z-a}{1-\bar az}$ is a Möbius map with
 $\varphi_a(a)=0$ and $1-\abs{\varphi_a(z)}^2=\frac{(1-\abs a^2)(1-\abs
 z^2)}{\abs{1-\bar az}^2}$; so it maps $\D$ onto $\D$ and the unit circle onto
@@ -147,13 +159,15 @@ $\abs{g'(0)}=1$ and $g(z)=e^{i\theta}z$. Then $f=g\circ\varphi_a=e^{i
 \theta}\varphi_a$.
 \end{essproof}
 
-\begin{essthm}[1]{Automorphisms of the plane}{}
+\begin{essthm}[1]{Automorphisms of the plane and of the half-plane}{conformal:prop:aut-plane}
 The set $\operatorname{Aut}(\C)$ of the holomorphic bijections of $\C$
 onto itself consists of the maps $z\mapsto az+b$ with $a,b\in\C$,
-$a\ne0$ (\exr{argument-principle:exr:injective}).
+$a\ne0$; an injective entire function has this form. For
+$\Hp=\{\Im z>0\}$, $\operatorname{Aut}(\Hp)$ consists of the maps
+$\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$ and $ad-bc=1$.
 \end{essthm}
 
-\begin{essex}[2]{A gallery of conformal maps}{}
+\begin{essex}[2]{A gallery of conformal maps}{conformal:sec:gallery}
 \begin{tight}
   \item For $0<\alpha\le2\pi$ and $\beta>0$ with $\beta\alpha\le2\pi$,
         $re^{i\theta}\mapsto r^\beta e^{i\beta\theta}$ maps the sector
@@ -243,7 +257,9 @@ $0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
         conformally equivalent to $\D$ (\exr{conformal:exr:inequivalent}).
   \item A Möbius map may send a line to a circle, and it sends a circle
         through its pole $-d/c$ to a line: the Cayley map sends $\R$ to the
-        unit circle minus $\{1\}$.
+        unit circle minus $\{1\}$, and its inverse $i\frac{1+w}{1-w}$, with
+        pole $1$, sends the unit circle onto $\R\cup\{\infty\}$
+        (\bk{conformal:ex:cayley}).
   \item Matrices are defined up to a factor: $\left(\begin{smallmatrix}
         a&b\\c&d\end{smallmatrix}\right)$ and $\lambda\left(
         \begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ give the same
@@ -256,15 +272,15 @@ $0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
   \item \exr{conformal:exr:find}: the Möbius map sending $1,i,-1$ to
         $0,1,\infty$; the Möbius maps of $\D$ onto the right half-plane
         sending $0$ to $1$ (\stars{3}).
-  \item \exr{conformal:exr:cross-ratio}: four distinct points of $\Chat$
-        lie on one generalised circle if and only if their cross-ratio
-        is real (\stars{1}).
+  \item \exr{conformal:exr:cross-ratio}: $0,1,i,1+i$ lie on one
+        generalised circle and $0,1,i,2i$ do not (\stars{1}).
   \item \exr{conformal:exr:schwarz-pick}: for holomorphic $f\colon\D\to
         \D$, $\abs{f'(z)}\le\frac{1-\abs{f(z)}^2}{1-\abs z^2}$ and the
         corresponding bound for $f(z)$, $f(w)$ (Schwarz--Pick) (\stars{2}).
-  \item \exr{conformal:exr:half-plane}: for $\Hp=\{\Im z>0\}$,
-        $\operatorname{Aut}(\Hp)$ is the set of maps $\frac{az+b}{cz+d}$
-        with $a,b,c,d\in\R$ and $ad-bc=1$ (\stars{2}).
+  \item \exr{conformal:exr:half-plane}: $\operatorname{Aut}(\Hp)\cong
+        \mathrm{SL}_2(\R)/\{\pm I\}$, and the automorphisms of $\Hp$ fixing
+        $i$ are $\frac{z\cos\theta+\sin\theta}{-z\sin\theta+\cos\theta}$
+        (\stars{2}).
   \item \exr{conformal:exr:joukowski}: $\frac12(z+\frac1z)$ maps
         $\{\abs z>1\}$ conformally onto $\C\setminus[-1,1]$, and circles
         $\abs z=r>1$ onto ellipses with foci $\pm1$ (\stars{1}).

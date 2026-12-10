@@ -16,9 +16,13 @@ $e^{-i(x+i)\xi}=e^\xi e^{-ix\xi}$, so the top side, traversed from
 right to left, contributes $-\int_{-R}^R\frac{e^\xi
 e^{-ix\xi}}{-\cosh\pi x}\dd x\to e^\xi I$. On the vertical
 sides, $\abs{\cosh(\pi(\pm R+iy))}\ge\sinh\pi R$
-(from $\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$) and
+(from $\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$,
+Example~\ref*{book-transforms:ex:class}) and
 $\abs{e^{-iz\xi}}\le e^{\abs\xi}$, so they
-contribute $\to0$. The residue theorem gives
+contribute $\to0$. The boundary of the rectangle, traversed
+anticlockwise, winds once around $\frac i2$ and not around the other zeros
+of $\cosh\pi z$, which lie outside the closed rectangle
+(Lemma~\ref*{book-residues:lem:rectangle}). The residue theorem gives
 \[
   (1+e^\xi)I=2\pi i\cdot\frac{e^{\xi/2}}{\pi i}=2e^{\xi/2},\qquad
   I=\frac2{e^{-\xi/2}+e^{\xi/2}}=\frac1{\cosh(\xi/2)}.
@@ -70,29 +74,15 @@ determined by those for large $t$, where the series converges extremely fast.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:laplace}
-For $\Re s>\Re a$: $\int_0^\infty e^{at}e^{-st}\dd
-t=\bigl[\frac{e^{-(s-a)t}}{-(s-a)}\bigr]_0^\infty=\frac1{s-a}$. In particular
-$\Lap(1)=\frac1s$, and $\cos\omega t=\frac12(e^{i\omega t}+e^{-i\omega t})$,
-$\sin\omega t=\frac1{2i}(e^{i\omega t}-e^{-i\omega t})$ give
-$\frac12\bigl(\frac1{s-i\omega}+\frac1{s+i\omega}\bigr)=\frac s{s^2+\omega^2}$
-and $\frac1{2i}\bigl(\frac1{s-i\omega}-\frac1{s+i\omega}\bigr)=\frac\omega{s^2
-  +\omega^2}$ (for $\Re s>\abs{\Im\omega}$).
-By Theorem~\ref*{book-transforms:thm:laplace}(i),
-multiplying $f$ by $t$ differentiates
-the transform and changes its sign; starting from $\frac1{s-a}$, induction gives
-$\Lap\bigl(t^{m-1}e^{at}\bigr)=\frac{(m-1)!}{(s-a)^m}$,
-and with $a=0$, $\Lap(t^n)=\frac{n!}{s^{n+1}}$.
-
-For $\alpha>-1$ (the function $t^\alpha$ is
-continuous on $(0,\infty)$ and integrable near $0$;
-the proof of Theorem~\ref*{book-transforms:thm:laplace}(i)
-still applies), and real
-$s>0$, the substitution $u=st$ gives
-$\int_0^\infty t^\alpha e^{-st}\dd t=s^{-\alpha
-  -1}\int_0^\infty u^\alpha e^{-u}\dd u=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$. Both sides are holomorphic on
-$\{\Re s>0\}$ (with the principal power
-$s^{\alpha+1}=e^{(\alpha+1)\Log s}$), so they agree there by
-the identity theorem.
+By Example~\ref*{book-transforms:ex:basic}, $\Lap(e^{\pm\omega t})=
+\frac1{s\mp\omega}$ for $\Re s>\abs\omega$. By linearity,
+$\Lap(\cosh\omega t)=\frac12\bigl(\frac1{s-\omega}+\frac1{s+\omega}\bigr)
+=\frac s{s^2-\omega^2}$ and $\Lap(\sinh\omega t)=\frac12\bigl(\frac1{s-\omega}
+-\frac1{s+\omega}\bigr)=\frac\omega{s^2-\omega^2}$ there. By
+Theorem~\ref*{book-transforms:thm:laplace}(i), multiplying by $t$
+differentiates the transform and changes its sign:
+$\Lap(t\sin\omega t)=-\frac d{ds}\frac\omega{s^2+\omega^2}=
+\frac{2\omega s}{(s^2+\omega^2)^2}$ for $\Re s>0$.
 
 If $\Lap f=1$, then by Theorem~\ref*{book-transforms:thm:laplace}(i)
 $1=\abs{F(s)}\le\frac M{s-c}\to0$

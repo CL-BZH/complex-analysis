@@ -65,8 +65,7 @@ $2\pi i$, this is $\frac{2\pi a}{(a^2-b^2)^{3/2}}$ again.
 Both integrands are rational, with denominator of degree at least $2$ more
 than the numerator and no real poles, so the formula
 $\int_\R R=2\pi i\sum_{\Im c>0}\Res(R,c)$ of
-Section~\ref*{book-residues:sec:integrals}
-applies.
+Proposition~\ref*{book-residues:prop:rational} applies.
 
 For $\frac1{1+z^4}$, the poles in the upper half-plane are $e^{i\pi/4}$ and
 $e^{3i\pi/4}$, simple, with residue
@@ -122,7 +121,19 @@ closed contour: $[-r,1-\eps]$, the upper
 semicircle $\alpha_\eps$ from $1-\eps$ to
 $1+\eps$ (centre $1$, traversed clockwise),
 $[1+\eps,r]$, and $\sigma_r$. It winds once
-around $i$ and not around $1$ or $-i$.
+around $i$ and not around $1$ or $-i$. Indeed, it lies in the closed upper
+half-plane, hence in the convex set $\{\Im z>-1\}$, where
+$\frac1{z+i}$ is holomorphic, so the winding number around $-i$ is $0$
+(Theorem~\ref*{book-cauchy-theorem:thm:star}). It avoids the ray
+$\{1-it:t\ge0\}$, and $\C$ minus that ray is star-shaped with respect to
+$1+i$ (as in the proof of Lemma~\ref*{book-residues:lem:rectangle}), so the
+winding number around $1$ is $0$. Finally, it differs from the contour
+$[-r,r]+\sigma_r$ of the proof of
+Proposition~\ref*{book-residues:prop:rational} by the
+closed contour formed by $\alpha_\eps$ and the segment from $1+\eps$ to
+$1-\eps$, which lies in the convex disc $\ball1{2\eps}$; for $\eps<\frac13$
+this disc misses $i$, so the two winding numbers around $i$ are equal, and
+the second is $1$.
 $\Res(f,i)=\frac1{(i-1)2i}=\frac1{-2-2i}=-\frac{1-i}4$ and $\Res(f,1)=\frac12$.
 Lemma~\ref*{book-residues:lem:small-arc},
 with the angle running from $\pi$ to $0$,
@@ -144,8 +155,11 @@ $-\frac12\int_\R\frac{\dd x}{x^2+1}=-\frac\pi2$.
 holomorphic on $\C\setminus\{0\}$, with a
 simple pole at $0$ of residue $1$. Use the contour $[-r,-\eps]$, the upper
 semicircle of radius $\eps$ around $0$
-clockwise, $[\eps,r]$, $\sigma_r$. There is
-no pole inside, so the integral is $0$. The small arc contributes $\to-i\pi$
+clockwise, $[\eps,r]$, $\sigma_r$. The contour avoids the ray
+$\{-it:t\ge0\}$, and $\C$ minus that ray is star-shaped with respect to
+$i$ and contains no pole of $f$, so the integral is $0$
+(Theorem~\ref*{book-cauchy-theorem:thm:star}). The small arc contributes
+$\to-i\pi$
 (Lemma~\ref*{book-residues:lem:small-arc}), and $\sigma_r$ contributes $\to0$ by
 Jordan's lemma with $g=\frac1z$. Therefore
 $\lim_{\eps\to0,r\to\infty}\bigl(\int_{-r}^{-\eps}
@@ -204,7 +218,9 @@ $\cot(\pm i\pi a)=\mp i\coth\pi a$, and both residues equal
 $\frac{\mp i\pi\coth\pi a}{\pm2ia}=-\frac{\pi\coth\pi a}{2a}$.
 For $N+\frac12>a$, the square $Q_N$ of
 Lemma~\ref*{book-residues:lem:cot-square}
-encloses $-N,\dots,N$ and $\pm ia$, and on $Q_N$,
+winds once around $-N,\dots,N$ and $\pm ia$, which lie inside it, and not
+around the other integers (Lemma~\ref*{book-residues:lem:rectangle}); on
+$Q_N$,
 $\abs f\le\frac{\pi B}{(N+\frac12)^2-a^2}$, so
 $\abs{\int_{Q_N}f}\le\frac{8(N+\frac12)\pi B}{(N+\frac12)^2-a^2}\to0$.
 By the residue theorem,

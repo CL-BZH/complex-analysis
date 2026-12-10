@@ -138,11 +138,11 @@ sphere ($J$ is the case $a=0$, $c=i$); we do not prove this (see Needham,
 \emph{Visual Complex Analysis}, Chapter~6).
 So the sphere, rather than the plane, is
 the natural home of Möbius maps, and $\infty$
-plays no special role there. In fact
-every conformal bijection of $\Chat$ is a Möbius map: such a map is meromorphic
-on $\C$ with a pole or a removable singularity at $\infty$, hence rational
-(\cref{laurent:thm:rational}), and \cref{conformal:exr:fixed} shows that an
-injective rational map is Möbius.
+plays no special role there. Conversely, the Möbius maps are the only
+injective rational maps of $\Chat$ (\cref{conformal:exr:fixed}); combined with
+\cref{laurent:thm:rational}, this shows that they are the only conformal
+bijections of $\Chat$, once holomorphy at $\infty$ has been defined. We do not
+use this fact.
 
 \begin{definition}[Generalised circle]
 \label{conformal:def:circle}
@@ -154,19 +154,23 @@ On the sphere, both are circles. In the plane, the circles and lines are
 exactly the zero sets of the equations
 \begin{equation}
 \label{conformal:eq:circle}
-  A\abs z^2+\bar Bz+B\bar z+C=0,\qquad A,C\in\R,\ B\in\C,\ \abs B^2>AC
+  \alpha\abs z^2+\bar\beta z+\beta\bar z+\gamma=0,\qquad
+  \alpha,\gamma\in\R,\ \beta\in\C,\ \abs\beta^2>\alpha\gamma
 \end{equation}
-(see also \cref{complex-plane:exr:circles}). Indeed, if $A\ne0$, divide by
-$A$ and complete the square with
+(see also \cref{complex-plane:exr:circles}). Indeed, if $\alpha\ne0$,
+divide by $\alpha$ and complete the square with
 \[
-  \abs{z+B/A}^2=\abs z^2+\frac{\bar Bz+B\bar z}A+\frac{\abs B^2}{A^2}:
+  \abs{z+\beta/\alpha}^2=\abs z^2+\frac{\bar\beta z+\beta\bar z}\alpha
+  +\frac{\abs\beta^2}{\alpha^2}:
 \]
 \eqref{conformal:eq:circle} becomes
-$\abs{z+B/A}^2=\frac{\abs B^2-AC}{A^2}$, the circle
-$C(-B/A;\sqrt{\abs B^2-AC}/\abs A)$. If $A=0$, then $B\ne0$ and the
-equation reads $2\Re(\bar Bz)=-C$: a line. Conversely, $C(c;r)$ is given by
-$A=1$, $B=-c$, $C=\abs c^2-r^2$, and every line has the form
-$\Re(\bar Bz)=t$ with $B\ne0$, $t\in\R$. For a line, $\infty$ is added to the
+$\abs{z+\beta/\alpha}^2=\frac{\abs\beta^2-\alpha\gamma}{\alpha^2}$, the
+circle with centre $-\beta/\alpha$ and radius
+$\sqrt{\abs\beta^2-\alpha\gamma}/\abs\alpha$. If $\alpha=0$, then
+$\beta\ne0$ and the equation reads $2\Re(\bar\beta z)=-\gamma$: a line.
+Conversely, $C(c;r)$ is given by $\alpha=1$, $\beta=-c$,
+$\gamma=\abs c^2-r^2$, and every line has the form $\Re(\bar\beta z)=t$
+with $\beta\ne0$, $t\in\R$. For a line, $\infty$ is added to the
 zero set to get the generalised circle.
 
 \begin{theorem}[Möbius maps preserve generalised circles]
@@ -176,18 +180,21 @@ A Möbius map sends every generalised circle onto a generalised circle.
 
 \begin{proof}
 By \cref{conformal:prop:generators} it suffices to check the generators.
-Translations, rotations and dilations clearly map circles to circles and
-lines to lines. For $J$, substitute $z=1/w$ in \eqref{conformal:eq:circle} and
-multiply by $\abs w^2$: $A+\bar B\bar w+Bw+C\abs w^2=0$,
-an equation of the same type
-with $(A,B,C)$ replaced by $(C,\bar B,A)$ and the same discriminant. Since
+An affine map $L(z)=az+b$, $a\ne0$, is a bijection of $\C$ (with inverse
+$w\mapsto(w-b)/a$) and fixes $\infty$. Since $\abs{L(z)-L(c)}=\abs a\abs{z-c}$,
+it maps $C(c;r)$ onto $C(L(c);\abs ar)$; and it maps the line
+$\{p+tv:t\in\R\}$, $v\ne0$, onto the line $\{L(p)+tav:t\in\R\}$. For $J$,
+substitute $z=1/w$ in \eqref{conformal:eq:circle} and multiply by
+$\abs w^2$: $\alpha+\bar\beta\bar w+\beta w+\gamma\abs w^2=0$, an equation
+of the same type with $(\alpha,\beta,\gamma)$ replaced by
+$(\gamma,\bar\beta,\alpha)$ and the same discriminant. Since
 $w=1/z$ is a bijection of $\C\setminus\{0\}$, a point $z\ne0$ satisfies the
 first equation iff $w=1/z$ satisfies the second; so $J$ maps the first set
 minus $\{0,\infty\}$ onto the second minus $\{0,\infty\}$. The points $0$ and
-$\infty$ are exchanged consistently: $0$ is on the first set iff $C=0$ iff
+$\infty$ are exchanged consistently: $0$ is on the first set iff $\gamma=0$ iff
 the second equation has no $\abs w^2$ term, that is, iff it describes a line,
 whose generalised circle contains $\infty=J(0)$; and symmetrically
-$\infty$ is on the first set iff $A=0$ iff the second equation has no
+$\infty$ is on the first set iff $\alpha=0$ iff the second equation has no
 constant term, iff $0=J(\infty)$ is on the second.
 So $J$ maps the generalised circle onto a generalised circle.
 \end{proof}
@@ -216,26 +223,84 @@ $T_2$.
 
 \begin{definition}[Cross-ratio]
 \label{conformal:def:cross-ratio}
-For distinct $z_1,z_2,z_3\in\Chat$, the \emph{cross-ratio}
-$(z,z_1,z_2,z_3)$ is $S(z)$, with $S$ the Möbius map of the proof of
-\cref{conformal:prop:three-points}.
+Let $z_1,z_2,z_3\in\Chat$ be distinct. The \emph{cross-ratio}
+$(z,z_1,z_2,z_3)$, $z\in\Chat$, is the value at $z$ of the Möbius map
+\[
+  S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}
+\]
+(if one $z_j$ is $\infty$, the two factors containing it are deleted).
 \end{definition}
 
-The cross-ratio is invariant under every Möbius map $T$:
-$(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$, because $S\circ T^{-1}$ is Möbius
-and sends $T(z_1),T(z_2),T(z_3)$ to
-$0,1,\infty$. Because three points determine a
-generalised circle, and the real line through $0,1,\infty$ is one, four distinct
-points lie on a generalised circle iff their cross-ratio is real
-(\cref{conformal:exr:cross-ratio}).
+By the proof of \cref{conformal:prop:three-points}, $S$ is the unique
+Möbius map sending $z_1,z_2,z_3$ to $0,1,\infty$.
+
+\begin{proposition}[Cross-ratio and generalised circles]
+\label{conformal:prop:cross-ratio}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For every Möbius map $T$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$.
+  \item Through three distinct points of $\Chat$ passes exactly one
+        generalised circle.
+  \item Four distinct points $z,z_1,z_2,z_3$ of $\Chat$ lie on one
+        generalised circle iff $(z,z_1,z_2,z_3)$ is real.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $S(z)=(z,z_1,z_2,z_3)$.
+
+(i) The map $S\circ T^{-1}$ is Möbius
+(\cref{conformal:prop:group}) and sends $T(z_1),T(z_2),T(z_3)$ to
+$0,1,\infty$. By uniqueness, it is the map $w\mapsto(w,Tz_1,Tz_2,Tz_3)$.
+Evaluate it at $w=Tz$.
+
+(ii) The set $\Gamma=S^{-1}(\R\cup\{\infty\})$ is a generalised circle
+(\cref{conformal:thm:circles}, applied to the Möbius map $S^{-1}$) through
+$z_1,z_2,z_3$. If $\Gamma'$ is a generalised circle through these points,
+$S(\Gamma')$ is a generalised circle through $0,1,\infty$. It contains
+$\infty$, so it is a line together with $\infty$, and the line passes
+through $0$ and $1$: it is $\R$. So $S(\Gamma')=S(\Gamma)$, and
+$\Gamma'=\Gamma$ because $S$ is a bijection of $\Chat$.
+
+(iii) By (ii) the points lie on one generalised circle iff $z\in\Gamma$,
+iff $S(z)\in\R\cup\{\infty\}$. As $z\ne z_3$, $S(z)\ne\infty$; so this
+holds iff $S(z)$ is real.
+\end{proof}
+
+\begin{corollary}[The two sides of a generalised circle]
+\label{conformal:cor:sides}
+Let $\Gamma$ be a generalised circle. Then $\Chat\setminus\Gamma$ has
+exactly two connected components, the \emph{sides} of $\Gamma$: the disc
+$\{\abs{z-c}<r\}$ and the set $\{\abs{z-c}>r\}\cup\{\infty\}$ if
+$\Gamma=C(c;r)$, and the two open half-planes if $\Gamma$ is a line
+together with $\infty$. A Möbius map $T$ sends each side of $\Gamma$ onto a
+side of $T(\Gamma)$, namely the side that contains $T(z)$ for any $z$ in
+the first side.
+\end{corollary}
+
+\begin{proof}
+In each case the two sets are open in $\Chat$, disjoint, and their union is
+$\Chat\setminus\Gamma$. Each is connected: a disc and a half-plane are
+convex; $\{\abs{z-c}>r\}$ is path-connected (an arc of a circle about $c$
+followed by a radial segment joins two of its points), and adding
+$\infty$, a point of its closure in $\Chat$, keeps it connected
+(\emph{Topology}, Chapter~19). So they are the components. By
+\cref{conformal:thm:circles} and \cref{conformal:prop:generators}, $T$ is a
+homeomorphism of $\Chat$ mapping $\Gamma$ onto $T(\Gamma)$, hence
+$\Chat\setminus\Gamma$ onto $\Chat\setminus T(\Gamma)$; a homeomorphism maps
+components onto components.
+\end{proof}
 
 \begin{example}[The Cayley map]
 \label{conformal:ex:cayley}
 $C(z)=\frac{z-i}{z+i}$ maps the upper half-plane
-$\Hp=\{\Im z>0\}$ onto $\D$: $\abs{C(z)}<1$ iff $z$
-is closer to $i$ than to $-i$, iff $\Im z>0$.
-It sends the real line onto the unit
-circle minus $\{1\}$, and $\infty$ to $1$.
+$\Hp=\{\Im z>0\}$ onto $\D$. For $z\in\C\setminus\{-i\}$,
+$\abs{C(z)}<1$ iff $z$ is closer to $i$ than to $-i$, iff $\Im z>0$; and
+$C$ is a bijection of $\Chat$ with $C(\infty)=1$ and $C(-i)=\infty$, both
+outside $\D$. So every point of $\D$ is $C(z)$ for exactly one $z$, which
+lies in $\Hp$: $C(\Hp)=\D$. In the same way ($\abs{C(z)}=1$ iff $\Im z=0$)
+it sends the real line onto the unit circle minus $\{1\}$, and $\infty$ to
+$1$.
 Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \end{example}
 
@@ -274,7 +339,8 @@ Its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \cref{conformal:ex:cayley}, plotted from the formula: the horizontal lines
 $\Im z=\frac12,1,2$ (blue) and the vertical half-lines $\Re z=-1,0,1$
 (orange) of $\Hp$ go to circles through $1=C(\infty)$, minus that point, and
-to arcs from the unit circle to $1$. They cross at right angles, as
+to arcs from the unit circle to $1$ (for $\Re z=0$, the diameter from $-1$
+to $1$). They cross at right angles, as
 conformality requires; $i$ goes to $0$.}
 \label{conformal:fig:cayley}
 \end{figure}
@@ -305,19 +371,38 @@ attains its maximum $1$ inside $\D$,
 so $g$ is a constant of modulus $1$.
 \end{proof}
 
-For $a\in\D$ let
+\begin{definition}[The maps $\varphi_a$]
+\label{conformal:def:phi}
+For $a\in\D$, $\varphi_a(z)=\dfrac{z-a}{1-\bar az}$.
+\end{definition}
+
+\begin{lemma}[Properties of $\varphi_a$]
+\label{conformal:lem:phi}
+Let $a\in\D$. Then $\varphi_a$ is a Möbius map with $\varphi_a(a)=0$ and
 \[
-  \varphi_a(z)=\frac{z-a}{1-\bar az}.
+  1-\abs{\varphi_a(z)}^2=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar az}^2};
 \]
-Then $\varphi_a$ is a Möbius map with $\varphi_a(a)=0$, and
-$1-\abs{\varphi_a(z)}^2=\frac{\abs{1-\bar az}^2-\abs{z-a}^2}{\abs{1-\bar
-az}^2}=\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{1-\bar az}^2}$. So
-$\abs{\varphi_a(z)}<1$ iff $\abs z<1$, and
-$\abs{\varphi_a(z)}=1$ iff $\abs z=1$. Since
-$\varphi_{-a}\circ\varphi_a=\mathrm{id}$ (substitute),
-$\varphi_a$ is an automorphism of $\D$ with inverse
-$\varphi_{-a}$. Moreover $\varphi_a'(0)=1-\abs a^2$
-and $\varphi_a'(a)=\frac1{1-\abs a^2}$.
+it maps $\D$ onto $\D$ and the unit circle onto itself, it is an
+automorphism of $\D$ with inverse $\varphi_{-a}$, and
+$\varphi_a'(0)=1-\abs a^2$, $\varphi_a'(a)=\frac1{1-\abs a^2}$.
+\end{lemma}
+
+\begin{proof}
+The matrix $\begin{psmallmatrix}1&-a\\-\bar a&1\end{psmallmatrix}$ has
+determinant $1-\abs a^2>0$, so $\varphi_a$ is Möbius. Expanding,
+$\abs{1-\bar az}^2-\abs{z-a}^2=1+\abs a^2\abs z^2-\abs z^2-\abs a^2
+=(1-\abs a^2)(1-\abs z^2)$ (the cross terms $-2\Re(\bar az)$ cancel), which
+gives the identity. So $\abs{\varphi_a(z)}<1$ iff $\abs z<1$, and
+$\abs{\varphi_a(z)}=1$ iff $\abs z=1$. Next,
+$\varphi_{-a}(\varphi_a(z))=\frac{\varphi_a(z)+a}{1+\bar a\varphi_a(z)}$;
+multiplying numerator and denominator by $1-\bar az$ gives
+$\frac{z-a+a-\abs a^2z}{1-\bar az+\bar az-\abs a^2}=z$. So
+$\varphi_{-a}\circ\varphi_a=\mathrm{id}$, and likewise
+$\varphi_a\circ\varphi_{-a}=\mathrm{id}$: $\varphi_a$ is a bijection of $\D$
+onto $\D$ with holomorphic inverse $\varphi_{-a}$. Finally
+$\varphi_a'(z)=\frac{1-\abs a^2}{(1-\bar az)^2}$ by the quotient rule, which
+gives the two values.
+\end{proof}
 
 \begin{theorem}[Automorphisms of the disc]
 \label{conformal:thm:aut-disc}
@@ -338,13 +423,56 @@ $\abs{g'(0)}=1$ and $g(z)=e^{i\theta}z$. Then
 $f=g\circ\varphi_a=e^{i\theta}\varphi_a$.
 \end{proof}
 
-Conjugating by the Cayley map, $\operatorname{Aut}(\Hp)
-  =C^{-1}\circ\operatorname{Aut}(\D)\circ C$ consists of the maps
-$\frac{az+b}{cz+d}$ with $a,b,c,d$ real and
-$ad-bc>0$, which may be normalised to $ad-bc=1$ by scaling the matrix
-(\cref{conformal:exr:half-plane} proves this). And
-$\operatorname{Aut}(\C)$ consists of the maps $az+b$, $a\ne0$
-(\cref{argument-principle:exr:injective} proves this).
+\begin{proposition}[Automorphisms of the plane and of the half-plane]
+\label{conformal:prop:aut-plane}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item $\operatorname{Aut}(\C)$ consists of the maps $z\mapsto az+b$ with
+        $a,b\in\C$, $a\ne0$. In particular an injective entire function
+        has this form.
+  \item $\operatorname{Aut}(\Hp)$ consists of the maps
+        $z\mapsto\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$ and $ad-bc=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The maps $az+b$, $a\ne0$, are holomorphic bijections of $\C$.
+Conversely, let $f$ be entire and injective; it is not constant. Consider
+its singularity at $\infty$, that is, that of $g(w)=f(1/w)$ at $0$. It is
+not essential: otherwise $f(\{\abs z>1\})=g(A(0;0,1))$ is dense in $\C$
+(Casorati--Weierstrass, \cref{laurent:thm:casorati}), while $f(\ball01)$ is
+open (\cref{argument-principle:thm:open}) and non-empty, so the two sets
+meet, and $f(z_1)=f(z_2)$ with $\abs{z_1}<1<\abs{z_2}$, contradicting
+injectivity. It is not removable, since $f$ would then be constant
+(\cref{laurent:prop:entire-pole}). So it is a pole, and $f$ is a
+non-constant polynomial (\cref{laurent:prop:entire-pole}). By
+\cref{argument-principle:thm:inverse}, $f'$ has no zero in $\C$; $f'$ is a
+polynomial of degree $\deg f-1$, which has a root unless it is constant
+(\cref{cauchy-formula:thm:fta}). So $\deg f=1$.
+
+(ii) \emph{These maps are automorphisms.} For $T(z)=\frac{az+b}{cz+d}$ with
+real coefficients and $ad-bc=1$,
+\[
+  \Im T(z)=\frac{\Im\bigl((az+b)(c\bar z+d)\bigr)}{\abs{cz+d}^2}
+  =\frac{(ad-bc)\Im z}{\abs{cz+d}^2}=\frac{\Im z}{\abs{cz+d}^2},
+\]
+so $T(\Hp)\subseteq\Hp$. The inverse $\frac{dw-b}{-cw+a}$ is of the same
+kind, so it also maps $\Hp$ into $\Hp$, and $T$ is a bijection of $\Hp$.
+
+\emph{There are no others.} Let $f\in\operatorname{Aut}(\Hp)$ and $C$ the
+Cayley map. Then $C\circ f\circ C^{-1}\in\operatorname{Aut}(\D)$ is Möbius
+(\cref{conformal:thm:aut-disc}), so $f$ is Möbius, hence a homeomorphism of
+$\Chat$ mapping $\Hp$ onto $\Hp$. It maps the boundary of $\Hp$ in $\Chat$,
+which is $\R\cup\{\infty\}$, onto itself (a homeomorphism maps closures
+onto closures and interiors onto interiors). So $p=f(0)$, $q=f(1)$,
+$r=f(\infty)$ lie in $\R\cup\{\infty\}$. The map $S'$ sending $p,q,r$ to
+$0,1,\infty$ (\cref{conformal:def:cross-ratio}) has real coefficients, and
+$f=S'^{-1}$ by \cref{conformal:prop:three-points} (both send $0,1,\infty$
+to $p,q,r$), so $f$ has a real matrix $M$. Dividing $M$ by
+$\sqrt{\abs{\det M}}$ makes $\det M=\pm1$; if it were $-1$, the
+computation above would give $\Im f(z)=-\Im z/\abs{cz+d}^2<0$ on $\Hp$. So
+$\det M=1$.
+\end{proof}
 
 \begin{mlthread}[Hyperbolic embeddings and the Poincaré disc]
 The disc carries the \emph{Poincaré metric}
@@ -395,8 +523,14 @@ Explicit conformal equivalences are built by composing a few standard maps.
   circles: $\frac{1+z}{1-z}$ maps $\D$ onto the
         right half-plane, since
         $\Re\frac{1+z}{1-z}=\frac{1-\abs z^2}{\abs{1-z}^2}$ and the inverse
-        is $\frac{w-1}{w+1}$; and a lens bounded by two circular arcs meeting at
-        $p,q$ onto a sector, by sending $p\mapsto0$ and $q\mapsto\infty$.
+        is $\frac{w-1}{w+1}$. And a lens $D_1\cap D_2$, where $D_1,D_2$ are
+        discs whose boundary circles meet at two points $p,q$, goes onto a
+        sector by a Möbius map $T$ with $T(p)=0$ and $T(q)=\infty$: $T$
+        maps each boundary circle onto a generalised circle through $0$
+        and $\infty$, that is, a line through $0$, and each $D_j$ onto one
+        of the half-planes it bounds (\cref{conformal:cor:sides}); as $T$
+        is a bijection, $T(D_1\cap D_2)$ is the intersection of two
+        half-planes bounded by lines through $0$, a sector.
 \end{itemize}
 
 \begin{example}[Strip to disc]
@@ -410,8 +544,15 @@ the disc to the strip, the two ends of the strip going to $\mp1$.
 
 \begin{example}[Slit plane to disc]
 \label{conformal:ex:slit}
-$U=\C\setminus(-\infty,0]$ is mapped onto the right half-plane by the principal
-square root, then onto $\D$ by $w\mapsto\frac{w-1}{w+1}$.
+$U=\C\setminus(-\infty,0]$ is mapped onto the right half-plane by the
+principal square root $z^{1/2}=e^{\frac12\Log z}=\abs z^{1/2}e^{i\Arg z/2}$:
+it is a bijection of $U$ onto $\{w\ne0:\abs{\Arg w}<\frac\pi2\}$, because
+$r\mapsto r^{1/2}$ is a bijection of $(0,\infty)$ and $\theta\mapsto
+\theta/2$ one of $(-\pi,\pi)$ onto $(-\frac\pi2,\frac\pi2)$
+(\cref{power-series:thm:periodic}(iii)), and a non-zero $w$ has $\Re w>0$
+iff $\abs{\Arg w}<\frac\pi2$ (the pitfall after
+\cref{power-series:thm:log}). Then $w\mapsto\frac{w-1}{w+1}$, the inverse of
+the map $\frac{1+z}{1-z}$ above, maps the right half-plane onto $\D$.
 So $z\mapsto\frac{\sqrt z-1}{\sqrt z+1}$ is a
 conformal equivalence of $U$ onto $\D$ sending $1$ to $0$.
 \end{example}
@@ -604,8 +745,8 @@ Find all Möbius maps of $\D$ onto the right half-plane sending $0$ to $1$.
 
 \begin{exercise}[Cross-ratio and circles]
 \label{conformal:exr:cross-ratio}
-Show that four distinct points of $\Chat$ lie on one generalised circle iff
-their cross-ratio is real.
+Use \cref{conformal:prop:cross-ratio} to decide whether $0,1,i,1+i$ lie on
+one generalised circle, and whether $0,1,i,2i$ do.
 \end{exercise}
 
 \begin{exercise}[Schwarz--Pick lemma]
@@ -621,10 +762,9 @@ Let $f\colon\D\to\D$ be holomorphic. Show that for $z,w\in\D$,
 
 \begin{exercise}[Automorphisms of the upper half-plane]
 \label{conformal:exr:half-plane}
-Show that $\operatorname{Aut}(\Hp)$ is the set of
-maps $\frac{az+b}{cz+d}$ with $a,b,c,d\in\R$ and
-$ad-bc=1$, and that $\pm$ the identity matrix are the only matrices giving the
-identity map.
+Show that $\pm$ the identity matrix are the only real matrices of
+determinant $1$ giving the identity map, and find the automorphisms of $\Hp$
+that fix $i$ (\cref{conformal:prop:aut-plane}).
 \end{exercise}
 
 \begin{exercise}[The Joukowski map]

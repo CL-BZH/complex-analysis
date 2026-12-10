@@ -63,18 +63,9 @@ $\cos\frac\pi4=\frac1{\sqrt2}=\prod_{n\ge1}\bigl(1-\frac1{4(2n-1)^2}\bigr)$.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:prescribed}
-Fix $R>0$. For the $n$ with $\abs{a_n}\ge R$
-(all but finitely many) and $\abs z\le R$,
-Lemma~\ref*{book-entire:lem:elementary} gives
-$\abs{1-E_p(z/a_n)}\le\abs{z/a_n}^{p+1}\le R^{p+1}\abs{a_n}^{-p-1}$,
-a summable bound. By
-Theorem~\ref*{book-entire:thm:holomorphic-product}
-the product converges uniformly on
-$\ball0R$ to a holomorphic function whose zeros are the zeros of the factors,
-that is the $a_n$ with their multiplicities
-($E_p$ vanishes only at $1$, simply).
-
-For $a_n=\sqrt n$: $\sum n^{-(p+1)/2}<\infty$ iff $p\ge2$. So
+For $a_n=\sqrt n$: $\sum n^{-(p+1)/2}<\infty$ iff $(p+1)/2>1$, iff $p\ge2$.
+So the remark applies from $p=2$ on, and by
+Remark~\ref*{book-entire:rem:genus}
 \[
   f(z)=\prod_{n\ge1}E_2\Bigl(\frac z{\sqrt n}\Bigr)=\prod_{n\ge1}\Bigl(1-\frac
   z{\sqrt n}\Bigr)\exp\Bigl(\frac z{\sqrt n}+\frac{z^2}{2n}\Bigr)

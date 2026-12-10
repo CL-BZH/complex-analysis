@@ -175,10 +175,19 @@ vanish there), so it has a holomorphic logarithm $g$ on the simply connected
 $\C$ (\cref{cauchy-formula:cor:log-simply-connected}).
 \end{proof}
 
-When $\sum\abs{a_n}^{-p-1}<\infty$ for a
-fixed $p$, the factors $E_p(z/a_n)$ suffice
-(\cref{entire:exr:prescribed}). For zeros at the non-zero integers, $p=1$
-works, and pairing $n$ with $-n$ even cancels the exponentials.
+\begin{remark}[Factors of bounded degree]
+\label{entire:rem:genus}
+If $\sum\abs{a_n}^{-p-1}<\infty$ for a fixed $p\ge0$, the factors
+$E_p(z/a_n)$ suffice: $\prod E_p(z/a_n)$ converges uniformly on compact sets
+to an entire function with zeros exactly at the $a_n$, with multiplicity.
+Indeed, for $R>0$, $\abs z\le R$ and the $n$ with $\abs{a_n}\ge R$ (all but
+finitely many), \cref{entire:lem:elementary} gives
+$\abs{1-E_p(z/a_n)}\le\abs{z/a_n}^{p+1}\le R^{p+1}\abs{a_n}^{-p-1}$, a
+summable bound, and \cref{entire:thm:holomorphic-product} applies on
+$\ball0R$ ($E_p$ vanishes only at $1$, simply). For zeros at the non-zero
+integers, $p=1$ works, and pairing $n$ with $-n$ even cancels the
+exponentials.
+\end{remark}
 
 \begin{theorem}[Mittag-Leffler]
 \label{entire:thm:mittag-leffler}
@@ -235,7 +244,9 @@ On the square $Q_N$ of
 \cref{residues:lem:cot-square} ($N>\abs z$),
 $\abs f\le\frac{\pi B}{(N+\frac12)(N+\frac12-\abs z)}$, and $Q_N$ has length
 $8(N+\frac12)$, so $\abs{\int_{Q_N}f}\le\frac{8\pi B}{N+\frac12-\abs z}\to0$.
-The residue theorem gives
+The point $z$ lies inside $Q_N$ ($\abs{\Re z},\abs{\Im z}\le\abs z<N$), so
+$Q_N$ winds once around $z$ and around $-N,\dots,N$, and not around the
+other integers (\cref{residues:lem:cot-square}). The residue theorem gives
 \[
   \frac{\pi\cot\pi z}z-\frac1{z^2}+\sum_{0<\abs
   n\le N}\frac1{n(n-z)}\longrightarrow0.
@@ -419,10 +430,18 @@ where $\gamma=\lim(1+\frac12+\dots+\frac1n-\ln n)$ is Euler's constant.
 \end{theorem}
 
 \begin{proof}
-For $\Re z>0$, the substitution $t=nu$ and $n$ integrations by parts give
+For $\Re z>0$ and $n\ge0$ let $I_n(z)=\int_0^1(1-u)^nu^{z-1}\dd u$. Then
+$I_0(z)=\frac1z$, and for $n\ge1$ an integration by parts, whose boundary
+terms vanish since $\Re z>0$, gives
+\[
+  I_n(z)=\Bigl[(1-u)^n\frac{u^z}z\Bigr]_0^1+\frac nz\int_0^1(1-u)^{n-1}u^z
+  \dd u=\frac nzI_{n-1}(z+1).
+\]
+By induction on $n$, $I_n(z)=\frac{n!}{z(z+1)\cdots(z+n)}$. The
+substitution $t=nu$ then gives
 \[
   \int_0^n\Bigl(1-\frac tn\Bigr)^nt^{z-1}\dd
-  t=n^z\int_0^1(1-u)^nu^{z-1}\dd u=\frac{n^z\,n!}{z(z+1)\cdots(z+n)}.
+  t=n^zI_n(z)=\frac{n^z\,n!}{z(z+1)\cdots(z+n)}.
 \]
 As $n\to\infty$, $(1-\frac tn)^n\mathbf 1_{[0,n]}(t)\to e^{-t}$, and
 $0\le(1-\frac tn)^n\le e^{-t}$ on $[0,n]$ since $1-x\le e^{-x}$; so by
@@ -445,12 +464,18 @@ the expression converges, for every $z$, to the entire function on the right,
 which equals $1/\Gamma$ on $\{\Re z>0\}$, hence on $\C$.
 \end{proof}
 
-Taking logarithmic derivatives (\cref{entire:thm:holomorphic-product}) gives
-the \emph{digamma function}
+Taking logarithmic derivatives gives the \emph{digamma function}: for
+$z\in\C\setminus\{0,-1,-2,\dots\}$,
 \[
   \psi(z)=\frac{\Gamma'(z)}{\Gamma(z)}=-\gamma-\frac1z+\sum_{k\ge1}\Bigl(\frac1k
     -\frac1{z+k}\Bigr).
 \]
+Indeed, $F=1/\Gamma$ has $F'/F=-\Gamma'/\Gamma$ off the zeros of $F$, which
+are $0,-1,-2,\dots$; and by the product rule and
+\cref{entire:thm:holomorphic-product}, applied to $\prod(1+\frac
+zk)e^{-z/k}$, the logarithmic derivative of $ze^{\gamma z}\prod_k
+(1+\frac zk)e^{-z/k}$ is $\frac1z+\gamma+\sum_k\bigl(\frac1{z+k}-\frac1k
+\bigr)$ there.
 
 \begin{mlthread}[The digamma function in variational inference]
 For a Dirichlet distribution with parameters $\alpha_1,\dots,\alpha_K>0$ and
@@ -642,11 +667,9 @@ $\prod_{n\ge1}\Bigl(1-\frac1{4(2n-1)^2}\Bigr)=\frac1{\sqrt2}$.
 
 \begin{exercise}[Prescribed zeros]
 \label{entire:exr:prescribed}
-Let $a_n\ne0$, $\abs{a_n}\to\infty$, and $p\ge0$
-with $\sum\abs{a_n}^{-p-1}<\infty$. Show that
-$\prod E_p(z/a_n)$ converges to an entire function with zeros exactly at the
-$a_n$. Write down an entire function whose zeros are the points $\sqrt n$,
-$n\ge1$, all simple.
+Using \cref{entire:rem:genus}, write down an entire function whose zeros are
+the points $\sqrt n$, $n\ge1$, all simple. What is the smallest $p$ for
+which the remark applies?
 \end{exercise}
 
 \begin{exercise}[Partial fractions of $1/\sin^2$]

@@ -62,9 +62,10 @@ Let $U\subseteq\C$ be open. If $u$ is harmonic on $U$ and $\cball
 cr\subseteq U$, then $u(c)=\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$.
 \end{essthm}
 
-\begin{essdef}[1]{Local mean value property}{}
+\begin{essdef}[1]{Local mean value property}{harmonic:def:local-mvp}
 Let $U\subseteq\C$ be open. A continuous $u\colon U\to\R$ has the local mean
-value property if every $c\in U$ has a radius $\rho_c>0$ such that $u(c)=
+value property if every $c\in U$ has a radius $\rho_c>0$ with $\ball c
+{\rho_c}\subseteq U$ such that $u(c)=
 \frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$ for all $0<r<\rho_c$.
 \end{essdef}
 
@@ -97,7 +98,7 @@ harmonic on $U$ and equal on $\partial U$, then $u_1=u_2$.
 
 \esssection{The Poisson integral}
 
-\begin{essdef}[3]{Poisson kernel}{}
+\begin{essdef}[3]{Poisson kernel}{harmonic:def:poisson}
 For $z\in\D$ and $\zeta\in\partial\D$, the Poisson kernel is
 $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and
 $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and $\theta\in\R$.
@@ -149,7 +150,7 @@ P_r(s)<\eps$ for $r$ near $1$.
 \emph{Step 3: uniqueness} is \bk{harmonic:cor:uniqueness}.
 \end{essproof}
 
-\begin{essthm}[2]{Dirichlet problem on any disc}{}
+\begin{essthm}[2]{Dirichlet problem on any disc}{harmonic:prop:dirichlet-disc}
 Let $c\in\C$, $R>0$ and $\varphi$ a continuous real function on the
 circle $\abs{z-c}=R$. By scaling and translation of the solution on $\D$
 (\bk{harmonic:thm:dirichlet}), the Poisson integral

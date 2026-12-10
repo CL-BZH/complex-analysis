@@ -110,9 +110,46 @@ Consequently $R=\sup\{\abs{z-a}:\text{the series converges at }z\}$: two
 power series centred at $a$ that converge at the same points have the same
 radius. The open disc $\ball aR$ is the \emph{disc of convergence}. On its
 boundary
-circle anything can happen (\cref{power-series:ex:boundary}). When the limit
-exists, the ratio test gives $R=\lim\abs{c_n/c_{n+1}}$
-(\cref{power-series:exr:ratio}).
+circle anything can happen (\cref{power-series:ex:boundary}).
+
+\begin{proposition}[Ratio test]
+\label{power-series:prop:ratio}
+Let $c_n\ne0$ for $n\ge n_0$. Then
+\[
+  \liminf\Bigl\lvert\frac{c_{n+1}}{c_n}\Bigr\rvert
+  \le\liminf\abs{c_n}^{1/n}\le\limsup\abs{c_n}^{1/n}
+  \le\limsup\Bigl\lvert\frac{c_{n+1}}{c_n}\Bigr\rvert .
+\]
+In particular, if $\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$, the radius of
+convergence of $\sum c_n(z-a)^n$ is $\ell$.
+\end{proposition}
+
+\begin{proof}
+The middle inequality holds for every sequence.
+
+\emph{Right inequality.} Let $\beta=\limsup\abs{c_{n+1}/c_n}$; if
+$\beta=\infty$ there is nothing to prove. For $\beta'>\beta$ there is
+$N\ge n_0$ with $\abs{c_{n+1}}\le\beta'\abs{c_n}$ for $n\ge N$, hence, by
+induction, $\abs{c_n}\le\abs{c_N}\beta'^{\,n-N}$ for $n\ge N$. So
+$\abs{c_n}^{1/n}\le(\abs{c_N}\beta'^{-N})^{1/n}\beta'$, and the right side
+tends to $\beta'$ because $s^{1/n}\to1$ for every $s>0$. Hence
+$\limsup\abs{c_n}^{1/n}\le\beta'$ for every $\beta'>\beta$, that is,
+$\limsup\abs{c_n}^{1/n}\le\beta$.
+
+\emph{Left inequality.} Let $\alpha=\liminf\abs{c_{n+1}/c_n}$; if
+$\alpha=0$ there is nothing to prove. For $0<\alpha'<\alpha$ there is
+$N\ge n_0$ with $\abs{c_{n+1}}\ge\alpha'\abs{c_n}$ for $n\ge N$, hence
+$\abs{c_n}\ge\abs{c_N}\alpha'^{\,n-N}$ for $n\ge N$, and
+$\abs{c_n}^{1/n}\ge(\abs{c_N}\alpha'^{-N})^{1/n}\alpha'\to\alpha'$, since
+$c_N\ne0$. So $\liminf\abs{c_n}^{1/n}\ge\alpha'$ for every
+$\alpha'<\alpha$, that is, $\liminf\abs{c_n}^{1/n}\ge\alpha$.
+
+\emph{The limit case.} If $\abs{c_n/c_{n+1}}\to\ell$, then
+$\abs{c_{n+1}/c_n}\to1/\ell$ (with $1/0=\infty$ and $1/\infty=0$), so the
+four quantities of the chain equal $1/\ell$. Hence
+$\lim\abs{c_n}^{1/n}=1/\ell$, and $R=\ell$ by
+\cref{power-series:def:power-series}.
+\end{proof}
 
 \begin{example}[Three radii]
 \label{power-series:ex:radii}
@@ -154,7 +191,7 @@ $c_n=\dfrac{f^{(n)}(a)}{n!}$.
 \begin{proof}
 We may take $a=0$.
 
-\emph{Same radius.} $n^{1/n}\to1$ (since $\log n/n\to0$), so for $\eps>0$
+\emph{Same radius.} $n^{1/n}\to1$ (since $\ln n/n\to0$), so for $\eps>0$
 and $n$ large, $(1-\eps)\abs{c_n}^{1/n}\le\abs{nc_n}^{1/n}\le(1+\eps)
 \abs{c_n}^{1/n}$, and
 $\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$ (also when it is $0$ or
@@ -209,14 +246,14 @@ Both series define the same function $f$ on $\ball ar$, and by
 
 \begin{definition}[Exponential]
 \label{power-series:def:exp}
-$\exp z=e^z=\displaystyle\sum_{n=0}^\infty\frac{z^n}{n!}$ for $z\in\C$.
+$\exp z=e^z=\displaystyle\sum_{n=0}^\infty\frac{z^n}{n!}$ for $z\in\C$
+(the series converges for every $z$: \cref{power-series:ex:radii}(b)).
 \end{definition}
 
-The series has infinite radius of convergence
-(\cref{power-series:ex:radii}), so $\exp$ is entire, and term-by-term
-differentiation gives $\exp'=\exp$. For real $x$ it is the real exponential
-(the real exponential is characterised by $y'=y$, $y(0)=1$, or by the same
-series); in particular $e^x>0$.
+The series has infinite radius of convergence, so $\exp$ is entire, and
+term-by-term differentiation (\cref{power-series:thm:holomorphic}) gives
+$\exp'=\exp$. For real $x$ it is the real exponential, which real calculus
+defines by the same series (or characterises by $y'=y$, $y(0)=1$).
 
 \begin{theorem}[Properties of the exponential]
 \label{power-series:thm:exp}
@@ -235,7 +272,9 @@ $g'(z)=e^ze^{c-z}-e^ze^{c-z}=0$, so $g$ is constant on $\C$
 $c=z+w$, this is $e^ze^w=e^{z+w}$. Then $e^ze^{-z}=e^0=1$.
 (ii) The partial sums of the series at $\conj z$ are the conjugates of those
 at $z$ (the coefficients are real), and conjugation is continuous.
-(iii) $\abs{e^{iy}}^2=e^{iy}\conj{e^{iy}}=e^{iy}e^{-iy}=1$ by (i) and (ii); so
+(iii) $\abs{e^{iy}}^2=e^{iy}\conj{e^{iy}}=e^{iy}e^{-iy}=1$ by (i) and (ii).
+For real $x$, $e^{x/2}$ is real (the coefficients are real) and non-zero
+by (i), so $e^x=(e^{x/2})^2>0$. Hence
 $\abs{e^{x+iy}}=\abs{e^x}\abs{e^{iy}}=e^x$.
 \end{proof}
 
@@ -268,23 +307,42 @@ $i^{2k+1}+(-i)^{2k+1}=0$ and $i^{2k+1}-(-i)^{2k+1}=2i(-1)^k$. Divide by $2$,
 respectively $2i$.
 \end{proof}
 
-Both functions are entire, $\cos'=-\sin$, $\sin'=\cos$,
-and directly from the definitions:
+\begin{proposition}[Derivatives and Euler's formula]
+\label{power-series:prop:euler}
+The cosine and the sine are entire, with $\cos'=-\sin$ and $\sin'=\cos$.
+For $z\in\C$,
 \[
   e^{iz}=\cos z+i\sin z\quad\text{(Euler's formula)},\qquad
-  \cos^2z+\sin^2z=1,
+  \cos^2z+\sin^2z=1 .
 \]
-the second because $(\cos z+i\sin z)(\cos z-i\sin z)=e^{iz}e^{-iz}=1$. The
-addition formulas follow from $e^{i(z+w)}=e^{iz}e^{iw}$
-(\cref{power-series:exr:addition}). For real $x$, $\cos x$ and $\sin x$ are
-real (real coefficients) and are the functions of real calculus (they have
-the same Taylor series); so
-$e^{ix}=\cos x+i\sin x$ is consistent with the notation of
-\cref{ch:complex-plane}, and for $z=x+iy$,
+For real $x$ and $y$, $\cos x$ and $\sin x$ are real and are the functions
+of real calculus, and $e^{x+iy}=e^x(\cos y+i\sin y)$.
+\end{proposition}
+
+\begin{proof}
+$z\mapsto e^{\pm iz}$ is entire with derivative $\pm ie^{\pm iz}$, by the
+chain rule (\cref{differentiability:prop:rules}). Hence $\cos$ and $\sin$
+are entire, with
 \[
-  e^z=e^x(\cos y+i\sin y),
+  \cos'z=\frac{ie^{iz}-ie^{-iz}}2=-\frac{e^{iz}-e^{-iz}}{2i}=-\sin z,
+  \qquad
+  \sin'z=\frac{ie^{iz}+ie^{-iz}}{2i}=\cos z .
 \]
-which is the function of \cref{differentiability:ex:exp-cr}.
+Adding $\cos z=\frac{e^{iz}+e^{-iz}}2$ and
+$i\sin z=\frac{e^{iz}-e^{-iz}}2$ gives Euler's formula. In the same way
+$\cos z-i\sin z=e^{-iz}$, so $\cos^2z+\sin^2z=(\cos z+i\sin z)(\cos
+z-i\sin z)=e^{iz}e^{-iz}=1$ by \cref{power-series:thm:exp}(i). For real
+$x$, the series of \cref{power-series:lem:trig-series} have real
+coefficients, so $\cos x$ and $\sin x$ are real, and they are the Taylor
+series by which real calculus defines (or with which it identifies) the
+real cosine and sine. Finally $e^{x+iy}=e^xe^{iy}=e^x(\cos y+i\sin y)$ by
+\cref{power-series:thm:exp}(i) and Euler's formula.
+\end{proof}
+
+The addition formulas follow from $e^{i(z+w)}=e^{iz}e^{iw}$
+(\cref{power-series:exr:addition}). So $e^{ix}=\cos x+i\sin x$ is
+consistent with the notation of \cref{ch:complex-plane}, and $e^z$ is the
+function $e^x(\cos y+i\sin y)$ of \cref{differentiability:ex:exp-cr}.
 
 We now define $\pi$ and prove the facts about $\cos$ and $\sin$ that
 \cref{ch:complex-plane} borrowed from real trigonometry.
@@ -479,10 +537,24 @@ holomorphic (no $\abs\cdot$, no comparisons).
 % =====================================================================
 
 Since $\exp$ is not injective, it has no global inverse; but it is
-surjective onto $\C\setminus\{0\}$: if $w=\abs we^{i\theta}$, then
-$e^{\ln\abs w+i\theta}=w$. The solutions of $e^z=w$ are exactly
-$\ln\abs w+i(\theta+2\pi k)$, $k\in\Z$, by
-\cref{power-series:thm:periodic}.
+surjective onto $\C\setminus\{0\}$.
+
+\begin{proposition}[Solving $e^z=w$]
+\label{power-series:prop:exp-onto}
+$\exp$ maps $\C$ onto $\C\setminus\{0\}$. If $w=\abs we^{i\theta}\ne0$,
+with $\theta$ an argument of $w$, the solutions of $e^z=w$ are exactly the
+numbers $\ln\abs w+i(\theta+2\pi k)$, $k\in\Z$.
+\end{proposition}
+
+\begin{proof}
+$e^z\ne0$ for all $z$ (\cref{power-series:thm:exp}(i)). Let $w\ne0$ and
+$z_0=\ln\abs w+i\theta$. Then $e^{z_0}=e^{\ln\abs w}e^{i\theta}=\abs
+we^{i\theta}
+=w$, by \cref{power-series:thm:exp}(i) and since $e^{\ln s}=s$ for $s>0$
+(real calculus). If $e^z=w$, then $e^{z-z_0}=e^z/e^{z_0}=1$, so
+$z-z_0\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)). Conversely
+$e^{z_0+2\pi ik}=e^{z_0}=w$ (\cref{power-series:thm:periodic}(i)).
+\end{proof}
 
 \begin{definition}[Branch of the logarithm]
 \label{power-series:def:branch}
@@ -538,7 +610,11 @@ $\Log(-i)=-\frac{i\pi}2$. When $zw\notin(-\infty,0]$,
 the two sides differ by an element of
 $2\pi i\Z$, since both have exponential $zw$
 (\cref{power-series:thm:exp,power-series:thm:periodic}). They agree when
-$\Arg z+\Arg w\in(-\pi,\pi)$, for instance when $\Re z,\Re w>0$: then
+$\Arg z+\Arg w\in(-\pi,\pi)$, for instance when $\Re z,\Re w>0$. (Indeed
+$\Re z=\abs z\cos\Arg z$, and $\cos\le0$ on $[\frac\pi2,\pi]$: there
+$\cos t=-\cos(\pi-t)$, by $e^{i(\pi-t)}=e^{i\pi}e^{-it}=-e^{-it}$, and
+$\cos>0$ on $[0,\frac\pi2)$, where it has no zero and $\cos0=1$. As
+$\cos$ is even, $\Re z>0$ forces $\abs{\Arg z}<\frac\pi2$.) Then
 $\Log z+\Log w=\ln\abs{zw}+i(\Arg z+\Arg w)$ is a logarithm of $zw$ with
 imaginary part in $(-\pi,\pi)$, and $\Arg(zw)$ is the only argument of
 $zw$ in that interval. There is no branch of the logarithm on
@@ -581,15 +657,24 @@ a fixed $a\in\C\setminus(-\infty,0]$, the
 $\log a$ may be used instead of $\Log a$; the choice must be stated).
 \end{definition}
 
-The principal power is holomorphic on $\C\setminus(-\infty,0]$ with
-$\frac d{dz}z^\alpha=\alpha z^{\alpha-1}$: by the chain rule
-(\cref{differentiability:prop:rules}) and \cref{power-series:thm:log},
+\begin{proposition}[Principal powers are holomorphic]
+\label{power-series:prop:powers}
+For $\alpha\in\C$, the principal power $z\mapsto z^\alpha$ is holomorphic
+on $\C\setminus(-\infty,0]$ with $\frac d{dz}z^\alpha=\alpha
+z^{\alpha-1}$. For $\alpha=n\in\Z$ it is $z^n$, and for an integer $n\ge1$,
+$(z^{1/n})^n=z$: $z^{1/n}$ is a holomorphic $n$-th root.
+\end{proposition}
+
+\begin{proof}
+By the chain rule (\cref{differentiability:prop:rules}) and
+\cref{power-series:thm:log}(i),
 $\frac d{dz}e^{\alpha\Log z}=e^{\alpha\Log z}\cdot\frac\alpha z
 =\alpha e^{\alpha\Log z}e^{-\Log z}=\alpha e^{(\alpha-1)\Log z}$, using
-$e^{u+v}=e^ue^v$ (\cref{power-series:thm:exp}).
-For integer $\alpha=n$ it agrees with $z^n$, since $e^{n\Log z}=(e^{\Log z})^n$.
-For $\alpha=\frac1n$ it is a holomorphic $n$-th root:
-$(z^{1/n})^n=e^{\Log z}=z$.
+$\frac1z=e^{-\Log z}$ and $e^{u+v}=e^ue^v$ (\cref{power-series:thm:exp}).
+For $\alpha=n\in\Z$, $e^{n\Log z}=(e^{\Log z})^n=z^n$ by
+\cref{power-series:thm:exp}(i), applied $\abs n$ times. For
+$\alpha=\frac1n$, $(e^{\frac1n\Log z})^n=e^{\Log z}=z$ in the same way.
+\end{proof}
 
 \begin{example}[$i^i$]
 \label{power-series:ex:ii}
@@ -651,13 +736,11 @@ Find the radius of convergence of $\sum n^3z^n$, $\sum\frac{z^n}{n^n}$,
 $\sum(2^n+3^n)z^n$, $\sum z^{n!}$ and $\sum\frac{(n!)^2}{(2n)!}z^n$.
 \end{exercise}
 
-\begin{exercise}[The ratio test]
+\begin{exercise}[When the ratio test does not apply]
 \label{power-series:exr:ratio}
-Show that if $c_n\ne0$ for large $n$ and
-$\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$,
-then the radius of convergence of $\sum c_nz^n$ is $\ell$.
-\hint{show that $\liminf\abs{c_{n+1}/c_n}\le\liminf\abs{c_n}^{1/n}
-\le\limsup\abs{c_n}^{1/n}\le\limsup\abs{c_{n+1}/c_n}$.}
+Let $c_n=2^{-n}$ for even $n$ and $c_n=3^{-n}$ for odd $n$. Show that
+$\abs{c_{n+1}/c_n}$ has no limit, and find the radius of convergence of
+$\sum c_nz^n$.
 \end{exercise}
 
 \begin{exercise}[Summation by parts]
@@ -676,16 +759,14 @@ $\sin(z+w)=\sin z\cos w+\cos z\sin w$ for complex $z,w$. Deduce
 $\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$.
 \end{exercise}
 
-\begin{exercise}[Zeros of sine and cosine]
+\begin{exercise}[Two equations]
 \label{power-series:exr:trig-zeros}
-Show that $\sin z=0$ iff $z\in\pi\Z$, and $\cos z=0$ iff
-$z\in\frac\pi2+\pi\Z$. Solve $\cos z=2$ and $e^z=-1-i$.
+Solve $\cos z=2$ and $e^z=-1-i$.
 \end{exercise}
 
 \begin{exercise}[Complex powers]
 \label{power-series:exr:powers}
-Show that $z\mapsto z^\alpha$ is holomorphic on $\C\setminus(-\infty,0]$ with
-derivative $\alpha z^{\alpha-1}$. Find all values of $(-1)^{1/3}$ and of
+Find all values of $(-1)^{1/3}$ and of
 $2^i$ (all branches), and give $z,w$ with $(zw)^{1/2}\ne z^{1/2}w^{1/2}$
 (principal branches).
 \end{exercise}

@@ -65,6 +65,13 @@ zero of $f$ at $0$, $(a_n)$ lists the other zeros with multiplicity, and
 $g$ is entire.
 \end{essthm}
 
+\begin{essthm}[2]{Factors of bounded degree}{entire:rem:genus}
+If $a_n\ne0$, $\abs{a_n}\to\infty$ and $\sum\abs{a_n}^{-p-1}<\infty$ for
+some integer $p\ge0$, then $\prod E_p(z/a_n)$ converges uniformly on
+compact sets to an entire function with zeros exactly at the $a_n$, with
+multiplicity.
+\end{essthm}
+
 \begin{essthm}[2]{Mittag-Leffler}{entire:thm:mittag-leffler}
 Let $(b_n)$ be distinct complex numbers with $\abs{b_n}\to\infty$, and
 $Q_n$ non-zero polynomials without constant term. There is a function
@@ -186,7 +193,7 @@ $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for $m\ge1$.
 \begin{steps}
   \item List the non-zero zeros $a_n$ with multiplicity (finitely many, or
         with $\abs{a_n}\to\infty$), find an integer $p\ge0$ with
-        $\sum\abs{a_n}^{-p-1}<\infty$ (\exr{entire:exr:prescribed}), and take
+        $\sum\abs{a_n}^{-p-1}<\infty$ (\bk{entire:rem:genus}), and take
         $z^m\prod E_p(z/a_n)$, with $m$ the order at $0$ and $E_p$ the
         elementary factors: $E_0(z)=1-z$,
         $E_p(z)=(1-z)\exp\bigl(z+\frac{z^2}2+\dots+\frac{z^p}p\bigr)$.
@@ -223,22 +230,25 @@ $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for $m\ge1$.
   \item \exr{entire:exr:cos}: $\cos\pi z=\prod_{n\ge1}\bigl(1-\frac{4z^2}
         {(2n-1)^2}\bigr)$, and $\prod_{n\ge1}\bigl(1-\frac1{4(2n-1)^2}
         \bigr)=\frac1{\sqrt2}$ (\stars{1}).
-  \item \exr{entire:exr:prescribed}: for $a_n\ne0$ with $\abs{a_n}\to\infty$
-        and $p\ge0$ with $\sum\abs{a_n}^{-p-1}<\infty$, the product $\prod
-        E_p(z/a_n)$ of elementary factors (\bk{entire:def:elementary}) is
-        entire with zeros exactly at the $a_n$ (\stars{2}).
+  \item \exr{entire:exr:prescribed}: $\prod_{n\ge1}E_2(z/\sqrt n)$ of
+        elementary factors (\bk{entire:def:elementary}) is entire with
+        simple zeros exactly at the $\sqrt n$; the bound of
+        \bk{entire:rem:genus} needs $p\ge2$ (\stars{2}).
   \item \exr{entire:exr:sin-squared}: $\frac{\pi^2}{\sin^2\pi z}=
         \sum_{n\in\Z}\frac1{(z-n)^2}$ for $z\notin\Z$, and
         $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$ again (\stars{2}).
-  \item \exr{entire:exr:gamma-values}: $\Gamma(\frac12)=\sqrt\pi$, the
-        Gaussian integral, $\Gamma(n+\frac12)$, $\abs{\Gamma(iy)}^2$
+  \item \exr{entire:exr:gamma-values}: $\Gamma(\frac12)=\sqrt\pi$, hence
+        $\int_\R e^{-x^2}\dd x=\sqrt\pi$; $\Gamma(n+\frac12)$;
+        $\abs{\Gamma(iy)}^2=\frac\pi{y\sinh\pi y}$ for real $y\ne0$
         (\stars{3}).
-  \item \exr{entire:exr:digamma}: the digamma function
-        $\psi=\Gamma'/\Gamma$; $\Gamma'(1)=-\gamma$, with $\gamma$
-        Euler's constant (\stars{1}).
+  \item \exr{entire:exr:digamma}: for the digamma function
+        $\psi=\Gamma'/\Gamma$, $\psi(1)=-\gamma$ ($\gamma$ Euler's
+        constant), $\psi(z+1)=\psi(z)+\frac1z$,
+        $\psi'(z)=\sum_{k\ge0}(z+k)^{-2}$, $\psi'(1)=\frac{\pi^2}6$ and
+        $\Gamma'(1)=-\gamma$ (\stars{1}).
   \item \exr{entire:exr:duplication}: $\Gamma(z)\Gamma(z+\frac12)=
         2^{1-2z}\sqrt\pi\,\Gamma(2z)$ (\stars{1}).
-  \item \exr{entire:exr:zeta-values}: $\zeta(-3)$, and $\zeta<0$ on
-        $(0,1)$.
+  \item \exr{entire:exr:zeta-values}: $\zeta(-3)=\frac1{120}$, and
+        $\zeta<0$ on $(0,1)$ (\stars{1}).
 \end{tight}
 \end{essexercises}

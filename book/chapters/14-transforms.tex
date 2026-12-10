@@ -41,23 +41,41 @@ For $f$ integrable on $\R$ we write
 \]
 the convention of \cref{cauchy-theorem:ex:gaussian}
 (\cref{residues:ex:cauchy} computes an integral with $e^{+ix\xi}$, that is,
-an inverse transform). For $a>0$
-let $S_a=\{z:\abs{\Im z}<a\}$, and let
-$\mathcal F_a$ (for ``Fourier'', at width $a$) be the class of functions $f$
-holomorphic on $S_a$ for which there is $A>0$ with
+an inverse transform).
+
+\begin{definition}[The class $\mathcal F_a$]
+\label{transforms:def:class}
+For $a>0$ let $S_a=\{z:\abs{\Im z}<a\}$. The class $\mathcal F_a$ (for
+``Fourier'', at width $a$) consists of the functions $f$ holomorphic on
+$S_a$ for which there is $A>0$ with
 \[
   \abs{f(x+iy)}\le\frac A{1+x^2}\qquad(x+iy\in S_a).
 \]
-Examples are $e^{-x^2}$ (in every $\mathcal F_a$, since
-$\abs{e^{-z^2}}=e^{y^2-x^2}\le e^{a^2}e^{-x^2}$),
-$\frac1{1+x^2}$ (in $\mathcal F_a$ for $a<1$, since
-$\abs{z\mp i}^2=x^2+(y\mp1)^2\ge(1-a)^2(1+x^2)$, so
-$\abs{1+z^2}\ge(1-a)^2(1+x^2)$) and
-$\frac1{\cosh\pi x}$ (in $\mathcal F_a$ for $a<\frac12$, since
-$\abs{\cosh\pi z}^2=\sinh^2\pi x+\cos^2\pi y\ge\sinh^2\pi x+\cos^2\pi a$,
-which is positive and grows exponentially in $\abs x$).
-For $\abs y<a$ let $L_y$ be the horizontal line
-$\Im z=y$, traversed from left to right.
+For $\abs y<a$, $L_y$ denotes the horizontal line $\Im z=y$, traversed
+from left to right.
+\end{definition}
+
+(The letter $\mathcal F$ here names a class of functions, not the
+transform $\Four$.)
+
+\begin{example}[Members of $\mathcal F_a$]
+\label{transforms:ex:class}
+(a) $e^{-z^2}$ is in every $\mathcal F_a$, since
+$\abs{e^{-z^2}}=e^{y^2-x^2}\le e^{a^2}e^{-x^2}$ and $e^{-x^2}(1+x^2)$ is
+bounded. (b) $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$, since
+$\abs{z\mp i}^2=x^2+(y\mp1)^2\ge(1-a)^2(1+x^2)$ for $\abs y<a<1$, so
+$\abs{1+z^2}=\abs{z-i}\abs{z+i}\ge(1-a)^2(1+x^2)$. (c) $\frac1{\cosh\pi z}$
+is in $\mathcal F_a$ for $a<\frac12$. Indeed, for $w=u+iv$, the definitions
+give $\cosh w\cosh\bar w=\frac12\bigl(\cosh(w+\bar w)+\cosh(w-\bar
+w)\bigr)=\frac12(\cosh2u+\cos2v)$, and $\cosh2u=1+2\sinh^2u$,
+$\cos2v=2\cos^2v-1$, so
+\[
+  \abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v .
+\]
+For $\abs y<a<\frac12$, $\abs{\cosh\pi z}^2\ge\sinh^2\pi x+\cos^2\pi a$,
+which is positive and grows like $\frac14e^{2\pi\abs x}$; so
+$(1+x^2)/\abs{\cosh\pi z}$ is bounded on $S_a$.
+\end{example}
 
 \begin{lemma}[Shifting the line of integration]
 \label{transforms:lem:shift}
@@ -78,34 +96,6 @@ $\int_\R g=\int_{L_{-b}}g$, both converging absolutely. On $L_{-b}$,
 $\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so $\abs{\hat f(\xi)}\le
 e^{-b\xi}\int\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}$. For $\xi\le0$
 shift upwards.
-\end{proof}
-
-\begin{lemma}[Winding numbers of rectangles]
-\label{transforms:lem:rectangle}
-Let $Q$ be a closed rectangle with sides parallel to the axes, and $\partial Q$
-its boundary traversed anticlockwise. Then $\wind{\partial Q}c=1$ for $c$ in
-the interior of $Q$, and $0$ for $c\notin Q$.
-\end{lemma}
-
-\begin{proof}
-If $c\notin Q$, then $Q$ lies in one of the open half-planes $\{\Re z<\Re
-c\}$, $\{\Re z>\Re c\}$, $\{\Im z<\Im c\}$, $\{\Im z>\Im c\}$, which is
-convex and on which $\frac1{z-c}$ is holomorphic; so
-$\int_{\partial Q}\frac{\dd z}{z-c}=0$ (\cref{cauchy-theorem:thm:star}). Let
-$c$ be interior and $0<\rho<\dist(c,\partial Q)$. The horizontal line through
-$c$ cuts the region between $\partial Q$ and $C(c;\rho)$ into an upper and a
-lower part. Let $\gamma_+$ be the closed contour that runs along the part of
-$\partial Q$ above the line, then along the line to $C(c;\rho)$, clockwise
-along the upper half of the circle, and along the line back to $\partial Q$;
-define $\gamma_-$ likewise below. The integrals along the two pieces of the
-line cancel in $\gamma_++\gamma_-$, so
-$\int_{\gamma_+}\frac{\dd z}{z-c}+\int_{\gamma_-}\frac{\dd z}{z-c}
-=\int_{\partial Q}\frac{\dd z}{z-c}-\int_{C(c;\rho)}\frac{\dd z}{z-c}$.
-Now $\gamma_+$ avoids the ray $\{c-it:t\ge0\}$, and $\C$ minus that ray is
-star-shaped with respect to $c+i$; so $\int_{\gamma_+}\frac{\dd z}{z-c}=0$, and
-likewise for $\gamma_-$. Hence $\wind{\partial Q}c=\wind{C(c;\rho)}c=1$
-(\cref{contour-integrals:thm:winding-integral} and
-\cref{contour-integrals:ex:winding-circle}).
 \end{proof}
 
 \begin{theorem}[Fourier inversion]
@@ -139,7 +129,7 @@ By Cauchy's formula in its homology form
 (\cref{cauchy-formula:thm:homology}), applied in $S_a$ to the boundary of the
 rectangle, that integral is $2\pi if(x)$: the boundary winds once around $x$
 and not around the points outside $S_a$, which lie outside the rectangle
-(\cref{transforms:lem:rectangle}). So
+(\cref{residues:lem:rectangle}). So
 $\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=2\pi f(x)$.
 \end{proof}
 
@@ -157,7 +147,7 @@ integers with residues $\frac{f(n)}{2\pi i}$.
 Integrate it around the rectangle with
 vertices $\pm(N+\frac12)\pm ib$, which winds once around $-N,\dots,N$, not
 around the other integers, and not around the points outside $S_a$
-(\cref{transforms:lem:rectangle}); by the residue theorem
+(\cref{residues:lem:rectangle}); by the residue theorem
 (\cref{residues:thm:residue}) the integral is $\sum_{\abs n\le N}f(n)$.
 On the vertical
 sides, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
@@ -195,12 +185,19 @@ $f$ is entire by \cref{entire:lem:integral}, and
 $\abs{e^{i(x+iy)\xi}}=e^{-y\xi}\le e^{M\abs y}$ for $\abs\xi\le M$.
 \end{proof}
 
-An entire function $F$ has \emph{exponential type} $M$ if $\abs{F(z)}\le
-Ce^{M\abs z}$ for some $C$. So a continuous integrable $f$ whose Fourier
-transform is continuous and vanishes outside $[-M,M]$ (a \emph{band-limited}
-signal), and which is recovered from $\hat f$ by the inversion formula (true
-under these hypotheses, see Stein \& Shakarchi, Chapter~5; we proved it only
-for $\mathcal F_a$), is the restriction to $\R$ of an entire function of
+\begin{definition}[Exponential type]
+\label{transforms:def:type}
+An entire function $F$ has \emph{exponential type} $M\ge0$ if there is $C$
+with $\abs{F(z)}\le Ce^{M\abs z}$ for all $z\in\C$.
+\end{definition}
+
+So a continuous integrable $f$ whose Fourier transform is continuous and
+vanishes outside $[-M,M]$ (a \emph{band-limited} signal), and which is
+recovered from $\hat f$ by the inversion formula (true under these
+hypotheses, as the Fourier inversion theorem for $f,\hat f\in L^1$ shows;
+quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed., Chapter~9;
+we proved inversion only for $\mathcal F_a$), is the restriction to $\R$ of an
+entire function of
 exponential type $M$, since $e^{M\abs y}\le e^{M\abs z}$;
 in particular it cannot vanish on an interval without
 vanishing identically. The converse, the full Paley--Wiener theorem, says
@@ -278,10 +275,23 @@ $\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$; with $a=\pm i\omega$
 ($\omega$ real) and linearity, $\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$ and
 $\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$ for $\Re s>0$. More
 generally, for $\alpha>-1$ and $\Re s>0$,
-$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ (principal power):
-substitute $u=st$ for real $s>0$, then use the identity theorem
-(\cref{transforms:exr:laplace}). For $-1<\alpha<0$, $t^\alpha$ is not
-continuous at $0$, but the integral still converges there.
+\[
+  \int_0^\infty t^\alpha e^{-st}\dd t=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}
+  \qquad\text{(principal power)}.
+\]
+For $-1<\alpha<0$, $t^\alpha$ is not continuous at $0$, so this is outside
+\cref{transforms:def:laplace}, but the integral converges absolutely since
+$t^\alpha$ is integrable near $0$ and $\abs{e^{-st}}=e^{-t\Re s}$. The left
+side is holomorphic on $\{\Re s>0\}$: on $\{\Re s\ge\sigma\}$, $\sigma>0$,
+the functions $\int_{1/n}^nt^\alpha e^{-st}\dd t$ are holomorphic
+(\cref{entire:lem:integral}) and differ from it by at most
+$\int_0^{1/n}t^\alpha\dd t+\int_n^\infty t^\alpha e^{-\sigma t}\dd t\to0$,
+so they converge uniformly and the limit is holomorphic
+(\cref{cauchy-formula:thm:weierstrass}). For real $s>0$, the substitution
+$u=st$ gives $s^{-\alpha-1}\int_0^\infty u^\alpha e^{-u}\dd
+u=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$. The right side is holomorphic on
+$\{\Re s>0\}$ too, so the two agree on this domain by the identity theorem
+(\cref{cauchy-formula:thm:identity}).
 \end{example}
 
 \begin{theorem}[Inversion of rational transforms]
@@ -319,11 +329,15 @@ exponential order, and has transform $F$ by \cref{transforms:ex:basic}.
 For the Bromwich integral, close the segment
 $[\sigma-iR,\sigma+iR]$ by the half-circle
 $\alpha_R$ of centre $\sigma$ and radius $R$ in
-$\{\Re s\le\sigma\}$, traversed anticlockwise. For
-large $R$ this closed contour winds once around every pole (as for the
-upper half-disc in \cref{residues:sec:integrals}, turned by a quarter
-turn), so by the residue theorem the integral
-over it is $2\pi if(t)$. With $s=\sigma+iw$,
+$\{\Re s\le\sigma\}$, traversed anticlockwise. For $R>\abs{s_k-\sigma}$
+this closed contour $\Gamma_R$ winds once around every pole $s_k$: it
+shares $\alpha_R$ with the circle $C(\sigma;R)$, and the difference of the
+two is the closed contour formed by the segment and the right half of the
+circle, which lies in the convex set $\{\Re s>\Re s_k\}$, where
+$\frac1{s-s_k}$ is holomorphic; so $\wind{\Gamma_R}{s_k}=\wind{C(\sigma;R)}
+{s_k}=1$ (\cref{cauchy-theorem:thm:star,contour-integrals:ex:winding-circle}).
+By the residue theorem the integral over $\Gamma_R$ is $2\pi if(t)$. With
+$s=\sigma+iw$,
 $\alpha_R$ becomes the upper half-circle
 $\abs w=R$, $\Im w\ge0$, and
 $\int_{\alpha_R}F(s)e^{st}\dd s=ie^{\sigma t}\int F(\sigma+iw)e^{itw}\dd w$,
@@ -377,13 +391,70 @@ so both modes decay.}
 \end{figure}
 
 The poles of $Y$ are among the roots of the characteristic polynomial (a root
-may cancel against the numerator), and by
-\cref{transforms:thm:bromwich} the solution is a sum of terms
-$t^je^{s_kt}$ over the poles $s_k$. So every solution decays if all the
-roots lie in the left half-plane $\{\Re s<0\}$; and only then, since for a
-root $s_k$ the function $e^{s_kt}$ is itself a solution, which does not decay
-if $\Re s_k\ge0$. This is the continuous-time analogue of the stability
-condition of \cref{argument-principle:exr:ar}.
+may cancel against the numerator), and the solution is a sum of terms
+$t^je^{s_kt}$ over the poles $s_k$. The next proposition makes this precise
+for every solution, not only those known in advance to be of exponential
+order.
+
+\begin{proposition}[Stability]
+\label{transforms:prop:stability}
+Let $Q(s)=s^n+a_{n-1}s^{n-1}+\dots+a_0$, $a_j\in\C$, with roots $s_k$ of
+multiplicities $m_k$, and write $Q(D)y=y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y$.
+Every $C^n$ solution $y$ of $Q(D)y=0$ on $[0,\infty)$ is a sum of terms
+$ct^je^{s_kt}$ with $j<m_k$. Every solution tends to $0$ as $t\to\infty$ iff
+all roots of $Q$ lie in the left half-plane $\{\Re s<0\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: growth and uniqueness.} Let $Y=(y,y',\dots,y^{(n-1)})$, so
+that $Y'=AY$ for the companion matrix $A$ of $Q$, and let $K$ be the norm
+of $A$ as an operator on $\C^n$ with the Euclidean norm. The function
+$u=\norm Y^2$ is $C^1$ with $u'=2\Re\langle Y',Y\rangle\le2Ku$, so
+$(e^{-2Kt}u)'\le0$ and $u(t)\le u(0)e^{2Kt}$. Hence $y,\dots,y^{(n-1)}$
+have exponential order $K$, and so does $y^{(n)}=-\sum_{j<n}a_jy^{(j)}$.
+And a solution with $y(0)=\dots=y^{(n-1)}(0)=0$ is zero.
+
+\emph{Step 2: the transform.} By \cref{transforms:thm:laplace}(ii) applied
+$j$ times, $\Lap(y^{(j)})=s^j\Lap y-\sum_{i<j}s^{j-1-i}y^{(i)}(0)$. With
+$a_n=1$, multiplying by $a_j$ and summing over $j$ gives
+\[
+  0=\Lap(Q(D)y)=Q(s)\Lap y-P(s),\qquad
+  P(s)=\sum_{j\le n}a_j\sum_{i<j}s^{j-1-i}y^{(i)}(0),
+\]
+a polynomial of degree $<n$. The
+coefficient of $s^{n-1-l}$ in $P$ is $y^{(l)}(0)$ plus a combination of
+$y(0),\dots,y^{(l-1)}(0)$; so $P=0$ only if all initial values vanish.
+
+\emph{Step 3: the explicit solutions.} For $i,j\ge0$, the Leibniz rule gives
+$D_t^i(t^je^{st})=\partial_s^j(s^ie^{st})$, both being
+$\sum_l\frac{i!\,j!}{l!(i-l)!(j-l)!}s^{i-l}t^{j-l}e^{st}$. Hence
+$Q(D)(t^je^{st})=\partial_s^j\bigl(Q(s)e^{st}\bigr)
+=\sum_{l\le j}\binom jlQ^{(l)}(s)t^{j-l}e^{st}$, which vanishes at
+$s=s_k$ for $j<m_k$, since $Q^{(l)}(s_k)=0$ for $l<m_k$. So
+$t^je^{s_kt}$ solves $Q(D)y=0$ for $j<m_k$.
+
+\emph{Step 4: every solution is of this form.} By Step~2, $\Lap y=P/Q$ on
+$\{\Re s>K\}$, with $\deg P<\deg Q$. Let $f$ be the function of
+\cref{transforms:thm:bromwich} for $F=P/Q$: a sum of terms $ct^je^{s_kt}$
+with $j$ less than the order of the pole of $P/Q$ at $s_k$, hence $j<m_k$,
+and $\Lap f=P/Q$. By Step~3, $f$ solves $Q(D)f=0$, so $e=y-f$ does too, and
+$\Lap e=0$. Step~2 applied to $e$ gives $P_e=Q\Lap e=0$, so the initial
+values of $e$ vanish, and $e=0$ by Step~1. So $y=f$.
+
+\emph{Step 5: stability.} If $\Re s_k<0$ for all $k$, then
+$\abs{t^je^{s_kt}}=t^je^{t\Re s_k}\to0$, and every solution tends to $0$ by
+Step~4. If $\Re s_k\ge0$ for some $k$, the solution $e^{s_kt}$ (Step~3)
+has modulus $e^{t\Re s_k}\ge1$.
+\end{proof}
+
+A pole of order $m$ of $\Lap y$ on the imaginary axis gives a term
+$ct^{m-1}e^{s_kt}$ with $c\ne0$ (Step~1 of the proof of
+\cref{transforms:thm:bromwich}: $c$ is a multiple of the leading
+coefficient of the principal part), whose modulus $\abs c\,t^{m-1}$ grows
+if $m\ge2$. This is \emph{resonance}; for a forced equation, see
+\cref{transforms:exr:oscillator}. \Cref{transforms:prop:stability} is the
+continuous-time analogue of the stability condition of
+\cref{argument-principle:exr:ar}.
 
 % =====================================================================
 \section{The \texorpdfstring{$z$}{z}-transform}
@@ -397,27 +468,56 @@ $X(z)=\sum_{n\ge0}x_nz^{-n}$ for $\abs z>R$.
 \end{definition}
 
 The series converges absolutely for $\abs z>R$, by comparison with
-$\sum M(R/\abs z)^n$, and $X$ is holomorphic there: it is a power series in
-$1/z$ of radius at least $1/R$. This is a Laurent series on $A(0;R,\infty)$,
-with a removable singularity at $\infty$
-and value $x_0$ there. By \cref{laurent:thm:laurent}, for every $\rho>R$,
-\[
-  x_n=\frac1{2\pi i}\int_{C(0;\rho)}X(z)z^{n-1}\dd z,
-\]
-and when $X$ is rational this is the sum of the residues of $X(z)z^{n-1}$ at its
-poles (all inside $C(0;\rho)$, possibly
-including $0$). The rules mirror those of
-the Laplace transform:
-\begin{itemize}
-  \item shift: the transform of $(x_{n+1})_{n\ge0}$
-  is $zX(z)-zx_0$, and that of $(x_{n+2})$
-        is $z^2X(z)-z^2x_0-zx_1$;
-  \item convolution: if $(x*y)_n=\sum_{k=0}^nx_ky_{n-k}$,
-  the transform of $x*y$ is $XY$
-        (the Cauchy product of the two series);
-  \item geometric sequences: the transform of
-  $(a^n)$ is $\frac z{z-a}$ on $\abs z>\abs a$.
-\end{itemize}
+$\sum M(R/\abs z)^n$, and $X$ is holomorphic there: $X(1/w)$ is a power
+series in $w$ of radius at least $1/R$. The rules of the $z$-transform
+mirror those of the Laplace transform.
+
+\begin{proposition}[Inversion and rules of the $z$-transform]
+\label{transforms:prop:z}
+Let $(x_n)$, $(y_n)$ satisfy $\abs{x_n},\abs{y_n}\le MR^n$, with
+transforms $X,Y$, and let $(x*y)_n=\sum_{k=0}^nx_ky_{n-k}$.
+\begin{enumerate}[label=(\roman*)]
+  \item $X$ has a removable singularity at $\infty$ with value $x_0$, and
+        for every $\rho>R$ and $n\ge0$,
+        $x_n=\frac1{2\pi i}\int_{C(0;\rho)}X(z)z^{n-1}\dd z$. If $X$
+        agrees on $\{\abs z>R\}$ with a rational function, $x_n$ is the
+        sum of the residues of $X(z)z^{n-1}$ at its poles.
+  \item The transform of $(x_{n+1})_{n\ge0}$ is $zX(z)-zx_0$, and that of
+        $(x_{n+2})_{n\ge0}$ is $z^2X(z)-z^2x_0-zx_1$.
+  \item For every $R'>R$ there is $M'$ with $\abs{(x*y)_n}\le M'R'^n$,
+        and the transform of $x*y$ is $XY$ on $\{\abs z>R\}$.
+  \item For $a\in\C$, the transform of $(a^n)$ is $\frac z{z-a}$ on
+        $\{\abs z>\abs a\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The series $\sum_{n\ge0}x_nz^{-n}$ is a Laurent series converging on
+$A(0;R,\infty)$, hence the Laurent expansion of $X$ there, with
+coefficient $x_n$ for $z^{-n}$ and no positive powers; so $\infty$ is
+removable with value $x_0$ (\cref{laurent:prop:infinity}). The coefficient
+formula of \cref{laurent:thm:laurent} gives the integral. A rational
+function equal to $X$ on $\{\abs z>R\}$ has no pole there (it is holomorphic
+there), so all poles of $X(z)z^{n-1}$ (possibly including $0$) lie in
+$\{\abs z\le R\}$, where $C(0;\rho)$ winds once around each of them
+(\cref{contour-integrals:ex:winding-circle}); apply the residue theorem.
+
+(ii) $\sum_{n\ge0}x_{n+1}z^{-n}=z\sum_{m\ge1}x_mz^{-m}=z(X(z)-x_0)$;
+applying this twice gives the second formula.
+
+(iii) Put $g(w)=X(1/w)$ and $h(w)=Y(1/w)$, holomorphic on $\ball0{1/R}$
+with Taylor coefficients $x_n$ and $y_n$
+(\cref{power-series:thm:holomorphic}). By the Leibniz rule,
+$\frac{(gh)^{(n)}(0)}{n!}=\sum_{k\le n}\frac{g^{(k)}(0)}{k!}
+\frac{h^{(n-k)}(0)}{(n-k)!}=(x*y)_n$, and the Taylor series of $gh$
+converges to $gh$ on $\ball0{1/R}$ (\cref{cauchy-formula:thm:taylor}). So
+$\sum(x*y)_nw^n$ has radius at least $1/R$, which gives the bound on its
+terms for every $R'>R$ (\cref{power-series:thm:radius}), and equals
+$X(1/w)Y(1/w)$; put $w=1/z$.
+
+(iv) $\sum_{n\ge0}a^nz^{-n}=\frac1{1-a/z}=\frac z{z-a}$ for $\abs{a/z}<1$.
+\end{proof}
+
 The substitution $w=1/z$ turns $X$ into
 the generating function $\sum x_nw^n$; and
 sampling $x_n=f(nT)$ gives $X(e^{sT})=\sum f(nT)e^{-snT}$,
@@ -523,10 +623,9 @@ t}\sum_{n\in\Z}e^{-\pi n^2/t}$ for $t>0$.
 
 \begin{exercise}[Laplace transforms]
 \label{transforms:exr:laplace}
-Prove the formulas of \cref{transforms:ex:basic}, including
-$\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$
-for $\Re s>0$ (with the principal power). Show that
-no continuous $f$ of exponential order has $\Lap f=1$.
+For real $\omega$, compute $\Lap(\cosh\omega t)$, $\Lap(\sinh\omega t)$ and
+$\Lap(t\sin\omega t)$. Show that no continuous $f$ of exponential order has
+$\Lap f=1$.
 \end{exercise}
 
 \begin{exercise}[A forced oscillator]

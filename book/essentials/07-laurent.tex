@@ -140,14 +140,16 @@ $A(0;0,1/R)=\{w:0<\abs w<1/R\}$. Then $f$ has a removable singularity, a pole
 of order $m$, or an essential singularity at $\infty$ if $g$ has one at $0$.
 \end{essdef}
 
-\begin{essthm}[2]{Singularities at infinity from the Laurent series}{}
+\begin{essthm}[2]{Singularities at infinity from the Laurent series}{laurent:prop:infinity}
 Let $f$ be holomorphic on $\{\abs z>R\}$ for some $R>0$, with Laurent
 expansion $f=\sum_{n\in\Z}a_nz^n$ there (\bk{laurent:thm:laurent}).
 Then $\infty$ is removable if and only if $a_n=0$ for all $n>0$, a pole
 of order $m$ if and only if $a_m\ne0$ and $a_n=0$ for $n>m$, and
 essential if and only if infinitely many $a_n$ with $n>0$ are non-zero. A
 polynomial of degree $m\ge1$ has a pole of order $m$ at $\infty$; $e^z$,
-$\sin z$ and $\cos z$ have essential singularities at $\infty$.
+$\sin z$ and $\cos z$ have essential singularities at $\infty$. For
+non-zero polynomials $p,q$, $\infty$ is removable for $p/q$ if $\deg
+p\le\deg q$, and a pole of order $\deg p-\deg q$ otherwise.
 \end{essthm}
 
 \begin{essthm}[1]{Entire functions with a pole at infinity}{laurent:prop:entire-pole}
@@ -167,14 +169,15 @@ $P\subseteq U$ without limit point in $U$ such that $f$ is holomorphic on
 $U\setminus P$ and has a pole at each point of $P$.
 \end{essdef}
 
-\begin{essex}[2]{Meromorphic functions}{}
+\begin{essthm}[2]{Operations on meromorphic functions}{laurent:prop:meromorphic}
 Rational functions $p/q$, with $p$, $q$ polynomials without common root,
 are meromorphic on $\C$ with poles at the roots of $q$; so are $\tan z$
 and $\frac1{\sin z}$, with poles at $\frac\pi2+\pi\Z$ and $\pi\Z$. On a
-domain, sums, products and quotients (by a function not identically zero)
-of meromorphic functions are meromorphic, after removing the removable
-singularities.
-\end{essex}
+domain $U$, sums and products of meromorphic functions, and quotients by
+a meromorphic $g$ not identically zero off its poles, are meromorphic
+after removing the removable singularities; the exceptional points form a
+set without limit point in $U$.
+\end{essthm}
 
 \begin{essthm}[2]{Meromorphic functions on the sphere}{laurent:thm:rational}
 Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at

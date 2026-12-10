@@ -31,30 +31,6 @@ $\ball01$ as $-z$, that is one (counted with order; so it is a single simple
 zero).
 
 % ---------------------------------------------------------------------
-\solution{argument-principle:exr:injective}
-Clearly $az+b$ with $a\ne0$ is injective. Conversely, let $f$ be entire and
-injective; it is not constant. Consider the singularity of $f$ at $\infty$, that
-is, of $g(w)=f(1/w)$ at $w=0$.
-
-It is not essential. Otherwise, by Casorati--Weierstrass
-(Theorem~\ref*{book-laurent:thm:casorati}),
-$g(A(0;0,1))=f(\{\abs z>1\})$ is dense in
-$\C$. But $f(\ball01)$ is open
-(Theorem~\ref*{book-argument-principle:thm:open}) and
-non-empty, so it meets $f(\{\abs z>1\})$:
-$f(z_1)=f(z_2)$ with $\abs{z_1}<1<\abs{z_2}$,
-contradicting injectivity.
-
-So by Proposition~\ref*{book-laurent:prop:entire-pole}, $f$ is a non-constant
-polynomial (a removable singularity would make $f$ constant). By
-Theorem~\ref*{book-argument-principle:thm:inverse},
-$f'$ has no zero in $\C$. But $f'$ is
-a polynomial of degree $\deg f-1$, and by the fundamental theorem of algebra
-(Theorem~\ref*{book-cauchy-formula:thm:fta})
-it has a zero unless it is constant. So
-$\deg f=1$.
-
-% ---------------------------------------------------------------------
 \solution{argument-principle:exr:open-max}
 Let $f$ be holomorphic and non-constant on the domain $U$, and $z_0\in U$. By
 Theorem~\ref*{book-argument-principle:thm:open},
@@ -108,8 +84,10 @@ for $n$ large, $s_n$ has the same
 number of zeros in $\ball0R$ as $e^z$, namely none.
 
 So the $n$ zeros of $s_n$ (it has degree $n$) all leave every disc: if $r_n$
-is the smallest modulus of a zero of $s_n$, then $r_n\to\infty$. (A classical
-theorem of Szeg\H{o}, which we do not prove, says more: the zeros of
+is the smallest modulus of a zero of $s_n$, then $r_n\to\infty$. (A theorem of
+Szeg\H{o}, quoted without proof from \emph{\"Uber eine Eigenschaft der
+Exponentialreihe}, Sitzungsber.\ Berlin.\ Math.\ Ges.\ 23 (1924),
+50--64, says more: the zeros of
 $s_n(nz)$ accumulate on the curve
 $\abs{ze^{1-z}}=1$, $\abs z\le1$; so the zeros of
 $s_n$ have modulus of order $n$.)
@@ -147,7 +125,8 @@ holomorphic near the circle, so its derivative integrates to $0$
 (Theorem~\ref*{book-contour-integrals:thm:ftc}). Hence
 \[
   [w^n]\,z(w)=\frac1n\cdot\frac1{2\pi i}\int_{C(0;r)}\frac{\dd\zeta}{f(\zeta)^n}
-  =\frac1n\cdot\frac1{2\pi i}\int_{C(0;r)}\frac{\varphi(\zeta)^n}{\zeta^n}\dd\zeta=\frac1n[\zeta^{n-1}]\,\varphi(\zeta)^n,
+  =\frac1n\cdot\frac1{2\pi i}\int_{C(0;r)}\frac{\varphi(\zeta)^n}{\zeta^n}
+  \dd\zeta=\frac1n[\zeta^{n-1}]\,\varphi(\zeta)^n,
 \]
 the last step by the Cauchy coefficient formula
 (Theorem~\ref*{book-cauchy-formula:thm:taylor}) applied to $\varphi^n$.
@@ -170,17 +149,25 @@ $z_j$: the right-hand side is
 $\sum_{a}\ord_a(p)a^k=\sum_jz_j^k$, each zero repeated
 according to its order.
 
-For $\abs z>\max_j\abs{z_j}$, in particular on $C(0;R)$,
-\begin{align*}
-  \frac{p'(z)}{p(z)}&=\frac{nz^{n-1}+(n-1)a_{n-1}z^{n-2}+\cdots}{z^n+a_{n-1}z^{n
-    -1}+\cdots}
-  =\frac1z\Bigl(n+\frac{(n-1)a_{n-1}}z+O(z^{-2})\Bigr)\Bigl(1-\frac{a_{n-1}}z
-    +O(z^{-2})\Bigr)\\
-  &=\frac nz-\frac{a_{n-1}}{z^2}+O(z^{-3}),
-\end{align*}
-a Laurent expansion converging uniformly on the
-circle. So $z\frac{p'}p=n-\frac{a_{n-1}}z+O(z^{-2})$,
-and $\frac1{2\pi i}\int_{C(0;R)}z\frac{p'}p\dd z$ is
-the coefficient of $z^{-1}$, namely $-a_{n-1}$. Hence
-$\sum_jz_j=-a_{n-1}$ (one of Vi\`ete's formulas). Similarly, with $k=0$ the
-coefficient $n$ of $z^{-1}$ in $p'/p$ recovers the number of zeros.
+For the second statement we expand $\frac{p'}p$ at $\infty$ exactly. For
+$\abs z>\max_j\abs{z_j}$, from $p(z)=\prod_j(z-z_j)$
+(Lemma~\ref*{book-argument-principle:lem:log-derivative} applied to each
+factor, or the product rule) and the geometric series,
+\[
+  \frac{p'(z)}{p(z)}=\sum_{j=1}^n\frac1{z-z_j}
+  =\sum_{j=1}^n\sum_{k\ge0}\frac{z_j^k}{z^{k+1}}
+  =\sum_{k\ge0}\frac{s_k}{z^{k+1}},\qquad s_k=\sum_jz_j^k,
+\]
+a Laurent series converging on $\{\abs z>\max_j\abs{z_j}\}$, with
+$s_0=n$. (This gives the first statement again: the coefficient of $z^{-1}$
+in $z^k\frac{p'}p$ is $s_k$.) Multiply by $p$: for those $z$,
+\[
+  nz^{n-1}+(n-1)a_{n-1}z^{n-2}+\dots+a_1=p'(z)
+  =\bigl(z^n+a_{n-1}z^{n-1}+\dots+a_0\bigr)\sum_{k\ge0}\frac{s_k}{z^{k+1}} .
+\]
+The right side is a Laurent series (finitely many convergent series
+multiplied by powers of $z$ and added), and Laurent coefficients are unique
+(Theorem~\ref*{book-laurent:thm:laurent}). Its coefficient of $z^{n-2}$
+comes from $z^n\cdot\frac{s_1}{z^2}$ and $a_{n-1}z^{n-1}\cdot\frac{s_0}z$,
+so $(n-1)a_{n-1}=s_1+na_{n-1}$. Hence $\sum_jz_j=s_1=-a_{n-1}$ (one of
+Vi\`ete's formulas).

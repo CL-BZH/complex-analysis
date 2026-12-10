@@ -29,24 +29,13 @@ $T(z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z}$, $\theta\in\R$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:cross-ratio}
-Two distinct generalised circles meet in at most two points (two circles, or
-a circle and a line, meet in at most two points, and two distinct lines meet
-at $\infty$ and at most one finite point). And through three distinct points of
-$\Chat$ there passes a generalised circle (a line if they are collinear or one
-is $\infty$, the circumcircle otherwise).
-So three distinct points lie on exactly
-one generalised circle.
-
-Let $z,z_1,z_2,z_3$ be distinct, $\Gamma$ the generalised circle through
-$z_1,z_2,z_3$, and $S$ the Möbius map with
-$S(z_1)=0$, $S(z_2)=1$, $S(z_3)=\infty$, so that
-$S(z)=(z,z_1,z_2,z_3)$. By
-Theorem~\ref*{book-conformal:thm:circles}, $S(\Gamma)$ is the
-generalised circle through $0,1,\infty$, namely
-$\R\cup\{\infty\}$. Since $S$ is a bijection
-of $\Chat$, $z\in\Gamma$ iff $S(z)\in\R\cup\{\infty\}$;
-and $S(z)\ne\infty$ because $z\ne z_3$. So the four
-points lie on a generalised circle iff the cross-ratio is real.
+By Proposition~\ref*{book-conformal:prop:cross-ratio}(iii) we compute
+$(z,0,1,i)=\frac{(z-0)(1-i)}{(z-i)(1-0)}=\frac{z(1-i)}{z-i}$. For $z=1+i$:
+$\frac{(1+i)(1-i)}{1}=2$, real, so $0,1,i,1+i$ lie on one generalised
+circle (the circle with centre $\frac{1+i}2$ and radius
+$\frac{\sqrt2}2$). For $z=2i$: $\frac{2i(1-i)}{i}=2-2i$, not real, so
+$0,1,i,2i$ do not (indeed $0,i,2i$ lie on the imaginary axis, which misses
+$1$).
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:schwarz-pick}
@@ -69,37 +58,21 @@ Rename $w$ as $z$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:half-plane}
-\emph{These maps are automorphisms.} For $T(z)=\frac{az+b}{cz+d}$ with real
-coefficients and $ad-bc=1$,
-\[
-  \Im T(z)=\frac{\Im\bigl((az+b)(c\bar z+d)\bigr)}{\abs{cz+d}^2}=\frac{(ad
-    -bc)\Im z}{\abs{cz+d}^2}=\frac{\Im z}{\abs{cz+d}^2},
-\]
-so $T(\Hp)\subseteq\Hp$. The inverse $\frac{dw-b}{-cw+a}$
-is of the same kind, so also maps $\Hp$
-into $\Hp$, and $T$ is a bijection of $\Hp$.
-
-\emph{There are no others.} Let
-$f\in\operatorname{Aut}(\Hp)$ and $C$ the Cayley map. Then
-$C\circ f\circ C^{-1}\in\operatorname{Aut}(\D)$ is Möbius
-(Theorem~\ref*{book-conformal:thm:aut-disc}), so $f$ is
-Möbius, hence a homeomorphism of $\Chat$ mapping $\Hp$ onto $\Hp$. It maps the
-boundary of $\Hp$ in $\Chat$, which is
-$\R\cup\{\infty\}$, onto itself (a homeomorphism maps
-closure to closure and interior to interior).
-So $p=f(0)$, $q=f(1)$, $r=f(\infty)$
-lie in $\R\cup\{\infty\}$. The map $S'$ sending
-$p,q,r$ to $0,1,\infty$ (the cross-ratio
-formula) has real coefficients, and $f=S'^{-1}$
-(both send $0,1,\infty$ to $p,q,r$),
-so $f$ has a real matrix $M$. Dividing $M$ by $\sqrt{\abs{\det M}}$ makes
-$\det M=\pm1$; if it were $-1$, the computation above would give
-$\Im f(z)=-\Im z/\abs{cz+d}^2<0$ on $\Hp$. So $\det M=1$.
-
 A matrix gives the identity iff it is $\lambda I$
-(Proposition~\ref*{book-conformal:prop:group}); real entries and $\det=1$
-force $\lambda^2=1$, so $\lambda=\pm1$. Thus
-$\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$.
+(Proposition~\ref*{book-conformal:prop:group}); real entries and
+$\det=\lambda^2=1$ force $\lambda=\pm1$. Thus
+$\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$
+(Proposition~\ref*{book-conformal:prop:aut-plane}(ii)).
+
+Let $T(z)=\frac{az+b}{cz+d}$ with real coefficients, $ad-bc=1$, and
+$T(i)=i$: $ai+b=i(ci+d)=-c+di$, so $a=d$ and $b=-c$, and $ad-bc=a^2+b^2=1$.
+Write $a=\cos\theta$, $b=\sin\theta$. The automorphisms fixing $i$ are
+\[
+  T_\theta(z)=\frac{z\cos\theta+\sin\theta}{-z\sin\theta+\cos\theta},
+  \qquad\theta\in\R .
+\]
+(Conjugated by the Cayley map, they are the rotations of $\D$:
+Theorem~\ref*{book-conformal:thm:aut-disc}.)
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:joukowski}
@@ -137,10 +110,13 @@ profiles.)
 Let $C(z)=\frac{z-i}{z+i}$ be the Cayley map
 of $\Hp$ onto $\D$ and $g(z)=\frac{1+z}{1-z}$.
 
-(a) $g$ is a bijection of $\Chat$, maps $\D$ onto the right half-plane, and maps
-$\Hp$ onto $\Hp$, since $\Im g(z)=\frac{\Im\bigl((1+z)(1-\bar
-z)\bigr)}{\abs{1-z}^2}=\frac{2\Im z}{\abs{1-z}^2}$. So it maps the
-half-disc $\D\cap\Hp$ onto the open first quadrant. Then $w\mapsto w^2$ maps the
+(a) $g$ is a bijection of $\Chat$ and maps $\D$ onto the right half-plane
+(Section~\ref*{book-conformal:sec:gallery}). For $z\ne1$,
+$\Im g(z)=\frac{\Im\bigl((1+z)(1-\bar z)\bigr)}{\abs{1-z}^2}=\frac{2\Im
+z}{\abs{1-z}^2}$, so $g$ maps $\Hp$ into $\Hp$ and $\Chat\setminus\Hp$ into
+$\Chat\setminus\Hp$ ($g(1)=\infty$, $g(\infty)=-1$); being a bijection, it
+maps $\Hp$ onto $\Hp$. So it maps the half-disc $\D\cap\Hp$ onto
+$g(\D)\cap g(\Hp)$, the open first quadrant. Then $w\mapsto w^2$ maps the
 quadrant onto $\Hp$, and $C$ maps $\Hp$ onto $\D$. So
 $z\mapsto C\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}$ works.
 
@@ -203,6 +179,6 @@ in lowest terms has no finite pole: $q$
 has no root, so $q$ is constant
 (Theorem~\ref*{book-cauchy-formula:thm:fta}) and $g$ is a
 polynomial. An injective polynomial has degree $1$
-(Exercise~\ref*{book-argument-principle:exr:injective}).
+(Proposition~\ref*{book-conformal:prop:aut-plane}(i)).
 So $g(z)=az+b$ and $f=T^{-1}\circ g$
 is Möbius.

@@ -99,15 +99,17 @@ and holomorphic on no open set.
 
 \begin{proposition}[Rules of differentiation]
 \label{differentiability:prop:rules}
-Let $f,g$ be complex differentiable at $a$ and $\lambda\in\C$. Then
+Let $U\subseteq\C$ be open, $a\in U$, $f,g\colon U\to\C$ complex
+differentiable at $a$ and $\lambda\in\C$. Then
 $f+g$, $\lambda f$, $fg$ and (if $g(a)\ne0$) $f/g$ are complex
 differentiable at $a$, with
 \[
   (f+g)'=f'+g',\quad(\lambda f)'=\lambda f',\quad(fg)'=f'g+fg',\quad
   \Bigl(\frac fg\Bigr)'=\frac{f'g-fg'}{g^2}\qquad\text{at }a.
 \]
-If $f$ is complex differentiable at $a$ and $g$ at $f(a)$ (with $g$ defined
-on an open set containing $f(U)$), then $g\circ f$ is complex
+If $f\colon U\to\C$ is complex differentiable at $a$, and $g\colon V\to\C$,
+with $V$ open and $f(U)\subseteq V$, is complex differentiable at $f(a)$,
+then $g\circ f$ is complex
 differentiable at $a$ and $(g\circ f)'(a)=g'(f(a))f'(a)$.
 \end{proposition}
 
@@ -228,18 +230,40 @@ Cauchy--Riemann equations,
 So $f(a+h)-f(a)=ch+r(h)$, and $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
 \end{proof}
 
+\begin{proposition}[The differential is a similarity]
+\label{differentiability:prop:similarity}
+\begin{enumerate}[label=(\roman*)]
+  \item A real-linear map of $\R^2$ with matrix
+        $\begin{pmatrix}p&q\\r&s\end{pmatrix}$ is multiplication by a
+        complex number $\alpha+i\beta$ iff $p=s=\alpha$ and $r=-q=\beta$.
+  \item Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. If $f$
+        is complex differentiable at $a$, it is real differentiable at $a$
+        with differential $h\mapsto f'(a)h$. Conversely, if $f$ is real
+        differentiable at $a$ and its differential is multiplication by a
+        complex number $c$, then $f$ is complex differentiable at $a$ and
+        $f'(a)=c$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $(\alpha+i\beta)(h_1+ih_2)=(\alpha h_1-\beta h_2)
++i(\beta h_1+\alpha h_2)$, multiplication by $\alpha+i\beta$ is the linear
+map with matrix $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$,
+and two linear maps are equal iff their matrices are.
+
+(ii) By \eqref{differentiability:eq:linear},
+$f(a+h)=f(a)+f'(a)h+\eps(h)h$ with $\abs{\eps(h)h}/\abs h=\abs{\eps(h)}\to0$;
+so $f$ is real differentiable at $a$ with differential $h\mapsto f'(a)h$.
+Conversely, if $f(a+h)=f(a)+ch+r(h)$ with $r(h)/\abs h\to0$, then
+$\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
+\end{proof}
+
 \begin{keyidea}
-A real-linear map of $\R^2$ with matrix $\begin{pmatrix}p&q\\r&s\end{pmatrix}$
-is multiplication by a complex number $c=\alpha+i\beta$ iff the matrix has
-the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$, that is,
-iff $p=s$ and $q=-r$, since $(\alpha+i\beta)(h_1+ih_2)=(\alpha h_1-\beta h_2)
-+i(\beta h_1+\alpha h_2)$. A complex differentiable $f$ is real
-differentiable, with differential $h\mapsto f'(a)h$, by
-\eqref{differentiability:eq:linear}. The
-Cauchy--Riemann equations say that the Jacobian
-matrix of $f$ has this form: $f$ is complex differentiable iff its
-differential is multiplication by a complex number, a rotation composed
-with a dilation (or zero).
+By (i), the Cauchy--Riemann equations say exactly that the Jacobian matrix
+of $f$ has the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha
+\end{pmatrix}$. So a real differentiable $f$ is complex differentiable iff
+its differential is multiplication by a complex number: a rotation composed
+with a dilation, or zero.
 \end{keyidea}
 
 \begin{example}[The exponential in coordinates]
@@ -302,7 +326,12 @@ applied to real and imaginary parts), so for $f(z)=\abs z^2=z\conj z$:
 $\frac{\partial f}{\partial z}=\conj z$ and
 $\frac{\partial f}{\partial\conj z}=z$.
 The second vanishes only at $z=0$, as found in
-\cref{differentiability:ex:modulus-squared}.
+\cref{differentiability:ex:modulus-squared}. The Wirtinger derivatives are
+also linear in $f$, since $f_x$ and $f_y$ are. By linearity, the product
+rule and induction on $j+k$, $\frac\partial{\partial z}(z^j\conj z^k)=
+jz^{j-1}\conj z^k$ and $\frac\partial{\partial\conj z}(z^j\conj z^k)=
+kz^j\conj z^{k-1}$. So a polynomial in $z$ and $\conj z$ is differentiated
+as if $z$ and $\conj z$ were independent variables.
 \end{example}
 
 \begin{mlthread}[Optimising real losses of complex parameters]

@@ -51,7 +51,8 @@ Since $\cball cr$ is compact in the open set $U$, there is $r'>r$ with
 $\ball c{r'}\subseteq U$. Indeed, take $r_0>0$ with $\ball z{r_0}\subseteq U$
 for all $z\in\cball cr$ (\cref{cauchy-theorem:lem:radius}) and $r'=r+r_0$.
 A point $w$ with $r<\abs{w-c}<r'$ is at distance $\abs{w-c}-r<r_0$ from
-$z=c+r\frac{w-c}{\abs{w-c}}\in\cball cr$, so $w\in U$. Fix $z$ with
+$w_0=c+r\frac{w-c}{\abs{w-c}}\in\cball cr$, so $w\in\ball{w_0}{r_0}
+\subseteq U$. Fix $z$ with
 $\abs{z-c}<r$ and define on $\ball c{r'}$
 \[
   g(w)=\frac{f(w)-f(z)}{w-z}\quad(w\ne z),\qquad g(z)=f'(z).
@@ -157,9 +158,10 @@ $\dist(c,\C\setminus U)$ (meaning $\infty$ if $U=\C$).
 \end{corollary}
 
 \begin{proof}
-With $R=\dist(c,\C\setminus U)$, $\ball cR\subseteq U$,
+If $U\ne\C$, let $R=\dist(c,\C\setminus U)$; then $\ball cR\subseteq U$,
 and the series converges on $\ball cR$
-by \cref{cauchy-formula:thm:taylor}.
+by \cref{cauchy-formula:thm:taylor}. If $U=\C$, the same theorem gives
+convergence on $\ball cR$ for every $R>0$, so the radius is $\infty$.
 \end{proof}
 
 \begin{example}[Why $\frac1{1+x^2}$ has radius $1$]
@@ -243,6 +245,12 @@ $\abs{f'(c)}\le M/r$ for every $r>0$, so $f'(c)=0$ for every $c$, and $f$ is
 constant (\cref{differentiability:prop:zero-derivative}).
 \end{proof}
 
+\begin{pitfall}[Bounded on the real line is not enough]
+Liouville's theorem needs a bound on all of $\C$. The cosine is entire and
+bounded by $1$ on $\R$, but it is not constant: $\cos(iy)=\cosh y\to\infty$
+as $y\to\infty$ (\cref{ch:power-series}).
+\end{pitfall}
+
 \begin{theorem}[Fundamental theorem of algebra]
 \label{cauchy-formula:thm:fta}
 Every non-constant polynomial with complex coefficients has a root in $\C$.
@@ -312,9 +320,11 @@ by uniform convergence on the compact
 $\partial T$ (\cref{contour-integrals:prop:uniform}); so $f$ is holomorphic by
 Morera.
 
-Let $K\subseteq U$ be compact, and $r>0$ with $\cball z{2r}\subseteq U$ for all
-$z\in K$ (\cref{cauchy-theorem:lem:radius}, with a margin). The set
-$K'=\{w:\dist(w,K)\le r\}$ is compact and contained in $U$. For $z\in K$, by
+Let $K\subseteq U$ be compact, $r_0>0$ with $\ball z{r_0}\subseteq U$ for
+all $z\in K$ (\cref{cauchy-theorem:lem:radius}), and $r=r_0/3$. The set
+$K'=\{w:\dist(w,K)\le r\}$ is closed and bounded, hence compact, and
+contained in $U$: since $K$ is compact, a point $w\in K'$ has
+$\abs{w-z}\le r<r_0$ for some $z\in K$. For $z\in K$, by
 Cauchy's estimate on $\cball zr\subseteq K'$,
 $\abs{f_n^{(k)}(z)-f^{(k)}(z)}\le k!\,r^{-k}\max_{K'}\abs{f_n-f}$,
 which tends to $0$
@@ -610,17 +620,19 @@ Chapter~2).
 \begin{corollary}[Simply connected domains]
 \label{cauchy-formula:cor:simply-connected}
 A domain $U$ in which every closed contour has winding number $0$ around
-every point outside $U$ has the conclusions of
-\cref{cauchy-theorem:thm:simply-connected,cauchy-formula:cor:log-simply-connected}:
-every holomorphic function has a primitive, and every non-vanishing one a
-logarithm.
+every point outside $U$ has conclusions (i) and (ii) of
+\cref{cauchy-theorem:thm:simply-connected} and the conclusions of
+\cref{cauchy-formula:cor:log-simply-connected}: Cauchy's theorem holds,
+every holomorphic function has a primitive, and every non-vanishing one has
+a logarithm and $n$-th roots.
 \end{corollary}
 
 \begin{proof}
 Cauchy's theorem holds for all closed contours by
 \cref{cauchy-formula:thm:homology}; the primitive comes from
-\cref{contour-integrals:thm:primitive}, and the logarithm as in
-\cref{cauchy-formula:cor:log-simply-connected}.
+\cref{contour-integrals:thm:primitive}, and the logarithm and the roots
+as in the proof of \cref{cauchy-formula:cor:log-simply-connected}, which
+uses only the existence of primitives.
 \end{proof}
 
 \begin{mlthread}[Coefficients from values on a circle]

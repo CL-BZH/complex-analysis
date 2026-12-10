@@ -50,12 +50,21 @@ $\abs{R(s)-R(t)} \le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in particular
 $R$ is continuous.
 \end{essthm}
 
+\begin{essdef}[1]{Singular point, natural boundary}{continuation:def:singular}
+Let $f(z)=\sum a_nz^n$ have radius of convergence $1$. A point
+$\zeta\in\partial\D$ is regular if $f$ agrees on $\D\cap\ball\zeta r$ with
+a function holomorphic on $\ball\zeta r$, for some $r>0$, and singular
+otherwise. $\partial\D$ is a natural boundary if all its points are
+singular.
+\end{essdef}
+
 \begin{essex}[2]{A natural boundary}{continuation:ex:natural}
 $f(z)=\sum_{n\ge0}z^{2^n}$ is holomorphic on $\D$. If $\zeta^{2^k}=1$,
 then $f(r\zeta)=\sum_{n<k}(r\zeta)^{2^n}+\sum_{n\ge k}r^{2^n}\to\infty$ as
-$r\to1^-$. Such $\zeta$ are dense in the circle, so $f$ has no
-holomorphic extension to a connected open set containing $\D$ and meeting
-the circle: $\partial\D$ is a natural boundary.
+$r\to1^-$. Such $\zeta$ are dense in the circle, and a holomorphic
+extension of $f$ near a point of the circle would be bounded near the
+nearby ones: every point is singular, and $\partial\D$ is a natural
+boundary.
 \end{essex}
 
 \esssection{The monodromy theorem}
@@ -107,13 +116,14 @@ z)}\to\overline{f(x)}=f(x)$ as $z\to x$ from below, since $f$ is real on
 $U^0$; so $F$ is continuous on $U$, and \bk{continuation:lem:line} applies.
 \end{essproof}
 
-\begin{essthm}[1]{Reflection across a circle}{}
-Composing with Möbius maps, a function holomorphic on one side of an arc
-of a circle, continuous up to the arc and taking values on a circle there,
-extends across it (stated without proof in the book). For example, if $f$
-is holomorphic on $\D$, continuous on $\cl\D$ and $\abs f=1$ on
-$\partial\D$, then $1/\overline{f(1/\bar z)}$ continues $f$
-meromorphically outside the disc.
+\begin{essthm}[1]{Reflection across a circle}{continuation:thm:circle}
+Let $U\subseteq\C\setminus\{0\}$ be open with $1/\bar z\in U$ for $z\in U$.
+If $f$ is continuous on $U\cap\cl\D$, holomorphic and without zero on
+$U\cap\D$, and $\abs f=1$ on $U\cap\partial\D$, then $f$ extended by
+$1/\overline{f(1/\bar z)}$ for $\abs z>1$ is holomorphic on $U$; likewise
+for any circle. For example, if $f$ is holomorphic on $\D$, continuous on
+$\cl\D$ and $\abs f=1$ on $\partial\D$, then $1/\overline{f(1/\bar z)}$
+continues $f$ meromorphically outside the disc.
 \end{essthm}
 
 \esssection{Riemann surfaces}

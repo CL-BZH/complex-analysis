@@ -95,6 +95,7 @@ fundamental theorem to the real and imaginary parts).
 
 \begin{lemma}[Modulus of an integral]
 \label{contour-integrals:lem:modulus}
+For piecewise continuous $g\colon[a,b]\to\C$,
 $\bigl\lvert\int_a^bg\bigr\rvert\le\int_a^b\abs g$.
 \end{lemma}
 
@@ -262,7 +263,8 @@ and the sum over $j$ telescopes.
 \begin{corollary}[No logarithm on the punctured plane]
 \label{contour-integrals:cor:no-log}
 The function $1/z$ has no primitive on $\C\setminus\{0\}$. Consequently
-there is no branch of the logarithm, and no continuous argument, on
+there is no branch of the logarithm, and no continuous argument (a
+continuous $A\colon\C\setminus\{0\}\to\R$ with $z=\abs ze^{iA(z)}$), on
 $\C\setminus\{0\}$.
 \end{corollary}
 
@@ -456,9 +458,10 @@ Let $\gamma$ be a closed path.
   \item $\wind\gamma c=0$ for every $c$ in the unbounded component of
         $\C\setminus\gamma^*$ (there is exactly one, since $\gamma^*$ is
         bounded).
-  \item $\wind{\gamma^-}c=-\wind\gamma c$, and
+  \item $\wind{\gamma^-}c=-\wind\gamma c$ for $c\notin\gamma^*$, and
         $\wind{\gamma_1+\gamma_2}c=\wind{\gamma_1}c+\wind{\gamma_2}c$ for
-        closed paths $\gamma_1,\gamma_2$ with a common end point.
+        closed paths $\gamma_1,\gamma_2$ with a common end point and
+        $c\notin\gamma_1^*\cup\gamma_2^*$.
 \end{enumerate}
 \end{theorem}
 
@@ -493,9 +496,17 @@ $0$.
 
 (iii) If $\theta$ is a continuous argument of $\gamma-c$, then
 $t\mapsto\theta(a+b-t)$ is one of $\gamma^--c$, and its total change is
-$-(\theta(b)-\theta(a))$. For a sum, a continuous argument of $\gamma_1-c$ can
-be continued by one of $\gamma_2-c$ starting at the final value, and the
-changes add.
+$-(\theta(b)-\theta(a))$. For a sum, let $\gamma_1$ be defined on $[a,b]$
+and $\gamma_2$ on $[b,e]$, and let $\theta_1$, $\theta_2$ be continuous
+arguments of $\gamma_1-c$ and $\gamma_2-c$
+(\cref{contour-integrals:lem:lifting}). Both $\theta_1(b)$ and
+$\theta_2(b)$ are arguments of $\gamma_1(b)-c=\gamma_2(b)-c$, so
+$\theta_1(b)-\theta_2(b)=2\pi k$ for some $k\in\Z$
+(\cref{power-series:thm:periodic}(ii)). The function equal to $\theta_1$
+on $[a,b]$ and to $\theta_2+2\pi k$ on $[b,e]$ is continuous and is a
+continuous argument of $\gamma_1+\gamma_2-c$; its total change is
+$(\theta_1(b)-\theta_1(a))+(\theta_2(e)-\theta_2(b))$, which is
+$2\pi\bigl(\wind{\gamma_1}c+\wind{\gamma_2}c\bigr)$.
 \end{proof}
 
 \begin{example}[Circles]
@@ -644,6 +655,14 @@ the argument of \cref{power-series:thm:log}; or use a continuous argument of
 $g$ along the unit circle.}
 \end{exercise}
 
+\begin{exercise}[Product of paths]
+\label{contour-integrals:exr:product}
+Let $\gamma_1,\gamma_2\colon[a,b]\to\C\setminus\{0\}$ be closed paths. Show
+that $\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$, and deduce
+that if $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$, then
+$\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash'' lemma).
+\end{exercise}
+
 \begin{exercise}[Winding numbers of explicit paths]
 \label{contour-integrals:exr:explicit}
 Compute $\wind\gamma0$ for $\gamma(t)=\cos t+2i\sin t$ (an ellipse) and for
@@ -662,14 +681,6 @@ $\wind\gamma{c_+}-\wind\gamma{c_-}=1$.
 \hint{write the difference as $\frac1{2\pi i}\int_\gamma\bigl(\frac1{z-c_+}
 -\frac1{z-c_-}\bigr)\dd z$, split it into the integrals along $\gamma_1$ and
 along $[p,q]$, and let $\eps\to0$.}
-\end{exercise}
-
-\begin{exercise}[Product of paths]
-\label{contour-integrals:exr:product}
-Let $\gamma_1,\gamma_2\colon[a,b]\to\C\setminus\{0\}$ be closed paths. Show
-that $\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$, and deduce
-that if $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$, then
-$\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash'' lemma).
 \end{exercise}
 
 \begin{exercise}[Integrals along a uniformly continuous family]

@@ -17,7 +17,7 @@ punctured disc $A(c;0,R)=\ball cR\setminus\{c\}$, with Laurent expansion
 $\sum a_n(z-c)^n$ there. The residue of $f$ at $c$ is $\Res(f,c)=a_{-1}$.
 \end{essdef}
 
-\begin{essthm}[3]{Residue as an integral}{}
+\begin{essthm}[3]{Residue as an integral}{residues:prop:integral}
 Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$. Then
 $\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$
 (\bk{laurent:thm:laurent} with $n=-1$).
@@ -97,7 +97,7 @@ lies in $\D$, with residue $\frac1{2\sqrt{a^2-1}}$; the integral is
 $\frac{2\pi}{\sqrt{a^2-1}}$.
 \end{essex}
 
-\begin{essthm}[3]{Rational functions over $\R$}{}
+\begin{essthm}[3]{Rational functions over $\R$}{residues:prop:rational}
 Let $R=p/q$ with polynomials $p$, $q$, $\deg q\ge\deg p+2$ and $q$
 without real roots. Then $\int_{-\infty}^\infty R(x)\dd x=2\pi i\sum
 _{\Im c>0}\Res(R,c)$, the sum being over the poles $c$ of $R$ in the
@@ -170,9 +170,17 @@ $\delta\to0$ the two rays give $(1-e^{2\pi i(a-1)})\int_\eps^r\frac{x^{a-1}}
 
 \esssection{Sums of series}
 
+\begin{essthm}[1]{Winding numbers of rectangles}{residues:lem:rectangle}
+Let $Q$ be a closed rectangle with sides parallel to the axes, and
+$\partial Q$ its boundary traversed anticlockwise. Then $\wind{\partial Q}
+c=1$ for $c$ in the interior of $Q$, and $0$ for $c\notin Q$.
+\end{essthm}
+
 \begin{essthm}[2]{$\cot$ on squares}{residues:lem:cot-square}
 Let $Q_N$ be the boundary of the square with vertices $(N+\frac12)
-(\pm1\pm i)$, $N\in\N$. There is a constant $B$, independent of $N$, with
+(\pm1\pm i)$, $N\in\N$, traversed anticlockwise. It winds once around
+each integer $n$ with $\abs n\le N$ and not around the points outside the
+square. There is a constant $B$, independent of $N$, with
 $\abs{\cot\pi z}\le B$ on $Q_N$.
 \end{essthm}
 
@@ -190,15 +198,20 @@ length is $8(N+\frac12)$.
 
 \begin{essmethod}[2]{sum a series $\sum_nf(n)$}
 \begin{steps}
-  \item For $f$ meromorphic on $\C$ with finitely many poles, multiply
+  \item For $f$ meromorphic on $\C$ with finitely many poles, none at
+        the integers, and $\abs{f(z)}\le C/\abs z^2$ for large $\abs z$,
+        multiply
         $f$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
         $\frac\pi{\sin\pi z}$ (residue $(-1)^n$ at $n$) for alternating
         series.
   \item Compute the residues at the integers and at the poles of $f$.
-  \item Integrate over the boundary $Q_N$ of the square with vertices
-        $(N+\frac12)(\pm1\pm i)$, bound the integral with
-        $\abs{\cot\pi z}\le B$ on $Q_N$ (\bk{residues:lem:cot-square})
-        and the decay of $f$, and let $N\to\infty$.
+  \item Integrate anticlockwise over the boundary $Q_N$ of the square
+        with vertices $(N+\frac12)(\pm1\pm i)$, which winds once around the
+        integers $\abs n\le N$; the residue theorem gives the integral.
+  \item Bound it with $\abs{\cot\pi z}\le B$ on $Q_N$
+        (\bk{residues:lem:cot-square}), or with $\abs{\sin\pi z}\ge1$ on
+        $Q_N$ (\exr{residues:exr:series}), and the decay of $f$: the
+        integral is $O(1/N)$. Let $N\to\infty$.
 \end{steps}
 \end{essmethod}
 
@@ -206,7 +219,7 @@ length is $8(N+\frac12)$.
 \begin{tight}
   \item The order-$m$ formula needs the right $m$ or a larger one: using
         $m=1$ at the double pole $i$ of $\frac1{(1+z^2)^2}$ gives no finite
-        limit.
+        limit (\bk{residues:ex:rational}).
   \item Only the residue at $\frac1{z-c}$ counts, not the leading term:
         $\frac{e^z}{z^3}$ has residue $\frac12$ at $0$, not $1$.
   \item Close the contour on the side where the exponential decays: for

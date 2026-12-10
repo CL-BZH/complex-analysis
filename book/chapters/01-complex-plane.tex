@@ -400,8 +400,9 @@ $\Arg$ is continuous on $\C\setminus(-\infty,0]$
 (\cref{power-series:lem:arg}; see also \cref{complex-plane:exr:arg}) but
 jumps across the negative real axis: $\Arg(-1+i/n)\in(0,\pi)$ and
 $\Arg(-1-i/n)\in(-\pi,0)$ (the sign of the imaginary part), while both
-points tend to $-1$, whose only arguments near them are $\pm\pi$; so
-$\Arg(-1+i/n)\to\pi$ and $\Arg(-1-i/n)\to-\pi$. No
+points tend to $-1$. If $\Arg$ were continuous at $-1$, the sequence
+$\Arg(-1-i/n)$ would tend to $\Arg(-1)=\pi$; but all its terms are
+negative, so any limit of it is at most $0$. No
 choice of argument can be continuous on all of $\C\setminus\{0\}$
 (\cref{contour-integrals:cor:no-log}). This is the
 origin of \emph{branch cuts}.
@@ -486,6 +487,8 @@ $\infty$} if $\abs{z_n}\to\infty$; the sets
 $\{z:\abs z>R\}\cup\{\infty\}$, $R>0$, are the basic neighbourhoods of
 $\infty$: a set $V\subseteq\Chat$ is \emph{open} if $V\cap\C$ is open and,
 when $\infty\in V$, $V$ contains some $\{\abs z>R\}\cup\{\infty\}$.
+(These sets form a topology: they are the open sets of a metric,
+\cref{complex-plane:prop:chordal}.)
 \end{definition}
 
 This topology has a concrete model. Let
@@ -575,7 +578,9 @@ given by
   \chi(z,\infty)=\frac2{\sqrt{1+\abs z^2}}.
 \]
 It is a metric on $\Chat$ that makes $\Chat$ compact; on $\C$ it induces
-the usual topology, and $z_n\to\infty$ iff $\chi(z_n,\infty)\to0$.
+the usual topology, and $z_n\to\infty$ iff $\chi(z_n,\infty)\to0$. The
+open sets of $(\Chat,\chi)$ are exactly the open sets of
+\cref{complex-plane:def:extended}; in particular, these form a topology.
 \end{proposition}
 
 \begin{proof}
@@ -609,8 +614,27 @@ $\R^3$). On $\C$, $\pi^{-1}$ and $\pi$ are continuous, so $\chi$ and
 $\abs{\cdot}$ have the same convergent sequences; and the formula for
 $\chi(z,\infty)$ shows that $\chi(z_n,\infty)\to0$ iff $\abs{z_n}\to\infty$.
 For $0<r<2$ the $\chi$-ball of radius $r$ about $\infty$ is
-$\{\abs z>R\}\cup\{\infty\}$ with $R=\sqrt{4/r^2-1}$; so the open sets of
-$\chi$ are those of \cref{complex-plane:def:extended}.
+$\{\abs z>R\}\cup\{\infty\}$ with $R=\sqrt{4/r^2-1}$, since
+$\chi(z,\infty)<r$ iff $4/(1+\abs z^2)<r^2$ iff $\abs z^2>4/r^2-1$.
+
+\emph{Step 4: the open sets.}
+Let $V$ be $\chi$-open. The set $\{\infty\}$ is $\chi$-closed (a point of
+a metric space), so $V\cap\C=V\setminus\{\infty\}$ is $\chi$-open; it is
+then open for the restriction of $\chi$ to $\C$, hence open in the usual
+sense by Step~3. If $\infty\in V$, $V$ contains a $\chi$-ball about
+$\infty$ of some radius $r<2$, which is a set $\{\abs z>R\}\cup\{\infty\}$
+by Step~3. So $V$ is open in the sense of
+\cref{complex-plane:def:extended}.
+
+Conversely, let $V$ be open in the sense of
+\cref{complex-plane:def:extended}. Let $z\in V\cap\C$. The set $V\cap\C$
+is open in the usual sense, hence for the restriction of $\chi$ to $\C$
+(Step~3): some $\rho>0$ has $\{w\in\C:\chi(z,w)<\rho\}\subseteq V$.
+Taking also $\rho\le\chi(z,\infty)$, the $\chi$-ball of radius $\rho$
+about $z$ in $\Chat$ does not contain $\infty$, so it lies in $V$. If
+$\infty\in V$, $V$ contains a set $\{\abs z>R\}\cup\{\infty\}$, which is
+the $\chi$-ball of radius $2/\sqrt{1+R^2}$ about $\infty$ by Step~3. So
+$V$ is $\chi$-open.
 \end{proof}
 
 \begin{example}[Distances on the sphere]

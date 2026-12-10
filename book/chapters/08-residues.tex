@@ -37,10 +37,19 @@ You will learn:
 If $c$ is an isolated singularity of $f$ with Laurent expansion
 $\sum a_n(z-c)^n$ on a punctured disc
 $A(c;0,R)$, the \emph{residue} of $f$ at $c$
-is $\Res(f,c)=a_{-1}$. Equivalently,
-$\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$
-(\cref{laurent:thm:laurent} with $n=-1$).
+is $\Res(f,c)=a_{-1}$.
 \end{definition}
+
+\begin{proposition}[Residue as an integral]
+\label{residues:prop:integral}
+If $f$ is holomorphic on $A(c;0,R)$, then
+$\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$.
+\end{proposition}
+
+\begin{proof}
+This is the coefficient formula of \cref{laurent:thm:laurent} with
+$n=-1$.
+\end{proof}
 
 \begin{theorem}[Residue theorem]
 \label{residues:thm:residue}
@@ -172,19 +181,26 @@ i\cdot\frac1{2\sqrt{a^2-1}}=\frac{2\pi}{\sqrt{a^2-1}}$. For $a=2$:
 $\frac{2\pi}{\sqrt3}\approx3.628$.
 \end{example}
 
-\paragraph{Rational functions over $\R$.}
-Let $R=p/q$ with $\deg q\ge\deg p+2$ and $q$
-without real roots. Integrate over $[-r,r]$ plus the upper semicircle
+\begin{proposition}[Rational functions over $\R$]
+\label{residues:prop:rational}
+Let $R=p/q$ with $p,q$ polynomials, $\deg q\ge\deg p+2$ and $q$ without
+real roots. Then
+\[
+  \int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c),
+\]
+the sum over the poles $c$ of $R$ in the upper half-plane.
+\end{proposition}
+
+\begin{proof}
+Integrate over $[-r,r]$ plus the upper semicircle
 $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. Since $\deg q\ge\deg p+2$,
 $z^2R(z)$ has a finite limit as $z\to\infty$ (the ratio of the leading
 coefficients, or $0$), so for large $r$, $\abs{R(z)}\le C/\abs z^2$ on
 $\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$,
-and (the integral
-converges absolutely, and $r$ exceeds the moduli of all poles)
-\[
-  \int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c).
-\]
-(The contour $\gamma_r=[-r,r]+\sigma_r$ has winding number $1$ around each $c$
+and the formula follows from the residue theorem, letting $r\to\infty$
+(the integral converges absolutely, and $r$ exceeds the moduli of all
+poles), once we know the winding numbers. The contour $\gamma_r=[-r,r]+\sigma_r$
+has winding number $1$ around each $c$
 with $\Im c>0$, $\abs c<r$, and $0$ around each $c$ with $\Im c<0$ or
 $\abs c>r$. For the first kind, $\gamma_r$ and $C(0;r)$ share $\sigma_r$, so
 $\int_{\gamma_r}\frac{\dd z}{z-c}-\int_{C(0;r)}\frac{\dd z}{z-c}$ is the
@@ -195,14 +211,18 @@ $\frac1{z-c}$ is holomorphic, so the integral is $0$
 (\cref{contour-integrals:ex:winding-circle}). For the second kind,
 $\gamma_r$ lies in the convex set $\{\Im z>\Im c\}$ or $\ball0{\abs c}$,
 where $\frac1{z-c}$ is holomorphic, and the winding number is $0$ in the same
-way.)
+way.
+\end{proof}
 
 \begin{example}[$\int\frac{\dd x}{(1+x^2)^2}$]
 \label{residues:ex:rational}
 The only pole in the upper half-plane is $i$, of order $2$. With
-$(z-i)^2R(z)=(z+i)^{-2}$, (iii) gives $\Res(R,i)=\frac d{dz}(z+i)^{-2}\big|_i
+$(z-i)^2R(z)=(z+i)^{-2}$, \cref{residues:prop:computing}(iii) gives
+$\Res(R,i)=\frac d{dz}(z+i)^{-2}\big|_i
 =-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i}$. So the
-integral is $2\pi i\cdot\frac1{4i}=\frac\pi2$.
+integral is $2\pi i\cdot\frac1{4i}=\frac\pi2$. With $m=1$ instead,
+$(z-i)R(z)=\frac1{(z-i)(z+i)^2}$ has no finite limit at $i$: (iii) needs
+$m$ at least the order of the pole.
 \end{example}
 
 \begin{figure}[ht]
@@ -412,19 +432,53 @@ the residue of $g(z)\pi\cot\pi z$ at $n$
 is $g(n)$, and a residue computation turns
 $\sum g(n)$ into a contour integral.
 
+\begin{lemma}[Winding numbers of rectangles]
+\label{residues:lem:rectangle}
+Let $Q$ be a closed rectangle with sides parallel to the axes, and $\partial Q$
+its boundary traversed anticlockwise. Then $\wind{\partial Q}c=1$ for $c$ in
+the interior of $Q$, and $0$ for $c\notin Q$.
+\end{lemma}
+
+\begin{proof}
+If $c\notin Q$, then $Q$ lies in one of the open half-planes $\{\Re z<\Re
+c\}$, $\{\Re z>\Re c\}$, $\{\Im z<\Im c\}$, $\{\Im z>\Im c\}$, which is
+convex and on which $\frac1{z-c}$ is holomorphic; so
+$\int_{\partial Q}\frac{\dd z}{z-c}=0$ (\cref{cauchy-theorem:thm:star}). Let
+$c$ be interior and $0<\rho<\dist(c,\partial Q)$. The horizontal line through
+$c$ cuts the region between $\partial Q$ and $C(c;\rho)$ into an upper and a
+lower part. Let $\gamma_+$ be the closed contour that runs along the part of
+$\partial Q$ above the line, then along the line to $C(c;\rho)$, clockwise
+along the upper half of the circle, and along the line back to $\partial Q$;
+define $\gamma_-$ likewise below. The integrals along the two pieces of the
+line cancel in $\gamma_++\gamma_-$, so
+$\int_{\gamma_+}\frac{\dd z}{z-c}+\int_{\gamma_-}\frac{\dd z}{z-c}
+=\int_{\partial Q}\frac{\dd z}{z-c}-\int_{C(c;\rho)}\frac{\dd z}{z-c}$.
+Now $\gamma_+$ avoids the ray $\{c-it:t\ge0\}$, and $\C$ minus that ray is
+star-shaped with respect to $c+i$; so $\int_{\gamma_+}\frac{\dd z}{z-c}=0$, and
+likewise for $\gamma_-$. Hence $\wind{\partial Q}c=\wind{C(c;\rho)}c=1$
+(\cref{contour-integrals:thm:winding-integral} and
+\cref{contour-integrals:ex:winding-circle}).
+\end{proof}
+
 \begin{lemma}[$\cot$ on squares]
 \label{residues:lem:cot-square}
 Let $Q_N$ be the boundary of the square with vertices $(N+\frac12)(\pm1\pm i)$,
-$N\in\N$. There is a constant $B$, independent
+$N\in\N$, traversed anticlockwise. Then $\wind{Q_N}n=1$ for the integers
+$\abs n\le N$ and $\wind{Q_N}c=0$ for every $c$ outside the closed square
+(\cref{residues:lem:rectangle}). There is a constant $B$, independent
 of $N$, with $\abs{\cot\pi z}\le B$ on
 $Q_N$.
 \end{lemma}
 
 \begin{proof}
 On the vertical sides, $z=\pm(N+\frac12)+iy$, and since $\cot$ has period $\pi$,
-$\cot\pi z=\cot(\pm\frac\pi2+i\pi y)=-\tan(i\pi y)=-i\tanh(\pi y)$
-(up to sign), of modulus
-$\le1$. On the horizontal sides, $z=x\pm i(N+\frac12)$ with
+$\cot\pi z=\cot(\pm\frac\pi2+i\pi y)=-\tan(i\pi y)=-i\tanh(\pi y)$, of
+modulus $\le1$. Here $\cos(w\pm\frac\pi2)=\mp\sin w$ and
+$\sin(w\pm\frac\pi2)=\pm\cos w$ follow from the definitions and
+$e^{\pm i\pi/2}=\pm i$ (\cref{power-series:thm:periodic}), so
+$\cot(w\pm\frac\pi2)=-\tan w$; and $\cos(iv)=\cosh v$, $\sin(iv)=i\sinh v$
+for real $v$, so $\tan(iv)=i\tanh v$. On the horizontal sides, $z=x\pm
+i(N+\frac12)$ with
 $\abs{\Im\pi z}=\pi(N+\frac12)\ge\frac\pi2$, and
 $\abs{\cot\pi z}=\Bigl\lvert\frac{e^{2\pi iz}+1}{e^{2\pi iz}-1}\Bigr\rvert\le
 \frac{1+e^{-2\pi\abs{\Im z}}}{1-e^{-2\pi\abs{\Im
@@ -438,7 +492,9 @@ $e^{-2\pi iz}$). So $B=\frac{1+e^{-\pi}}{1-e^{-\pi}}
 \label{residues:ex:basel}
 Let $f(z)=\frac{\pi\cot\pi z}{z^2}$. Its poles
 are the integers (\cref{power-series:cor:trig-zeros}). At $n\ne0$ the pole is
-simple with residue $\frac1{n^2}$. At $0$,
+simple with residue $\frac1{n^2}$. The contour $Q_N$ winds once around
+$-N,\dots,N$ and not around the other integers
+(\cref{residues:lem:cot-square}). At $0$,
 $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$
 (from $\cos w=1-\frac{w^2}2+\cdots$, $\sin w=w(1-\frac{w^2}6+\cdots)$, so
 $w\cot w=1-\frac{w^2}3+\cdots$), hence

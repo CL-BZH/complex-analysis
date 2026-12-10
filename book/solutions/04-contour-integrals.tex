@@ -53,10 +53,23 @@ $\theta(2\pi)-\theta(0)\in2\pi\Z$. This contradiction shows that no such $g$
 exists.
 
 % ---------------------------------------------------------------------
-\solution{contour-integrals:exr:explicit}
-(Exercise~\ref*{book-contour-integrals:exr:product}, used below, is proved
-independently further on.)
+\solution{contour-integrals:exr:product}
+Let $\theta_1,\theta_2$ be continuous arguments of $\gamma_1,\gamma_2$. Then
+$\gamma_1\gamma_2=\abs{\gamma_1\gamma_2}e^{i(\theta_1+\theta_2)}$, so
+$\theta_1+\theta_2$ is a continuous argument
+of the closed path $\gamma_1\gamma_2$,
+and its total change is the sum of the two total changes. This is the first
+formula.
 
+For the second, $\gamma_2=\gamma_1\beta$ with $\beta=\gamma_2/\gamma_1$, and
+$\abs{\beta(t)-1}=\abs{\gamma_2(t)-\gamma_1(t)}/\abs{\gamma_1(t)}<1$. So
+$\Re\beta>0$, $\Arg\beta$ is a continuous argument of $\beta$, and since $\beta$
+is closed it takes the same value at both ends: $\wind\beta0=0$. Hence
+$\wind{\gamma_2}0=\wind{\gamma_1}0+0$. (A dog on a leash shorter than its
+owner's distance to a tree goes around the tree as many times as its owner.)
+
+% ---------------------------------------------------------------------
+\solution{contour-integrals:exr:explicit}
 \emph{Ellipse.} Compare $\gamma$ with $\gamma_1(t)=2e^{it}$:
 $\gamma(t)-\gamma_1(t)=\cos t+2i\sin t-2\cos t-2i\sin t=-\cos t$, so
 $\abs{\gamma(t)-\gamma_1(t)}\le1<2=\abs{\gamma_1(t)}$. By
@@ -102,22 +115,6 @@ $\dd z=(q-p)\dd s$ and $z-c_\pm=(q-p)(s\mp i\eps)$. Then
 \]
 So $\wind\gamma{c_+}-\wind\gamma{c_-}\to1$ as $\eps\to0$. The difference is an
 integer, so it equals $1$ for all small $\eps$.
-
-% ---------------------------------------------------------------------
-\solution{contour-integrals:exr:product}
-Let $\theta_1,\theta_2$ be continuous arguments of $\gamma_1,\gamma_2$. Then
-$\gamma_1\gamma_2=\abs{\gamma_1\gamma_2}e^{i(\theta_1+\theta_2)}$, so
-$\theta_1+\theta_2$ is a continuous argument
-of the closed path $\gamma_1\gamma_2$,
-and its total change is the sum of the two total changes. This is the first
-formula.
-
-For the second, $\gamma_2=\gamma_1\beta$ with $\beta=\gamma_2/\gamma_1$, and
-$\abs{\beta(t)-1}=\abs{\gamma_2(t)-\gamma_1(t)}/\abs{\gamma_1(t)}<1$. So
-$\Re\beta>0$, $\Arg\beta$ is a continuous argument of $\beta$, and since $\beta$
-is closed it takes the same value at both ends: $\wind\beta0=0$. Hence
-$\wind{\gamma_2}0=\wind{\gamma_1}0+0$. (A dog on a leash shorter than its
-owner's distance to a tree goes around the tree as many times as its owner.)
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:continuity}

@@ -12,7 +12,7 @@ or injective unless degenerate (Hurwitz).}
 
 \esssection{Counting zeros and poles}
 
-\begin{essdef}[2]{Order of a meromorphic function}{}
+\begin{essdef}[2]{Order of a meromorphic function}{argument-principle:def:order}
 Let $f$ be meromorphic on a domain $U$ and not identically zero. For
 $a\in U$, $\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
 $\ord_a(f)=-m$ if $f$ has a pole of order $m$ at $a$, and $\ord_a(f)=0$
@@ -47,7 +47,7 @@ $z$ runs along $\gamma$.
 
 \esssection{Rouché's theorem}
 
-\begin{essdef}[2]{A cycle bounding a set}{}
+\begin{essdef}[2]{A cycle bounding a set}{argument-principle:def:bounds}
 Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ bounds $D$ in $V$ if
 it is homologous to zero in $V$ ($\wind\Gamma a=0$ for every
 $a\notin V$), $\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
@@ -55,7 +55,7 @@ $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. For $f\in\Hol(V)$, $N_D(f)$ is
 the number of zeros of $f$ in $D$, counted with order.
 \end{essdef}
 
-\begin{essthm}[2]{Counting zeros in a bounded set}{}
+\begin{essthm}[2]{Counting zeros in a bounded set}{argument-principle:prop:counting}
 Let $V\subseteq\C$ be open, and let a cycle $\Gamma$ in $V$ bound $D$ in $V$:
 $\wind\Gamma a=0$ for every $a\notin V$, $\wind\Gamma z\in\{0,1\}$ for all
 $z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. A circle
@@ -168,8 +168,6 @@ injective or constant.
   \item \exr{argument-principle:exr:fixed}: if $f$ is holomorphic on a
         neighbourhood of $\cball01$ and $\abs f<1$ on the unit circle, $f$ has
         exactly one fixed point in $\D$ (\stars{2}).
-  \item \exr{argument-principle:exr:injective}: injective entire functions
-        are $az+b$, $a\ne0$ (\stars{2}).
   \item \exr{argument-principle:exr:open-max}: from the open mapping
         theorem, the maximum principle, and $f$ holomorphic on a domain
         $U$ is constant if $\Re f$ has a local maximum or if $f(U)$ lies

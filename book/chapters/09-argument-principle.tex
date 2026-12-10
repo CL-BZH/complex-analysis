@@ -34,11 +34,18 @@ You will learn:
 Let $f$ be meromorphic on a domain $U$, with poles $P$, and not identically
 zero. Then $U\setminus P$ is a domain (\cref{laurent:lem:discrete}) on which
 $f$ is holomorphic and not identically zero, so its zeros have orders
-(\cref{cauchy-formula:prop:order}). For $a\in U$, write
-$\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
-$\ord_a(f)=-m$ if $f$ has a pole of order $m$, and $\ord_a(f)=0$ otherwise. In
-every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, with $h$ holomorphic and
-$h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}).
+(\cref{cauchy-formula:prop:order}).
+
+\begin{definition}[Order of a meromorphic function]
+\label{argument-principle:def:order}
+Let $f$ be meromorphic on a domain $U$ and not identically zero, and
+$a\in U$. Then $\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
+$\ord_a(f)=-m$ if $f$ has a pole of order $m$ at $a$, and $\ord_a(f)=0$
+otherwise.
+\end{definition}
+
+In every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, with $h$ holomorphic
+and $h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}).
 
 
 \begin{lemma}[Logarithmic derivative]
@@ -51,8 +58,16 @@ $\Res\bigl(g\frac{f'}f,a\bigr)=m\,g(a)$.
 \end{lemma}
 
 \begin{proof}
-$f'=m(z-a)^{m-1}h+(z-a)^mh'$; divide by $f$. The function $h'/h$ is holomorphic
-near $a$, and so is $gh'/h$.
+Since $h(a)\ne0$ and $h$ is continuous, $h\ne0$ on a disc $\ball ar$, so
+$h'/h$ is holomorphic there ($h'$ is holomorphic,
+\cref{cauchy-formula:thm:taylor}). On $\ball ar\setminus\{a\}$,
+$f'=m(z-a)^{m-1}h+(z-a)^mh'$; dividing by $f=(z-a)^mh$ gives the formula.
+So $g\frac{f'}f=\frac{mg}{z-a}+g\frac{h'}h$, where $g\frac{h'}h$ is
+holomorphic at $a$ and contributes no residue. Writing
+$g(z)=g(a)+(z-a)g_1(z)$ with $g_1$ holomorphic at $a$
+(\cref{cauchy-formula:thm:taylor}), $\frac{mg}{z-a}=\frac{mg(a)}{z-a}+mg_1$,
+whose residue at $a$ is $mg(a)$. For $g=1$ and $m\ne0$, this is a simple
+pole with residue $m$.
 \end{proof}
 
 \begin{theorem}[Argument principle]
@@ -103,17 +118,45 @@ criterion} of control theory locates the zeros of a transfer function.
 \label{argument-principle:sec:rouche}
 % =====================================================================
 
-In the rest of this chapter, \emph{$\Gamma$
-bounds $D$} means: $\Gamma$ is a cycle
-homologous to zero in the open set considered, with $\wind\Gamma z\in\{0,1\}$
-for all $z\notin\Gamma^*$, and
-$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. The main example is
-a circle $C(c;r)$ with $\cball cr$ inside the open set, bounding the disc
-$\ball cr$. For holomorphic $f$, $N_D(f)$ denotes the number of zeros of $f$ in
-$D$ counted with order. If the open set is a domain, $f$ is not identically
-zero and has no zero on $\Gamma^*$, then $N_D(f)$ is finite and equals
-$\frac1{2\pi i}\int_\Gamma f'/f$, by the argument principle with $g=1$ (the
-winding number is $1$ on $D$ and $0$ at the other points off $\Gamma^*$).
+\begin{definition}[A cycle bounding a set]
+\label{argument-principle:def:bounds}
+Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ \emph{bounds $D$ in
+$V$} if it is homologous to zero in $V$, $\wind\Gamma z\in\{0,1\}$ for all
+$z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. For
+$f\in\Hol(V)$, $N_D(f)$ denotes the number of zeros of $f$ in $D$, counted
+with order.
+\end{definition}
+
+\begin{proposition}[Counting zeros in a bounded set]
+\label{argument-principle:prop:counting}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item A circle $C(c;r)$ with $\cball cr\subseteq V$ bounds $\ball cr$
+        in $V$.
+  \item Let $V$ be a domain and let $\Gamma$ bound $D$ in $V$. If
+        $f\in\Hol(V)$ is not identically zero and has no zero on
+        $\Gamma^*$, then $N_D(f)$ is finite and equals
+        $\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The winding number of $C(c;r)$ is $1$ on $\ball cr$ and $0$ on
+$\{\abs{z-c}>r\}$ (\cref{contour-integrals:ex:winding-circle}). Every
+$a\notin V$ lies in the second set, since $\cball cr\subseteq V$; so the
+circle is homologous to zero in $V$, and the set where its winding number is
+$1$ is $\ball cr$.
+
+(ii) By the argument principle with $g=1$
+(\cref{argument-principle:thm:argument}), $\frac1{2\pi
+i}\int_\Gamma\frac{f'}f=\sum_a\wind\Gamma a\ord_a(f)$, a sum with finitely
+many non-zero terms. Here $f$ has no pole, $\ord_a(f)$ is the order of the
+zero at a zero $a$, and the winding number is $1$ on $D$ and $0$ at the
+other points off $\Gamma^*$. So the sum is $N_D(f)$.
+\end{proof}
+
+In the rest of this chapter, when the open set is clear, we say simply that
+\emph{$\Gamma$ bounds $D$}.
 
 \begin{theorem}[Rouché]
 \label{argument-principle:thm:rouche}
@@ -253,10 +296,20 @@ f^{-1}(\ball{w_0}\delta)$ of $z_0$. Near a point
 where $f'$ has a zero of order $m-1$, $f$ behaves like $z\mapsto z^m$: write
 $f-w_0=(z-z_0)^mh$ with $h(z_0)\ne0$, and $h=k^m$ on a disc
 (\cref{cauchy-formula:cor:log-simply-connected}); then $f=w_0+\varphi^m$ with
-$\varphi=(z-z_0)k$ and $\varphi'(z_0)\ne0$,
-so $\varphi$ is conformal at $z_0$. Angles at
-such a point are therefore multiplied by
-$m$, and $f$ is not conformal there, which
+$\varphi=(z-z_0)k$ and $\varphi'(z_0)=k(z_0)\ne0$,
+so $\varphi$ is conformal at $z_0$. Angles at such a point are multiplied by
+$m$. Indeed, let $\gamma$ be a smooth curve with $\gamma(0)=z_0$ and
+$\gamma'(0)\ne0$. Then $\varphi(\gamma(t))/t\to\varphi'(z_0)\gamma'(0)\ne0$
+as $t\to0^+$, so
+\[
+  \frac{f(\gamma(t))-w_0}{t^m}=\Bigl(\frac{\varphi(\gamma(t))}t\Bigr)^m
+  \longrightarrow\bigl(\varphi'(z_0)\gamma'(0)\bigr)^m :
+\]
+the image curve leaves $w_0$ in the direction of
+$(\varphi'(z_0)\gamma'(0))^m$, whose argument is $m$ times that of
+$\varphi'(z_0)\gamma'(0)$, modulo $2\pi$. Two curves meeting at $z_0$ at
+the angle $\alpha$ therefore have images meeting at the angle $m\alpha$
+(modulo $2\pi$). For $m\ge2$, $f$ is not conformal at $z_0$, which
 complements \cref{differentiability:thm:conformal}.
 
 \begin{theorem}[Open mapping theorem]
@@ -409,13 +462,6 @@ zeros does $e^z-3z$ have in $\ball01$, and are they real?
 \label{argument-principle:exr:fixed}
 Let $f$ be holomorphic on a neighbourhood of $\cball01$ with $\abs{f(z)}<1$ for
 $\abs z=1$. Show that $f$ has exactly one fixed point in $\ball01$.
-\end{exercise}
-
-\begin{exercise}[Injective entire functions]
-\label{argument-principle:exr:injective}
-Show that an injective entire function is of the form $f(z)=az+b$ with $a\ne0$.
-\hint{look at the singularity of $f(1/z)$ at $0$, using the
-Casorati--Weierstrass and open mapping theorems.}
 \end{exercise}
 
 \begin{exercise}[Consequences of the open mapping theorem]

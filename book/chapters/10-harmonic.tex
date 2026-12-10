@@ -41,10 +41,13 @@ $C^2$ and $\Delta u=u_{xx}+u_{yy}=0$ on $U$. A harmonic $v$ is a \emph{harmonic
 conjugate} of $u$ if $f=u+iv$ is holomorphic on $U$.
 \end{definition}
 
-If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$
-(\cref{cauchy-formula:thm:taylor}), and the Cauchy--Riemann equations
-$u_x=v_y$, $u_y=-v_x$ give
-$u_{xx}=v_{yx}=v_{xy}=-u_{yy}$. So $u=\Re f$ is harmonic,
+If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$: $f'$ is holomorphic
+(\cref{cauchy-formula:thm:taylor}), $\partial_xf=f'$ and $\partial_yf=if'$
+(\cref{differentiability:thm:cr-necessary}), and induction gives
+continuous partial derivatives of all orders. The Cauchy--Riemann equations
+$u_x=v_y$, $u_y=-v_x$ then give
+$u_{xx}=v_{yx}=v_{xy}=-u_{yy}$, using the symmetry of the mixed partial
+derivatives of the $C^2$ function $v$. So $u=\Re f$ is harmonic,
 and likewise $v=\Im f=\Re(-if)$. In terms of the Wirtinger derivatives of
 \cref{differentiability:prop:wirtinger}, $\Delta=4\partial_z\partial_{\bar z}$.
 
@@ -62,8 +65,14 @@ By the Cauchy--Riemann criterion
 (\cref{differentiability:thm:cr-sufficient}), $g$ is holomorphic. On a simply
 connected domain, $g$ has a primitive $G$
 (\cref{cauchy-theorem:thm:simply-connected}).
-Writing $G=U_1+iV_1$, we have $G'=(U_1)_x-i(U_1)_y=g=u_x-iu_y$, so
-$\nabla(U_1-u)=0$ and $U_1=u+c$ on the domain $U$. Then $f=G-c$ is holomorphic
+Writing $G=U_1+iV_1$, we have $G'=(U_1)_x-i(U_1)_y$
+(\cref{differentiability:thm:cr-necessary}), and $G'=g=u_x-iu_y$, so
+$h=U_1-u$ has $h_x=h_y=0$ on $U$. Then $h$, as a function $U\to\C$ with
+imaginary part $0$, has continuous partial derivatives satisfying the
+Cauchy--Riemann equations, so it is holomorphic with $h'=h_x=0$
+(\cref{differentiability:thm:cr-sufficient}), hence a real constant $c$ on
+the domain $U$ (\cref{differentiability:prop:zero-derivative}): $U_1=u+c$. Then
+$f=G-c$ is holomorphic
 with $\Re f=u$, and $v=\Im f$ is a harmonic conjugate. If $v_1,v_2$ are two
 conjugates, $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$
 is holomorphic and purely imaginary, so
@@ -122,10 +131,18 @@ t=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
 Take real parts.
 \end{proof}
 
-We say that a continuous $u\colon U\to\R$
-has the \emph{local mean value property}
-if every $c\in U$ has a radius $\rho_c>0$ such that the formula holds for all
-$r<\rho_c$. The maximum principle needs only this.
+\begin{definition}[Local mean value property]
+\label{harmonic:def:local-mvp}
+A continuous $u\colon U\to\R$ on an open set $U$ has the \emph{local mean
+value property} if every $c\in U$ has a radius $\rho_c>0$ with
+$\ball c{\rho_c}\subseteq U$ and
+$u(c)=\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$ for all $0<r<\rho_c$.
+\end{definition}
+
+A harmonic function has it, with any $\rho_c$ such that
+$\ball c{\rho_c}\subseteq U$ (\cref{harmonic:thm:mvp}, applied to the
+closed discs $\cball cr$, $r<\rho_c$). The maximum principle needs only
+this property.
 
 \begin{theorem}[Maximum principle]
 \label{harmonic:thm:maximum}
@@ -171,13 +188,21 @@ Apply (ii) to $u_1-u_2$ and $u_2-u_1$ with $M=0$.
 \label{harmonic:sec:poisson}
 % =====================================================================
 
+\begin{definition}[Poisson kernel]
+\label{harmonic:def:poisson}
 For $z\in\D$ and $\zeta\in\partial\D$, the \emph{Poisson kernel} is
+$P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and
+$P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and $\theta\in\R$.
+\end{definition}
+
+Explicitly,
 \[
-  P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}=\Re\frac{\zeta+z}{\zeta-z},
+  P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z},
   \qquad
-  P_r(\theta)=P(re^{i\theta},1)=\frac{1-r^2}{1-2r\cos\theta+r^2}.
+  P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2},
 \]
-The second expression for $P(z,\zeta)$ follows from
+the second because $\abs{e^{i\theta}-r}^2=1-2r\cos\theta+r^2$. The first
+follows from
 $\frac{\zeta+z}{\zeta-z}=\frac{(\zeta+z)(\bar\zeta-\bar z)}{\abs{\zeta-z}^2}$
 and $\zeta\bar\zeta=1$, the numerator having real
 part $1-\abs z^2$. Note that $P(re^{i\theta},e^{it})=P_r(\theta-t)$.
@@ -299,15 +324,29 @@ near $\zeta_0$; and on $\partial\D$, $u=\varphi$ is
 continuous. Uniqueness is \cref{harmonic:cor:uniqueness}.
 \end{proof}
 
-By scaling and translation, the same holds on any disc $\ball cR$. Given
-$\varphi$ continuous on $C(c;R)$, solve the problem on $\D$ for
-$\psi(e^{it})=\varphi(c+Re^{it})$, with solution $v$, and put
-$u(z)=v\bigl(\frac{z-c}R\bigr)$. It is harmonic on $\ball cR$, because $z\mapsto
-\frac{z-c}R$ is holomorphic (\cref{harmonic:prop:invariance} below, whose
-proof does not use this paragraph), and continuous up to the boundary with
-boundary values $\varphi$. With $w=\frac{z-c}R$ and $\zeta=c+Re^{it}$, the
+\begin{proposition}[Dirichlet problem on any disc]
+\label{harmonic:prop:dirichlet-disc}
+Let $c\in\C$, $R>0$ and $\varphi$ continuous and real on the circle
+$\abs{z-c}=R$. With $\zeta=c+Re^{it}$, the function
+\[
+  u(z)=\frac1{2\pi}\int_0^{2\pi}\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}\,
+  \varphi(\zeta)\dd t
+\]
+is harmonic on $\ball cR$, and setting $u=\varphi$ on the circle makes it
+continuous on $\cball cR$.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be the solution on $\D$ for $\psi(e^{it})=\varphi(c+Re^{it})$
+(\cref{harmonic:thm:dirichlet}), and $u(z)=v\bigl(\frac{z-c}R\bigr)$. It is
+harmonic on $\ball cR$, because $z\mapsto\frac{z-c}R$ is holomorphic
+(\cref{harmonic:prop:invariance} below, whose proof does not use this
+proposition), and continuous up to the boundary with boundary values
+$\varphi$, as a composition of continuous maps. With $w=\frac{z-c}R$, the
 kernel becomes $\frac{1-\abs w^2}{\abs{e^{it}-w}^2}
-=\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}$.
+=\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}$, after multiplying numerator and
+denominator by $R^2$, since $R(e^{it}-w)=\zeta-z$.
+\end{proof}
 
 \begin{corollary}[Mean value property characterises harmonicity]
 \label{harmonic:cor:mvp-converse}
@@ -317,9 +356,13 @@ particular, a locally uniform limit of harmonic functions is harmonic.
 
 \begin{proof}
 Let $u$ be such a function on $U$ and $\cball cR\subseteq U$. Let $v$ solve the
-Dirichlet problem on $\ball cR$ with boundary values $u$. Then $u-v$ is
-continuous on $\cball cR$, has the local mean value property in $\ball cR$, and
-vanishes on the boundary; by \cref{harmonic:thm:maximum}(ii), applied to
+Dirichlet problem on $\ball cR$ with boundary values $u$
+(\cref{harmonic:prop:dirichlet-disc}). Then $u-v$ is continuous on
+$\cball cR$ and vanishes on the boundary. It has the local mean value
+property in $\ball cR$: at $z\in\ball cR$, both $u$ and $v$ satisfy the mean
+value formula for $0<r<\min(\rho_z,R-\abs{z-c})$ (the latter by
+\cref{harmonic:thm:mvp}), hence so does $u-v$; by
+\cref{harmonic:thm:maximum}(ii), applied to
 $\pm(u-v)$, it is $0$. So $u=v$ is harmonic on $\ball cR$. For the second
 statement, the mean value property passes to locally uniform limits (the
 integrals over a circle converge).

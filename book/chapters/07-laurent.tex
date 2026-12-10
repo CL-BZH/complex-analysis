@@ -295,8 +295,9 @@ accumulate at $0$.
 \begin{remark}[Picard's great theorem]
 Much more is true than Casorati--Weierstrass: near an essential singularity a
 holomorphic function takes every complex value, with at most one exception,
-infinitely often (Picard; see Stein \& Shakarchi's references, or the books on
-complex analysis by Conway or Rudin). The example $e^{1/z}$ shows that one
+infinitely often (Picard's great theorem, quoted without proof: see Conway,
+\emph{Functions of One Complex Variable~I}, 2nd ed., Chapter~XII). The example
+$e^{1/z}$ shows that one
 value can indeed be omitted.
 \end{remark}
 
@@ -315,15 +316,49 @@ essential singularity \emph{at $\infty$} if $g$ has one at $0$.
 Here $g$ is holomorphic on $A(0;0,1/R)$ by the chain rule, so $0$ is an
 isolated singularity of $g$.
 
-In terms of the Laurent expansion
-$f(z)=\sum a_nz^n$ on $\{\abs z>R\}$: the series $\sum a_nw^{-n}$
-converges to $g(w)$ on $A(0;0,1/R)$, so it is the Laurent expansion of $g$
-(by uniqueness, \cref{laurent:thm:laurent}), and $\infty$ is
-removable iff $a_n=0$ for $n>0$, a pole of
-order $m$ iff $a_m\ne0$ and $a_n=0$ for
-$n>m$, and essential iff infinitely many $a_n$ with $n>0$ are non-zero. A
-non-constant polynomial of degree $m$ has a pole of order $m$ at $\infty$;
-$e^z$, $\sin z$ and $\cos z$ have essential singularities at $\infty$.
+\begin{proposition}[Singularities at infinity from the Laurent series]
+\label{laurent:prop:infinity}
+Let $f$ be holomorphic on $\{\abs z>R\}$, with Laurent expansion
+$f(z)=\sum_{n\in\Z}a_nz^n$ there.
+\begin{enumerate}[label=(\roman*)]
+  \item $\infty$ is removable iff $a_n=0$ for all $n>0$, a pole of order
+        $m$ iff $a_m\ne0$ and $a_n=0$ for $n>m$, and essential iff
+        infinitely many $a_n$ with $n>0$ are non-zero.
+  \item A polynomial of degree $m\ge1$ has a pole of order $m$ at
+        $\infty$; $e^z$, $\sin z$ and $\cos z$ have essential singularities
+        at $\infty$.
+  \item Let $p,q$ be non-zero polynomials. Then $p/q$ has a removable
+        singularity at $\infty$ if $\deg p\le\deg q$, and a pole of order
+        $\deg p-\deg q$ if $\deg p>\deg q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The series $\sum a_nw^{-n}$ converges to $g(w)=f(1/w)$ on
+$A(0;0,1/R)$, so it is the Laurent expansion of $g$ (by uniqueness,
+\cref{laurent:thm:laurent}). Its coefficient of $w^{-n}$ is $a_n$, and
+\cref{laurent:def:singularity} applied to $g$ at $0$ gives the three
+cases.
+
+(ii) A polynomial is its own Laurent expansion, with $a_m\ne0$ and
+$a_n=0$ for $n>m$. The expansions $e^z=\sum z^n/n!$,
+$\cos z=\sum_k(-1)^kz^{2k}/(2k)!$ and $\sin z=\sum_k(-1)^kz^{2k+1}/
+(2k+1)!$ (\cref{power-series:lem:trig-series}) have infinitely many
+non-zero coefficients of positive index.
+
+(iii) Let $p(z)=\sum_{j\le k}p_jz^j$ and $q(z)=\sum_{j\le l}q_jz^j$ with
+$p_k,q_l\ne0$, and $d=k-l$. For $w\ne0$ small,
+\[
+  g(w)=\frac{p(1/w)}{q(1/w)}=w^{-d}\,\frac{\tilde p(w)}{\tilde q(w)},
+  \qquad\tilde p(w)=w^kp(1/w)=\sum_{j\le k}p_jw^{k-j},\quad
+  \tilde q(w)=w^lq(1/w),
+\]
+where $\tilde p$, $\tilde q$ are polynomials with $\tilde p(0)=p_k\ne0$
+and $\tilde q(0)=q_l\ne0$. So $h=\tilde p/\tilde q$ is holomorphic near $0$
+with $h(0)\ne0$. If $d\le0$, $g=w^{-d}h$ is holomorphic at $0$ and
+$\infty$ is removable. If $d>0$, $g=h/w^d$ has a pole of order $d$ at $0$
+(\cref{laurent:thm:poles}).
+\end{proof}
 
 \begin{proposition}[Entire functions with a pole at infinity]
 \label{laurent:prop:entire-pole}
@@ -375,23 +410,69 @@ continuous map $U\to\Chat$: $\abs{f(z)}\to\infty$ as $z\to p\in P$
 (\cref{laurent:thm:poles}), which is $f(z)\to\infty$ in $\Chat$
 (\cref{complex-plane:def:extended}).
 
-Rational functions $p/q$ (with $p,q$ polynomials without common root) are
-meromorphic on $\C$, with poles at the roots of $q$; so are $\tan z$ and
-$\frac1{\sin z}$, with poles at $\frac\pi2+\pi\Z$
-and $\pi\Z$ (the zeros of $\cos$ and $\sin$,
-\cref{power-series:cor:trig-zeros}). Sums, products and
-quotients (by a function not identically zero, on a domain) of meromorphic
-functions are meromorphic, after removing the removable singularities. For the
-quotient $f/g$ on a domain $U$, the zeros of $g$ are new candidate poles: they
-form a set without limit point in $U$, because $g$ is holomorphic and not
-identically zero on the domain $U\setminus P_g$ (\cref{laurent:lem:discrete};
-$P_g$ the poles of $g$), so its zeros do not accumulate there
-(\cref{cauchy-formula:thm:identity}), nor at a pole of $g$, near which
-$\abs g\to\infty$. Near
-any point, $f=(z-a)^kf_1$ and $g=(z-a)^lg_1$ with $k,l\in\Z$ and $f_1,g_1$
-holomorphic and non-zero at $a$ (\cref{laurent:thm:poles},
-\cref{cauchy-formula:prop:order}), so $fg$ and $f/g$ are $(z-a)^{k\pm l}$ times
-such a function, and $(z-a)^{-\min(k,l)}(f+g)$ is holomorphic at $a$.
+\begin{proposition}[Operations on meromorphic functions]
+\label{laurent:prop:meromorphic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item If $p,q$ are polynomials without common root, $q\ne0$, then $p/q$
+        is meromorphic on $\C$ with poles at the roots of $q$. The
+        functions $\tan z$ and $\frac1{\sin z}$ are meromorphic on $\C$,
+        with poles at $\frac\pi2+\pi\Z$ and at $\pi\Z$.
+  \item Let $U$ be a domain and $f,g$ meromorphic on $U$, with sets of
+        poles $P_f,P_g$. There is a set $E\subseteq U$ without limit point
+        in $U$ such that $f+g$ and $fg$ are holomorphic on $U\setminus E$
+        and have at each point of $E$ a removable singularity or a pole.
+        The same holds for $f/g$ if $g$ is not identically zero on
+        $U\setminus P_g$. So, after removing the removable singularities,
+        $f+g$, $fg$ and $f/g$ are meromorphic on $U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a local form.} Let $h$ be holomorphic on a punctured disc
+$A(a;0,r)$, and suppose $h=(z-a)^kh_1$ there, with $k\in\Z$ and $h_1$
+holomorphic on $\ball ar$. If $h_1$ is identically zero near $a$, or
+$k\ge0$, then $a$ is a removable singularity of $h$. Otherwise
+$h_1=(z-a)^jh_2$ near $a$ with $j\ge0$ and $h_2(a)\ne0$
+(\cref{cauchy-formula:prop:order} if $h_1(a)=0$; $j=0$ if not), so
+$h=(z-a)^{k+j}h_2$: a removable singularity if $k+j\ge0$ and a pole of
+order $-(k+j)$ otherwise (\cref{laurent:thm:poles}).
+
+\emph{Step 2: the form of $f$ and $g$.} Let $a\in U$. If $a\in P_f$,
+$f=(z-a)^{-m}f_1$ near $a$ with $f_1$ holomorphic, $f_1(a)\ne0$
+(\cref{laurent:thm:poles}); if $a\notin P_f$, the same holds with $-m$
+replaced by $0$ and $f_1=f$. So $f=(z-a)^kf_1$ near $a$ with $k\in\Z$
+and $f_1$ holomorphic at $a$, and likewise $g=(z-a)^lg_1$.
+
+\emph{Step 3: (ii) for $f+g$ and $fg$.} Take $E=P_f\cup P_g$; a union of
+two sets without limit point in $U$ has none. On $U\setminus E$ both
+functions are holomorphic. At $a\in E$, with $n=\min(k,l)$,
+$f+g=(z-a)^n\bigl((z-a)^{k-n}f_1+(z-a)^{l-n}g_1\bigr)$ and
+$fg=(z-a)^{k+l}f_1g_1$, and Step~1 applies.
+
+\emph{Step 4: (ii) for $f/g$.} The set $U\setminus P_g$ is a domain
+(\cref{laurent:lem:discrete}) on which $g$ is holomorphic and not
+identically zero, so its zero set $Z$ has no limit point in
+$U\setminus P_g$ (\cref{cauchy-formula:thm:identity}); nor at a point of
+$P_g$, near which $\abs g\to\infty$ (\cref{laurent:thm:poles}). Take
+$E=P_f\cup P_g\cup Z$. On $U\setminus E$, $f/g$ is holomorphic. At $a\in
+E$, write $g=(z-a)^lg_1$ as in Step~2. The function $g_1$ is not
+identically zero near $a$: $g$ is not identically zero on any disc of the
+domain $U\setminus P_g$, by the identity theorem. So $g_1=(z-a)^jg_2$ near
+$a$ with $j\ge0$ and $g_2(a)\ne0$ (\cref{cauchy-formula:prop:order}, or
+$j=0$), and $g_2\ne0$ near $a$ by continuity. Then
+$f/g=(z-a)^{k-l-j}f_1/g_2$ near $a$, and Step~1 applies.
+
+\emph{Step 5: (i).} Let $c$ be a root of $q$, of order $k$:
+$q=(z-c)^kq_1$ with $q_1(c)\ne0$ (\cref{cauchy-formula:prop:order}). As
+$p(c)\ne0$, $p/q=(z-c)^{-k}p/q_1$ has a pole of order $k$ at $c$
+(\cref{laurent:thm:poles}). The roots of $q$ are finitely many, so they
+have no limit point. For $\tan=\sin/\cos$ and $1/\sin$, apply (ii) on
+$U=\C$; the zeros of $\cos$ and $\sin$ are $\frac\pi2+\pi\Z$ and $\pi\Z$
+(\cref{power-series:cor:trig-zeros}), at which $\sin$, respectively $1$,
+does not vanish ($\sin^2+\cos^2=1$); so the quotients tend to $\infty$
+there, and these points are poles (\cref{laurent:thm:poles}).
+\end{proof}
 
 \begin{theorem}[Meromorphic functions on the sphere]
 \label{laurent:thm:rational}
@@ -418,7 +499,10 @@ $a_0$ by Liouville, and $f=a_0+P_\infty+\sum_jP_j$ is rational.
 \end{proof}
 
 \begin{remark}[Partial fractions]
-The proof gives the partial fraction decomposition of a rational function:
+A rational function is meromorphic on $\C$
+(\cref{laurent:prop:meromorphic}(i)) with a removable singularity or a
+pole at $\infty$ (\cref{laurent:prop:infinity}(iii)), so the proof applies
+and gives its partial fraction decomposition:
 it is the sum of its principal parts at its poles in $\C$, a polynomial (its
 principal part at $\infty$) and a constant. For instance
 $\frac{z^3}{z^2-1}=z+\frac{1/2}{z-1}+\frac{1/2}{z+1}$:

@@ -12,7 +12,7 @@ role for sequences and recurrences.}
 
 \esssection{The Fourier transform on a strip}
 
-\begin{essdef}[2]{Fourier transform; the class $\mathcal F_a$}{}
+\begin{essdef}[2]{Fourier transform; the class $\mathcal F_a$}{transforms:def:class}
 For $f$ integrable on $\R$, $\hat f(\xi)=\int_{-\infty}^\infty f(x)
 e^{-ix\xi}\dd x$ for $\xi\in\R$. For $a>0$, $S_a=\{z:\abs{\Im z}<a\}$,
 and $\mathcal F_a$ is the class of functions $f$ holomorphic on $S_a$ for
@@ -20,12 +20,13 @@ which there is $A>0$ with $\abs{f(x+iy)}\le\frac A{1+x^2}$ on $S_a$. For
 $\abs y<a$, $L_y$ is the line $\Im z=y$ traversed from left to right.
 \end{essdef}
 
-\begin{essex}[2]{Members of $\mathcal F_a$}{}
+\begin{essex}[2]{Members of $\mathcal F_a$}{transforms:ex:class}
 For $a>0$, $\mathcal F_a$ is the class of functions $f$ holomorphic on
 the strip $S_a=\{z:\abs{\Im z}<a\}$ with $\abs{f(x+iy)}\le\frac
 A{1+x^2}$ on $S_a$ for some $A>0$. The function $e^{-z^2}$ is in every
 $\mathcal F_a$; $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$;
-$\frac1{\cosh\pi z}$ is in $\mathcal F_a$ for $a<\frac12$.
+$\frac1{\cosh\pi z}$ is in $\mathcal F_a$ for $a<\frac12$, by
+$\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$.
 \end{essex}
 
 \begin{essthm}[2]{Shifting the line of integration}{transforms:lem:shift}
@@ -37,12 +38,6 @@ right. Let $0\le b<a$ and $\xi\in\R$. Then $\hat f(\xi)=
 \int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$, and $\hat f(\xi)=
 \int_{L_b}f(z)e^{-iz\xi}\dd z$ if $\xi\le0$. Consequently
 $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
-\end{essthm}
-
-\begin{essthm}[1]{Winding numbers of rectangles}{transforms:lem:rectangle}
-Let $Q$ be a closed rectangle with sides parallel to the axes, and
-$\partial Q$ its boundary traversed anticlockwise. Then $\wind{\partial Q}
-c=1$ for $c$ in the interior of $Q$, and $0$ for $c\notin Q$.
 \end{essthm}
 
 \begin{essthm}[3]{Fourier inversion}{transforms:thm:inversion}
@@ -113,6 +108,8 @@ $\Lap\bigl(\frac{t^{m-1}}{(m-1)!}e^{at}\bigr)=\frac1{(s-a)^m}$. In particular,
 for $\Re s>0$, $\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$ for an
 integer $n\ge0$, and for real $\omega$ and $\Re s>0$, $\Lap(\cos\omega
 t)=\frac s{s^2+\omega^2}$ and $\Lap(\sin\omega t)= \frac\omega{s^2+\omega^2}$.
+For $\alpha>-1$ and $\Re s>0$, $\int_0^\infty t^\alpha e^{-st}\dd t=
+\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ (principal power).
 \end{essex}
 
 \begin{essthm}[3]{Inversion of rational transforms}{transforms:thm:bromwich}
@@ -136,11 +133,12 @@ the residues of $Y(s)e^{st}$ are $2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so
 $y(t)=2e^{-t}-e^{-2t}$.
 \end{essex}
 
-\begin{essthm}[2]{Stability}{}
-The solutions of a homogeneous linear ODE with constant coefficients
-are sums of terms $t^je^{s_kt}$ over the roots $s_k$ of the
-characteristic polynomial. Every solution tends to $0$ as $t\to\infty$
-if and only if all the roots lie in the left half-plane $\{\Re s<0\}$.
+\begin{essthm}[2]{Stability}{transforms:prop:stability}
+The solutions of a homogeneous linear ODE $Q(D)y=0$ with constant
+coefficients are sums of terms $ct^je^{s_kt}$, $j<m_k$, over the roots
+$s_k$ of the characteristic polynomial $Q$, of multiplicities $m_k$. Every
+solution tends to $0$ as $t\to\infty$ if and only if all the roots lie in
+the left half-plane $\{\Re s<0\}$.
 \end{essthm}
 
 \begin{essmethod}[3]{solve a linear ODE with constant coefficients}
@@ -163,13 +161,14 @@ some $M,R>0$. Its $z$-transform is $X(z)=\sum_{n\ge0}x_nz^{-n}$ for
 $\abs z>R$.
 \end{essdef}
 
-\begin{essthm}[2]{Inversion and rules of the $z$-transform}{}
+\begin{essthm}[2]{Inversion and rules of the $z$-transform}{transforms:prop:z}
 Let $(x_n)_{n\ge0}$ and $(y_n)_{n\ge0}$ be complex sequences with
 $\abs{x_n},\abs{y_n}\le MR^n$, and $X(z)=\sum_{n\ge0}x_nz^{-n}$,
 $Y(z)=\sum_{n\ge0}y_nz^{-n}$ their $z$-transforms. Then $X$ is
 holomorphic on $\abs z>R$, with a removable singularity at
 $\infty$ and value $x_0$ there, and $x_n=\frac1{2\pi i}\int_{C(0;\rho)}
-X(z)z^{n-1}\dd z$ for every $\rho>R$ and $n\ge0$: for rational $X$, the
+X(z)z^{n-1}\dd z$ for every $\rho>R$ and $n\ge0$: if $X$ agrees with a rational
+function, the
 sum of the residues of $X(z)z^{n-1}$ at its poles. The transform of
 $(x_{n+1})$ is $zX-zx_0$, that of $(x_{n+2})$ is $z^2X-z^2x_0-zx_1$,
 that of the convolution $\sum_{k\le n}x_ky_{n-k}$ is $XY$, and that of
@@ -190,11 +189,13 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
         \dd x$ and the inverse carries $\frac1{2\pi}$; the computation of
         \bk{residues:ex:cauchy} uses $e^{+ix\xi}$, an inverse transform.
   \item Laplace transforms vanish at infinity: $\abs F\le\frac M{\Re s-
-        c}$, so no continuous $f$ of exponential order has $\Lap f=1$
-        (\exr{transforms:exr:laplace}).
-  \item A double pole on the imaginary axis signals growth: $y''+y=\sin
-        t$ resonates, the transform of the solution having double poles at
-        $\pm i$ (\exr{transforms:exr:oscillator}).
+        c}$ (\bk{transforms:thm:laplace}), so no continuous $f$ of
+        exponential order has $\Lap f=1$.
+  \item A pole of order $m\ge2$ on the imaginary axis signals growth, a
+        term $ct^{m-1}e^{s_kt}$ with $c\ne0$ (\bk{transforms:prop:stability}
+        and the remark after it): $y''+y=\sin t$, $y(0)=y'(0)=0$, has
+        $\Lap y=\frac1{(s^2+1)^2}$ and $y=\frac12(\sin t-t\cos t)$
+        (\exr{transforms:exr:oscillator}).
 \end{tight}
 \end{esspitfall}
 
@@ -208,11 +209,14 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
         extends holomorphically to the strip $\{\abs{\Im z}<a\}$.
   \item \exr{transforms:exr:theta}: $\sum_ne^{-\pi n^2t}=t^{-1/2}\sum_n
         e^{-\pi n^2/t}$ for $t>0$, by Poisson summation (\stars{2}).
-  \item \exr{transforms:exr:laplace}: the basic Laplace transforms and
-        $\Lap(t^\alpha)=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$ for
-        $\alpha>-1$ and $\Re s>0$, with the principal power (\stars{3}).
-  \item \exr{transforms:exr:oscillator}: a forced oscillator, and
-        resonance (\stars{3}).
+  \item \exr{transforms:exr:laplace}: $\Lap(\cosh\omega t)=\frac
+        s{s^2-\omega^2}$, $\Lap(\sinh\omega t)=\frac\omega{s^2-\omega^2}$,
+        $\Lap(t\sin\omega t)=\frac{2\omega s}{(s^2+\omega^2)^2}$; no $f$
+        has $\Lap f=1$ (\stars{3}).
+  \item \exr{transforms:exr:oscillator}: $y''+4y=\sin t$,
+        $y(0)=y'(0)=0$, gives $y=\frac13\sin t-\frac16\sin2t$; $y''+y=\sin
+        t$ gives $\frac12(\sin t-t\cos t)$, which grows (resonance)
+        (\stars{3}).
   \item \exr{transforms:exr:recurrence}: $x_{n+2}-3x_{n+1}+2x_n=1$,
         $x_0=x_1=0$, solved with the $z$-transform; the transform of
         $(na^n)$ (\stars{2}).
@@ -221,7 +225,7 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
         $\abs z$ larger than the spectral radius of $A$, and
         $K_0,\dots,K_{L-1}$ are recovered from values at the $L$-th roots of
         unity.
-  \item \exr{transforms:exr:double}: finding $f$ with
-        $\Lap f(s)=\frac s{(s^2+1)^2}$, by residues (\stars{2}).
+  \item \exr{transforms:exr:double}: $\Lap f(s)=\frac s{(s^2+1)^2}$ for
+        $f(t)=\frac t2\sin t$, by residues and as a derivative (\stars{2}).
 \end{tight}
 \end{essexercises}

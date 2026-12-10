@@ -25,7 +25,8 @@ You will learn:
   \item homotopies of paths, and the invariance of integrals of holomorphic
         functions under homotopy;
   \item simply connected domains, where every holomorphic function has a
-        primitive and every non-vanishing one has a logarithm;
+        primitive (and, in \cref{ch:cauchy-formula}, every non-vanishing one
+        has a logarithm);
   \item the evaluation of real integrals by shifting contours.
 \end{itemize}
 \prerequisites{\cref{ch:contour-integrals}; uniform continuity and
@@ -140,9 +141,14 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \emph{Step 1: degenerate triangles and $p\notin T$.}
 If the vertices of $T$ are collinear,
 $\int_{\partial T}f=0$ for any continuous $f$: one vertex, say $v$, lies
-on the segment $[u,w]$ joining the other two. Then $[u,v]+[v,w]$ is a
-reparametrisation of $[u,w]$, and the integrals along $\partial T$ reduce
-to $\int_{[u,w]}f+\int_{[w,u]}f=0$ (\cref{contour-integrals:prop:properties}(ii)
+on the segment $[u,w]$ joining the other two, $v=u+s(w-u)$ with
+$s\in[0,1]$. Parametrise $[u,w]$ by $\sigma(t)=u+t(w-u)$, $t\in[0,1]$.
+The segments $[u,v]$ and $[v,w]$ are reparametrisations of the restrictions
+of $\sigma$ to $[0,s]$ and $[s,1]$ (when these are non-degenerate; a
+constant segment has integral $0$), so
+$\int_{[u,v]}f+\int_{[v,w]}f=\int_0^s+\int_s^1=\int_{[u,w]}f$, and the
+integrals along $\partial T$ reduce to $\int_{[u,w]}f+\int_{[w,u]}f=0$
+(\cref{contour-integrals:prop:properties}(ii)
 and (iii); the cyclic order in which $\partial T$ visits the vertices does
 not matter, by the same rules). So
 assume $T$ non-degenerate. If $p\notin T$, $T$ is a
@@ -442,7 +448,7 @@ $\{r<\abs z<R\}$ are not: the unit circle (or a circle in the annulus) has
 winding number $1$ around $0$, but a null-homotopic path would have winding
 number $0$ by \cref{cauchy-theorem:cor:winding-homotopy}.
 
-\begin{theorem}[Primitives and logarithms on simply connected domains]
+\begin{theorem}[Primitives on simply connected domains]
 \label{cauchy-theorem:thm:simply-connected}
 Let $U$ be a simply connected domain.
 \begin{enumerate}[label=(\roman*)]

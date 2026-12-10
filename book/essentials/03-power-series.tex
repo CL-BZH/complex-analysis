@@ -39,6 +39,13 @@ converges uniformly on $\cball ar$. If $\abs{z-a}>R$ the terms
 $c_n(z-a)^n$ are unbounded and the series diverges.
 \end{essthm}
 
+\begin{essthm}[2]{Ratio test}{power-series:prop:ratio}
+If $c_n\ne0$ for large $n$, then $\liminf\abs{c_{n+1}/c_n}\le
+\liminf\abs{c_n}^{1/n}\le\limsup\abs{c_n}^{1/n}\le\limsup\abs{c_{n+1}/c_n}$.
+In particular, if $\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$, the radius of
+convergence of $\sum c_n(z-a)^n$ is $\ell$.
+\end{essthm}
+
 \begin{essex}[1]{Three radii, and the boundary circle}{power-series:ex:radii}
 \begin{tight}
   \item $\sum z^n$ has $R=1$ and sum $\frac1{1-z}$; $\sum\frac{z^n}{n!}$
@@ -85,7 +92,7 @@ with $r>0$, then $c_n=d_n$ for all $n$.
   \item For the radius $R$ of $\sum c_n(z-a)^n$, compute
         $1/\limsup\abs{c_n}^{1/n}$ (Cauchy--Hadamard), or the limit of
         $\abs{c_n/c_{n+1}}$ if $c_n\ne0$ for large $n$ and the limit
-        exists (\exr{power-series:exr:ratio}).
+        exists (\bk{power-series:prop:ratio}).
   \item Or compare with a series known to converge or diverge at a point:
         convergence at $z_0$ gives $R\ge\abs{z_0-a}$, unbounded terms give
         $R\le\abs{z_0-a}$.
@@ -109,7 +116,7 @@ $\sum_k\frac{(-1)^kz^{2k}}{(2k)!}$ and $\sum_k\frac{(-1)^kz^{2k+1}}
 {(2k+1)!}$ (\bk{power-series:lem:trig-series}).
 \end{essthm}
 
-\begin{essthm}[3]{Derivatives and Euler's formula}{}
+\begin{essthm}[3]{Derivatives and Euler's formula}{power-series:prop:euler}
 $\exp$, $\cos$ and $\sin$ are entire, with $\exp'=\exp$, $\cos'=-\sin$
 and $\sin'=\cos$. For $z\in\C$, $e^{iz}=\cos z+i\sin z$ (Euler's formula)
 and $\cos^2z+\sin^2z=1$; for real $x$, $y$, $e^{x+iy}=e^x(\cos y+i\sin
@@ -132,7 +139,7 @@ all $z\in\C$. Moreover $e^z=1$ if and only if $z\in2\pi i\Z$, and
 $t\mapsto e^{it}$ is a bijection of $(-\pi,\pi]$ onto the unit circle.
 \end{essthm}
 
-\begin{essthm}[3]{Solving $e^z=w$}{}
+\begin{essthm}[3]{Solving $e^z=w$}{power-series:prop:exp-onto}
 $\exp$ maps $\C$ onto $\C\setminus\{0\}$: for $w=\abs we^{i\theta}\ne0$,
 the solutions of $e^z=w$ are exactly $\ln\abs w+i(\theta+2\pi k)$,
 $k\in\Z$.
@@ -180,7 +187,7 @@ $a^z=e^{z\Log a}$; another value of $\log a$ may be used, but the choice
 must be stated.
 \end{essdef}
 
-\begin{essthm}[2]{Principal powers are holomorphic}{}
+\begin{essthm}[2]{Principal powers are holomorphic}{power-series:prop:powers}
 For $\alpha\in\C$, the principal power $z\mapsto z^\alpha=e^{\alpha\Log
 z}$ is holomorphic on $\C\setminus(-\infty,0]$ with derivative $\alpha
 z^{\alpha-1}$; for $\alpha=n\in\Z$ it is $z^n$, and for an integer
@@ -212,18 +219,16 @@ $n\ge1$, $z^{1/n}$ is a holomorphic $n$-th root.
   \item \exr{power-series:exr:radii}: radii of $\sum n^3z^n$,
         $\sum z^n/n^n$, $\sum(2^n+3^n)z^n$, $\sum z^{n!}$ and
         $\sum\frac{(n!)^2}{(2n)!}z^n$ (\stars{2}).
-  \item \exr{power-series:exr:ratio}: if $c_n\ne0$ for large $n$ and
-        $\abs{c_n/c_{n+1}}\to\ell\in[0,\infty]$, the radius of
-        convergence of $\sum c_nz^n$ is $\ell$ (\stars{2}).
+  \item \exr{power-series:exr:ratio}: for $c_n=2^{-n}$ ($n$ even) and
+        $3^{-n}$ ($n$ odd) the ratio $\abs{c_{n+1}/c_n}$ has no limit,
+        and the root test gives $R=2$ (\stars{1}).
   \item \exr{power-series:exr:dirichlet}: $\sum z^n/n$ converges on the
         unit circle except at $1$, by summation by parts (\stars{1}).
   \item \exr{power-series:exr:addition}: the addition formulas for $\cos$
         and $\sin$, and $\abs{\sin(x+iy)}^2=\sin^2x+\sinh^2y$.
-  \item \exr{power-series:exr:trig-zeros}: the zeros of $\sin$ and $\cos$;
-        solving $\cos z=2$ and $e^z=-1-i$ (\stars{2}).
-  \item \exr{power-series:exr:powers}: the principal power $z^\alpha$ is
-        holomorphic on $\C\setminus(-\infty,0]$ with derivative
-        $\alpha z^{\alpha-1}$; the values of $(-1)^{1/3}$ and
+  \item \exr{power-series:exr:trig-zeros}: solving $\cos z=2$ and
+        $e^z=-1-i$ (\stars{2}).
+  \item \exr{power-series:exr:powers}: the values of $(-1)^{1/3}$ and
         $2^i$; $(zw)^{1/2}\ne z^{1/2}w^{1/2}$ in general (\stars{1}).
   \item \exr{power-series:exr:cauchy-product}: the Cauchy product of two
         absolutely convergent series, hence $e^{z+w}=e^ze^w$ again.

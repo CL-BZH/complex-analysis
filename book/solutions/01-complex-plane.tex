@@ -110,7 +110,10 @@ backwards) and transitive (concatenate). Each class $C$ is open: if $z\in C$
 and $\ball zr\subseteq U$, every $w\in\ball zr$ is joined to $z$ by a
 staircase path of two segments inside the disc (proof of
 Theorem~\ref*{book-complex-plane:thm:polygonal}), so $w\in C$. Each class is
-path-connected, hence connected; so each class is a domain. Distinct classes
+path-connected: if $w$ is joined to $z$ by a staircase path in $U$, every
+point $p$ of the path is joined to $z$ by the initial part of the path up
+to $p$, so $p$ lies in the class of $z$, and the path stays in the class.
+Hence each class is connected; so each class is a domain. Distinct classes
 are disjoint, and $U$ is their union. Each class, being open and non-empty,
 contains a point with rational real and imaginary parts, and distinct
 classes contain distinct such points; since $\Q^2$ is countable, there are

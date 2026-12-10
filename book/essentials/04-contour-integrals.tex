@@ -170,13 +170,13 @@ $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$.
 \end{essthm}
 
 \begin{essproof}[3]{Solve $g'=0$ for $g=(\gamma-c)e^{-h}$}{contour-integrals:thm:winding-integral}
-Let $\gamma\colon[a,b]\to\C$ be a closed contour, $c\notin\gamma^*$ and
-$\theta$ a continuous argument of $\gamma-c$. Let
+Let $\gamma\colon[a,b]\to\C$ be a closed contour and $c\notin\gamma^*$.
+Let
 $h(t)=\int_a^t\frac{\gamma'(s)}{\gamma(s)-c}\dd s$, continuous with
 $h'=\gamma'/(\gamma-c)$ off the break points. Then $g=(\gamma-c)e^{-h}$ has
 $g'=0$ off the break points and is continuous, so
 $\gamma(t)-c=(\gamma(a)-c)e^{h(t)}$. Writing $\gamma(a)-c=\rho e^{i\theta_0}$,
-$\theta_0+\Im h$ is a continuous argument of $\gamma-c$ and
+$\theta=\theta_0+\Im h$ is a continuous argument of $\gamma-c$ and
 $\abs{\gamma-c}=\rho e^{\Re h}$. As $\gamma(b)=\gamma(a)$, $\Re h(b)=0$, so
 $h(b)=i(\theta(b)-\theta(a))=2\pi i\wind\gamma c$, and
 $h(b)=\int_\gamma\frac{\dd z}{z-c}$.
@@ -253,18 +253,18 @@ unbounded component.
         for the powers) vanish.
   \item \exr{contour-integrals:exr:sqrt}: there is no continuous square
         root on $\C\setminus\{0\}$ (\stars{1}).
-  \item \exr{contour-integrals:exr:explicit}: the winding numbers around
-        $0$ of the ellipse $\cos t+2i\sin t$ and of
-        $e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
-  \item \exr{contour-integrals:exr:jump}: crossing a segment $[p,q]$ of
-        a closed contour, which the rest of the contour meets only at $p$
-        and $q$, changes the winding number by $1$ (\stars{1}).
   \item \exr{contour-integrals:exr:product}: for closed paths
         $\gamma_1,\gamma_2\colon[a,b]\to\C\setminus\{0\}$,
         $\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$; if
         $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$,
         then $\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash''
         lemma) (\stars{2}).
+  \item \exr{contour-integrals:exr:explicit}: the winding numbers around
+        $0$ of the ellipse $\cos t+2i\sin t$ and of
+        $e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
+  \item \exr{contour-integrals:exr:jump}: crossing a segment $[p,q]$ of
+        a closed contour, which the rest of the contour meets only at $p$
+        and $q$, changes the winding number by $1$ (\stars{1}).
   \item \exr{contour-integrals:exr:continuity}: for a contour $\gamma$ and
         $\varphi$ continuous on $\gamma^*$,
         $z\mapsto\int_\gamma\frac{\varphi(w)}{w-z}\dd w$ is continuous on

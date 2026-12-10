@@ -50,14 +50,18 @@ such that every $t$ has a $\delta>0$ with
 We say that $(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
 \end{definition}
 
-More generally, we say that an element $(f,D)$ at $\gamma(0)$ \emph{can be
-continued along $\gamma$} if some continuation $(f_t,D_t)$ along $\gamma$ has
-$f_0=f$ near $\gamma(0)$.
+\begin{definition}[Continuable element, germ]
+\label{continuation:def:germ}
+Let $\gamma\colon[0,1]\to\C$ be a path. An element $(f,D)$ with $D$
+centred at $\gamma(0)$ \emph{can be continued along $\gamma$} if some
+continuation $(f_t,D_t)$ along $\gamma$ has $f_0=f$ near $\gamma(0)$. Two
+function elements whose discs are centred at the same point $c$ define the
+same \emph{germ} at $c$ if they agree on a neighbourhood of $c$.
+\end{definition}
 
-Two function elements at the same point
-$c$ define the same \emph{germ} at $c$ if
-they agree on a neighbourhood of $c$, that is (identity theorem) on the
-smaller of the two discs; then they have the same Taylor series at $c$.
+Two elements with the same germ at $c$ agree on the smaller of the two
+discs, a connected set (\cref{cauchy-formula:thm:identity}); then they have
+the same Taylor series at $c$.
 
 \begin{theorem}[Uniqueness of continuation]
 \label{continuation:thm:uniqueness}
@@ -70,20 +74,20 @@ $f_0=g_0$ near $\gamma(0)$. Then $f_1=g_1$ near $\gamma(1)$.
 Let $T=\{t\in[0,1]:f_t=g_t\text{ near }\gamma(t)\}$.
 For $t\in T$, $f_t=g_t$ on $D_t\cap E_t$,
 which is convex, hence connected, and contains $\gamma(t)$
-(\cref{cauchy-formula:thm:identity}). Choose $\delta>0$ that works in the
-definition for both continuations at $t$. For $\abs{s-t}<\delta$, the four discs
-$D_s,E_s,D_t,E_t$ contain $\gamma(s)$, and
-on their intersection, an open convex set,
+(\cref{cauchy-formula:thm:identity}). For every $t\in[0,1]$, choose
+$\delta_t>0$ that works in the definition for both continuations at $t$.
+For $\abs{s-t}<\delta_t$, the four discs $D_s,E_s,D_t,E_t$ contain
+$\gamma(s)$, and on their intersection $W_{s,t}$, an open convex set,
 $f_s=f_t$ and $g_s=g_t$.
 
-\emph{$T$ is open:} if $t\in T$ and
-$\abs{s-t}<\delta$, then $f_s=f_t=g_t=g_s$ on that
-intersection, a neighbourhood of $\gamma(s)$; so $s\in T$.
+\emph{$T$ is open:} if $t\in T$ and $\abs{s-t}<\delta_t$, then
+$f_s=f_t=g_t=g_s$ on $W_{s,t}$, a neighbourhood of $\gamma(s)$; so $s\in T$.
 
-\emph{$T$ is closed:} if $t\in\cl T$, choose
-$s\in T$ with $\abs{s-t}<\delta$. Then
-$f_t=f_s=g_s=g_t$ on the intersection, a non-empty open subset of the connected
-set $D_t\cap E_t$, so $f_t=g_t$ on $D_t\cap E_t$, and $t\in T$.
+\emph{$T$ is closed:} if $t\in\cl T$, choose $s\in T$ with
+$\abs{s-t}<\delta_t$. Then $f_t=f_s=g_s=g_t$ on $W_{s,t}$ (the middle
+equality because $s\in T$ and $W_{s,t}\subseteq D_s\cap E_s$), a non-empty
+open subset of the connected set $D_t\cap E_t$; so $f_t=g_t$ on
+$D_t\cap E_t$, and $t\in T$.
 
 Since $0\in T$ and $[0,1]$ is connected, $T=[0,1]$.
 \end{proof}
@@ -161,10 +165,18 @@ $s$ and $t$ exchanged gives $R(t)\ge R(s)-\abs{\gamma(s)-\gamma(t)}$.
 \label{continuation:sec:natural}
 % =====================================================================
 
-A power series with radius $1$ always has at least one singular point on the
-unit circle, a point near which its sum has no holomorphic extension
-(\cref{continuation:exr:singular-point} proves this). It may have nothing
-else.
+\begin{definition}[Singular point, natural boundary]
+\label{continuation:def:singular}
+Let $f(z)=\sum a_nz^n$ have radius of convergence $1$. A point
+$\zeta\in\partial\D$ is a \emph{regular point} of $f$ if there are $r>0$
+and $g\in\Hol(\ball\zeta r)$ with $g=f$ on $\D\cap\ball\zeta r$, and a
+\emph{singular point} otherwise. The circle $\partial\D$ is a \emph{natural
+boundary} of $f$ if all its points are singular.
+\end{definition}
+
+At least one point of the circle is singular
+(\cref{continuation:exr:singular-point}; we do not use this). All of them
+may be.
 
 \begin{example}[A natural boundary]
 \label{continuation:ex:natural}
@@ -178,12 +190,13 @@ first sum is bounded by $k$, and the second
 tends to $+\infty$ as $r\to1^-$ (each of its
 first $N$ terms tends to $1$). So $f$ is
 unbounded near every root of unity of order a power of $2$. These points are
-dense in the circle. If $f$ had a holomorphic extension to a connected open
-set $V$ meeting the circle and containing $\D$, the extension would be bounded
-near the points of $V\cap\partial\D$, which
-contains such roots of unity. So $f$ cannot
-be continued across any arc of the circle:
-$\partial\D$ is a \emph{natural boundary}.
+dense in the circle: they are the $e^{2\pi ij/2^k}$, $j,k\in\N$. Let
+$\zeta\in\partial\D$, $r>0$ and $g\in\Hol(\ball\zeta r)$ with $g=f$ on
+$\D\cap\ball\zeta r$. The disc $\ball\zeta{r/2}$ contains such a root of
+unity $\zeta'$, and $g$ is bounded on the compact $\cball\zeta{r/2}$; but
+$f(t\zeta')=g(t\zeta')$ is unbounded as $t\to1^-$, and $t\zeta'\in
+\ball\zeta{r/2}$ for $t$ near $1$. So no point of the circle is regular:
+$\partial\D$ is a natural boundary of $f$.
 \end{example}
 
 % =====================================================================
@@ -265,7 +278,12 @@ $p\in[z,w]$. So $F$ is holomorphic, and $F=f$ near $z_0$
 
 Simple connectivity is essential: $\Log$ can be continued along every path in
 $\C\setminus\{0\}$, but no holomorphic
-logarithm exists there (\cref{contour-integrals:cor:no-log}). Along a path
+logarithm exists there (\cref{contour-integrals:cor:no-log}). If the
+conclusion of \cref{continuation:thm:monodromy}(ii) held for
+$U=\C\setminus\{0\}$, it would give $F\in\Hol(U)$ with $F=\Log$ near
+$z_0$; then $e^F=z$ near $z_0$, hence on the domain $U$
+(\cref{cauchy-formula:thm:identity}), and $F$ would be a branch of the
+logarithm on $U$. Along a path
 $\gamma$ starting at $z_0\notin(-\infty,0]$, take a continuous argument
 $\theta$ of $\gamma$ with $\theta(0)=\Arg z_0$
 (\cref{contour-integrals:lem:lifting}) and the elements
@@ -366,16 +384,67 @@ $z\to x\in U^0$ from below, since $f$ is real on $U^0$. Apply
 \cref{continuation:lem:line}.
 \end{proof}
 
-Composing with Möbius maps, the same holds for reflection across a circle
-(we state this without writing out the details):
-a function holomorphic on one side of an arc of a circle, continuous up to the
-arc, and taking values on a circle there, extends across it. For example,
-if $f$ is holomorphic on $\D$, continuous on
-$\cl\D$, and $\abs f=1$ on $\partial\D$, then
-$1/\overline{f(1/\bar z)}$ continues $f$
-meromorphically outside the disc (holomorphically if
-$f$ has no zero); \cref{continuation:exr:blaschke}
-finds all such $f$.
+The same holds for reflection across a circle. The reflection across the
+unit circle is $z\mapsto1/\bar z$, which fixes the points of $\partial\D$.
+
+\begin{lemma}[Holomorphic off a circle]
+\label{continuation:lem:circle}
+Let $U$ be open and $F\colon U\to\C$ continuous and holomorphic on
+$U\setminus\partial\D$. Then $F$ is holomorphic on $U$.
+\end{lemma}
+
+\begin{proof}
+Let $E(w)=e^{iw}$. Since $\abs{E(w)}=e^{-\Im w}$, $E(w)\in\partial\D$ iff
+$w\in\R$. So $G=F\circ E$ is continuous on the open set $E^{-1}(U)$ and
+holomorphic off $\R$, hence holomorphic (\cref{continuation:lem:line}).
+Let $\zeta_0=e^{i\theta_0}\in U\cap\partial\D$, and
+$L(z)=\theta_0-i\Log(e^{-i\theta_0}z)$ on $\ball{\zeta_0}1$, where
+$e^{-i\theta_0}z\in\ball11$, so $L$ is holomorphic
+(\cref{power-series:thm:log}). Then
+$E(L(z))=e^{i\theta_0}e^{\Log(e^{-i\theta_0}z)}=z$; so for
+$z\in U\cap\ball{\zeta_0}1$, $L(z)\in E^{-1}(U)$ and $F(z)=G(L(z))$, which
+is holomorphic by the chain rule.
+\end{proof}
+
+\begin{theorem}[Reflection across a circle]
+\label{continuation:thm:circle}
+Let $U\subseteq\C\setminus\{0\}$ be open with $1/\bar z\in U$ for every
+$z\in U$, $U^-=U\cap\D$ and $U^0=U\cap\partial\D$. Let $f$ be continuous on
+$U^-\cup U^0$, holomorphic and without zero on $U^-$, with $\abs f=1$ on
+$U^0$. Then
+\[
+  F(z)=\begin{cases}f(z),&z\in U^-\cup U^0,\\
+  1/\overline{f(1/\bar z)},&z\in U,\ \abs z>1,\end{cases}
+\]
+is holomorphic on $U$. By composition with $z\mapsto c+rz$, the same holds
+for the reflection $z\mapsto c+\frac{r^2}{\overline{z-c}}$ across
+$C(c;r)$.
+\end{theorem}
+
+\begin{proof}
+For $z\in U$ with $\abs z>1$, $1/\bar z\in U^-$. The function
+$k(w)=\overline{f(\bar w)}$ is holomorphic on $\{\bar w:w\in U^-\}$, by
+conjugating the coefficients of the Taylor expansions of $f$ (as in the
+proof of \cref{continuation:thm:reflection}), and
+$\overline{f(1/\bar z)}=k(1/z)$, since $\overline{1/z}=1/\bar z$. So
+$z\mapsto\overline{f(1/\bar z)}$ is holomorphic and, as $f$ has no zero on
+$U^-$, non-zero; $F$ is holomorphic on $U\setminus\cl\D$. It is
+holomorphic on $U^-$. It is continuous at $\zeta\in U^0$: from inside by
+continuity of $f$, and from outside because $1/\bar z\to1/\bar\zeta=\zeta$,
+so $F(z)\to1/\overline{f(\zeta)}=f(\zeta)$, as $\abs{f(\zeta)}=1$. Apply
+\cref{continuation:lem:circle}.
+\end{proof}
+
+For example, let $f$ be holomorphic on $\D$, continuous on $\cl\D$, with
+$\abs f=1$ on $\partial\D$. The set $\{z\in\cl\D:\abs{f(z)}\le\frac12\}$ is
+compact and misses $\partial\D$, so it lies in some $\cball0{r_0}$,
+$r_0<1$. The theorem applies on $U=\{r_0<\abs z<1/r_0\}$, and $f$ extends
+holomorphically across the circle. On $\{\abs z>1\}$,
+$\overline{f(1/\bar z)}$ is holomorphic, not identically zero, and its zeros
+are the points $1/\bar a$ for the finitely many zeros $a$ of $f$ in $\D$
+(they lie in the compact $\cball0{r_0}$ and have no limit point); so
+$1/\overline{f(1/\bar z)}$ continues $f$ meromorphically outside the disc.
+\Cref{continuation:exr:blaschke} finds all such $f$.
 
 % =====================================================================
 \section{Riemann surfaces}

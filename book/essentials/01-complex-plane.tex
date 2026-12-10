@@ -27,7 +27,7 @@ For $z=x+iy$ with $x,y\in\R$: $\Re z=x$, $\Im z=y$, $\conj z=x-iy$ and
 $\abs z=\sqrt{x^2+y^2}$.
 \end{essdef}
 
-\begin{essthm}[1]{Rules for conjugate and modulus}{complex-plane:prop:rules}
+\begin{essthm}[2]{Rules for conjugate and modulus}{complex-plane:prop:rules}
 For $z,w\in\C$: conjugation is additive, multiplicative and involutive;
 $\Re z=\frac{z+\conj z}2$ and $\Im z=\frac{z-\conj z}{2i}$, and $z$ is real
 if and only if $z=\conj z$; $z\conj z=\abs z^2$, so $z^{-1}=\conj z/\abs
@@ -35,7 +35,7 @@ z^2$ for $z\ne0$; $\abs{zw}=\abs z\abs w$ and $\abs{\conj z}=\abs z$;
 $\abs{\Re z}\le\abs z$ and $\abs{\Im z}\le\abs z$.
 \end{essthm}
 
-\begin{essthm}[1]{Triangle inequality}{complex-plane:thm:triangle}
+\begin{essthm}[3]{Triangle inequality}{complex-plane:thm:triangle}
 For $z,w\in\C$, $\abs{z+w}\le\abs z+\abs w$ and $\bigl\lvert\abs z-\abs
 w\bigr\rvert\le\abs{z-w}$. Equality holds in the first inequality if and
 only if one of $z$, $w$ is a non-negative real multiple of the other.
@@ -148,7 +148,7 @@ and, when $\infty\in V$, $V$ contains a set $\{z:\abs z>R\}\cup\{\infty\}$
 for some $R>0$.
 \end{essdef}
 
-\begin{essthm}[3]{Stereographic projection}{complex-plane:prop:stereographic}
+\begin{essthm}[2]{Stereographic projection}{complex-plane:prop:stereographic}
 Let $S$ be the unit sphere of $\R^3$ and $N=(0,0,1)$. The map
 $\pi(x_1,x_2,x_3)=\frac{x_1+ix_2}{1-x_3}$ is a bijection of $S\setminus
 \{N\}$ onto $\C$ with inverse $\pi^{-1}(z)=\bigl(\frac{2\Re z}{\abs z^2+1},
@@ -170,6 +170,7 @@ given, for $z,w\in\C$, by
 \]
 It is a metric that makes $\Chat$ compact; on $\C$ it induces the usual
 topology, and $z_n\to\infty$ if and only if $\chi(z_n,\infty)\to0$.
+Its open sets are exactly those of \bk{complex-plane:def:extended}.
 Examples (\bk{complex-plane:ex:chordal}): $\chi(0,\infty)=2$,
 $\chi(1,-1)=2$ and $\chi(1,i)=\sqrt2$.
 \end{essthm}
@@ -189,8 +190,8 @@ particular it is a homeomorphism of $\Chat$.
         nothing unless both sides are real.
   \item $\Arg$ is not continuous on $\C\setminus\{0\}$: it jumps across the
         negative real axis. The points $-1+i/n$ and $-1-i/n$ both tend to
-        $-1$, but $\Arg(-1+i/n)\to\pi$ and $\Arg(-1-i/n)\to-\pi$. It is
-        continuous on $\C\setminus(-\infty,0]$.
+        $-1$, and $\Arg(-1-i/n)<0$ for every $n$, so it cannot tend to
+        $\Arg(-1)=\pi$. It is continuous on $\C\setminus(-\infty,0]$.
   \item The equation $z^n=w$ has $n$ solutions, not one: $z^3=-8$ has
         the three solutions $-2$ and $1\pm i\sqrt3$
         (\bk{complex-plane:ex:cube-roots}); $s^{1/n}$ denotes the positive

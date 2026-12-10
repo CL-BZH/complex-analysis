@@ -5,7 +5,8 @@
 \solution{power-series:exr:radii}
 We use $R=1/\limsup\abs{c_n}^{1/n}$
 (Definition~\ref*{book-power-series:def:power-series})
-or, where the ratio has a limit, Exercise~\ref*{book-power-series:exr:ratio}.
+or, where the ratio has a limit,
+Proposition~\ref*{book-power-series:prop:ratio}.
 
 $\sum n^3z^n$: $(n^3)^{1/n}=(n^{1/n})^3\to1$, so $R=1$.
 
@@ -25,25 +26,14 @@ $\frac{c_n}{c_{n+1}}=\frac{(n!)^2}{(2n)!}\cdot\frac{(2n+2)!}{((n+1)!)^2}
 
 % ---------------------------------------------------------------------
 \solution{power-series:exr:ratio}
-Let $\beta=\limsup\abs{c_{n+1}/c_n}$ and suppose $\beta<\infty$ (otherwise
-there is nothing to prove for the upper inequality). For $\beta'>\beta$
-there is $N$ with $\abs{c_{n+1}}\le\beta'\abs{c_n}$ for $n\ge N$, hence
-$\abs{c_n}\le\abs{c_N}\beta'^{\,n-N}$ for $n\ge N$, and
-$\abs{c_n}^{1/n}\le(\abs{c_N}\beta'^{-N})^{1/n}\beta'\to\beta'$. So
-$\limsup\abs{c_n}^{1/n}\le\beta'$ for every $\beta'>\beta$, that is,
-$\limsup\abs{c_n}^{1/n}\le\beta$. For the lower inequality, let
-$\alpha=\liminf\abs{c_{n+1}/c_n}$ and suppose $\alpha>0$ (otherwise there is
-nothing to prove). For $0<\alpha'<\alpha$ there is $N$ with
-$\abs{c_{n+1}}\ge\alpha'\abs{c_n}$ for $n\ge N$, hence
-$\abs{c_n}\ge\abs{c_N}\alpha'^{\,n-N}$ for $n\ge N$, and
-$\abs{c_n}^{1/n}\ge(\abs{c_N}\alpha'^{-N})^{1/n}\alpha'\to\alpha'$ (here
-$c_N\ne0$, as the ratios are defined). So
-$\liminf\abs{c_n}^{1/n}\ge\alpha'$ for every $\alpha'<\alpha$, that is,
-$\liminf\abs{c_{n+1}/c_n}\le\liminf\abs{c_n}^{1/n}$. If
-$\abs{c_n/c_{n+1}}\to\ell$, then
-$\abs{c_{n+1}/c_n}\to1/\ell$ (with $1/0=\infty$,
-$1/\infty=0$), so the four quantities in the chain are equal to $1/\ell$,
-$\lim\abs{c_n}^{1/n}=1/\ell$, and $R=\ell$.
+For even $n$, $\abs{c_{n+1}/c_n}=3^{-(n+1)}2^n=\frac13\bigl(\frac23\bigr)^n
+\to0$; for odd $n$, $\abs{c_{n+1}/c_n}=2^{-(n+1)}3^n=\frac12\bigl(\frac32
+\bigr)^n\to\infty$. So the ratio has no limit, and
+Proposition~\ref*{book-power-series:prop:ratio} gives only
+$0\le\liminf\abs{c_n}^{1/n}\le\limsup\abs{c_n}^{1/n}\le\infty$. The root
+test decides: $\abs{c_n}^{1/n}=\frac12$ for even $n$ and $\frac13$ for odd
+$n$, so $\limsup\abs{c_n}^{1/n}=\frac12$ and $R=2$
+(Definition~\ref*{book-power-series:def:power-series}).
 
 % ---------------------------------------------------------------------
 \solution{power-series:exr:dirichlet}
@@ -82,33 +72,24 @@ $\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$, and
 
 % ---------------------------------------------------------------------
 \solution{power-series:exr:trig-zeros}
-$\sin z=0$ iff $e^{iz}=e^{-iz}$ iff $e^{2iz}=1$ iff $2iz\in2\pi i\Z$
-(Theorem~\ref*{book-power-series:thm:periodic}) iff $z\in\pi\Z$.
-$\cos z=0$ iff $e^{2iz}=-1=e^{i\pi}$ iff $e^{2iz-i\pi}=1$ iff $2z-\pi\in2\pi\Z$
-iff $z\in\frac\pi2+\pi\Z$.
-
 $\cos z=2$: with $w=e^{iz}\ne0$, $\frac{w+w^{-1}}2=2$, that is,
 $w^2-4w+1=0$, so $w=2\pm\sqrt3$, two positive reals with product $1$. Then
-$iz=\ln(2\pm\sqrt3)+2\pi ik$, and since $\ln(2-\sqrt3)=-\ln(2+\sqrt3)$, the
+$iz=\ln(2\pm\sqrt3)+2\pi ik$
+(Proposition~\ref*{book-power-series:prop:exp-onto}), and since
+$\ln(2-\sqrt3)=-\ln(2+\sqrt3)$, the
 solutions are $z=2\pi k\pm i\ln(2+\sqrt3)$, $k\in\Z$. Check:
 $\cos(i\ln(2+\sqrt3))=\cosh\ln(2+\sqrt3)=\frac{(2+\sqrt3)+(2-\sqrt3)}2=2$.
 
-$e^z=-1-i$: $-1-i=\sqrt2e^{-3i\pi/4}$, so $z=\ln\sqrt2+i(-\frac{3\pi}4+2\pi k)
+$e^z=-1-i$: $-1-i=\sqrt2e^{-3i\pi/4}$, so, by
+Proposition~\ref*{book-power-series:prop:exp-onto},
+$z=\ln\sqrt2+i(-\frac{3\pi}4+2\pi k)
 =\frac12\ln2+i\pi(2k-\frac34)$, $k\in\Z$.
 
 % ---------------------------------------------------------------------
 \solution{power-series:exr:powers}
-$z^\alpha=e^{\alpha\Log z}$ is a composition of holomorphic functions on
-$\C\setminus(-\infty,0]$ (Theorem~\ref*{book-power-series:thm:log}), and by
-the chain rule
-\[
-  \frac d{dz}z^\alpha=e^{\alpha\Log z}\cdot\frac\alpha z
-  =\alpha e^{\alpha\Log z}e^{-\Log z}=\alpha e^{(\alpha-1)\Log z}
-  =\alpha z^{\alpha-1},
-\]
-using $1/z=e^{-\Log z}$.
-
-All values of $(-1)^{1/3}$: $e^{\frac13(i\pi+2\pi ik)}$, which for $k=0,1,2$
+All values of $(-1)^{1/3}$: the values of $\log(-1)$ are $i\pi+2\pi ik$
+(Proposition~\ref*{book-power-series:prop:exp-onto}), giving
+$e^{\frac13(i\pi+2\pi ik)}$, which for $k=0,1,2$
 gives $e^{i\pi/3}=\frac12+\frac{\sqrt3}2i$, $e^{i\pi}=-1$ and
 $e^{5i\pi/3}=\frac12-\frac{\sqrt3}2i$ (other $k$ repeat these): the three cube
 roots of $-1$.
@@ -153,7 +134,7 @@ is holomorphic on $\D$ with $f'(z)=\frac1{1+z}$
 (Theorem~\ref*{book-power-series:thm:log} and the chain rule). The series
 $g(z)=\sum_{n\ge1}\frac{(-1)^{n+1}}nz^n$ has radius $1$ (the ratio of
 consecutive coefficients has modulus $\frac{n+1}n\to1$,
-Exercise~\ref*{book-power-series:exr:ratio}) and, by
+Proposition~\ref*{book-power-series:prop:ratio}) and, by
 Theorem~\ref*{book-power-series:thm:holomorphic},
 $g'(z)=\sum_{n\ge1}(-1)^{n+1}z^{n-1}=\sum_{m\ge0}(-z)^m=\frac1{1+z}$. So
 $(f-g)'=0$ on the domain $\D$, $f-g$ is constant
