@@ -94,6 +94,21 @@ From now on we compute with $a+ib$ as with polynomials in $i$, replacing
 $i^2$ by $-1$; the definition of the product says exactly that this is
 legitimate.
 
+\paragraph{A computation with numbers.} Take $z=2+3i$ and $w=1-4i$.
+Expanding the product and replacing $i^2$ by $-1$,
+\[
+  zw=(2+3i)(1-4i)=2-8i+3i-12i^2=2-5i+12=14-5i,
+\]
+which is what \cref{complex-plane:def:complex} gives:
+$(2,3)\cdot(1,-4)=(2\cdot1-3\cdot(-4),\ 2\cdot(-4)+3\cdot1)=(14,-5)$. For
+the inverse of $z$, \cref{complex-plane:thm:field} with $a=2$, $b=3$ and
+$a^2+b^2=13$ gives $z^{-1}=\frac2{13}-\frac3{13}i$; check:
+$(2+3i)(2-3i)=4-6i+6i-9i^2=13$. The quotient is then
+\[
+  \frac wz=w\,z^{-1}=\frac{(1-4i)(2-3i)}{13}=\frac{2-3i-8i+12i^2}{13}
+  =-\frac{10}{13}-\frac{11}{13}\,i .
+\]
+
 \begin{definition}[Real and imaginary parts, conjugate, modulus]
 \label{complex-plane:def:parts}
 For $z=x+iy$ with $x,y\in\R$: the \emph{real part} is $\Re z=x$, the
@@ -102,9 +117,43 @@ $\conj z=x-iy$, and the \emph{modulus} (or absolute value) is
 $\abs z=\sqrt{x^2+y^2}$.
 \end{definition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[-{Stealth}] (-0.8,0) -- (7,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-2.6) -- (0,3.6) node[above] {$\Im$};
+  \coordinate (z) at (3,2);
+  \coordinate (zb) at (3,-2);
+  \coordinate (w) at (5,3);
+  \draw[dashed, gray] (0,2) -- (z) -- (zb) -- (0,-2);
+  \draw[thick, bookaccent] (0,0) -- (z)
+    node[pos=0.5, below, sloped, font=\small] {$\abs z=\sqrt{13}$};
+  \draw[thick, bookexample] (z) -- (w)
+    node[pos=0.5, above, sloped, font=\small] {$\abs{z-w}=\sqrt5$};
+  \fill[bookaccent] (z) circle (1.6pt)
+    node[below right, xshift=1pt] {$z=3+2i$};
+  \fill[bookaccent] (zb) circle (1.6pt) node[right] {$\conj z=3-2i$};
+  \fill[bookexample] (w) circle (1.6pt) node[right] {$w=5+3i$};
+  \node[font=\small, left] at (0,2) {$2$};
+  \node[font=\small, left] at (0,-2) {$-2$};
+  \node[font=\small, below left] at (3,0) {$3$};
+\end{tikzpicture}
+\captionof{figure}{The complex plane (\cref{complex-plane:def:parts}), drawn for
+$z=3+2i$ and $w=5+3i$. The real part $3$ and the imaginary part $2$ of $z$
+are its coordinates; the conjugate $\conj z=3-2i$ is the mirror image of
+$z$ in the real axis; the modulus $\abs z=\sqrt{3^2+2^2}=\sqrt{13}$ is the
+length of the blue segment from $0$ to $z$; and
+$\abs{z-w}=\abs{-2-i}=\sqrt{2^2+1^2}=\sqrt5$ is the length of the orange
+segment from $z$ to $w$.}
+\label{complex-plane:fig:plane}
+\end{minipage}
+\end{center}
+
 Geometrically, $\conj z$ is the reflection of $z$ in the real axis, and
 $\abs z$ is the Euclidean length of the vector $(x,y)$; so $\abs{z-w}$ is
-the Euclidean distance between the points $z$ and $w$.
+the Euclidean distance between the points $z$ and $w$
+(\cref{complex-plane:fig:plane}).
 
 \begin{proposition}[Rules for conjugate and modulus]
 \label{complex-plane:prop:rules}
@@ -141,6 +190,35 @@ first inequality iff one of $z,w$ is a non-negative real multiple of the
 other.
 \end{theorem}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \draw[-{Stealth}] (-0.6,0) -- (5.2,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,3.5) node[above] {$\Im$};
+  \coordinate (z) at (3,1);
+  \coordinate (s) at (4,3);
+  \draw[thick, bookaccent, -{Stealth}] (0,0) -- (z)
+    node[pos=0.72, below, sloped, font=\small] {$\abs z=\sqrt{10}$};
+  \draw[thick, bookexample, -{Stealth}] (z) -- (s)
+    node[pos=0.5, below, sloped, font=\small] {$\abs w=\sqrt5$};
+  \draw[thick, bookpitfall, -{Stealth}] (0,0) -- (s)
+    node[pos=0.55, above, sloped, font=\small] {$\abs{z+w}=5$};
+  \fill (z) circle (1.4pt) node[right, yshift=-3pt] {$z$};
+  \fill (s) circle (1.4pt) node[right] {$z+w$};
+  \fill (0,0) circle (1.4pt) node[below left] {$0$};
+\end{tikzpicture}
+\captionof{figure}{The triangle inequality (\cref{complex-plane:thm:triangle}),
+drawn for $z=3+i$ and $w=1+2i$, so that $z+w=4+3i$. The triangle has the
+vertices $0$, $z$ and $z+w$; its sides have the lengths
+$\abs z=\sqrt{10}\approx3.16$ (blue), $\abs w=\sqrt5\approx2.24$ (orange,
+the vector $w$ drawn from the point $z$) and $\abs{z+w}=\sqrt{16+9}=5$
+(red). The red side is shorter than the other two together:
+$5\le3.16+2.24=5.40$.}
+\label{complex-plane:fig:triangle}
+\end{minipage}
+\end{center}
+
 \begin{proof}
 By \cref{complex-plane:prop:rules},
 \[
@@ -159,8 +237,36 @@ of $w$; conversely $z=sw$ with $s\ge0$ gives $z\conj w=s\abs w^2\ge0$.
 
 For the second inequality, $\abs z=\abs{(z-w)+w}\le\abs{z-w}+\abs w$ gives
 $\abs z-\abs w\le\abs{z-w}$, and exchanging $z$ and $w$ gives
-$\abs w-\abs z\le\abs{z-w}$.
+$\abs w-\abs z\le\abs{w-z}=\abs{z-w}$. The number
+$\bigl\lvert\abs z-\abs w\bigr\rvert$ is one of $\abs z-\abs w$ and
+$\abs w-\abs z$; therefore it is at most $\abs{z-w}$.
+\Cref{complex-plane:fig:triangle} shows the first inequality.
 \end{proof}
+
+\begin{keyidea}[The forms of the triangle inequality used later]
+\label{complex-plane:triangle-forms}
+Let $z,w,a\in\C$ and $r\ge0$.
+\begin{itemize}
+  \item \emph{Two-sided bound.} Since $\abs{-w}=\abs w$, applying
+        \cref{complex-plane:thm:triangle} to $z$ and $-w$ as well as to $z$
+        and $w$ gives
+        \[
+          \abs z-\abs w\ \le\ \abs{z\pm w}\ \le\ \abs z+\abs w .
+        \]
+  \item \emph{Staying near a point.} If $\abs{z-a}\le r$, then
+        $\bigl\lvert\abs z-\abs a\bigr\rvert\le\abs{z-a}\le r$, that is,
+        \[
+          \abs a-r\ \le\ \abs z\ \le\ \abs a+r .
+        \]
+        When $r<\abs a$, the left inequality says that $z\ne0$ and
+        $\frac1{\abs z}\le\frac1{\abs a-r}$: this is how a denominator is
+        bounded from below.
+  \item \emph{Several terms.} For $z_1,\dots,z_n\in\C$,
+        $\abs{z_1+\dots+z_n}\le\abs{z_1}+\dots+\abs{z_n}$, by induction
+        on $n$: $\abs{(z_1+\dots+z_{n-1})+z_n}\le
+        \abs{z_1+\dots+z_{n-1}}+\abs{z_n}$.
+\end{itemize}
+\end{keyidea}
 
 \begin{pitfall}[No order on $\C$]
 There is no way to order $\C$ compatibly with its field operations
@@ -211,6 +317,35 @@ particular $(e^{i\theta})^n=e^{in\theta}$ for every $n\in\Z$ (de Moivre's
 formula).
 \end{proposition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \pgfmathsetmacro{\r}{1.5}\pgfmathsetmacro{\t}{20}
+  \pgfmathsetmacro{\s}{1.2}\pgfmathsetmacro{\p}{50}
+  \pgfmathsetmacro{\rs}{\r*\s}\pgfmathsetmacro{\tp}{\t+\p}
+  \draw[-{Stealth}] (-0.3,0) -- (2.3,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,2.1) node[above] {$\Im$};
+  \draw[thick, bookaccent, -{Stealth}] (0,0) -- (\t:\r)
+    node[right] {$z=re^{i\theta}$};
+  \draw[thick, bookexample, -{Stealth}] (0,0) -- (\p:\s)
+    node[right] {$w=se^{i\varphi}$};
+  \draw[thick, bookpitfall, -{Stealth}] (0,0) -- (\tp:\rs)
+    node[right] {$zw=rs\,e^{i(\theta+\varphi)}$};
+  \draw[bookaccent] (0:0.45) arc (0:\t:0.45);
+  \node[bookaccent, font=\small] at (\t/2:0.62) {$\theta$};
+  \draw[bookexample] (\t:0.8) arc (\t:\tp:0.8);
+  \node[bookexample, font=\small] at (\t+\p/2:0.95) {$\varphi$};
+\end{tikzpicture}
+\captionof{figure}{Multiplication in polar form
+(\cref{complex-plane:prop:polar-product}), drawn for $r=1.5$,
+$\theta=20^\circ$, $s=1.2$, $\varphi=50^\circ$: the product has modulus
+$rs=1.8$ and argument $\theta+\varphi=70^\circ$. Multiplying by $w$ turns
+$z$ by the angle $\varphi$ and stretches it by the factor $s$.}
+\label{complex-plane:fig:product}
+\end{minipage}
+\end{center}
+
 \begin{proof}
 By the addition formulas of real trigonometry,
 \begin{align*}
@@ -233,33 +368,6 @@ is the rotation by a right angle; doing it twice gives the half-turn
 $z\mapsto-z$, which is why $i^2=-1$.
 \end{intuition}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.6]
-  \pgfmathsetmacro{\r}{1.5}\pgfmathsetmacro{\t}{20}
-  \pgfmathsetmacro{\s}{1.2}\pgfmathsetmacro{\p}{50}
-  \pgfmathsetmacro{\rs}{\r*\s}\pgfmathsetmacro{\tp}{\t+\p}
-  \draw[-{Stealth}] (-0.3,0) -- (2.3,0) node[right] {$\Re$};
-  \draw[-{Stealth}] (0,-0.3) -- (0,2.1) node[above] {$\Im$};
-  \draw[thick, bookaccent, -{Stealth}] (0,0) -- (\t:\r)
-    node[right] {$z=re^{i\theta}$};
-  \draw[thick, bookexample, -{Stealth}] (0,0) -- (\p:\s)
-    node[right] {$w=se^{i\varphi}$};
-  \draw[thick, bookpitfall, -{Stealth}] (0,0) -- (\tp:\rs)
-    node[right] {$zw=rs\,e^{i(\theta+\varphi)}$};
-  \draw[bookaccent] (0:0.45) arc (0:\t:0.45);
-  \node[bookaccent, font=\small] at (\t/2:0.62) {$\theta$};
-  \draw[bookexample] (\t:0.8) arc (\t:\tp:0.8);
-  \node[bookexample, font=\small] at (\t+\p/2:0.95) {$\varphi$};
-\end{tikzpicture}
-\caption{Multiplication in polar form
-(\cref{complex-plane:prop:polar-product}), drawn for $r=1.5$,
-$\theta=20^\circ$, $s=1.2$, $\varphi=50^\circ$: the product has modulus
-$rs=1.8$ and argument $\theta+\varphi=70^\circ$. Multiplying by $w$ turns
-$z$ by the angle $\varphi$ and stretches it by the factor $s$.}
-\label{complex-plane:fig:product}
-\end{figure}
-
 \begin{theorem}[$n$-th roots]
 \label{complex-plane:thm:roots}
 Let $n\ge1$ and $w=se^{i\varphi}\ne0$. The equation $z^n=w$ has exactly $n$
@@ -279,9 +387,14 @@ By \cref{complex-plane:prop:polar-product},
 $z^n=r^ne^{in\theta}$, and $z^n=w$ iff $r^n=s$ and $n\theta-\varphi$ is a
 multiple of $2\pi$ (two non-zero numbers are equal iff their moduli are
 equal and their arguments differ by a multiple of $2\pi$). So $r=s^{1/n}$
-and $\theta=(\varphi+2k\pi)/n$ for some $k\in\Z$. Two values of $k$ give the
-same $z$ iff their angles differ by a multiple of $2\pi$, that is, iff the
-values of $k$ differ by a multiple of $n$; so $k=0,\dots,n-1$ give all the
+and $\theta=(\varphi+2k\pi)/n$ for some $k\in\Z$. Two integers $k$ and
+$\ell$ give the same $z$ iff their angles differ by a multiple of $2\pi$:
+\[
+  \frac{\varphi+2k\pi}n-\frac{\varphi+2\ell\pi}n=\frac{2\pi(k-\ell)}n
+  \in2\pi\Z\iff k-\ell\in n\Z .
+\]
+Every integer differs from exactly one of $0,1,\dots,n-1$ by a multiple of
+$n$ (its remainder in the division by $n$); so $k=0,\dots,n-1$ give all the
 solutions, each once.
 \end{proof}
 
@@ -318,6 +431,21 @@ follow by turns of $2\pi/3$.}
 \label{complex-plane:fig:cube-roots}
 \end{figure}
 
+\begin{pitfall}[$\Arg(zw)$ is not always $\Arg z+\Arg w$]
+\label{complex-plane:pit:arg-product}
+By \cref{complex-plane:prop:polar-product}, $\Arg z+\Arg w$ is \emph{an}
+argument of $zw$, but it need not be the principal one, because the sum of
+two numbers of $(-\pi,\pi]$ can leave this interval. For
+$z=w=e^{2\pi i/3}$, $\Arg z+\Arg w=\frac{4\pi}3>\pi$, while
+$zw=e^{4\pi i/3}=e^{-2\pi i/3}$ has $\Arg(zw)=-\frac{2\pi}3$. In general
+the sum $\Arg z+\Arg w$ lies in $(-2\pi,2\pi]$ and differs from $\Arg(zw)$
+by a multiple of $2\pi$ (two arguments of the same number); therefore
+\[
+  \Arg(zw)=\Arg z+\Arg w+2k\pi\qquad\text{with }k\in\{-1,0,1\},
+\]
+and $k=0$ exactly when $\Arg z+\Arg w\in(-\pi,\pi]$.
+\end{pitfall}
+
 \begin{mlthread}[Rotations as complex multiplication]
 Signal processing represents a sinusoid of amplitude $A$, frequency $\nu$
 and phase $\phi$ by the complex number $Ae^{i\phi}$ (a \emph{phasor}):
@@ -352,12 +480,35 @@ centre of an open disc contained in $U$, and \emph{closed} if its
 complement is open.
 \end{definition}
 
-A sequence $(z_n)$ converges to $z$ iff $\abs{z_n-z}\to0$. Since
+\paragraph{Examples.} The open disc $\ball ar$ is open: for
+$z\in\ball ar$ put $\rho=r-\abs{z-a}>0$; if $\abs{w-z}<\rho$, then
+$\abs{w-a}\le\abs{w-z}+\abs{z-a}<\rho+\abs{z-a}=r$; hence
+$\ball z\rho\subseteq\ball ar$. The closed disc $\cball ar$ is closed: its
+complement is $\{z:\abs{z-a}>r\}$, and for $z$ in the complement put
+$\rho=\abs{z-a}-r>0$; if $\abs{w-z}<\rho$, then
+$\abs{w-a}\ge\abs{z-a}-\abs{w-z}>\abs{z-a}-\rho=r$ (the two-sided bound,
+p.~\pageref{complex-plane:triangle-forms}); thus $\ball z\rho$ lies in
+the complement. Most sets are neither open nor closed. The set
+$E=\D\cup\{1\}$ is not open, because every disc $\ball1\rho$ contains the
+point $1+\frac\rho2\notin E$; and $E$ is not closed, because $i\notin E$
+while every disc $\ball i\rho$ with $\rho<2$ contains the point
+$(1-\frac\rho2)i\in\D\subseteq E$, so that no disc around $i$ lies in the
+complement of $E$. A set $E\subseteq\C$ is \emph{bounded} if
+$E\subseteq\ball0R$ for some $R>0$.
+
+\paragraph{Sequences.}
+A sequence $(z_n)$ converges to $z$ iff $\abs{z_n-z}\to0$. For every
+$w\in\C$,
 \[
-  \max\bigl(\abs{\Re w},\abs{\Im w}\bigr)\le\abs w\le\abs{\Re w}+\abs{\Im w},
+  \max\bigl(\abs{\Re w},\abs{\Im w}\bigr)\le\abs w\le\abs{\Re w}+\abs{\Im w}:
 \]
-$z_n\to z$ iff $\Re z_n\to\Re z$ and $\Im z_n\to\Im z$; and $(z_n)$ is
-Cauchy iff both $(\Re z_n)$ and $(\Im z_n)$ are. Hence:
+the left inequality is \cref{complex-plane:prop:rules}(v), and the right
+one is the triangle inequality for $w=\Re w+i\Im w$, with
+$\abs{i\Im w}=\abs{\Im w}$. Applied to $w=z_n-z$, the left inequality shows
+that $\abs{z_n-z}\to0$ forces $\Re z_n\to\Re z$ and $\Im z_n\to\Im z$, and
+the right inequality shows the converse. Applied to $w=z_n-z_m$, the two
+inequalities show in the same way that $(z_n)$ is Cauchy iff both
+$(\Re z_n)$ and $(\Im z_n)$ are. Hence:
 
 \begin{proposition}[Completeness and compactness]
 \label{complex-plane:prop:complete}
@@ -441,13 +592,68 @@ vertical segments (a \emph{staircase path}); $a\in A$. We show that $A$ and
 $U\setminus A$ are open; since $U$ is connected and $A\ne\emptyset$, it
 follows that $A=U$. Let $z\in U$ and $\ball zr\subseteq U$. Every
 $w\in\ball zr$ is joined to $z$ inside the disc by a staircase path of two
-segments, $[z,\Re w+i\Im z]$ and $[\Re w+i\Im z,w]$: the corner
-$c=\Re w+i\Im z$ satisfies $\abs{c-z}=\abs{\Re(w-z)}\le\abs{w-z}<r$, so both
-segments lie in the convex set $\ball zr$. Hence if $z\in A$, every
-$w\in\ball zr$ is in $A$ (concatenate the paths), and if $z\notin A$, no
-$w\in\ball zr$ is in $A$ (otherwise $z$ would be). So both $A$ and
-$U\setminus A$ are open.
+segments, $[z,c]$ and $[c,w]$, with the corner $c=\Re w+i\Im z$
+(\cref{complex-plane:fig:staircase}). The segment $[z,c]$ is horizontal,
+because $\Im c=\Im z$, and the segment $[c,w]$ is vertical, because
+$\Re c=\Re w$. The corner lies in the disc:
+$\abs{c-z}=\abs{\Re w-\Re z}=\abs{\Re(w-z)}\le\abs{w-z}<r$. The disc
+$\ball zr$ is convex (if $\abs{p-z}<r$ and $\abs{q-z}<r$, then
+$\abs{(1-t)p+tq-z}=\abs{(1-t)(p-z)+t(q-z)}\le(1-t)\abs{p-z}+t\abs{q-z}<r$
+for $t\in[0,1]$) and contains $z$, $c$ and $w$; therefore both segments lie
+in $\ball zr\subseteq U$.
+
+\emph{$A$ is open.} Let $z\in A$ and $w\in\ball zr$. A staircase path in
+$U$ from $a$ to $z$, followed by $[z,c]$ and $[c,w]$, is a staircase path in
+$U$ from $a$ to $w$; hence $w\in A$. So $\ball zr\subseteq A$.
+
+\emph{$U\setminus A$ is open.} Let $z\in U\setminus A$ and $w\in\ball zr$.
+If $w$ were in $A$, a staircase path in $U$ from $a$ to $w$, followed by
+$[w,c]$ and $[c,z]$, would be a staircase path in $U$ from $a$ to $z$, and
+$z$ would be in $A$. Hence $w\notin A$. So $\ball zr\subseteq U\setminus A$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[gray, thick, dashed] (0,0) circle (1.7);
+  \fill[gray!8] (0,0) circle (1.7);
+  \node[gray, font=\small] at (-0.95,1.05) {$\ball zr$};
+  \draw[bookaccent, thick] (-5,-1) -- (-3.4,-1) -- (-3.4,0.6) -- (-2.2,0.6)
+    -- (-2.2,0) -- (0,0);
+  \draw[bookexample, very thick] (0,0) -- (1.1,0) -- (1.1,-0.9);
+  \fill (-5,-1) circle (1.5pt) node[below] {$a$};
+  \fill (0,0) circle (1.5pt) node[above] {$z$};
+  \fill[bookexample] (1.1,0) circle (1.5pt) node[above right] {$c$};
+  \fill (1.1,-0.9) circle (1.5pt) node[below] {$w$};
+\end{tikzpicture}
+\caption{The step (i)$\Rightarrow$(iii) in the proof of
+\cref{complex-plane:thm:polygonal}. The grey disc is $\ball zr\subseteq U$.
+A staircase path from $a$ to the centre $z$ (blue) is extended to any point
+$w$ of the disc by the two orange segments $[z,c]$ and $[c,w]$, where the
+corner $c=\Re w+i\Im z$ has the real part of $w$ and the imaginary part of
+$z$; both segments stay in the disc. Run backwards, the orange segments
+extend a staircase path from $a$ to $w$ into one from $a$ to $z$.}
+\label{complex-plane:fig:staircase}
+\end{figure}
+
+\begin{pitfall}[What the theorem needs]
+\emph{The set must be open.} The unit circle $T=\{z:\abs z=1\}$ is
+connected: $T$ is the image of the interval $[0,2\pi]$ under the
+continuous map $t\mapsto\cos t+i\sin t$. But $T$ contains no segment
+$[p,q]$ with $p\ne q$: by the parallelogram identity
+(\cref{complex-plane:exr:parallelogram}),
+$\abs{p+q}^2=2\abs p^2+2\abs q^2-\abs{p-q}^2=4-\abs{p-q}^2<4$, so the
+midpoint $\frac{p+q}2$ has modulus $<1$. Hence no two distinct points of
+$T$ are joined by a polygonal path in $T$.
+
+\emph{An open set that is not connected.} Let
+$U=\ball{-2}1\cup\ball21$. A polygonal path from $-2$ to $2$ is the image
+of a continuous map $\gamma\colon[0,1]\to\C$ with $\gamma(0)=-2$ and
+$\gamma(1)=2$; the real continuous function $\Re\gamma$ takes the value
+$0$ at some $t$ (intermediate value theorem), and $\gamma(t)\notin U$
+because the points of $U$ have real part $<-1$ or $>1$. So (ii) fails,
+and $U$ is not connected.
+\end{pitfall}
 
 \begin{remark}
 The theorem shows that for open subsets of $\C$, connected and
@@ -469,6 +675,17 @@ if $z\in U\setminus A$, $f$ equals $f(z)\ne f(a)$ on such a disc, which lies
 in $U\setminus A$. So $A$ and $U\setminus A$ are open,
 $A$ contains $a$, and $U$ is connected; so $A=U$.
 \end{proof}
+
+The proposition is used in this form: \emph{a continuous function
+$f\colon U\to\C$ on a domain $U$ that takes only integer values is
+constant.} Let $z\in U$. By continuity there is a disc
+$\ball z\delta\subseteq U$ on which $\abs{f(w)-f(z)}<1$; two integers at
+distance $<1$ are equal, so $f(w)=f(z)$ on $\ball z\delta$. Thus $f$ is
+constant on a disc around each point; therefore, by
+\cref{complex-plane:prop:locally-constant}, $f$ is constant on $U$. On the
+open set $\ball{-2}1\cup\ball21$, which is not connected, the function
+equal to $0$ on the first disc and to $1$ on the second is continuous,
+integer-valued and not constant: connectedness cannot be dropped.
 
 % =====================================================================
 \section{The point at infinity and the Riemann sphere}
@@ -518,23 +735,49 @@ $N+t(P-N)=(tx_1,tx_2,1+t(x_3-1))$; the third coordinate vanishes for
 $t=1/(1-x_3)$, which gives the formula for $\pi$.
 
 \emph{Step 2: the inverse.}
-Conversely, given $z=a+ib$,
-the points of the line through $N$ and $(a,b,0)$ are
-$(sa,sb,1-s)$, and this point is on $S$ iff
-$s^2(a^2+b^2)+(1-s)^2=1$, that is, $s\bigl(s(\abs z^2+1)-2\bigr)=0$. The
-root $s=0$ gives $N$; the other, $s=2/(\abs z^2+1)$, gives the formula for
-$\pi^{-1}(z)$, and this point is not $N$ since its third coordinate is
-$<1$. The two formulas are continuous and inverse to each other. For
-$P\ne N$ on $S$, the line through $N$ and $\pi(P)$ is the line $NP$, which
-by the computation just made meets $S$ only at $N$ and at the point given
-by the second formula; so that point is $P$. Conversely, the point given
-by the second formula lies on the line through $N$ and $(a,b,0)$, whose
-only point with $x_3=0$ is $z$.
+Let $z=a+ib$ and write $\sigma(z)$ for the right side of the formula
+claimed for $\pi^{-1}(z)$. The points of the line through $N$ and $(a,b,0)$
+are $N+s\bigl((a,b,0)-N\bigr)=(sa,sb,1-s)$, $s\in\R$. Such a point is on
+$S$ iff $s^2(a^2+b^2)+(1-s)^2=1$, that is, iff
+$s^2(\abs z^2+1)-2s=0$, that is, iff $s\bigl(s(\abs z^2+1)-2\bigr)=0$. The
+root $s=0$ gives $N$. The other root, $s=2/(\abs z^2+1)$, gives the point
+with coordinates $sa=\frac{2a}{\abs z^2+1}$, $sb=\frac{2b}{\abs z^2+1}$ and
+$1-s=\frac{\abs z^2+1-2}{\abs z^2+1}=\frac{\abs z^2-1}{\abs z^2+1}$, which
+is $\sigma(z)$; and $\sigma(z)\ne N$, since the third coordinate of
+$\sigma(z)$ is $<1$. So the line through $N$ and $(a,b,0)$ meets
+$S\setminus\{N\}$ in exactly one point, $\sigma(z)$.
+
+\emph{$\pi(\sigma(z))=z$.} The point $\sigma(z)$ lies on the line through
+$N$ and $(a,b,0)$. The third coordinate $1-s$ of a point of this line
+vanishes only for $s=1$, so the line meets the plane $x_3=0$ only at
+$(a,b,0)$; by the definition of $\pi$, $\pi(\sigma(z))=a+ib=z$.
+
+\emph{$\sigma(\pi(P))=P$ for $P\in S\setminus\{N\}$.} The line through $N$
+and $\pi(P)$ is the line through $N$ and $P$. By the computation above,
+the only point of this line on $S\setminus\{N\}$ is $\sigma(\pi(P))$; since
+$P$ is such a point, $\sigma(\pi(P))=P$.
+
+Hence $\pi$ is a bijection with inverse $\sigma$. Both maps are continuous,
+because their coordinates are quotients of continuous functions whose
+denominators $1-x_3$ (on $S\setminus\{N\}$) and $\abs z^2+1$ do not vanish.
 
 \emph{Step 3: neighbourhoods of $N$ and of $\infty$.}
-Finally, $\abs{\pi(P)}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}
-=\frac{1+x_3}{1-x_3}$, which tends to $\infty$ iff $x_3\to1$, iff $P\to N$
-on the sphere; and $\abs z>R$ iff $x_3>\frac{R^2-1}{R^2+1}$, a cap around $N$.
+Let $P=(x_1,x_2,x_3)\in S\setminus\{N\}$ and $z=\pi(P)$. Since
+$x_1^2+x_2^2=1-x_3^2=(1-x_3)(1+x_3)$,
+\[
+  \abs{z}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}
+  =\frac{1+x_3}{1-x_3},\qquad
+  \norm{P-N}^2=x_1^2+x_2^2+(x_3-1)^2=2-2x_3 .
+\]
+The first quantity tends to $\infty$ iff $x_3\to1$ (recall
+$-1\le x_3<1$), and the second tends to $0$ iff $x_3\to1$; therefore
+$\abs{\pi(P)}\to\infty$ iff $P\to N$. For $R>0$,
+\[
+  \abs z>R\iff 1+x_3>R^2(1-x_3)\iff x_3(1+R^2)>R^2-1
+  \iff x_3>\frac{R^2-1}{R^2+1},
+\]
+so $\{\abs z>R\}\cup\{\infty\}$ corresponds to the cap
+$\{P\in S:x_3>\frac{R^2-1}{R^2+1}\}$ around $N$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -559,7 +802,12 @@ on the sphere; and $\abs z>R$ iff $x_3>\frac{R^2-1}{R^2+1}$, a cap around $N$.
 \caption{Stereographic projection (\cref{complex-plane:prop:stereographic}),
 in the plane $x_2=0$: the line through the north pole $N$ and a point $P$ of
 the sphere meets the plane $x_3=0$ at $\pi(P)$. The points of the sphere
-are computed from the formula for $\pi^{-1}$. Points outside the unit circle
+are computed from the formula for $\pi^{-1}$: for $z=2.5$,
+$\abs z^2+1=7.25$ and $\pi^{-1}(2.5)=\bigl(\frac5{7.25},0,
+\frac{5.25}{7.25}\bigr)\approx(0.69,0,0.72)$ (blue); for $z=0.5$,
+$\abs z^2+1=1.25$ and $\pi^{-1}(0.5)=\bigl(\frac1{1.25},0,
+\frac{-0.75}{1.25}\bigr)=(0.8,0,-0.6)$ (orange). Points outside the unit
+circle
 go to the upper hemisphere, points inside to the lower one, and
 $\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
 \label{complex-plane:fig:stereographic}
@@ -598,20 +846,39 @@ using $\Re z\Re w+\Im z\Im w=\Re(z\conj w)$. Hence
   &=\frac{4\bigl(\abs z^2+\abs w^2-2\Re(z\conj w)\bigr)}
   {(\abs z^2+1)(\abs w^2+1)},
 \end{align*}
-and the numerator is $4\abs{z-w}^2$ by the expansion in the proof of
-\cref{complex-plane:thm:triangle}.
+because $(\abs z^2+1)(\abs w^2+1)-(\abs z^2-1)(\abs w^2-1)
+=2\abs z^2+2\abs w^2$. The numerator is $4\abs{z-w}^2$ by the expansion in
+the proof of \cref{complex-plane:thm:triangle} (with $-w$ in place of $w$:
+$\abs{z-w}^2=\abs z^2-2\Re(z\conj w)+\abs w^2$). Taking square roots gives
+the first formula.
 
 \emph{Step 2: the formula at $\infty$.}
-For $w=\infty$, $Q=N$ and
-$\norm{P-N}^2=x_1^2+x_2^2+(x_3-1)^2=2-2x_3=\frac4{\abs z^2+1}$.
-
+For $w=\infty$, $Q=N$ and, with $P=(x_1,x_2,x_3)$ and
+$x_3=\frac{\abs z^2-1}{\abs z^2+1}$,
+\[
+  \norm{P-N}^2=x_1^2+x_2^2+(x_3-1)^2=2-2x_3
+  =\frac{2(\abs z^2+1)-2(\abs z^2-1)}{\abs z^2+1}=\frac4{\abs z^2+1}.
+\]
 
 \emph{Step 3: the metric and its topology.}
-$\chi$ is a metric because it is the pull-back of the Euclidean metric by
-the injective map $\pi^{-1}$ (extended by $\infty\mapsto N$). With this
-metric, $\Chat$ is isometric to $S$, which is compact (closed and bounded in
-$\R^3$). On $\C$, $\pi^{-1}$ and $\pi$ are continuous, so $\chi$ and
-$\abs{\cdot}$ have the same convergent sequences; and the formula for
+Write $\pi^{-1}$ also for the extended bijection $\Chat\to S$, with
+$\pi^{-1}(\infty)=N$. Then $\chi$ is a metric: $\chi(z,w)=0$ iff
+$\pi^{-1}(z)=\pi^{-1}(w)$ iff $z=w$, because $\pi^{-1}$ is injective; and
+the symmetry and the triangle inequality of $\chi$ are those of the
+Euclidean norm of $\R^3$, applied to the points $\pi^{-1}(z)$,
+$\pi^{-1}(w)$, $\pi^{-1}(u)$. By the definition of $\chi$, the bijection
+$\pi^{-1}\colon(\Chat,\chi)\to S$ preserves distances, and $S$ is compact
+(closed and bounded in $\R^3$); therefore $(\Chat,\chi)$ is compact.
+
+On $\C$, the metrics $\chi$ and $\abs{z-w}$ have the same convergent
+sequences. If $\abs{z_n-z}\to0$, then $\pi^{-1}(z_n)\to\pi^{-1}(z)$ by the
+continuity of $\pi^{-1}$ on $\C$, that is, $\chi(z_n,z)\to0$. If
+$\chi(z_n,z)\to0$ with $z_n,z\in\C$, then $\pi^{-1}(z_n)\to\pi^{-1}(z)$ in
+$S\setminus\{N\}$, and the continuity of $\pi$ on $S\setminus\{N\}$ gives
+$z_n\to z$. Two metrics on the same set with the same convergent sequences
+have the same closed sets (a set is closed iff it contains the limits of
+its convergent sequences; \emph{Topology}, Chapter~5), hence the same open
+sets: $\chi$ induces the usual topology on $\C$. The formula for
 $\chi(z,\infty)$ shows that $\chi(z_n,\infty)\to0$ iff $\abs{z_n}\to\infty$.
 For $0<r<2$ the $\chi$-ball of radius $r$ about $\infty$ is
 $\{\abs z>R\}\cup\{\infty\}$ with $R=\sqrt{4/r^2-1}$, since
@@ -637,11 +904,28 @@ the $\chi$-ball of radius $2/\sqrt{1+R^2}$ about $\infty$ by Step~3. So
 $V$ is $\chi$-open.
 \end{proof}
 
+\begin{pitfall}[Same topology on $\C$, different metric properties]
+On $\C$ the chordal metric $\chi$ and the usual metric $\abs{z-w}$ have
+the same open sets, but they are very different metrics. For $\chi$ the
+plane is bounded: $\chi(z,w)\le2$, the diameter of the sphere. And
+$(\C,\chi)$ is not complete: the sequence $z_n=n$ is $\chi$-Cauchy, since
+\[
+  \chi(n,m)\le\chi(n,\infty)+\chi(\infty,m)
+  =\frac2{\sqrt{1+n^2}}+\frac2{\sqrt{1+m^2}}\xrightarrow[n,m\to\infty]{}0,
+\]
+but it has no $\chi$-limit in $\C$: a limit $z\in\C$ would also be the
+limit for the usual metric (same convergent sequences), and
+$\abs{n-z}\ge n-\abs z\to\infty$. In $\Chat$ the sequence converges, to
+$\infty$. Boundedness and completeness belong to the metric, not to the
+topology.
+\end{pitfall}
+
 \begin{example}[Distances on the sphere]
 \label{complex-plane:ex:chordal}
 $\chi(0,\infty)=2$: the poles are antipodal. $\chi(1,-1)=\frac{2\cdot2}{\sqrt2
 \sqrt2}=2$: $\pm1$ lie on the equator $\abs z=1$ and are antipodal too.
-$\chi(1,i)=\frac{2\abs{1-i}}{2}=\sqrt2$, the chord of a quarter of the equator.
+$\chi(1,i)=\frac{2\abs{1-i}}{\sqrt2\sqrt2}=\frac{2\sqrt2}2=\sqrt2$, the chord
+of a quarter of the equator.
 And $\chi(n,n+1)=\frac2{\sqrt{1+n^2}\sqrt{1+(n+1)^2}}\to0$: points at unit
 Euclidean distance become chordally close near $\infty$.
 \end{example}
@@ -655,7 +939,10 @@ a homeomorphism.
 
 \begin{proof}
 $J\circ J=\id$, so $J$ is a bijection. For $z,w\in\C\setminus\{0\}$,
-multiplying numerator and denominator by $\abs z\abs w$,
+multiplying numerator and denominator by $\abs z\abs w$ and using
+$\abs z\abs w\,\bigl\lvert\frac1z-\frac1w\bigr\rvert
+=\abs{zw}\,\bigl\lvert\frac{w-z}{zw}\bigr\rvert=\abs{w-z}$ and
+$\abs z\sqrt{1+\abs z^{-2}}=\sqrt{\abs z^2+1}$,
 \[
   \chi(1/z,1/w)=\frac{2\abs{1/z-1/w}}{\sqrt{1+\abs z^{-2}}\sqrt{1+\abs
   w^{-2}}}=\frac{2\abs{w-z}}{\sqrt{\abs z^2+1}\sqrt{\abs w^2+1}}=\chi(z,w).
@@ -663,7 +950,10 @@ multiplying numerator and denominator by $\abs z\abs w$,
 Next $\chi(J(z),J(\infty))=\chi(1/z,0)=\frac{2\abs{1/z}}{\sqrt{1+\abs
 z^{-2}}}=\frac2{\sqrt{\abs z^2+1}}=\chi(z,\infty)$, and in the same way
 $\chi(J(z),J(0))=\chi(1/z,\infty)=\frac{2\abs z}{\sqrt{\abs z^2+1}}=
-\chi(z,0)$. Finally $\chi(J(0),J(\infty))=\chi(\infty,0)=2$.
+\chi(z,0)$. Finally $\chi(J(0),J(\infty))=\chi(\infty,0)=\chi(0,\infty)$.
+So $\chi(J(z),J(w))=\chi(z,w)$ for all $z,w\in\Chat$. A map that preserves
+distances is continuous, and the inverse of $J$ is $J$; therefore $J$ is a
+homeomorphism.
 \end{proof}
 
 \begin{intuition}

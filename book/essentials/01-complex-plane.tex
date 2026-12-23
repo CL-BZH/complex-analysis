@@ -39,6 +39,8 @@ $\abs{\Re z}\le\abs z$ and $\abs{\Im z}\le\abs z$.
 For $z,w\in\C$, $\abs{z+w}\le\abs z+\abs w$ and $\bigl\lvert\abs z-\abs
 w\bigr\rvert\le\abs{z-w}$. Equality holds in the first inequality if and
 only if one of $z$, $w$ is a non-negative real multiple of the other.
+The forms used most: $\abs z-\abs w\le\abs{z\pm w}\le\abs z+\abs w$; and
+if $\abs{z-a}\le r$, then $\abs a-r\le\abs z\le\abs a+r$.
 \end{essthm}
 
 \esssection{Polar form and roots}
@@ -192,6 +194,9 @@ particular it is a homeomorphism of $\Chat$.
         negative real axis. The points $-1+i/n$ and $-1-i/n$ both tend to
         $-1$, and $\Arg(-1-i/n)<0$ for every $n$, so it cannot tend to
         $\Arg(-1)=\pi$. It is continuous on $\C\setminus(-\infty,0]$.
+  \item $\Arg(zw)$ is not always $\Arg z+\Arg w$: for $z=w=e^{2\pi i/3}$,
+        $\Arg z+\Arg w=\frac{4\pi}3$ while $\Arg(zw)=-\frac{2\pi}3$. In
+        general $\Arg(zw)=\Arg z+\Arg w+2k\pi$ with $k\in\{-1,0,1\}$.
   \item The equation $z^n=w$ has $n$ solutions, not one: $z^3=-8$ has
         the three solutions $-2$ and $1\pm i\sqrt3$
         (\bk{complex-plane:ex:cube-roots}); $s^{1/n}$ denotes the positive
