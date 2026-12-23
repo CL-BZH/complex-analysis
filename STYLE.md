@@ -59,6 +59,13 @@ take the stars and the label of the book result they restate:
   then adjusted by hand and against the weight the result has in standard
   textbooks of the same level.
 - Nothing that is not in the book.
+- A box that summarises a section or an unnumbered paragraph of the book
+  carries a label `slug:sec:name` or `slug:par:name`; its corner then
+  reads "Section x.y, p. N".
+- A box that fits on a page is not cut by a page break, and a heading is
+  not left alone at the foot of a page:
+  `\bookroom{<n>\baselineskip}` (defined in `tex/style.tex`) before the
+  box, or before the heading above it, moves it whole to the next page.
 
 ## The textbooks
 
