@@ -3,178 +3,392 @@
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:sech}
-Let $f(z)=\frac{e^{-iz\xi}}{\cosh\pi z}$. The zeros of
-$\cosh\pi z$ are $i(k+\frac12)$, $k\in\Z$, so inside
-the rectangle with vertices $\pm R$, $\pm R+i$
-the only pole is $\frac i2$, simple, with
-residue $\frac{e^{-i(i/2)\xi}}{\pi\sinh(i\pi/2)}=\frac{e^{\xi/2}}{\pi i}$
-(since $\sinh(i\pi/2)=i\sin\frac\pi2=i$). Let
-$I=\int_\R\frac{e^{-ix\xi}}{\cosh\pi x}\dd x$,
-absolutely convergent. On the top side,
-$\cosh(\pi(x+i))=-\cosh\pi x$ and
-$e^{-i(x+i)\xi}=e^\xi e^{-ix\xi}$, so the top side, traversed from
-right to left, contributes $-\int_{-R}^R\frac{e^\xi
-e^{-ix\xi}}{-\cosh\pi x}\dd x\to e^\xi I$. On the vertical
-sides, $\abs{\cosh(\pi(\pm R+iy))}\ge\sinh\pi R$
-(from $\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$,
-Example~\ref*{book-transforms:ex:class}) and
-$\abs{e^{-iz\xi}}\le e^{\abs\xi}$, so they
-contribute $\to0$. The boundary of the rectangle, traversed
-anticlockwise, winds once around $\frac i2$ and not around the other zeros
-of $\cosh\pi z$, which lie outside the closed rectangle
-(Lemma~\ref*{book-residues:lem:rectangle}). The residue theorem gives
+Let $\xi\in\R$, $f(z)=\frac{e^{-iz\xi}}{\cosh\pi z}$ and
+$I=\int_\R\frac{e^{-ix\xi}}{\cosh\pi x}\dd x$; the integral converges
+absolutely, because $\cosh\pi x\ge\frac12e^{\pi\abs x}$.
+
+\emph{Step 1: the poles.} $\cosh w=\frac{e^w+e^{-w}}2=0$ iff
+$e^{2w}=-1=e^{i\pi}$, iff $2w=i\pi+2\pi ik$ with $k\in\Z$
+(Theorem~\ref*{book-power-series:thm:periodic}). So the zeros of
+$\cosh\pi z$ are the points $z=i(k+\frac12)$, $k\in\Z$. Let $R>0$ and let
+$Q$ be the closed rectangle with vertices $\pm R$, $\pm R+i$. The only
+zero in $Q$ is $\frac i2$; the others have imaginary part $\le-\frac12$
+or $\ge\frac32$ and lie outside $Q$.
+
+\emph{Step 2: the residue.} Write $f=\frac gh$ with $g(z)=e^{-iz\xi}$ and
+$h(z)=\cosh\pi z$. Then $h'(z)=\pi\sinh\pi z$ and
+$h'(\frac i2)=\pi\sinh\frac{i\pi}2=\pi\cdot\frac{e^{i\pi/2}-e^{-i\pi/2}}2
+=\pi i\ne0$, so $\frac i2$ is a simple zero of $h$; and
+$g(\frac i2)=e^{-i(i/2)\xi}=e^{\xi/2}$. By
+Proposition~\ref*{book-residues:prop:computing}(ii),
 \[
-  (1+e^\xi)I=2\pi i\cdot\frac{e^{\xi/2}}{\pi i}=2e^{\xi/2},\qquad
-  I=\frac2{e^{-\xi/2}+e^{\xi/2}}=\frac1{\cosh(\xi/2)}.
+  \Res\bigl(f,\tfrac i2\bigr)=\frac{g(\frac i2)}{h'(\frac i2)}
+  =\frac{e^{\xi/2}}{\pi i}.
 \]
-With the convention $\int f(x)e^{-2\pi ix\eta}\dd x$
-(put $\xi=2\pi\eta$), $\frac1{\cosh\pi x}$ is its own
-Fourier transform.
+\emph{Step 3: the residue theorem.} The boundary $\partial Q$, traversed
+anticlockwise, winds once around $\frac i2$ and not around the other
+poles (Lemma~\ref*{book-residues:lem:rectangle}). By the residue theorem
+(Theorem~\ref*{book-residues:thm:residue}),
+\begin{equation}\label{sol:sech}
+  \int_{-R}^Rf(x)\dd x+\int_{[R,R+i]}f-\int_{-R}^Rf(x+i)\dd x
+  -\int_{[-R,-R+i]}f=2\pi i\cdot\frac{e^{\xi/2}}{\pi i}=2e^{\xi/2},
+\end{equation}
+the top side being traversed from right to left.
+
+\emph{Step 4: the top side.} Since $e^{\pm i\pi}=-1$,
+$\cosh(w+i\pi)=-\cosh w$; and $e^{-i(x+i)\xi}=e^\xi e^{-ix\xi}$. So
+$f(x+i)=\frac{e^\xi e^{-ix\xi}}{-\cosh\pi x}=-e^\xi f(x)$, and
+$-\int_{-R}^Rf(x+i)\dd x=e^\xi\int_{-R}^Rf(x)\dd x\to e^\xi I$ as
+$R\to\infty$.
+
+\emph{Step 5: the vertical sides.} For $z=\pm R+iy$ with $0\le y\le1$,
+the identity $\abs{\cosh(u+iv)}^2=\sinh^2u+\cos^2v$ of
+Example~\ref*{book-transforms:ex:class} gives
+$\abs{\cosh\pi z}\ge\sinh\pi R$, and
+$\abs{e^{-iz\xi}}=e^{y\xi}\le e^{\abs\xi}$. Each vertical side has
+length $1$, so by the estimation
+(Proposition~\ref*{book-contour-integrals:prop:properties}(iv)) its
+integral has modulus at most $\frac{e^{\abs\xi}}{\sinh\pi R}\to0$.
+
+\emph{Conclusion.} Letting $R\to\infty$ in \eqref{sol:sech},
+$I+e^\xi I=2e^{\xi/2}$, so
+\[
+  I=\frac{2e^{\xi/2}}{1+e^\xi}=\frac2{e^{-\xi/2}+e^{\xi/2}}
+  =\frac1{\cosh(\xi/2)}.
+\]
+With the convention $\int f(x)e^{-2\pi ix\eta}\dd x$ for the Fourier
+transform (put $\xi=2\pi\eta$), this says that $\frac1{\cosh\pi x}$ is
+its own transform.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:decay}
-$\hat f$ is continuous (dominated convergence, $f$ being integrable). For
-$z=x+iy$ with $\abs y\le b<a$, $\abs{\hat f(\xi)e^{iz\xi}}\le
-Be^{-a\abs\xi}e^{-y\xi}\le Be^{-(a-b)\abs\xi}$, an
-integrable bound independent of $z$. So the entire functions
-$F_N(z)=\frac1{2\pi}\int_{-N}^N\hat f(\xi)e^{iz\xi}\dd\xi$
-(Lemma~\ref*{book-entire:lem:integral})
-converge uniformly on $\{\abs{\Im z}\le b\}$ to
-$F(z)=\frac1{2\pi}\int_\R\hat f(\xi)e^{iz\xi}\dd\xi$, which is
-therefore holomorphic on $S_a$ (every compact subset of $S_a$ lies in such a
-closed strip), and $F=f$ on $\R$ by hypothesis.
+\emph{Step 1: truncated integrals.} The function $\hat f$ is continuous
+on $\R$: if $\xi_n\to\xi$, then
+$f(x)e^{-ix\xi_n}\to f(x)e^{-ix\xi}$ for each $x$, with the integrable
+bound $\abs f$, and dominated convergence applies. So for $N\ge1$ the
+function $\phi(\xi,z)=\hat f(\xi)e^{iz\xi}$ is continuous on
+$[-N,N]\times\C$ and entire in $z$; therefore, by
+Lemma~\ref*{book-entire:lem:integral},
+\[
+  F_N(z)=\frac1{2\pi}\int_{-N}^N\hat f(\xi)e^{iz\xi}\dd\xi
+\]
+is an entire function.
 
-If $\hat f$ vanishes outside $[-M,M]$, the
-same formula defines an entire function
-of exponential type $M$ (Theorem~\ref*{book-transforms:thm:paley-wiener}): only
-restrictions to $\R$ of entire functions can have compactly supported Fourier
-transforms. For example, the inversion formula with $\mathbf 1_{[-M,M]}$
-in place of $\hat f$ gives $\frac{\sin Mx}{\pi x}$, an entire function of
-exponential type $M$ (which is not integrable on $\R$, so its own transform
-exists only as an improper integral).
+\emph{Step 2: uniform convergence on closed strips.} Let $0<b<a$ and
+$z=x+iy$ with $\abs y\le b$. Then
+$\abs{e^{iz\xi}}=e^{-y\xi}\le e^{b\abs\xi}$, so
+\[
+  \abs{\hat f(\xi)e^{iz\xi}}\le Be^{-a\abs\xi}e^{b\abs\xi}
+  =Be^{-(a-b)\abs\xi},
+\]
+which is integrable on $\R$ and does not depend on $z$. Hence
+$F(z)=\frac1{2\pi}\int_\R\hat f(\xi)e^{iz\xi}\dd\xi$ is well defined for
+$\abs{\Im z}\le b$, and
+\[
+  \abs{F(z)-F_N(z)}\le\frac1{2\pi}\int_{\abs\xi>N}Be^{-(a-b)\abs\xi}\dd\xi
+  =\frac B{\pi(a-b)}e^{-(a-b)N}\xrightarrow[N\to\infty]{}0,
+\]
+uniformly on the closed strip $\{\abs{\Im z}\le b\}$.
+
+\emph{Step 3: $F$ is holomorphic on $S_a$.} Every compact subset $K$ of
+$S_a$ lies in a closed strip $\{\abs{\Im z}\le b\}$ with $b<a$ (take for
+$b$ the maximum of $\abs{\Im z}$ on $K$). So $F_N\to F$ uniformly on
+every compact subset of $S_a$; therefore, by
+Theorem~\ref*{book-cauchy-formula:thm:weierstrass}, $F\in\Hol(S_a)$. For
+real $x$, $F(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}\dd\xi=f(x)$ by
+hypothesis. So $F$ is a holomorphic extension of $f$ to $S_a$.
+
+\emph{Compact support.} Suppose that $\hat f$ vanishes outside
+$[-M,M]$. Then $f(x)=\frac1{2\pi}\int_{-M}^M\hat f(\xi)e^{ix\xi}\dd\xi$,
+and by Theorem~\ref*{book-transforms:thm:paley-wiener} (with
+$g=\hat f$ on $[-M,M]$) the same formula with $z$ in place of $x$ defines
+an entire function $F$ with
+$\abs{F(x+iy)}\le\frac{\norm{\hat f}_1}{2\pi}e^{M\abs y}
+\le\frac{\norm{\hat f}_1}{2\pi}e^{M\abs z}$. So a function $f$ as in the
+exercise whose transform has compact support in $[-M,M]$ is the
+restriction to $\R$ of an entire function of exponential type $M$
+(Definition~\ref*{book-transforms:def:type}); in particular it is never
+zero on an interval unless it is identically zero
+(Theorem~\ref*{book-cauchy-formula:thm:identity}). An example of such a
+formula: with $g=1$ on $[-M,M]$,
+$\frac1{2\pi}\int_{-M}^Me^{ix\xi}\dd\xi=\frac{\sin Mx}{\pi x}$, an entire
+function of exponential type $M$. (This function is not integrable on
+$\R$, so it is outside the hypotheses of the exercise.)
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:theta}
-Let $t>0$ and $f(z)=e^{-\pi tz^2}$. For $z=x+iy$ with $\abs y<a$,
-$\abs{f(z)}=e^{-\pi t(x^2-y^2)}\le e^{\pi ta^2}e^{-\pi tx^2}\le\frac A{1+x^2}$,
-so $f\in\mathcal F_a$ for every $a$. By
-Example~\ref*{book-cauchy-theorem:ex:gaussian}
-and the substitution $x=u/\sqrt{2\pi t}$,
+Let $t>0$ and $f(z)=e^{-\pi tz^2}$, an entire function.
+
+\emph{Step 1: $f\in\mathcal F_a$ for every $a>0$.} For $z=x+iy$ with
+$\abs y<a$, $\Re(z^2)=x^2-y^2$, so
+$\abs{f(z)}=e^{-\pi t(x^2-y^2)}\le e^{\pi ta^2}e^{-\pi tx^2}$. The
+function $(1+x^2)e^{-\pi tx^2}$ is bounded on $\R$, by some $A_0$; so
+$\abs{f(x+iy)}\le\frac{A_0e^{\pi ta^2}}{1+x^2}$ on $S_a$
+(Definition~\ref*{book-transforms:def:class}).
+
+\emph{Step 2: the transform.} In
+$\hat f(\xi)=\int_\R e^{-\pi tx^2}e^{-ix\xi}\dd x$ substitute
+$x=\frac u{\sqrt{2\pi t}}$: then $\pi tx^2=\frac{u^2}2$,
+$x\xi=u\frac\xi{\sqrt{2\pi t}}$ and $\dd x=\frac{\dd u}{\sqrt{2\pi t}}$.
+By Example~\ref*{book-cauchy-theorem:ex:gaussian} with
+$\frac\xi{\sqrt{2\pi t}}$ in place of $\xi$,
 \[
   \hat f(\xi)=\frac1{\sqrt{2\pi t}}\int_\R
-  e^{-u^2/2}e^{-iu\xi/\sqrt{2\pi t}}\dd u=\frac1{\sqrt{2\pi
-  t}}\sqrt{2\pi}\,e^{-\xi^2/(4\pi t)}=\frac1{\sqrt t}e^{-\xi^2/(4\pi t)}.
+  e^{-u^2/2}e^{-iu\xi/\sqrt{2\pi t}}\dd u
+  =\frac1{\sqrt{2\pi t}}\sqrt{2\pi}\,e^{-\frac12\cdot\frac{\xi^2}{2\pi t}}
+  =\frac1{\sqrt t}\,e^{-\xi^2/(4\pi t)}.
 \]
-At $\xi=2\pi n$ this is $\frac1{\sqrt t}e^{-\pi n^2/t}$,
-and the Poisson summation formula
-(Theorem~\ref*{book-transforms:thm:poisson}) gives the identity. With
-$\vartheta(t)=\sum_ne^{-\pi n^2t}$ it reads
+\emph{Step 3: Poisson summation.} At $\xi=2\pi n$,
+$\hat f(2\pi n)=\frac1{\sqrt t}e^{-4\pi^2n^2/(4\pi t)}
+=\frac1{\sqrt t}e^{-\pi n^2/t}$, and $f(n)=e^{-\pi n^2t}$. By the Poisson
+summation formula (Theorem~\ref*{book-transforms:thm:poisson}),
+$\sum_nf(n)=\sum_n\hat f(2\pi n)$, that is,
+\[
+  \sum_{n\in\Z}e^{-\pi n^2t}=\frac1{\sqrt t}\sum_{n\in\Z}e^{-\pi n^2/t}.
+\]
+With $\vartheta(t)=\sum_ne^{-\pi n^2t}$ this reads
 $\vartheta(t)=t^{-1/2}\vartheta(1/t)$: the values for small $t$ are
-determined by those for large $t$, where the series converges extremely fast.
+determined by those for large $t$, where the series converges extremely
+fast.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:laplace}
-By Example~\ref*{book-transforms:ex:basic}, $\Lap(e^{\pm\omega t})=
-\frac1{s\mp\omega}$ for $\Re s>\abs\omega$. By linearity,
-$\Lap(\cosh\omega t)=\frac12\bigl(\frac1{s-\omega}+\frac1{s+\omega}\bigr)
-=\frac s{s^2-\omega^2}$ and $\Lap(\sinh\omega t)=\frac12\bigl(\frac1{s-\omega}
--\frac1{s+\omega}\bigr)=\frac\omega{s^2-\omega^2}$ there. By
-Theorem~\ref*{book-transforms:thm:laplace}(i), multiplying by $t$
-differentiates the transform and changes its sign:
-$\Lap(t\sin\omega t)=-\frac d{ds}\frac\omega{s^2+\omega^2}=
-\frac{2\omega s}{(s^2+\omega^2)^2}$ for $\Re s>0$.
-
-If $\Lap f=1$, then by Theorem~\ref*{book-transforms:thm:laplace}(i)
-$1=\abs{F(s)}\le\frac M{s-c}\to0$
-as $s\to+\infty$, a contradiction. (The ``function'' with transform $1$ is the
-Dirac measure at $0$.)
+\emph{$\cosh$ and $\sinh$.} By
+Example~\ref*{book-transforms:ex:basic},
+$\Lap(e^{\omega t})=\frac1{s-\omega}$ and
+$\Lap(e^{-\omega t})=\frac1{s+\omega}$ for $\Re s>\abs\omega$. Since
+$\cosh\omega t=\frac{e^{\omega t}+e^{-\omega t}}2$ and
+$\sinh\omega t=\frac{e^{\omega t}-e^{-\omega t}}2$, linearity gives, for
+$\Re s>\abs\omega$,
+\begin{align*}
+  \Lap(\cosh\omega t)&=\frac12\Bigl(\frac1{s-\omega}+\frac1{s+\omega}\Bigr)
+  =\frac s{s^2-\omega^2},\\
+  \Lap(\sinh\omega t)&=\frac12\Bigl(\frac1{s-\omega}-\frac1{s+\omega}\Bigr)
+  =\frac\omega{s^2-\omega^2}.
+\end{align*}
+\emph{$t\sin\omega t$.} By
+Example~\ref*{book-transforms:ex:basic},
+$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$ for $\Re s>0$, and by
+Theorem~\ref*{book-transforms:thm:laplace}(i),
+$\Lap\bigl(tf(t)\bigr)=-F'$. Hence, for $\Re s>0$,
+\[
+  \Lap(t\sin\omega t)=-\frac{\dd}{\dd s}\frac\omega{s^2+\omega^2}
+  =\frac{2\omega s}{(s^2+\omega^2)^2}.
+\]
+\emph{No function has transform $1$.} Let $f$ be continuous with
+$\abs{f(t)}\le Me^{ct}$ and $F=\Lap f$. By
+Theorem~\ref*{book-transforms:thm:laplace}(i),
+$\abs{F(s)}\le\frac M{s-c}$ for real $s>c$, which tends to $0$ as
+$s\to+\infty$. So $F$ is not the constant $1$ on $\{\Re s>c\}$. (The
+transform $1$ belongs to the Dirac measure at $0$, which is not a
+function.)
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:oscillator}
-\emph{$y''+4y=\sin t$.} With zero initial data, $(s^2+4)Y=\frac1{s^2+1}$, so
-$Y=\frac1{(s^2+1)(s^2+4)}$, with simple poles at
-$\pm i,\pm2i$. The residues of $Y(s)e^{st}$ are
-\[
-  \frac{e^{it}}{2i\cdot3}+\frac{e^{-it}}{-2i\cdot3}=\frac{\sin t}3\quad(\text{at
-  }\pm i),\qquad
-  \frac{e^{2it}}{(-3)\cdot4i}+\frac{e^{-2it}}{(-3)(-4i)}=
-    -\frac{\sin2t}6\quad(\text{at }\pm2i).
-\]
-So $y=\frac13\sin t-\frac16\sin2t$
-(Theorem~\ref*{book-transforms:thm:bromwich}). Check: $y(0)=0$,
-$y'(0)=\frac13-\frac13=0$, and
-$y''+4y=-\frac13\sin t+\frac46\sin2t+\frac43\sin t-\frac46\sin2t=\sin t$.
+In both cases we first find the solution with the Laplace transform,
+assuming that a solution exists and that $y$, $y'$, $y''$ have
+exponential order, and then check the result directly; the check makes
+the answer independent of these assumptions. The solution is unique: the
+difference $w$ of two solutions of $y''+\omega^2y=\sin t$ ($\omega>0$)
+with the same initial values satisfies $w''+\omega^2w=0$,
+$w(0)=w'(0)=0$; then $E=\abs{w'}^2+\omega^2\abs w^2$ has derivative
+$E'=2\Re\bigl(w''\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)
+=2\Re\bigl(-\omega^2w\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)=0$,
+so $E=E(0)=0$ and $w=0$.
 
-\emph{$y''+y=\sin t$.} Now $Y=\frac1{(s^2+1)^2}$,
-with double poles at $\pm i$. At $i$,
-$\Res\bigl(Y(s)e^{st},i\bigr)=\frac
-d{ds}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}=\frac{te^{it}}{(2i)^2}-\frac{2e^{it}}{(2i)^3}=-\frac{te^{it}}4+\frac{e^{it}}{4i}$, and
-at $-i$ the conjugate (as $Y$ is real on $\R$). Adding,
-$y(t)=-\frac t2\cos t+\frac12\sin t=\frac12(\sin t-t\cos t)$. Check:
-$y(0)=0$, $y'=\frac12t\sin t$ vanishes at $0$, and
+\emph{The equation $y''+4y=\sin t$.} Let $Y=\Lap y$. By
+Theorem~\ref*{book-transforms:thm:laplace}(ii) applied twice,
+$\Lap(y'')=s^2Y-sy(0)-y'(0)=s^2Y$, and
+$\Lap(\sin t)=\frac1{s^2+1}$
+(Example~\ref*{book-transforms:ex:basic}). So
+$(s^2+4)Y=\frac1{s^2+1}$ and
+\[
+  Y(s)=\frac1{(s^2+1)(s^2+4)},
+\]
+a rational function with simple poles at $\pm i$ and $\pm2i$. By
+Theorem~\ref*{book-transforms:thm:bromwich}, the function with this
+transform is the sum of the residues of $Y(s)e^{st}$. With
+$h(s)=(s^2+1)(s^2+4)$, $h'(s)=2s(s^2+4)+2s(s^2+1)$, and
+Proposition~\ref*{book-residues:prop:computing}(ii) gives the residue
+$\frac{e^{st}}{h'(s)}$ at each pole:
+\begin{align*}
+  h'(\pm i)&=\pm2i\cdot3=\pm6i,&
+  \frac{e^{it}}{6i}+\frac{e^{-it}}{-6i}&=\frac{2i\sin t}{6i}
+  =\frac{\sin t}3,\\
+  h'(\pm2i)&=\pm4i\cdot(-3)=\mp12i,&
+  \frac{e^{2it}}{-12i}+\frac{e^{-2it}}{12i}&=-\frac{2i\sin2t}{12i}
+  =-\frac{\sin2t}6.
+\end{align*}
+So $y(t)=\frac13\sin t-\frac16\sin2t$. Check: $y(0)=0$;
+$y'(t)=\frac13\cos t-\frac13\cos2t$, so $y'(0)=0$;
+$y''(t)=-\frac13\sin t+\frac23\sin2t$, and
+\[
+  y''+4y=-\tfrac13\sin t+\tfrac23\sin2t+\tfrac43\sin t-\tfrac23\sin2t
+  =\sin t .
+\]
+\emph{The equation $y''+y=\sin t$.} Now $(s^2+1)Y=\frac1{s^2+1}$, so
+$Y(s)=\frac1{(s^2+1)^2}=\frac1{(s-i)^2(s+i)^2}$, with poles of order $2$
+at $\pm i$. By Proposition~\ref*{book-residues:prop:computing}(iii) with
+$m=2$,
+\begin{align*}
+  \Res\bigl(Y(s)e^{st},i\bigr)
+  &=\frac{\dd}{\dd s}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}
+  =\frac{te^{it}}{(2i)^2}-\frac{2e^{it}}{(2i)^3}
+  =-\frac{te^{it}}4+\frac{e^{it}}{4i},\\
+  \Res\bigl(Y(s)e^{st},-i\bigr)
+  &=\frac{\dd}{\dd s}\frac{e^{st}}{(s-i)^2}\Big|_{s=-i}
+  =\frac{te^{-it}}{(-2i)^2}-\frac{2e^{-it}}{(-2i)^3}
+  =-\frac{te^{-it}}4-\frac{e^{-it}}{4i},
+\end{align*}
+using $(\pm2i)^2=-4$ and $(\pm2i)^3=\mp8i$. Adding,
+\[
+  y(t)=-\frac t4\bigl(e^{it}+e^{-it}\bigr)+\frac{e^{it}-e^{-it}}{4i}
+  =-\frac t2\cos t+\frac12\sin t=\frac12(\sin t-t\cos t).
+\]
+Check: $y(0)=0$; $y'(t)=\frac12(\cos t-\cos t+t\sin t)=\frac12t\sin t$,
+so $y'(0)=0$; $y''(t)=\frac12(\sin t+t\cos t)$, and
 $y''+y=\frac12(\sin t+t\cos t)+\frac12(\sin t-t\cos t)=\sin t$.
-The double poles produce the factor $t$:
-the forcing frequency equals the natural frequency, and the amplitude grows
-linearly (resonance). In general a pole of order $m$ at $s_k$ contributes
-$t^{m-1}e^{s_kt}$.
+
+\emph{Resonance.} In the first equation the forcing $\sin t$ contributes
+the poles $\pm i$ and the equation the poles $\pm2i$; all four are
+simple, and the solution is bounded. In the second, the forcing
+frequency equals the natural frequency of the equation: the poles
+coincide and become double poles on the imaginary axis. A pole of order
+$m$ at $s_k$ gives a term $ct^{m-1}e^{s_kt}$ with $c\ne0$ (paragraph
+``Resonance'', p.~\pageref*{book-transforms:resonance} of the book);
+here $m=2$ and $s_k=\pm i$, which is the term $-\frac t2\cos t$, whose
+amplitude grows linearly.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:recurrence}
-By induction $\abs{x_n}\le4^n$ (as $3\cdot4^{n+1}+2\cdot4^n+1\le4^{n+2}$), so
-the $z$-transform is defined on $\abs z>4$.
-The constant sequence $1$ has transform $\frac z{z-1}$. By the shift rule, with
-$x_0=x_1=0$, $(z^2-3z+2)X=\frac z{z-1}$, so
-\[
-  X(z)=\frac z{(z-1)^2(z-2)},\qquad X(z)z^{n-1}=\frac{z^n}{(z-1)^2(z-2)}.
-\]
-For $n\ge0$ the poles are $2$ (simple, residue $2^n$) and $1$ (double), with
-\[
-  \Res\Bigl(\frac{z^n}{(z-1)^2(z-2)},1\Bigr)=\frac d{dz}\frac{z^n}{z-2}\Big|_{z
-    =1}=\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1.
-\]
-So $x_n=2^n-n-1$; check:
-$x_0=x_1=0$, $x_2=1=3x_1-2x_0+1$, $x_3=4=3x_2-2x_1+1$.
+\emph{Step 1: a bound.} The recurrence reads
+$x_{n+2}=3x_{n+1}-2x_n+1$. By induction, $\abs{x_n}\le4^n$: it holds for
+$n=0,1$, and if it holds for $n$ and $n+1$, then
+$\abs{x_{n+2}}\le3\cdot4^{n+1}+2\cdot4^n+1=14\cdot4^n+1\le16\cdot4^n
+=4^{n+2}$. So the $z$-transform $X$ of $(x_n)$ is defined for
+$\abs z>4$ (Definition~\ref*{book-transforms:def:z}).
 
-For $\abs z>\abs a$, $\sum_nna^nz^{-n}=-z\frac
-d{dz}\sum_na^nz^{-n}=-z\frac d{dz}\frac z{z-a}=\frac{az}{(z-a)^2}$.
+\emph{Step 2: the transform.} By
+Proposition~\ref*{book-transforms:prop:z}(ii) with $x_0=x_1=0$, the
+transforms of $(x_{n+2})$ and $(x_{n+1})$ are $z^2X$ and $zX$; by (iv)
+with $a=1$, the constant sequence $1$ has the transform $\frac z{z-1}$.
+The recurrence gives $(z^2-3z+2)X=\frac z{z-1}$, and
+$z^2-3z+2=(z-1)(z-2)$, so
+\[
+  X(z)=\frac z{(z-1)^2(z-2)},\qquad
+  X(z)z^{n-1}=\frac{z^n}{(z-1)^2(z-2)}.
+\]
+\emph{Step 3: inversion.} By
+Proposition~\ref*{book-transforms:prop:z}(i), $x_n$ is the sum of the
+residues of $X(z)z^{n-1}$ at its poles, which for $n\ge0$ are $2$
+(simple) and $1$ (double). By
+Proposition~\ref*{book-residues:prop:computing}(i) and (iii),
+\[
+  \Res=\frac{2^n}{(2-1)^2}=2^n\ \ (\text{at }2),\qquad
+  \Res=\frac{\dd}{\dd z}\frac{z^n}{z-2}\Big|_{z=1}
+  =\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1\ \ (\text{at }1).
+\]
+So $x_n=2^n-n-1$. Check: $x_0=1-0-1=0$, $x_1=2-1-1=0$, and
+\[
+  x_{n+2}-3x_{n+1}+2x_n=(4-6+2)2^n-(n+3)+3(n+2)-2(n+1)=0+1=1 .
+\]
+\emph{The transform of $(na^n)$.} For $\abs z>\abs a$,
+$\sum_{n\ge0}a^nz^{-n}=\frac z{z-a}$
+(Proposition~\ref*{book-transforms:prop:z}(iv)). This is a power series
+in $\frac1z$, so it converges uniformly on compact subsets of
+$\{\abs z>\abs a\}$ and may be differentiated term by term
+(Theorem~\ref*{book-cauchy-formula:thm:weierstrass}):
+$\sum_n(-n)a^nz^{-n-1}=\frac{\dd}{\dd z}\frac z{z-a}=\frac{-a}{(z-a)^2}$.
+Multiplying by $-z$,
+\[
+  \sum_{n\ge0}na^nz^{-n}=\frac{az}{(z-a)^2}\qquad(\abs z>\abs a).
+\]
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:ssm}
-Since $\omega A$ commutes with $I$, the finite geometric sum gives
-$(I-\omega A)\sum_{n<L}(\omega A)^n=I-\omega^LA^L=I-A^L$, so
-$\sum_{n<L}\omega^nA^n=(I-A^L)(I-\omega A)^{-1}$
-(the two factors commute). Multiply by $C$ on the
-left and $B$ on the right. For $\abs z>\rho(A)$,
-the spectral radius, the Neumann
-series $\sum_n(A/z)^n$ converges (its terms
-are eventually bounded by $q^n$ for any
-$q$ with $\rho(A)/\abs z<q<1$, by the spectral radius formula,
-\emph{Functional Analysis}, Chapter~10) to $(I-A/z)^{-1}$, which gives
-$\sum K_nz^{-n}=C(I-A/z)^{-1}B=zC(zI-A)^{-1}B$.
+\emph{The finite sum.} The sum telescopes:
+\[
+  (I-\omega A)\sum_{n=0}^{L-1}(\omega A)^n
+  =\sum_{n=0}^{L-1}(\omega A)^n-\sum_{n=1}^L(\omega A)^n
+  =I-\omega^LA^L=I-A^L,
+\]
+because $\omega^L=1$. Multiplying on the left by $(I-\omega A)^{-1}$,
+$\sum_{n<L}\omega^nA^n=(I-\omega A)^{-1}(I-A^L)$. The matrices
+$I-A^L$ and $I-\omega A$ are polynomials in $A$, so they commute, and
+$I-A^L$ commutes with $(I-\omega A)^{-1}$ as well. Multiplying by $C$ on
+the left and by $B$ on the right,
+\[
+  \sum_{n=0}^{L-1}K_n\omega^n=C\Bigl(\sum_{n<L}\omega^nA^n\Bigr)B
+  =C(I-A^L)(I-\omega A)^{-1}B .
+\]
+\emph{The $z$-transform.} Let $\abs z>\rho(A)$, the spectral radius of
+$A$, and choose $q$ with $\frac{\rho(A)}{\abs z}<q<1$. By the spectral
+radius formula $\rho(A)=\lim\norm{A^n}^{1/n}$ (\emph{Functional
+Analysis}, Chapter~10),
+$\norm{(A/z)^n}^{1/n}\to\frac{\rho(A)}{\abs z}<q$, so
+$\norm{(A/z)^n}\le q^n$ for $n$ large, and the series
+$T=\sum_{n\ge0}(A/z)^n$ converges. As above,
+$(I-A/z)\sum_{n<N}(A/z)^n=I-(A/z)^N\to I$, so $(I-A/z)T=I$: the square
+matrix $I-A/z$ is invertible with inverse $T$. Hence
+\[
+  \sum_{n\ge0}K_nz^{-n}=C\Bigl(\sum_{n\ge0}(A/z)^n\Bigr)B
+  =C(I-A/z)^{-1}B=zC(zI-A)^{-1}B,
+\]
+since $I-A/z=\frac1z(zI-A)$.
 
-Let $\omega_j=e^{2\pi ij/L}$ and $\hat K_j=\sum_{n<L}K_n\omega_j^n$.
-Since $\sum_{j<L}\omega_j^{n-m}=L$ if $n\equiv m$
-modulo $L$ and $0$ otherwise,
-$\frac1L\sum_{j<L}\hat K_j\omega_j^{-m}=K_m$ for
-$0\le m<L$: an inverse discrete Fourier transform,
-computed by the FFT in $O(L\log L)$ operations. This is the trapezoidal-rule
-version of the Cauchy coefficient formula
+\emph{Recovering the kernel.} Let $\omega_j=e^{2\pi ij/L}$,
+$j=0,\dots,L-1$, be the $L$-th roots of unity, and
+$\hat K_j=\sum_{n<L}K_n\omega_j^n$ (given by the first formula when
+$I-\omega_jA$ is invertible). For integers $n,m$,
+\[
+  \sum_{j=0}^{L-1}\omega_j^{n-m}=\sum_{j=0}^{L-1}\bigl(e^{2\pi i(n-m)/L}\bigr)^j
+  =\begin{cases}L,&L\text{ divides }n-m,\\0,&\text{otherwise,}\end{cases}
+\]
+a geometric sum of ratio $r=e^{2\pi i(n-m)/L}$, equal to
+$\frac{1-r^L}{1-r}=0$ when $r\ne1$. For $0\le n,m<L$, $L$ divides $n-m$
+only if $n=m$. Hence, for $0\le m<L$,
+\[
+  \frac1L\sum_{j=0}^{L-1}\hat K_j\,\omega_j^{-m}
+  =\sum_{n<L}K_n\cdot\frac1L\sum_{j<L}\omega_j^{n-m}=K_m .
+\]
+This is an inverse discrete Fourier transform, computed by the FFT in
+$O(L\log L)$ operations. It is the trapezoidal-rule version of the Cauchy
+coefficient formula
 $K_m=\frac1{2\pi i}\int_{C(0;1)}\frac{P(w)}{w^{m+1}}\dd w$ for the
-polynomial $P(w)=\sum_{n<L}K_nw^n$, and it
-is exact for polynomials of degree $<L$.
+polynomial $P(w)=\sum_{n<L}K_nw^n$, and it is exact for polynomials of
+degree less than $L$.
 
 % ---------------------------------------------------------------------
 \solution{transforms:exr:double}
-\emph{By residues.} $F(s)e^{st}=\frac{se^{st}}{(s-i)^2(s+i)^2}$. At $i$:
-\[
-  \frac d{ds}\frac{se^{st}}{(s+i)^2}\Big|_{s=i}=\frac{(1+st)e^{st}}{(s+i)^2}
-    -\frac{2se^{st}}{(s+i)^3}\Big|_{s=i}
-  =\frac{(1+it)e^{it}}{-4}-\frac{2ie^{it}}{-8i}=-\frac{it}4e^{it}.
-\]
-At $-i$ the residue is the conjugate $\frac{it}4e^{-it}$. The sum is
-$-\frac{it}4(e^{it}-e^{-it})=-\frac{it}4\cdot2i\sin t=\frac t2\sin t$.
+$F(s)=\frac s{(s^2+1)^2}=\frac s{(s-i)^2(s+i)^2}$ is rational, with
+numerator of degree $1<4$ and poles of order $2$ at $\pm i$.
 
-\emph{As a derivative.} $\frac s{(s^2+1)^2}=-\frac12\frac
-d{ds}\frac1{s^2+1}=-\frac12\frac d{ds}\Lap(\sin t)$, and by
-Theorem~\ref*{book-transforms:thm:laplace}(i),
-$-\frac d{ds}\Lap(\sin t)=\Lap(t\sin t)$. So $f(t)=\frac t2\sin t$.
+\emph{By residues.} By Theorem~\ref*{book-transforms:thm:bromwich}, a
+function with transform $F$ is $f(t)=\Res(F(s)e^{st},i)
++\Res(F(s)e^{st},-i)$. By
+Proposition~\ref*{book-residues:prop:computing}(iii) with $m=2$,
+\begin{align*}
+  \Res\bigl(F(s)e^{st},i\bigr)
+  &=\frac{\dd}{\dd s}\frac{se^{st}}{(s+i)^2}\Big|_{s=i}
+  =\frac{(1+st)e^{st}}{(s+i)^2}-\frac{2se^{st}}{(s+i)^3}\Big|_{s=i}
+  =\frac{(1+it)e^{it}}{-4}-\frac{2ie^{it}}{-8i}
+  =-\frac{it}4e^{it},\\
+  \Res\bigl(F(s)e^{st},-i\bigr)
+  &=\frac{\dd}{\dd s}\frac{se^{st}}{(s-i)^2}\Big|_{s=-i}
+  =\frac{(1-it)e^{-it}}{-4}-\frac{-2ie^{-it}}{8i}
+  =\frac{it}4e^{-it}.
+\end{align*}
+The sum is
+$-\frac{it}4\bigl(e^{it}-e^{-it}\bigr)=-\frac{it}4\cdot2i\sin t
+=\frac t2\sin t$. So $f(t)=\frac t2\sin t$.
+
+\emph{As a derivative.} Since
+$\frac{\dd}{\dd s}\frac1{s^2+1}=-\frac{2s}{(s^2+1)^2}$ and
+$\frac1{s^2+1}=\Lap(\sin t)$
+(Example~\ref*{book-transforms:ex:basic}),
+\[
+  \frac s{(s^2+1)^2}=-\frac12\,\frac{\dd}{\dd s}\Lap(\sin t)
+  =\frac12\Lap(t\sin t),
+\]
+by Theorem~\ref*{book-transforms:thm:laplace}(i). This gives
+$f(t)=\frac t2\sin t$ again.

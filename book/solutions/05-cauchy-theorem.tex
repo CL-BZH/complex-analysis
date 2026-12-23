@@ -3,149 +3,362 @@
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:fresnel}
-Let $f(z)=e^{-z^2}$, entire. The boundary of the sector consists of $[0,R]$,
-the arc $\alpha(t)=Re^{it}$ ($0\le t\le\frac\pi4$), and the segment from
-$Re^{i\pi/4}$ back to $0$. This is a closed contour in $\C$, which is
-star-shaped, and $f$ is entire; so by
-Theorem~\ref*{book-cauchy-theorem:thm:star} the integral around it is $0$. On
-the ray $z=te^{i\pi/4}$, $z^2=it^2$ and $\dd z=e^{i\pi/4}\dd t$, so
+\emph{The contour.} Let $f(z)=e^{-z^2}$, an entire function, and $R>0$. The
+boundary of the sector is the closed contour made of three pieces: the
+segment $[0,R]$ of the real axis, the arc $\alpha(t)=Re^{it}$,
+$0\le t\le\frac\pi4$, and the segment from $Re^{i\pi/4}$ back to $0$, which
+is the reverse of the ray $\rho(t)=te^{i\pi/4}$, $0\le t\le R$. The plane
+$\C$ is convex, hence star-shaped; therefore, by
+Theorem~\ref*{book-cauchy-theorem:thm:star}, the integral of $f$ around this
+closed contour is $0$, and by
+Proposition~\ref*{book-contour-integrals:prop:properties}(ii)
+\begin{equation}\label{sol:fresnel}
+  \int_{[0,R]}f+\int_\alpha f-\int_\rho f=0 .
+\end{equation}
+\emph{The two straight pieces.} On the real axis,
+$\int_{[0,R]}f=\int_0^Re^{-x^2}\dd x$. On the ray, $\rho'(t)=e^{i\pi/4}$ and
+$\rho(t)^2=t^2e^{i\pi/2}=it^2$, so
 \[
-  \int_0^Re^{-x^2}\dd x+\int_\alpha f-e^{i\pi/4}\int_0^Re^{-it^2}\dd t=0 .
+  \int_\rho f=\int_0^Re^{-it^2}e^{i\pi/4}\dd t
+  =e^{i\pi/4}\int_0^Re^{-it^2}\dd t .
 \]
-\emph{The arc.} $\abs{e^{-R^2e^{2it}}}=e^{-R^2\cos2t}$, so
-$\abs{\int_\alpha f}\le R\int_0^{\pi/4}e^{-R^2\cos2t}\dd t$.
-With $s=\frac\pi4-t$,
-$\cos2t=\sin2s\ge\frac{4s}\pi$ for $s\in[0,\frac\pi4]$ (concavity of $\sin$ on
-$[0,\frac\pi2]$), so the bound is at most
-$R\int_0^{\pi/4}e^{-4R^2s/\pi}\dd s\le R\cdot\frac\pi{4R^2}\to0$.
+\emph{The inequality of the hint.} Let $g(u)=\sin u-\frac{2u}\pi$ on
+$[0,\frac\pi2]$. Then $g(0)=0$, $g(\frac\pi2)=1-1=0$, and
+$g'(u)=\cos u-\frac2\pi$ is decreasing on $[0,\frac\pi2]$ (because $\cos$
+is), from $g'(0)=1-\frac2\pi>0$ to $g'(\frac\pi2)=-\frac2\pi<0$. So $g$
+first increases, then decreases, and its minimum on $[0,\frac\pi2]$ is
+attained at an end point, where $g=0$. Hence $\sin u\ge\frac{2u}\pi$ for
+$u\in[0,\frac\pi2]$, and with $u=2s$:
+$\sin2s\ge\frac{4s}\pi$ for $s\in[0,\frac\pi4]$.
 
-Letting $R\to\infty$, with $\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2$
-(\emph{Measure Theory}, Chapter~8), the
-limit $\int_0^\infty e^{-it^2}\dd t$ exists and equals
-$\frac{\sqrt\pi}2e^{-i\pi/4}=\frac{\sqrt\pi}2\cdot\frac{1-i}{\sqrt2}$. Since
-$e^{-it^2}=\cos t^2-i\sin t^2$, comparing real and imaginary parts gives
-$\int_0^\infty\cos(t^2)\dd t=\int_0^\infty\sin(t^2)\dd
-t=\frac{\sqrt\pi}{2\sqrt2}
-=\frac{\sqrt{2\pi}}4\approx0.6267$.
+\emph{The arc.} For $z=\alpha(t)=Re^{it}$, $z^2=R^2e^{2it}$ has real part
+$R^2\cos2t$, so $\abs{f(\alpha(t))}=e^{-\Re(z^2)}=e^{-R^2\cos2t}$, and
+$\abs{\alpha'(t)}=\abs{iRe^{it}}=R$. By
+Lemma~\ref*{book-contour-integrals:lem:modulus},
+\[
+  \Bigl\lvert\int_\alpha f\Bigr\rvert
+  \le\int_0^{\pi/4}e^{-R^2\cos2t}\,R\dd t .
+\]
+Substitute $s=\frac\pi4-t$: then $\cos2t=\cos(\frac\pi2-2s)=\sin2s
+\ge\frac{4s}\pi$, and
+\[
+  \Bigl\lvert\int_\alpha f\Bigr\rvert
+  \le R\int_0^{\pi/4}e^{-R^2\sin2s}\dd s
+  \le R\int_0^{\pi/4}e^{-4R^2s/\pi}\dd s
+  =R\cdot\frac\pi{4R^2}\bigl(1-e^{-R^2}\bigr)\le\frac\pi{4R},
+\]
+which tends to $0$ as $R\to\infty$.
+
+\emph{The limit.} By Example~\ref*{book-cauchy-theorem:ex:gaussian},
+$\int_\R e^{-u^2/2}\dd u=\sqrt{2\pi}$; substituting $u=\sqrt2\,x$ gives
+$\int_\R e^{-x^2}\dd x=\frac{\sqrt{2\pi}}{\sqrt2}=\sqrt\pi$, and since the
+integrand is even, $\int_0^\infty e^{-x^2}\dd x=\frac{\sqrt\pi}2$.
+Solving \eqref{sol:fresnel} for the integral on the ray,
+\[
+  \int_0^Re^{-it^2}\dd t
+  =e^{-i\pi/4}\Bigl(\int_0^Re^{-x^2}\dd x+\int_\alpha f\Bigr)
+  \xrightarrow[R\to\infty]{}e^{-i\pi/4}\cdot\frac{\sqrt\pi}2
+  =\frac{\sqrt\pi}2\cdot\frac{1-i}{\sqrt2}.
+\]
+So the limit $\int_0^\infty e^{-it^2}\dd t=\lim_{R\to\infty}\int_0^R
+e^{-it^2}\dd t$ exists (the Fresnel integrals are meant as such limits;
+they do not converge absolutely). Since $e^{-it^2}=\cos(t^2)-i\sin(t^2)$,
+the real part of the limit is $\int_0^\infty\cos(t^2)\dd t$ and the
+imaginary part is $-\int_0^\infty\sin(t^2)\dd t$. Comparing with
+$\frac{\sqrt\pi}{2\sqrt2}(1-i)$,
+\[
+  \int_0^\infty\cos(t^2)\dd t=\int_0^\infty\sin(t^2)\dd t
+  =\frac{\sqrt\pi}{2\sqrt2}=\frac{\sqrt{2\pi}}4\approx0.6267 .
+\]
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:cosine}
-Substitute $x=u/\sqrt2$ and use Example~\ref*{book-cauchy-theorem:ex:gaussian}
-with $\xi=\sqrt2\,b$:
+Example~\ref*{book-cauchy-theorem:ex:gaussian} states that
+$\int_\R e^{-u^2/2}e^{-iu\xi}\dd u=\sqrt{2\pi}\,e^{-\xi^2/2}$ for real $\xi$.
+Substitute $x=\frac u{\sqrt2}$ in the integral of the exercise: then
+$x^2=\frac{u^2}2$, $2bx=\sqrt2\,bu$ and $\dd x=\frac{\dd u}{\sqrt2}$, so,
+with $\xi=\sqrt2\,b$ (and $\frac{\xi^2}2=b^2$),
 \[
   \int_\R e^{-x^2}e^{-2ibx}\dd x=\frac1{\sqrt2}\int_\R e^{-u^2/2}
-  e^{-i\sqrt2bu}\dd u=\frac1{\sqrt2}\sqrt{2\pi}e^{-b^2}=\sqrt\pi e^{-b^2}.
+  e^{-iu\sqrt2b}\dd u=\frac1{\sqrt2}\sqrt{2\pi}\,e^{-b^2}=\sqrt\pi\,e^{-b^2}.
 \]
-The imaginary part, $-\int e^{-x^2}\sin(2bx)\dd x$, vanishes because the
-integrand is odd; so the real part, $\int e^{-x^2}\cos(2bx)\dd x$, is
-$\sqrt\pi e^{-b^2}$.
+Now $e^{-2ibx}=\cos(2bx)-i\sin(2bx)$, and both
+$\int_\R e^{-x^2}\cos(2bx)\dd x$ and $\int_\R e^{-x^2}\sin(2bx)\dd x$
+converge absolutely (the integrands are bounded by $e^{-x^2}$). The right
+side $\sqrt\pi\,e^{-b^2}$ is real; taking real parts gives
+$\int_\R e^{-x^2}\cos(2bx)\dd x=\sqrt\pi\,e^{-b^2}$. (Taking imaginary
+parts gives $\int_\R e^{-x^2}\sin(2bx)\dd x=0$, as expected for an odd
+integrand.)
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:annulus}
-For $1<r<r'<3$, $H(s,t)=\bigl((1-s)r+sr'\bigr)e^{it}$,
-$(s,t)\in[0,1]\times[0,2\pi]$,
-is a homotopy of closed paths in $A$ from $C(0;r)$ to $C(0;r')$, since
-$(1-s)r+sr'\in[r,r']\subseteq(1,3)$. By
-Theorem~\ref*{book-cauchy-theorem:thm:homotopy} the integrals are equal. For
-$f(z)=1/z$ the integral is $2\pi i$
-(Example~\ref*{book-contour-integrals:ex:powers}).
-For $f(z)=1/z^2$, holomorphic on $A$ but not on $\ball03$ (it is unbounded
-near $0$), the integral is $0$ ($-1/z$ is a primitive on $A$).
+\emph{Independence of $r$.} Let $1<r<r'<3$ and
+\[
+  H(s,t)=\bigl((1-s)r+sr'\bigr)e^{it},\qquad(s,t)\in[0,1]\times[0,2\pi].
+\]
+The map $H$ is continuous, $H(0,t)=re^{it}$ is the circle $C(0;r)$ and
+$H(1,t)=r'e^{it}$ is $C(0;r')$; each path $t\mapsto H(s,t)$ is closed,
+because $e^{i\cdot0}=e^{2\pi i}$; and $\abs{H(s,t)}=(1-s)r+sr'\in[r,r']
+\subseteq(1,3)$, so $H$ takes its values in $A$. Thus $H$ is a homotopy
+of closed paths in $A$ from $C(0;r)$ to $C(0;r')$
+(Definition~\ref*{book-cauchy-theorem:def:homotopy}); therefore, by
+Theorem~\ref*{book-cauchy-theorem:thm:homotopy},
+$\int_{C(0;r)}f=\int_{C(0;r')}f$.
+
+\emph{A non-zero integral.} For $f(z)=\frac1z$, holomorphic on $A$,
+$\int_{C(0;r)}\frac{\dd z}z=2\pi i$
+(Example~\ref*{book-contour-integrals:ex:powers} with $n=-1$, $c=0$).
+
+\emph{A zero integral for a function that is not holomorphic on
+$\ball03$.} Let $f(z)=\frac1{z^2}$, holomorphic on $A$. The function
+$-\frac1z$ is a primitive of $f$ on $A$, so $\int_{C(0;r)}f=0$ by
+Theorem~\ref*{book-contour-integrals:thm:ftc} (this is also
+Example~\ref*{book-contour-integrals:ex:powers} with $n=-2$). And $f$ is
+not the restriction to $A$ of a function $g\in\Hol(\ball03)$. Indeed, if
+such a $g$ existed, the function $z\mapsto zg(z)$ would be holomorphic on
+the disc $\ball03$, which is convex, hence star-shaped; therefore, by
+Theorem~\ref*{book-cauchy-theorem:thm:star},
+$\int_{C(0;2)}zg(z)\dd z=0$. But on the circle $C(0;2)^*\subseteq A$,
+$zg(z)=z\cdot\frac1{z^2}=\frac1z$, whose integral is $2\pi i\ne0$: a
+contradiction.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:log}
-$g'/g$ is holomorphic on $U$ (quotient of holomorphic functions, $g\ne0$), so it
-has a primitive $\tilde h$ on $U$
-(Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}). Then
+\emph{A logarithm of $g$.} The function $\frac{g'}g$ is holomorphic on
+$U$: it is the quotient of the holomorphic functions $g'$ and $g$, and $g$
+has no zero (Proposition~\ref*{book-differentiability:prop:rules}).
+Since $U$ is simply connected, $\frac{g'}g$ has a primitive $\tilde h$
+on $U$ (Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}(ii)):
+$\tilde h'=\frac{g'}g$. By the product rule and the chain rule,
 \[
   \bigl(ge^{-\tilde h}\bigr)'=g'e^{-\tilde h}-g\tilde h'e^{-\tilde h}
-  =e^{-\tilde h}\Bigl(g'-g\frac{g'}g\Bigr)=0,
+  =e^{-\tilde h}\Bigl(g'-g\cdot\frac{g'}g\Bigr)=0
 \]
-so $ge^{-\tilde h}=C$ is constant on the domain $U$, and $C\ne0$ since $g\ne0$.
-Write $C=e^{c}$ ($\exp$ is onto $\C\setminus\{0\}$) and $h=\tilde h+c$: then
-$e^h=g$.
+on the domain $U$; therefore, by
+Proposition~\ref*{book-differentiability:prop:zero-derivative},
+$ge^{-\tilde h}$ is a constant $C$, and $C\ne0$ because neither $g$ nor
+the exponential vanishes. By
+Proposition~\ref*{book-power-series:prop:exp-onto} there is $c\in\C$ with
+$e^c=C$. Let $h=\tilde h+c\in\Hol(U)$: then
+$e^h=e^ce^{\tilde h}=Ce^{\tilde h}=g$.
 
-The set $V=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$
-is star-shaped with
-respect to $0$: if $z\in V$ and $0\le t\le1$, then $tz\in V$, because if $tz$
-were real with $\abs{tz}\ge1$, then $z$ would be real with $\abs z\ge1$. So $V$
-is simply connected. On $V$, $g(z)=1-z^2$ has no zero (its zeros $\pm1$ are not
-in $V$) and $g'=-2z$ is holomorphic. With $h$ as above, $k=e^{h/2}$ is
-holomorphic and $k^2=e^h=1-z^2$.
+\emph{The square root of $1-z^2$.} Let
+$V=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$. The set $V$ is
+open, because $(-\infty,-1]\cup[1,\infty)$ is closed. The set $V$ is
+star-shaped with respect to $0$: let $z\in V$ and $0\le t\le1$. If $t=0$,
+then $tz=0\in V$. If $t>0$ and $tz\notin V$, then $tz$ is real with
+$\abs{tz}\ge1$, so $z=\frac1t(tz)$ is real with
+$\abs z=\frac{\abs{tz}}t\ge1$, that is, $z\notin V$, which is excluded.
+Hence $[0,z]\subseteq V$. In particular any two points of $V$ are joined
+in $V$ by two segments through $0$, so $V$ is connected: $V$ is a domain,
+star-shaped, hence simply connected
+(p.~\pageref*{book-cauchy-theorem:star-simply-connected} of the book).
+
+On $V$, $g(z)=1-z^2$ has no zero (its zeros $\pm1$ are not in $V$), and
+$g'(z)=-2z$ is holomorphic. By the first part there is $h\in\Hol(V)$ with
+$e^h=1-z^2$. Let $k=e^{h/2}$: then $k\in\Hol(V)$ and
+$k(z)^2=e^{h(z)}=1-z^2$, so $k$ is a holomorphic branch of
+$\sqrt{1-z^2}$ on $V$. (The other one is $-k$; exactly one of the two
+takes the value $1$ at $z=0$.)
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:homotopies}
-Homotopy of closed paths is an equivalence relation on closed paths with a
-given parameter interval (reflexive with $H(s,t)=\gamma(t)$, symmetric by
-$s\mapsto1-s$, transitive by following one homotopy, then the other, each at
-double speed in $s$), so it suffices to deform a given closed path
-$\gamma\colon[a,b]\to\C\setminus\{0\}$ with $\wind\gamma0=n$ onto the standard
-path $\epsilon_n(t)=e^{2\pi in(t-a)/(b-a)}$.
+Throughout, ``homotopic'' means homotopic as closed paths in
+$\C\setminus\{0\}$, for closed paths defined on the same interval
+$[a,b]$.
 
-(a) \emph{Onto the circle.}
-$H(s,t)=\gamma(t)\abs{\gamma(t)}^{-s}$ is continuous,
-never $0$, closed for each $s$, equal to $\gamma$ at $s=0$ and to
-$u=\gamma/\abs\gamma$ at $s=1$. \emph{Straightening the argument.} Let $\theta$
-be a continuous argument of $u$, so $\theta(b)=\theta(a)+2\pi n$, and let
-$\lambda(t)=\theta(a)+2\pi n\frac{t-a}{b-a}$. Then
-$G(s,t)=e^{i((1-s)\theta(t)+s\lambda(t))}$ is a homotopy of closed paths on the
-circle: at $t=b$ the exponent is $(1-s)(\theta(a)+2\pi n)+s(\theta(a)+2\pi n)$,
-which differs from the exponent at $t=a$ by $2\pi n$. \emph{Rotating.}
-$K(s,t)=e^{i(1-s)\theta(a)}\epsilon_n(t)$ deforms $e^{i\lambda(t)}$ into
-$\epsilon_n$. Concatenating, $\gamma$ is homotopic to $\epsilon_n$ in
-$\C\setminus\{0\}$, and so are any two closed paths with winding number $n$.
+\emph{Homotopy is an equivalence relation.} It is reflexive: $H(s,t)=
+\gamma(t)$ is a homotopy from $\gamma$ to $\gamma$. It is symmetric: if
+$H$ is a homotopy from $\gamma_0$ to $\gamma_1$, then
+$(s,t)\mapsto H(1-s,t)$ is one from $\gamma_1$ to $\gamma_0$. It is
+transitive: if $H$ is a homotopy from $\gamma_0$ to $\gamma_1$ and
+$H'$ one from $\gamma_1$ to $\gamma_2$, let
+$H''(s,t)=H(2s,t)$ for $0\le s\le\frac12$ and $H''(s,t)=H'(2s-1,t)$ for
+$\frac12\le s\le1$. The two formulas agree for $s=\frac12$ (both give
+$\gamma_1(t)$), so $H''$ is continuous on $[0,1]\times[a,b]$; each path
+$H''(s,\cdot)$ is closed and avoids $0$; and $H''$ goes from $\gamma_0$
+to $\gamma_2$.
 
-(b) $\wind{C(0;1)}0=1$, while a null-homotopic closed path in $\C\setminus\{0\}$
-has winding number $0$ around $0$
-(Corollary~\ref*{book-cauchy-theorem:cor:winding-homotopy}); so $C(0;1)$ is not
-null-homotopic in $\C\setminus\{0\}$. In $\C\setminus\{2\}$,
-$H(s,t)=(1-s)e^{it}$ is a homotopy of closed paths to the constant $0$, and
-$\abs{H(s,t)}\le1$, so it avoids $2$.
+(a) Let $\gamma\colon[a,b]\to\C\setminus\{0\}$ be a closed path with
+$\wind\gamma0=n$, and let
+$\epsilon_n(t)=e^{2\pi in(t-a)/(b-a)}$, $a\le t\le b$. We show in three
+steps that $\gamma$ is homotopic to $\epsilon_n$.
+
+\emph{Step 1: onto the unit circle.} Let
+$H(s,t)=\gamma(t)\abs{\gamma(t)}^{-s}=\gamma(t)e^{-s\ln\abs{\gamma(t)}}$.
+It is continuous on $[0,1]\times[a,b]$ and never $0$; each path
+$H(s,\cdot)$ is closed, because $\gamma(a)=\gamma(b)$; $H(0,t)=\gamma(t)$
+and $H(1,t)=u(t)$, where $u=\frac\gamma{\abs\gamma}$ is a closed path on
+the unit circle. So $\gamma$ is homotopic to $u$.
+
+\emph{Step 2: straightening the argument.} Let $\theta$ be a continuous
+argument of $\gamma$ (Lemma~\ref*{book-contour-integrals:lem:lifting}):
+$\gamma(t)=\abs{\gamma(t)}e^{i\theta(t)}$, so $u(t)=e^{i\theta(t)}$, and
+$\theta(b)-\theta(a)=2\pi n$ by
+Definition~\ref*{book-contour-integrals:def:winding}. Let
+$\lambda(t)=\theta(a)+2\pi n\frac{t-a}{b-a}$, the affine function with
+the same values as $\theta$ at $a$ and at $b$, and
+\[
+  G(s,t)=e^{i((1-s)\theta(t)+s\lambda(t))} .
+\]
+$G$ is continuous with values on the unit circle, $G(0,t)=u(t)$ and
+$G(1,t)=e^{i\lambda(t)}$. Each path $G(s,\cdot)$ is closed: the exponent
+at $t=b$ minus the exponent at $t=a$ is
+\[
+  i\bigl((1-s)(\theta(b)-\theta(a))+s(\lambda(b)-\lambda(a))\bigr)
+  =i\bigl((1-s)2\pi n+s\,2\pi n\bigr)=2\pi in,
+\]
+and $e^{2\pi in}=1$. So $u$ is homotopic to $t\mapsto e^{i\lambda(t)}
+=e^{i\theta(a)}\epsilon_n(t)$.
+
+\emph{Step 3: rotating.} Let
+$K(s,t)=e^{i(1-s)\theta(a)}\epsilon_n(t)$: continuous, on the unit
+circle, closed for each $s$ (because $\epsilon_n(b)=e^{2\pi in}=1
+=\epsilon_n(a)$), with $K(0,t)=e^{i\theta(a)}\epsilon_n(t)$ and
+$K(1,t)=\epsilon_n(t)$.
+
+By transitivity, $\gamma$ is homotopic to $\epsilon_n$. If
+$\tilde\gamma$ is another closed path in $\C\setminus\{0\}$ on $[a,b]$
+with $\wind{\tilde\gamma}0=n$, then $\tilde\gamma$ is homotopic to
+$\epsilon_n$ as well; by symmetry and transitivity, $\gamma$ and
+$\tilde\gamma$ are homotopic.
+
+(b) \emph{Not null-homotopic in $\C\setminus\{0\}$.} A constant path has
+a constant continuous argument, hence winding number $0$ around $0$. By
+Corollary~\ref*{book-cauchy-theorem:cor:winding-homotopy}, a closed path
+that is null-homotopic in $\C\setminus\{0\}$ has the same winding number
+around $0$ as a constant path, namely $0$. But $\wind{C(0;1)}0=1$
+(Example~\ref*{book-contour-integrals:ex:winding-circle}). So $C(0;1)$ is
+not null-homotopic in $\C\setminus\{0\}$.
+
+\emph{Null-homotopic in $\C\setminus\{2\}$.} Let $H(s,t)=(1-s)e^{it}$,
+$(s,t)\in[0,1]\times[0,2\pi]$. It is continuous, each $H(s,\cdot)$ is
+closed, $H(0,t)=e^{it}$ is $C(0;1)$ and $H(1,t)=0$ is a constant path;
+and $\abs{H(s,t)}=1-s\le1<2$, so $H$ avoids the point $2$. Hence $C(0;1)$
+is null-homotopic in $\C\setminus\{2\}$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:mgf}
 Write $X=\mu+\sigma Z$ with $Z$ standard normal, of density
-$\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Then
+$\frac1{\sqrt{2\pi}}e^{-x^2/2}$ (if $\sigma=0$, then $X=\mu$ and the
+formula reads $e^{i\mu\xi}=e^{i\mu\xi}$). Then
+$e^{i\xi X}=e^{i\mu\xi}e^{i\sigma\xi Z}$, and the expectation of a
+function of $Z$ is its integral against the density:
 \[
   \mathbb E[e^{i\xi X}]=e^{i\mu\xi}\,\mathbb E[e^{i\sigma\xi Z}]
-  =e^{i\mu\xi}\frac1{\sqrt{2\pi}}\int_\R e^{-x^2/2}e^{-ix(-\sigma\xi)}\dd x
-  =e^{i\mu\xi}e^{-\sigma^2\xi^2/2},
+  =e^{i\mu\xi}\frac1{\sqrt{2\pi}}\int_\R e^{-x^2/2}e^{i\sigma\xi x}\dd x .
 \]
-by Example~\ref*{book-cauchy-theorem:ex:gaussian} with $-\sigma\xi$ in place of
-$\xi$.
+Example~\ref*{book-cauchy-theorem:ex:gaussian} gives
+$\int_\R e^{-x^2/2}e^{-ix\eta}\dd x=\sqrt{2\pi}\,e^{-\eta^2/2}$ for every
+real $\eta$. With $\eta=-\sigma\xi$ the integrand is
+$e^{-x^2/2}e^{i\sigma\xi x}$ and $\frac{\eta^2}2=\frac{\sigma^2\xi^2}2$,
+so
+\[
+  \mathbb E[e^{i\xi X}]
+  =e^{i\mu\xi}\frac1{\sqrt{2\pi}}\sqrt{2\pi}\,e^{-\sigma^2\xi^2/2}
+  =e^{i\mu\xi-\sigma^2\xi^2/2}.
+\]
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:rectangle}
-The proof of Theorem~\ref*{book-cauchy-theorem:thm:goursat} applies with
-rectangles in place of triangles. Joining the midpoints of opposite sides
-cuts a rectangle $R$ into four rectangles similar to $R$ with ratio
-$\frac12$; with boundaries oriented like $\partial R$ the integrals along the
-inner segments cancel, so one of them, $R_1$, has
-$\abs{I(R_1)}\ge\frac14\abs{I(R)}$. Iterating gives nested rectangles with
-$\abs{I(R_n)}\ge4^{-n}\abs{I(R)}$, $L(\partial R_n)=2^{-n}L(\partial R)$ and
-$\diam R_n=2^{-n}\diam R$, shrinking to a point $z_0$. Writing
-$f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0)$ and using that the linear part has a
-primitive,
-$\abs{I(R_n)}\le4^{-n}\max_{\partial R_n}\abs\eps\diam R\,L(\partial R)$,
-so $\abs{I(R)}\le\max_{\partial R_n}\abs\eps\diam R\,L(\partial R)\to0$:
-with $\eps(z_0)=0$, $\eps$ is continuous, and since $z_0\in R_n$ and
-$\diam R_n\to0$, $\partial R_n$ lies in any given disc around $z_0$ for $n$
-large, as in Step~4 of the proof of
-Theorem~\ref*{book-cauchy-theorem:thm:goursat}.
+We follow the four steps of the proof of
+Theorem~\ref*{book-cauchy-theorem:thm:goursat}, with rectangles in place
+of triangles. Let $f\in\Hol(U)$, $R\subseteq U$ a closed rectangle with
+sides parallel to the axes, and $I(R)=\int_{\partial R}f$, the boundary
+being traversed anticlockwise.
+
+\emph{Step 1: subdivision.} Join the midpoints of opposite sides of $R$:
+this cuts $R$ into four closed rectangles $R^{(1)},\dots,R^{(4)}$ with
+sides parallel to the axes, whose sides are half as long as those of
+$R$. Orient their boundaries anticlockwise. Each of the four inner
+segments (from the centre of $R$ to the midpoint of a side) is a side of
+two of the small rectangles and is traversed in opposite directions by
+their boundaries, so its two integrals cancel
+(Proposition~\ref*{book-contour-integrals:prop:properties}(ii)); the
+remaining sides make up $\partial R$. Hence
+$I(R)=\sum_{k=1}^4I(R^{(k)})$, and
+$\abs{I(R)}\le\sum_{k=1}^4\abs{I(R^{(k)})}$, so at least one $k$ has
+$\abs{I(R^{(k)})}\ge\frac14\abs{I(R)}$. Call this rectangle $R_1$.
+Repeating the construction with $R_1$, then with $R_2$, and so on, gives
+nested rectangles $R\supseteq R_1\supseteq R_2\supseteq\cdots$ with
+\[
+  \abs{I(R_n)}\ge4^{-n}\abs{I(R)},\qquad
+  L(\partial R_n)=2^{-n}L(\partial R),\qquad
+  \diam R_n=2^{-n}\diam R,
+\]
+because the sides, hence the perimeter and the diagonal, are halved at
+each step.
+
+\emph{Step 2: the limit point.} The $R_n$ are non-empty, compact and
+nested, with diameters tending to $0$; so their intersection is a single
+point $z_0\in R\subseteq U$ (Cantor's intersection theorem,
+\emph{Topology}, Chapter~9).
+
+\emph{Step 3: linear approximation at $z_0$.} Since $f$ is complex
+differentiable at $z_0$,
+\[
+  f(z)=f(z_0)+f'(z_0)(z-z_0)+\eps(z)(z-z_0),
+\]
+where $\eps(z)$ is defined by this equation for $z\ne z_0$ and
+$\eps(z_0)=0$; $\eps$ is continuous on $U$ (at $z_0$ because
+$\eps(z)=\frac{f(z)-f(z_0)}{z-z_0}-f'(z_0)\to0$). The polynomial
+$f(z_0)+f'(z_0)(z-z_0)$ has the primitive
+$f(z_0)z+\frac12f'(z_0)(z-z_0)^2$, so its integral around the closed
+contour $\partial R_n$ is $0$
+(Theorem~\ref*{book-contour-integrals:thm:ftc}). For $z$ on
+$\partial R_n$, both $z$ and $z_0$ belong to $R_n$, so
+$\abs{z-z_0}\le\diam R_n$. Hence, by the estimation
+(Proposition~\ref*{book-contour-integrals:prop:properties}(iv)),
+\[
+  \abs{I(R_n)}=\Bigl\lvert\int_{\partial R_n}\eps(z)(z-z_0)\dd z\Bigr\rvert
+  \le\max_{\partial R_n}\abs\eps\cdot\diam R_n\cdot L(\partial R_n)
+  =4^{-n}\max_{\partial R_n}\abs\eps\,\diam R\,L(\partial R).
+\]
+
+\emph{Step 4: conclusion.} By Steps~1 and~3,
+\[
+  \abs{I(R)}\le4^n\abs{I(R_n)}
+  \le\max_{\partial R_n}\abs\eps\,\diam R\,L(\partial R)
+  \qquad\text{for every }n.
+\]
+Let $\eta>0$. Since $\eps$ is continuous at $z_0$ with $\eps(z_0)=0$,
+there is $\delta>0$ with $\abs{\eps}<\eta$ on $\ball{z_0}\delta$. For $n$
+so large that $\diam R_n<\delta$, every point of $R_n$ is at distance
+less than $\delta$ from $z_0\in R_n$, so
+$\partial R_n\subseteq R_n\subseteq\ball{z_0}\delta$ and
+$\max_{\partial R_n}\abs\eps\le\eta$. Hence
+$\abs{I(R)}\le\eta\,\diam R\,L(\partial R)$ for every $\eta>0$, and
+$I(R)=0$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:mgf-complex}
-Let $z=\alpha+i\beta$. Since $-\frac{x^2}2+zx=-\frac{(x-z)^2}2+\frac{z^2}2$,
+Let $z=\alpha+i\beta$ with $\alpha,\beta$ real. The integral converges
+absolutely, since $\abs{e^{-x^2/2+zx}}=e^{-x^2/2+\alpha x}$.
+
+\emph{Completing the square.} Since
+$-\frac{(x-z)^2}2=-\frac{x^2}2+zx-\frac{z^2}2$,
 \[
-  \int_\R e^{-x^2/2+zx}\dd x=e^{z^2/2}\int_\R e^{-(x-\alpha-i\beta)^2/2}\dd x
-  =e^{z^2/2}\int_\R e^{-(y-i\beta)^2/2}\dd y,
+  \int_\R e^{-x^2/2+zx}\dd x
+  =e^{z^2/2}\int_\R e^{-(x-z)^2/2}\dd x
+  =e^{z^2/2}\int_\R e^{-(x-\alpha-i\beta)^2/2}\dd x .
 \]
-substituting $y=x-\alpha$ (a real translation, which does not change an
-absolutely convergent integral over $\R$; $\abs{e^{-(y-i\beta)^2/2}}
-=e^{-(y^2-\beta^2)/2}$). The last integral
-equals $\int_\R e^{-y^2/2}\dd y=\sqrt{2\pi}$
-by the rectangle argument of Example~\ref*{book-cauchy-theorem:ex:gaussian}
-with $\xi=-\beta$. So the integral is $\sqrt{2\pi}e^{z^2/2}$. For real $z=t$
-this is the moment generating function
-$\mathbb E[e^{tZ}]=e^{t^2/2}$ of a standard
-normal variable, and for $z=i\xi$ it is its characteristic function.
+\emph{A real translation.} Substituting $y=x-\alpha$ (a translation of
+the real line, which does not change an integral over $\R$),
+\[
+  \int_\R e^{-(x-\alpha-i\beta)^2/2}\dd x
+  =\int_\R e^{-(y-i\beta)^2/2}\dd y .
+\]
+\emph{Moving the line.} Example~\ref*{book-cauchy-theorem:ex:gaussian}
+shows, by integrating $e^{-w^2/2}$ around a rectangle, that for every
+real $\xi$
+\[
+  \int_\R e^{-(y+i\xi)^2/2}\dd y=\int_\R e^{-y^2/2}\dd y=\sqrt{2\pi}.
+\]
+With $\xi=-\beta$ this is the integral above. Therefore
+\[
+  \int_\R e^{-x^2/2+zx}\dd x=\sqrt{2\pi}\,e^{z^2/2}.
+\]
+For real $z=t$ this says that a standard normal variable $Z$ has moment
+generating function $\mathbb E[e^{tZ}]=e^{t^2/2}$ (divide by
+$\sqrt{2\pi}$), and for $z=i\xi$ it gives its characteristic function
+$e^{-\xi^2/2}$, as in Exercise~\ref*{book-cauchy-theorem:exr:mgf}.
