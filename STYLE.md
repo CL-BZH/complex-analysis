@@ -79,6 +79,8 @@ Analysis: A Self-Study Guide*, were used as cross-checks only.
 
 Results of *Topology* and *Measure Theory* are cited by name and chapter,
 in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
+Appendix A lists these results once, with their exact numbers in the other
+book ("*Topology*, Theorem 9.6").
 
 ## Environments
 

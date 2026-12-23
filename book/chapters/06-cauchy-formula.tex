@@ -37,6 +37,10 @@ You will learn:
 \label{cauchy-formula:sec:formula}
 % =====================================================================
 
+% the theorem and its figure are kept on one page
+\begin{center}
+\begin{minipage}{\linewidth}
+\tcbset{bookthm/.append style={unbreakable}}%
 \begin{theorem}[Cauchy integral formula on a disc]
 \label{cauchy-formula:thm:formula-disc}
 Let $f\in\Hol(U)$ and $\cball cr\subseteq U$. Then for every $z$ with
@@ -46,8 +50,7 @@ $\abs{z-c}<r$,
 \]
 \end{theorem}
 
-\begin{center}
-\begin{minipage}{\linewidth}
+\medskip
 \centering
 \begin{tikzpicture}[scale=1]
   \fill[gray!12] plot[smooth cycle, tension=0.8] coordinates
