@@ -48,8 +48,28 @@ $\Res(f,c)=\frac1{2\pi i}\int_{C(c;\rho)}f$ for every $\rho\in(0,R)$.
 
 \begin{proof}
 This is the coefficient formula of \cref{laurent:thm:laurent} with
-$n=-1$.
+$n=-1$: $a_{-1}=\frac1{2\pi i}\int_{C(c;\rho)}\frac{f(w)}{(w-c)^0}\dd w$.
 \end{proof}
+
+\begin{intuition}
+Integrate the Laurent series $\sum a_n(z-c)^n$ term by term around a small
+circle $C(c;\rho)$. For $n\ne-1$ the power $(z-c)^n$ has the primitive
+$\frac{(z-c)^{n+1}}{n+1}$ on $\C\setminus\{c\}$, so its integral around the
+closed circle is $0$. Only $n=-1$ is left, and
+$\int_{C(c;\rho)}\frac{\dd z}{z-c}=2\pi i$. The residue is ``what remains''
+of $f$ after integration around $c$: $\int_{C(c;\rho)}f=2\pi i\,a_{-1}$.
+\end{intuition}
+
+\begin{pitfall}[The residue is not the leading coefficient]
+\label{residues:not-leading}
+The residue is the coefficient of $(z-c)^{-1}$, whatever the type of the
+singularity. The function $\frac1{z^2}$ has a pole of order $2$ at $0$ and
+residue $0$; the function $\frac{e^z}{z^3}=\frac1{z^3}+\frac1{z^2}
++\frac1{2z}+\frac16+\cdots$ has residue $\frac12$ at $0$, not $1$; and an
+essential singularity has a residue like any other isolated singularity
+($\Res(e^{1/z},0)=1$, from $e^{1/z}=1+\frac1z+\frac1{2z^2}+\cdots$). At a
+removable singularity the residue is $0$.
+\end{pitfall}
 
 \begin{theorem}[Residue theorem]
 \label{residues:thm:residue}
@@ -63,48 +83,129 @@ $U$. Then only finitely many $c\in S$ have $\wind\Gamma c\ne0$, and
 \]
 \end{theorem}
 
+Each point of $S$ is an isolated singularity of $f$ (a point $c\in S$ is
+not a limit point of $S$, so some punctured disc around $c$ lies in
+$U\setminus S$), so the residues are defined. The points of $S$ need not
+be poles: essential and removable singularities are allowed.
+
 \begin{proof}
-\emph{Finiteness.} Let
-$K=\Gamma^*\cup\{z\notin\Gamma^*:\wind\Gamma z\ne0\}$. Its
-complement $\{z\notin\Gamma^*:\wind\Gamma z=0\}$ is open (winding numbers are
-locally constant), so $K$ is closed; it is bounded, because $\wind\Gamma z=0$ on
-the unbounded component of $\C\setminus\Gamma^*$; and $K\subseteq U$, because
-$\wind\Gamma z=0$ for $z\notin U$ by hypothesis. So $K$ is a compact subset of
-$U$, and $K\cap S$ is finite (otherwise
-it would have a limit point in $K$, hence
-in $U$). Call its points $c_1,\dots,c_k$.
+\emph{Step 1: only finitely many singularities count.} Let
+$K=\Gamma^*\cup\{z\notin\Gamma^*:\wind\Gamma z\ne0\}$. The
+complement of $K$ is $\{z\notin\Gamma^*:\wind\Gamma z=0\}$, which is open
+because the winding number is constant near each point of the open set
+$\C\setminus\Gamma^*$
+(\cref{contour-integrals:thm:winding-properties}(i)); so $K$ is closed.
+The set $K$ is bounded, because $\wind\Gamma z=0$ for $\abs z$ larger than
+$\max_{w\in\Gamma^*}\abs w$
+(\cref{contour-integrals:thm:winding-properties}(ii)). And $K\subseteq U$,
+because $\Gamma^*\subseteq U$ and
+$\wind\Gamma z=0$ for $z\notin U$ by hypothesis. So $K$ is a compact
+subset of $U$. The set $K\cap S$ is finite: an infinite subset of the
+compact set $K$ would have a limit point in $K$, hence
+in $U$, and $S$ has none. Call its points $c_1,\dots,c_k$; they are the
+points of $S$ with $\wind\Gamma c\ne0$ ($S$ does not meet $\Gamma^*$).
 
-\emph{Subtracting principal parts.} Let
-$P_j$ be the principal part of $f$ at $c_j$,
-holomorphic on $\C\setminus\{c_j\}$. The function $g=f-\sum_jP_j$ is holomorphic
-on $U'=U\setminus(S\setminus\{c_1,\dots,c_k\})$ after removing the removable
-singularities at the $c_j$ (near $c_j$, $f-P_j$ has no negative powers, and the
-other $P_\ell$ are holomorphic there). The set $U'$ is open, since $S$ has no
-limit point in $U$, and $\Gamma$ is homologous to zero in $U'$: a point not in
-$U'$ is either outside $U$ or a point of $S$ with $\wind\Gamma c=0$. By
-\cref{cauchy-formula:thm:homology}, $\int_\Gamma g=0$.
+\emph{Step 2: the principal parts.} Let
+$P_j(z)=\sum_{n\ge1}a^{(j)}_{-n}(z-c_j)^{-n}$ be the principal part of
+$f$ at $c_j$. The Laurent series of $f$ at $c_j$ converges on a punctured
+disc $A(c_j;0,R_j)$, so its principal part, a power series in
+$w=\frac1{z-c_j}$, converges for all $\abs w>\frac1{R_j}$, hence for all
+$w$: the radius of convergence is infinite. Therefore $P_j$ converges for
+every $z\ne c_j$, $P_j$ is holomorphic on $\C\setminus\{c_j\}$, and the
+series converges uniformly on $\Gamma^*$, because the numbers
+$w=\frac1{z-c_j}$ with $z\in\Gamma^*$ form a bounded set
+(\cref{power-series:thm:radius}(i)).
 
-\emph{Integrating the principal parts.}
-$P_j(z)=\sum_{n=1}^\infty a^{(j)}_{-n}(z-c_j)^{-n}$
-converges uniformly on $\Gamma^*$. Indeed, as part of the Laurent series it
-converges for every $z\ne c_j$ (\cref{laurent:thm:laurent}, inner radius
-$0$), so as a power series in $w=1/(z-c_j)$ it has infinite radius, and it
-converges uniformly on the bounded set of the $w=1/(z-c_j)$ with $z\in\Gamma^*$
-(\cref{power-series:thm:radius}). For $n\ge2$,
-$(z-c_j)^{-n}$ has a primitive on
-$\C\setminus\{c_j\}$, so its integral along the
-closed contours of $\Gamma$ vanishes; for $n=1$ the integral is
-$2\pi i\wind\Gamma{c_j}$. So
-$\int_\Gamma P_j=2\pi i\wind\Gamma{c_j}\Res(f,c_j)$, and
-$\int_\Gamma f=\sum_j\int_\Gamma P_j$.
+\emph{Step 3: the remainder has integral $0$.} Let
+$U'=U\setminus(S\setminus\{c_1,\dots,c_k\})$. The set
+$S\setminus\{c_1,\dots,c_k\}$ has no limit point in $U$, so $U'$ is open
+(Step~1 of the proof of \cref{laurent:lem:discrete}). The function
+$g=f-\sum_jP_j$ is holomorphic on $U\setminus S$, and at each $c_j$ its
+singularity is removable: near $c_j$, $f-P_j$ has a Laurent expansion
+without negative powers, and the other $P_\ell$ are holomorphic at $c_j$.
+So $g$ extends to a holomorphic function on $U'$. The cycle $\Gamma$ is
+homologous to zero in $U'$: a point $a\notin U'$ is either outside $U$,
+and $\wind\Gamma a=0$ by hypothesis, or a point of $S$ other than
+$c_1,\dots,c_k$, and $\wind\Gamma a=0$ by Step~1. By
+\cref{cauchy-formula:thm:homology}, $\int_\Gamma g=0$, that is,
+\[
+  \int_\Gamma f=\sum_{j=1}^k\int_\Gamma P_j .
+\]
+
+\emph{Step 4: integrating a principal part.} By the uniform convergence of
+Step~2, $P_j$ can be integrated term by term
+(\cref{contour-integrals:prop:uniform}):
+\[
+  \int_\Gamma P_j=\sum_{n\ge1}a^{(j)}_{-n}\int_\Gamma\frac{\dd z}{(z-c_j)^n}.
+\]
+For $n\ge2$, the function $(z-c_j)^{-n}$ has the primitive
+$\frac{(z-c_j)^{1-n}}{1-n}$ on $\C\setminus\{c_j\}$, so its integral along
+each closed contour of $\Gamma$ is $0$ (\cref{contour-integrals:thm:ftc}).
+For $n=1$, $\int_\Gamma\frac{\dd z}{z-c_j}=2\pi i\,\wind\Gamma{c_j}$
+(\cref{contour-integrals:thm:winding-integral}). Hence
+$\int_\Gamma P_j=2\pi i\,\wind\Gamma{c_j}\,a^{(j)}_{-1}
+=2\pi i\,\wind\Gamma{c_j}\Res(f,c_j)$. With Step~3, and since
+$\wind\Gamma c=0$ for the other points of $S$, this is the formula.
 \end{proof}
 
-In the most common situation, $\Gamma$ is a closed contour that goes once
-anticlockwise around a region, with winding number $1$ around the points of
-$S$ in the region and $0$ around the others (for each contour below this is
-checked directly), and the formula reads:
-$\int_\Gamma f=2\pi i$ times the sum of
-the residues inside $\Gamma$.
+\begin{keyidea}[The form used in practice]
+\label{residues:practice}
+In almost every application $\Gamma$ is a single closed contour that goes
+once anticlockwise around a region: its winding number is $1$ around the
+points of the region and $0$ around the points outside
+(\cref{residues:fig:theorem}). The formula then reads
+\[
+  \int_\Gamma f=2\pi i\times(\text{the sum of the residues of $f$ at the
+  singularities inside }\Gamma).
+\]
+The winding numbers are part of the computation: for each contour used
+below (circles, semicircles, rectangles, a keyhole) they are checked, once
+and for all.
+\end{keyidea}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \fill[gray!12] plot[smooth cycle, tension=0.8] coordinates
+    {(-4.2,-0.3) (-3.2,2.0) (0.2,2.5) (3.8,2.1) (4.6,-0.4) (2.4,-2.2)
+     (-2.0,-2.1)};
+  \node[font=\small] at (4.0,-1.2) {$U$};
+  \draw[bookaccent, thick, fill=bookaccent!10]
+    plot[smooth cycle, tension=0.8] coordinates
+    {(-2.6,-0.2) (-1.8,1.4) (0.3,1.7) (2.2,1.1) (2.5,-0.6) (0.6,-1.5)
+     (-1.4,-1.3)};
+  \draw[bookaccent, thick, -{Stealth[length=2mm]}] (0.28,1.7) -- (0.2,1.705);
+  \node[bookaccent, font=\small] at (-2.55,1.25) {$\Gamma$};
+  \foreach \x/\y/\n in {-1.3/0.3/1, 0.3/0.75/2, 1.0/-0.6/3}{
+    \fill[bookpitfall] (\x,\y) circle (1.6pt);
+    \draw[bookexample, -{Stealth[length=1.5mm]}] (\x,\y) ++(20:0.34)
+      arc (20:375:0.34);
+    \node[bookpitfall, font=\small, right, inner sep=1pt] at (\x+0.42,\y)
+      {$c_\n$};}
+  \fill[bookpitfall] (3.5,0.9) circle (1.6pt)
+    node[right, font=\small] {$c_4$};
+\end{tikzpicture}
+\captionof{figure}{The residue theorem (\cref{residues:thm:residue}) in its
+usual form. The function $f$ is holomorphic on the open set $U$ (grey)
+except at the singularities $c_1,\dots,c_4$ (red). The closed contour
+$\Gamma$ (blue, anticlockwise) winds once around $c_1,c_2,c_3$ and not
+around $c_4$, so $\int_\Gamma f=2\pi
+i\bigl(\Res(f,c_1)+\Res(f,c_2)+\Res(f,c_3)\bigr)$: the integral around
+$\Gamma$ is the sum of the integrals around the small orange circles, each
+of which is $2\pi i$ times a residue (\cref{residues:prop:integral}).}
+\label{residues:fig:theorem}
+\end{minipage}
+\end{center}
+
+\paragraph{A first computation.} Let $f(z)=\frac1{z(z-1)}$ and
+$\Gamma=C(0;2)$. The singularities are $0$ and $1$, both inside the circle
+(winding number $1$, \cref{contour-integrals:ex:winding-circle}). From
+\cref{laurent:ex:three}, $f(z)=-\frac1z-1-z-\cdots$ near $0$, so
+$\Res(f,0)=-1$; and $f(z)=\frac1{z-1}-1+(z-1)-\cdots$ near $1$, so
+$\Res(f,1)=1$. Hence $\int_{C(0;2)}f=2\pi i(-1+1)=0$. On the smaller circle
+$C(0;\frac12)$ only $0$ is inside, and
+$\int_{C(0;1/2)}f=2\pi i\cdot(-1)=-2\pi i$.
 
 % =====================================================================
 \section{Computing residues}
@@ -127,23 +228,59 @@ the residues inside $\Gamma$.
 \end{enumerate}
 \end{proposition}
 
+Here ``a pole of order at most $m$'' means that the Laurent expansion of
+$f$ at $c$ has no power below $(z-c)^{-m}$: a pole of order $\le m$ or a
+removable singularity.
+
 \begin{proof}
-(iii) $(z-c)^mf(z)=\sum_{n\ge-m}a_n(z-c)^{n+m}$
-is a power series near $c$ (after
-removing the singularity), and $a_{-1}$ is its coefficient of $(z-c)^{m-1}$,
-which is $\frac1{(m-1)!}$ times its
-$(m-1)$-st derivative at $c$. (i) is the case
-$m=1$. (ii) $(z-c)f(z)=g(z)\frac{z-c}{h(z)-h(c)}\to\frac{g(c)}{h'(c)}$;
-in particular
-$(z-c)f(z)$ is bounded near $c$, so it has a removable singularity
-(\cref{laurent:thm:riemann}), $c$ is a pole
-of order at most $1$, and (i) applies.
+(iii) By hypothesis $f(z)=\sum_{n\ge-m}a_n(z-c)^n$ on a punctured disc
+around $c$, so
+\begin{align*}
+  (z-c)^mf(z)&=\sum_{n\ge-m}a_n(z-c)^{n+m}\\
+  &=a_{-m}+a_{-m+1}(z-c)+\dots+a_{-1}(z-c)^{m-1}+a_0(z-c)^m+\cdots
+\end{align*}
+there. The right side is a power series $G(z)$ that converges on the whole
+disc; $a_{-1}$ is its coefficient of $(z-c)^{m-1}$, so
+$a_{-1}=\frac{G^{(m-1)}(c)}{(m-1)!}$
+(\cref{power-series:thm:holomorphic}). Off $c$, $G=(z-c)^mf$, and
+$G^{(m-1)}$ is continuous at $c$; hence
+$G^{(m-1)}(c)=\lim_{z\to c}\frac{d^{m-1}}{dz^{m-1}}\bigl((z-c)^mf(z)\bigr)$.
+
+(i) is the case $m=1$ of (iii), where no derivative is taken.
+
+(ii) Since $h(c)=0$ and $h'(c)\ne0$ (the zero is simple),
+\[
+  (z-c)f(z)=g(z)\,\frac{z-c}{h(z)-h(c)}\longrightarrow\frac{g(c)}{h'(c)}
+  \qquad(z\to c).
+\]
+In particular $(z-c)f(z)$ is bounded near $c$, so it has a removable
+singularity at $c$ (\cref{laurent:thm:riemann}): the Laurent expansion of
+$f$ has no power below $(z-c)^{-1}$. So (iii) applies with $m=1$, and
+$\Res(f,c)=\lim_{z\to c}(z-c)f(z)=\frac{g(c)}{h'(c)}$.
 \end{proof}
+
+\begin{keyidea}[Which method for which singularity]
+\label{residues:method}
+\leavevmode
+\begin{itemize}
+  \item A quotient $\frac gh$ with a simple zero of $h$ at $c$: use (ii),
+        $\frac{g(c)}{h'(c)}$. This is the most frequent case.
+  \item A product $g(z)\varphi(z)$ with $g$ holomorphic at $c$ and
+        $\varphi$ having a simple pole at $c$: by (i),
+        $\Res(g\varphi,c)=g(c)\Res(\varphi,c)$.
+  \item A pole of order $m\ge2$: use (iii), or multiply known Taylor
+        series and read the coefficient of $(z-c)^{-1}$; the second way is
+        often shorter.
+  \item An essential singularity: only the Laurent series is available.
+\end{itemize}
+\end{keyidea}
 
 \begin{example}[Residues]
 \label{residues:ex:residues}
-(a) $\frac{e^z}{z^2+1}$ at $i$: by (ii),
-$\frac{e^i}{2i}$. (b) $\frac1{\sin z}$ at $0$:
+(a) $\frac{e^z}{z^2+1}$ at $i$: by (ii) with $g(z)=e^z$, $h(z)=z^2+1$,
+$h'(z)=2z$ and $h'(i)=2i\ne0$, the residue is
+$\frac{e^i}{2i}$. (b) $\frac1{\sin z}$ at $0$: by (ii) with $g=1$,
+$h=\sin$, $h'=\cos$, the residue is
 $\frac1{\cos0}=1$. (c) $\frac{e^z}{z^3}$ at $0$: a pole of order $3$, and the
 coefficient of $z^2$ in $e^z$ is $\frac12$;
 so the residue is $\frac12$ (by (iii),
@@ -160,10 +297,16 @@ $\sum\frac{z^{-n}}{n!}$, the residue is $1$.
 
 \paragraph{Trigonometric integrals.} An integral
 $\int_0^{2\pi}R(\cos\theta,\sin\theta)\dd\theta$,
-with $R$ a rational function finite on
-the circle, becomes a contour integral over $C(0;1)$ with $z=e^{i\theta}$:
-$\cos\theta=\frac12(z+z^{-1})$,
-$\sin\theta=\frac1{2i}(z-z^{-1})$, $\dd\theta=\frac{\dd z}{iz}$.
+with $R$ a rational function of two variables such that
+$R(\cos\theta,\sin\theta)$ is defined for every real $\theta$, becomes a
+contour integral over $C(0;1)$. On the unit circle $z=e^{i\theta}$,
+$z^{-1}=e^{-i\theta}$ and $\dd z=ie^{i\theta}\dd\theta=iz\dd\theta$, so
+\[
+  \cos\theta=\tfrac12(z+z^{-1}),\qquad
+  \sin\theta=\tfrac1{2i}(z-z^{-1}),\qquad\dd\theta=\frac{\dd z}{iz}.
+\]
+The integrand becomes a rational function of $z$, and the integral is
+$2\pi i$ times the sum of its residues in the unit disc $\D$.
 
 \begin{example}[A trigonometric integral]
 \label{residues:ex:trig}
@@ -173,12 +316,20 @@ Let $a>1$. With $z=e^{i\theta}$,
   z}{iz\bigl(a+\frac{z+z^{-1}}2\bigr)}
   =\frac2i\int_{C(0;1)}\frac{\dd z}{z^2+2az+1}.
 \]
-The roots of $z^2+2az+1$ are $z_\pm=-a\pm\sqrt{a^2-1}$, with $z_+z_-=1$ and
-$\abs{z_-}>1$, so only $z_+$ is inside, with
-residue $\frac1{2z_++2a}=\frac1{2\sqrt{a^2-1}}$.
+(The denominator is $iz\bigl(a+\frac{z+z^{-1}}2\bigr)=\frac i2(z^2+2az+1)$.)
+The roots of $z^2+2az+1$ are $z_\pm=-a\pm\sqrt{a^2-1}$, both real, with
+product $z_+z_-=1$. Since $\abs{z_-}=a+\sqrt{a^2-1}>1$, we get
+$\abs{z_+}=\frac1{\abs{z_-}}<1$: only $z_+$ is inside the unit circle. By
+\cref{residues:prop:computing}(ii) with $g=1$ and $h(z)=z^2+2az+1$,
+$h'(z)=2z+2a$, the residue at $z_+$ is
+$\frac1{2z_++2a}=\frac1{2\sqrt{a^2-1}}$.
 The integral is $\frac2i\cdot2\pi
 i\cdot\frac1{2\sqrt{a^2-1}}=\frac{2\pi}{\sqrt{a^2-1}}$. For $a=2$:
-$\frac{2\pi}{\sqrt3}\approx3.628$.
+$z_+=-2+\sqrt3\approx-0.268$ (inside), $z_-=-2-\sqrt3\approx-3.732$
+(outside), and the integral is $\frac{2\pi}{\sqrt3}\approx3.628$. As a
+check, the integrand lies between $\frac1{a+1}=\frac13$ and
+$\frac1{a-1}=1$, so the integral lies between $\frac{2\pi}3\approx2.09$ and
+$2\pi\approx6.28$.
 \end{example}
 
 \begin{proposition}[Rational functions over $\R$]
@@ -191,28 +342,96 @@ real roots. Then
 the sum over the poles $c$ of $R$ in the upper half-plane.
 \end{proposition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[-{Stealth}] (-3,0) -- (3.2,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.4) -- (0,3) node[above] {$\Im$};
+  \draw[thick, bookaccent, -{Stealth}] (-2.4,0) -- (1.2,0);
+  \draw[thick, bookaccent] (1.2,0) -- (2.4,0);
+  \draw[thick, bookaccent, -{Stealth}] (2.4,0) arc (0:60:2.4);
+  \draw[thick, bookaccent] (60:2.4) arc (60:180:2.4);
+  \fill[bookpitfall] (0,1) circle (2pt) node[right, font=\small] {$i$};
+  \fill[bookpitfall] (0,-1) circle (2pt) node[right, font=\small] {$-i$};
+  \node[below, font=\small] at (2.4,0) {$r$};
+  \node[below, font=\small] at (-2.4,0) {$-r$};
+  \node[font=\small, above right] at (40:2.4) {$\sigma_r$};
+  \node[bookaccent, font=\small, below] at (1.2,-0.02) {$[-r,r]$};
+\end{tikzpicture}
+\captionof{figure}{The contour $\gamma_r=[-r,r]+\sigma_r$ (blue) of
+\cref{residues:prop:rational}: the segment $[-r,r]$ and the upper
+semicircle $\sigma_r$. The poles (red) are those of
+$R(z)=\frac1{(1+z^2)^2}$ (\cref{residues:ex:rational}): the contour winds
+once around the pole $i$ in the upper half-plane and not around $-i$. As
+$r\to\infty$ the integral over $\sigma_r$ tends to $0$, leaving
+$\int_\R R$.}
+\label{residues:fig:semicircle}
+\end{minipage}
+\end{center}
+
 \begin{proof}
-Integrate over $[-r,r]$ plus the upper semicircle
-$\sigma_r(t)=re^{it}$, $t\in[0,\pi]$. Since $\deg q\ge\deg p+2$,
-$z^2R(z)$ has a finite limit as $z\to\infty$ (the ratio of the leading
-coefficients, or $0$), so for large $r$, $\abs{R(z)}\le C/\abs z^2$ on
-$\sigma_r$, so $\abs{\int_{\sigma_r}R}\le\frac C{r^2}\pi r\to0$,
-and the formula follows from the residue theorem, letting $r\to\infty$
-(the integral converges absolutely, and $r$ exceeds the moduli of all
-poles), once we know the winding numbers. The contour $\gamma_r=[-r,r]+\sigma_r$
-has winding number $1$ around each $c$
-with $\Im c>0$, $\abs c<r$, and $0$ around each $c$ with $\Im c<0$ or
-$\abs c>r$. For the first kind, $\gamma_r$ and $C(0;r)$ share $\sigma_r$, so
+Let $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$, be the upper semicircle and
+$\gamma_r=[-r,r]+\sigma_r$ (\cref{residues:fig:semicircle}). The rational
+function $R$ is holomorphic on $\C$ minus the finitely many roots of $q$.
+Take $r$ larger than the moduli of all these roots.
+
+\emph{Step 1: the winding numbers.} We show that $\gamma_r$
+has winding number $1$ around each root $c$ of $q$
+with $\Im c>0$, and $0$ around each root $c$ with $\Im c<0$. Let
+$\Im c>0$. The contours $\gamma_r$ and $C(0;r)$ share $\sigma_r$, so
 $\int_{\gamma_r}\frac{\dd z}{z-c}-\int_{C(0;r)}\frac{\dd z}{z-c}$ is the
-integral along the closed contour $[-r,r]$ followed by the lower semicircle
-backwards. That contour lies in the convex set $\{\Im z<\Im c\}$, where
-$\frac1{z-c}$ is holomorphic, so the integral is $0$
-(\cref{cauchy-theorem:thm:star}) and $\wind{\gamma_r}c=\wind{C(0;r)}c=1$
-(\cref{contour-integrals:ex:winding-circle}). For the second kind,
-$\gamma_r$ lies in the convex set $\{\Im z>\Im c\}$ or $\ball0{\abs c}$,
-where $\frac1{z-c}$ is holomorphic, and the winding number is $0$ in the same
-way.
+integral along the closed contour made of $[-r,r]$ followed by the lower
+semicircle described backwards (from $r$ to $-r$). That contour lies in the
+convex set $\{\Im z<\Im c\}$, on which
+$\frac1{z-c}$ is holomorphic; therefore, by
+\cref{cauchy-theorem:thm:star}, its integral is $0$, and
+$\wind{\gamma_r}c=\wind{C(0;r)}c=1$
+(\cref{contour-integrals:thm:winding-integral,%
+contour-integrals:ex:winding-circle}; recall $\abs c<r$). Let now
+$\Im c<0$. The contour $\gamma_r$ lies in the closed upper half-plane,
+hence in the convex set $\{\Im z>\Im c\}$, on which $\frac1{z-c}$ is
+holomorphic; so $\int_{\gamma_r}\frac{\dd z}{z-c}=0$ and
+$\wind{\gamma_r}c=0$.
+
+\emph{Step 2: the residue theorem.} The contour $\gamma_r$ is homologous to
+zero in $\C$, and by Step~1 and \cref{residues:thm:residue} (with $U=\C$
+and $S$ the set of roots of $q$),
+\[
+  \int_{-r}^rR(x)\dd x+\int_{\sigma_r}R=2\pi i\sum_{\Im c>0}\Res(R,c).
+\]
+
+\emph{Step 3: the semicircle.} Let $d=\deg q-\deg p\ge2$. As
+$\abs z\to\infty$, $z^dR(z)$ tends to the ratio of the leading coefficients
+of $p$ and $q$ (divide $p$ and $q$ by their leading powers). So there are
+$C$ and $r_0$ with $\abs{R(z)}\le\frac C{\abs z^d}\le\frac C{\abs z^2}$ for
+$\abs z\ge r_0\ge1$. For $r\ge r_0$, the estimation of
+\cref{contour-integrals:prop:properties}(iv), with the length $\pi r$ of
+the semicircle, gives
+\[
+  \Bigl\lvert\int_{\sigma_r}R\Bigr\rvert\le\frac C{r^2}\cdot\pi r
+  =\frac{\pi C}r\longrightarrow0\qquad(r\to\infty).
+\]
+
+\emph{Step 4: the limit.} The function $R$ is continuous on $\R$ ($q$ has
+no real root) and $\abs{R(x)}\le\frac C{x^2}$ for $\abs x\ge r_0$, so
+$\int_{-\infty}^\infty R(x)\dd x$ converges absolutely, and
+$\int_{-r}^rR\to\int_{-\infty}^\infty R$. Letting $r\to\infty$ in Step~2
+gives the formula.
 \end{proof}
+
+\begin{pitfall}[Why two degrees more]
+\label{residues:two-degrees}
+With $\deg q=\deg p+1$ the semicircle does not disappear. For
+$R(z)=\frac z{1+z^2}$, the integral $\int_{-r}^r\frac{x}{1+x^2}\dd x$ is
+$0$ for every $r$ (the integrand is odd), while
+$2\pi i\Res(R,i)=2\pi i\cdot\frac i{2i}=\pi i$. The difference is the
+semicircle: $\int_{\sigma_r}R=\pi i$ for every $r>1$, by Step~2. The crude
+estimate only gives $\abs{\int_{\sigma_r}R}\le\frac r{r^2-1}\cdot\pi r$,
+which does not tend to $0$. (And $\int_{-\infty}^\infty\frac x{1+x^2}\dd x$
+does not converge: $\int_0^r\frac x{1+x^2}\dd x=\frac12\ln(1+r^2)\to
+\infty$.)
+\end{pitfall}
 
 \begin{example}[$\int\frac{\dd x}{(1+x^2)^2}$]
 \label{residues:ex:rational}
@@ -225,33 +444,14 @@ $(z-i)R(z)=\frac1{(z-i)(z+i)^2}$ has no finite limit at $i$: (iii) needs
 $m$ at least the order of the pole.
 \end{example}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.2]
-  \draw[-{Stealth}] (-3,0) -- (3.2,0) node[right] {$\Re$};
-  \draw[-{Stealth}] (0,-1.4) -- (0,3) node[above] {$\Im$};
-  \draw[thick, bookaccent, -{Stealth}] (-2.4,0) -- (1.2,0);
-  \draw[thick, bookaccent] (1.2,0) -- (2.4,0);
-  \draw[thick, bookaccent, -{Stealth}] (2.4,0) arc (0:60:2.4);
-  \draw[thick, bookaccent] (60:2.4) arc (60:180:2.4);
-  \fill[bookpitfall] (0,1) circle (2pt) node[right, font=\small] {$i$};
-  \fill[bookpitfall] (0,-1) circle (2pt) node[right, font=\small] {$-i$};
-  \node[below, font=\small] at (2.4,0) {$r$};
-  \node[below, font=\small] at (-2.4,0) {$-r$};
-  \node[font=\small, above right] at (40:2.4) {$\sigma_r$};
-\end{tikzpicture}
-\caption{The contour for rational functions over $\R$, drawn for
-\cref{residues:ex:rational}: the segment $[-r,r]$ and the upper semicircle
-$\sigma_r$. It encloses the poles in the upper half-plane (here $i$, a
-double pole) once, and not those below; as $r\to\infty$ the integral over
-$\sigma_r$ tends to $0$, leaving $\int_\R R$.}
-\label{residues:fig:semicircle}
-\end{figure}
-
 \paragraph{Fourier-type integrals.} For
 $\int_\R R(x)e^{i\xi x}\dd x$ with $\xi>0$ and
-only $\deg q\ge\deg p+1$, the estimate on the semicircle needs the decay of
-$e^{i\xi z}$ in the upper half-plane.
+only $\deg q\ge\deg p+1$, the crude estimate on the semicircle fails, as in
+the pitfall above. What saves the day is the decay of $e^{i\xi z}$ in the
+upper half-plane: for $z=x+iy$, $\abs{e^{i\xi z}}=e^{-\xi y}$, which is
+small when $y$ is large. On the semicircle $y=r\sin t$ is large except
+near the two ends $t=0$ and $t=\pi$, and the next lemma shows that the
+ends do not matter.
 
 \begin{lemma}[Jordan's lemma]
 \label{residues:lem:jordan}
@@ -261,26 +461,83 @@ Consequently, if $\max_{\sigma_r}\abs g\to0$
 as $r\to\infty$, then $\int_{\sigma_r}g(z)e^{i\xi z}\dd z\to0$.
 \end{lemma}
 
+Here $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$, is the upper semicircle, and $g$
+is continuous on $\sigma_r^*$ for all large $r$.
+
 \begin{proof}
-By the symmetry $\sin(\pi-t)=\sin t$, and $\sin t\ge\frac{2t}\pi$ on
-$[0,\frac\pi2]$ (the graph of the concave function $\sin$ lies above its
-chord from $0$ to $\frac\pi2$),
-$\int_0^\pi e^{-\xi r\sin t}\dd t\le2\int_0^{\pi/2}e^{-2\xi
-rt/\pi}\dd t<\frac\pi{\xi r}$. On
-$\sigma_r$, $\abs{e^{i\xi z}}=e^{-\xi r\sin t}$ and $\abs{\dd z}=r\dd t$, so
-$\abs{\int_{\sigma_r}ge^{i\xi z}}\le\max_{\sigma_r}\abs
-g\cdot r\cdot\frac\pi{\xi r}\to0$.
+\emph{The inequality.} The function $\sin$ is concave on $[0,\frac\pi2]$
+(its second derivative $-\sin$ is $\le0$ there), so its graph lies above
+its chord from $(0,0)$ to $(\frac\pi2,1)$: $\sin t\ge\frac{2t}\pi$ on
+$[0,\frac\pi2]$ (\cref{residues:fig:jordan}). By the symmetry
+$\sin(\pi-t)=\sin t$, the integrals over $[0,\frac\pi2]$ and
+$[\frac\pi2,\pi]$ are equal, and
+\[
+  \int_0^\pi e^{-\xi r\sin t}\dd t=2\int_0^{\pi/2}e^{-\xi r\sin t}\dd t
+  \le2\int_0^{\pi/2}e^{-2\xi rt/\pi}\dd t
+  =\frac\pi{\xi r}\bigl(1-e^{-\xi r}\bigr)<\frac\pi{\xi r}.
+\]
+
+\emph{The consequence.} At the point $z=re^{it}=r\cos t+ir\sin t$ of
+$\sigma_r$, $\abs{e^{i\xi z}}=e^{-\xi r\sin t}$, and
+$\abs{\sigma_r'(t)}=r$. Hence
+\[
+  \Bigl\lvert\int_{\sigma_r}g(z)e^{i\xi z}\dd z\Bigr\rvert
+  \le\max_{\sigma_r^*}\abs g\cdot\int_0^\pi e^{-\xi r\sin t}\,r\dd t
+  <\max_{\sigma_r^*}\abs g\cdot r\cdot\frac\pi{\xi r}
+  =\frac\pi\xi\max_{\sigma_r^*}\abs g\longrightarrow0 .
+\]
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm, height=4.6cm, axis lines=left,
+  xmin=0, xmax=3.3, ymin=0, ymax=1.15,
+  xtick={0,1.5708,3.1416}, xticklabels={$0$,$\frac\pi2$,$\pi$},
+  ytick={0,1}, tick label style={font=\small}, samples=101,
+  domain=0:3.1416, clip=false]
+  \addplot[very thick, bookaccent] {sin(deg(x))};
+  \addplot[thick, bookexample, domain=0:1.5708] {2*x/3.1416};
+  \addplot[thick, bookexample, domain=1.5708:3.1416] {2*(3.1416-x)/3.1416};
+  \node[bookaccent, font=\small] at (axis cs:1.5708,1.09) {$\sin t$};
+  \node[bookexample, font=\small, right] at (axis cs:0.25,0.08)
+    {$\frac{2t}\pi$};
+  \node[bookexample, font=\small, left] at (axis cs:2.9,0.08)
+    {$\frac{2(\pi-t)}\pi$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The inequality behind Jordan's lemma
+(\cref{residues:lem:jordan}): on $[0,\pi]$ the graph of $\sin t$ (blue)
+lies above the two chords (orange), $\frac{2t}\pi$ on $[0,\frac\pi2]$ and
+$\frac{2(\pi-t)}\pi$ on $[\frac\pi2,\pi]$. So $e^{-\xi r\sin t}$ is at most
+$e^{-2\xi rt/\pi}$ on the first half, an exponential that can be
+integrated.}
+\label{residues:fig:jordan}
+\end{minipage}
+\end{center}
+
+Without the exponential, the hypothesis $\max_{\sigma_r^*}\abs g\to0$ would
+not be enough: the estimation gives only $\max\abs g\cdot\pi r$. Jordan's
+lemma gains the factor $r$. For $\xi<0$ the exponential $e^{i\xi z}$ decays
+in the lower half-plane, and the same statement holds for the lower
+semicircle.
 
 \begin{example}[The Laplace kernel and the Cauchy distribution]
 \label{residues:ex:cauchy}
 For real $x$, we compute
 $\int_{-\infty}^\infty\frac{e^{i\omega x}}{\pi(1+\omega^2)}\dd\omega$.
 Suppose $x>0$. Integrate
-$g(\omega)=\frac{e^{ix\omega}}{\pi(1+\omega^2)}$ over $[-r,r]+\sigma_r$;
-the semicircle contributes $\to0$ by Jordan's lemma (with $\xi=x$). The only
-pole inside is $\omega=i$, with residue
-$\frac{e^{-x}}{\pi\cdot2i}$. So the integral is
+$f(\omega)=\frac{e^{ix\omega}}{\pi(1+\omega^2)}$ over the contour
+$[-r,r]+\sigma_r$ of \cref{residues:fig:semicircle}, with $r>1$; its
+winding numbers around $\pm i$ were found in Step~1 of the proof of
+\cref{residues:prop:rational}. The semicircle contributes $\to0$ by
+Jordan's lemma, with $\xi=x$ and $g(\omega)=\frac1{\pi(1+\omega^2)}$, for
+which $\max_{\sigma_r^*}\abs g\le\frac1{\pi(r^2-1)}\to0$. The only
+pole inside is $\omega=i$; by \cref{residues:prop:computing}(ii), with
+numerator $\frac{e^{ix\omega}}\pi$ and denominator $1+\omega^2$ of
+derivative $2\omega$, the residue is
+$\frac{e^{ix\cdot i}}{\pi\cdot2i}=\frac{e^{-x}}{2\pi i}$. So the integral is
 $2\pi i\cdot\frac{e^{-x}}{2\pi i}=e^{-x}$.
 For $x<0$, close in the lower half-plane
 (or substitute $\omega\mapsto-\omega$): the value is $e^{x}$. For $x=0$, it is
@@ -306,12 +563,24 @@ densities recover the Mat\'ern kernels of half-integer smoothness used in
 Gaussian-process regression.
 \end{mlthread}
 
-\paragraph{Principal values.} If $R$ has a simple pole on the real axis, the
-integral $\int_\R R$ diverges, but its \emph{principal value}
-$\mathrm{PV}\int_\R=\lim_{\eps\to0}\bigl(\int_{-\infty}^{c-\eps}+\int_{c
-  +\eps}^\infty\bigr)$ may
-exist. Indenting the contour around $c$ by a small semicircle, as in
-\cref{cauchy-theorem:ex:sinc}, uses the following lemma.
+\paragraph{Principal values.} If $R$ has a simple pole at a real point
+$c$, the integral $\int_\R R$ diverges, because $\abs{R(x)}$ is of the
+order of $\frac1{\abs{x-c}}$ near $c$. But the parts on the two sides of
+$c$ have opposite signs and may cancel if they are cut off symmetrically:
+the \emph{principal value}
+\[
+  \mathrm{PV}\int_{-\infty}^\infty R(x)\dd x
+  =\lim_{\eps\to0^+}\Bigl(\int_{-\infty}^{c-\eps}R(x)\dd x
+  +\int_{c+\eps}^\infty R(x)\dd x\Bigr)
+\]
+may exist. For instance
+$\int_{-1}^{-\eps}\frac{\dd x}x+\int_\eps^1\frac{\dd x}x
+=\ln\eps-\ln\eps=0$ for every $\eps$, so
+$\mathrm{PV}\int_{-1}^1\frac{\dd x}x=0$, although
+$\int_0^1\frac{\dd x}x=\infty$. To compute a principal value, the contour
+is indented around $c$ by a small semicircle, as in
+\cref{cauchy-theorem:ex:sinc}; the contribution of the semicircle is given
+by the following lemma.
 
 \begin{lemma}[Small arcs around a simple pole]
 \label{residues:lem:small-arc}
@@ -321,17 +590,163 @@ then $\int_{\alpha_\eps}f\to i(\theta_2-\theta_1)\Res(f,c)$ as $\eps\to0$.
 \end{lemma}
 
 \begin{proof}
-$f(z)=\frac{a_{-1}}{z-c}+g(z)$ with $g$ holomorphic, hence bounded by some $M$,
-near $c$. Then
-$\int_{\alpha_\eps}\frac{a_{-1}}{z-c}\dd z=\int_{\theta_1}^{\theta_2}
-\frac{a_{-1}}{\eps e^{it}}i\eps e^{it}\dd t=ia_{-1}(\theta_2-\theta_1)$, and
-$\abs{\int_{\alpha_\eps}g}\le M\eps(\theta_2-\theta_1)\to0$.
+The Laurent expansion at the simple pole $c$ is
+$f(z)=\frac{a_{-1}}{z-c}+g(z)$, where $a_{-1}=\Res(f,c)$ and
+$g(z)=\sum_{n\ge0}a_n(z-c)^n$ is holomorphic on a disc around $c$, hence
+bounded by some $M$ on a smaller closed disc $\cball c{\eps_0}$. For
+$\eps\le\eps_0$,
+\[
+  \int_{\alpha_\eps}\frac{a_{-1}}{z-c}\dd z=\int_{\theta_1}^{\theta_2}
+  \frac{a_{-1}}{\eps e^{it}}\,i\eps e^{it}\dd t=ia_{-1}(\theta_2-\theta_1),
+  \qquad
+  \Bigl\lvert\int_{\alpha_\eps}g\Bigr\rvert\le M\cdot\eps(\theta_2-\theta_1)
+  \longrightarrow0,
+\]
+because the arc has length $\eps(\theta_2-\theta_1)$.
 \end{proof}
 
+A full circle ($\theta_2-\theta_1=2\pi$) gives $2\pi i\Res(f,c)$, as it
+must; a half circle gives half of it, $i\pi\Res(f,c)$: \emph{a simple pole
+on the contour counts for half}. The lemma is false for poles of higher
+order: for $f(z)=\frac1{z^2}$ and the upper half circle
+$\alpha_\eps(t)=\eps e^{it}$, $t\in[0,\pi]$,
+\[
+  \int_{\alpha_\eps}\frac{\dd z}{z^2}
+  =\int_0^\pi\frac{i\eps e^{it}}{\eps^2e^{2it}}\dd t
+  =\frac i\eps\int_0^\pi e^{-it}\dd t=\frac i\eps\cdot(-2i)=\frac2\eps
+  \longrightarrow\infty,
+\]
+although $\Res(f,0)=0$.
+
+\paragraph{A worked principal value.} We compute
+$\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}$. The function
+$R(z)=\frac1{z^3-1}$ has three simple poles, the cube roots of $1$: the
+real pole $1$, the pole $\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt3}2i$ in
+the upper half-plane, and $\conj\omega$ in the lower one. At each of them,
+by \cref{residues:prop:computing}(ii) with $h(z)=z^3-1$, the residue is
+$\frac1{3z^2}=\frac z{3z^3}=\frac z3$:
+\[
+  \Res(R,1)=\frac13,\qquad\Res(R,\omega)=\frac\omega3 .
+\]
+For $0<\eps<\frac12$ and $r>2$, let $\Gamma$ be the closed contour of
+\cref{residues:fig:indented}: the segment $[-r,1-\eps]$, the upper half
+circle of radius $\eps$ about $1$ described clockwise from $1-\eps$ to
+$1+\eps$ (the reverse of $\alpha_\eps(t)=1+\eps e^{it}$, $t\in[0,\pi]$),
+the segment $[1+\eps,r]$, and the upper semicircle $\sigma_r$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[-{Stealth}] (-3,0) -- (3.3,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.3) -- (0,3) node[above] {$\Im$};
+  \draw[thick, bookaccent, -{Stealth}] (-2.4,0) -- (-0.4,0);
+  \draw[thick, bookaccent] (-0.4,0) -- (0.65,0);
+  \draw[thick, bookexample, -{Stealth}] (0.65,0) arc (180:80:0.35);
+  \draw[thick, bookexample] (1,0) ++(80:0.35) arc (80:0:0.35);
+  \draw[thick, bookaccent] (1.35,0) -- (2.4,0);
+  \draw[thick, bookaccent, -{Stealth}] (2.4,0) arc (0:60:2.4);
+  \draw[thick, bookaccent] (60:2.4) arc (60:180:2.4);
+  \fill[bookpitfall] (1,0) circle (1.8pt)
+    node[below, font=\small, inner sep=3pt] {$1$};
+  \fill[bookpitfall] (-0.5,0.866) circle (1.8pt)
+    node[above left, font=\small, inner sep=2pt] {$\omega$};
+  \fill[bookpitfall] (-0.5,-0.866) circle (1.8pt)
+    node[below left, font=\small, inner sep=2pt] {$\conj\omega$};
+  \node[below, font=\small] at (2.4,0) {$r$};
+  \node[below, font=\small] at (-2.4,0) {$-r$};
+  \node[font=\small, above right] at (40:2.4) {$\sigma_r$};
+  \node[bookexample, font=\small, above] at (1,0.38) {$-\alpha_\eps$};
+\end{tikzpicture}
+\captionof{figure}{The indented contour for
+$\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}$: the real segment
+from $-r$ to $r$ (blue), interrupted near the real pole $1$ by a small
+half circle of radius $\eps$ described clockwise (orange, the reverse of
+$\alpha_\eps$), and the semicircle $\sigma_r$ (blue). The poles
+$1,\omega,\conj\omega$ are red. The contour winds once around $\omega$ and
+not around $1$ or $\conj\omega$; in the limit $\eps\to0$ the half circle
+contributes $-i\pi\Res(R,1)$.}
+\label{residues:fig:indented}
+\end{minipage}
+\end{center}
+
+\emph{Winding numbers.} As in Step~1 of the proof of
+\cref{residues:prop:rational}: $\Gamma$ and $C(0;r)$ share $\sigma_r$, and
+the rest of $\Gamma$ followed by the lower semicircle backwards is a
+closed contour in the convex set $\{\Im z<\Im\omega\}$ (the points of the
+small half circle have imaginary part at most
+$\eps<\frac{\sqrt3}2=\Im\omega$), so
+$\wind\Gamma\omega=\wind{C(0;r)}\omega=1$. The contour $\Gamma$ lies in the
+closed upper half-plane, hence in the convex set $\{\Im z>\Im\conj\omega\}$,
+so $\wind\Gamma{\conj\omega}=0$. Finally, $\Gamma$ does not meet the
+half-line $\{1-it:t\ge0\}$ going down from $1$, and the complement of this
+half-line is star-shaped with respect to $1+i$; since $\frac1{z-1}$ is
+holomorphic on it, $\wind\Gamma1=0$ (\cref{cauchy-theorem:thm:star}).
+
+\emph{The residue theorem} then gives
+\[
+  \int_{-r}^{1-\eps}R(x)\dd x-\int_{\alpha_\eps}R+\int_{1+\eps}^rR(x)\dd x
+  +\int_{\sigma_r}R=2\pi i\Res(R,\omega)=\frac{2\pi i\,\omega}3 .
+\]
+\emph{The limits.} As $r\to\infty$, $\abs{\int_{\sigma_r}R}\le\frac{\pi
+r}{r^3-1}\to0$. As $\eps\to0$, by \cref{residues:lem:small-arc} with
+$\theta_2-\theta_1=\pi$, $\int_{\alpha_\eps}R\to i\pi\Res(R,1)=\frac{i\pi}3$.
+Hence
+\[
+  \mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}
+  =\frac{2\pi i\,\omega}3+\frac{i\pi}3=\frac{i\pi}3(2\omega+1)
+  =\frac{i\pi}3\cdot i\sqrt3=-\frac\pi{\sqrt3}\approx-1.814 ,
+\]
+since $2\omega+1=i\sqrt3$. The same computation, for a rational function
+$R=p/q$ with $\deg q\ge\deg p+2$ whose real poles are all simple, gives
+\[
+  \mathrm{PV}\int_{-\infty}^\infty R(x)\dd x
+  =2\pi i\sum_{\Im c>0}\Res(R,c)+\pi i\sum_{c\in\R}\Res(R,c),
+\]
+with one indentation at each real pole.
+
 \paragraph{Multivalued integrands.} For
-$\int_0^\infty x^{a-1}R(x)\dd x$ one uses a
-branch of $z^{a-1}$ on the plane cut along $[0,\infty)$ and a \emph{keyhole}
-contour.
+$\int_0^\infty x^{a-1}R(x)\dd x$ with a real non-integer exponent, the
+power $z^{a-1}=e^{(a-1)\log z}$ needs a branch of the logarithm. One cuts
+the plane along the half-line of integration $[0,\infty)$ itself, and
+integrates around the cut with a \emph{keyhole}
+contour (\cref{residues:fig:keyhole}). The idea: the two edges of the cut
+are the same half-line, but the branch takes different values on them, so
+the two integrals along the edges do not cancel; their sum is a non-zero
+multiple of the integral we want.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \pgfmathsetmacro{\d}{8}\pgfmathsetmacro{\R}{2.3}\pgfmathsetmacro{\e}{0.45}
+  \draw[-{Stealth}] (-2.8,0) -- (3,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-2.7) -- (0,2.8) node[above] {$\Im$};
+  \draw[bookpitfall, very thick, dashed] (0,0) -- (2.75,0);
+  \draw[thick, bookaccent, -{Stealth}] (\d:\e) -- (\d:1.4);
+  \draw[thick, bookaccent] (\d:1.4) -- (\d:\R);
+  \draw[thick, bookaccent, -{Stealth}] (\d:\R) arc (\d:120:\R);
+  \draw[thick, bookaccent] (120:\R) arc (120:360-\d:\R);
+  \draw[thick, bookaccent, -{Stealth}] (-\d:\R) -- (-\d:1.4);
+  \draw[thick, bookaccent] (-\d:1.4) -- (-\d:\e);
+  \draw[thick, bookaccent] (-\d:\e) arc (360-\d:\d:\e);
+  \fill[bookpitfall] (-1,0) circle (2pt) node[below, font=\small] {$-1$};
+  \node[font=\small, above left] at (130:\R) {$\abs z=r$};
+  \node[font=\small] at (115:0.72) {$\eps$};
+  \node[bookpitfall, above, font=\small] at (2.65,0.02) {cut};
+\end{tikzpicture}
+\captionof{figure}{The keyhole contour of \cref{residues:ex:keyhole}, drawn
+in blue with a
+visible angle $\delta$: out along the ray of argument $\delta$, around the
+circle of radius $r$, back along the ray of argument $2\pi-\delta$, and
+clockwise around the circle of radius $\eps$. It stays off the cut
+$[0,\infty)$ (dashed red) of the branch of $z^{a-1}$ and winds once around
+the pole $-1$ (red). On the two rays the branch differs by the factor
+$e^{2\pi i(a-1)}$,
+which is why the two contributions do not cancel.}
+\label{residues:fig:keyhole}
+\end{minipage}
+\end{center}
 
 \begin{example}[$\int_0^\infty\frac{x^{a-1}}{1+x}\dd x=\frac\pi{\sin\pi a}$,
 $0<a<1$]
@@ -388,34 +803,29 @@ which agrees with the
 substitution $x=t^2$, giving $2\int_0^\infty\frac{\dd t}{1+t^2}=\pi$.
 \end{example}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.2]
-  \pgfmathsetmacro{\d}{8}\pgfmathsetmacro{\R}{2.3}\pgfmathsetmacro{\e}{0.45}
-  \draw[-{Stealth}] (-2.8,0) -- (3,0) node[right] {$\Re$};
-  \draw[-{Stealth}] (0,-2.7) -- (0,2.8) node[above] {$\Im$};
-  \draw[bookpitfall, very thick, dashed] (0,0) -- (2.75,0);
-  \draw[thick, bookaccent, -{Stealth}] (\d:\e) -- (\d:1.4);
-  \draw[thick, bookaccent] (\d:1.4) -- (\d:\R);
-  \draw[thick, bookaccent, -{Stealth}] (\d:\R) arc (\d:120:\R);
-  \draw[thick, bookaccent] (120:\R) arc (120:360-\d:\R);
-  \draw[thick, bookaccent, -{Stealth}] (-\d:\R) -- (-\d:1.4);
-  \draw[thick, bookaccent] (-\d:1.4) -- (-\d:\e);
-  \draw[thick, bookaccent] (-\d:\e) arc (360-\d:\d:\e);
-  \fill[bookpitfall] (-1,0) circle (2pt) node[below, font=\small] {$-1$};
-  \node[font=\small, above left] at (130:\R) {$\abs z=r$};
-  \node[font=\small] at (115:0.72) {$\eps$};
-  \node[bookpitfall, above, font=\small] at (2.65,0.02) {cut};
-\end{tikzpicture}
-\caption{The keyhole contour of \cref{residues:ex:keyhole}, drawn with a
-visible angle $\delta$: out along the ray of argument $\delta$, around the
-circle of radius $r$, back along the ray of argument $2\pi-\delta$, and
-clockwise around the circle of radius $\eps$. It stays off the cut
-$[0,\infty)$ of the branch of $z^{a-1}$ and winds once around the pole
-$-1$. On the two rays the branch differs by the factor $e^{2\pi i(a-1)}$,
-which is why the two contributions do not cancel.}
-\label{residues:fig:keyhole}
-\end{figure}
+\begin{keyidea}[Choosing the contour]
+\label{residues:contours}
+\leavevmode
+\begin{itemize}
+  \item $\int_0^{2\pi}R(\cos\theta,\sin\theta)\dd\theta$: the unit circle,
+        with $z=e^{i\theta}$ (\cref{residues:ex:trig}).
+  \item $\int_\R R$ with $R=p/q$ rational, $\deg q\ge\deg p+2$, no real
+        pole: the segment $[-r,r]$ and the upper semicircle; residues in
+        the upper half-plane (\cref{residues:prop:rational}).
+  \item $\int_\R R(x)e^{i\xi x}\dd x$ with $\xi>0$ and $R\to0$ at infinity:
+        the same contour, with Jordan's lemma (\cref{residues:lem:jordan});
+        for $\xi<0$ close in the lower half-plane. Integrals with
+        $\cos\xi x$ or $\sin\xi x$ are the real and imaginary parts.
+  \item A simple pole on the real axis: indent the contour by a small half
+        circle and use \cref{residues:lem:small-arc}; the result is a
+        principal value.
+  \item $\int_0^\infty x^{a-1}R(x)\dd x$: a keyhole around the cut
+        $[0,\infty)$ (\cref{residues:ex:keyhole}).
+\end{itemize}
+In every case two things must be checked: that the integrals over the
+added arcs tend to $0$, and that the contour has the expected winding
+numbers around the singularities.
+\end{keyidea}
 
 % =====================================================================
 \section{Summation of series}
@@ -427,10 +837,16 @@ The function $\pi\cot\pi z$ has simple poles at the integers
 residue $1$ (\cref{residues:prop:computing}
 with $g=\pi\cos\pi z$, $h=\sin\pi z$:
 $\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$; see also \cref{laurent:exr:cot}).
-So, for a function $g$ holomorphic near the integers,
+So, for a function $g$ holomorphic near the integer $n$,
 the residue of $g(z)\pi\cot\pi z$ at $n$
-is $g(n)$, and a residue computation turns
-$\sum g(n)$ into a contour integral.
+is $\lim_{z\to n}(z-n)\pi\cot(\pi z)\,g(z)=g(n)$
+(\cref{residues:prop:computing}(i), if $g(n)\ne0$; if $g(n)=0$ the
+singularity is removable and the residue is $0=g(n)$). The function
+$\pi\cot\pi z$ thus ``plants'' a residue $g(n)$ at each integer, and the
+residue theorem on a large contour turns
+$\sum g(n)$ into a contour integral, which tends to $0$ when $g$ decays
+fast enough. Two lemmas prepare the contour: large squares whose sides
+pass halfway between the integers.
 
 \begin{lemma}[Winding numbers of rectangles]
 \label{residues:lem:rectangle}
@@ -453,12 +869,52 @@ define $\gamma_-$ likewise below. The integrals along the two pieces of the
 line cancel in $\gamma_++\gamma_-$, so
 $\int_{\gamma_+}\frac{\dd z}{z-c}+\int_{\gamma_-}\frac{\dd z}{z-c}
 =\int_{\partial Q}\frac{\dd z}{z-c}-\int_{C(c;\rho)}\frac{\dd z}{z-c}$.
-Now $\gamma_+$ avoids the ray $\{c-it:t\ge0\}$, and $\C$ minus that ray is
-star-shaped with respect to $c+i$; so $\int_{\gamma_+}\frac{\dd z}{z-c}=0$, and
-likewise for $\gamma_-$. Hence $\wind{\partial Q}c=\wind{C(c;\rho)}c=1$
+Now $\gamma_+$ avoids the half-line $\{c-it:t\ge0\}$ going down from $c$,
+and $\C$ minus that half-line is
+star-shaped with respect to $c+i$, and $\frac1{z-c}$ is holomorphic on it;
+therefore, by \cref{cauchy-theorem:thm:star},
+$\int_{\gamma_+}\frac{\dd z}{z-c}=0$. Likewise
+$\int_{\gamma_-}\frac{\dd z}{z-c}=0$, with the half-line
+$\{c+it:t\ge0\}$ and the point $c-i$
+(\cref{residues:fig:rectangle}). Hence $\wind{\partial Q}c=\wind{C(c;\rho)}c=1$
 (\cref{contour-integrals:thm:winding-integral} and
 \cref{contour-integrals:ex:winding-circle}).
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \fill[bookaccent!8] (-3,-1.7) rectangle (3,1.9);
+  \fill[bookexample!18] (-3,0.2) rectangle (3,1.9);
+  \fill[white] (0.6,0.2) circle (0.8);
+  \fill[bookaccent!8] (0.6,0.2) ++(180:0.8) arc (180:360:0.8) -- cycle;
+  \fill[white] (0.6,0.2) circle (0.79);
+  \draw[bookaccent, thick] (-3,-1.7) rectangle (3,1.9);
+  \draw[bookaccent, thick, -{Stealth[length=2mm]}] (-0.2,-1.7) -- (0.2,-1.7);
+  \draw[bookaccent, thick, -{Stealth[length=2mm]}] (0.2,1.9) -- (-0.2,1.9);
+  \draw[bookexample, thick] (0.6,0.2) circle (0.8);
+  \draw[gray, dashed] (-3.6,0.2) -- (3.6,0.2);
+  \draw[bookpitfall, thick, dashed] (0.6,0.2) -- (0.6,-2.3);
+  \fill[bookpitfall] (0.6,0.2) circle (1.5pt)
+    node[above, font=\small, inner sep=2.5pt] {$c$};
+  \node[bookaccent, font=\small, above right] at (3,1.9) {$\partial Q$};
+  \node[bookexample, font=\small] at (2.05,-0.45) {$C(c;\rho)$};
+  \draw[bookexample, thin] (1.5,-0.38) -- (1.22,-0.3);
+  \node[font=\small] at (-1.6,1.15) {inside $\gamma_+$};
+  \node[font=\small] at (-1.6,-0.85) {inside $\gamma_-$};
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{residues:lem:rectangle} for a point
+$c$ inside the rectangle. The horizontal line through $c$ (dashed grey)
+cuts the region between $\partial Q$ (blue) and the circle $C(c;\rho)$
+(orange) into an upper part (shaded orange), whose boundary is $\gamma_+$,
+and a lower part (pale blue), whose boundary is $\gamma_-$. The contour
+$\gamma_+$ does not meet the half-line going down from $c$ (dashed red),
+so $\frac1{z-c}$ has integral $0$ along $\gamma_+$; likewise for
+$\gamma_-$ and the half-line going up from $c$.}
+\label{residues:fig:rectangle}
+\end{minipage}
+\end{center}
 
 \begin{lemma}[$\cot$ on squares]
 \label{residues:lem:cot-square}
@@ -492,7 +948,8 @@ $e^{-2\pi iz}$). So $B=\frac{1+e^{-\pi}}{1-e^{-\pi}}
 \label{residues:ex:basel}
 Let $f(z)=\frac{\pi\cot\pi z}{z^2}$. Its poles
 are the integers (\cref{power-series:cor:trig-zeros}). At $n\ne0$ the pole is
-simple with residue $\frac1{n^2}$. The contour $Q_N$ winds once around
+simple with residue $g(n)=\frac1{n^2}$, where $g(z)=\frac1{z^2}$ (see the
+beginning of the section). The contour $Q_N$ winds once around
 $-N,\dots,N$ and not around the other integers
 (\cref{residues:lem:cot-square}). At $0$,
 $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$
@@ -503,12 +960,21 @@ $\Res(f,0)=-\frac{\pi^2}3$. By the residue theorem on $Q_N$,
 \[
   \frac1{2\pi i}\int_{Q_N}f=-\frac{\pi^2}3+2\sum_{n=1}^N\frac1{n^2},
 \]
-and by \cref{residues:lem:cot-square} the left side is at most
-$\frac1{2\pi}\cdot\frac{\pi B}{(N+\frac12)^2}\cdot8(N+\frac12)\to0$.
-So $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
+the residues at $n$ and $-n$ being equal. Every point $z$ of $Q_N$ has
+$\abs z\ge N+\frac12$, so by \cref{residues:lem:cot-square}
+$\abs{f(z)}\le\frac{\pi B}{(N+\frac12)^2}$ on $Q_N$; the length of $Q_N$
+is $4\cdot(2N+1)=8(N+\frac12)$. Hence the left side is at most
+\[
+  \frac1{2\pi}\cdot\frac{\pi B}{(N+\frac12)^2}\cdot8\bigl(N+\tfrac12\bigr)
+  =\frac{4B}{N+\frac12}\longrightarrow0\qquad(N\to\infty).
+\]
+So $2\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}3$, that is,
+$\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6\approx1.645$ (the first four terms
+give $1+\frac14+\frac19+\frac1{16}\approx1.424$).
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}[scale=0.62]
   \draw[-{Stealth}] (-4.2,0) -- (4.4,0) node[right] {$\Re$};
@@ -522,14 +988,34 @@ So $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
   \node[font=\small, bookaccent, above right] at (3.5,3.5) {$Q_3$};
   \foreach \n in {1,2,3}{\node[below, font=\scriptsize] at (\n,-0.05) {$\n$};}
 \end{tikzpicture}
-\caption{The squares $Q_N$ of \cref{residues:lem:cot-square}, with
+\captionof{figure}{The squares $Q_N$ (blue) of
+\cref{residues:lem:cot-square}, with
 vertices $(N+\frac12)(\pm1\pm i)$, and the poles of $\pi\cot\pi z$ at the
-integers (\cref{residues:ex:basel}). The sides pass halfway between
+integers (red) (\cref{residues:ex:basel}). The sides pass halfway between
 consecutive integers, where $\abs{\cot\pi z}$ stays bounded by
 $B\approx1.09$, while the length of $Q_N$ grows only like $N$; against the
 factor $1/z^2$ the integrals tend to $0$.}
 \label{residues:fig:squares}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\begin{keyidea}[Summing a series $\sum_ng(n)$]
+\label{residues:series-method}
+Let $g$ be meromorphic on $\C$ with finitely many poles, none at an
+integer, and $\abs{g(z)}\le\frac C{\abs z^2}$ for large $\abs z$. The
+computation of \cref{residues:ex:basel} applies to
+$f(z)=g(z)\,\pi\cot\pi z$: the integral over $Q_N$ is at most
+$\frac{\pi BC}{(N+\frac12)^2}\cdot8(N+\frac12)\to0$, and the residue
+theorem gives
+\[
+  \sum_{n\in\Z}g(n)=-\sum_{c\text{ pole of }g}\Res\bigl(g(z)\pi\cot\pi z,c
+  \bigr).
+\]
+(In \cref{residues:ex:basel} the pole $0$ of $g(z)=\frac1{z^2}$ is an
+integer; it is then left out of the sum on the left.) For an alternating
+series $\sum(-1)^ng(n)$, use $\frac\pi{\sin\pi z}$, whose residue at $n$ is
+$\frac\pi{\pi\cos\pi n}=(-1)^n$ (\cref{residues:exr:series}).
+\end{keyidea}
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} The residue theorem and its applications to real
@@ -614,7 +1100,7 @@ Show that $\int_0^\infty\frac{\sqrt x}{1+x^2}\dd x=\frac\pi{\sqrt2}$.
 
 \begin{exercise}[Two series]
 \label{residues:exr:series}
-Show that, for $a>0$, the first formula holds, and that the second does:
+Show the following two formulas, the first one for every $a>0$:
 \[
   \sum_{n=-\infty}^\infty\frac1{n^2+a^2}=\frac\pi a\coth(\pi a),\qquad
   \sum_{n\ge1}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.
