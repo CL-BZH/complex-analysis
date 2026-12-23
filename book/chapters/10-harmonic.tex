@@ -41,6 +41,18 @@ $C^2$ and $\Delta u=u_{xx}+u_{yy}=0$ on $U$. A harmonic $v$ is a \emph{harmonic
 conjugate} of $u$ if $f=u+iv$ is holomorphic on $U$.
 \end{definition}
 
+Here $C^2$ means that $u$, as a function of the two real variables
+$(x,y)$, has continuous partial derivatives up to order $2$. For example
+\[
+  \Delta(x^2-y^2)=2-2=0,\qquad\Delta(xy)=0+0=0,\qquad
+  \Delta(e^x\cos y)=e^x\cos y-e^x\cos y=0,
+\]
+so $x^2-y^2$, $xy$ and $e^x\cos y$ are harmonic on $\C$; but
+$\Delta(x^2+y^2)=2+2=4$, so $x^2+y^2=\abs z^2$ is not harmonic. The first
+three are the real parts of $z^2$, $-\frac i2z^2$ and $e^z$, and this is no
+accident.
+
+\paragraph{Real parts of holomorphic functions are harmonic.}
 If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$: $f'$ is holomorphic
 (\cref{cauchy-formula:thm:taylor}), $\partial_xf=f'$ and $\partial_yf=if'$
 (\cref{differentiability:thm:cr-necessary}), and induction gives
@@ -58,26 +70,106 @@ $U$. If $U$ is a simply connected domain, $u$ has a harmonic conjugate, unique
 up to an additive real constant.
 \end{theorem}
 
+The idea of the proof: if $u$ were the real part of a holomorphic $f$, then
+$f'=u_x-iu_y$ (\cref{differentiability:thm:cr-necessary}). So we form
+$g=u_x-iu_y$ from $u$ alone, show that $g$ is holomorphic, and recover $f$
+as a primitive of $g$. The existence of the primitive is where the shape
+of $U$ matters.
+
 \begin{proof}
-$g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$, and
-$P_x=u_{xx}=-u_{yy}=Q_y$, $P_y=u_{xy}=u_{yx}=-Q_x$.
-By the Cauchy--Riemann criterion
-(\cref{differentiability:thm:cr-sufficient}), $g$ is holomorphic. On a simply
-connected domain, $g$ has a primitive $G$
+\emph{Step 1: $g$ is holomorphic.}
+Write $g=P+iQ$ with $P=u_x$ and $Q=-u_y$. The functions $P$ and $Q$ are
+$C^1$, because $u$ is $C^2$, and
+\[
+  P_x=u_{xx}=-u_{yy}=Q_y,\qquad P_y=u_{xy}=u_{yx}=-Q_x ,
+\]
+the first by $\Delta u=0$, the second by the symmetry of the mixed partial
+derivatives of the $C^2$ function $u$. These are the Cauchy--Riemann
+equations for $g$; therefore, by the Cauchy--Riemann criterion
+(\cref{differentiability:thm:cr-sufficient}), $g$ is holomorphic on $U$.
+
+\emph{Step 2: a primitive of $g$ has real part $u$, up to a constant.}
+Let $U$ be a simply connected domain. Then $g$ has a primitive $G$ on $U$
 (\cref{cauchy-theorem:thm:simply-connected}).
-Writing $G=U_1+iV_1$, we have $G'=(U_1)_x-i(U_1)_y$
-(\cref{differentiability:thm:cr-necessary}), and $G'=g=u_x-iu_y$, so
-$h=U_1-u$ has $h_x=h_y=0$ on $U$. Then $h$, as a function $U\to\C$ with
-imaginary part $0$, has continuous partial derivatives satisfying the
-Cauchy--Riemann equations, so it is holomorphic with $h'=h_x=0$
-(\cref{differentiability:thm:cr-sufficient}), hence a real constant $c$ on
-the domain $U$ (\cref{differentiability:prop:zero-derivative}): $U_1=u+c$. Then
+Write $G=U_1+iV_1$. By \cref{differentiability:thm:cr-necessary},
+$G'=(U_1)_x-i(U_1)_y$; and $G'=g=u_x-iu_y$. Comparing real and imaginary
+parts, the real function
+$h=U_1-u$ has $h_x=h_y=0$ on $U$. Regard $h$ as a function $U\to\C$ with
+imaginary part $0$: its partial derivatives are continuous and satisfy the
+Cauchy--Riemann equations, so $h$ is holomorphic with $h'=h_x=0$
+(\cref{differentiability:thm:cr-sufficient}); hence $h$ is a real constant
+$c$ on the domain $U$ (\cref{differentiability:prop:zero-derivative}):
+$U_1=u+c$. Then
 $f=G-c$ is holomorphic
-with $\Re f=u$, and $v=\Im f$ is a harmonic conjugate. If $v_1,v_2$ are two
-conjugates, $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$
-is holomorphic and purely imaginary, so
-constant (\cref{differentiability:prop:rigidity}).
+with $\Re f=U_1-c=u$, and $v=\Im f$ is a harmonic conjugate of $u$.
+
+\emph{Step 3: uniqueness.} If $v_1,v_2$ are two harmonic
+conjugates of $u$, then $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$
+is holomorphic on the domain $U$ and its real part is the constant $0$;
+therefore, by \cref{differentiability:prop:rigidity}, $i(v_1-v_2)$ is
+constant, and $v_1-v_2$ is a real constant.
 \end{proof}
+
+\paragraph{Finding a harmonic conjugate in practice.} The proof is a
+method: compute $g=u_x-iu_y$, write it as a function of $z$, and take a
+primitive. For $u=x^2-y^2$: $g=2x-i(-2y)=2(x+iy)=2z$, with primitive
+$G(z)=z^2=(x^2-y^2)+2ixy$. Here $\Re G=u$ already, so $f(z)=z^2$ and
+$v=2xy$; the other conjugates are $2xy+c$, $c\in\R$. Alternatively,
+integrate the Cauchy--Riemann equations directly: $v_y=u_x=2x$ gives
+$v=2xy+\psi(x)$ for some function $\psi$, and then
+$v_x=2y+\psi'(x)$ must equal $-u_y=2y$; so $\psi'=0$ and $v=2xy+c$
+(\cref{harmonic:fig:conjugate}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \begin{scope}
+    \clip (-2,-2) rectangle (2,2);
+    % x^2 - y^2 = k (blue), 2xy = k (orange), k = +-1, +-2.5
+    \foreach \k in {1,2.5}{
+      \draw[bookaccent, thick] plot[domain=-2:2, samples=61, variable=\t]
+        ({sqrt(\k+\t*\t)},{\t});
+      \draw[bookaccent, thick] plot[domain=-2:2, samples=61, variable=\t]
+        ({-sqrt(\k+\t*\t)},{\t});
+      \draw[bookaccent, thick] plot[domain=-2:2, samples=61, variable=\t]
+        ({\t},{sqrt(\k+\t*\t)});
+      \draw[bookaccent, thick] plot[domain=-2:2, samples=61, variable=\t]
+        ({\t},{-sqrt(\k+\t*\t)});
+      \draw[bookexample, thick] plot[domain=0.2:2, samples=61, variable=\t]
+        ({\t},{\k/(2*\t)});
+      \draw[bookexample, thick] plot[domain=0.2:2, samples=61, variable=\t]
+        ({-\t},{-\k/(2*\t)});
+      \draw[bookexample, thick] plot[domain=0.2:2, samples=61, variable=\t]
+        ({\t},{-\k/(2*\t)});
+      \draw[bookexample, thick] plot[domain=0.2:2, samples=61, variable=\t]
+        ({-\t},{\k/(2*\t)});
+    }
+    \draw[bookaccent, thick, dashed] (-2,-2) -- (2,2) (-2,2) -- (2,-2);
+  \end{scope}
+  \draw[-{Stealth}] (-2.25,0) -- (2.45,0) node[right, font=\small] {$x$};
+  \draw[-{Stealth}] (0,-2.25) -- (0,2.45) node[above, font=\small] {$y$};
+  \draw[gray] (-2,-2) rectangle (2,2);
+  \node[bookaccent, font=\small, right] at (2.1,1.3) {$x^2-y^2=k$};
+  \node[bookexample, font=\small, right] at (2.1,0.6) {$2xy=k$};
+\end{tikzpicture}
+\captionof{figure}{The level curves of $u=x^2-y^2$ (blue hyperbolas, for
+$k=\pm1,\pm2.5$; the dashed diagonals are the level $k=0$) and of its
+harmonic conjugate $v=2xy$ (orange hyperbolas, same values of $k$), on the
+square $\abs x,\abs y\le2$. The two families cross at right angles,
+except at the origin, where $f'(z)=2z$ vanishes and the level curves
+$u=0$ and $v=0$ (the diagonals and the axes) meet at the angle
+$\frac\pi4$.}
+\label{harmonic:fig:conjugate}
+\end{minipage}
+\end{center}
+
+The level curves of $u$ and of a conjugate $v$ cross at right angles at
+every point where $f'\ne0$: by the Cauchy--Riemann equations
+$v_x=-u_y$, $v_y=u_x$, the gradients $(u_x,u_y)$ and $(v_x,v_y)$ satisfy
+$u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$, and a level curve is perpendicular to
+the gradient. \Cref{harmonic:fig:conjugate} shows the two families for
+$f(z)=z^2$.
 
 \begin{corollary}[Local structure]
 \label{harmonic:cor:local}
@@ -88,16 +180,28 @@ derivatives are harmonic.
 
 \begin{proof}
 A disc is simply connected, so
-\cref{harmonic:thm:conjugate} gives $u=\Re f$ there;
-$f$ is $C^\infty$ (\cref{cauchy-formula:thm:taylor}), hence so is $u$, and
-$u_x=\Re f'$, $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic functions.
+\cref{harmonic:thm:conjugate} gives a holomorphic $f$ on the disc with
+$u=\Re f$. The function
+$f$ is $C^\infty$ (as recalled after \cref{harmonic:def:harmonic}), hence
+so is $u$. From $f'=u_x-iu_y$,
+$u_x=\Re f'$ and $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic
+functions, hence harmonic; by induction, so are all partial derivatives.
 \end{proof}
+
+So the definition asks for two continuous derivatives and delivers
+infinitely many: like ``holomorphic'', ``harmonic'' is a much stronger
+property than it looks. The corollary is local. Whether a harmonic
+function is the real part of \emph{one} holomorphic function on its whole
+domain depends on the domain, as the next example shows.
 
 \begin{example}[$\ln\abs z$]
 \label{harmonic:ex:log}
 $u(z)=\ln\abs z=\frac12\ln(x^2+y^2)$ is
-harmonic on $\C\setminus\{0\}$: on any slit
-plane it is the real part of a branch of the logarithm. It has no harmonic
+harmonic on $\C\setminus\{0\}$: every point of $\C\setminus\{0\}$ lies in
+a plane slit along a half-line from $0$, on which $u$ is the real part of a
+branch of the logarithm (\cref{power-series:thm:log}). Directly:
+$u_x=\frac x{x^2+y^2}$, $u_y=\frac y{x^2+y^2}$,
+$u_{xx}=\frac{y^2-x^2}{(x^2+y^2)^2}=-u_{yy}$. It has no harmonic
 conjugate on $\C\setminus\{0\}$. If $u+iv$
 were holomorphic there, its derivative would
 be $u_x-iu_y=\frac{x-iy}{x^2+y^2}=\frac1z$, and $1/z$ would have a primitive on
@@ -122,14 +226,27 @@ If $u$ is harmonic on $U$ and $\cball cr\subseteq U$, then
 \end{theorem}
 
 \begin{proof}
-A slightly larger disc $\ball c{r'}$ is contained in $U$ (the distance from the
-compact $\cball cr$ to $\C\setminus U$ is
-positive), and on it $u=\Re f$ with $f$
-holomorphic (\cref{harmonic:cor:local}). Cauchy's formula on $C(c;r)$ gives
-$f(c)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(c+re^{it})}{re^{it}}ire^{it}\dd
-t=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
-Take real parts.
+A slightly larger disc $\ball c{r'}$, $r'>r$, is contained in $U$ (Step~1
+of the proof of \cref{cauchy-formula:thm:formula-disc}), and on it
+$u=\Re f$ with $f$
+holomorphic (\cref{harmonic:cor:local}). The mean value property of
+holomorphic functions (\cref{cauchy-formula:cor:mean-value}) gives
+$f(c)=\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t$.
+Taking real parts on both sides (the real part of an integral is the
+integral of the real part) gives the formula for $u$.
 \end{proof}
+
+\begin{intuition}
+The value of a harmonic function at a point is the average of its values
+on every circle around the point: a harmonic function has no bump and no
+dip. This is why harmonic functions describe equilibrium states, such as
+a steady temperature: at equilibrium the temperature at a point is the
+mean of the temperatures around it. For $u=x^2-y^2$, $c=1$ and $r=1$:
+$u(1+e^{it})=(1+\cos t)^2-\sin^2t=1+2\cos t+\cos2t$, whose average over
+$[0,2\pi]$ is $1=u(1)$. For the non-harmonic function $\abs z^2=x^2+y^2$,
+$c=0$ and $r=1$, the average over the unit circle is $1$, not the value
+$0$ at the centre: the centre is a dip.
+\end{intuition}
 
 \begin{definition}[Local mean value property]
 \label{harmonic:def:local-mvp}
@@ -157,21 +274,41 @@ The same holds for minima, applied to $-u$.
 \end{theorem}
 
 \begin{proof}
-(i) Let $M=\sup u$ and $A=\{z\in U:u(z)=M\}$, non-empty by hypothesis and closed
-in $U$ by continuity. If $c\in A$ and $r<\rho_c$, then
-$0=\frac1{2\pi}\int_0^{2\pi}\bigl(M-u(c+re^{it})\bigr)\dd t$
-with a continuous non-negative
-integrand, so $u=M$ on $C(c;r)$; this for all
-$r<\rho_c$ shows $\ball c{\rho_c}\subseteq A$.
-So $A$ is open, and $A=U$ by connectedness.
+(i) Let $M=\sup_Uu$ and $A=\{z\in U:u(z)=M\}$. The set $A$ is non-empty by
+hypothesis, and closed in $U$ because $u$ is continuous. We show that $A$
+is open. Let $c\in A$ and $0<r<\rho_c$. By the local mean value property
+and $u(c)=M$,
+\[
+  \frac1{2\pi}\int_0^{2\pi}\bigl(M-u(c+re^{it})\bigr)\dd t
+  =M-u(c)=0 .
+\]
+The integrand is continuous and non-negative (because $u\le M$), so it is
+identically $0$: $u=M$ on the circle $\abs{z-c}=r$. This holds for all
+$r\in(0,\rho_c)$, so $u=M$ on $\ball c{\rho_c}$, that is,
+$\ball c{\rho_c}\subseteq A$.
+So $A$ is open, closed in $U$ and non-empty; since $U$ is connected,
+$A=U$: the function $u$ is constant.
 
-(ii) $u$ is continuous on the compact set $\cl U$, so it attains its maximum at
+(ii) The set $\cl U$ is compact ($U$ is bounded), so the continuous
+function $u$ attains its maximum on $\cl U$ at
 some $z_0\in\cl U$. If $z_0\in\partial U$, then
-$u\le u(z_0)\le M$. If $z_0\in U$, (i) shows
-that $u$ is constant on $U$, hence (by continuity) on $\cl U$, and its value is
-the value at a boundary point ($\partial U\ne\emptyset$ since $U$ is bounded and
-non-empty), which is $\le M$.
+$u\le u(z_0)\le M$ on $\cl U$. If $z_0\in U$, then $u$ attains its supremum
+on $U$, so by (i)
+$u$ is constant on $U$, hence (by continuity) on $\cl U$; its value is
+the value at a boundary point ($\partial U\ne\emptyset$ since $U$ is
+bounded and non-empty, as in the proof of
+\cref{cauchy-formula:thm:maximum}), which is $\le M$.
 \end{proof}
+
+\begin{pitfall}[Bounded domains only]
+\label{harmonic:unbounded}
+Let $U=\{x+iy:x>0\}$ and $u(x+iy)=x$, harmonic on $U$ and continuous on
+$\cl U$. On the boundary, the imaginary axis, $u=0$; but $u$ is positive
+and unbounded on $U$. So (ii) fails on this unbounded domain. The same
+example shows that the uniqueness of the next corollary fails there: $x$
+and the zero function are two harmonic functions on $U$ with the same
+boundary values.
+\end{pitfall}
 
 \begin{corollary}[Uniqueness for the Dirichlet problem]
 \label{harmonic:cor:uniqueness}
@@ -180,8 +317,18 @@ $U$, and equal on $\partial U$, then $u_1=u_2$.
 \end{corollary}
 
 \begin{proof}
-Apply (ii) to $u_1-u_2$ and $u_2-u_1$ with $M=0$.
+The function $u_1-u_2$ is harmonic on $U$, continuous on $\cl U$ and equal
+to $0$ on $\partial U$. By \cref{harmonic:thm:maximum}(ii) with $M=0$,
+$u_1-u_2\le0$ on $U$; the same for $u_2-u_1$ gives $u_2-u_1\le0$. Hence
+$u_1=u_2$.
 \end{proof}
+
+The \emph{Dirichlet problem} for a bounded domain $U$ and a continuous
+function $\varphi$ on $\partial U$ asks for a function that is continuous
+on $\cl U$, harmonic on $U$ and equal to $\varphi$ on $\partial U$:
+physically, the steady temperature inside a plate whose edge is kept at
+the temperature $\varphi$. The corollary says that there is at most one
+solution. The next section constructs the solution when $U$ is a disc.
 
 % =====================================================================
 \section{The Poisson integral}
@@ -199,13 +346,23 @@ Explicitly,
 \[
   P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z},
   \qquad
-  P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2},
+  P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}.
 \]
-the second because $\abs{e^{i\theta}-r}^2=1-2r\cos\theta+r^2$. The first
-follows from
-$\frac{\zeta+z}{\zeta-z}=\frac{(\zeta+z)(\bar\zeta-\bar z)}{\abs{\zeta-z}^2}$
-and $\zeta\bar\zeta=1$, the numerator having real
-part $1-\abs z^2$. Note that $P(re^{i\theta},e^{it})=P_r(\theta-t)$.
+For the first formula, multiply numerator and denominator by
+$\conj{\zeta-z}=\bar\zeta-\bar z$ and use $\zeta\bar\zeta=1$:
+\[
+  \frac{\zeta+z}{\zeta-z}
+  =\frac{(\zeta+z)(\bar\zeta-\bar z)}{\abs{\zeta-z}^2}
+  =\frac{1-\abs z^2+(z\bar\zeta-\conj{z\bar\zeta})}{\abs{\zeta-z}^2},
+\]
+and $z\bar\zeta-\conj{z\bar\zeta}=2i\Im(z\bar\zeta)$ is purely imaginary;
+so the real part is $\frac{1-\abs z^2}{\abs{\zeta-z}^2}$. For the second,
+$\abs{1-re^{i\theta}}^2=(1-r\cos\theta)^2+r^2\sin^2\theta
+=1-2r\cos\theta+r^2$. Finally
+$P(re^{i\theta},e^{it})=P_r(\theta-t)$, because
+$\abs{e^{it}-re^{i\theta}}=\abs{1-re^{i(\theta-t)}}$: the kernel depends
+only on $r$ and on the angle between $z$ and $\zeta$. At the centre,
+$P(0,\zeta)=1$.
 
 \begin{theorem}[Poisson integral formula]
 \label{harmonic:thm:poisson}
@@ -215,30 +372,91 @@ If $u$ is harmonic on a neighbourhood of $\cl\D$, then for $z\in\D$
 \]
 \end{theorem}
 
+For $z=0$ the kernel is $1$, and the formula is the mean value property.
+For other points $z$ of the disc it is a weighted mean of the boundary
+values, with a positive weight that is largest at the boundary points
+nearest to $z$ (\cref{harmonic:fig:weights}). The weight in Cauchy's
+formula,
+$\frac\zeta{\zeta-z}$ (p.~\pageref{cauchy-formula:cor:mean-value}), is not
+real; the proof corrects it by adding a term whose integral is $0$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.35]
+  \fill[bookexample!18]
+    plot[domain=0:360, samples=181, variable=\t]
+    ({(1+0.25*0.75/(1.25-cos(\t)))*cos(\t)},
+     {(1+0.25*0.75/(1.25-cos(\t)))*sin(\t)}) -- cycle;
+  \fill[white] (0,0) circle (1);
+  \fill[bookaccent!10] (0,0) circle (1);
+  \draw[bookexample, thick]
+    plot[domain=0:360, samples=181, variable=\t]
+    ({(1+0.25*0.75/(1.25-cos(\t)))*cos(\t)},
+     {(1+0.25*0.75/(1.25-cos(\t)))*sin(\t)}) -- cycle;
+  \draw[bookaccent, thick] (0,0) circle (1);
+  \draw[-{Stealth}] (-1.9,0) -- (2.7,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-1.4) -- (0,1.5) node[above, font=\small] {$\Im$};
+  \fill[bookpitfall] (0.5,0) circle (1.3pt)
+    node[above, font=\small, inner sep=2.5pt] {$z=\frac12$};
+  \fill (0,0) circle (1pt) node[below left, font=\small] {$0$};
+  \node[font=\small, above right, inner sep=2pt] at (1.76,0.02) {$P=3$};
+  \node[font=\small, above left, inner sep=2pt] at (-1.1,0.02) {$P=\frac13$};
+  \node[bookaccent, font=\small] at (-0.45,0.5) {$\D$};
+\end{tikzpicture}
+\captionof{figure}{The weights of the Poisson formula for the point
+$z=\frac12$ (red). The unit circle is blue; at each boundary point
+$\zeta=e^{it}$ the width of the orange band, measured along the radius, is
+proportional to the weight
+$P(\frac12,e^{it})=\frac{3/4}{5/4-\cos t}$. The weight is largest, $P=3$,
+at the boundary point $1$ nearest to $z$, and smallest, $P=\frac13$, at
+the opposite point $-1$; its mean over the circle is $1$.}
+\label{harmonic:fig:weights}
+\end{minipage}
+\end{center}
+
 \begin{proof}
-On a disc $\ball0{1+\eta}$ in the domain of
-$u$, $u=\Re f$ with $f$ holomorphic. Fix
-$z\in\D$ and write $\zeta=e^{it}$, so
-$\dd\zeta=i\zeta\dd t$. Cauchy's formula gives
-$f(z)=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac\zeta{\zeta-z}\dd t$. The function
-$\zeta\mapsto f(\zeta)\frac{\bar z}{1-\bar z\zeta}$
-is holomorphic on a disc $\ball0{1+\eta'}$
-(its pole $1/\bar z$, if $z\ne0$, lies outside), so by Cauchy's theorem
-$0=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z\zeta}{1-\bar z\zeta}\dd
-t=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\frac{\bar z}{\bar\zeta-\bar z}\dd t$,
-using
-$\bar\zeta=1/\zeta$. Adding,
+\emph{Step 1: Cauchy's formula.}
+The domain of $u$ contains a disc $\ball0{1+\eta}$, $\eta>0$ (Step~1 of the
+proof of \cref{cauchy-formula:thm:formula-disc}), and on this disc
+$u=\Re f$ with $f$ holomorphic (\cref{harmonic:cor:local}). Fix
+$z\in\D$ and write $\zeta=e^{it}$, so that
+$\dd\zeta=i\zeta\dd t$. Cauchy's formula
+(\cref{cauchy-formula:thm:formula-disc}) gives
 \[
-  f(z)=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\Bigl(\frac\zeta{\zeta-z}+\frac{\bar
-  z}{\bar\zeta-\bar z}\Bigr)\dd t,
-  \qquad
+  f(z)=\frac1{2\pi i}\int_{C(0;1)}\frac{f(\zeta)}{\zeta-z}\dd\zeta
+  =\frac1{2\pi}\int_0^{2\pi}f(\zeta)\,\frac\zeta{\zeta-z}\dd t .
+\]
+
+\emph{Step 2: a second integral, equal to $0$.} The function
+$\zeta\mapsto f(\zeta)\frac{\bar z}{1-\bar z\zeta}$
+is holomorphic on a disc $\ball0{1+\eta'}$ with $0<\eta'\le\eta$: if
+$z\ne0$ its only singularity is the point $\frac1{\bar z}$, of modulus
+$\frac1{\abs z}>1$. By Cauchy's theorem on this disc
+(\cref{cauchy-theorem:thm:star}), its integral over $C(0;1)$ is $0$:
+\[
+  0=\frac1{2\pi i}\int_{C(0;1)}f(\zeta)\,\frac{\bar z}{1-\bar z\zeta}
+  \dd\zeta
+  =\frac1{2\pi}\int_0^{2\pi}f(\zeta)\,\frac{\bar z\zeta}{1-\bar z\zeta}\dd
+  t=\frac1{2\pi}\int_0^{2\pi}f(\zeta)\,\frac{\bar z}{\bar\zeta-\bar z}\dd t,
+\]
+where the last step divides numerator and denominator by $\zeta$ and uses
+$\frac1\zeta=\bar\zeta$.
+
+\emph{Step 3: adding.} The sum of the two weights is
+\[
   \frac\zeta{\zeta-z}+\frac{\bar z}{\bar\zeta-\bar
   z}=\frac{\zeta(\bar\zeta-\bar z)+\bar z(\zeta-z)}{\abs{\zeta-z}^2}
-  =P(z,\zeta).
+  =\frac{1-\zeta\bar z+\bar z\zeta-\abs z^2}{\abs{\zeta-z}^2}
+  =P(z,\zeta),
 \]
-The kernel is real; taking real parts gives the formula.
+so adding Steps~1 and~2 gives
+$f(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})f(e^{it})\dd t$.
+The kernel is real; taking real parts gives the formula for $u=\Re f$.
 \end{proof}
 
+% the short statement is kept on one page
+\begingroup\tcbset{bookthm/.append style={unbreakable}}%
 \begin{lemma}[Properties of the Poisson kernel]
 \label{harmonic:lem:kernel}
 \leavevmode
@@ -249,16 +467,34 @@ The kernel is real; taking real parts gives the formula.
   $\sup_{\delta\le\abs\theta\le\pi}P_r(\theta)\to0$ as $r\to1^-$.
 \end{enumerate}
 \end{lemma}
+\endgroup
 
 \begin{proof}
 (i) Positivity is clear from
-$P=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and the integral is the
-Poisson formula for $u=1$. (ii) For $\delta\le\abs\theta\le\pi$,
-$1-2r\cos\theta+r^2=(1-r)^2+2r(1-\cos\theta)\ge2r(1-\cos\delta)$, so
-$P_r(\theta)\le\frac{1-r^2}{2r(1-\cos\delta)}\to0$.
+$P=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ with $\abs z<1$. For the integral,
+apply the Poisson formula (\cref{harmonic:thm:poisson}) to the constant
+function $u=1$ at the point $z=r$:
+$1=\frac1{2\pi}\int_0^{2\pi}P(r,e^{it})\dd t
+=\frac1{2\pi}\int_0^{2\pi}P_r(-t)\dd t$, and $P_r$ is even.
+
+(ii) For $\delta\le\abs\theta\le\pi$, $\cos\theta\le\cos\delta$, so
+\[
+  1-2r\cos\theta+r^2=(1-r)^2+2r(1-\cos\theta)\ge2r(1-\cos\delta)>0,
+  \qquad
+  P_r(\theta)\le\frac{1-r^2}{2r(1-\cos\delta)} .
+\]
+The bound does not depend on $\theta$ and tends to $0$ as $r\to1^-$.
 \end{proof}
 
-\begin{figure}[ht]
+The two properties say that, as $r\to1$, the weights
+$\frac1{2\pi}P_r(\theta)\dd\theta$ keep the total mass $1$ and concentrate
+it near $\theta=0$ (\cref{harmonic:fig:poisson}). So the weighted mean of
+a continuous function $\varphi$ with these weights tends to the value of
+$\varphi$ at the point where the mass concentrates; this is the idea of
+the proof of the next theorem.
+
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm, height=5.6cm, axis lines=left, xmin=-pi, xmax=pi,
@@ -273,13 +509,16 @@ $P_r(\theta)\le\frac{1-r^2}{2r(1-\cos\delta)}\to0$.
   \legend{{$r=0.5$},{$r=0.8$},{$r=0.9$}}
 \end{axis}
 \end{tikzpicture}
-\caption{The Poisson kernel $P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$
-for $r=0.5,0.8,0.9$, plotted from the formula. Each has mean value $1$ over
+\captionof{figure}{The Poisson kernel
+$P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$
+for $r=0.5,0.8,0.9$ (blue, from the palest to the darkest), plotted from
+the formula. Each has mean value $1$ over
 a period (the dashed line), as in \cref{harmonic:lem:kernel}(i); as $r\to1$
 the mass concentrates at $\theta=0$ (the peak is $\frac{1+r}{1-r}=19$ for
 $r=0.9$) and the kernel tends to $0$ away from it, as in (ii).}
 \label{harmonic:fig:poisson}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Dirichlet problem on the disc]
 \label{harmonic:thm:dirichlet}
@@ -293,36 +532,85 @@ function equal to $\varphi$ on $\partial\D$.
 \end{theorem}
 
 \begin{proof}
-\emph{Harmonic.} $u=\Re F$, where
-$F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{\zeta+z}{\zeta-z}\varphi(\zeta)\dd
-t=-\frac1{2\pi}\int_0^{2\pi}\varphi\dd t+\frac1{\pi
-i}\int_{C(0;1)}\frac{\varphi(\zeta)}{\zeta-z}\dd\zeta$
-(using $\frac{\zeta+z}{\zeta-z}=-1+\frac{2\zeta}{\zeta-z}$
-and $\dd\zeta=i\zeta\dd t$) is holomorphic on $\D$ by
-\cref{cauchy-formula:lem:cauchy-type}.
+\emph{Step 1: $u$ is harmonic on $\D$.} Since $\varphi$ is real and
+$P(z,\zeta)=\Re\frac{\zeta+z}{\zeta-z}$, we have $u=\Re F$ on $\D$, where,
+with $\zeta=e^{it}$,
+\[
+  F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{\zeta+z}{\zeta-z}\,\varphi(\zeta)\dd t
+  =-\frac1{2\pi}\int_0^{2\pi}\varphi(e^{it})\dd t+\frac1{\pi
+  i}\int_{C(0;1)}\frac{\varphi(\zeta)}{\zeta-z}\dd\zeta .
+\]
+The second form uses $\frac{\zeta+z}{\zeta-z}=-1+\frac{2\zeta}{\zeta-z}$
+and $\zeta\dd t=\frac{\dd\zeta}i$. The first term is a constant and the
+second is an integral of Cauchy type; therefore, by
+\cref{cauchy-formula:lem:cauchy-type}, $F$ is holomorphic on $\D$, and its
+real part $u$ is harmonic.
 
-\emph{Continuous at the boundary.} Fix
-$\zeta_0=e^{i\theta_0}$ and $\eps>0$. By uniform
-continuity choose $\delta\in(0,\pi)$ with
-$\abs{\varphi(e^{it})-\varphi(e^{is})}<\eps$ when
-$\abs{t-s}\le\delta$ (angles modulo $2\pi$).
-For $z=re^{i\theta}$, by (i) of the lemma,
+\emph{Step 2: a formula for $u(z)-\varphi(\zeta_0)$.} Fix
+$\zeta_0=e^{i\theta_0}$ and let $z=re^{i\theta}\in\D$. Since
+$P(re^{i\theta},e^{it})=P_r(\theta-t)$, the substitution $s=\theta-t$ and
+the $2\pi$-periodicity of the integrand give
+$u(z)=\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)\varphi(e^{i(\theta-s)})\dd s$.
+By \cref{harmonic:lem:kernel}(i),
+$\varphi(\zeta_0)=\frac1{2\pi}\int_{-\pi}^\pi P_r(s)\varphi(\zeta_0)\dd s$.
+Subtracting,
 \[
   u(z)-\varphi(\zeta_0)
     =\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)\bigl(\varphi(e^{i(\theta-s)})
     -\varphi(\zeta_0)\bigr)\dd s.
 \]
-Split the integral at $\abs s=\delta/2$. If
-$\abs{\theta-\theta_0}<\delta/2$, then for $\abs s<\delta/2$ the
-angles $\theta-s$ and $\theta_0$ differ by
-less than $\delta$, and that part is at most
-$\eps\frac1{2\pi}\int P_r=\eps$. The other part is at most
-$2\norm\varphi_\infty\sup_{\abs s\ge\delta/2}P_r(s)$,
-which is $<\eps$ for $r$ close to $1$ by (ii).
-So $\abs{u(z)-\varphi(\zeta_0)}<2\eps$ for $z\in\D$
-near $\zeta_0$; and on $\partial\D$, $u=\varphi$ is
-continuous. Uniqueness is \cref{harmonic:cor:uniqueness}.
+
+\emph{Step 3: the estimate.} Let $\eps>0$. The function
+$t\mapsto\varphi(e^{it})$ is continuous and $2\pi$-periodic, hence
+uniformly continuous on $\R$: there is $\delta\in(0,\pi)$ with
+$\abs{\varphi(e^{it})-\varphi(e^{is})}<\eps$ whenever
+$\abs{t-s}\le\delta$. Let $\abs{\theta-\theta_0}<\frac\delta2$ and split
+the integral of Step~2 at $\abs s=\frac\delta2$.
+
+For $\abs s<\frac\delta2$, the angles $\theta-s$ and $\theta_0$ differ by
+less than $\delta$, so the bracket is less than $\eps$ in modulus, and,
+since $P_r>0$, this part is at most
+$\eps\cdot\frac1{2\pi}\int_{-\pi}^\pi P_r(s)\dd s=\eps$.
+
+For $\frac\delta2\le\abs s\le\pi$, the bracket is at most
+$2\max\abs\varphi$ in modulus, so this part is at most
+$2\max\abs\varphi\cdot\sup_{\delta/2\le\abs s\le\pi}P_r(s)$,
+which is less than $\eps$ for $r$ close enough to $1$, say $r>r_1$, by
+\cref{harmonic:lem:kernel}(ii).
+
+So $\abs{u(z)-\varphi(\zeta_0)}<2\eps$ for all $z=re^{i\theta}\in\D$ with
+$r>r_1$ and $\abs{\theta-\theta_0}<\frac\delta2$. For the points
+$z=e^{i\theta}$ of the circle with $\abs{\theta-\theta_0}<\frac\delta2$,
+$\abs{u(z)-\varphi(\zeta_0)}=\abs{\varphi(e^{i\theta})-\varphi(\zeta_0)}
+<\eps$. Hence $u$ is continuous at $\zeta_0$ as a function on $\cl\D$.
+
+\emph{Step 4: uniqueness} is \cref{harmonic:cor:uniqueness}.
 \end{proof}
+
+\paragraph{Solving a Dirichlet problem by inspection.} By uniqueness, any
+function that is continuous on $\cl\D$, harmonic on $\D$ and equal to
+$\varphi$ on the circle \emph{is} the Poisson integral of $\varphi$; no
+integral needs to be computed when such a function can be guessed. For
+$\varphi(e^{it})=\cos t$, the function $u(x+iy)=x=\Re z$ is harmonic and
+equals $\cos t$ at $e^{it}$: it is the solution. For
+$\varphi(e^{it})=\cos3t$, the solution is
+$u=\Re(z^3)=x^3-3xy^2$, since $\Re(e^{3it})=\cos3t$. In general a
+trigonometric polynomial $\varphi(e^{it})=\sum_{n=0}^N(a_n\cos nt+b_n\sin
+nt)$ has the solution
+$u(re^{it})=\sum_{n=0}^Nr^n(a_n\cos nt+b_n\sin nt)$, because
+$r^n\cos nt=\Re(z^n)$ and $r^n\sin nt=\Im(z^n)$ are harmonic: the $n$-th
+frequency of the boundary values is damped by the factor $r^n$ inside the
+disc (\cref{harmonic:exr:fourier}).
+
+\begin{pitfall}[Continuous boundary values]
+\label{harmonic:continuity-needed}
+The theorem needs $\varphi$ continuous. A harmonic function on $\D$ may
+have boundary values with jumps, and then it has no continuous extension
+to $\cl\D$: \cref{harmonic:exr:half} gives a harmonic function on $\D$
+that tends to $1$ at the points of the upper half of the circle and to $0$
+at the points of the lower half, so that no value at the points $\pm1$
+makes it continuous there.
+\end{pitfall}
 
 \begin{proposition}[Dirichlet problem on any disc]
 \label{harmonic:prop:dirichlet-disc}
@@ -354,19 +642,44 @@ A continuous function with the local mean value property is harmonic. In
 particular, a locally uniform limit of harmonic functions is harmonic.
 \end{corollary}
 
+The idea: on a disc, replace $u$ by the harmonic function $v$ with the
+same boundary values, and show that $u-v$, which vanishes on the circle,
+vanishes inside. The maximum principle does this, because it needs only
+the local mean value property (\cref{harmonic:thm:maximum}).
+
 \begin{proof}
-Let $u$ be such a function on $U$ and $\cball cR\subseteq U$. Let $v$ solve the
-Dirichlet problem on $\ball cR$ with boundary values $u$
+Let $u$ be continuous on $U$ with the local mean value property, and
+$\cball cR\subseteq U$. Let $v$ be the solution of the
+Dirichlet problem on $\ball cR$ with the boundary values $u$
 (\cref{harmonic:prop:dirichlet-disc}). Then $u-v$ is continuous on
-$\cball cR$ and vanishes on the boundary. It has the local mean value
-property in $\ball cR$: at $z\in\ball cR$, both $u$ and $v$ satisfy the mean
-value formula for $0<r<\min(\rho_z,R-\abs{z-c})$ (the latter by
-\cref{harmonic:thm:mvp}), hence so does $u-v$; by
-\cref{harmonic:thm:maximum}(ii), applied to
-$\pm(u-v)$, it is $0$. So $u=v$ is harmonic on $\ball cR$. For the second
-statement, the mean value property passes to locally uniform limits (the
-integrals over a circle converge).
+$\cball cR$ and vanishes on the circle. The function $u-v$ has the local
+mean value property in $\ball cR$: at $z\in\ball cR$, the function $u$
+satisfies the mean value formula for $0<r<\rho_z$, and the harmonic
+function $v$ satisfies it for $0<r<R-\abs{z-c}$
+(\cref{harmonic:thm:mvp}); hence $u-v$ satisfies it for
+$0<r<\min(\rho_z,R-\abs{z-c})$. By
+\cref{harmonic:thm:maximum}(ii) with $M=0$, applied on the bounded domain
+$\ball cR$ to
+$u-v$ and to $v-u$, we get $u-v\le0$ and $v-u\le0$. So $u=v$ on
+$\ball cR$, and $u$ is harmonic there. Every point of $U$ is the centre of
+such a disc; hence $u$ is harmonic on $U$.
+
+For the second statement, let $u_n$ be harmonic on $U$ and $u_n\to u$
+uniformly on every compact subset of $U$. Then $u$ is continuous. Let
+$\cball cr\subseteq U$. For each $n$,
+$u_n(c)=\frac1{2\pi}\int_0^{2\pi}u_n(c+re^{it})\dd t$
+(\cref{harmonic:thm:mvp}). As $n\to\infty$ the left side tends to $u(c)$,
+and the right side to $\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$,
+because $u_n\to u$ uniformly on the circle. So $u$ has the local mean
+value property, and $u$ is harmonic by the first statement.
 \end{proof}
+
+Note what the corollary does not assume: no derivative of $u$ is supposed
+to exist. Continuity and the averaging property alone force $u$ to be
+$C^\infty$ and to satisfy Laplace's equation. This is the analogue for
+harmonic functions of Morera's theorem (\cref{cauchy-formula:thm:morera})
+and of Weierstrass's theorem on limits
+(\cref{cauchy-formula:thm:weierstrass}).
 
 \begin{proposition}[Harmonicity is invariant under holomorphic maps]
 \label{harmonic:prop:invariance}
@@ -376,10 +689,20 @@ harmonic on $V$.
 \end{proposition}
 
 \begin{proof}
-Near $z_0\in V$, choose a disc around $h(z_0)$ on
-which $u=\Re f$; then $u\circ h=\Re(f\circ h)$
-near $z_0$, the real part of a holomorphic function.
+Let $z_0\in V$. Choose a disc $\ball{h(z_0)}\rho\subseteq U$; on it
+$u=\Re f$ with $f$ holomorphic (\cref{harmonic:cor:local}). By continuity
+of $h$ there is a disc $\ball{z_0}\sigma\subseteq V$ that $h$ maps into
+$\ball{h(z_0)}\rho$. On $\ball{z_0}\sigma$,
+$u\circ h=\Re(f\circ h)$, the real part of a holomorphic function, which
+is harmonic (\cref{harmonic:sec:conjugates}).
 \end{proof}
+
+For example $u(w)=\ln\abs w$ is harmonic on $\C\setminus\{0\}$, and
+$h(z)=e^z$ maps $\C$ into $\C\setminus\{0\}$:
+$u\circ h(z)=\ln\abs{e^z}=\Re z=x$, which is indeed harmonic. A map that is
+not holomorphic may destroy harmonicity: $u(w)=\Re(w^2)$ is harmonic, but
+with $h(x+iy)=x+2iy$ (a real-linear map that is not complex-linear),
+$u\circ h=x^2-4y^2$ has Laplacian $2-8=-6$.
 
 So a conformal bijection $h$ of a domain $V$ onto the disc transports the
 Dirichlet problem from $\D$ to $V$; the Riemann mapping theorem
