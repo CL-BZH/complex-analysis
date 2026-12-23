@@ -155,7 +155,7 @@ injective or constant.
 \begin{tight}
   \item $f'\ne0$ everywhere does not make $f$ injective: $e^z$ has
         $e^{z+2\pi i}=e^z$. It gives only local injectivity (with $m=1$ in
-        the local mapping theorem).
+        the local mapping theorem; book p.~\pageref*{book-conformal:pit:local}).
   \item Near a zero of $f'$ the map is $m$-to-one: $z^2$ takes each $w\ne0$
         near $0$ twice near $0$.
 \end{tight}
@@ -163,8 +163,9 @@ injective or constant.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{argument-principle:exr:count}: zeros of $z^7-4z^3+z-1$ in
-        $\ball01$ and $\ball02$, and of $e^z-3z$ in $\ball01$ (\stars{3}).
+  \item \exr{argument-principle:exr:count}: $z^7-4z^3+z-1$ has $3$ zeros
+        in $\ball01$ and $7$ in $\ball02$; $e^z-3z$ has exactly one zero
+        in $\ball01$, and it is real (\stars{3}).
   \item \exr{argument-principle:exr:fixed}: if $f$ is holomorphic on a
         neighbourhood of $\cball01$ and $\abs f<1$ on the unit circle, $f$ has
         exactly one fixed point in $\D$ (\stars{2}).
@@ -184,10 +185,12 @@ injective or constant.
         $\varphi$ holomorphic near $0$ with $\varphi(0)\ne0$, the
         inverse $z(w)$ of $z/\varphi(z)$ near $0$ has
         $[w^n]z(w)=\frac1n[z^{n-1}]\varphi(z)^n$ for $n\ge1$, where
-        $[w^n]$ is the coefficient of $w^n$ (\stars{1}).
+        $[w^n]$ is the coefficient of $w^n$; so the solution of $z=we^z$
+        near $0$ is $z(w)=\sum_{n\ge1}\frac{n^{n-1}}{n!}w^n$ (\stars{1}).
   \item \exr{argument-principle:exr:sums}: for a polynomial $p$ with
         zeros $z_1,\dots,z_n$ (repeated according to order) in
         $\ball0R$, $\frac1{2\pi i}\int_{C(0;R)}z^k\frac{p'(z)}{p(z)}\dd
-        z=\sum_jz_j^k$ for $k\ge0$.
+        z=\sum_jz_j^k$ for $k\ge0$; for $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
+        this gives $\sum_jz_j=-a_{n-1}$.
 \end{tight}
 \end{essexercises}

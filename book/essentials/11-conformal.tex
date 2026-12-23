@@ -53,6 +53,7 @@ there is exactly one Möbius map $T$ (a map $z\mapsto\frac{az+b}{cz+d}$
 of $\Chat$ with $ad-bc\ne0$) with $T(z_j)=w_j$ for $j=1,2,3$.
 \end{essthm}
 
+\bookroom{9\baselineskip}
 \begin{essproof}[2]{Send both triples to $0,1,\infty$}{conformal:prop:three-points}
 Let $z_1,z_2,z_3\in\Chat$ be distinct and $w_1,w_2,w_3\in\Chat$ distinct;
 Möbius maps are written $\frac{az+b}{cz+d}$ with $ad-bc\ne0$.
@@ -269,32 +270,42 @@ $0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
 \end{tight}
 \end{esspitfall}
 
+\bookroom{20\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{conformal:exr:find}: the Möbius map sending $1,i,-1$ to
-        $0,1,\infty$; the Möbius maps of $\D$ onto the right half-plane
-        sending $0$ to $1$ (\stars{3}).
+        $0,1,\infty$ is $S(z)=-i\frac{z-1}{z+1}$, and $S(\D)$ is the upper
+        half-plane $\Hp$; the Möbius maps of $\D$ onto the right
+        half-plane sending $0$ to $1$ are $z\mapsto\frac{1+e^{i\theta}z}
+        {1-e^{i\theta}z}$, $\theta\in\R$ (\stars{3}).
   \item \exr{conformal:exr:cross-ratio}: $0,1,i,1+i$ lie on one
         generalised circle and $0,1,i,2i$ do not (\stars{1}).
   \item \exr{conformal:exr:schwarz-pick}: for holomorphic $f\colon\D\to
-        \D$, $\abs{f'(z)}\le\frac{1-\abs{f(z)}^2}{1-\abs z^2}$ and the
-        corresponding bound for $f(z)$, $f(w)$ (Schwarz--Pick) (\stars{2}).
+        \D$ and $z,w\in\D$, $\bigl\lvert\frac{f(z)-f(w)}{1-\conj{f(w)}
+        f(z)}\bigr\rvert\le\bigl\lvert\frac{z-w}{1-\bar wz}\bigr\rvert$
+        and $\abs{f'(z)}\le\frac{1-\abs{f(z)}^2}{1-\abs z^2}$
+        (Schwarz--Pick) (\stars{2}).
   \item \exr{conformal:exr:half-plane}: $\operatorname{Aut}(\Hp)\cong
         \mathrm{SL}_2(\R)/\{\pm I\}$, and the automorphisms of $\Hp$ fixing
         $i$ are $\frac{z\cos\theta+\sin\theta}{-z\sin\theta+\cos\theta}$
         (\stars{2}).
   \item \exr{conformal:exr:joukowski}: $\frac12(z+\frac1z)$ maps
         $\{\abs z>1\}$ conformally onto $\C\setminus[-1,1]$, and circles
-        $\abs z=r>1$ onto ellipses with foci $\pm1$ (\stars{1}).
-  \item \exr{conformal:exr:explicit}: conformal equivalences onto $\D$
-        of the half-disc $\{\abs z<1,\ \Im z>0\}$, the quadrant
-        $\{\Re z>0,\ \Im z>0\}$ and the half-strip
-        $\{\Re z<0,\ 0<\Im z<\pi\}$ (\stars{3}).
+        $\abs z=r>1$ onto ellipses with foci $\pm1$; it also maps
+        $\D\setminus\{0\}$ conformally onto $\C\setminus[-1,1]$
+        (\stars{1}).
+  \item \exr{conformal:exr:explicit}: with the Cayley map
+        $C(w)=\frac{w-i}{w+i}$ and $g(z)=\frac{1+z}{1-z}$, conformal
+        equivalences onto $\D$ are $z\mapsto C(g(z)^2)$ for the half-disc
+        $\{\abs z<1,\ \Im z>0\}$, $z\mapsto C(z^2)$ for the quadrant
+        $\{\Re z>0,\ \Im z>0\}$, and $z\mapsto C(g(e^z)^2)$ for the
+        half-strip $\{\Re z<0,\ 0<\Im z<\pi\}$ (\stars{3}).
   \item \exr{conformal:exr:inequivalent}: the punctured disc
         $\D\setminus\{0\}$ is not conformally equivalent to $\D$
         (\stars{1}).
   \item \exr{conformal:exr:fixed}: a Möbius map other than the identity
-        has one or two fixed points in $\Chat$; injective rational maps
-        of $\Chat$ are Möbius.
+        has one or two fixed points in $\Chat$; an automorphism of $\D$
+        with two fixed points in $\D$ is the identity; injective rational
+        maps of $\Chat$ are Möbius.
 \end{tight}
 \end{essexercises}

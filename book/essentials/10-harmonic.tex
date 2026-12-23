@@ -104,6 +104,12 @@ $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$, and
 $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and $\theta\in\R$.
 \end{essdef}
 
+\begin{essthm}[3]{Poisson integral formula}{harmonic:thm:poisson}
+Let $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$ and
+$\zeta\in\partial\D$. If $u$ is harmonic on an open set containing $\cl\D$,
+then $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,u(e^{it})\dd t$ for $z\in\D$.
+\end{essthm}
+
 \begin{essthm}[2]{Properties of the Poisson kernel}{harmonic:lem:kernel}
 Let $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$ and
 $\zeta\in\partial\D$, and $P_r(\theta)=P(re^{i\theta},1)$ for $0\le r<1$ and
@@ -112,12 +118,6 @@ $P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$ and $P(re^{i\theta},e^{it})
 =P_r(\theta-t)$. For $0\le r<1$, $P_r(\theta)>0$ and
 $\frac1{2\pi}\int_0^{2\pi}P_r(\theta) \dd\theta=1$. For $0<\delta<\pi$,
 $\sup_{\delta\le\abs\theta\le\pi} P_r(\theta)\to0$ as $r\to1^-$.
-\end{essthm}
-
-\begin{essthm}[3]{Poisson integral formula}{harmonic:thm:poisson}
-Let $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ for $z\in\D$ and
-$\zeta\in\partial\D$. If $u$ is harmonic on an open set containing $\cl\D$,
-then $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})\,u(e^{it})\dd t$ for $z\in\D$.
 \end{essthm}
 
 \begin{essthm}[3]{Dirichlet problem on the disc}{harmonic:thm:dirichlet}
@@ -188,11 +188,12 @@ and $u$ is harmonic on $U$, then $u\circ h$ is harmonic on $V$.
 \end{tight}
 \end{esspitfall}
 
+\bookroom{22\baselineskip}
 \begin{essexercises}
 \begin{tight}
-  \item \exr{harmonic:exr:conjugate}: holomorphic functions with real parts
-        $x^3-3xy^2+2y$ and $e^x\cos y+x$; when $x^2+ay^2$ is harmonic
-        (\stars{3}).
+  \item \exr{harmonic:exr:conjugate}: $x^3-3xy^2+2y=\Re(z^3-2iz)$ and
+        $e^x\cos y+x=\Re(e^z+z)$ are harmonic on $\C$; $x^2+ay^2$, with
+        $a$ real, is harmonic if and only if $a=-1$ (\stars{3}).
   \item \exr{harmonic:exr:annulus}: a harmonic $u$ on an annulus
         $\{r<\abs z<R\}$, $0\le r<R\le\infty$, is $c\ln\abs z+\Re f$ with
         $c$ a real constant and $f$ holomorphic on the annulus
@@ -201,19 +202,30 @@ and $u$ is harmonic on $U$, then $u\circ h$ is harmonic on $V$.
         above is constant (\stars{2}).
   \item \exr{harmonic:exr:harnack}: Harnack's inequality: for $u\ge0$
         harmonic on an open set containing $\cl\D$ and $0\le r<1$,
-        $\frac{1-r}{1+r}u(0)\le u(re^{i\theta})\le\frac{1+r}{1-r}u(0)$
+        $\frac{1-r}{1+r}u(0)\le u(re^{i\theta})\le\frac{1+r}{1-r}u(0)$;
+        hence a non-negative harmonic function on $\C$ is constant
         (\stars{2}).
   \item \exr{harmonic:exr:fourier}: the Poisson kernel is
         $P_r(\theta)=\sum_{n\in\Z}r^{\abs n}e^{in\theta}$ for
-        $0\le r<1$, and the solution of the Dirichlet problem on $\D$ as
-        a Fourier series (\stars{1}).
-  \item \exr{harmonic:exr:half}: a harmonic function on $\D$ with
-        boundary values $1$ and $0$ on the two half circles.
+        $0\le r<1$; for $\varphi$ continuous on $\partial\D$ with Fourier
+        coefficients $\hat\varphi(n)=\frac1{2\pi}\int_0^{2\pi}\varphi
+        (e^{it})e^{-int}\dd t$, the solution of the Dirichlet problem on
+        $\D$ is $u(re^{i\theta})=\sum_{n\in\Z}\hat\varphi(n)r^{\abs
+        n}e^{in\theta}$; for $\varphi(e^{it})=\cos^2t$ it is
+        $u(x+iy)=\frac12+\frac{x^2-y^2}2$ (\stars{1}).
+  \item \exr{harmonic:exr:half}: $u(z)=\frac12+\frac1\pi\Arg\frac{1+z}
+        {1-z}$ is harmonic on $\D$ with values in $(0,1)$; it tends to $1$
+        at the points of the upper half of $\partial\D$ and to $0$ at
+        those of the lower half, except $\pm1$, and $u=\frac12$ on
+        $(-1,1)$.
   \item \exr{harmonic:exr:composition}: for $h$ holomorphic and $u$ of
         class $C^2$, $\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$
         (\stars{1}).
-  \item \exr{harmonic:exr:graph}: the maximum principle and the Dirichlet
-        problem on a finite connected graph with positive symmetric
-        weights.
+  \item \exr{harmonic:exr:graph}: on a finite connected graph with
+        positive symmetric weights, vertex set $V$ and a non-empty set
+        $B\subseteq V$, a function $u\colon V\to\R$ whose value at each
+        vertex off $B$ is the weighted mean of the values at the
+        neighbours has $\max_Vu=\max_Bu$; so every $y\colon B\to\R$
+        extends to exactly one such $u$.
 \end{tight}
 \end{essexercises}

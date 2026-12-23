@@ -236,8 +236,12 @@ length is $8(N+\frac12)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{residues:exr:residues}: residues of $\frac z{z^4+1}$,
-        $\frac1{z^2\sin z}$, $z^3e^{1/z}$ (\stars{3}).
+  \item \exr{residues:exr:residues}: the residues of $\frac z{z^4+1}$ at
+        its poles $e^{i\pi/4}$, $e^{3i\pi/4}$, $e^{5i\pi/4}$, $e^{7i\pi/4}$
+        are $-\frac i4$, $\frac i4$, $-\frac i4$, $\frac i4$;
+        $\Res\bigl(\frac1{z^2\sin z},0\bigr)=\frac16$;
+        $\Res(z^3e^{1/z},0)=\frac1{24}$, so $\int_{C(0;2)}z^3e^{1/z}\dd
+        z=\frac{\pi i}{12}$ (\stars{3}).
   \item \exr{residues:exr:trig}: $\int_0^{2\pi}\frac{\dd\theta}{(a+b\cos
         \theta)^2}=\frac{2\pi a}{(a^2-b^2)^{3/2}}$ for $a>\abs b$
         (\stars{2}).
@@ -259,7 +263,7 @@ length is $8(N+\frac12)$.
   \item \exr{residues:exr:infinity}: for $f$ holomorphic on
         $\{\abs z>R\}$, the residue at $\infty$ is $\Res(f,\infty)=
         -\frac1{2\pi i}\int_{C(0;\rho)}f$, $\rho>R$; the residues of a
-        rational function, including the one at $\infty$, sum to $0$
-        (\stars{1}).
+        rational function, including the one at $\infty$, sum to $0$;
+        hence $\int_{C(0;2)}\frac{z^7}{z^8-1}\dd z=2\pi i$ (\stars{1}).
 \end{tight}
 \end{essexercises}

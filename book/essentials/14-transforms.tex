@@ -134,9 +134,10 @@ $y(t)=2e^{-t}-e^{-2t}$.
 \end{essex}
 
 \begin{essthm}[2]{Stability}{transforms:prop:stability}
-The solutions of a homogeneous linear ODE $Q(D)y=0$ with constant
-coefficients are sums of terms $ct^je^{s_kt}$, $j<m_k$, over the roots
-$s_k$ of the characteristic polynomial $Q$, of multiplicities $m_k$. Every
+Let $Q(s)=s^n+a_{n-1}s^{n-1}+\dots+a_0$ with $a_j\in\C$, with roots $s_k$
+of multiplicities $m_k$, and $Q(D)y=y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y$.
+Every $C^n$ solution $y$ of the homogeneous linear equation $Q(D)y=0$ on
+$[0,\infty)$ is a sum of terms $ct^je^{s_kt}$ with $c\in\C$ and $j<m_k$. Every
 solution tends to $0$ as $t\to\infty$ if and only if all the roots lie in
 the left half-plane $\{\Re s<0\}$.
 \end{essthm}
@@ -200,6 +201,7 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
 \end{tight}
 \end{esspitfall}
 
+\bookroom{21\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{transforms:exr:sech}: $\int_\R\frac{e^{-ix\xi}}{\cosh\pi x}
@@ -207,20 +209,24 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
   \item \exr{transforms:exr:decay}: if $f$ is continuous and integrable
         on $\R$, $\abs{\hat f(\xi)}\le Be^{-a\abs\xi}$ and
         $f(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}\dd\xi$, then $f$
-        extends holomorphically to the strip $\{\abs{\Im z}<a\}$.
+        extends holomorphically to the strip $\{\abs{\Im z}<a\}$; if
+        $\hat f$ vanishes outside $[-M,M]$, $f$ extends to an entire
+        function with $\abs{f(z)}\le Ce^{M\abs z}$.
   \item \exr{transforms:exr:theta}: $\sum_ne^{-\pi n^2t}=t^{-1/2}\sum_n
         e^{-\pi n^2/t}$ for $t>0$, by Poisson summation (\stars{2}).
   \item \exr{transforms:exr:laplace}: $\Lap(\cosh\omega t)=\frac
         s{s^2-\omega^2}$, $\Lap(\sinh\omega t)=\frac\omega{s^2-\omega^2}$,
-        $\Lap(t\sin\omega t)=\frac{2\omega s}{(s^2+\omega^2)^2}$; no $f$
-        has $\Lap f=1$ (\stars{3}).
+        $\Lap(t\sin\omega t)=\frac{2\omega s}{(s^2+\omega^2)^2}$, for
+        real $\omega$; no continuous $f$ of exponential order has
+        $\Lap f=1$ (\stars{3}).
   \item \exr{transforms:exr:oscillator}: $y''+4y=\sin t$,
         $y(0)=y'(0)=0$, gives $y=\frac13\sin t-\frac16\sin2t$; $y''+y=\sin
         t$ gives $\frac12(\sin t-t\cos t)$, which grows (resonance)
         (\stars{3}).
-  \item \exr{transforms:exr:recurrence}: $x_{n+2}-3x_{n+1}+2x_n=1$,
-        $x_0=x_1=0$, solved with the $z$-transform; the transform of
-        $(na^n)$ (\stars{2}).
+  \item \exr{transforms:exr:recurrence}: by the $z$-transform, the
+        solution of $x_{n+2}-3x_{n+1}+2x_n=1$, $x_0=x_1=0$, is
+        $x_n=2^n-n-1$; for $a\in\C$, the $z$-transform of $(na^n)_{n\ge0}$
+        is $\frac{az}{(z-a)^2}$ on $\abs z>\abs a$ (\stars{2}).
   \item \exr{transforms:exr:ssm}: for an $N\times N$ matrix $A$, a column $B$,
         a row $C$ and $K_n=CA^nB$, $\sum_{n\ge0}K_nz^{-n}=zC(zI-A)^{-1}B$ for
         $\abs z$ larger than the spectral radius of $A$, and
