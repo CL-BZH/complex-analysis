@@ -58,10 +58,10 @@ Let $z_1,z_2,z_3\in\Chat$ be distinct and $w_1,w_2,w_3\in\Chat$ distinct;
 Möbius maps are written $\frac{az+b}{cz+d}$ with $ad-bc\ne0$.
 For finite $z_j$, $S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$ sends
 $z_1,z_2,z_3$ to $0,1,\infty$; if one $z_j$ is $\infty$, delete the two
-factors containing it. With $S'$ doing the same for the $w_j$,
-$T=S'^{-1}\circ S$ works. A Möbius map fixing $0,1,\infty$ has $c=0$,
-then $b=0$, then $a=d$: it is the identity. Apply this to $S'\circ
-T_2\circ S^{-1}$ for another solution $T_2$.
+factors containing it. With $\widetilde S$ doing the same for the $w_j$,
+$T=\widetilde S^{-1}\circ S$ works. A Möbius map fixing $0,1,\infty$ has
+$c=0$, then $b=0$, then $a=d$: it is the identity. Apply this to
+$\widetilde S\circ T_2\circ S^{-1}$ for another solution $T_2$.
 \end{essproof}
 
 \begin{essdef}[1]{Cross-ratio}{conformal:def:cross-ratio}
@@ -106,8 +106,10 @@ $1$; its inverse is $w\mapsto i\frac{1+w}{1-w}$.
         on the second.
   \item Write the map that sends them to each other through $0,1,\infty$.
   \item Check one interior point: the image of the region is the side of
-        the image circle that contains its image
-        (\bk{conformal:cor:sides}).
+        the image circle that contains the image of that point
+        (\bk{conformal:cor:sides}). If the wrong side is reached, compose
+        with a map exchanging the two sides (for a half-plane bounded by
+        $\R$, $z\mapsto-z$).
 \end{steps}
 \end{essmethod}
 

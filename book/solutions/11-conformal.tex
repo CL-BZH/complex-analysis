@@ -23,9 +23,13 @@ Let $g(z)=\frac{1+z}{1-z}$, which maps $\D$ onto the right half-plane
 $g(0)=1$. If $T$ is a Möbius map of $\D$ onto the
 right half-plane with $T(0)=1$, then
 $g^{-1}\circ T$ is an automorphism of $\D$ fixing
-$0$, hence a rotation
-(Theorem~\ref*{book-conformal:thm:aut-disc}). So the maps are
-$T(z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z}$, $\theta\in\R$.
+$0$ (as $g^{-1}(T(0))=g^{-1}(1)=0$), hence a rotation
+$z\mapsto e^{i\theta}z$
+(Theorem~\ref*{book-conformal:thm:aut-disc}). So $T(z)=g(e^{i\theta}z)$:
+the maps are
+$T(z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z}$, $\theta\in\R$. Conversely
+each of these is a Möbius map of $\D$ onto the right half-plane with
+$T(0)=1$, as the composition of a rotation of $\D$ with $g$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:cross-ratio}
@@ -40,8 +44,9 @@ $1$).
 % ---------------------------------------------------------------------
 \solution{conformal:exr:schwarz-pick}
 Fix $w\in\D$ and let $g=\varphi_{f(w)}\circ f\circ\varphi_{-w}$,
-a holomorphic map $\D\to\D$ with
-$g(0)=\varphi_{f(w)}(f(w))=0$. By the Schwarz lemma
+a holomorphic map $\D\to\D$ (the maps $\varphi_a$, $a\in\D$, are
+automorphisms of $\D$: Lemma~\ref*{book-conformal:lem:phi}) with
+$g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0$. By the Schwarz lemma
 (Theorem~\ref*{book-conformal:thm:schwarz}),
 $\abs{g(\zeta)}\le\abs\zeta$. With $\zeta=\varphi_w(z)$, so
 that $\varphi_{-w}(\zeta)=z$, this reads
@@ -53,7 +58,11 @@ For $z\ne w$, divide it by $\abs{z-w}$:
   \Bigl\lvert\frac{f(z)-f(w)}{z-w}\Bigr\rvert\cdot\frac1{\abs{1
     -\overline{f(w)}f(z)}}\le\frac1{\abs{1-\bar wz}},
 \]
-and let $z\to w$: $\abs{f'(w)}\frac1{1-\abs{f(w)}^2}\le\frac1{1-\abs w^2}$.
+and let $z\to w$: the difference quotient tends to $f'(w)$,
+$1-\overline{f(w)}f(z)\to1-\abs{f(w)}^2$ and
+$1-\bar wz\to1-\abs w^2$, so
+$\abs{f'(w)}\frac1{1-\abs{f(w)}^2}\le\frac1{1-\abs w^2}$, that is,
+$\abs{f'(w)}\le\frac{1-\abs{f(w)}^2}{1-\abs w^2}$.
 Rename $w$ as $z$.
 
 % ---------------------------------------------------------------------
@@ -76,24 +85,31 @@ Theorem~\ref*{book-conformal:thm:aut-disc}.)
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:joukowski}
-\emph{Injectivity.} $\Phi(z)=\Phi(w)$ iff
-$(z-w)\bigl(1-\frac1{zw}\bigr)=0$, that is $z=w$ or $zw=1$;
-the latter is impossible if $\abs z,\abs w>1$.
+\emph{Injectivity.} For non-zero $z,w$,
+\[
+  2\bigl(\Phi(z)-\Phi(w)\bigr)=(z-w)+\Bigl(\frac1z-\frac1w\Bigr)
+  =(z-w)-\frac{z-w}{zw}=(z-w)\Bigl(1-\frac1{zw}\Bigr).
+\]
+So $\Phi(z)=\Phi(w)$ iff $z=w$ or $zw=1$;
+the latter is impossible if $\abs z,\abs w>1$, since then $\abs{zw}>1$.
 
 \emph{Image.} For $z=re^{i\theta}$,
 \[
   \Phi(z)=\frac12\Bigl(r+\frac1r\Bigr)\cos\theta+\frac
   i2\Bigl(r-\frac1r\Bigr)\sin\theta,
 \]
-so $\Phi$ maps the circle $\abs z=r>1$ onto the ellipse with semi-axes
-$A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)$,
-whose foci are $\pm\sqrt{A^2-B^2}=\pm1$. On the
+so $\Phi$ maps the circle $\abs z=r>1$ onto the ellipse
+$\frac{x^2}{A^2}+\frac{y^2}{B^2}=1$ with semi-axes
+$A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)>0$,
+whose foci are $\pm\sqrt{A^2-B^2}=\pm1$, because
+$A^2-B^2=(A+B)(A-B)=r\cdot\frac1r=1$. On the
 unit circle, $\Phi(e^{i\theta})=\cos\theta\in[-1,1]$.
 Given $w\in\C$, the equation $\Phi(z)=w$ is
-$z^2-2wz+1=0$, whose two roots (with multiplicity) have product $1$. If
+$z^2-2wz+1=0$, whose two roots $z_1,z_2$ (with multiplicity) have product
+$1$, so $\abs{z_1}\abs{z_2}=1$. If
 $w\notin[-1,1]$, no root lies on the unit
-circle, so exactly one root has modulus
-$>1$. Hence $\Phi$ maps $\{\abs z>1\}$ bijectively
+circle (a root of modulus $1$ would give $w=\Phi(e^{i\theta})\in[-1,1]$),
+so one root has modulus $>1$ and the other modulus $<1$. Hence $\Phi$ maps $\{\abs z>1\}$ bijectively
 onto $\C\setminus[-1,1]$, and it is a
 conformal equivalence (a holomorphic bijection). If $w\in[-1,1]$, the roots have
 modulus $1$, so no point of $\{\abs z>1\}$ maps there.
@@ -140,10 +156,10 @@ and $f(\D)\subseteq\cl\D$; hence $w=f(0)\in\D$.
 As $f(\D\setminus\{0\})=\D$, there is $z_1\ne0$
 with $f(z_1)=w$. Take disjoint discs $B_0$
 around $0$ and $B_1$ around $z_1$ inside
-$\D$. Then $f(B_0)\cap f(B_1)$ is an open set
-containing $w$, so it contains some $w'\ne w$.
-Then $w'=f(u)=f(v)$ with $u\in B_0$,
-$v\in B_1$, and $u\ne0$ (as $f(0)=w\ne w'$): two
+$\D$. Then $f(B_0)\cap f(B_1)$ is an open set (open mapping theorem)
+containing $w$, so it contains some $\omega\ne w$.
+Then $\omega=f(u)=f(v)$ with $u\in B_0$,
+$v\in B_1$, and $u\ne0$ (as $f(0)=w\ne\omega$): two
 distinct points of $\D\setminus\{0\}$ with the
 same image, a contradiction.
 
