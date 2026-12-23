@@ -41,7 +41,21 @@ For $f$ integrable on $\R$ we write
 \]
 the convention of \cref{cauchy-theorem:ex:gaussian}
 (\cref{residues:ex:cauchy} computes an integral with $e^{+ix\xi}$, that is,
-an inverse transform).
+an inverse transform). The number $\hat f(\xi)$ measures how much of the
+oscillation $e^{ix\xi}$ of frequency $\xi$ is present in $f$. Two transforms
+are already known:
+\begin{align*}
+  f(x)&=e^{-x^2/2}:&\hat f(\xi)&=\sqrt{2\pi}\,e^{-\xi^2/2}
+  &&(\text{\cref{cauchy-theorem:ex:gaussian}}),\\
+  f(x)&=\frac1{1+x^2}:&\hat f(\xi)&=\pi e^{-\abs\xi}
+  &&(\text{\cref{residues:ex:cauchy}}).
+\end{align*}
+(For the second, $f$ is even, so
+$\hat f(\xi)=\int\frac{e^{ix\xi}}{1+x^2}\dd x$, which is $\pi e^{-\abs\xi}$
+by that example.) In both cases $f$ extends to a holomorphic function near
+the real axis, and $\hat f$ decays exponentially. This section shows that
+the two facts are linked, and that for such $f$ the classical theorems of
+Fourier analysis have short proofs by contour integration.
 
 \begin{definition}[The class $\mathcal F_a$]
 \label{transforms:def:class}
@@ -56,15 +70,24 @@ from left to right.
 \end{definition}
 
 (The letter $\mathcal F$ here names a class of functions, not the
-transform $\Four$.)
+transform $\Four$.) The bound $\frac A{1+x^2}$ is chosen because it is
+integrable over each horizontal line, with
+$\int_{-\infty}^\infty\frac{A\dd x}{1+x^2}=\pi A$, and because it is the
+same on all the lines $L_y$ of the strip; any integrable bound of this
+kind would do. If $a'<a$ then $\mathcal F_a\subseteq\mathcal F_{a'}$
+(restrict $f$ to the narrower strip).
 
 \begin{example}[Members of $\mathcal F_a$]
 \label{transforms:ex:class}
 (a) $e^{-z^2}$ is in every $\mathcal F_a$, since
 $\abs{e^{-z^2}}=e^{y^2-x^2}\le e^{a^2}e^{-x^2}$ and $e^{-x^2}(1+x^2)$ is
-bounded. (b) $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$, since
-$\abs{z\mp i}^2=x^2+(y\mp1)^2\ge(1-a)^2(1+x^2)$ for $\abs y<a<1$, so
-$\abs{1+z^2}=\abs{z-i}\abs{z+i}\ge(1-a)^2(1+x^2)$. (c) $\frac1{\cosh\pi z}$
+bounded. (b) $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$. Indeed, for
+$\abs y<a<1$, $\abs{y\mp1}\ge1-a$, so
+$\abs{z\mp i}^2=x^2+(y\mp1)^2\ge x^2+(1-a)^2\ge(1-a)^2(1+x^2)$ (as
+$(1-a)^2\le1$); multiplying the two bounds,
+$\abs{1+z^2}=\abs{z-i}\abs{z+i}\ge(1-a)^2(1+x^2)$. It is not in
+$\mathcal F_1$: it is unbounded near the points $\pm i$ of the boundary of
+$S_1$. (c) $\frac1{\cosh\pi z}$
 is in $\mathcal F_a$ for $a<\frac12$. Indeed, for $w=u+iv$, the definitions
 give $\cosh w\cosh\bar w=\frac12\bigl(\cosh(w+\bar w)+\cosh(w-\bar
 w)\bigr)=\frac12(\cosh2u+\cos2v)$, and $\cosh2u=1+2\sinh^2u$,
@@ -77,6 +100,17 @@ which is positive and grows like $\frac14e^{2\pi\abs x}$; so
 $(1+x^2)/\abs{\cosh\pi z}$ is bounded on $S_a$.
 \end{example}
 
+\begin{pitfall}[Decay on the real line is not enough]
+Membership in $\mathcal F_a$ is a strong condition: holomorphy in a strip,
+with the decay there. The function $e^{-\abs x}$ decays faster than
+$\frac1{1+x^2}$ on $\R$, but it is not differentiable at $0$, so it is
+not the restriction of a function holomorphic on a strip. Its transform is
+$\int_{-\infty}^\infty e^{-\abs x}e^{-ix\xi}\dd x
+=\frac1{1+i\xi}+\frac1{1-i\xi}=\frac2{1+\xi^2}$, which decays only like
+$\xi^{-2}$, not exponentially. Smoothness of $f$ and decay of $\hat f$ go
+together; \cref{transforms:lem:shift} is the extreme case.
+\end{pitfall}
+
 \begin{lemma}[Shifting the line of integration]
 \label{transforms:lem:shift}
 Let $f\in\mathcal F_a$, $0\le b<a$, and $\xi\in\R$. Then
@@ -86,17 +120,113 @@ $\xi\le0$. Consequently $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
 \end{lemma}
 
 \begin{proof}
-Let $\xi\ge0$ and integrate $g(z)=f(z)e^{-iz\xi}$
-around the rectangle with vertices
-$-N,N,N-ib,-N-ib$; the integral is $0$ (\cref{cauchy-theorem:thm:star}, in a
-slightly larger rectangle inside $S_a$). On the vertical sides,
-$\abs{e^{-iz\xi}}=e^{\xi\Im z}\le1$ and
-$\abs f\le\frac A{1+N^2}$, so their integrals tend to $0$. So
-$\int_\R g=\int_{L_{-b}}g$, both converging absolutely. On $L_{-b}$,
-$\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so $\abs{\hat f(\xi)}\le
-e^{-b\xi}\int\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}$. For $\xi\le0$
-shift upwards.
+The key is the size of the exponential: for $z=x+iy$ and real $\xi$,
+\[
+  \abs{e^{-iz\xi}}=\abs{e^{-ix\xi}e^{y\xi}}=e^{y\xi}.
+\]
+For $\xi\ge0$ it is at most $1$ below the real axis ($y\le0$), and small
+when $y$ is very negative; so for $\xi\ge0$ we move the line of
+integration down (\cref{transforms:fig:shift}, left).
+
+\emph{Case $\xi\ge0$.} Let $g(z)=f(z)e^{-iz\xi}$, holomorphic on $S_a$,
+and let $N>0$. The closed rectangle with vertices
+$-N,N,N-ib,-N-ib$ lies in an open rectangle contained in $S_a$, a convex
+open set; therefore, by \cref{cauchy-theorem:thm:star}, the integral of
+$g$ around its boundary is $0$:
+\[
+  \int_{-N}^Ng(x)\dd x+\int_{[N,N-ib]}g-\int_{-N}^Ng(x-ib)\dd x
+  +\int_{[-N-ib,-N]}g=0.
+\]
+On the two vertical sides, $\Im z\le0$, so $\abs{e^{-iz\xi}}\le1$, and
+$\abs{f(z)}\le\frac A{1+N^2}$; each side has length $b$, so each of the
+two integrals is at most $\frac{bA}{1+N^2}$ in modulus and tends to $0$
+as $N\to\infty$. The two horizontal integrals converge absolutely as
+$N\to\infty$, since $\abs{g(x)}\le\frac A{1+x^2}$ and
+$\abs{g(x-ib)}\le\frac A{1+x^2}e^{-b\xi}$. In the limit,
+\[
+  \hat f(\xi)=\int_{-\infty}^\infty g(x)\dd x
+  =\int_{-\infty}^\infty g(x-ib)\dd x=\int_{L_{-b}}f(z)e^{-iz\xi}\dd z.
+\]
+\emph{The bound.} On $L_{-b}$, $\abs{e^{-i(x-ib)\xi}}=e^{-b\xi}$, so
+\[
+  \abs{\hat f(\xi)}\le
+  e^{-b\xi}\int_{-\infty}^\infty\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}.
+\]
+\emph{Case $\xi\le0$.} Now $\abs{e^{-iz\xi}}=e^{y\xi}\le1$ for $y\ge0$.
+The same argument with the rectangle of vertices $-N,N,N+ib,-N+ib$ moves
+the line up to $L_b$, where $\abs{e^{-iz\xi}}=e^{b\xi}=e^{-b\abs\xi}$.
 \end{proof}
+
+\begin{intuition}
+The wider the strip in which $f$ is holomorphic (with the decay
+condition), the faster $\hat f$ decays: every $b<a$ gives a bound
+$e^{-b\abs\xi}$. The bound cannot be improved in general. For
+$f(z)=\frac1{1+z^2}$, which is in $\mathcal F_a$ exactly for $a<1$, the
+lemma gives $\abs{\hat f(\xi)}\le\pi A_be^{-b\abs\xi}$ for every $b<1$
+(with a constant $A_b$ depending on $b$), and the true value is
+$\hat f(\xi)=\pi e^{-\abs\xi}$: the rate $1$ is the distance from the
+real axis to the poles $\pm i$. For the Gaussian $e^{-z^2/2}$, in every
+$\mathcal F_a$, $\hat f$ decays faster than every exponential.
+\end{intuition}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookaccent!8] (-3.4,-2) rectangle (3.4,2);
+  \draw[bookaccent, dashed] (-3.4,2) -- (3.4,2);
+  \draw[bookaccent, dashed] (-3.4,-2) -- (3.4,-2);
+  \draw[-{Stealth}, gray] (-3.5,0) -- (3.7,0);
+  \draw[-{Stealth}, gray] (0,-2.4) -- (0,2.5);
+  \draw[thick, bookexample, -{Stealth}] (-2.6,0) -- (0.9,0);
+  \draw[thick, bookexample] (0.9,0) -- (2.6,0);
+  \draw[thick, bookpitfall, -{Stealth}] (-2.6,-1) -- (0.9,-1);
+  \draw[thick, bookpitfall] (0.9,-1) -- (2.6,-1);
+  \draw[thick, bookdef] (2.6,0) -- (2.6,-1);
+  \draw[thick, bookdef] (-2.6,0) -- (-2.6,-1);
+  \node[font=\small, above] at (-2.6,0.02) {$-N$};
+  \node[font=\small, above] at (2.6,0.02) {$N$};
+  \node[font=\small, below] at (2.6,-1.05) {$N-ib$};
+  \node[font=\small, below] at (-2.6,-1.05) {$-N-ib$};
+  \node[bookpitfall, font=\small, below] at (-0.9,-1.05) {$L_{-b}$};
+  \node[bookaccent, font=\small] at (2.2,1.55) {$S_a$};
+  \node[font=\small, right] at (3.4,2) {$ia$};
+  \node[font=\small, right] at (3.4,-2) {$-ia$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.95]
+  \fill[bookaccent!8] (-3.4,-2) rectangle (3.4,2);
+  \draw[bookaccent, dashed] (-3.4,2) -- (3.4,2);
+  \draw[bookaccent, dashed] (-3.4,-2) -- (3.4,-2);
+  \draw[-{Stealth}, gray] (-3.5,0) -- (3.7,0);
+  \draw[-{Stealth}, gray] (0,-2.4) -- (0,2.5);
+  \draw[thick, bookpitfall, -{Stealth}] (-2.6,-1) -- (-0.6,-1);
+  \draw[thick, bookpitfall] (-0.6,-1) -- (2.6,-1);
+  \draw[thick, bookdef, -{Stealth}] (2.6,-1) -- (2.6,0.4);
+  \draw[thick, bookdef] (2.6,0.4) -- (2.6,1);
+  \draw[thick, bookexample, -{Stealth}] (2.6,1) -- (0.6,1);
+  \draw[thick, bookexample] (0.6,1) -- (-2.6,1);
+  \draw[thick, bookdef, -{Stealth}] (-2.6,1) -- (-2.6,-0.4);
+  \draw[thick, bookdef] (-2.6,-0.4) -- (-2.6,-1);
+  \fill (1.1,0) circle (1.4pt) node[above, font=\small] {$x$};
+  \node[bookpitfall, font=\small, below] at (-0.9,-1.05) {$L_{-b}$};
+  \node[bookexample, font=\small, above] at (-1.2,1.05) {$L_b$ reversed};
+  \node[font=\small, below] at (2.6,-1.05) {$N-ib$};
+  \node[font=\small, above] at (2.6,1.05) {$N+ib$};
+\end{tikzpicture}
+\captionof{figure}{The strip $S_a$ (shaded, between the dashed lines
+$\Im z=\pm a$) and two rectangles. Left, \cref{transforms:lem:shift} for
+$\xi\ge0$: the integral over the segment $[-N,N]$ of the real axis
+(orange) equals the integral over the segment of $L_{-b}$ below it (red)
+up to the two vertical sides (green), which tend to $0$ as $N\to\infty$.
+Right, \cref{transforms:thm:inversion}: the boundary of the rectangle
+with vertices $\pm N\pm ib$, traversed anticlockwise, consists of a
+segment of $L_{-b}$ (red), a segment of $L_b$ traversed from right to
+left (orange) and two vertical sides (green); it winds once around the
+real point $x$.}
+\label{transforms:fig:shift}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Fourier inversion]
 \label{transforms:thm:inversion}
@@ -107,31 +237,70 @@ If $f\in\mathcal F_a$, then for every $x\in\R$
 \end{theorem}
 
 \begin{proof}
-Fix $x$ and $0<b<a$. The integral converges absolutely by the lemma. For
-$\xi>0$, $\hat f(\xi)=\int_\R f(u-ib)e^{-i(u-ib)\xi}\dd u$, and
-$\abs{f(u-ib)e^{-i(u-ib-x)\xi}}\le\frac A{1+u^2}e^{-b\xi}$
-is integrable on $\R\times(0,\infty)$; by
-Fubini, and $\int_0^\infty e^{-iw\xi}\dd\xi=\frac1{iw}$ for $\Im w<0$,
+Fix $x\in\R$ and $0<b<a$. By \cref{transforms:lem:shift},
+$\abs{\hat f(\xi)e^{ix\xi}}\le\pi Ae^{-b\abs\xi}$, so the integral
+converges absolutely. We compute separately the parts over $\xi>0$ and
+$\xi<0$, using for each the line on which the lemma expresses $\hat f$.
+
+\emph{The part $\xi>0$.} By the lemma,
+$\hat f(\xi)=\int_\R f(u-ib)e^{-i(u-ib)\xi}\dd u$, so
 \[
-  \int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi=\int_\R f(u-ib)\int_0^\infty e^{-i(u
-    -ib-x)\xi}\dd\xi\dd u=\frac1i\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
+  \int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi
+  =\int_0^\infty\int_\R f(u-ib)e^{-i(u-ib-x)\xi}\dd u\dd\xi .
 \]
-In the same way, using
-$\int_{-\infty}^0e^{-iw\xi}\dd\xi=-\frac1{iw}$ for $\Im w>0$,
-$\int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi=
-  -\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta$. Adding,
+The integrand has modulus
+$\abs{f(u-ib)}\,e^{-b\xi}\le\frac A{1+u^2}e^{-b\xi}$, which is integrable
+on $\R\times(0,\infty)$; so Fubini's theorem allows us to integrate in
+$\xi$ first. For a complex number $w$ with $\Im w<0$,
+$\abs{e^{-iw\xi}}=e^{\xi\Im w}\to0$ as $\xi\to\infty$, and
+$\int_0^\infty e^{-iw\xi}\dd\xi=\bigl[\frac{e^{-iw\xi}}{-iw}
+\bigr]_0^\infty=\frac1{iw}$. With $w=u-ib-x$ (imaginary part $-b<0$),
+\[
+  \int_0^\infty\hat f(\xi)e^{ix\xi}\dd\xi
+  =\int_\R\frac{f(u-ib)}{i(u-ib-x)}\dd u
+  =\frac1i\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
+\]
+\emph{The part $\xi<0$.} In the same way, with the line $L_b$ and
+$\int_{-\infty}^0e^{-iw\xi}\dd\xi=-\frac1{iw}$ for $\Im w>0$ (now
+$w=u+ib-x$),
+\[
+  \int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi=
+  -\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
+\]
+\emph{Adding.}
 $\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i\bigl(\int_{L_{-b}}
-  -\int_{L_b}\bigr)\frac{f(\zeta)}{\zeta-x}\dd\zeta$. This is the limit, as
-$N\to\infty$, of the integral over the boundary of the rectangle with vertices
-$\pm N\pm ib$, traversed anticlockwise, because the vertical sides contribute at
-most $2b\cdot\frac A{1+N^2}\cdot\frac1{N-\abs x}\to0$.
-By Cauchy's formula in its homology form
-(\cref{cauchy-formula:thm:homology}), applied in $S_a$ to the boundary of the
-rectangle, that integral is $2\pi if(x)$: the boundary winds once around $x$
-and not around the points outside $S_a$, which lie outside the rectangle
-(\cref{residues:lem:rectangle}). So
-$\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=2\pi f(x)$.
+  -\int_{L_b}\bigr)\frac{f(\zeta)}{\zeta-x}\dd\zeta$. The bracket is the
+limit, as $N\to\infty$, of the integral of $\frac{f(\zeta)}{\zeta-x}$
+over the boundary $\partial Q_N$ of the rectangle with vertices
+$\pm N\pm ib$, traversed anticlockwise
+(\cref{transforms:fig:shift}, right): the bottom side is a segment of
+$L_{-b}$, the top side a segment of $L_b$ traversed backwards, and on
+each vertical side (length $2b$) the integrand is at most
+$\frac A{1+N^2}\cdot\frac1{N-\abs x}$ in modulus, so the two vertical
+sides contribute at most $2\cdot2b\cdot\frac A{1+N^2}\cdot
+\frac1{N-\abs x}\to0$.
+
+\emph{Cauchy's formula.} For $N>\abs x$, the boundary $\partial Q_N$
+winds once around $x$ and not around the points outside $S_a$, which lie
+outside the rectangle (\cref{residues:lem:rectangle}); so it is
+homologous to zero in $S_a$. Therefore, by Cauchy's formula in its
+homology form (\cref{cauchy-formula:thm:homology}),
+$\int_{\partial Q_N}\frac{f(\zeta)}{\zeta-x}\dd\zeta=2\pi if(x)$ for
+every such $N$. Hence
+$\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i\cdot2\pi if(x)=2\pi f(x)$.
 \end{proof}
+
+In words: $f$ is rebuilt from its frequencies, each oscillation
+$e^{ix\xi}$ weighted by $\frac1{2\pi}\hat f(\xi)$. For
+$f(x)=\frac1{1+x^2}$, $\hat f(\xi)=\pi e^{-\abs\xi}$ and the formula can
+be checked by hand:
+\[
+  \frac1{2\pi}\int_{-\infty}^\infty\pi e^{-\abs\xi}e^{ix\xi}\dd\xi
+  =\frac12\Bigl(\int_0^\infty e^{-(1-ix)\xi}\dd\xi
+  +\int_0^\infty e^{-(1+ix)\xi}\dd\xi\Bigr)
+  =\frac12\Bigl(\frac1{1-ix}+\frac1{1+ix}\Bigr)=\frac1{1+x^2}.
+\]
+
 
 \begin{theorem}[Poisson summation formula]
 \label{transforms:thm:poisson}
@@ -139,34 +308,77 @@ If $f\in\mathcal F_a$, then $\sum_{n\in\Z}f(n)=\sum_{n\in\Z}\hat f(2\pi n)$.
 \end{theorem}
 
 \begin{proof}
-Both series converge absolutely
-($\abs{f(n)}\le\frac A{1+n^2}$, and $\hat f$ decays
-exponentially). Fix $0<b<a$. The function
-$\frac{f(z)}{e^{2\pi iz}-1}$ has simple poles at the
-integers with residues $\frac{f(n)}{2\pi i}$.
-Integrate it around the rectangle with
-vertices $\pm(N+\frac12)\pm ib$, which winds once around $-N,\dots,N$, not
+Both series converge absolutely:
+$\abs{f(n)}\le\frac A{1+n^2}$, and
+$\abs{\hat f(2\pi n)}\le\pi Ae^{-2\pi b\abs n}$ for a fixed $0<b<a$
+(\cref{transforms:lem:shift}).
+
+\emph{Step 1: the sum of the $f(n)$ as a contour integral.} The function
+$e^{2\pi iz}-1$ vanishes exactly at the integers
+(\cref{power-series:thm:periodic}), where its derivative is
+$2\pi ie^{2\pi in}=2\pi i\ne0$. So $h(z)=\frac{f(z)}{e^{2\pi iz}-1}$ is
+holomorphic on $S_a\setminus\Z$, with at each integer $n$ a simple pole
+(or a removable singularity, if $f(n)=0$) of residue
+$\frac{f(n)}{2\pi i}$ (\cref{residues:prop:computing}(ii)). Let
+$\partial Q_N$ be the boundary of the rectangle with
+vertices $\pm(N+\frac12)\pm ib$, traversed anticlockwise. It winds once
+around $-N,\dots,N$, not
 around the other integers, and not around the points outside $S_a$
-(\cref{residues:lem:rectangle}); by the residue theorem
-(\cref{residues:thm:residue}) the integral is $\sum_{\abs n\le N}f(n)$.
-On the vertical
-sides, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
-$\abs{e^{2\pi iz}-1}\ge1$, and those integrals tend to $0$. Hence
+(\cref{residues:lem:rectangle}); therefore, by the residue theorem
+(\cref{residues:thm:residue}),
+\[
+  \int_{\partial Q_N}h=2\pi i\sum_{\abs n\le N}\frac{f(n)}{2\pi i}
+  =\sum_{\abs n\le N}f(n).
+\]
+\emph{Step 2: the vertical sides disappear.} On the vertical
+sides, $z=\pm(N+\frac12)+iy$ and
+$e^{2\pi iz}=e^{\pm i\pi(2N+1)}e^{-2\pi y}=-e^{-2\pi y}$, so
+$\abs{e^{2\pi iz}-1}=1+e^{-2\pi y}\ge1$ and
+$\abs h\le\frac A{1+(N+\frac12)^2}$; each side has length $2b$, so
+their integrals tend to $0$ as $N\to\infty$. The bottom side is a
+segment of $L_{-b}$ and the top side a segment of $L_b$ traversed
+backwards. Hence
 \[
   \sum_{n\in\Z}f(n)=\int_{L_{-b}}\frac{f(z)}{e^{2\pi
   iz}-1}\dd z-\int_{L_b}\frac{f(z)}{e^{2\pi iz}-1}\dd z.
 \]
-On $L_{-b}$, $\abs{e^{-2\pi iz}}=e^{-2\pi b}<1$ and
-$\frac1{e^{2\pi iz}-1}=\sum_{n\ge1}e^{-2\pi inz}$; on $L_b$,
-$\abs{e^{2\pi iz}}=e^{-2\pi b}$ and
-$\frac1{e^{2\pi iz}-1}=-\sum_{n\ge0}e^{2\pi inz}$, both uniformly convergent.
-Integrating term by term and using \cref{transforms:lem:shift},
+\emph{Step 3: geometric series on each line.} On $L_{-b}$,
+$z=x-ib$ and $\abs{e^{-2\pi iz}}=e^{-2\pi b}<1$; so
+\[
+  \frac1{e^{2\pi iz}-1}=\frac{e^{-2\pi iz}}{1-e^{-2\pi iz}}
+  =\sum_{n\ge1}e^{-2\pi inz}.
+\]
+On $L_b$, $\abs{e^{2\pi iz}}=e^{-2\pi b}<1$ and
+$\frac1{e^{2\pi iz}-1}=-\frac1{1-e^{2\pi iz}}
+=-\sum_{n\ge0}e^{2\pi inz}$. On each line the terms are bounded by
+$e^{-2\pi bn}$, so the series converge uniformly there, and they may be
+integrated term by term against the integrable function $f$ (dominated
+convergence, with the bound
+$\frac A{1+x^2}\sum_ne^{-2\pi bn}$). By \cref{transforms:lem:shift},
+$\int_{L_{-b}}f(z)e^{-2\pi inz}\dd z=\hat f(2\pi n)$ for $n\ge1$ (the
+case $\xi=2\pi n\ge0$) and $\int_{L_b}f(z)e^{2\pi inz}\dd z=\hat f(-2\pi
+n)$ for $n\ge0$ (the case $\xi=-2\pi n\le0$). Therefore
 \[
   \sum_{n\in\Z}f(n)=\sum_{n\ge1}\int_{L_{-b}}f(z)e^{-2\pi
   inz}\dd z+\sum_{n\ge0}\int_{L_b}f(z)e^{2\pi inz}\dd z
   =\sum_{n\ge1}\hat f(2\pi n)+\sum_{n\ge0}\hat f(-2\pi n).\qedhere
 \]
 \end{proof}
+
+For example, $f(z)=\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$
+(\cref{transforms:ex:class}) and $\hat f(\xi)=\pi e^{-\abs\xi}$. Poisson
+summation gives, with the geometric series of ratio $e^{-2\pi}$,
+\[
+  \sum_{n\in\Z}\frac1{1+n^2}=\pi\sum_{n\in\Z}e^{-2\pi\abs n}
+  =\pi\Bigl(1+\frac{2e^{-2\pi}}{1-e^{-2\pi}}\Bigr)
+  =\pi\,\frac{1+e^{-2\pi}}{1-e^{-2\pi}}=\pi\coth\pi\approx3.1533.
+\]
+The left side converges slowly (its terms decrease like $n^{-2}$), the
+right side very fast ($e^{-2\pi}\approx0.0019$): the first three terms
+$n=0,\pm1$ already give $\pi(1+2e^{-2\pi})\approx3.1533$. Trading a slowly
+convergent sum for a rapidly convergent one is the typical use of the
+formula.
+
 
 Applied to Gaussians, Poisson summation gives the transformation law of the
 theta function (\cref{transforms:exr:theta}), the starting point of Riemann's
@@ -181,9 +393,19 @@ where $\norm g_1=\int_{-M}^M\abs g$.
 \end{theorem}
 
 \begin{proof}
-$f$ is entire by \cref{entire:lem:integral}, and
-$\abs{e^{i(x+iy)\xi}}=e^{-y\xi}\le e^{M\abs y}$ for $\abs\xi\le M$.
+The integrand $g(\xi)e^{iz\xi}$ is continuous on $[-M,M]\times\C$ and
+entire in $z$; therefore, by \cref{entire:lem:integral}, $f$ is entire.
+For $z=x+iy$ and $\abs\xi\le M$,
+$\abs{e^{i(x+iy)\xi}}=e^{-y\xi}\le e^{M\abs y}$, so
+$\abs{f(z)}\le\frac1{2\pi}\int_{-M}^M\abs{g(\xi)}e^{M\abs y}\dd\xi
+=\frac{\norm g_1}{2\pi}e^{M\abs y}$.
 \end{proof}
+
+For example, $g=1$ on $[-M,M]$ gives
+$f(z)=\frac1{2\pi}\int_{-M}^Me^{iz\xi}\dd\xi
+=\frac{e^{iMz}-e^{-iMz}}{2\pi iz}=\frac{\sin Mz}{\pi z}$ (with value
+$\frac M\pi$ at $0$): an entire function, bounded on $\R$, that grows
+like $e^{M\abs y}$ in the imaginary directions.
 
 \begin{definition}[Exponential type]
 \label{transforms:def:type}
@@ -191,16 +413,30 @@ An entire function $F$ has \emph{exponential type} $M\ge0$ if there is $C$
 with $\abs{F(z)}\le Ce^{M\abs z}$ for all $z\in\C$.
 \end{definition}
 
-So a continuous integrable $f$ whose Fourier transform is continuous and
-vanishes outside $[-M,M]$ (a \emph{band-limited} signal), and which is
-recovered from $\hat f$ by the inversion formula (true under these
-hypotheses, as the Fourier inversion theorem for $f,\hat f\in L^1$ shows;
-quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed., Chapter~9;
-we proved inversion only for $\mathcal F_a$), is the restriction to $\R$ of an
-entire function of
-exponential type $M$, since $e^{M\abs y}\le e^{M\abs z}$;
-in particular it cannot vanish on an interval without
-vanishing identically. The converse, the full Paley--Wiener theorem, says
+Since $e^{M\abs y}\le e^{M\abs z}$, the function $f$ of
+\cref{transforms:thm:paley-wiener} has exponential type $M$. This applies
+to \emph{band-limited} signals. Let $f$ be continuous and integrable on
+$\R$, with a Fourier transform $\hat f$ that is continuous and vanishes
+outside $[-M,M]$. Then $f$ and $\hat f$ are both integrable, and the
+Fourier inversion theorem for such functions gives
+$f(x)=\frac1{2\pi}\int_{-M}^M\hat f(\xi)e^{ix\xi}\dd\xi$ for all real $x$
+(quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed., Chapter~9;
+we proved inversion only for the class $\mathcal F_a$). By
+\cref{transforms:thm:paley-wiener} with $g=\hat f$, the right side
+extends to an entire function of exponential type $M$. So a band-limited
+signal is the restriction to $\R$ of an entire function.
+
+\begin{pitfall}[A band-limited signal cannot be time-limited]
+By the identity theorem (\cref{cauchy-formula:thm:identity}), an entire
+function that vanishes on an interval of $\R$ is identically zero. So a
+band-limited signal $f\ne0$ cannot vanish on any interval: it cannot have
+compact support, and it cannot be zero before some starting time. A
+signal of finite duration always has frequencies outside every bounded
+band.
+\end{pitfall}
+
+The converse of \cref{transforms:thm:paley-wiener}, the full Paley--Wiener
+theorem, says
 that an entire function of exponential type $M$ that is integrable on $\R$ (in
 a suitable sense) has Fourier transform supported in $[-M,M]$; see Stein \&
 Shakarchi, Chapter~4.
@@ -210,9 +446,16 @@ Shakarchi, Chapter~4.
 \label{transforms:sec:laplace}
 % =====================================================================
 
-If $f\colon[0,\infty)\to\C$ is continuous and $\abs{f(t)}\le Me^{ct}$, then for
+The Fourier transform needs an integrable function on $\R$. The Laplace
+transform is made for functions of time $t\ge0$ that may grow, such as
+solutions of differential equations: the oscillation $e^{-ix\xi}$ is
+replaced by $e^{-st}$ with a complex $s$, whose real part provides a
+damping factor $e^{-t\Re s}$.
+If $f\colon[0,\infty)\to\C$ is continuous and $\abs{f(t)}\le Me^{ct}$ for
+some real $M,c$, then for
 $\Re s>c$ the integral $\int_0^\infty f(t)e^{-st}\dd t$ converges absolutely,
-since $\abs{f(t)e^{-st}}\le Me^{-(\Re s-c)t}$.
+since $\abs{f(t)e^{-st}}=\abs{f(t)}e^{-t\Re s}\le Me^{-(\Re s-c)t}$ and
+$\int_0^\infty Me^{-(\Re s-c)t}\dd t=\frac M{\Re s-c}$.
 
 \begin{definition}[Laplace transform]
 \label{transforms:def:laplace}
@@ -220,6 +463,22 @@ Let $f\colon[0,\infty)\to\C$ be continuous and of \emph{exponential order} $c$:
 $\abs{f(t)}\le Me^{ct}$. Its Laplace transform is
 $\Lap f(s)=F(s)=\int_0^\infty f(t)e^{-st}\dd t$ for $\Re s>c$.
 \end{definition}
+
+\begin{pitfall}[The half-plane is part of the transform]
+\emph{The integral and the formula.} For $f(t)=e^{2t}$ (exponential order
+$2$), $F(s)=\int_0^\infty e^{-(s-2)t}\dd t=\frac1{s-2}$ for $\Re s>2$.
+The formula $\frac1{s-2}$ makes sense on $\C\setminus\{2\}$, but the
+integral diverges for $\Re s\le2$: at $s=0$ it is
+$\int_0^\infty e^{2t}\dd t=\infty$, while $\frac1{0-2}=-\frac12$. As for
+$\Gamma$ and $\zeta$ in \cref{ch:entire}, the function $\frac1{s-2}$ is
+the continuation of the transform, not the transform itself, outside
+the half-plane.
+
+\emph{Too much growth.} $f(t)=e^{t^2}$ is not of exponential order: for
+every real $s$, $e^{t^2-st}\to\infty$ as $t\to\infty$, so
+$\int_0^\infty e^{t^2}e^{-st}\dd t$ diverges for every $s$. Such a
+function has no Laplace transform.
+\end{pitfall}
 
 \begin{theorem}[Basic properties]
 \label{transforms:thm:laplace}
@@ -237,30 +496,78 @@ Let $f,g$ be continuous of exponential order $c$, with transforms $F,G$.
 \end{theorem}
 
 \begin{proof}
-(i) On $\{\Re s\ge\sigma\}$, $\sigma>c$,
-$\abs{f(t)e^{-st}}\le Me^{-(\sigma-c)t}$, so the holomorphic functions
-$\int_0^nf(t)e^{-st}\dd t$ (\cref{entire:lem:integral})
-converge uniformly to $F$, which
-is holomorphic with the derivative obtained by differentiating under the
-integral (\cref{entire:lem:integral,cauchy-formula:thm:weierstrass};
-$tf(t)$ is of
-exponential order $c'$ for every $c'>c$); the bound is
-$\int_0^\infty Me^{-(\Re s-c)t}\dd t$. (ii) Integrate by parts on $[0,R]$:
-$\int_0^Rf'e^{-st}=f(R)e^{-sR}-f(0)+s\int_0^Rfe^{-st}$,
-and $f(R)e^{-sR}\to0$. (iii) $f*g$ is
-continuous: for $t,t'\le T$, $f*g(t')-f*g(t)$ is
-bounded by $\int_t^{t'}\abs{f(u)g(t'-u)}\dd u$ plus
-$\int_0^t\abs{f(u)}\abs{g(t'-u)-g(t-u)}\dd u$, which tend to $0$ as $t'\to t$
-by uniform continuity of $g$ on $[0,T]$. And $\abs{f*g(t)}\le
-M^2te^{ct}\le\frac{M^2}{e(c'-c)}e^{c't}$ for $c'>c$ (as
-$te^{-(c'-c)t}\le\frac1{e(c'-c)}$), with $M$ the larger of the constants
-for $f$ and $g$. By Fubini (the absolute integrand
-$\abs{f(u)}\abs{g(t-u)}e^{-\Re s\,t}$ on $\{0\le u\le t\}$ has finite integral),
-$\int_0^\infty\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t=\int_0^\infty
-f(u)e^{-su}\int_u^\infty g(t-u)e^{-s(t-u)}\dd t\dd u=FG$.
+Let $M$ be a constant with $\abs{f(t)},\abs{g(t)}\le Me^{ct}$.
+
+(i) For $n\ge1$ let $F_n(s)=\int_0^nf(t)e^{-st}\dd t$. The integrand is
+continuous on $[0,n]\times\C$ and entire in $s$, with continuous
+derivative $-tf(t)e^{-st}$; therefore, by \cref{entire:lem:integral},
+$F_n$ is entire and $F_n'(s)=-\int_0^ntf(t)e^{-st}\dd t$. Let
+$\sigma>c$. For $\Re s\ge\sigma$,
+\[
+  \abs{F(s)-F_n(s)}\le\int_n^\infty Me^{-(\sigma-c)t}\dd t
+  =\frac{Me^{-(\sigma-c)n}}{\sigma-c},
+\]
+which does not depend on $s$ and tends to $0$: $F_n\to F$ uniformly on
+$\{\Re s\ge\sigma\}$. Every compact subset of $\{\Re s>c\}$ lies in such
+a half-plane; therefore, by \cref{cauchy-formula:thm:weierstrass}, $F$
+is holomorphic on $\{\Re s>c\}$ and $F_n'\to F'$. On the other hand
+$tf(t)$ is continuous of exponential order $c'$ for every $c'>c$ (since
+$t\le\frac1{e(c'-c)}e^{(c'-c)t}$), so
+$F_n'(s)=-\int_0^ntf(t)e^{-st}\dd t\to-\Lap(tf(t))(s)$ for $\Re s>c$.
+Hence $F'=-\Lap(tf(t))$. The bound is
+$\abs{F(s)}\le\int_0^\infty Me^{-(\Re s-c)t}\dd t=\frac M{\Re s-c}$.
+
+(ii) Let $\Re s>c$. Integrating by parts on $[0,R]$,
+\[
+  \int_0^Rf'(t)e^{-st}\dd t=\bigl[f(t)e^{-st}\bigr]_0^R
+  +s\int_0^Rf(t)e^{-st}\dd t
+  =f(R)e^{-sR}-f(0)+s\int_0^Rf(t)e^{-st}\dd t,
+\]
+and $\abs{f(R)e^{-sR}}\le Me^{-(\Re s-c)R}\to0$ as $R\to\infty$. The
+limit is $\Lap(f')(s)=-f(0)+sF(s)$.
+
+(iii) \emph{Continuity.} Let $0\le t<t_1\le T$. Then
+\[
+  \abs{(f*g)(t_1)-(f*g)(t)}\le\int_t^{t_1}\abs{f(u)g(t_1-u)}\dd u
+  +\int_0^t\abs{f(u)}\abs{g(t_1-u)-g(t-u)}\dd u.
+\]
+The first integral is at most $(t_1-t)\max_{[0,T]}\abs f\max_{[0,T]}\abs
+g$, and the second tends to $0$ as $t_1-t\to0$ by uniform continuity of
+$g$ on $[0,T]$. So $f*g$ is continuous.
+
+\emph{Growth.}
+$\abs{(f*g)(t)}\le\int_0^tMe^{cu}Me^{c(t-u)}\dd u=M^2te^{ct}$, and for
+$c'>c$, $te^{-(c'-c)t}\le\frac1{e(c'-c)}$ (the maximum of
+$t\mapsto te^{-\lambda t}$ is $\frac1{e\lambda}$, at $t=\frac1\lambda$);
+so $\abs{(f*g)(t)}\le\frac{M^2}{e(c'-c)}e^{c't}$.
+
+\emph{The transform.} Let $\Re s>c$. The function
+$\abs{f(u)}\abs{g(t-u)}e^{-t\Re s}$ on $\{0\le u\le t\}$ has a finite
+integral, by the growth bound with some $c'\in(c,\Re s)$. So Fubini's
+theorem allows us to exchange the integrals; then put $v=t-u$ in the
+inner integral, using $e^{-st}=e^{-su}e^{-s(t-u)}$:
+\begin{align*}
+  \int_0^\infty\!\!\int_0^tf(u)g(t-u)e^{-st}\dd u\dd t
+  &=\int_0^\infty f(u)e^{-su}\Bigl(\int_u^\infty g(t-u)e^{-s(t-u)}\dd
+  t\Bigr)\dd u\\
+  &=\int_0^\infty f(u)e^{-su}G(s)\dd u=F(s)G(s).
+\end{align*}
 (iv) $\int_0^\infty e^{at}f(t)e^{-st}\dd t=\int_0^\infty f(t)e^{-(s-a)t}\dd t
-=F(s-a)$, for $\Re(s-a)>c$.
+=F(s-a)$, for $\Re(s-a)>c$; and $e^{at}f(t)$ has exponential order
+$c+\Re a$.
 \end{proof}
+
+In words: (ii) turns differentiation in $t$ into multiplication by $s$,
+with the initial value as a correction; (iii) turns convolution into a
+product. These two rules are why the transform converts linear
+differential equations with constant coefficients into algebraic
+equations. Applying (ii) to $f'$ in place of $f$ (when $f$ is $C^2$ and
+$f''$ has exponential order $c$) gives the form used for second-order
+equations:
+\[
+  \Lap(f'')(s)=s\Lap(f')(s)-f'(0)=s^2F(s)-sf(0)-f'(0).
+\]
+
 
 \begin{example}[Basic transforms]
 \label{transforms:ex:basic}
@@ -271,9 +578,16 @@ e^{-(s-a)t}\dd t=\frac1{s-a}$. With $f_m(t)=\frac{t^{m-1}}{(m-1)!}e^{at}$,
 \]
 by induction on $m$: $tf_m=mf_{m+1}$, so by (i)
 $\Lap(f_{m+1})=-\frac1m\frac{\dd}{\dd s}(s-a)^{-m}=(s-a)^{-m-1}$. With $a=0$,
-$\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$; with $a=\pm i\omega$
-($\omega$ real) and linearity, $\Lap(\cos\omega t)=\frac s{s^2+\omega^2}$ and
-$\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$ for $\Re s>0$. More
+$\Lap(1)=\frac1s$ and $\Lap(t^n)=\frac{n!}{s^{n+1}}$. With $a=\pm i\omega$
+($\omega$ real), $\cos\omega t=\frac{e^{i\omega t}+e^{-i\omega t}}2$,
+$\sin\omega t=\frac{e^{i\omega t}-e^{-i\omega t}}{2i}$ and linearity, for
+$\Re s>0$,
+\begin{align*}
+  \Lap(\cos\omega t)&=\frac12\Bigl(\frac1{s-i\omega}+\frac1{s+i\omega}\Bigr)
+  =\frac s{s^2+\omega^2},\\
+  \Lap(\sin\omega t)&=\frac1{2i}\Bigl(\frac1{s-i\omega}-\frac1{s+i\omega}
+  \Bigr)=\frac\omega{s^2+\omega^2}.
+\end{align*} More
 generally, for $\alpha>-1$ and $\Re s>0$,
 \[
   \int_0^\infty t^\alpha e^{-st}\dd t=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}
@@ -326,25 +640,77 @@ exponential order, and has transform $F$ by \cref{transforms:ex:basic}.
 
 
 \emph{Step 2: the Bromwich integral.}
-For the Bromwich integral, close the segment
+Fix $t>0$ and $\sigma>\max\Re s_k$. Close the segment
 $[\sigma-iR,\sigma+iR]$ by the half-circle
 $\alpha_R$ of centre $\sigma$ and radius $R$ in
-$\{\Re s\le\sigma\}$, traversed anticlockwise. For $R>\abs{s_k-\sigma}$
+$\{\Re s\le\sigma\}$, traversed anticlockwise from $\sigma+iR$ to
+$\sigma-iR$ (\cref{transforms:fig:bromwich}). For $R>\abs{s_k-\sigma}$
 this closed contour $\Gamma_R$ winds once around every pole $s_k$: it
 shares $\alpha_R$ with the circle $C(\sigma;R)$, and the difference of the
 two is the closed contour formed by the segment and the right half of the
 circle, which lies in the convex set $\{\Re s>\Re s_k\}$, where
 $\frac1{s-s_k}$ is holomorphic; so $\wind{\Gamma_R}{s_k}=\wind{C(\sigma;R)}
 {s_k}=1$ (\cref{cauchy-theorem:thm:star,contour-integrals:ex:winding-circle}).
-By the residue theorem the integral over $\Gamma_R$ is $2\pi if(t)$. With
-$s=\sigma+iw$,
-$\alpha_R$ becomes the upper half-circle
-$\abs w=R$, $\Im w\ge0$, and
-$\int_{\alpha_R}F(s)e^{st}\dd s=ie^{\sigma t}\int F(\sigma+iw)e^{itw}\dd w$,
-which tends to $0$ by
-Jordan's lemma (\cref{residues:lem:jordan}, with $\xi=t>0$ and
-$\max_{\abs w=R}\abs{F(\sigma+iw)}\to0$).
+By the residue theorem (\cref{residues:thm:residue}),
+\[
+  \int_{\sigma-iR}^{\sigma+iR}F(s)e^{st}\dd s
+  +\int_{\alpha_R}F(s)e^{st}\dd s
+  =2\pi i\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)=2\pi if(t).
+\]
+It remains to show that the integral over $\alpha_R$ tends to $0$ as
+$R\to\infty$. Substitute $s=\sigma+iw$, $\dd s=i\dd w$: the point $s$
+runs over $\alpha_R$ when $w=-i(s-\sigma)$ runs over the upper
+half-circle $\sigma_R$ ($\abs w=R$, $\Im w\ge0$, from $R$ to $-R$), and
+$e^{st}=e^{\sigma t}e^{itw}$. So
+\[
+  \int_{\alpha_R}F(s)e^{st}\dd s
+  =ie^{\sigma t}\int_{\sigma_R}F(\sigma+iw)e^{itw}\dd w.
+\]
+Since $\deg P<\deg Q$, $\max_{\abs w=R}\abs{F(\sigma+iw)}\to0$ as
+$R\to\infty$; therefore, by Jordan's lemma (\cref{residues:lem:jordan}
+with $\xi=t>0$ and $g(w)=F(\sigma+iw)$), the right side tends to $0$.
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[-{Stealth}, gray] (-3.6,0) -- (3.7,0) node[right, black,
+    font=\small] {$\Re s$};
+  \draw[-{Stealth}, gray] (0,-2.7) -- (0,2.9) node[above, black,
+    font=\small] {$\Im s$};
+  \draw[thick, bookaccent, -{Stealth}] (1,-2.2) -- (1,0.6);
+  \draw[thick, bookaccent] (1,0.6) -- (1,2.2);
+  \draw[thick, bookexample, -{Stealth}] (1,2.2) arc (90:185:2.2);
+  \draw[thick, bookexample] (1,0) ++(185:2.2) arc (185:270:2.2);
+  \draw[gray, dashed] (1,2.2) arc (90:-90:2.2);
+  \foreach \x/\y in {-0.4/0.9, -0.4/-0.9, 0.35/0}{
+    \node[bookpitfall, font=\small] at (\x,\y) {$\times$};}
+  \fill (1,0) circle (1.3pt);
+  \node[font=\small, below right, inner sep=2.5pt] at (1,0) {$\sigma$};
+  \node[font=\small, right] at (1.05,2.3) {$\sigma+iR$};
+  \node[font=\small, right] at (1.05,-2.3) {$\sigma-iR$};
+  \node[bookexample, font=\small] at (-1.3,2.05) {$\alpha_R$};
+  \node[bookpitfall, font=\small] at (-0.4,1.3) {$s_k$};
+\end{tikzpicture}
+\captionof{figure}{The contour $\Gamma_R$ of the proof of
+\cref{transforms:thm:bromwich}: the vertical segment from $\sigma-iR$ to
+$\sigma+iR$ (blue), to the right of all the poles $s_k$ of $F$ (red
+crosses), closed by the left half-circle $\alpha_R$ of centre $\sigma$
+and radius $R$ (orange). For $t>0$ the factor $e^{st}$ is small on the
+left, so the half-circle contributes nothing in the limit. The dashed
+right half-circle, together with the segment, bounds a region without
+poles; it is used to compute the winding numbers.}
+\label{transforms:fig:bromwich}
+\end{minipage}
+\end{center}
+
+The condition $t>0$ matters: on the left half-circle
+$\abs{e^{st}}=e^{t\Re s}\le e^{\sigma t}$, with strong decay far to the
+left, only when $t>0$. And $\deg P<\deg Q$ matters: for $F=1$ there is no
+continuous $f$ of exponential order at all with $\Lap f=1$
+(\cref{transforms:exr:laplace}), because a transform tends to $0$ as
+$\Re s\to\infty$ by \cref{transforms:thm:laplace}(i).
 
 In general, the Laplace transform is injective on continuous functions of
 exponential order (Lerch's theorem, which we do not prove; see Widder,
@@ -353,15 +719,29 @@ integral inverts it under suitable conditions on $f$ (Eiderman, Theorem~9.6).
 
 \begin{example}[A differential equation]
 \label{transforms:ex:ode}
-Solve $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$. Applying (ii) twice,
-$s^2Y-s+3(sY-1)+2Y=0$, so $Y(s)=\frac{s+3}{(s+1)(s+2)}$.
-The residues of $Y(s)e^{st}$ are
-$2e^{-t}$ at $-1$ and $-e^{-2t}$ at $-2$, so
-$y(t)=2e^{-t}-e^{-2t}$. Checking: $y(0)=1$,
+Solve $y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$. Suppose for the moment that
+$y$, $y'$, $y''$ are of exponential order
+(\cref{transforms:prop:stability} below shows that they are), and let
+$Y=\Lap y$. By \cref{transforms:thm:laplace}(ii),
+$\Lap(y')=sY-y(0)=sY-1$ and
+$\Lap(y'')=s^2Y-sy(0)-y'(0)=s^2Y-s$. The equation becomes
+\[
+  (s^2Y-s)+3(sY-1)+2Y=0,\qquad\text{so}\qquad
+  Y(s)=\frac{s+3}{s^2+3s+2}=\frac{s+3}{(s+1)(s+2)}.
+\]
+By \cref{transforms:thm:bromwich}, the function with this transform is
+the sum of the residues of $Y(s)e^{st}$ at the simple poles $-1$ and
+$-2$:
+\[
+  \Res_{s=-1}=\frac{(s+3)e^{st}}{s+2}\Big|_{s=-1}=2e^{-t},\qquad
+  \Res_{s=-2}=\frac{(s+3)e^{st}}{s+1}\Big|_{s=-2}=-e^{-2t}.
+\]
+So $y(t)=2e^{-t}-e^{-2t}$ (\cref{transforms:fig:ode}). Checking: $y(0)=1$,
 $y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=L, width=7.4cm, height=5.4cm, axis lines=left, xmin=0,
@@ -382,13 +762,14 @@ $y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
   \draw[thick] (-2,0) node {$\times$} node[below=2pt, font=\small] {$-2$};
 \end{scope}
 \end{tikzpicture}
-\caption{\Cref{transforms:ex:ode}. Left: the solution
+\captionof{figure}{\Cref{transforms:ex:ode}. Left: the solution
 $y(t)=2e^{-t}-e^{-2t}$ and its two modes, one for each pole of $Y$,
 plotted from the formulas; $y(0)=1$ and $y'(0)=0$. Right: the poles $-1$ and
 $-2$ of $Y(s)=\frac{s+3}{(s+1)(s+2)}$ lie in the left half-plane (shaded),
 so both modes decay.}
 \label{transforms:fig:ode}
-\end{figure}
+\end{minipage}
+\end{center}
 
 The poles of $Y$ are among the roots of the characteristic polynomial (a root
 may cancel against the numerator), and the solution is a sum of terms
@@ -406,13 +787,22 @@ all roots of $Q$ lie in the left half-plane $\{\Re s<0\}$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: growth and uniqueness.} Let $Y=(y,y',\dots,y^{(n-1)})$, so
-that $Y'=AY$ for the companion matrix $A$ of $Q$, and let $K$ be the norm
-of $A$ as an operator on $\C^n$ with the Euclidean norm. The function
-$u=\norm Y^2$ is $C^1$ with $u'=2\Re\langle Y',Y\rangle\le2Ku$, so
-$(e^{-2Kt}u)'\le0$ and $u(t)\le u(0)e^{2Kt}$. Hence $y,\dots,y^{(n-1)}$
+\emph{Step 1: growth and uniqueness.} Let $Y=(y,y',\dots,y^{(n-1)})$, a
+$C^1$ map from $[0,\infty)$ to $\C^n$. The equation $Q(D)y=0$ says
+$y^{(n)}=-a_0y-\dots-a_{n-1}y^{(n-1)}$, so
+$Y'=AY$ for the companion matrix $A$ of $Q$ (for
+$y''+3y'+2y=0$: $Y=(y,y')$ and
+$A=\begin{psmallmatrix}0&1\\-2&-3\end{psmallmatrix}$). Let $K$ be the norm
+of $A$ as an operator on $\C^n$ with the Euclidean norm, so that
+$\norm{AY}\le K\norm Y$. The function
+$u=\norm Y^2=\langle Y,Y\rangle$ is $C^1$ with
+$u'=2\Re\langle Y',Y\rangle=2\Re\langle AY,Y\rangle\le2K\norm Y^2=2Ku$
+(Cauchy--Schwarz), so
+$(e^{-2Kt}u)'=e^{-2Kt}(u'-2Ku)\le0$ and $u(t)\le u(0)e^{2Kt}$, that is,
+$\norm{Y(t)}\le\norm{Y(0)}e^{Kt}$. Hence $y,\dots,y^{(n-1)}$
 have exponential order $K$, and so does $y^{(n)}=-\sum_{j<n}a_jy^{(j)}$.
-And a solution with $y(0)=\dots=y^{(n-1)}(0)=0$ is zero.
+And a solution with $y(0)=\dots=y^{(n-1)}(0)=0$ has $u(0)=0$, hence
+$u=0$: it is zero.
 
 \emph{Step 2: the transform.} By \cref{transforms:thm:laplace}(ii) applied
 $j$ times, $\Lap(y^{(j)})=s^j\Lap y-\sum_{i<j}s^{j-1-i}y^{(i)}(0)$. With
@@ -469,8 +859,15 @@ $X(z)=\sum_{n\ge0}x_nz^{-n}$ for $\abs z>R$.
 
 The series converges absolutely for $\abs z>R$, by comparison with
 $\sum M(R/\abs z)^n$, and $X$ is holomorphic there: $X(1/w)$ is a power
-series in $w$ of radius at least $1/R$. The rules of the $z$-transform
-mirror those of the Laplace transform.
+series in $w$ of radius at least $1/R$. The $z$-transform is to sequences
+what the Laplace transform is to functions on $[0,\infty)$: the index $n$
+plays the role of the time $t$, the factor $z^{-n}$ that of $e^{-st}$, the
+exterior $\abs z>R$ of a disc that of the half-plane $\Re s>c$, and the
+shift $(x_n)\mapsto(x_{n+1})$ that of the derivative. The rules mirror
+those of \cref{transforms:thm:laplace}. For example, the constant
+sequence $x_n=1$ has $X(z)=\sum_{n\ge0}z^{-n}=\frac1{1-1/z}=\frac z{z-1}$
+for $\abs z>1$, and the series diverges for $\abs z\le1$ although
+$\frac z{z-1}$ is defined there (except at $1$).
 
 \begin{proposition}[Inversion and rules of the $z$-transform]
 \label{transforms:prop:z}
@@ -531,13 +928,30 @@ Let $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$. By induction $0\le x_n\le2^n$,
 so $X$ is defined on $\abs z>2$. The shift rule gives
 $z^2X-z=zX+X$, so $X(z)=\frac z{z^2-z-1}$. Let
 $\phi,\psi=\frac{1\pm\sqrt5}2$ be the roots of $z^2-z-1$.
+(In detail: by \cref{transforms:prop:z}(ii) the transform of $(x_{n+2})$
+is $z^2X-z^2x_0-zx_1=z^2X-z$ and that of $(x_{n+1})$ is $zX-zx_0=zX$.)
 For $n\ge0$, $X(z)z^{n-1}=\frac{z^n}{(z-\phi)(z-\psi)}$
-has simple poles at $\phi$ and $\psi$ only, so
+has simple poles at $\phi$ and $\psi$ only, so by
+\cref{transforms:prop:z}(i) and $\phi-\psi=\sqrt5$,
 \[
   x_n=\frac{\phi^n}{\phi-\psi}+\frac{\psi^n}{\psi-\phi}=\frac{\phi^n
     -\psi^n}{\sqrt5}\qquad\text{(Binet's formula)}.
 \]
+Check: $n=2$ gives $\frac{\phi^2-\psi^2}{\sqrt5}
+=\frac{(\phi-\psi)(\phi+\psi)}{\sqrt5}=\phi+\psi=1=x_2$. Since
+$\phi\approx1.618$ and $\psi\approx-0.618$, the term $\psi^n$ tends to
+$0$ and $x_n$ is the integer nearest to $\phi^n/\sqrt5$: for $n=10$,
+$\phi^{10}/\sqrt5\approx122.99/2.236\approx55.004$ and $x_{10}=55$. The
+pole $\phi$ outside the unit circle is responsible for the growth, the
+pole $\psi$ inside for a term that dies out.
 \end{example}
+
+In general, by \cref{transforms:prop:z}(i), a simple pole $a\ne0$ of a
+rational $X$, with residue $r$, contributes $\Res(X(z)z^{n-1},a)=ra^{n-1}$
+to $x_n$: a term that tends to $0$ iff $\abs a<1$. So the unit circle
+plays for sequences the role that the imaginary axis plays for the Laplace
+transform in \cref{transforms:prop:stability}: poles inside the unit disc
+give decaying terms, poles outside give growing ones.
 
 \begin{mlthread}[Convolution kernels of state-space models]
 A discrete linear state-space model

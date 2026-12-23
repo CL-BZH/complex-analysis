@@ -11,7 +11,9 @@ spaces, \emph{Measure Theory} for the convergence theorems and Fubini's
 theorem, and \emph{Functional Analysis} for the few remarks that use it. It
 ends with the facts from real calculus that are assumed throughout. The
 statements are given in the form in which they are used, for subsets of
-$\C=\R^2$.
+$\C=\R^2$, and each entry says where this book uses the result, so that
+the appendix can be read in both directions: from a proof to the result
+it quotes, and from a result to the places that depend on it.
 \prerequisites{none.}
 \end{chapterintro}
 
@@ -34,7 +36,22 @@ From \emph{Topology}, Chapters~1--9.
         Goursat's theorem.
   \item The space of bounded continuous functions with the supremum norm is
         complete (Chapter~9).
+  \item Two continuous maps from a metric space $X$ into a metric space
+        that agree on a dense subset of $X$ are equal (Chapters~1--7):
+        each point of $X$ is a limit of points of the dense subset, and
+        both maps preserve limits. Used with $X=\Chat$ and the chordal
+        metric in \cref{conformal:prop:group}.
 \end{itemize}
+
+\begin{pitfall}[Closed and bounded is relative to the ambient space]
+The statements of this appendix are about subsets of $\C$. The Riemann
+sphere $\Chat$ of \cref{complex-plane:sec:sphere} is a different metric
+space, with the chordal metric: $\C$ is closed in $\C$ but not in $\Chat$
+(its closure there is $\Chat$), and $\Chat$ is compact while $\C$ is not.
+A sequence $z_n$ with $\abs{z_n}\to\infty$ has no limit in $\C$ and the
+limit $\infty$ in $\Chat$. \Cref{ch:conformal} uses both spaces: Möbius
+maps are homeomorphisms of $\Chat$, not of $\C$.
+\end{pitfall}
 
 % =====================================================================
 \section{Compactness}
@@ -53,7 +70,20 @@ From \emph{Topology}, Chapters~8 and~11.
         space there is $r>0$ such that every ball of radius $r$ lies in one
         member of the cover. Used in the proof of
         \cref{cauchy-theorem:prop:primitive-along}.
-  \item The distance from a compact set to a disjoint closed set is positive.
+  \item The distance from a compact set $K$ to a disjoint closed set $F$ is
+        positive: $\dist(K,F)=\inf\{\abs{z-w}:z\in K,\ w\in F\}>0$. The form
+        used most often: if $K$ is a compact subset of an open set
+        $U\ne\C$, there is $\delta>0$ such that every point at distance
+        less than $\delta$ from $K$ lies in $U$. Used in
+        \cref{cauchy-theorem:lem:radius} and in the proof of Montel's
+        theorem (\cref{conformal:thm:montel}). Both sets closed is not
+        enough: the closed sets $\{(x,0)\}$ and $\{(x,\frac1x):x>0\}$ of
+        $\R^2$ are disjoint and at distance $0$.
+  \item An infinite subset of a compact metric space has a limit point in
+        the space (a form of sequential compactness). Used to see that
+        the zeros of a non-zero entire function, which have no limit
+        point, are finitely many in each closed disc
+        (\cref{entire:thm:weierstrass}).
 \end{itemize}
 
 % =====================================================================
@@ -70,6 +100,19 @@ From \emph{Topology}, Chapter~19.
   \item The components of an open subset of $\R^n$ are open (proved here for
   $\C$
         as \cref{contour-integrals:lem:components}).
+  \item If $A$ is connected and $A\subseteq B\subseteq\cl A$, then $B$ is
+        connected; in particular the closure of a connected set is
+        connected. Used in \cref{conformal:cor:sides} to add the point
+        $\infty$ to the exterior of a circle.
+  \item A homeomorphism maps connected sets onto connected sets, hence the
+        components of a space onto the components of its image. Used in
+        \cref{conformal:cor:sides}.
+  \item A locally constant map on a connected space is constant; the form
+        used for domains of $\C$ is
+        \cref{complex-plane:prop:locally-constant}, and for the interval
+        $[0,1]$ the proofs of \cref{continuation:thm:uniqueness} and
+        \cref{continuation:thm:monodromy} show that a non-empty subset of
+        $[0,1]$ that is open and closed in $[0,1]$ is all of $[0,1]$.
 \end{itemize}
 
 % =====================================================================
@@ -170,5 +213,10 @@ differential, and the theorem on continuous partial derivatives).
   \item elementary linear algebra: an injective square linear system is
         invertible (\emph{Linear and Multilinear Algebra},
         Corollary~3.12), and $\sum_nA^n=(I-A)^{-1}$ for a matrix of norm
-        $<1$ (\emph{Functional Analysis}, Theorem~2.14).
+        $<1$ (\emph{Functional Analysis}, Theorem~2.14);
+  \item the Euclidean inner product $\langle u,v\rangle$ and norm of
+        $\C^n$, the Cauchy--Schwarz inequality
+        $\abs{\langle u,v\rangle}\le\norm u\norm v$, and the operator norm
+        $\norm A$ of a matrix, for which $\norm{Av}\le\norm A\norm v$; used
+        in the proof of \cref{transforms:prop:stability}.
 \end{itemize}
