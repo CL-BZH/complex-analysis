@@ -245,26 +245,32 @@ unbounded component.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{contour-integrals:exr:compute}: $\int\conj z\dd z$ on a
-        circle, and $\int\abs z\dd z$, $\int z^2\dd z$ along two paths
-        from $1$ to $-1$ (\stars{1}).
-  \item \exr{contour-integrals:exr:estimates}: bounds for an integral on a
-        half circle and on a segment (\stars{2}).
+  \item \exr{contour-integrals:exr:compute}: $\int_{C(0;r)}\conj z\dd
+        z=2\pi ir^2$; from $1$ to $-1$, $\int\abs z\dd z$ is $-2$ along
+        the upper half of the unit circle and $-1$ along the segment
+        $[1,-1]$, while $\int z^2\dd z=-\frac23$ along both
+        (\stars{1}).
+  \item \exr{contour-integrals:exr:estimates}: for $R>2$ and the half
+        circle $\gamma(t)=Re^{it}$, $t\in[0,\pi]$, $\bigl\lvert\int_\gamma
+        \frac{e^{iz}}{z^2+4}\dd z\bigr\rvert\le\frac{\pi R}{R^2-4}$; and
+        $\bigl\lvert\int_{[i,2+i]}\frac{\dd z}{z^4}\bigr\rvert\le2$
+        (\stars{2}).
   \item \exr{contour-integrals:exr:primitives}: $(z-c)^n$, $n\ne-1$, has
         a primitive on $\C\setminus\{c\}$ and polynomials have primitives
         on $\C$, so their integrals over closed contours (avoiding $c$
         for the powers) vanish.
-  \item \exr{contour-integrals:exr:sqrt}: there is no continuous square
-        root on $\C\setminus\{0\}$ (\stars{1}).
+  \item \exr{contour-integrals:exr:sqrt}: there is no continuous
+        $g\colon\C\setminus\{0\}\to\C$ with $g(z)^2=z$ for all $z$
+        (\stars{1}).
   \item \exr{contour-integrals:exr:product}: for closed paths
         $\gamma_1,\gamma_2\colon[a,b]\to\C\setminus\{0\}$,
         $\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$; if
         $\abs{\gamma_1(t)-\gamma_2(t)}<\abs{\gamma_1(t)}$ for all $t$,
         then $\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash''
         lemma) (\stars{2}).
-  \item \exr{contour-integrals:exr:explicit}: the winding numbers around
-        $0$ of the ellipse $\cos t+2i\sin t$ and of
-        $e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
+  \item \exr{contour-integrals:exr:explicit}: for $t\in[0,2\pi]$, the
+        winding number around $0$ is $1$ for the ellipse $\cos t+2i\sin
+        t$ and $2$ for $e^{2it}+\frac12e^{-it}$.
   \item \exr{contour-integrals:exr:jump}: crossing a segment $[p,q]$ of
         a closed contour, which the rest of the contour meets only at $p$
         and $q$, changes the winding number by $1$ (\stars{1}).

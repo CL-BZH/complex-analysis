@@ -186,6 +186,7 @@ polynomial part of its expansion at $\infty$ plus the sum of its
 principal parts at its finitely many poles.
 \end{essthm}
 
+\bookroom{10\baselineskip}
 \begin{essproof}[2]{Subtract the principal parts and use Liouville}{laurent:thm:rational}
 Let $f$ be meromorphic on $\C$ with a removable singularity or a pole at
 $\infty$. Then $f$ is holomorphic on some $\{\abs z>R\}$, so its poles lie in
@@ -215,14 +216,28 @@ constant $a_0$ by Liouville.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{laurent:exr:expansions}: the expansions of $\frac1{(z-1)(z-2)}$
-        on its three annuli, and of $z^2e^{1/z}$, $\sin\frac1z$ (\stars{3}).
-  \item \exr{laurent:exr:classify}: classify the singularities, including
-        $\infty$, of five functions (\stars{3}).
+  \item \exr{laurent:exr:expansions}: $\frac1{(z-1)(z-2)}$ equals
+        $\sum_{n\ge0}(1-2^{-n-1})z^n$ on $\abs z<1$,
+        $-\sum_{n\ge1}z^{-n}-\sum_{n\ge0}2^{-n-1}z^n$ on $1<\abs z<2$, and
+        $\sum_{n\ge1}(2^{n-1}-1)z^{-n}$ on $\abs z>2$; on $\abs z>0$,
+        $z^2e^{1/z}=\sum_{n\ge0}\frac{z^{2-n}}{n!}$ and
+        $\sin\frac1z=\sum_{k\ge0}\frac{(-1)^k}{(2k+1)!}z^{-2k-1}$
+        (\stars{3}).
+  \item \exr{laurent:exr:classify}: $\frac{1-\cos z}{z^2}$ is removable
+        at $0$ and essential at $\infty$; $\frac z{e^z-1}$ is removable
+        at $0$ with simple poles at $2\pi ik$, $k\ne0$, and
+        $\frac1{\sin z}$ has simple poles at $\pi k$, $k\in\Z$, so for
+        both $\infty$ is not an isolated singularity; $\frac1{z^2+z^4}$
+        has a pole of order $2$ at $0$, simple poles at $\pm i$, and is
+        removable at $\infty$; $\sin\frac1z$ is essential at $0$ and
+        removable at $\infty$ (\stars{3}).
   \item \exr{laurent:exr:exp-pole}: if $f$ has a pole at $c$, $e^f$ has an
         essential singularity there (\stars{1}).
-  \item \exr{laurent:exr:bernoulli}: $\frac z{e^z-1}$ has Taylor radius
-        $2\pi$; the first Bernoulli numbers (\stars{1}).
+  \item \exr{laurent:exr:bernoulli}: $\frac z{e^z-1}$ has a removable
+        singularity at $0$, and its Taylor series $\sum_{n\ge0}
+        \frac{B_n}{n!}z^n$ at $0$ has radius $2\pi$; $B_0=1$,
+        $B_1=-\frac12$, $B_2=\frac16$, and $B_n=0$ for odd $n\ge3$
+        (\stars{1}).
   \item \exr{laurent:exr:bounds}: if $f$ is holomorphic on
         $\{r<\abs z<R\}$ with $\abs f\le M$, its Laurent coefficients
         satisfy $\abs{a_n}\le M\rho^{-n}$ for $\rho\in(r,R)$ and
@@ -231,11 +246,13 @@ constant $a_0$ by Liouville.
   \item \exr{laurent:exr:quotient}: if $f$ and $g$ have poles of orders
         $m$ and $n$ at $c$, then $fg$ has a pole of order $m+n$, $f'$ one
         of order $m+1$, and $f+g$ one of order $m$ if $m>n$ (for $m=n$
-        the order can drop) (\stars{2}).
+        the order can drop); at $0$, $\frac1{z-\sin z}$ and
+        $\frac{e^z-1-z}{z^5}$ both have a pole of order $3$ (\stars{2}).
   \item \exr{laurent:exr:cot}: $\pi\cot\pi z$ is meromorphic with principal
         part $\frac1{z-k}$ at each integer $k$ (\stars{2}).
-  \item \exr{laurent:exr:rational}: the meromorphic $f$ on $\C$ tending to
-        $0$ at $\infty$ with principal parts $\frac1{z^2}$ at $0$ and
-        $\frac{-1}{z-1}$ at $1$ and no other pole (\stars{1}).
+  \item \exr{laurent:exr:rational}: the only meromorphic $f$ on $\C$
+        tending to $0$ at $\infty$, with principal parts $\frac1{z^2}$ at
+        $0$ and $\frac{-1}{z-1}$ at $1$ and no other pole, is
+        $f(z)=\frac1{z^2}-\frac1{z-1}$ (\stars{1}).
 \end{tight}
 \end{essexercises}

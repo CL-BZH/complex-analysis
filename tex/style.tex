@@ -162,6 +162,13 @@
 
 % ---------- layout -------------------------------------------------------
 \setcounter{secnumdepth}{2}
+% \bookroom{length}: start a new page unless that much room is left on the
+% current one (keeps a box of the Essentials, or a statement and its
+% figure, on one page).  It is the hard \Needspace of the package
+% needspace; the soft \needspace is not used, because under \raggedbottom
+% it can break a page that still has room.
+\newcommand{\bookroom}[1]{\par\Needspace{#1}}
+
 \setcounter{tocdepth}{1}
 \numberwithin{equation}{chapter}
 \numberwithin{figure}{chapter}

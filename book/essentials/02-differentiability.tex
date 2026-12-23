@@ -57,6 +57,7 @@ partial derivatives of $u$ and $v$ exist at $(\alpha,\beta)$ and satisfy
 $u_x=v_y$ and $u_y=-v_x$ there; moreover $f'(a)=u_x+iv_x=v_y-iu_y$.
 \end{essthm}
 
+\bookroom{7\baselineskip}
 \begin{essproof}[2]{Let $h$ tend to $0$ along two directions}{differentiability:thm:cr-necessary}
 Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$ complex
 differentiable at $a\in U$, with $c=f'(a)$ the limit of the quotient
@@ -185,6 +186,7 @@ $(u,v)$ at $a$ is $u_xv_y-u_yv_x=\abs{f'(a)}^2\ge0$; so a holomorphic map
 preserves orientation wherever $f'\ne0$.
 \end{essthm}
 
+\bookroom{10\baselineskip}
 \begin{esspitfall}
 \begin{tight}
   \item The Cauchy--Riemann equations at a point do not give complex
@@ -202,12 +204,14 @@ preserves orientation wherever $f'\ne0$.
 \end{tight}
 \end{esspitfall}
 
+\bookroom{21\baselineskip}
 \begin{essexercises}
 \begin{tight}
-  \item \exr{differentiability:exr:where}: where the functions
-        $x+iy\mapsto x^2+iy^2$, $z\mapsto z\Re z$ and $x+iy\mapsto
-        x^3-3xy^2+i(3x^2y-y^3)$ are complex differentiable, and their
-        derivatives there (\stars{2}).
+  \item \exr{differentiability:exr:where}: $x+iy\mapsto x^2+iy^2$ is
+        complex differentiable exactly on the line $y=x$, with derivative
+        $2x$ there; $z\mapsto z\Re z$ at $0$ only, with derivative $0$;
+        $x+iy\mapsto x^3-3xy^2+i(3x^2y-y^3)$ is the entire function $z^3$,
+        with derivative $3z^2$ (\stars{2}).
   \item \exr{differentiability:exr:cr-not-enough}: the function
         $f(x+iy)=\sqrt{\abs{xy}}$ satisfies the Cauchy--Riemann equations
         at $0$ without being complex differentiable there (\stars{2}).
@@ -220,9 +224,13 @@ preserves orientation wherever $f'\ne0$.
   \item \exr{differentiability:exr:constraints}: $f=u+iv$ holomorphic on
         a domain $U$ is constant if $v=u^2$ on $U$, if its values lie on
         a line, or if $\conj f$ is holomorphic on $U$ too (\stars{2}).
-  \item \exr{differentiability:exr:wirtinger}: Wirtinger derivatives of
-        simple functions, and $\Delta f=4\,\partial_z\partial_{\conj z}f$
-        for $f$ of class $C^2$.
+  \item \exr{differentiability:exr:wirtinger}: the Wirtinger derivatives
+        $\frac\partial{\partial z}$ and $\frac\partial{\partial\conj z}$
+        are $2\abs z^2$ and $z^2$ for $z^2\conj z$, $\frac12$ and
+        $\frac12$ for $\Re z$, $\conj ze^{\abs z^2}$ and $ze^{\abs z^2}$
+        for $e^{\abs z^2}$; and $\Delta f=f_{xx}+f_{yy}=4\frac\partial
+        {\partial z}\frac{\partial f}{\partial\conj z}$ for $f$ of class
+        $C^2$.
   \item \exr{differentiability:exr:parabolas}: $z\mapsto z^2$ maps the
         lines $x=a>0$ and $y=b>0$ onto two parabolas that meet at right
         angles.
@@ -233,7 +241,8 @@ preserves orientation wherever $f'\ne0$.
   \item \exr{differentiability:exr:inverse}: $z\mapsto z^2$ is a
         bijection of $\{z:\Re z>0\}$ onto $\C\setminus(-\infty,0]$; its
         inverse, the square root $g(w)=\sqrt{\abs w}e^{i\Arg(w)/2}$, is
-        holomorphic on $\C\setminus(-\infty,0]$, with derivative computed
-        by the inverse function rule (\bk{differentiability:prop:inverse}).
+        holomorphic on $\C\setminus(-\infty,0]$, with derivative
+        $g'(w)=\frac1{2g(w)}$ by the inverse function rule
+        (\bk{differentiability:prop:inverse}).
 \end{tight}
 \end{essexercises}
