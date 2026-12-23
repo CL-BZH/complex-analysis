@@ -3,30 +3,43 @@
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:compute}
-(a) $f(z)=e^z$ is entire and $1$ lies inside $C(0;2)$. Cauchy's formula for the
-second derivative (Theorem~\ref*{book-cauchy-formula:thm:taylor}) gives
-$f''(1)=\frac{2!}{2\pi i}\int_{C(0;2)}\frac{e^z}{(z-1)^3}\dd z$,
+(a) $f(z)=e^z$ is entire and $1$ lies inside $C(0;2)$, since $\abs{1-0}<2$.
+Cauchy's formula for the
+second derivative (Theorem~\ref*{book-cauchy-formula:thm:taylor} with
+$n=2$, $c=0$, $r=2$ and $z=1$) gives
+$f''(1)=\frac{2!}{2\pi i}\int_{C(0;2)}\frac{e^w}{(w-1)^3}\dd w$,
 so the integral is
-$\pi i\,f''(1)=\pi ie\approx8.540i$.
+$\frac{2\pi i}{2!}f''(1)=\pi i\,f''(1)$. Since $f''(z)=e^z$, the integral is
+$\pi ie\approx8.540i$.
 
-(b) $f(z)=\frac{\cos z}{z-3}$ is holomorphic on $\ball03$, which contains the
-closed unit disc. By Theorem~\ref*{book-cauchy-formula:thm:formula-disc} at
-$z=0$, $\int_{C(0;1)}\frac{f(z)}z\dd z=2\pi
-if(0)=2\pi i\cdot\frac1{-3}=-\frac{2\pi i}3$.
+(b) The integrand is $\frac{f(z)}z$ with $f(z)=\frac{\cos z}{z-3}$, and $f$
+is holomorphic on $\ball03$, which contains the
+closed unit disc. By Theorem~\ref*{book-cauchy-formula:thm:formula-disc}
+(with $c=0$, $r=1$) at the point
+$0$, $\int_{C(0;1)}\frac{f(z)}z\dd z=2\pi
+if(0)=2\pi i\cdot\frac{\cos0}{0-3}=-\frac{2\pi i}3$.
 
 (c) $\frac1{z^2+1}=\frac1{2i}\bigl(\frac1{z-i}-\frac1{z+i}\bigr)$,
 and both $\pm i$ lie
-inside $C(0;2)$, so the integral is $\frac{2\pi i}{2i}(1-1)=0$
-(Example~\ref*{book-contour-integrals:ex:estimate}).
+inside $C(0;2)$ ($\abs{\pm i}=1<2$). By
+Theorem~\ref*{book-cauchy-formula:thm:formula-disc} applied to the constant
+function $1$ at the points $i$ and $-i$,
+$\int_{C(0;2)}\frac{\dd z}{z-i}=\int_{C(0;2)}\frac{\dd z}{z+i}=2\pi i$, so
+the integral is $\frac1{2i}(2\pi i-2\pi i)=0$
+(as in Example~\ref*{book-contour-integrals:ex:estimate}).
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:growth}
-By Cauchy's estimate on $C(0;r)$
-(Theorem~\ref*{book-cauchy-formula:thm:estimates}),
+Let $r>0$. On the circle $\abs z=r$, $\abs{f(z)}\le A+Br^k$. By Cauchy's
+estimate on $C(0;r)$
+(Theorem~\ref*{book-cauchy-formula:thm:estimates}, with $M=A+Br^k$),
 for $n>k$,
 \[
-  \abs{f^{(n)}(0)}\le\frac{n!\,(A+Br^k)}{r^n}\longrightarrow0\qquad(r\to\infty).
+  \abs{f^{(n)}(0)}\le\frac{n!\,(A+Br^k)}{r^n}
+  =n!\Bigl(\frac A{r^n}+\frac B{r^{n-k}}\Bigr)\longrightarrow0
+  \qquad(r\to\infty),
 \]
+because $n>0$ and $n-k>0$. The left side does not depend on $r$.
 So $f^{(n)}(0)=0$ for $n>k$. The Taylor series of $f$ at $0$ converges to $f$ on
 every disc, hence on $\C$
 (Theorem~\ref*{book-cauchy-formula:thm:taylor}), and it is
@@ -35,8 +48,14 @@ the polynomial $\sum_{n\le k}\frac{f^{(n)}(0)}{n!}z^n$.
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:one-sided}
 $e^f$ is entire and $\abs{e^f}=e^{\Re f}\le e^M$.
-By Liouville it is constant, so
-$0=(e^f)'=f'e^f$, and since $e^f\ne0$, $f'=0$: $f$ is constant.
+By Liouville's theorem
+(Theorem~\ref*{book-cauchy-formula:thm:liouville}) $e^f$ is constant, so
+$0=(e^f)'=f'e^f$, and since $e^f\ne0$, $f'=0$ on $\C$: $f$ is constant
+(Proposition~\ref*{book-differentiability:prop:zero-derivative}).
+
+The bound is one-sided: nothing is assumed on $\abs f$ itself, and
+Liouville's theorem cannot be applied to $f$ directly. The exponential
+turns a bound on the real part into a bound on the modulus.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:periodic}
@@ -53,14 +72,19 @@ $f(z)=f(w)$. So $\abs f\le M$ on $\C$, and $f$ is constant by Liouville.
 $f(z)=\frac1{1+z}$, holomorphic on $\D$.
 
 (c) No. Suppose $f$ exists. Then $f(z)^2=z$ for $z=\frac1n$, a set accumulating
-at $0\in\D$, so $f^2=z$ on $\D$ by the identity theorem. Then $f(0)=0$, and if
-$f$ has a zero of order $m\ge1$ at $0$,
-$f^2$ has a zero of order $2m$; but $z$ has
-a zero of order $1$. Contradiction.
+at $0\in\D$, so $f^2=z$ on $\D$ by the identity theorem
+(Theorem~\ref*{book-cauchy-formula:thm:identity}). Then $f(0)^2=0$, so
+$f(0)=0$, and $f$ is not identically zero. By
+Proposition~\ref*{book-cauchy-formula:prop:order}, $f(z)=z^mg(z)$ with
+$m\ge1$, $g\in\Hol(\D)$ and $g(0)\ne0$. Then $z=f(z)^2=z^{2m}g(z)^2$ with
+$g(0)^2\ne0$: the function $z$ has a zero of order $2m\ge2$ at $0$. But $z$
+has a zero of order $1$ at $0$, and the order is unique. Contradiction.
 
-(d) No. The Taylor series of $f$ at $0$ would have coefficients with
-$\abs{a_n}\ge2^n$, hence radius of convergence
-at most $\frac12$; but it is at least
+(d) No. The Taylor series of $f$ at $0$ would have coefficients
+$a_n=f^{(n)}(0)/n!$ with
+$\abs{a_n}\ge2^n$. For $\abs z>\frac12$ the terms then satisfy
+$\abs{a_nz^n}\ge(2\abs z)^n\to\infty$, so the series diverges: the radius
+of convergence would be at most $\frac12$. But the radius is at least
 $\dist(0,\C\setminus\D)=1$ (Corollary~\ref*{book-cauchy-formula:cor:radius}).
 
 % ---------------------------------------------------------------------
@@ -76,14 +100,19 @@ $\abs{f(z)}\le\abs z^2$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:schwarz-preview}
-For $r<1$, Cauchy's estimate on $C(0;r)$ gives $\abs{f'(0)}\le1/r$; let $r\to1$.
+For $0<r<1$, the closed disc $\cball0r$ lies in $\D$ and $\abs f\le1$ on its
+circle, so Cauchy's estimate
+(Theorem~\ref*{book-cauchy-formula:thm:estimates} with $n=1$, $M=1$) gives
+$\abs{f'(0)}\le1/r$. Letting $r\to1$ gives $\abs{f'(0)}\le1$.
 
 Write $f(z)=\sum_{n\ge1}a_nz^n$ on $\D$ ($a_0=f(0)=0$) and
 $g(z)=\sum_{n\ge1}a_nz^{n-1}$, a power
 series with the same radius, holomorphic on
 $\D$, with $f(z)=zg(z)$ and $g(0)=f'(0)$. For $0<r<1$, on the circle $\abs z=r$,
 $\abs{g(z)}=\abs{f(z)}/r\le1/r$; by the maximum
-principle on $\ball0r$, $\abs g\le1/r$ on
+principle on the bounded domain $\ball0r$
+(Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii); $g$ is continuous on
+$\cball0r$), $\abs g\le1/r$ on
 $\ball0r$. For fixed $z\in\D$ and every
 $r\in(\abs z,1)$, $\abs{g(z)}\le1/r$; letting
 $r\to1$, $\abs{g(z)}\le1$, so $\abs{f(z)}\le\abs z$. (This is the Schwarz lemma,
@@ -111,9 +140,14 @@ while $F(0)=1$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:real-part}
-On the circle $\abs z=r<R$ the Taylor series
-$f=\sum_ka_kz^k$ converges uniformly,
-so we may integrate term by term:
+The Taylor series $f(z)=\sum_ka_kz^k$ converges on $\ball0R$
+(Theorem~\ref*{book-cauchy-formula:thm:taylor}), so its radius of
+convergence is at least $R$, and it converges uniformly on the closed disc
+$\cball0r$ for $r<R$ (Theorem~\ref*{book-power-series:thm:radius}); in
+particular on the circle $\abs z=r$. The same holds for the series of
+conjugates, whose terms have the same moduli. We may therefore integrate
+term by term, using $\int_0^{2\pi}e^{imt}\dd t=0$ for every integer $m\ne0$
+and $=2\pi$ for $m=0$:
 \[
   \int_0^{2\pi}f(re^{it})e^{-int}\dd t=\sum_ka_kr^k\int_0^{2\pi}e^{i(k-n)t}\dd t
   =2\pi a_nr^n,
