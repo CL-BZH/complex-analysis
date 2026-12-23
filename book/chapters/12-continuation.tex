@@ -661,16 +661,16 @@ $1$); so the bracket is $0$ for $s$ near $t$. Thus $(f_t,D_t)$ is a
 continuation along $\gamma$, with $f_0=\Log$ on $\ball11$. Its value at
 the end point is $f_1(\gamma(1))=\ln\abs{\gamma(1)}+i\theta(1)$.
 
+
+\begin{center}
+\begin{minipage}{\linewidth}
 \emph{Two paths, two values} (\cref{continuation:fig:monodromy}).
 For the upper half circle $\gamma_+(t)=e^{i\pi t}$, $\theta(t)=\pi t$ and
 the value at $\gamma_+(1)=-1$ is $i\pi$. For the lower half circle
 $\gamma_-(t)=e^{-i\pi t}$, $\theta(t)=-\pi t$ and the value at $-1$ is
 $-i\pi$. The germs at $-1$ differ by $2\pi i$. This does not contradict
 \cref{continuation:thm:monodromy}(i): $\gamma_+$ and $\gamma_-$ are not
-homotopic in $U$ with fixed end points.
-
-\begin{center}
-\begin{minipage}{\linewidth}
+homotopic in $U$ with fixed end points.\par\medskip
 \centering
 \begin{tikzpicture}[scale=1.2]
   \draw[-{Stealth}, gray] (-1.5,0) -- (1.6,0);
@@ -740,7 +740,7 @@ $z\mapsto\overline{f(\bar z)}$ continues $f$ to the other side. Two
 things must be checked: that the mirror image is holomorphic (two
 conjugations cancel), and that gluing two holomorphic functions along a
 line where they agree continuously gives a holomorphic function. The
-second point is the lemma below; it is not obvious, because a continuous
+second point is \cref{continuation:lem:line}; it is not obvious, because a continuous
 function need not be differentiable where two differentiable pieces
 meet (think of $\abs x$ on $\R$).
 
@@ -1000,34 +1000,6 @@ of germs, the \emph{complete analytic function}, which may take several values
 over the same point. Riemann's idea was to build a surface spread over the
 plane on which all these germs fit together into one single-valued function.
 
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=8.2cm, height=6cm, view={25}{28}, xlabel={$\Re z$},
-  ylabel={$\Im z$}, zlabel={$\Re w$}, ztick={-1,0,1}, xtick={-1,0,1},
-  ytick={-1,0,1},
-  colormap={blues}{color=(bookexample!70) color=(bookaccent!30)
-    color=(bookaccent)}]
-  \addplot3[surf, shader=faceted interp, opacity=0.85, domain=0:1,
-    y domain=0:4*pi, samples=9, samples y=73, z buffer=sort]
-    ({x*cos(deg(y))},{x*sin(deg(y))},{sqrt(x)*cos(deg(y/2))});
-\end{axis}
-\end{tikzpicture}
-\captionof{figure}{The Riemann surface $w^2=z$ of the square root
-(\cref{continuation:ex:sqrt} below) over the disc $\abs z\le1$, plotted from
-the formula: above $z=re^{i\theta}$, $0\le\theta<4\pi$, the height is
-$\Re w=\sqrt r\cos\frac\theta2$ (colour from orange, $\Re w=-1$, to dark
-blue, $\Re w=1$). Above each $z\ne0$ there are two points, at opposite
-heights; one turn around the origin leads from one to the other, and two
-turns come back. The line along the negative real axis where the picture
-crosses itself is an artefact of drawing only $\Re w$: there the two
-points have the same real part $0$ but different imaginary parts
-$\pm\sqrt{\abs z}$, and the surface $S$ does not meet itself.}
-\label{continuation:fig:sqrt-surface}
-\end{minipage}
-\end{center}
-
 \begin{example}[The square root]
 \label{continuation:ex:sqrt}
 Let $S=\{(z,w)\in\C^2:w^2=z\}$. The map
@@ -1046,6 +1018,34 @@ roots are $\sqrt z$ (principal) and $-\sqrt z$, so the part of $S$ above
 the slit plane is the disjoint union of the graphs
 $\{(z,\sqrt z)\}$ and $\{(z,-\sqrt z)\}$, the two \emph{sheets}; each is
 mapped homeomorphically onto the slit plane by $p$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm, height=6cm, view={25}{28}, xlabel={$\Re z$},
+  ylabel={$\Im z$}, zlabel={$\Re w$}, ztick={-1,0,1}, xtick={-1,0,1},
+  ytick={-1,0,1},
+  colormap={blues}{color=(bookexample!70) color=(bookaccent!30)
+    color=(bookaccent)}]
+  \addplot3[surf, shader=faceted interp, opacity=0.85, domain=0:1,
+    y domain=0:4*pi, samples=9, samples y=73, z buffer=sort]
+    ({x*cos(deg(y))},{x*sin(deg(y))},{sqrt(x)*cos(deg(y/2))});
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The Riemann surface $w^2=z$ of the square root
+(\cref{continuation:ex:sqrt}) over the disc $\abs z\le1$, plotted from
+the formula: above $z=re^{i\theta}$, $0\le\theta<4\pi$, the height is
+$\Re w=\sqrt r\cos\frac\theta2$ (colour from orange, $\Re w=-1$, to dark
+blue, $\Re w=1$). Above each $z\ne0$ there are two points, at opposite
+heights; one turn around the origin leads from one to the other, and two
+turns come back. The line along the negative real axis where the picture
+crosses itself is an artefact of drawing only $\Re w$: there the two
+points have the same real part $0$ but different imaginary parts
+$\pm\sqrt{\abs z}$, and the surface $S$ does not meet itself.}
+\label{continuation:fig:sqrt-surface}
+\end{minipage}
+\end{center}
 
 \emph{Gluing.} For $x<0$ and $\eps\to0^+$,
 $\sqrt{x+i\eps}\to i\sqrt{\abs x}$ and
@@ -1080,14 +1080,7 @@ $\C\setminus(-\infty,0]$ these form infinitely many sheets,
 the graphs of $\Log+2\pi ik$, $k\in\Z$. For $x<0$,
 $\Log(x+i\eps)+2\pi ik\to\ln\abs x+i\pi(2k+1)$ and
 $\Log(x-i\eps)+2\pi i(k+1)\to\ln\abs x+i\pi(2k+1)$ as $\eps\to0^+$: the
-upper edge of sheet $k$ is glued to the lower edge of sheet $k+1$. The
-result is an infinite spiral
-staircase (\cref{continuation:fig:log-surface}), with no branch point:
-no point of $S$ lies above $z=0$. The closed path $e^{2\pi it}$ in the
-plane is the projection of the path $t\mapsto(e^{2\pi it},2\pi it)$ on
-$S$, which is not closed: it climbs from $(1,0)$ to $(1,2\pi i)$, one
-level up. This is \cref{continuation:ex:log} seen on the surface.
-\end{example}
+upper edge of sheet $k$ is glued to the lower edge of sheet $k+1$.
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -1111,6 +1104,14 @@ staircase, from one branch $\Log+2\pi ik$ to the next.}
 \label{continuation:fig:log-surface}
 \end{minipage}
 \end{center}
+
+The result is an infinite spiral
+staircase (\cref{continuation:fig:log-surface}), with no branch point:
+no point of $S$ lies above $z=0$. The closed path $e^{2\pi it}$ in the
+plane is the projection of the path $t\mapsto(e^{2\pi it},2\pi it)$ on
+$S$, which is not closed: it climbs from $(1,0)$ to $(1,2\pi i)$, one
+level up. This is \cref{continuation:ex:log} seen on the surface.
+\end{example}
 
 In general, an algebraic equation $P(z,w)=0$, with $P$ an irreducible
 polynomial, defines a surface in $\C^2$ which,

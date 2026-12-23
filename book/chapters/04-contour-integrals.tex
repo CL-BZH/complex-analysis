@@ -700,7 +700,8 @@ is $0$. The path $t\mapsto c+re^{ikt}$, $t\in[0,2\pi]$, winds
 $k$ times around $c$ ($\theta(t)=kt$).
 \end{example}
 
-\begin{intuition}
+\begin{intuition}[In words: the crossing rule]
+\label{contour-integrals:crossing-rule}
 To compute $\wind\gamma c$ by eye, draw a ray from $c$ to infinity that
 crosses $\gamma$ transversally, and count the crossings: $+1$ for each
 crossing where $\gamma$ goes anticlockwise as seen from $c$, $-1$ for each
@@ -735,16 +736,17 @@ points (computed from \cref{contour-integrals:def:winding} by
 \texttt{tools/winding\_numbers.py}):
 $2$ inside the small loop ($a=\frac14$), $1$ between the loops ($a=1$), and
 $0$ outside ($a=-\frac12$). A ray from $\frac14$ to the right crosses the
-path twice anticlockwise, as the rule above predicts.}
+path twice anticlockwise, as the crossing rule
+(p.~\pageref{contour-integrals:crossing-rule}) predicts.}
 \label{contour-integrals:fig:winding}
 \end{figure}
 
 \input{figures/ch04-arguments}
-\Cref{contour-integrals:fig:arguments} shows
-\cref{contour-integrals:def:winding} at work for the three marked points of
-the limaçon.
 \begin{center}
 \begin{minipage}{\linewidth}
+\Cref{contour-integrals:fig:arguments} shows
+\cref{contour-integrals:def:winding} at work for the three marked points of
+the limaçon.\par\medskip
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=10cm, height=6cm, axis lines=left, xmin=0, xmax=6.6,

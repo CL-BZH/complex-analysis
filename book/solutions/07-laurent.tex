@@ -124,20 +124,66 @@ Theorem~\ref*{book-laurent:thm:riemann}(iv) applies.)
 
 % ---------------------------------------------------------------------
 \solution{laurent:exr:quotient}
-Write $g=(z-c)^kg_1$ and $h=(z-c)^\ell h_1$ with $g_1(c)\ne0$, $h_1(c)\ne0$
-(Proposition~\ref*{book-cauchy-formula:prop:order}). Near $c$,
-$\frac gh=(z-c)^{k-\ell}\frac{g_1}{h_1}$, and
-$g_1/h_1$ is holomorphic and non-zero at $c$.
-If $\ell>k$, this is a pole of order $\ell-k$
-(Theorem~\ref*{book-laurent:thm:poles});
-if $\ell\le k$, it is holomorphic at $c$
-(with a zero of order $k-\ell$ if $k>\ell$).
+By Theorem~\ref*{book-laurent:thm:poles}(ii), there are a disc $\ball c\rho$
+and functions $F,G$ holomorphic on $\ball c\rho$ with $F(c)\ne0$,
+$G(c)\ne0$ and
+\[
+  f(z)=\frac{F(z)}{(z-c)^m},\qquad g(z)=\frac{G(z)}{(z-c)^n}
+  \qquad(0<\abs{z-c}<\rho).
+\]
+In each case below we write the new function as
+$\frac{\text{numerator}}{(z-c)^p}$ with a numerator that is holomorphic
+on $\ball c\rho$ and non-zero at $c$; the same
+Theorem~\ref*{book-laurent:thm:poles}(ii), read from right to left, then
+says that $c$ is a pole of order $p$.
 
-$\frac{\sin z}{z^4}$: $\sin$ has a zero of
-order $1$ at $0$, so a pole of order $3$.
-$\frac{e^z-1-z}{z^5}$: $e^z-1-z=\frac{z^2}2+\cdots$
-has a zero of order $2$, so a pole of
-order $3$.
+(a) \emph{The product.} On the punctured disc,
+$f(z)g(z)=\frac{F(z)G(z)}{(z-c)^{m+n}}$. The numerator $FG$ is
+holomorphic on $\ball c\rho$ and $F(c)G(c)\ne0$. So $fg$ has a pole of
+order $m+n$ at $c$.
+
+\emph{The derivative.} By the quotient rule, on the punctured disc,
+\[
+  f'(z)=\frac{F'(z)}{(z-c)^m}-\frac{mF(z)}{(z-c)^{m+1}}
+  =\frac{(z-c)F'(z)-mF(z)}{(z-c)^{m+1}} .
+\]
+The numerator $N(z)=(z-c)F'(z)-mF(z)$ is holomorphic on $\ball c\rho$
+($F'$ is holomorphic, Theorem~\ref*{book-cauchy-formula:thm:taylor}), and
+$N(c)=0\cdot F'(c)-mF(c)=-mF(c)\ne0$. So $f'$ has a pole of order $m+1$
+at $c$.
+
+(b) \emph{The case $m>n$.} On the punctured disc,
+\[
+  f(z)+g(z)=\frac{F(z)}{(z-c)^m}+\frac{(z-c)^{m-n}G(z)}{(z-c)^m}
+  =\frac{F(z)+(z-c)^{m-n}G(z)}{(z-c)^m} .
+\]
+Since $m-n\ge1$, the numerator is holomorphic on $\ball c\rho$ and its
+value at $c$ is $F(c)+0=F(c)\ne0$. So $f+g$ has a pole of order $m$ at
+$c$: the pole of higher order wins.
+
+\emph{The case $m=n$.} Here $f+g=\frac{F+G}{(z-c)^m}$, and the numerator
+may vanish at $c$. For $f(z)=\frac1z$ and $g(z)=-\frac1z$ at $c=0$
+($m=n=1$), $f+g=0$ on $\C\setminus\{0\}$: a removable singularity. For
+$f(z)=\frac1{z^2}$ and $g(z)=-\frac1{z^2}+\frac1z=\frac{-1+z}{z^2}$
+($m=n=2$; the numerator $-1+z$ is non-zero at $0$), $f+g=\frac1z$ has a
+pole of order $1<2$.
+
+(c) \emph{$\frac1{z-\sin z}$.} From the series of the sine,
+\[
+  z-\sin z=\frac{z^3}{3!}-\frac{z^5}{5!}+\cdots
+  =z^3\Bigl(\frac16-\frac{z^2}{120}+\cdots\Bigr),
+\]
+and the series in the bracket has the value $\frac16\ne0$ at $0$. So
+$h(z)=z-\sin z$ has a zero of order $\ell=3$ at $0$, the numerator $1$
+has order $k=0$, and $\frac1{z-\sin z}$ has a pole of order
+$\ell-k=3$ at $0$.
+
+\emph{$\frac{e^z-1-z}{z^5}$.} The numerator is
+$e^z-1-z=\frac{z^2}2+\frac{z^3}6+\cdots=z^2\bigl(\frac12+\frac z6+\cdots
+\bigr)$, with a zero of order $k=2$ at $0$; the denominator $z^5$ has a
+zero of order $\ell=5$. So the quotient has a pole of order
+$\ell-k=5-2=3$ at $0$. Check: $\frac{e^z-1-z}{z^5}=\frac1{2z^3}
++\frac1{6z^2}+\cdots$, whose lowest power is $z^{-3}$.
 
 % ---------------------------------------------------------------------
 \solution{laurent:exr:cot}

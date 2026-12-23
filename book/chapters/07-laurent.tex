@@ -276,6 +276,22 @@ converges to $f$ on the annulus is the Laurent expansion. In practice:
 \end{itemize}
 \end{keyidea}
 
+\begin{mlthread}[Two-sided sequences and the $z$-transform]
+A filter in signal processing, or a linear layer acting along time in a
+sequence model, is described by its impulse response $(h_n)_{n\in\Z}$ and its
+\emph{transfer function} $H(z)=\sum_nh_nz^{-n}$, a Laurent series. Its region of
+convergence is an annulus $r<\abs z<R$. The filter is causal ($h_n=0$ for $n<0$)
+iff $H$ has no positive powers of $z$, so
+the annulus extends to $\infty$; and it
+is bounded-input bounded-output stable iff $\sum\abs{h_n}<\infty$, which implies
+that the closed annulus contains the unit
+circle. Together: a causal stable rational
+filter has all its poles inside the unit disc. The same function evaluated
+on the unit circle, $H(e^{i\omega})$, is the
+frequency response. \Cref{ch:transforms}
+develops the $z$-transform.
+\end{mlthread}
+
 % the example and its figure are kept on one page
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -329,22 +345,6 @@ the first two, $1$ for the third).}
 \label{laurent:fig:three}
 \end{minipage}
 \end{center}
-
-\begin{mlthread}[Two-sided sequences and the $z$-transform]
-A filter in signal processing, or a linear layer acting along time in a
-sequence model, is described by its impulse response $(h_n)_{n\in\Z}$ and its
-\emph{transfer function} $H(z)=\sum_nh_nz^{-n}$, a Laurent series. Its region of
-convergence is an annulus $r<\abs z<R$. The filter is causal ($h_n=0$ for $n<0$)
-iff $H$ has no positive powers of $z$, so
-the annulus extends to $\infty$; and it
-is bounded-input bounded-output stable iff $\sum\abs{h_n}<\infty$, which implies
-that the closed annulus contains the unit
-circle. Together: a causal stable rational
-filter has all its poles inside the unit disc. The same function evaluated
-on the unit circle, $H(e^{i\omega})$, is the
-frequency response. \Cref{ch:transforms}
-develops the $z$-transform.
-\end{mlthread}
 
 % =====================================================================
 \section{Isolated singularities}
@@ -568,7 +568,8 @@ In both cases $c$ is not an essential singularity of $f$.
 
 \begin{keyidea}[Recognising the type from the behaviour of $f$]
 \label{laurent:trichotomy}
-Let $c$ be an isolated singularity of $f$. The three theorems above give a
+Let $c$ be an isolated singularity of $f$.
+\Cref{laurent:thm:riemann,laurent:thm:poles,laurent:thm:casorati} give a
 test that does not need the Laurent series:
 \begin{itemize}
   \item $c$ is \emph{removable} iff $f$ is bounded near $c$, iff $f(z)$
@@ -939,6 +940,7 @@ is essential; for $\tan z$ the poles $\frac\pi2+k\pi$ accumulate at
 $\infty$, which is not an isolated singularity.
 
 \begin{remark}[Partial fractions]
+\label{laurent:rem:partial-fractions}
 A rational function is meromorphic on $\C$
 (\cref{laurent:prop:meromorphic}(i)) with a removable singularity or a
 pole at $\infty$ (\cref{laurent:prop:infinity}(iii)), so the proof applies
@@ -1027,13 +1029,19 @@ $\rho\in(r,R)$ and every $n\in\Z$. Deduce that if
 $\abs{f(z)}\le C\abs z^{-1/2}$ on $0<\abs z<1$, then $0$ is removable.
 \end{exercise}
 
-\begin{exercise}[Order of a pole of a quotient]
+\begin{exercise}[Orders of poles under the operations]
 \label{laurent:exr:quotient}
-Let $g,h$ be holomorphic at $c$, with zeros
-of orders $k\ge0$ and $\ell\ge1$ at $c$
-(order $0$ meaning $g(c)\ne0$). Show that $g/h$ has a pole of order $\ell-k$ if
-$\ell>k$, and a removable singularity otherwise. Find the order of the pole of
-$\frac{\sin z}{z^4}$ and of $\frac{e^z-1-z}{z^5}$ at $0$.
+Let $f$ and $g$ have poles at $c$, of orders $m\ge1$ and $n\ge1$.
+(a) Show that $fg$ has a pole of order $m+n$ at $c$, and that $f'$ has a
+pole of order $m+1$ at $c$.
+(b) Show that $f+g$ has a pole of order $m$ at $c$ if $m>n$. For $m=n$,
+give an example where $f+g$ has a removable singularity at $c$, and one
+where $f+g$ has a pole of order smaller than $m$.
+(c) With the key idea ``The order of a pole of a quotient''
+(p.~\pageref{laurent:quotient}), find the order of the pole at $0$ of
+$\frac1{z-\sin z}$ and of $\frac{e^z-1-z}{z^5}$.
+\hint{for (a) and (b), write $f=\frac F{(z-c)^m}$ and
+$g=\frac G{(z-c)^n}$ as in \cref{laurent:thm:poles}(ii).}
 \end{exercise}
 
 \begin{exercise}[Meromorphic and periodic]

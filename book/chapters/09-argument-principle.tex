@@ -136,6 +136,7 @@ $a=0$ and $0$ for $a=-2$ (\cref{contour-integrals:ex:winding-circle}); the
 sum is $2-1-0=1$.
 
 \begin{remark}[Why ``argument'']
+\label{argument-principle:rem:argument}
 If $\gamma\colon[\alpha,\beta]\to U$ is a
 closed contour avoiding the zeros and poles of
 $f$, then $f\circ\gamma$ is a closed contour avoiding $0$, and by the chain rule
@@ -252,55 +253,17 @@ $\frac{g'}g=\frac{f'}f+\frac{h'}h$. Integrating over $\Gamma$ and using
 \end{proof}
 
 \begin{intuition}
-By the remark on the word ``argument'', $N_D(f)$ is the number of turns of
+By \cref{argument-principle:rem:argument}, $N_D(f)$ is the number of turns of
 the curve $f\circ\gamma$ around $0$. Think of a person walking a dog
 around a tree planted at $0$: the person is at $f(z)$, the dog at $g(z)$,
 and the leash has the length $\abs{f(z)-g(z)}$. If the leash is always
 shorter than the distance $\abs{f(z)}$ from the person to the tree, the
 dog cannot go round the tree on its own: the person and the dog make the
 same number of turns around the tree. The left panel of
-\cref{argument-principle:fig:locating} shows such a walk.
+\cref{argument-principle:fig:locating} shows such a walk: the person is at
+$f(z)=3z$ and the dog at $g(z)=z^5+3z+1$ while $z$ runs once round the unit
+circle (the polynomial of \cref{argument-principle:ex:locating} below).
 \end{intuition}
-
-The inequality is used as $\abs{f-g}<\abs f$ with $g=f+(\text{small})$: a
-dominant term $f$, whose zeros are known, controls the zeros of $g$. The
-dominant term depends on the contour: for $z^5+3z+1$ it is $3z$ on the unit
-circle and $z^5$ on $\abs z=2$ (\cref{argument-principle:ex:locating}).
-
-\begin{pitfall}[The inequality must hold on the whole contour]
-\label{argument-principle:rouche-strict}
-Let $f(z)=z$ and $D=\D$, bounded by the unit circle. For $g(z)=z-2$,
-$\abs{f-g}=2>1=\abs f$ on the circle, and indeed $N_D(f)=1$ but
-$N_D(g)=0$: a large perturbation can push a zero out of $D$. For
-$g(z)=z-1$, $\abs{f-g}=1=\abs f$ on the circle: the inequality is not
-strict, and $g$ has its zero \emph{on} the contour, where zeros cannot be
-counted. Rouch\'e's theorem compares numbers of zeros; it says nothing of
-where in $D$ the zeros are.
-\end{pitfall}
-
-\begin{example}[Locating zeros]
-\label{argument-principle:ex:locating}
-(a) $p(z)=z^5+3z+1$. On $\abs z=1$, take $f(z)=3z$ and $g=p$:
-$\abs{p(z)-3z}=\abs{z^5+1}\le\abs z^5+1=2<3=\abs{3z}$. The function $3z$
-has exactly one zero in the unit disc (a simple zero at $0$), so $p$ has
-exactly one zero in the unit disc. On
-$\abs z=2$, take $f(z)=z^5$:
-$\abs{p(z)-z^5}=\abs{3z+1}\le3\cdot2+1=7<32=\abs{z^5}$. The function $z^5$
-has five zeros in $\ball02$ (the zero $0$, of order $5$), so all five
-zeros of $p$ lie in $\ball02$. By Rouch\'e's theorem $p$ has no zero on the
-circle $\abs z=1$; hence $5-1=4$ zeros lie in the annulus $1<\abs z<2$.
-
-(b) The fundamental theorem of algebra again:
-let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
-and $r>\max(1,\sum_k\abs{a_k})$. On $\abs z=r$, since $r^k\le r^{n-1}$ for
-$k\le n-1$,
-\[
-  \abs{p(z)-z^n}\le\sum_{k=0}^{n-1}\abs{a_k}r^k
-  \le r^{n-1}\sum_{k=0}^{n-1}\abs{a_k}<r^{n-1}\cdot r=\abs{z^n};
-\]
-so $p$ has $n$ zeros in $\ball0r$, like $z^n$. This also bounds the zeros:
-they all have modulus less than $\max(1,\sum_k\abs{a_k})$ or equal to it.
-\end{example}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -346,6 +309,46 @@ $3$, so both curves make the same number of turns around $0$.}
 \label{argument-principle:fig:locating}
 \end{minipage}
 \end{center}
+
+The inequality is used as $\abs{f-g}<\abs f$ with $g=f+(\text{small})$: a
+dominant term $f$, whose zeros are known, controls the zeros of $g$. The
+dominant term depends on the contour: for $z^5+3z+1$ it is $3z$ on the unit
+circle and $z^5$ on $\abs z=2$ (\cref{argument-principle:ex:locating}).
+
+\begin{pitfall}[The inequality must hold on the whole contour]
+\label{argument-principle:rouche-strict}
+Let $f(z)=z$ and $D=\D$, bounded by the unit circle. For $g(z)=z-2$,
+$\abs{f-g}=2>1=\abs f$ on the circle, and indeed $N_D(f)=1$ but
+$N_D(g)=0$: a large perturbation can push a zero out of $D$. For
+$g(z)=z-1$, $\abs{f-g}=1=\abs f$ on the circle: the inequality is not
+strict, and $g$ has its zero \emph{on} the contour, where zeros cannot be
+counted. Rouch\'e's theorem compares numbers of zeros; it says nothing of
+where in $D$ the zeros are.
+\end{pitfall}
+
+\begin{example}[Locating zeros]
+\label{argument-principle:ex:locating}
+(a) $p(z)=z^5+3z+1$. On $\abs z=1$, take $f(z)=3z$ and $g=p$:
+$\abs{p(z)-3z}=\abs{z^5+1}\le\abs z^5+1=2<3=\abs{3z}$. The function $3z$
+has exactly one zero in the unit disc (a simple zero at $0$), so $p$ has
+exactly one zero in the unit disc. On
+$\abs z=2$, take $f(z)=z^5$:
+$\abs{p(z)-z^5}=\abs{3z+1}\le3\cdot2+1=7<32=\abs{z^5}$. The function $z^5$
+has five zeros in $\ball02$ (the zero $0$, of order $5$), so all five
+zeros of $p$ lie in $\ball02$. By Rouch\'e's theorem $p$ has no zero on the
+circle $\abs z=1$; hence $5-1=4$ zeros lie in the annulus $1<\abs z<2$.
+
+(b) The fundamental theorem of algebra again:
+let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
+and $r>\max(1,\sum_k\abs{a_k})$. On $\abs z=r$, since $r^k\le r^{n-1}$ for
+$k\le n-1$,
+\[
+  \abs{p(z)-z^n}\le\sum_{k=0}^{n-1}\abs{a_k}r^k
+  \le r^{n-1}\sum_{k=0}^{n-1}\abs{a_k}<r^{n-1}\cdot r=\abs{z^n};
+\]
+so $p$ has $n$ zeros in $\ball0r$, like $z^n$. This also bounds the zeros:
+they all have modulus less than $\max(1,\sum_k\abs{a_k})$ or equal to it.
+\end{example}
 
 \begin{mlthread}[Counting eigenvalues with contour integrals]
 If $A$ is an $n\times n$ matrix with

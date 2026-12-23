@@ -53,6 +53,7 @@ three are the real parts of $z^2$, $-\frac i2z^2$ and $e^z$, and this is no
 accident.
 
 \paragraph{Real parts of holomorphic functions are harmonic.}
+\label{harmonic:real-parts}
 If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$: $f'$ is holomorphic
 (\cref{cauchy-formula:thm:taylor}), $\partial_xf=f'$ and $\partial_yf=if'$
 (\cref{differentiability:thm:cr-necessary}), and induction gives
@@ -117,11 +118,16 @@ $G(z)=z^2=(x^2-y^2)+2ixy$. Here $\Re G=u$ already, so $f(z)=z^2$ and
 $v=2xy$; the other conjugates are $2xy+c$, $c\in\R$. Alternatively,
 integrate the Cauchy--Riemann equations directly: $v_y=u_x=2x$ gives
 $v=2xy+\psi(x)$ for some function $\psi$, and then
-$v_x=2y+\psi'(x)$ must equal $-u_y=2y$; so $\psi'=0$ and $v=2xy+c$
-(\cref{harmonic:fig:conjugate}).
+$v_x=2y+\psi'(x)$ must equal $-u_y=2y$; so $\psi'=0$ and $v=2xy+c$.
 
 \begin{center}
 \begin{minipage}{\linewidth}
+The level curves of $u$ and of a conjugate $v$ cross at right angles at
+every point where $f'\ne0$: by the Cauchy--Riemann equations
+$v_x=-u_y$, $v_y=u_x$, the gradients $(u_x,u_y)$ and $(v_x,v_y)$ satisfy
+$u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$, and a level curve is perpendicular to
+the gradient. \Cref{harmonic:fig:conjugate} shows the two families for
+$f(z)=z^2$.\par\medskip
 \centering
 \begin{tikzpicture}[scale=1.25]
   \begin{scope}
@@ -164,13 +170,6 @@ $\frac\pi4$.}
 \end{minipage}
 \end{center}
 
-The level curves of $u$ and of a conjugate $v$ cross at right angles at
-every point where $f'\ne0$: by the Cauchy--Riemann equations
-$v_x=-u_y$, $v_y=u_x$, the gradients $(u_x,u_y)$ and $(v_x,v_y)$ satisfy
-$u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$, and a level curve is perpendicular to
-the gradient. \Cref{harmonic:fig:conjugate} shows the two families for
-$f(z)=z^2$.
-
 \begin{corollary}[Local structure]
 \label{harmonic:cor:local}
 A harmonic function is, on every disc contained in its domain, the real part
@@ -182,7 +181,8 @@ derivatives are harmonic.
 A disc is simply connected, so
 \cref{harmonic:thm:conjugate} gives a holomorphic $f$ on the disc with
 $u=\Re f$. The function
-$f$ is $C^\infty$ (as recalled after \cref{harmonic:def:harmonic}), hence
+$f$ is $C^\infty$ (paragraph ``Real parts of holomorphic functions are
+harmonic'', p.~\pageref{harmonic:real-parts}), hence
 so is $u$. From $f'=u_x-iu_y$,
 $u_x=\Re f'$ and $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic
 functions, hence harmonic; by induction, so are all partial derivatives.

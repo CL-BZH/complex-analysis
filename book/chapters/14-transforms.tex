@@ -627,7 +627,8 @@ $t>0$,
 
 \begin{proof}
 \emph{Step 1: the inverse transform.}
-By partial fractions (\cref{laurent:thm:rational} and the remark after it),
+By partial fractions
+(\cref{laurent:thm:rational,laurent:rem:partial-fractions}),
 $F(s)=\sum_{k,j}\frac{c_{kj}}{(s-s_k)^j}$, a
 finite sum with $j\ge1$ (no polynomial part, since
 $\deg P<\deg Q$). Since $e^{st}=e^{s_kt}\sum_i\frac{t^i(s-s_k)^i}{i!}$,
@@ -837,6 +838,8 @@ Step~4. If $\Re s_k\ge0$ for some $k$, the solution $e^{s_kt}$ (Step~3)
 has modulus $e^{t\Re s_k}\ge1$.
 \end{proof}
 
+\paragraph{Resonance.}
+\label{transforms:resonance}
 A pole of order $m$ of $\Lap y$ on the imaginary axis gives a term
 $ct^{m-1}e^{s_kt}$ with $c\ne0$ (Step~1 of the proof of
 \cref{transforms:thm:bromwich}: $c$ is a multiple of the leading

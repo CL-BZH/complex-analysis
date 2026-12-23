@@ -378,61 +378,6 @@ by \cref{cauchy-formula:thm:taylor}. If $U=\C$, the same theorem gives
 convergence on $\ball cR$ for every $R>0$, so the radius is $\infty$.
 \end{proof}
 
-\begin{example}[Why $\frac1{1+x^2}$ has radius $1$]
-\label{cauchy-formula:ex:radius}
-On the real line, $\frac1{1+x^2}$ is perfectly smooth, yet its Taylor series
-$\sum(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$ the reason is
-visible: $\frac1{1+z^2}$ is holomorphic on $\C\setminus\{i,-i\}$, and the series
-cannot converge on a disc containing $\pm i$, where the function is
-unbounded. By \cref{cauchy-formula:cor:radius}, the Taylor series at $c=1$ has
-radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$. Indeed, if it
-converged on a disc $\ball1\rho$ with $\rho>\sqrt2$, its sum $g$ would be
-continuous there (\cref{power-series:thm:holomorphic}) and equal to
-$\frac1{1+z^2}$ on $\ball1{\sqrt2}$ (\cref{cauchy-formula:thm:taylor}).
-Then $g(z)\to g(i)$ as $z\to i$ inside $\ball1{\sqrt2}$, whereas
-$\abs{\frac1{1+z^2}}\to\infty$.
-\end{example}
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[name=L, width=7cm, height=5.4cm, axis lines=left,
-  xmin=-1.45, xmax=1.45, ymin=-0.6, ymax=1.6, xtick={-1,0,1},
-  ytick={0,0.5,1}, extra y ticks={0}, extra y tick labels={},
-  extra y tick style={grid=major}, samples=200, domain=-1.4:1.4,
-  title={on the real line}]
-  \addplot[very thick, bookaccent] {1/(1+x^2)};
-  \addplot[thick, bookexample] {(1-(-x^2)^5)/(1+x^2)};
-  \addplot[thick, bookpitfall, dashed] {(1-(-x^2)^6)/(1+x^2)};
-\end{axis}
-\begin{scope}[shift={(8.6,2)}, scale=1.05]
-  \fill[bookaccent!12] (0,0) circle (1);
-  \draw[bookaccent, thick] (0,0) circle (1);
-  \draw[bookexample, thick, dashed] (1,0) circle (1.41421);
-  \draw[-{Stealth}] (-1.5,0) -- (2.7,0) node[right] {$\Re$};
-  \draw[-{Stealth}] (0,-1.7) -- (0,1.8) node[above] {$\Im$};
-  \foreach \y in {1,-1}{\fill[bookpitfall] (0,\y) circle (2pt);}
-  \node[bookpitfall, left, font=\small] at (0,1.12) {$i$};
-  \node[bookpitfall, left, font=\small] at (0,-1.12) {$-i$};
-  \fill (1,0) circle (1pt) node[below right, font=\small, inner sep=1.5pt]
-    {$1$};
-  \node[font=\small] at (1.4,2.0) {in $\C$};
-\end{scope}
-\end{tikzpicture}
-\captionof{figure}{\Cref{cauchy-formula:ex:radius}. Left: $\frac1{1+x^2}$
-(blue)
-and the partial sums $\sum_{n\le N}(-1)^nx^{2n}=\frac{1-(-x^2)^{N+1}}
-{1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed), computed from this closed
-form. They differ from the function by $\frac{(-x^2)^{N+1}}{1+x^2}$, which
-tends to $0$ as $N\to\infty$ for $\abs x<1$; beyond, they fly apart.
-Right: the disc of convergence at $0$ (shaded) is limited by the poles
-$\pm i$; the series at $1$ converges on the dashed disc of radius
-$\sqrt2$.}
-\label{cauchy-formula:fig:radius}
-\end{minipage}
-\end{center}
-
 \begin{pitfall}[``At least'', not ``equal'']
 \label{cauchy-formula:radius-larger}
 The radius of convergence can be larger than $\dist(c,\C\setminus U)$. Let
@@ -503,6 +448,61 @@ the axis, whereas $\Log$ jumps by $2\pi i$ there: for $x<0$,
 $\Log(x+iy)\to\ln\abs x+i\pi$ as $y\to0^+$ and
 $\Log(x+iy)\to\ln\abs x-i\pi$ as $y\to0^-$ (\cref{ch:power-series}). Hence
 $g=\Log+2\pi i$ below the axis.
+
+\begin{example}[Why $\frac1{1+x^2}$ has radius $1$]
+\label{cauchy-formula:ex:radius}
+On the real line, $\frac1{1+x^2}$ is perfectly smooth, yet its Taylor series
+$\sum(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$ the reason is
+visible: $\frac1{1+z^2}$ is holomorphic on $\C\setminus\{i,-i\}$, and the series
+cannot converge on a disc containing $\pm i$, where the function is
+unbounded. By \cref{cauchy-formula:cor:radius}, the Taylor series at $c=1$ has
+radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$. Indeed, if it
+converged on a disc $\ball1\rho$ with $\rho>\sqrt2$, its sum $g$ would be
+continuous there (\cref{power-series:thm:holomorphic}) and equal to
+$\frac1{1+z^2}$ on $\ball1{\sqrt2}$ (\cref{cauchy-formula:thm:taylor}).
+Then $g(z)\to g(i)$ as $z\to i$ inside $\ball1{\sqrt2}$, whereas
+$\abs{\frac1{1+z^2}}\to\infty$.
+\end{example}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=7cm, height=5.4cm, axis lines=left,
+  xmin=-1.45, xmax=1.45, ymin=-0.6, ymax=1.6, xtick={-1,0,1},
+  ytick={0,0.5,1}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, samples=200, domain=-1.4:1.4,
+  title={on the real line}]
+  \addplot[very thick, bookaccent] {1/(1+x^2)};
+  \addplot[thick, bookexample] {(1-(-x^2)^5)/(1+x^2)};
+  \addplot[thick, bookpitfall, dashed] {(1-(-x^2)^6)/(1+x^2)};
+\end{axis}
+\begin{scope}[shift={(8.6,2)}, scale=1.05]
+  \fill[bookaccent!12] (0,0) circle (1);
+  \draw[bookaccent, thick] (0,0) circle (1);
+  \draw[bookexample, thick, dashed] (1,0) circle (1.41421);
+  \draw[-{Stealth}] (-1.5,0) -- (2.7,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.7) -- (0,1.8) node[above] {$\Im$};
+  \foreach \y in {1,-1}{\fill[bookpitfall] (0,\y) circle (2pt);}
+  \node[bookpitfall, left, font=\small] at (0,1.12) {$i$};
+  \node[bookpitfall, left, font=\small] at (0,-1.12) {$-i$};
+  \fill (1,0) circle (1pt) node[below right, font=\small, inner sep=1.5pt]
+    {$1$};
+  \node[font=\small] at (1.4,2.0) {in $\C$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{\Cref{cauchy-formula:ex:radius}. Left: $\frac1{1+x^2}$
+(blue)
+and the partial sums $\sum_{n\le N}(-1)^nx^{2n}=\frac{1-(-x^2)^{N+1}}
+{1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed), computed from this closed
+form. They differ from the function by $\frac{(-x^2)^{N+1}}{1+x^2}$, which
+tends to $0$ as $N\to\infty$ for $\abs x<1$; beyond, they fly apart.
+Right: the disc of convergence at $0$ (shaded) is limited by the poles
+$\pm i$; the series at $1$ converges on the dashed disc of radius
+$\sqrt2$.}
+\label{cauchy-formula:fig:radius}
+\end{minipage}
+\end{center}
 
 % =====================================================================
 \section{Cauchy's estimates and Liouville's theorem}
@@ -758,6 +758,7 @@ $\zeta'(z)=-\sum_n\frac{\ln n}{n^z}$.
 \end{example}
 
 \begin{pitfall}[Real analogues fail]
+\label{cauchy-formula:real-analogues}
 The real counterpart of \cref{cauchy-formula:thm:weierstrass} is false: by the
 Weierstrass approximation theorem (\emph{Topology}, Chapter~22) every
 continuous function on $[0,1]$, differentiable or not, is a uniform limit of
@@ -919,6 +920,23 @@ In particular, a holomorphic function on a domain that vanishes on a disc
 (however small) is identically zero.
 \end{keyidea}
 
+\begin{pitfall}[The other hypotheses of the identity theorem]
+\label{cauchy-formula:identity-hypotheses}
+\emph{Connected.} On $U=\ball01\cup\ball31$, the functions $f=0$ and
+$g=0$ on $\ball01$, $g=1$ on $\ball31$, are holomorphic and agree on a
+disc, but $f\ne g$. On an open set that is not connected, the identity
+theorem holds on each component separately.
+
+\emph{Holomorphic.} The function $\psi(x)=e^{-1/x^2}$ for $x>0$,
+$\psi(x)=0$ for $x\le0$ is infinitely differentiable on $\R$ (all the
+derivatives of $e^{-1/x^2}$ tend to $0$ at $0$,
+p.~\pageref{cauchy-formula:real-contrast}). The function $\psi$ agrees
+with the zero function on the whole half-line $(-\infty,0]$ and is not the
+zero function. A real infinitely differentiable function can be modified
+on one interval without changing it elsewhere; a holomorphic function
+cannot.
+\end{pitfall}
+
 % the example and its figure are kept on one page
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -942,7 +960,7 @@ not in the domain $\C\setminus\{0\}$
 
 \medskip
 \noindent
-\begin{tikzpicture}[scale=1.8]
+\begin{tikzpicture}[scale=1.6]
   \fill[bookaccent!12] (0,0) circle (1);
   \draw[bookaccent, thick, dashed] (0,0) circle (1);
   \draw[-{Stealth}] (-1.25,0) -- (1.35,0) node[right, font=\small] {$\Re$};
@@ -955,7 +973,7 @@ not in the domain $\C\setminus\{0\}$
   \node[bookaccent, font=\small] at (-0.42,0.42) {$U=\D$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=1.8]
+\begin{tikzpicture}[scale=1.6]
   \fill[bookaccent!12] (-1.25,-1.15) rectangle (1.35,1.2);
   \draw[-{Stealth}] (-1.25,0) -- (1.35,0) node[right, font=\small] {$\Re$};
   \draw[-{Stealth}] (0,-1.15) -- (0,1.2) node[above, font=\small] {$\Im$};
@@ -970,33 +988,15 @@ not in the domain $\C\setminus\{0\}$
 \end{tikzpicture}
 \captionof{figure}{The limit point must lie in the domain
 (\cref{cauchy-formula:ex:identity}). Left: the points $\frac1n$, $n\ge2$
-(orange) accumulate at $0$ (red), a point of the domain $\D$ (shaded, its
-boundary circle dashed); so the values of a holomorphic function on $\D$
-at the points $\frac1n$ determine the function. Right: the zeros
-$\pm\frac1n$, $n\ge1$ (orange) of $\sin(\pi/z)$ accumulate only at $0$,
-which is \emph{not} in the domain $\C\setminus\{0\}$ (shaded; the removed
-point is the hollow red circle); the identity theorem does not apply, and
-$\sin(\pi/z)$ is not the zero function.}
+(orange) accumulate at $0$ (red), a point of the domain $\D$ (shaded,
+boundary circle dashed): the values of a holomorphic function at these
+points determine it on $\D$. Right: the zeros $\pm\frac1n$ (orange) of
+$\sin(\pi/z)$ accumulate only at $0$, which is \emph{not} in the domain
+$\C\setminus\{0\}$ (shaded; removed point: hollow red circle): the
+identity theorem does not apply, and $\sin(\pi/z)$ is not zero.}
 \label{cauchy-formula:fig:identity}
 \end{minipage}
 \end{center}
-
-\begin{pitfall}[The other hypotheses of the identity theorem]
-\label{cauchy-formula:identity-hypotheses}
-\emph{Connected.} On $U=\ball01\cup\ball31$, the functions $f=0$ and
-$g=0$ on $\ball01$, $g=1$ on $\ball31$, are holomorphic and agree on a
-disc, but $f\ne g$. On an open set that is not connected, the identity
-theorem holds on each component separately.
-
-\emph{Holomorphic.} The function $\psi(x)=e^{-1/x^2}$ for $x>0$,
-$\psi(x)=0$ for $x\le0$ is infinitely differentiable on $\R$ (all the
-derivatives of $e^{-1/x^2}$ tend to $0$ at $0$,
-p.~\pageref{cauchy-formula:real-contrast}). The function $\psi$ agrees
-with the zero function on the whole half-line $(-\infty,0]$ and is not the
-zero function. A real infinitely differentiable function can be modified
-on one interval without changing it elsewhere; a holomorphic function
-cannot.
-\end{pitfall}
 
 % =====================================================================
 \section{The maximum modulus principle}
@@ -1090,17 +1090,18 @@ for $\abs f$ to have a local minimum.
 \label{cauchy-formula:ex:max}
 On $\cball01$, $\abs{e^z}=e^{\Re z}$ is largest where $\Re z$ is: at $z=1$, with
 maximum $e\approx2.718$, on the boundary.
+
+\begin{minipage}[c]{0.43\linewidth}
 And $\abs{z^2-1}$ on $\cball01$: on the
 circle, $\abs{e^{2it}-1}=2\abs{\sin t}$,
 maximal ($=2$) at $z=\pm i$; inside it is
 smaller, for instance $\abs{0-1}=1$ at the centre
 (\cref{cauchy-formula:fig:max}). Here
 $\abs{e^{2it}-1}=\abs{e^{it}}\abs{e^{it}-e^{-it}}=\abs{2i\sin t}$.
-\end{example}
-
-\medskip
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
 \centering
-\begin{tikzpicture}[scale=2.3]
+\begin{tikzpicture}[scale=1.6]
   \fill[bookaccent!8] (0,0) circle (1);
   \begin{scope}
     \clip (0,0) circle (1);
@@ -1135,13 +1136,17 @@ $\abs{e^{2it}-1}=\abs{e^{it}}\abs{e^{it}-e^{-it}}=\abs{2i\sin t}$.
   \node[font=\small, above right] at (0,1) {$i$: value $2$};
   \node[font=\small, below right] at (0,-1) {$-i$: value $2$};
 \end{tikzpicture}
+\end{minipage}
+
+\smallskip
 \captionof{figure}{\Cref{cauchy-formula:ex:max}: the level curves
 $\abs{z^2-1}=k$ in the closed unit disc, for $k=\frac12$ (orange, two
-ovals around the zeros $\pm1$), $k=1$ (blue, through the centre, where the
-value is $1$) and $k=\frac32$ (red). The value increases from $0$ at
-$\pm1$ towards the points $\pm i$ of the boundary circle (black), where it
-reaches its maximum $2$; no point inside the disc is a local maximum.}
+ovals around the zeros $\pm1$), $k=1$ (blue, through the centre) and
+$k=\frac32$ (red). The value increases from $0$ at $\pm1$ to its maximum
+$2$ at the points $\pm i$ of the boundary circle (black); no point inside
+the disc is a local maximum.}
 \label{cauchy-formula:fig:max}
+\end{example}
 \end{minipage}
 \end{center}
 
@@ -1267,8 +1272,9 @@ The notion depends on the open set $U$, not on the cycle alone. The unit
 circle $C(0;1)$ is homologous to zero in $\C$ (no point lies outside
 $\C$), but not in $\C\setminus\{0\}$, because $\wind{C(0;1)}0=1$ and
 $0\notin\C\setminus\{0\}$. Accordingly $\int_{C(0;1)}\frac{\dd z}z=2\pi
-i\ne0$ although $\frac1z$ is holomorphic on $\C\setminus\{0\}$: the
-theorem below does not apply to this cycle in this set.
+i\ne0$ although $\frac1z$ is holomorphic on $\C\setminus\{0\}$:
+\cref{cauchy-formula:thm:homology} does not apply to this cycle in this
+set.
 \end{pitfall}
 
 \begin{remark}[Formal sums and concatenation]
