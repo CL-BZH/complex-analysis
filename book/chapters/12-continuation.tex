@@ -35,6 +35,16 @@ You will learn:
 \label{continuation:sec:paths}
 % =====================================================================
 
+The simplest case of continuation uses two discs. Let $(f,D)$ and
+$(g,E)$ be holomorphic functions on discs with $D\cap E\ne\emptyset$ and
+$f=g$ on $D\cap E$. Then $g$ extends $f$ to $D\cup E$, and it is the only
+possible extension to $E$: if $\tilde g\in\Hol(E)$ also equals $f$ on
+$D\cap E$, then $g=\tilde g$ on the non-empty open set $D\cap E$, hence on
+the connected set $E$, by the identity theorem
+(\cref{cauchy-formula:thm:identity}). Continuation along a path repeats
+this step along a chain of discs whose centres follow the path
+(\cref{continuation:fig:chain}, left).
+
 \begin{definition}[Function elements and continuation]
 \label{continuation:def:element}
 A \emph{function element} is a pair $(f,D)$, where $D$ is an open disc and
@@ -50,6 +60,72 @@ such that every $t$ has a $\delta>0$ with
 We say that $(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
 \end{definition}
 
+In words: at each time $t$ there is a holomorphic function $f_t$ on a disc
+$D_t$ around the point $\gamma(t)$ of the path, and for times $s$ close to
+$t$ the functions $f_s$ and $f_t$ are pieces of one holomorphic function:
+they agree where both are defined. (The set $D_s\cap D_t$ is not empty: it
+contains $\gamma(s)$, the centre of $D_s$, which lies in $D_t$.) Nothing is
+required of $f_s$ and $f_t$ when $s$ and $t$ are far apart, even if the
+discs $D_s$ and $D_t$ overlap because the path has come back near an
+earlier point. That is the whole point: \cref{continuation:ex:log} below
+has $D_0=D_1$ and $f_1\ne f_0$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.0]
+  \foreach \x/\y/\r in {0/0/0.8, 0.9/0.45/0.75, 1.9/0.62/0.8,
+                        2.9/0.38/0.75, 3.8/-0.15/0.8, 4.6/-0.8/0.75}{
+    \fill[bookaccent!12] (\x,\y) circle (\r);}
+  \foreach \x/\y/\r in {0/0/0.8, 0.9/0.45/0.75, 1.9/0.62/0.8,
+                        2.9/0.38/0.75, 3.8/-0.15/0.8, 4.6/-0.8/0.75}{
+    \draw[bookaccent] (\x,\y) circle (\r);
+    \fill (\x,\y) circle (1pt);}
+  \draw[thick, bookexample, -{Stealth}] plot[smooth] coordinates
+    {(0,0) (0.9,0.45) (1.9,0.62) (2.9,0.38) (3.8,-0.15) (4.6,-0.8)};
+  \draw[thin] (0,0) -- (-0.3,-1.0);
+  \node[font=\small, below] at (-0.3,-1.0) {$\gamma(0)$};
+  \draw[thin] (4.6,-0.8) -- (3.6,-1.45);
+  \node[font=\small, left] at (3.6,-1.5) {$\gamma(1)$};
+  \node[bookaccent, font=\small] at (-0.55,1.05) {$D_0$};
+  \node[bookaccent, font=\small] at (5.5,-0.1) {$D_1$};
+  \node[bookaccent, font=\small] at (1.9,1.65) {$D_t$};
+  \draw[bookexample, thin] (2.4,0.55) -- (2.6,-0.75);
+  \node[bookexample, font=\small, below] at (2.6,-0.75) {$\gamma$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
+  \foreach \a in {0,45,90,135}{
+    \fill[bookaccent!10] (\a:1) circle (1);}
+  \foreach \a in {0,45,90,135}{
+    \draw[bookaccent] (\a:1) circle (1);
+    \fill (\a:1) circle (1.1pt);}
+  \draw[-{Stealth}, gray] (-2.2,0) -- (2.3,0);
+  \draw[-{Stealth}, gray] (0,-1.2) -- (0,2.3);
+  \draw[thick, bookexample] (0,0) circle (1);
+  \draw[thick, bookexample, -{Stealth}] (20:1) arc (20:24:1);
+  \fill[white, draw=black] (0,0) circle (1.6pt);
+  \draw[thin] (0,0) -- (-0.8,-1.15);
+  \node[font=\small, below] at (-0.8,-1.15) {$0$};
+  \draw[thin] (1,0) -- (2.15,-0.55);
+  \node[font=\small, right] at (2.15,-0.6) {$1$};
+  \node[bookaccent, font=\small] at (1.55,-1.1) {$D_0$};
+  \node[bookaccent, font=\small] at (-1.85,1.6) {$D_{3/8}$};
+\end{tikzpicture}
+\captionof{figure}{Continuation along a path
+(\cref{continuation:def:element}). Left: discs $D_t$ (blue) centred at
+points $\gamma(t)$ (dots) of a path $\gamma$ (orange); six of them are
+drawn, and each function $f_t$ agrees with its neighbours on the overlaps.
+Right: the discs $D_t=\ball{e^{2\pi it}}1$ of \cref{continuation:ex:log}
+for $t=0,\frac18,\frac14,\frac38$, centred at the points $1$,
+$e^{i\pi/4}$, $i$, $e^{3i\pi/4}$ (black dots) of the unit circle (orange);
+each of them has the origin (white dot) on its boundary circle, so the
+logarithm is holomorphic on each $D_t$ although no single logarithm
+exists on a neighbourhood of the whole unit circle.}
+\label{continuation:fig:chain}
+\end{minipage}
+\end{center}
+
 \begin{definition}[Continuable element, germ]
 \label{continuation:def:germ}
 Let $\gamma\colon[0,1]\to\C$ be a path. An element $(f,D)$ with $D$
@@ -59,9 +135,16 @@ function elements whose discs are centred at the same point $c$ define the
 same \emph{germ} at $c$ if they agree on a neighbourhood of $c$.
 \end{definition}
 
-Two elements with the same germ at $c$ agree on the smaller of the two
-discs, a connected set (\cref{cauchy-formula:thm:identity}); then they have
-the same Taylor series at $c$.
+Two elements $(f,D)$, $(g,E)$ with the same germ at $c$ agree on the
+smaller of the two discs: $D\cap E$ is that smaller disc, a connected open
+set, and $f=g$ on a neighbourhood of $c$, a set with limit points in
+$D\cap E$; therefore, by the identity theorem
+(\cref{cauchy-formula:thm:identity}), $f=g$ on $D\cap E$. Their Taylor
+series at $c$ are then the same, since the coefficients
+$\frac{f^{(n)}(c)}{n!}$ are computed near $c$. Conversely two elements at
+$c$ with the same Taylor series at $c$ agree near $c$. So a germ at $c$ is
+the same information as a power series centred at $c$ with a positive
+radius of convergence; the radius of the disc of an element is forgotten.
 
 \begin{theorem}[Uniqueness of continuation]
 \label{continuation:thm:uniqueness}
@@ -71,14 +154,22 @@ $f_0=g_0$ near $\gamma(0)$. Then $f_1=g_1$ near $\gamma(1)$.
 \end{theorem}
 
 \begin{proof}
-Let $T=\{t\in[0,1]:f_t=g_t\text{ near }\gamma(t)\}$.
-For $t\in T$, $f_t=g_t$ on $D_t\cap E_t$,
-which is convex, hence connected, and contains $\gamma(t)$
-(\cref{cauchy-formula:thm:identity}). For every $t\in[0,1]$, choose
-$\delta_t>0$ that works in the definition for both continuations at $t$.
+Let $T=\{t\in[0,1]:f_t=g_t\text{ near }\gamma(t)\}$; by hypothesis
+$0\in T$. We show that $T$ is open and closed in $[0,1]$.
+
+\emph{Preparation.} The discs $D_t$ and $E_t$ have the same centre
+$\gamma(t)$, so $D_t\cap E_t$ is the smaller of the two: a connected open
+set. If $f_t=g_t$ on some non-empty open subset of $D_t\cap E_t$, then
+$f_t=g_t$ on $D_t\cap E_t$ by the identity theorem
+(\cref{cauchy-formula:thm:identity}), and $t\in T$. For every
+$t\in[0,1]$, choose $\delta_t>0$ that works in
+\cref{continuation:def:element} for both continuations at $t$ (the smaller
+of the two numbers $\delta$).
 For $\abs{s-t}<\delta_t$, the four discs $D_s,E_s,D_t,E_t$ contain
-$\gamma(s)$, and on their intersection $W_{s,t}$, an open convex set,
-$f_s=f_t$ and $g_s=g_t$.
+$\gamma(s)$: the first two are centred there, and the last two contain
+$\gamma(s)$ by the definition. Their intersection
+$W_{s,t}=D_s\cap E_s\cap D_t\cap E_t$ is therefore a non-empty open
+convex set, and on $W_{s,t}$ we have $f_s=f_t$ and $g_s=g_t$.
 
 \emph{$T$ is open:} if $t\in T$ and $\abs{s-t}<\delta_t$, then
 $f_s=f_t=g_t=g_s$ on $W_{s,t}$, a neighbourhood of $\gamma(s)$; so $s\in T$.
@@ -93,35 +184,88 @@ Since $0\in T$ and $[0,1]$ is connected, $T=[0,1]$.
 \end{proof}
 
 So continuation along a path, when it exists, gives a well-defined germ at
-the end point. It need not exist: the element
-$(\frac1{1-z},\ball0{1})$ cannot be continued
-along a path $\gamma$ from $0$ through $1$. Indeed, suppose $(f_t,D_t)$ is
-such a continuation, and let $t^*$ be the first time with $\gamma(t^*)=1$. For
-$t<t^*$, the elements $\bigl(\frac1{1-z},\ball{\gamma(s)}{\abs{1-\gamma(s)}}
-\bigr)$, $s\in[0,t]$, form another continuation along $\gamma|_{[0,t]}$, so
-$f_t=\frac1{1-z}$ near $\gamma(t)$ (\cref{continuation:thm:uniqueness}). For
-$s<t^*$ close to $t^*$, $f_{t^*}=f_s$ near $\gamma(s)\in D_{t^*}$, so
-$f_{t^*}=\frac1{1-z}$ near $\gamma(s)$, hence on the connected set
-$D_{t^*}\setminus\{1\}$ (\cref{cauchy-formula:thm:identity}). Then $f_{t^*}$
-is unbounded near $1\in D_{t^*}$, which contradicts its continuity there.
+the end point: the germ depends on the starting element and on the path,
+not on the choice of the discs $D_t$. Two warnings follow. The first is
+that the germ may depend on the path (\cref{continuation:ex:log}, and the
+monodromy theorem of \cref{continuation:sec:monodromy}). The second is
+that a continuation need not exist.
+
+\begin{pitfall}[A continuation may not exist]
+\label{continuation:pit:pole}
+The element $(\frac1{1-z},\ball01)$ cannot be continued
+along a path $\gamma$ from $0$ that passes through $1$. Suppose
+$(f_t,D_t)$ is such a continuation, with $f_0=\frac1{1-z}$ near $0$, and
+let $\tau$ be the first time with $\gamma(\tau)=1$.
+
+\emph{Before $\tau$.} Fix $t<\tau$. For $s\in[0,t]$ let
+$E_s=\ball{\gamma(s)}{\abs{1-\gamma(s)}}$, the largest disc centred at
+$\gamma(s)$ that does not contain $1$, and $g_s=\frac1{1-z}$ on $E_s$.
+The elements $(g_s,E_s)$, $s\in[0,t]$, form a continuation along
+$\gamma|_{[0,t]}$: for $s_1$ close to $s$, $\gamma(s_1)\in E_s$ by
+continuity of $\gamma$, and $g_{s_1}=g_s$ on $E_{s_1}\cap E_s$ since both
+are the function $\frac1{1-z}$. Therefore, by
+\cref{continuation:thm:uniqueness}, $f_t=\frac1{1-z}$ near $\gamma(t)$,
+for every $t<\tau$.
+
+\emph{At $\tau$.} By \cref{continuation:def:element} at the time $\tau$,
+for $s<\tau$ close to $\tau$ the point $\gamma(s)$ lies in $D_\tau$ and
+$f_\tau=f_s$ on $D_s\cap D_\tau$, a neighbourhood of $\gamma(s)$; so
+$f_\tau=\frac1{1-z}$ near $\gamma(s)$. The set $D_\tau\setminus\{1\}$ is
+connected and both functions are holomorphic on it; therefore, by the
+identity theorem (\cref{cauchy-formula:thm:identity}),
+$f_\tau(z)=\frac1{1-z}$ on $D_\tau\setminus\{1\}$. Then
+$\abs{f_\tau(z)}\to\infty$ as $z\to1$, although $f_\tau$ is continuous at
+the centre $1$ of $D_\tau$: a contradiction.
+
+A path from $0$ that avoids the point $1$ causes no trouble: the elements
+$(g_s,E_s)$ above are a continuation along the whole path. The point $1$
+is an obstruction for every path through it; in the next example the
+point $0$ is an obstruction of another kind, which shows even on paths
+that avoid it.
+\end{pitfall}
 
 \begin{example}[The logarithm around the origin]
 \label{continuation:ex:log}
 Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$,
 and $f_t(z)=2\pi it+\Log(z/\gamma(t))$ for $z\in D_t$;
-here $z/\gamma(t)\in\ball11$, where $\Log$
-is holomorphic, and $f_t$ is a branch of the
-logarithm on $D_t$. For $s,t$ given,
-$f_s-f_t$ is a constant in $2\pi i\Z$ on the
-connected set $D_s\cap D_t$ (two logarithms of $z$). For
-$\abs{s-t}<\frac16$, $\gamma(s)\in D_s\cap D_t$, and
-there the difference equals $2\pi i(s-t)-\Log e^{2\pi i(s-t)}=0$;
-so $\delta=\frac16$ works in the
-definition. So $(f_t,D_t)$ is a
-continuation along the circle, starting with $\Log$ near $1$ and ending with
-$\Log+2\pi i$: going once around $0$ adds $2\pi i$.
-Similarly a branch of $z^\alpha=e^{\alpha\log z}$
-comes back multiplied by $e^{2\pi i\alpha}$.
+here $\abs{z/\gamma(t)-1}=\abs{z-\gamma(t)}<1$, so
+$z/\gamma(t)\in\ball11$, a disc in the right half-plane, where $\Log$
+is holomorphic. Since
+$e^{f_t(z)}=e^{2\pi it}\cdot\frac z{\gamma(t)}=z$, $f_t$ is a branch of the
+logarithm on $D_t$ (\cref{continuation:fig:chain}, right).
+
+\emph{The elements fit together.} Let $s,t\in[0,1]$ with
+$\abs{s-t}<\frac16$. Then
+$\abs{\gamma(s)-\gamma(t)}=\abs{e^{2\pi i(s-t)}-1}
+=2\abs{\sin(\pi(s-t))}<2\sin\frac\pi6=1$, so $\gamma(s)\in D_t$. On the
+convex set $D_s\cap D_t$, $f_s$ and $f_t$ are two logarithms of $z$, so
+$f_s-f_t$ is a continuous function with values in $2\pi i\Z$, hence a
+constant. We evaluate the constant at $z=\gamma(s)$:
+\begin{align*}
+  f_s(\gamma(s))&=2\pi is+\Log1=2\pi is,\\
+  f_t(\gamma(s))&=2\pi it+\Log e^{2\pi i(s-t)}=2\pi it+2\pi i(s-t)
+  =2\pi is,
+\end{align*}
+where $\Log e^{2\pi i(s-t)}=2\pi i(s-t)$ because
+$\abs{2\pi(s-t)}<\frac\pi3<\pi$. So $f_s=f_t$ on $D_s\cap D_t$, and
+$\delta=\frac16$ works in \cref{continuation:def:element} at every $t$:
+$(f_t,D_t)$ is a continuation along the circle.
+
+\emph{The result.} At $t=0$, $\gamma(0)=1$ and $f_0=\Log$ on
+$D_0=\ball11$. At $t=1$, $\gamma(1)=1$ again, $D_1=D_0$, and
+$f_1=2\pi i+\Log$. Going once around $0$ adds $2\pi i$ to the logarithm:
+the continuation returns to the same disc with a different function. On
+the way, $f_{1/2}(-1)=i\pi$, and the value of $f_t$ at the centre
+$\gamma(t)$ is $2\pi it$: the imaginary part grows continuously from
+$0$ to $2\pi$, with no jump.
+
+\emph{Powers.} For $\alpha\in\C$, the elements $(e^{\alpha f_t},D_t)$
+form a continuation of the principal branch $z^\alpha=e^{\alpha\Log z}$
+(they agree on overlaps because the $f_t$ do). The continuation ends with
+$e^{\alpha(\Log z+2\pi i)}=e^{2\pi i\alpha}z^\alpha$: a branch of
+$z^\alpha$ comes back multiplied by $e^{2\pi i\alpha}$. For
+$\alpha=\frac12$ the factor is $e^{i\pi}=-1$: the square root changes
+sign.
 \end{example}
 
 \begin{lemma}[Radius of convergence along a path]
@@ -136,29 +280,63 @@ particular $R$ is continuous.
 \end{lemma}
 
 \begin{proof}
-Let $F_t$ be the sum of the Taylor series
-of $f_t$ at $\gamma(t)$, holomorphic on
-$B_t=\ball{\gamma(t)}{R(t)}$ and equal to $f_t$
-on $D_t$ (\cref{cauchy-formula:thm:taylor,cauchy-formula:cor:radius}).
-Let $\delta_t$ be the $\delta$ of the definition at $t$. For
-$\abs{s-t}<\delta_t$, $F_s=F_t$ near $\gamma(s)$
-(both equal $f_s=f_t$ there), hence on the
-convex set $B_s\cap B_t$. If $R(t)=\infty$,
-$F_t$ is entire and its Taylor series at
-$\gamma(s)$, which is that of $F_s$, has
-infinite radius; so $R(s)=\infty$. If $R(t)<\infty$ and $R(s)=\infty$, then
+\emph{Notation.} Let $F_t$ be the sum of the Taylor series
+of $f_t$ at $\gamma(t)$. It is holomorphic on
+$B_t=\ball{\gamma(t)}{R(t)}$ (with $B_t=\C$ if $R(t)=\infty$;
+\cref{power-series:thm:holomorphic}) and equal to $f_t$
+on $D_t$ (\cref{cauchy-formula:thm:taylor}); in particular
+$D_t\subseteq B_t$. We use one fact about Taylor series, twice
+(\cref{cauchy-formula:cor:radius}): \emph{if a function is holomorphic on
+a disc $\ball c\rho$, its Taylor series at $c$ has radius of convergence
+at least $\rho$}.
+Let $\delta_t$ be the $\delta$ of \cref{continuation:def:element} at $t$.
+
+\emph{Step 1: $F_s=F_t$ on $B_s\cap B_t$ when $\abs{s-t}<\delta_t$.} Then
+$\gamma(s)\in D_t$ and $f_s=f_t$ on $D_s\cap D_t$, a neighbourhood of
+$\gamma(s)$. On this neighbourhood $F_s=f_s=f_t=F_t$. The set
+$B_s\cap B_t$ is convex, hence connected, and contains that
+neighbourhood; therefore, by the identity theorem
+(\cref{cauchy-formula:thm:identity}), $F_s=F_t$ on $B_s\cap B_t$.
+
+\emph{Step 2: $R$ is infinite everywhere or finite everywhere.} Let
+$\abs{s-t}<\delta_t$. If $R(t)=\infty$,
+$F_t$ is entire and equal to $F_s$ near $\gamma(s)$ (Step~1), so the
+Taylor series of $F_s$ at $\gamma(s)$ is that of the entire function
+$F_t$; by the fact above (with every $\rho>0$) its radius is infinite:
+$R(s)=\infty$. If $R(t)<\infty$ and $R(s)$ were $\infty$, then
 $B_s\cap B_t=B_t$, so $F_t=F_s$ on $B_t$ and the Taylor series of $F_t$ at
-$\gamma(t)$ is that of the entire function $F_s$, of infinite radius: a
-contradiction. So both $\{R=\infty\}$ and $\{R<\infty\}$ are open, and
-$[0,1]$ being connected, one of them is empty. If $R$ is finite, take $s$ with
-$\abs{s-t}<\delta_t$ and $\abs{\gamma(s)-\gamma(t)}<R(t)/2$. Then $F_t$
-is holomorphic on the disc $\ball{\gamma(s)}{R(t)-\abs{\gamma(s)
-  -\gamma(t)}}\subseteq B_t$ and equals $F_s$ near
-$\gamma(s)$, so (\cref{cauchy-formula:cor:radius})
-$R(s)\ge R(t)-\abs{\gamma(s)-\gamma(t)}>\abs{\gamma(s)-\gamma(t)}$. So
-$\gamma(t)\in B_s$, $F_s=F_t$ near $\gamma(t)$, and the same argument with
-$s$ and $t$ exchanged gives $R(t)\ge R(s)-\abs{\gamma(s)-\gamma(t)}$.
+$\gamma(t)$ would be that of the entire function $F_s$, of infinite
+radius: a contradiction; so $R(s)<\infty$. Thus every $t$ has a
+neighbourhood on which $R$ is infinite, or one on which $R$ is finite:
+both $\{t:R(t)=\infty\}$ and $\{t:R(t)<\infty\}$ are open in $[0,1]$.
+Since $[0,1]$ is connected, one of them is empty.
+
+\emph{Step 3: the inequality when $R$ is finite.} Take $s$ with
+$\abs{s-t}<\delta_t$ and $d=\abs{\gamma(s)-\gamma(t)}<R(t)/2$ (true for
+$s$ near $t$, by continuity of $\gamma$). The disc
+$\ball{\gamma(s)}{R(t)-d}$ is contained in $B_t$ (triangle inequality);
+on it $F_t$ is holomorphic, and $F_t=F_s$ near $\gamma(s)$ (Step~1). So
+the Taylor series of $F_s$ at $\gamma(s)$ is that of $F_t$ there, and by
+the fact above
+\[
+  R(s)\ge R(t)-d>\frac{R(t)}2>d .
+\]
+In particular $\gamma(t)\in B_s$, so by Step~1 $F_s=F_t$ near $\gamma(t)$,
+and $F_s$ is holomorphic on $\ball{\gamma(t)}{R(s)-d}\subseteq B_s$. The
+same argument with $s$ and $t$ exchanged gives $R(t)\ge R(s)-d$. The two
+inequalities together read $\abs{R(s)-R(t)}\le d
+=\abs{\gamma(s)-\gamma(t)}$, and the right side tends to $0$ as $s\to t$:
+$R$ is continuous.
 \end{proof}
+
+In \cref{continuation:ex:log}, the Taylor series of a logarithm at
+$\gamma(t)=e^{2\pi it}$ has radius $R(t)=1$ for every $t$, the distance to
+$0$ (the derivative $\frac1z$ has the Taylor series
+$\sum_n(-1)^n\gamma(t)^{-n-1}(z-\gamma(t))^n$ of radius $\abs{\gamma(t)}=1$,
+and a series and its derivative have the same radius). The lemma says
+that along a continuation the radius cannot jump; it can shrink only as
+fast as the path moves.
+
 
 % =====================================================================
 \section{Natural boundaries}
@@ -174,30 +352,125 @@ and $g\in\Hol(\ball\zeta r)$ with $g=f$ on $\D\cap\ball\zeta r$, and a
 boundary} of $f$ if all its points are singular.
 \end{definition}
 
-At least one point of the circle is singular
+In words: $\zeta$ is regular if $f$ can be continued holomorphically a
+little beyond the circle near $\zeta$. For $f(z)=\sum z^n=\frac1{1-z}$,
+every $\zeta\ne1$ of the circle is regular (take $g=\frac1{1-z}$ on a
+disc $\ball\zeta r$ with $r<\abs{1-\zeta}$), and $\zeta=1$ is singular:
+a function $g$ holomorphic on $\ball1r$ is bounded near $1$, while
+$f(x)=\frac1{1-x}\to\infty$ as $x\to1^-$.
+At least one point of the circle is always singular
 (\cref{continuation:exr:singular-point}; we do not use this). All of them
 may be.
 
+\begin{pitfall}[Convergence on the circle does not make a point regular]
+Regularity is about holomorphic extension, not about convergence of the
+series. The series $f(z)=\sum_{n\ge1}\frac{z^n}{n^2}$ has radius $1$ and
+converges absolutely at every point of the closed disc
+($\sum\frac1{n^2}<\infty$), yet $\zeta=1$ is a singular point. Indeed
+$f'(z)=\sum_{n\ge1}\frac{z^{n-1}}n$ on $\D$, and for $0<x<1$ and every
+$N$, $f'(x)\ge\sum_{n=1}^N\frac{x^{n-1}}n\to\sum_{n=1}^N\frac1n$ as
+$x\to1^-$; the harmonic sums are unbounded, so $f'(x)\to\infty$ as
+$x\to1^-$. If some $g\in\Hol(\ball1r)$ were equal to $f$ on
+$\D\cap\ball1r$, then $g'=f'$ there, and $g'$ would be bounded near $1$:
+a contradiction. In the other direction, $\sum z^n$ diverges at every
+point of the circle, and all these points but one are regular.
+\end{pitfall}
+
 \begin{example}[A natural boundary]
 \label{continuation:ex:natural}
-Let $f(z)=\sum_{n\ge0}z^{2^n}$, holomorphic
-on $\D$. If $\zeta^{2^k}=1$, then for $0<r<1$
+Let $f(z)=\sum_{n\ge0}z^{2^n}=z+z^2+z^4+z^8+\cdots$. Its coefficients are
+$0$ or $1$, with infinitely many equal to $1$, so
+$\limsup\abs{a_n}^{1/n}=1$: the radius of convergence is $1$, and $f$ is
+holomorphic on $\D$.
+
+\emph{Step 1: $f$ is unbounded along the radius to each root of unity of
+order $2^k$.} Let $\omega^{2^k}=1$ for some $k\ge0$. Then
+$\omega^{2^n}=(\omega^{2^k})^{2^{n-k}}=1$ for $n\ge k$, so for $0<r<1$
 \[
-  f(r\zeta)=\sum_{n<k}(r\zeta)^{2^n}+\sum_{n\ge k}r^{2^n},
+  f(r\omega)=\sum_{n<k}(r\omega)^{2^n}+\sum_{n\ge k}r^{2^n}.
 \]
-because $\zeta^{2^n}=1$ for $n\ge k$. The
-first sum is bounded by $k$, and the second
-tends to $+\infty$ as $r\to1^-$ (each of its
-first $N$ terms tends to $1$). So $f$ is
-unbounded near every root of unity of order a power of $2$. These points are
-dense in the circle: they are the $e^{2\pi ij/2^k}$, $j,k\in\N$. Let
-$\zeta\in\partial\D$, $r>0$ and $g\in\Hol(\ball\zeta r)$ with $g=f$ on
-$\D\cap\ball\zeta r$. The disc $\ball\zeta{r/2}$ contains such a root of
-unity $\zeta'$, and $g$ is bounded on the compact $\cball\zeta{r/2}$; but
-$f(t\zeta')=g(t\zeta')$ is unbounded as $t\to1^-$, and $t\zeta'\in
-\ball\zeta{r/2}$ for $t$ near $1$. So no point of the circle is regular:
-$\partial\D$ is a natural boundary of $f$.
+The first sum has $k$ terms of modulus less than $1$, so its modulus is
+at most $k$. For the second, fix $N\ge1$: all the terms are positive, so
+\[
+  \sum_{n\ge k}r^{2^n}\ge\sum_{n=k}^{k+N-1}r^{2^n}
+  \xrightarrow[r\to1^-]{}N .
+\]
+Hence $\sum_{n\ge k}r^{2^n}>N-1$ for $r$ close to $1$; as $N$ is
+arbitrary, the second sum tends to $+\infty$ as $r\to1^-$, and
+$\abs{f(r\omega)}\ge\sum_{n\ge k}r^{2^n}-k\to\infty$
+(\cref{continuation:fig:natural}, right).
+
+\emph{Step 2: these roots of unity are dense in the circle.} They are the
+points $e^{2\pi ij/2^k}$, $j,k\in\N$. For fixed $k$ they cut the circle
+into $2^k$ arcs of length $2\pi/2^k$, so every point of the circle is at
+distance at most $2\pi/2^k$ from one of them, and $2\pi/2^k\to0$
+(\cref{continuation:fig:natural}, left).
+
+\emph{Step 3: no point of the circle is regular.} Let
+$\zeta\in\partial\D$, $r>0$ and suppose $g\in\Hol(\ball\zeta r)$ with
+$g=f$ on $\D\cap\ball\zeta r$. By Step~2 the disc $\ball\zeta{r/2}$
+contains a root of unity $\omega$ of order a power of $2$. The function
+$g$ is continuous, hence bounded, on the compact disc $\cball\zeta{r/2}$.
+For $\rho<1$ close to $1$, the point $\rho\omega$ lies in
+$\D\cap\ball\zeta{r/2}$, so $g(\rho\omega)=f(\rho\omega)$, which is
+unbounded as $\rho\to1^-$ by Step~1: a contradiction. So every point of
+the circle is singular: $\partial\D$ is a natural boundary of $f$.
 \end{example}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.9]
+  \draw[-{Stealth}, gray] (-1.3,0) -- (1.4,0);
+  \draw[-{Stealth}, gray] (0,-1.3) -- (0,1.35);
+  \fill[bookaccent!8] (0,0) circle (1);
+  \draw[bookaccent] (0,0) circle (1);
+  \foreach \j in {0,...,31}{
+    \fill[gray] ({360*\j/32}:1) circle (0.5pt);}
+  \foreach \j in {0,...,15}{
+    \fill[bookdef] ({360*\j/16}:1) circle (0.8pt);}
+  \foreach \j in {0,...,7}{
+    \fill[bookexample] ({360*\j/8}:1) circle (1.1pt);}
+  \foreach \j in {0,...,3}{
+    \fill[bookpitfall] ({360*\j/4}:1) circle (1.5pt);}
+  \node[font=\small, above right] at (1,0) {$1$};
+  \node[font=\small, above left] at (0,1) {$i$};
+  \node[font=\small, above left] at (-1,0) {$-1$};
+  \node[font=\small, below left] at (0,-1) {$-i$};
+  \node[font=\small] at (0.3,0.4) {$\D$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5.6cm, axis lines=left, xmin=0, xmax=1.04,
+  ymin=0, ymax=11.5, xtick={0,0.5,0.9,1}, ytick={0,2,4,6,8,10},
+  xlabel={$r$}, ylabel={$f(r)$}, ylabel style={rotate=-90},
+  ticklabel style={font=\small}, label style={font=\small}]
+  \addplot[thick, bookaccent, domain=0:0.9995, samples=400]
+    {x+x^2+x^4+x^8+x^16+x^32+x^64+x^128+x^256+x^512+x^1024+x^2048
+     +x^4096+x^8192+x^16384+x^32768};
+  \addplot[gray, dashed, domain=0:11.5, samples=2] ({1},{x});
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The natural boundary of $f(z)=\sum_{n\ge0}z^{2^n}$
+(\cref{continuation:ex:natural}). Left: the roots of unity of order $4$
+(large red dots), $8$ (orange), $16$ (green) and $32$ (small grey dots)
+on the unit circle; each set contains the previous ones, and the gaps
+halve at each step, so the roots of order a power of $2$ are dense in the
+circle. Right: the values $f(r)$ on the radius $0\le r<1$ towards the
+root of unity $\omega=1$, plotted from the first $16$ terms of the series
+for $r\le0.9995$ (the neglected terms add less than $10^{-13}$ there);
+$f(r)\to+\infty$ as $r\to1^-$ (dashed line). Along the radius to any
+other root of unity of order $2^k$, $f$ differs from this curve by at
+most $2k$ in modulus.}
+\label{continuation:fig:natural}
+\end{minipage}
+\end{center}
+
+A natural boundary is the opposite extreme from $\frac1{1-z}$: the series
+$\sum z^{2^n}$ defines a holomorphic function on $\D$ that cannot be
+continued along any path leaving the disc. The long gaps between the
+exponents $2^n$ are responsible (\cref{continuation:exr:natural} has
+another series with gaps).
 
 % =====================================================================
 \section{The monodromy theorem}
@@ -216,17 +489,67 @@ can be continued along $\sigma$, ending with the same germ as along $\gamma$.
 \end{lemma}
 
 \begin{proof}
-$\eps>0$ since $R$ is continuous and positive on the compact $[0,1]$. With $F_t$
-and $B_t$ as in the proof of \cref{continuation:lem:radius}, let
-$E_t=\ball{\sigma(t)}{\eps/2}$; then $E_t\subseteq B_t$,
-since $\abs{\sigma(t)-\gamma(t)}+\eps/2<\eps\le R(t)$. Let
-$g_t=F_t$ on $E_t$. For $s$ close to $t$, $F_s=F_t$
-on $B_s\cap B_t\supseteq E_s\cap E_t$, and
-$\sigma(s)\in E_t$ by continuity; so $(g_t,E_t)$
-is a continuation along $\sigma$. At $t=0$
-and $t=1$, $g_t$ and $f_t$ are both restrictions of $F_t$ near the common end
-point, so they define the same germs.
+If $R$ is finite, it is continuous and positive on the compact interval
+$[0,1]$ (\cref{continuation:lem:radius}), so it attains its minimum
+$\eps>0$. With $F_t$ and $B_t=\ball{\gamma(t)}{R(t)}$ as in the proof of
+\cref{continuation:lem:radius}, let
+\[
+  E_t=\ball{\sigma(t)}{\eps/2},\qquad g_t=F_t|_{E_t}.
+\]
+\emph{$E_t\subseteq B_t$.} For $z\in E_t$,
+$\abs{z-\gamma(t)}\le\abs{z-\sigma(t)}+\abs{\sigma(t)-\gamma(t)}
+<\frac\eps2+\frac\eps2=\eps\le R(t)$. So $g_t$ is defined and holomorphic
+on $E_t$, a disc centred at $\sigma(t)$.
+
+\emph{$(g_t,E_t)$ is a continuation along $\sigma$.} Fix $t$, and let
+$\delta_t$ be the $\delta$ of \cref{continuation:def:element} for
+$(f_t,D_t)$ at $t$. By continuity of $\sigma$ there is
+$\delta\in(0,\delta_t]$ with $\abs{\sigma(s)-\sigma(t)}<\eps/2$ for
+$\abs{s-t}<\delta$, that is, $\sigma(s)\in E_t$. For such $s$, Step~1 of
+the proof of \cref{continuation:lem:radius} gives $F_s=F_t$ on
+$B_s\cap B_t$, which contains $E_s\cap E_t$; hence $g_s=g_t$ on
+$E_s\cap E_t$.
+
+\emph{The germs at the end points.} At $t=0$, $\sigma(0)=\gamma(0)$, and
+$g_0$ and $f_0$ are both restrictions of $F_0$ to discs centred at this
+point: they define the same germ, so $(g_t,E_t)$ is a continuation of
+$(f_0,D_0)$ in the sense of \cref{continuation:def:germ}. The same holds
+at $t=1$: $g_1$ and $f_1$ are restrictions of $F_1$, so the two
+continuations end with the same germ.
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \draw[bookaccent!18, line width=27pt, line cap=round] plot[smooth]
+    coordinates {(0,0) (1.2,0.9) (2.6,1.1) (4.0,0.5) (5.2,0)};
+  \draw[thick, bookaccent] plot[smooth]
+    coordinates {(0,0) (1.2,0.9) (2.6,1.1) (4.0,0.5) (5.2,0)};
+  \draw[thick, bookexample] plot[smooth]
+    coordinates {(0,0) (1.1,0.62) (2.5,1.32) (4.05,0.3) (5.2,0)};
+  \draw[bookdef, dashed] (2.6,1.1) circle (0.78);
+  \fill (2.6,1.1) circle (1.2pt);
+  \fill (2.5,1.32) circle (1.2pt);
+  \fill (0,0) circle (1.4pt) node[left, font=\small] {$\gamma(0)$};
+  \fill (5.2,0) circle (1.4pt) node[right, font=\small] {$\gamma(1)$};
+  \draw[bookaccent, thin] (0.9,0.7) -- (0.6,1.35);
+  \node[bookaccent, font=\small, above] at (0.6,1.35) {$\gamma$};
+  \draw[bookexample, thin] (4.05,0.3) -- (4.2,-0.5);
+  \node[bookexample, font=\small, below] at (4.2,-0.5) {$\sigma$};
+  \node[bookdef, font=\small] at (2.6,2.1) {$B_t$};
+\end{tikzpicture}
+\captionof{figure}{\Cref{continuation:lem:nearby}. A path $\sigma$
+(orange) with the same end points as $\gamma$ (blue) that stays in the
+shaded strip of points at distance less than $\eps/2$ from $\gamma$. The
+two dots are $\gamma(t)$ (on the blue path) and $\sigma(t)$ (on the
+orange path) for one value of $t$; the disc $\ball{\sigma(t)}{\eps/2}$
+lies in the disc of convergence $B_t$ (dashed green) of the element at
+$\gamma(t)$, so the same power series serves for both paths.}
+\label{continuation:fig:nearby}
+\end{minipage}
+\end{center}
+
 
 \begin{theorem}[Monodromy theorem]
 \label{continuation:thm:monodromy}
@@ -245,16 +568,27 @@ be continued along every path in $U$ starting at $z_0$.
 \end{theorem}
 
 \begin{proof}
-(i) Let $H$ be the homotopy and $\gamma_s=H(s,\cdot)$,
-a path from $z_0$ to $z_1$, along
-which $(f,D)$ can be continued; let $e(s)$ be the resulting germ at $z_1$ (well
-defined by \cref{continuation:thm:uniqueness}). Fix $s$, and let $\eps_s$ be the
-$\eps$ of \cref{continuation:lem:nearby} for
-$\gamma_s$. By uniform continuity of $H$ on
-the compact square, $\abs{\gamma_{s'}(t)-\gamma_s(t)}<\eps_s/2$
-for all $t$ when $s'$ is close to $s$,
-and then $e(s')=e(s)$ by the lemma and uniqueness. So $e$ is locally constant on
-$[0,1]$, hence constant: $e(0)=e(1)$.
+(i) Let $H\colon[0,1]\times[0,1]\to U$ be the homotopy
+(\cref{cauchy-theorem:def:homotopy}) and $\gamma_s=H(s,\cdot)$,
+a path in $U$ from $z_0$ to $z_1$. By hypothesis $(f,D)$ can be continued
+along $\gamma_s$; let $e(s)$ be the resulting germ at $z_1$, which is well
+defined by \cref{continuation:thm:uniqueness}. We show that $e$ is
+locally constant. Fix $s$, choose a continuation of $(f,D)$ along
+$\gamma_s$, and let $\eps_s$ be the $\eps$ of
+\cref{continuation:lem:nearby} for it. The map $H$ is uniformly
+continuous on the compact square, so there is $\eta>0$ such that
+\[
+  \abs{u-s}<\eta\implies
+  \abs{\gamma_u(t)-\gamma_s(t)}=\abs{H(u,t)-H(s,t)}<\frac{\eps_s}2
+  \quad\text{for all }t\in[0,1].
+\]
+For such $u$, \cref{continuation:lem:nearby} (with $\gamma=\gamma_s$ and
+$\sigma=\gamma_u$) gives a continuation of $(f,D)$ along $\gamma_u$ ending
+with the germ $e(s)$; by uniqueness this germ is $e(u)$. So $e(u)=e(s)$
+for $\abs{u-s}<\eta$: the map $e$ is locally constant on $[0,1]$. Then
+the set $\{u\in[0,1]:e(u)=e(0)\}$ and its complement are both open in
+$[0,1]$; as $[0,1]$ is connected and the first set contains $0$, the
+complement is empty, and $e(1)=e(0)$.
 
 (ii) If $U$ is simply connected, then $U=\C$ or $U$ is conformally equivalent to
 $\D$ (\cref{conformal:thm:riemann}); in
@@ -263,37 +597,115 @@ of $U$ onto a convex set $K$. Two paths
 $\gamma_0,\gamma_1$ in $U$ with the same end points
 are then homotopic with fixed end points, by
 $H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma_0(t))+s\phi(\gamma_1(t))\bigr)$.
-For $z\in U$ choose a path $\gamma$ from
-$z_0$ to $z$, continue $(f,D)$ along it,
-and let $F(z)$ be the value at $z$ of the
-final element. By (i), $F(z)$ does not depend
-on $\gamma$. Near $z$, $F$ agrees with
-the final element $f_1$: choose $\rho>0$ with
-$\ball z\rho\subseteq D_1\cap U$; for $w\in\ball z\rho$,
-extend $\gamma$ by the segment $[z,w]$ with
-the elements $(f_1,\ball p{\rho-\abs{p-z}})$,
-$p\in[z,w]$. So $F$ is holomorphic, and $F=f$ near $z_0$
-(use constant paths).
+
+\emph{Definition of $F$.} For $z\in U$ choose a path $\gamma$ in $U$ from
+$z_0$ to $z$ (a domain is path-connected), continue $(f,D)$ along it,
+and let $F(z)=f_1(z)$ be the value at $z$ of the
+final element $(f_1,D_1)$. By (i) and the homotopy above, the germ of
+$f_1$ at $z$, and so the number $F(z)$, does not depend on $\gamma$.
+
+\emph{$F$ is holomorphic.} Fix $z$, $\gamma$ and $(f_1,D_1)$ as above,
+and choose $\rho>0$ with $\ball z\rho\subseteq D_1\cap U$. We show that
+$F=f_1$ on $\ball z\rho$. Let $w\in\ball z\rho$. Extend $\gamma$ by the
+segment $[z,w]$, and attach to each point $p$ of the segment the element
+$(f_1,\ball p{\rho-\abs{p-z}})$, whose disc lies in $\ball z\rho$. All
+these elements are restrictions of the one function $f_1$, so together
+with the continuation along $\gamma$ they form a continuation of $(f,D)$
+along the extended path from $z_0$ to $w$, ending with $f_1$ near $w$.
+By the definition of $F$, $F(w)=f_1(w)$. So $F$ coincides with the
+holomorphic function $f_1$ on $\ball z\rho$; as $z$ was arbitrary,
+$F\in\Hol(U)$.
+
+\emph{$F=f$ near $z_0$.} Apply the previous paragraph to $z=z_0$ with the
+constant path at $z_0$ and the constant continuation $f_t=f$, $D_t=D$:
+then $f_1=f$, and $F=f$ on a disc around $z_0$.
 \end{proof}
 
-Simple connectivity is essential: $\Log$ can be continued along every path in
-$\C\setminus\{0\}$, but no holomorphic
-logarithm exists there (\cref{contour-integrals:cor:no-log}). If the
-conclusion of \cref{continuation:thm:monodromy}(ii) held for
-$U=\C\setminus\{0\}$, it would give $F\in\Hol(U)$ with $F=\Log$ near
-$z_0$; then $e^F=z$ near $z_0$, hence on the domain $U$
-(\cref{cauchy-formula:thm:identity}), and $F$ would be a branch of the
-logarithm on $U$. Along a path
-$\gamma$ starting at $z_0\notin(-\infty,0]$, take a continuous argument
-$\theta$ of $\gamma$ with $\theta(0)=\Arg z_0$
-(\cref{contour-integrals:lem:lifting}) and the elements
-$f_t(z)=\ln\abs{\gamma(t)}+i\theta(t)+\Log\frac z{\gamma(t)}$ on
-$D_t=\ball{\gamma(t)}{\abs{\gamma(t)}}$; as in
-\cref{continuation:ex:log}, $f_s-f_t$ is a constant in $2\pi i\Z$ on
-$D_s\cap D_t$ that vanishes at $\gamma(s)$ for $s$ near $t$ (by the
-uniqueness of continuous arguments, as in the proof of
-\cref{cauchy-theorem:prop:winding-continuous}), and $f_0=\Log$
-near $z_0$.
+\begin{intuition}
+The value obtained by continuing along a path does not change when the
+path is deformed continuously, as long as the continuation stays possible
+during the whole deformation. So two paths can give different values only
+if some obstruction lies between them. In a simply connected domain where
+continuation is always possible there is no obstruction, and the
+continuations assemble into one holomorphic function on the whole domain.
+\end{intuition}
+
+\begin{pitfall}[Simple connectivity is essential: the logarithm on
+$\C\setminus\{0\}$]
+\label{continuation:pit:monodromy}
+Let $U=\C\setminus\{0\}$, $z_0=1$ and $(f,D)=(\Log,\ball11)$.
+
+\emph{The element can be continued along every path in $U$ from $1$.}
+Let $\gamma\colon[0,1]\to U$ be such a path. Take the continuous argument
+$\theta$ of $\gamma$ with $\theta(0)=0$
+(\cref{contour-integrals:lem:lifting}), the discs
+$D_t=\ball{\gamma(t)}{\abs{\gamma(t)}}$ and
+\[
+  f_t(z)=\ln\abs{\gamma(t)}+i\theta(t)+\Log\frac z{\gamma(t)}
+  \qquad(z\in D_t).
+\]
+As in \cref{continuation:ex:log}, $z/\gamma(t)\in\ball11$ and
+$e^{f_t(z)}=\gamma(t)\cdot\frac z{\gamma(t)}=z$: each $f_t$ is a logarithm
+on $D_t$, so $f_s-f_t$ is a constant in $2\pi i\Z$ on the convex set
+$D_s\cap D_t$. For $s$ near $t$, $\gamma(s)\in D_t$, and at $z=\gamma(s)$
+\[
+  f_s(\gamma(s))-f_t(\gamma(s))
+  =i\Bigl(\theta(s)-\theta(t)-\Arg\frac{\gamma(s)}{\gamma(t)}\Bigr),
+\]
+because $\Log1=0$ and
+$\ln\abs{\gamma(t)}+\ln\abs{\gamma(s)/\gamma(t)}=\ln\abs{\gamma(s)}$. The
+bracket is a multiple of $2\pi$ (both $\theta(s)-\theta(t)$ and the
+principal argument are arguments of $\gamma(s)/\gamma(t)$), and it tends
+to $0$ as $s\to t$ ($\theta$ is continuous, and $\Arg$ is continuous at
+$1$); so the bracket is $0$ for $s$ near $t$. Thus $(f_t,D_t)$ is a
+continuation along $\gamma$, with $f_0=\Log$ on $\ball11$. Its value at
+the end point is $f_1(\gamma(1))=\ln\abs{\gamma(1)}+i\theta(1)$.
+
+\emph{Two paths, two values} (\cref{continuation:fig:monodromy}).
+For the upper half circle $\gamma_+(t)=e^{i\pi t}$, $\theta(t)=\pi t$ and
+the value at $\gamma_+(1)=-1$ is $i\pi$. For the lower half circle
+$\gamma_-(t)=e^{-i\pi t}$, $\theta(t)=-\pi t$ and the value at $-1$ is
+$-i\pi$. The germs at $-1$ differ by $2\pi i$. This does not contradict
+\cref{continuation:thm:monodromy}(i): $\gamma_+$ and $\gamma_-$ are not
+homotopic in $U$ with fixed end points.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[-{Stealth}, gray] (-1.5,0) -- (1.6,0);
+  \draw[-{Stealth}, gray] (0,-1.3) -- (0,1.35);
+  \draw[thick, bookaccent, -{Stealth}] (1,0) arc (0:95:1);
+  \draw[thick, bookaccent] (95:1) arc (95:180:1);
+  \draw[thick, bookexample, -{Stealth}] (1,0) arc (0:-95:1);
+  \draw[thick, bookexample] (-95:1) arc (-95:-180:1);
+  \fill[white, draw=black] (0,0) circle (1.4pt);
+  \node[font=\small, below right] at (0,0) {$0$};
+  \fill (1,0) circle (1.3pt) node[below right, font=\small] {$1$};
+  \fill (-1,0) circle (1.3pt) node[below left, font=\small] {$-1$};
+  \node[bookaccent, font=\small] at (50:1.3) {$\gamma_+$};
+  \node[bookexample, font=\small] at (-50:1.3) {$\gamma_-$};
+  \node[bookaccent, font=\small, anchor=east] at (-0.95,0.55)
+    {value $i\pi$};
+  \node[bookexample, font=\small, anchor=east] at (-0.95,-0.55)
+    {value $-i\pi$};
+\end{tikzpicture}
+\captionof{figure}{Continuing $\Log$ from $1$ to $-1$ in
+$\C\setminus\{0\}$ (the origin, white dot, is removed): along the upper
+half circle $\gamma_+$ (blue) the value at $-1$ is $i\pi$, along the
+lower half circle $\gamma_-$ (orange) it is $-i\pi$.}
+\label{continuation:fig:monodromy}
+\end{minipage}
+\end{center}
+
+\emph{No global function.} The conclusion of
+\cref{continuation:thm:monodromy}(ii) fails for $U$. If there were
+$F\in\Hol(U)$ with $F=\Log$ near $1$, then $e^{F(z)}=z$ near $1$, hence on
+the domain $U$ by the identity theorem
+(\cref{cauchy-formula:thm:identity}); so $F$ would be a holomorphic
+logarithm on $\C\setminus\{0\}$, and there is none
+(\cref{contour-integrals:cor:no-log}).
+\end{pitfall}
 
 \begin{mlthread}[Phase unwrapping]
 Signals in radar interferometry, MRI, audio (the phase vocoder) and complex
@@ -321,6 +733,17 @@ phase or the phase increments instead of the phase itself.
 \label{continuation:sec:reflection}
 % =====================================================================
 
+The second classical tool for continuation is explicit. If $f$ is
+holomorphic on one side of a segment of the real axis and takes real
+values on the segment, then the mirror image
+$z\mapsto\overline{f(\bar z)}$ continues $f$ to the other side. Two
+things must be checked: that the mirror image is holomorphic (two
+conjugations cancel), and that gluing two holomorphic functions along a
+line where they agree continuously gives a holomorphic function. The
+second point is the lemma below; it is not obvious, because a continuous
+function need not be differentiable where two differentiable pieces
+meet (think of $\abs x$ on $\R$).
+
 \begin{lemma}[Holomorphic off a line]
 \label{continuation:lem:line}
 Let $U$ be open and $F\colon U\to\C$ continuous
@@ -338,10 +761,14 @@ Cauchy's theorem in a convex neighbourhood of $T$ inside $U\setminus\R$
 
 \emph{Step 2: cutting along the line.}
 Otherwise the line $\R$ cuts $T$ into at most two
-convex polygons, each contained in the closed upper or lower half-plane, and
+convex polygons, $T\cap\{\Im z\ge0\}$ and $T\cap\{\Im z\le0\}$ (a triangle
+and a quadrilateral, or two triangles, or $T$ itself if $T$ lies on one
+side and only touches the line), and
 $\int_{\partial T}F$ is the sum of the
-integrals over their boundaries (the integrals
-over the cuts cancel).
+integrals over their boundaries, both taken anticlockwise: the cut
+$T\cap\R$ is traversed once in each direction, so its two integrals
+cancel (\cref{continuation:fig:reflection}, left). It remains to show
+that $\int_{\partial P}F=0$ for each of these polygons $P$.
 
 \emph{Step 3: moving off the line.}
 Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
@@ -358,9 +785,76 @@ them, joined by an edge of length tending to $0$). Parametrise each edge of
 $\partial P_\eta$ linearly over a fixed interval: the parametrisations
 converge uniformly, with uniformly bounded derivatives, to a
 parametrisation of $\partial P$. Since $F$ is uniformly
-continuous on the compact $T$,
-$\int_{\partial P_\eta}F\to\int_{\partial P}F$, which is therefore $0$.
+continuous on the compact $T$, the integrands
+$F(\gamma_\eta(t))\gamma_\eta'(t)$ converge uniformly to
+$F(\gamma_0(t))\gamma_0'(t)$ on each edge (here $\gamma_\eta$ and
+$\gamma_0$ are the parametrisations of $\partial P_\eta$ and
+$\partial P$), so
+$\int_{\partial P_\eta}F\to\int_{\partial P}F$. As
+$\int_{\partial P_\eta}F=0$ for every small $\eta$, the limit
+$\int_{\partial P}F$ is $0$.
 \end{proof}
+
+Only the continuity of $F$ on the line was used, and only in the last
+step: the boundary of $P_\eta$ stays where $F$ is holomorphic, and
+continuity lets the edge at height $\eta$ sink onto the real line. The
+same proof works for any line in place of $\R$ (apply the lemma to
+$z\mapsto F(az+b)$).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!15] (1.1,0) -- (3,1.9) -- (4.267,0) -- cycle;
+  \fill[bookexample!15] (1.1,0) -- (0,-1.1) -- (5,-1.1) -- (4.267,0)
+    -- cycle;
+  \fill[bookaccent!40] (1.55,0.45) -- (3,1.9) -- (3.967,0.45) -- cycle;
+  \draw[-{Stealth}, gray] (-0.6,0) -- (5.9,0) node[right, black,
+    font=\small] {$\R$};
+  \draw[thick] (0,-1.1) -- (3,1.9) -- (5,-1.1) -- cycle;
+  \draw[thick, bookpitfall] (1.1,0) -- (4.267,0);
+  \draw[bookaccent, thick, dashed] (0.9,0.45) -- (4.7,0.45);
+  \draw[-{Stealth}, bookaccent] (3.0,0.14) -- (2.3,0.14);
+  \draw[-{Stealth}, bookexample] (2.3,-0.14) -- (3.0,-0.14);
+  \node[font=\small] at (2.85,0.95) {$P_\eta$};
+  \node[font=\small, anchor=west] at (4.75,0.5) {$\Im z=\eta$};
+  \node[bookexample, font=\small] at (2.6,-0.65) {lower polygon};
+  \node[font=\small] at (3.75,1.7) {$T$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!15] (0,0) ellipse (2.6 and 1.7);
+  \begin{scope}
+    \clip (-2.7,-1.8) rectangle (2.7,0);
+    \fill[bookexample!15] (0,0) ellipse (2.6 and 1.7);
+  \end{scope}
+  \draw[thick] (0,0) ellipse (2.6 and 1.7);
+  \draw[-{Stealth}, gray] (-3.0,0) -- (3.2,0) node[right, black,
+    font=\small] {$\R$};
+  \draw[thick, bookpitfall] (-2.6,0) -- (2.6,0);
+  \fill (1.2,0.8) circle (1.3pt) node[right, font=\small] {$\bar z$};
+  \fill (1.2,-0.8) circle (1.3pt) node[right, font=\small] {$z$};
+  \draw[dashed, gray] (1.2,0.8) -- (1.2,-0.8);
+  \node[bookaccent, font=\small] at (-0.6,0.95) {$U^+$: $F=f$};
+  \node[bookexample, font=\small] at (-0.5,-0.9)
+    {$F(z)=\overline{f(\bar z)}$};
+  \node[bookpitfall, font=\small, above] at (-1.7,0.02) {$U^0$};
+\end{tikzpicture}
+\captionof{figure}{Left: Steps~2 and~3 of the proof of
+\cref{continuation:lem:line}. The real line cuts the triangle $T$ (black)
+into an upper polygon (blue) and a lower polygon (orange); the cut (red)
+is traversed in opposite directions by the two boundaries (arrows). The
+darker triangle is $P_\eta$, the part of the upper polygon above the
+dashed line $\Im z=\eta$; its boundary avoids $\R$, and tends to the
+boundary of the upper polygon as $\eta\to0$. Right: the Schwarz
+reflection principle (\cref{continuation:thm:reflection}). The set $U$
+is symmetric under conjugation; $F$ is $f$ on the upper part $U^+$
+(blue) and on the real segment $U^0$ (red), and at a point $z$ of the
+lower part (orange) $F$ takes the conjugate of the value of $f$ at the
+mirror point $\bar z$.}
+\label{continuation:fig:reflection}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Schwarz reflection principle]
 \label{continuation:thm:reflection}
@@ -375,17 +869,61 @@ is holomorphic on $U$.
 \end{theorem}
 
 \begin{proof}
-On $\{\Im z<0\}\cap U$, $F$ is holomorphic: if
-$f(w)=\sum a_n(w-\bar c)^n$ near $\bar c$, then
-$\overline{f(\bar z)}=\sum\bar a_n(z-c)^n$ near
-$c$. $F$ is continuous on $U$: at points of $U^0$,
-$\overline{f(\bar z)}\to\overline{f(x)}=f(x)$ as
-$z\to x\in U^0$ from below, since $f$ is real on $U^0$. Apply
-\cref{continuation:lem:line}.
+\emph{$F$ is well defined.} If $z\in U$ and $\Im z<0$, then $\bar z\in U$
+(symmetry) and $\Im\bar z>0$, so $\bar z\in U^+$ and $f(\bar z)$ makes
+sense.
+
+\emph{$F$ is holomorphic on $U^-=\{z\in U:\Im z<0\}$.} Let $c\in U^-$.
+Then $\bar c\in U^+$, and $f$ has a Taylor expansion
+$f(w)=\sum_na_n(w-\bar c)^n$ for $\abs{w-\bar c}<\rho$
+(\cref{cauchy-formula:thm:taylor}). For $\abs{z-c}<\rho$ we have
+$\abs{\bar z-\bar c}<\rho$, and conjugating the convergent series term by
+term,
+\[
+  F(z)=\overline{f(\bar z)}=\overline{\sum_na_n(\bar z-\bar c)^n}
+  =\sum_n\bar a_n(z-c)^n .
+\]
+So $F$ is the sum of a convergent power series on $\ball c\rho$;
+therefore, by \cref{power-series:thm:holomorphic}, $F$ is holomorphic
+there.
+
+\emph{$F$ is continuous on $U$.} It is continuous on the open sets $U^+$
+and $U^-$, where it is holomorphic. Let $x\in U^0$. As $z\to x$ with
+$z\in U^+\cup U^0$, $F(z)=f(z)\to f(x)$ by continuity of $f$. As $z\to x$
+with $z\in U^-$, $\bar z\to\bar x=x$ with $\bar z\in U^+$, so
+$F(z)=\overline{f(\bar z)}\to\overline{f(x)}=f(x)$, because $f(x)$ is
+real. Both limits are $F(x)$.
+
+Therefore, by \cref{continuation:lem:line}, $F$ is holomorphic on $U$.
 \end{proof}
 
+\begin{pitfall}[The boundary values must be real]
+The hypothesis that $f$ is real on $U^0$ is used exactly once, to match
+the two pieces on the real segment. Take $U=\C$ and $f(z)=iz$ on the
+closed upper half-plane. Then $\overline{f(\bar z)}
+=\overline{i\bar z}=-iz$, and the glued function ($iz$ above the axis,
+$-iz$ below) is not continuous at any real $x\ne0$: the two pieces have
+the limits $ix$ and $-ix$. Here $f$ does have a holomorphic extension to
+$\C$, namely $iz$; the formula $\overline{f(\bar z)}$ is the wrong one for
+it. When the boundary values lie on another line or on a circle, compose
+with a map that brings them to $\R$ (for $f(z)=iz$: reflect $-if$), or
+use \cref{continuation:thm:circle} for the unit circle.
+
+The extension satisfies $F(\bar z)=\overline{F(z)}$ on $U$: a holomorphic
+function that is real on a real segment takes conjugate values at
+conjugate points (\cref{continuation:exr:reflection}). For example
+$\sin\bar z=\overline{\sin z}$ and $e^{\bar z}=\overline{e^z}$, but
+$e^{i\bar z}\ne\overline{e^{iz}}$ in general, since $e^{iz}$ is not real
+on $\R$.
+\end{pitfall}
+
 The same holds for reflection across a circle. The reflection across the
-unit circle is $z\mapsto1/\bar z$, which fixes the points of $\partial\D$.
+unit circle is $z\mapsto1/\bar z$: it sends $re^{i\theta}$ to
+$\frac1re^{i\theta}$, on the same ray from $0$, exchanges the inside and
+the outside of the circle, and fixes the points of $\partial\D$. In the
+next theorem both the variable and the values are reflected across the
+unit circle: the role of ``real on the real segment'' is played by
+``of modulus $1$ on the arc''.
 
 \begin{lemma}[Holomorphic off a circle]
 \label{continuation:lem:circle}
@@ -394,9 +932,15 @@ $U\setminus\partial\D$. Then $F$ is holomorphic on $U$.
 \end{lemma}
 
 \begin{proof}
-Let $E(w)=e^{iw}$. Since $\abs{E(w)}=e^{-\Im w}$, $E(w)\in\partial\D$ iff
-$w\in\R$. So $G=F\circ E$ is continuous on the open set $E^{-1}(U)$ and
-holomorphic off $\R$, hence holomorphic (\cref{continuation:lem:line}).
+The idea is to unroll the circle onto the real line with the map
+$E(w)=e^{iw}$. Since $\abs{E(w)}=e^{-\Im w}$, $E(w)\in\partial\D$ iff
+$w\in\R$. The set $E^{-1}(U)$ is open ($E$ is continuous), and
+$G=F\circ E$ is continuous on it. At a point $w\in E^{-1}(U)\setminus\R$,
+$E(w)\in U\setminus\partial\D$, where $F$ is holomorphic; so $G$ is
+holomorphic off $\R$ by the chain rule. Therefore, by
+\cref{continuation:lem:line}, $G$ is holomorphic on $E^{-1}(U)$.
+It remains to come back from $G$ to $F$. On $U\setminus\partial\D$, $F$
+is holomorphic by hypothesis.
 Let $\zeta_0=e^{i\theta_0}\in U\cap\partial\D$, and
 $L(z)=\theta_0-i\Log(e^{-i\theta_0}z)$ on $\ball{\zeta_0}1$, where
 $e^{-i\theta_0}z\in\ball11$, so $L$ is holomorphic
@@ -456,40 +1000,100 @@ of germs, the \emph{complete analytic function}, which may take several values
 over the same point. Riemann's idea was to build a surface spread over the
 plane on which all these germs fit together into one single-valued function.
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm, height=6cm, view={25}{28}, xlabel={$\Re z$},
+  ylabel={$\Im z$}, zlabel={$\Re w$}, ztick={-1,0,1}, xtick={-1,0,1},
+  ytick={-1,0,1},
+  colormap={blues}{color=(bookexample!70) color=(bookaccent!30)
+    color=(bookaccent)}]
+  \addplot3[surf, shader=faceted interp, opacity=0.85, domain=0:1,
+    y domain=0:4*pi, samples=9, samples y=73, z buffer=sort]
+    ({x*cos(deg(y))},{x*sin(deg(y))},{sqrt(x)*cos(deg(y/2))});
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The Riemann surface $w^2=z$ of the square root
+(\cref{continuation:ex:sqrt} below) over the disc $\abs z\le1$, plotted from
+the formula: above $z=re^{i\theta}$, $0\le\theta<4\pi$, the height is
+$\Re w=\sqrt r\cos\frac\theta2$ (colour from orange, $\Re w=-1$, to dark
+blue, $\Re w=1$). Above each $z\ne0$ there are two points, at opposite
+heights; one turn around the origin leads from one to the other, and two
+turns come back. The line along the negative real axis where the picture
+crosses itself is an artefact of drawing only $\Re w$: there the two
+points have the same real part $0$ but different imaginary parts
+$\pm\sqrt{\abs z}$, and the surface $S$ does not meet itself.}
+\label{continuation:fig:sqrt-surface}
+\end{minipage}
+\end{center}
+
 \begin{example}[The square root]
 \label{continuation:ex:sqrt}
 Let $S=\{(z,w)\in\C^2:w^2=z\}$. The map
-$w\mapsto(w^2,w)$ is a homeomorphism of $\C$ onto $S$,
+$w\mapsto(w^2,w)$ is a homeomorphism of $\C$ onto $S$ (it is continuous,
+and its inverse is the restriction to $S$ of the continuous map
+$(z,w)\mapsto w$),
 so $S$ is a copy of the plane, and the
 coordinate $w$ is a ``single-valued square
-root'' on $S$. The projection $p(z,w)=z$ is
-two-to-one over $\C\setminus\{0\}$. Near a point
-$(z_1,w_1)$ with $z_1\ne0$, $S$ is the graph of
-the branch of $\sqrt z$ near $z_1$ taking the
-value $w_1$; so $S$ consists of two \emph{sheets} over a slit plane
-$\C\setminus(-\infty,0]$, the graphs of $\pm\sqrt z$,
-glued crosswise along the slit, plus the
-\emph{branch point} $(0,0)$. Going once
+root'' on $S$: at the point $(z,w)$ of $S$ it takes the value $w$, and
+$w^2=z$. The projection $p(z,w)=z$ is
+two-to-one over $\C\setminus\{0\}$: the points of $S$ above $z\ne0$ are
+$(z,w)$ and $(z,-w)$, for the two square roots $\pm w$ of $z$.
+
+\emph{Sheets.} Over the slit plane $\C\setminus(-\infty,0]$ the two square
+roots are $\sqrt z$ (principal) and $-\sqrt z$, so the part of $S$ above
+the slit plane is the disjoint union of the graphs
+$\{(z,\sqrt z)\}$ and $\{(z,-\sqrt z)\}$, the two \emph{sheets}; each is
+mapped homeomorphically onto the slit plane by $p$.
+
+\emph{Gluing.} For $x<0$ and $\eps\to0^+$,
+$\sqrt{x+i\eps}\to i\sqrt{\abs x}$ and
+$\sqrt{x-i\eps}\to-i\sqrt{\abs x}$ (the principal argument tends to $\pi$
+and to $-\pi$). So the first sheet, approached from above the slit,
+arrives at the point $(x,i\sqrt{\abs x})$ of $S$, and the same point is
+reached on the second sheet from below the slit, since
+$-\sqrt{x-i\eps}\to i\sqrt{\abs x}$. The surface $S$ itself has no seam
+there: the upper edge of each sheet continues into the lower edge of the
+other. The two sheets are glued crosswise along the slit, and the
+\emph{branch point} $(0,0)$, the only point of $S$ above $z=0$, belongs to
+both. Going once
 around $0$ on $S$ moves from one sheet to the
-other, which is the sign change of the square root.
+other, which is the sign change of the square root found in
+\cref{continuation:ex:log}: the path $t\mapsto(e^{2\pi it},e^{i\pi t})$,
+$t\in[0,1]$, lies on $S$, its projection is the unit circle, and it goes
+from $(1,1)$ to $(1,-1)$. Going around twice ($t\in[0,2]$) returns to
+$(1,1)$ (\cref{continuation:fig:sqrt-surface}).
 \end{example}
+
+
 
 \begin{example}[The logarithm]
 \label{continuation:ex:log-surface}
 Let $S=\{(z,w)\in\C^2:e^w=z\}$. Again
 $w\mapsto(e^w,w)$ is a homeomorphism of $\C$ onto $S$,
 and $w$ is a single-valued logarithm on
-$S$. The projection to $z$ is a covering of
-$\C\setminus\{0\}$ with infinitely many sheets,
-the graphs of $\Log+2\pi ik$, $k\in\Z$, over the
-slit plane, each glued to the next along the slit: an infinite spiral
-staircase.
+$S$. The projection $p(z,w)=z$ maps $S$ onto
+$\C\setminus\{0\}$, and above each $z\ne0$ there are infinitely many
+points $(z,w)$, one for each logarithm $w$ of $z$. Over the slit plane
+$\C\setminus(-\infty,0]$ these form infinitely many sheets,
+the graphs of $\Log+2\pi ik$, $k\in\Z$. For $x<0$,
+$\Log(x+i\eps)+2\pi ik\to\ln\abs x+i\pi(2k+1)$ and
+$\Log(x-i\eps)+2\pi i(k+1)\to\ln\abs x+i\pi(2k+1)$ as $\eps\to0^+$: the
+upper edge of sheet $k$ is glued to the lower edge of sheet $k+1$. The
+result is an infinite spiral
+staircase (\cref{continuation:fig:log-surface}), with no branch point:
+no point of $S$ lies above $z=0$. The closed path $e^{2\pi it}$ in the
+plane is the projection of the path $t\mapsto(e^{2\pi it},2\pi it)$ on
+$S$, which is not closed: it climbs from $(1,0)$ to $(1,2\pi i)$, one
+level up. This is \cref{continuation:ex:log} seen on the surface.
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=9cm, height=7.5cm, view={35}{25}, xlabel={$\Re z$},
+\begin{axis}[width=8.2cm, height=6.4cm, view={35}{25}, xlabel={$\Re z$},
   ylabel={$\Im z$}, zlabel={$\Im w$}, ztick={-6.28319,0,6.28319},
   zticklabels={$-2\pi$,$0$,$2\pi$}, xtick={-1,0,1}, ytick={0,1},
   colormap={blues}{color=(bookaccent!25) color=(bookaccent)}]
@@ -498,14 +1102,15 @@ staircase.
     ({x*cos(deg(y))},{x*sin(deg(y))},{y});
 \end{axis}
 \end{tikzpicture}
-\caption{The Riemann surface of the logarithm
+\captionof{figure}{The Riemann surface of the logarithm
 (\cref{continuation:ex:log-surface}), drawn over the annulus
 $0.15\le\abs z\le1$ for two turns: above the point $z=re^{it}$ the surface
 has a point at height $\Im w=t+2\pi k$ for every $k$, the values of
 $\Im\log z$. Going once around the origin climbs one level of the spiral
 staircase, from one branch $\Log+2\pi ik$ to the next.}
 \label{continuation:fig:log-surface}
-\end{figure}
+\end{minipage}
+\end{center}
 
 In general, an algebraic equation $P(z,w)=0$, with $P$ an irreducible
 polynomial, defines a surface in $\C^2$ which,
