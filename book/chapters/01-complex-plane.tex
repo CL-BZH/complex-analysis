@@ -109,6 +109,10 @@ $(2+3i)(2-3i)=4-6i+6i-9i^2=13$. The quotient is then
   =-\frac{10}{13}-\frac{11}{13}\,i .
 \]
 
+% the definition and its figure are kept on one page
+\begin{center}
+\begin{minipage}{\linewidth}
+\tcbset{bookthm/.append style={unbreakable}}%
 \begin{definition}[Real and imaginary parts, conjugate, modulus]
 \label{complex-plane:def:parts}
 For $z=x+iy$ with $x,y\in\R$: the \emph{real part} is $\Re z=x$, the
@@ -117,8 +121,7 @@ $\conj z=x-iy$, and the \emph{modulus} (or absolute value) is
 $\abs z=\sqrt{x^2+y^2}$.
 \end{definition}
 
-\begin{center}
-\begin{minipage}{\linewidth}
+\medskip
 \centering
 \begin{tikzpicture}[scale=0.72]
   \draw[-{Stealth}] (-0.8,0) -- (7,0) node[right] {$\Re$};

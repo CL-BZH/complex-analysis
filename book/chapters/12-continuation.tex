@@ -400,23 +400,6 @@ arbitrary, the second sum tends to $+\infty$ as $r\to1^-$, and
 $\abs{f(r\omega)}\ge\sum_{n\ge k}r^{2^n}-k\to\infty$
 (\cref{continuation:fig:natural}, right).
 
-\emph{Step 2: these roots of unity are dense in the circle.} They are the
-points $e^{2\pi ij/2^k}$, $j,k\in\N$. For fixed $k$ they cut the circle
-into $2^k$ arcs of length $2\pi/2^k$, so every point of the circle is at
-distance at most $2\pi/2^k$ from one of them, and $2\pi/2^k\to0$
-(\cref{continuation:fig:natural}, left).
-
-\emph{Step 3: no point of the circle is regular.} Let
-$\zeta\in\partial\D$, $r>0$ and suppose $g\in\Hol(\ball\zeta r)$ with
-$g=f$ on $\D\cap\ball\zeta r$. By Step~2 the disc $\ball\zeta{r/2}$
-contains a root of unity $\omega$ of order a power of $2$. The function
-$g$ is continuous, hence bounded, on the compact disc $\cball\zeta{r/2}$.
-For $\rho<1$ close to $1$, the point $\rho\omega$ lies in
-$\D\cap\ball\zeta{r/2}$, so $g(\rho\omega)=f(\rho\omega)$, which is
-unbounded as $\rho\to1^-$ by Step~1: a contradiction. So every point of
-the circle is singular: $\partial\D$ is a natural boundary of $f$.
-\end{example}
-
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -465,6 +448,23 @@ most $2k$ in modulus.}
 \label{continuation:fig:natural}
 \end{minipage}
 \end{center}
+
+\emph{Step 2: these roots of unity are dense in the circle.} They are the
+points $e^{2\pi ij/2^k}$, $j,k\in\N$. For fixed $k$ they cut the circle
+into $2^k$ arcs of length $2\pi/2^k$, so every point of the circle is at
+distance at most $2\pi/2^k$ from one of them, and $2\pi/2^k\to0$
+(\cref{continuation:fig:natural}, left).
+
+\emph{Step 3: no point of the circle is regular.} Let
+$\zeta\in\partial\D$, $r>0$ and suppose $g\in\Hol(\ball\zeta r)$ with
+$g=f$ on $\D\cap\ball\zeta r$. By Step~2 the disc $\ball\zeta{r/2}$
+contains a root of unity $\omega$ of order a power of $2$. The function
+$g$ is continuous, hence bounded, on the compact disc $\cball\zeta{r/2}$.
+For $\rho<1$ close to $1$, the point $\rho\omega$ lies in
+$\D\cap\ball\zeta{r/2}$, so $g(\rho\omega)=f(\rho\omega)$, which is
+unbounded as $\rho\to1^-$ by Step~1: a contradiction. So every point of
+the circle is singular: $\partial\D$ is a natural boundary of $f$.
+\end{example}
 
 A natural boundary is the opposite extreme from $\frac1{1-z}$: the series
 $\sum z^{2^n}$ defines a holomorphic function on $\D$ that cannot be
