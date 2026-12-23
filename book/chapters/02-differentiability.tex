@@ -59,7 +59,9 @@ Equivalently, $f$ is complex differentiable at $a$ with derivative $c$ iff
 \end{equation}
 (put $\eps(h)=\frac{f(a+h)-f(a)}h-c$ for $h\ne0$ and $\eps(0)=0$). In
 particular a function that is complex differentiable at $a$ is continuous
-at $a$. The word \emph{analytic} is often used as a synonym of holomorphic;
+at $a$: by \eqref{differentiability:eq:linear},
+$f(a+h)-f(a)=\bigl(c+\eps(h)\bigr)h\to0$ as $h\to0$. The word
+\emph{analytic} is often used as a synonym of holomorphic;
 we reserve it for functions given locally by power series, and
 \cref{ch:cauchy-formula} shows that the two notions coincide.
 
@@ -71,18 +73,59 @@ binomial formula,
   \frac{(z+h)^n-z^n}h=\sum_{k=1}^n\binom nkz^{n-k}h^{k-1}
   =nz^{n-1}+h\sum_{k=2}^n\binom nkz^{n-k}h^{k-2},
 \]
-and the last sum is bounded for $\abs h\le1$, so the quotient tends to
-$nz^{n-1}$. For $z=1+i$, $n=3$: $f'(1+i)=3(1+i)^2=3\cdot2i=6i$.
+and for $\abs h\le1$ the modulus of the last sum is at most
+$M=\sum_{k=2}^n\binom nk\abs z^{n-k}$, a number that does not depend on $h$.
+Hence the quotient differs from $nz^{n-1}$ by at most $M\abs h$, and it
+tends to $nz^{n-1}$ as $h\to0$. For $z=1+i$, $n=3$:
+$f'(1+i)=3(1+i)^2=3(1+2i+i^2)=3\cdot2i=6i$.
 \end{example}
 
 \begin{example}[Conjugation is nowhere complex differentiable]
 \label{differentiability:ex:conjugate}
 Let $f(z)=\conj z$ and $a\in\C$. The quotient is
 $\frac{\conj{a+h}-\conj a}h=\frac{\conj h}h$. For real $h=t$ it equals $1$;
-for imaginary $h=it$ it equals $\frac{-it}{it}=-1$. So the limit does not
+for imaginary $h=it$ it equals $\frac{-it}{it}=-1$. More generally, for
+$h=te^{i\theta}$ with $t>0$, $\frac{\conj h}h=\frac{te^{-i\theta}}
+{te^{i\theta}}=e^{-2i\theta}$: the quotient depends on the direction
+$\theta$ along which $h$ tends to $0$, and not on $t$
+(\cref{differentiability:fig:directions}). So the limit does not
 exist at any point, although $f$, as a map of $\R^2$, is linear and as
 smooth as a map can be.
 \end{example}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[gray!60] (-2.2,0) -- (2.2,0);
+  \draw[gray!60] (0,-0.4) -- (0,2.2);
+  \fill (0,0) circle (1.5pt) node[below left, font=\small] {$h=0$};
+  \draw[thick, bookaccent, {Stealth}-] (0:0.15) -- (0:2);
+  \node[bookaccent, font=\small, anchor=west] at (2.25,0)
+    {$\theta=0$:\quad $\conj h/h=1$};
+  \draw[thick, bookexample, {Stealth}-] (45:0.15) -- (45:2);
+  \node[bookexample, font=\small, anchor=west] at (1.55,1.5)
+    {$\theta=\frac\pi4$:\quad $\conj h/h=-i$};
+  \draw[thick, bookpitfall, {Stealth}-] (90:0.15) -- (90:2);
+  \node[bookpitfall, font=\small, anchor=south] at (0,2.25)
+    {$\theta=\frac\pi2$:\quad $\conj h/h=-1$};
+  \draw[thick, bookdef, {Stealth}-] (135:0.15) -- (135:2);
+  \node[bookdef, font=\small, anchor=east] at (-1.55,1.5)
+    {$\theta=\frac{3\pi}4$:\quad $\conj h/h=i$};
+\end{tikzpicture}
+\captionof{figure}{The increment $h=te^{i\theta}$ may tend to $0$ along any
+direction $\theta$. For $f(z)=\conj z$
+(\cref{differentiability:ex:conjugate}) the difference quotient is
+$\conj h/h=e^{-2i\theta}$ along the whole ray of direction $\theta$: it is
+$1$ along the blue ray ($\theta=0$), $e^{-i\pi/2}=-i$ along the orange ray
+($\theta=\frac\pi4$), $e^{-i\pi}=-1$ along the red ray
+($\theta=\frac\pi2$) and $e^{-3i\pi/2}=i$ along the green ray
+($\theta=\frac{3\pi}4$). Four different values, so there is no limit as
+$h\to0$. Complex differentiability requires the same limit along all
+directions, and along every other way of tending to $0$.}
+\label{differentiability:fig:directions}
+\end{minipage}
+\end{center}
 
 \begin{example}[Differentiable at one point only]
 \label{differentiability:ex:modulus-squared}
@@ -126,20 +169,34 @@ proofs. For the product,
 which tends to $f'(a)g(a)+f(a)g'(a)$ because $g$ is continuous at $a$. For
 the chain rule, write $b=f(a)$ and, by \eqref{differentiability:eq:linear}
 for $g$ at $b$, $g(b+k)=g(b)+g'(b)k+\eta(k)k$ with $\eta(k)\to0=\eta(0)$.
-With $k=f(a+h)-f(a)$, which tends to $0$ as $h\to0$,
+Put $k=f(a+h)-f(a)$, so that $f(a+h)=b+k$; then
+$g(f(a+h))-g(f(a))=g(b+k)-g(b)=\bigl(g'(b)+\eta(k)\bigr)k$ (also when
+$k=0$, where both sides vanish), and dividing by $h$,
 \[
   \frac{g(f(a+h))-g(f(a))}h=\bigl(g'(b)+\eta(k)\bigr)\frac{f(a+h)-f(a)}h
-  \longrightarrow g'(b)f'(a).
+  \longrightarrow g'(b)f'(a)\qquad(h\to0):
 \]
-For the quotient it suffices, by the product rule, to treat $1/g$: since
+$k\to0$ as $h\to0$ because $f$ is continuous at $a$, so $\eta(k)\to0$,
+and the last fraction tends to $f'(a)$.
+For the quotient we first treat $1/g$: since
 $g$ is continuous at $a$ and $g(a)\ne0$, $g(a+h)\ne0$ for small $h$, and
-$\frac1h\bigl(\frac1{g(a+h)}-\frac1{g(a)}\bigr)
-=-\frac{g(a+h)-g(a)}h\cdot\frac1{g(a+h)g(a)}\to-\frac{g'(a)}{g(a)^2}$.
+\[
+  \frac1h\Bigl(\frac1{g(a+h)}-\frac1{g(a)}\Bigr)
+  =-\frac{g(a+h)-g(a)}h\cdot\frac1{g(a+h)g(a)}
+  \longrightarrow-\frac{g'(a)}{g(a)^2}.
+\]
+Then the product rule for $f\cdot\frac1g$ gives
+$\bigl(\frac fg\bigr)'=f'\cdot\frac1g+f\cdot\bigl(-\frac{g'}{g^2}\bigr)
+=\frac{f'g-fg'}{g^2}$ at $a$.
 \end{proof}
 
 Consequently polynomials are entire and rational functions $p/q$ are
 holomorphic on $\{q\ne0\}$, with the usual derivatives; for instance
-$(1/z)'=-1/z^2$ on $\C\setminus\{0\}$.
+$(1/z)'=-1/z^2$ on $\C\setminus\{0\}$, and
+\[
+  \Bigl(\frac{z^2}{z-i}\Bigr)'=\frac{2z(z-i)-z^2\cdot1}{(z-i)^2}
+  =\frac{z^2-2iz}{(z-i)^2}\qquad\text{on }\C\setminus\{i\}.
+\]
 
 \begin{proposition}[Derivative of an inverse function]
 \label{differentiability:prop:inverse}
@@ -187,10 +244,17 @@ Let $c=f'(a)$. Taking $h=t$ real and tending to $0$,
   +i\,\frac{v(\alpha+t,\beta)-v(\alpha,\beta)}t\Bigr);
 \]
 a limit of complex numbers exists iff the limits of the real and imaginary
-parts exist, so $u_x$ and $v_x$ exist and $c=u_x+iv_x$. Taking $h=it$,
+parts exist, so $u_x$ and $v_x$ exist and $c=u_x+iv_x$. Taking $h=it$ with
+$t$ real, the point $a+it$ has the coordinates $(\alpha,\beta+t)$, and
 \[
   c=\lim_{t\to0}\frac{f(a+it)-f(a)}{it}
-  =\frac1i\bigl(u_y+iv_y\bigr)=v_y-iu_y .
+  =\frac1i\lim_{t\to0}\Bigl(\frac{u(\alpha,\beta+t)-u(\alpha,\beta)}t
+  +i\,\frac{v(\alpha,\beta+t)-v(\alpha,\beta)}t\Bigr).
+\]
+The limit in the brackets exists (it is $ic$); as before, its real and
+imaginary parts are $u_y$ and $v_y$. Since $\frac1i=-i$,
+\[
+  c=\frac1i\bigl(u_y+iv_y\bigr)=-iu_y+v_y=v_y-iu_y .
 \]
 Comparing real and imaginary parts of the two expressions of $c$ gives
 $u_x=v_y$ and $v_x=-u_y$.
@@ -200,7 +264,9 @@ The converse fails: the partial derivatives only see two directions
 (\cref{differentiability:exr:cr-not-enough}). It holds if $f$ is
 differentiable as a map of the plane. Recall that $F\colon U\to\R^2$,
 $U\subseteq\R^2$ open, is \emph{(real) differentiable} at $a$ if there is a
-linear map $L\colon\R^2\to\R^2$ with $F(a+h)=F(a)+L(h)+o(\abs h)$; then $L$
+linear map $L\colon\R^2\to\R^2$ with $F(a+h)=F(a)+L(h)+r(h)$ and
+$r(h)/\abs h\to0$ as $h\to0$; such a remainder $r(h)$ is written
+$o(\abs h)$. The map $L$ is the \emph{differential} of $F$ at $a$; $L$
 has the Jacobian matrix of partial derivatives, and a map whose partial
 derivatives exist and are continuous near $a$ is differentiable at $a$
 (quoted from real calculus: Rudin, \emph{Principles of Mathematical
@@ -227,7 +293,14 @@ Cauchy--Riemann equations,
   ch=(u_x+iv_x)(h_1+ih_2)=(u_xh_1-v_xh_2)+i(v_xh_1+u_xh_2)
   =(u_xh_1+u_yh_2)+i(v_xh_1+v_yh_2).
 \]
-So $f(a+h)-f(a)=ch+r(h)$, and $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
+So $f(a+h)-f(a)=ch+r(h)$, and
+\[
+  \Bigl\lvert\frac{f(a+h)-f(a)}h-c\Bigr\rvert=\Bigl\lvert\frac{r(h)}h
+  \Bigr\rvert=\frac{\abs{r(h)}}{\abs h}\longrightarrow0 .
+\]
+For the last statement: if $u$ and $v$ have continuous partial derivatives
+on $U$, then $f$ is real differentiable at every point of $U$ (the theorem
+of real calculus quoted above), and the first part applies at every point.
 \end{proof}
 
 \begin{proposition}[The differential is a similarity]
@@ -263,16 +336,97 @@ By (i), the Cauchy--Riemann equations say exactly that the Jacobian matrix
 of $f$ has the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha
 \end{pmatrix}$. So a real differentiable $f$ is complex differentiable iff
 its differential is multiplication by a complex number: a rotation composed
-with a dilation, or zero.
+with a dilation, or zero (\cref{differentiability:fig:similarity}).
 \end{keyidea}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}, gray] (-0.4,0) -- (1.9,0);
+  \draw[-{Stealth}, gray] (0,-0.4) -- (0,1.9);
+  \draw[thick, fill=gray!15] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (1,0);
+  \draw[very thick, bookexample, -{Stealth}] (0,0) -- (0,1);
+  \node[below, font=\small] at (1,0) {$1$};
+  \node[left, font=\small] at (0,1) {$i$};
+  \node[font=\small] at (0.75,-1.0) {the square};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}, gray] (-1.4,0) -- (1.6,0);
+  \draw[-{Stealth}, gray] (0,-0.4) -- (0,2.4);
+  \draw[thick, fill=gray!15] (0,0) -- (1,1) -- (0,2) -- (-1,1) -- cycle;
+  \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (1,1);
+  \draw[very thick, bookexample, -{Stealth}] (0,0) -- (-1,1);
+  \node[right, font=\small] at (1,1) {$1+i$};
+  \node[left, font=\small] at (-1,1) {$-1+i$};
+  \node[font=\small] at (0.1,-1.0) {$h\mapsto(1+i)h$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}, gray] (-0.4,0) -- (2.5,0);
+  \draw[-{Stealth}, gray] (0,-0.4) -- (0,1.9);
+  \draw[thick, fill=gray!15] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (1,0);
+  \draw[very thick, bookexample, -{Stealth}] (0,0) -- (1,1);
+  \node[below, font=\small] at (1,0) {$1$};
+  \node[above left, font=\small] at (1,1) {$1+i$};
+  \node[font=\small] at (1.05,-1.0) {$(h_1,h_2)\mapsto(h_1+h_2,h_2)$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85]
+  \draw[-{Stealth}, gray] (-0.4,0) -- (1.9,0);
+  \draw[-{Stealth}, gray] (0,-1.5) -- (0,0.8);
+  \draw[thick, fill=gray!15] (0,0) -- (1,0) -- (1,-1) -- (0,-1) -- cycle;
+  \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (1,0);
+  \draw[very thick, bookexample, -{Stealth}] (0,0) -- (0,-1);
+  \node[above, font=\small] at (1,0) {$1$};
+  \node[left, font=\small] at (0,-1) {$-i$};
+  \node[font=\small] at (0.75,-2.1) {$h\mapsto\conj h$};
+\end{tikzpicture}
+\captionof{figure}{Three real-linear maps applied to the unit square
+(first picture; sides along $1$ in blue, along $i$ in orange). Second
+picture: multiplication by $1+i=\sqrt2\,e^{i\pi/4}$, with matrix
+$\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$, turns the
+square by $45^\circ$ and scales it by $\sqrt2$: the image is a square, and
+the turn from blue to orange is still anticlockwise. Third picture: the
+shear with matrix $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$
+sends $1$ to $1$ and $i$ to $1+i$: the right angle becomes $45^\circ$.
+Fourth picture: conjugation, with matrix
+$\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, keeps the
+square a square but makes the turn from blue to orange clockwise. Only the
+second matrix has the form
+$\bigl(\begin{smallmatrix}\alpha&-\beta\\\beta&\alpha\end{smallmatrix}
+\bigr)$ of \cref{differentiability:prop:similarity}.}
+\label{differentiability:fig:similarity}
+\end{minipage}
+\end{center}
+
+\begin{pitfall}[Each hypothesis of the sufficiency theorem is needed]
+\emph{Real differentiable is not enough.} $f(z)=\conj z$ is real
+differentiable everywhere (it is linear), with $u=x$, $v=-y$; but
+$u_x=1\ne-1=v_y$, and $f$ is nowhere complex differentiable
+(\cref{differentiability:ex:conjugate}).
+
+\emph{The Cauchy--Riemann equations at a point are not enough.}
+$f(x+iy)=\sqrt{\abs{xy}}$ vanishes on both axes, so
+$u_x=u_y=v_x=v_y=0$ at $0$ and the equations hold there; but along the
+diagonal $h=t(1+i)$, $t>0$, the quotient $\frac{f(h)-f(0)}h=
+\frac{\sqrt{t^2}}{t(1+i)}=\frac1{1+i}$ does not tend to $0$, the limit
+along the real axis (\cref{differentiability:exr:cr-not-enough}). This
+function is not real differentiable at $0$.
+\end{pitfall}
 
 \begin{example}[The exponential in coordinates]
 \label{differentiability:ex:exp-cr}
 Let $f(x+iy)=e^x\cos y+ie^x\sin y$ (the exponential function of
 \cref{ch:power-series}). Then $u_x=e^x\cos y=v_y$ and
 $u_y=-e^x\sin y=-v_x$, and the partial derivatives are continuous on
-$\R^2$. So $f$ is entire and $f'=u_x+iv_x=f$. At $z=i\pi/2$:
-$f(i\pi/2)=i$ and $f'(i\pi/2)=i$.
+$\R^2$. So $f$ is entire by \cref{differentiability:thm:cr-sufficient}, and
+$f'=u_x+iv_x=e^x\cos y+ie^x\sin y=f$. At $z=i\pi/2$, that is, $x=0$ and
+$y=\frac\pi2$: $f(i\pi/2)=e^0\cos\frac\pi2+ie^0\sin\frac\pi2=i$ and
+$f'(i\pi/2)=f(i\pi/2)=i$.
 \end{example}
 
 \paragraph{Wirtinger derivatives.} Since $x=\frac{z+\conj z}2$ and
@@ -367,16 +521,28 @@ If $U$ is a domain, $f\in\Hol(U)$ and $f'=0$ on $U$, then $f$ is constant.
 \end{proposition}
 
 \begin{proof}
-By \cref{differentiability:thm:cr-necessary},
-$u_x=v_x=0$ and $u_y=-v_x=0$, $v_y=u_x=0$ on $U$. Let $\ball ar\subseteq U$.
-For $z\in\ball ar$ the horizontal segment from $a$ to $\Re z+i\Im a$ and the
-vertical segment from there to $z$ lie in the disc. On the horizontal
-segment, $t\mapsto u(t,\Im a)$ has derivative $u_x=0$, so it is constant by
-the mean value theorem of real calculus; likewise on the vertical segment
-with $u_y=0$. So $u(z)=u(a)$, and in the same way $v(z)=v(a)$. Thus $f$ is
-constant on each disc in $U$, hence constant on $U$ by
-\cref{complex-plane:prop:locally-constant}.
+By \cref{differentiability:thm:cr-necessary}, $0=f'=u_x+iv_x$, so
+$u_x=v_x=0$ on $U$; then the Cauchy--Riemann equations give
+$u_y=-v_x=0$ and $v_y=u_x=0$ on $U$. Let $\ball ar\subseteq U$ and
+$z\in\ball ar$. The horizontal segment from $a$ to the corner
+$c=\Re z+i\Im a$ and the vertical segment from $c$ to $z$ lie in the disc
+(proof of \cref{complex-plane:thm:polygonal} and
+\cref{complex-plane:fig:staircase}). On the horizontal segment, the
+function $t\mapsto u(t,\Im a)$ of a real variable has derivative $u_x=0$,
+so it is constant by the mean value theorem of real calculus:
+$u(c)=u(a)$. On the vertical segment, $t\mapsto u(\Re z,t)$ has derivative
+$u_y=0$, so $u(z)=u(c)$. Hence $u(z)=u(a)$, and the same argument with
+$v_x=v_y=0$ gives $v(z)=v(a)$. Thus $f$ is constant on each disc contained
+in $U$; therefore, by \cref{complex-plane:prop:locally-constant}, $f$ is
+constant on $U$.
 \end{proof}
+
+\begin{pitfall}[A domain is connected]
+On the open set $U=\ball{-2}1\cup\ball21$, which is not connected, the
+function equal to $0$ on the first disc and to $1$ on the second is
+holomorphic with $f'=0$ on $U$, and it is not constant. The results of
+this section hold on domains only.
+\end{pitfall}
 
 \begin{proposition}[Rigidity]
 \label{differentiability:prop:rigidity}
@@ -402,6 +568,18 @@ orthogonal to both $(u,v)$ and $(v,-u)$:
 and the determinant $-u^2-v^2=-c^2$ is non-zero. Hence $u_x=v_x=0$, so
 $f'=u_x+iv_x=0$ and $f$ is constant.
 \end{proof}
+
+The proposition gives quick proofs that a function is \emph{not}
+holomorphic. The functions $\Re z$, $\Im z$ and $\abs z$ take only real
+values and are not constant on any domain $U$ (a disc $\ball ar\subseteq U$
+contains $a$ and $a+\frac r2$, whose real parts differ; $a$ and
+$a+\frac{ir}2$, whose imaginary parts differ; and two points of different
+moduli, since the circle $\{\abs z=\abs a\}$ contains no disc); hence
+none of them is holomorphic on any domain. For the same reason a
+non-constant holomorphic function on a domain cannot take all its values
+on a line or on a circle
+(\cref{differentiability:exr:constraints} and the case of constant
+$\abs f$).
 
 \begin{remark}[Harmonic real and imaginary parts]
 If $u$ and $v$ are of class $C^2$, differentiating the Cauchy--Riemann
@@ -469,8 +647,63 @@ which is non-zero, so the image curves are smooth, and
   =\frac{f'(a)\gamma_2'(0)}{f'(a)\gamma_1'(0)}=\frac{\gamma_2'(0)}{\gamma_1'(0)}
   .
 \]
+So an argument of $\gamma_2'(0)/\gamma_1'(0)$ is an argument of the
+quotient of the image tangent vectors, and conversely: the two angles are
+the same.
 The moduli satisfy $\abs{(f\circ\gamma_k)'(0)}=\abs{f'(a)}\abs{\gamma_k'(0)}$.
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.5]
+  \draw[-{Stealth}, gray] (-0.2,0) -- (2.5,0) node[right, black] {$\Re z$};
+  \draw[-{Stealth}, gray] (0,-0.2) -- (0,2.4) node[above, black] {$\Im z$};
+  \draw[bookaccent, thick] (0.4,1) -- (2.2,1);
+  \draw[bookexample, thick] (0.7,0.48) -- (1.6,2.04);
+  \draw[bookaccent, very thick, -{Stealth}] (1,1) -- (1.8,1);
+  \draw[bookexample, very thick, -{Stealth}] (1,1) -- (1.4,1.693);
+  \draw (1.35,1) arc (0:60:0.35);
+  \node[font=\small] at (1.58,1.24) {$60^\circ$};
+  \fill (1,1) circle (1.3pt);
+  \node[font=\small, anchor=north west] at (1.02,0.97) {$a=1+i$};
+  \node[bookaccent, font=\small, right] at (2.2,1) {$\gamma_1$};
+  \node[bookexample, font=\small, right] at (1.6,2.04) {$\gamma_2$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.78]
+  \draw[-{Stealth}, gray] (-2.4,0) -- (4,0) node[right, black] {$\Re w$};
+  \draw[-{Stealth}, gray] (0,-0.3) -- (0,5.2) node[above, black] {$\Im w$};
+  \draw[bookaccent, thick, domain=-0.6:1.1, samples=30, variable=\t]
+    plot ({(1+\t)*(1+\t)-1},{2*(1+\t)});
+  \draw[bookexample, thick, domain=-0.6:0.75, samples=30, variable=\t]
+    plot ({(1+0.5*\t)*(1+0.5*\t)-(1+0.866*\t)*(1+0.866*\t)},
+          {2*(1+0.5*\t)*(1+0.866*\t)});
+  \draw[bookaccent, very thick, -{Stealth}] (0,2) -- (1.6,3.6);
+  \draw[bookexample, very thick, -{Stealth}] (0,2) -- (-0.586,4.186);
+  \draw (0.5,2.5) arc (45:105:0.707);
+  \node[font=\small] at (0.72,3.3) {$60^\circ$};
+  \fill (0,2) circle (2.5pt);
+  \node[font=\small, anchor=west] at (0.5,1.5) {$f(a)=2i$};
+  \node[bookaccent, font=\small, anchor=north west] at (3.41,4.2)
+    {$f\circ\gamma_1$};
+  \node[bookexample, font=\small, anchor=east] at (-0.9,4.54)
+    {$f\circ\gamma_2$};
+\end{tikzpicture}
+\captionof{figure}{Conformality (\cref{differentiability:thm:conformal}) for
+$f(z)=z^2$ at $a=1+i$, where $f'(a)=2+2i=2\sqrt2\,e^{i\pi/4}$. Left: the
+curves $\gamma_1(t)=a+t$ (blue) and $\gamma_2(t)=a+te^{i\pi/3}$ (orange),
+with their tangent vectors $\gamma_1'(0)=1$ and $\gamma_2'(0)=e^{i\pi/3}$,
+drawn with length $0.8$; the angle from $\gamma_1$ to $\gamma_2$ is
+$60^\circ$. Right: the image curves $f\circ\gamma_1$ and $f\circ\gamma_2$
+through $f(a)=2i$, with the tangent vectors $f'(a)\gamma_1'(0)=2+2i$ and
+$f'(a)\gamma_2'(0)=(2+2i)(\frac12+\frac{\sqrt3}2i)\approx-0.73+2.73i$,
+drawn with the same factor $0.8$. Both tangent vectors have been turned by
+$45^\circ$ and stretched by $2\sqrt2$, so the angle between them is still
+$60^\circ$, although the image curves are no longer straight.}
+\label{differentiability:fig:conformal}
+\end{minipage}
+\end{center}
 
 \begin{example}[Squaring doubles angles at the origin]
 \label{differentiability:ex:square}
@@ -482,7 +715,8 @@ $t^2$ and $t^2e^{2i\theta}$, at angle $2\theta$. At $z=1+i$, $f'(1+i)=2+2i
 $2\sqrt2\approx2.83$.
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=L, width=5.6cm, height=5.6cm, axis lines=left,
@@ -505,7 +739,7 @@ $2\sqrt2\approx2.83$.
   \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,2)};
 \end{axis}
 \end{tikzpicture}
-\caption{The map $z\mapsto z^2$ (\cref{differentiability:ex:square}) on
+\captionof{figure}{The map $z\mapsto z^2$ (\cref{differentiability:ex:square}) on
 the grid of vertical lines $x=c$ (blue) and horizontal lines $y=c$
 (orange), $c=\frac12,1,\frac32$, $0\le x,y\le2$. Their images are the
 parabolas $(c^2-t^2,2ct)$ and $(t^2-c^2,2ct)$, computed from the formula.
@@ -513,7 +747,23 @@ They still cross at right angles, as \cref{differentiability:thm:conformal}
 predicts away from $0$; the point $1+i$ goes to $2i$. At the origin the
 right angle between the axes is doubled to a straight angle.}
 \label{differentiability:fig:square}
-\end{figure}
+\end{minipage}
+\end{center}
+
+\begin{pitfall}[Two ways to lose conformality]
+\emph{Where $f'(a)=0$} the theorem says nothing, and angles are in general
+not preserved (\cref{differentiability:ex:square}, at the origin).
+
+\emph{Conjugation preserves the size of angles but reverses their sense.}
+For $f(z)=\conj z$ and a curve $\gamma$, $(f\circ\gamma)'(0)=
+\conj{\gamma'(0)}$; so the quotient of the image tangent vectors is
+$\conj{\gamma_2'(0)}/\conj{\gamma_1'(0)}=\conj{\gamma_2'(0)/\gamma_1'(0)}$,
+whose arguments are the opposites of the arguments of
+$\gamma_2'(0)/\gamma_1'(0)$. An angle of $60^\circ$ becomes an angle of
+$-60^\circ$ (last picture of \cref{differentiability:fig:similarity}).
+Preserving \emph{oriented} angles is what characterises complex
+differentiability (\cref{differentiability:exr:converse}).
+\end{pitfall}
 
 \begin{proposition}[Jacobian determinant]
 \label{differentiability:prop:jacobian}
