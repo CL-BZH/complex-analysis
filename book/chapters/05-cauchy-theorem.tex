@@ -63,6 +63,9 @@ with
   \qquad\diam T_n=2^{-n}\diam T .
 \]
 
+(Each side of $T^{(k)}$ is half a side of $T$, or half a side reversed, so
+perimeters and diameters are halved at each step.)
+
 \emph{Step 2: the limit point.}
 The $T_n$ are non-empty, compact and nested with diameters tending to $0$, so
 their intersection is a single point $z_0\in T\subseteq U$ (\emph{Topology},
@@ -78,8 +81,9 @@ so $\eps$ is continuous on $U$, and its maxima on the compact sets
 $\partial T_n$ exist.
 The polynomial $f(z_0)+f'(z_0)(z-z_0)$ has a primitive, so its integral
 around the closed path $\partial T_n$ vanishes
-(\cref{contour-integrals:thm:ftc}). Hence, for $z$ on $\partial T_n$, where
-$\abs{z-z_0}\le\diam T_n$,
+(\cref{contour-integrals:thm:ftc}). For $z$ on $\partial T_n$, both $z$
+and $z_0$ belong to $T_n$, so $\abs{z-z_0}\le\diam T_n$. Hence, by the
+estimation (\cref{contour-integrals:prop:properties}(iv)),
 \[
   \abs{I(T_n)}=\Bigl\lvert\int_{\partial T_n}\eps(z)(z-z_0)\dd z\Bigr\rvert
   \le\max_{\partial T_n}\abs\eps\cdot\diam T_n\cdot L(\partial T_n)
@@ -131,11 +135,78 @@ shrink to a point.}
 \label{cauchy-theorem:fig:goursat}
 \end{figure}
 
+\begin{pitfall}[Without holomorphy the integral around a triangle need not
+vanish]
+Take $f(z)=\conj z$ and the triangle $T$ with vertices $0$, $1$, $1+i$. By
+\cref{contour-integrals:ex:path-dependence}, the integral of $\conj z$
+along $[0,1]+[1,1+i]$ is $1+i$ and the integral along $[0,1+i]$ is $1$;
+hence
+\[
+  \int_{\partial T}\conj z\dd z=\int_{[0,1]+[1,1+i]}\conj z\dd z
+  +\int_{[1+i,0]}\conj z\dd z=(1+i)-1=i\ne0 .
+\]
+In Step~3 of the proof the hypothesis is used exactly once: the remainder
+$\eps(z)(z-z_0)$ of the linear approximation is small compared with
+$\abs{z-z_0}$. For $\conj z$ there is no such approximation at any point
+(\cref{differentiability:ex:conjugate}).
+\end{pitfall}
+
 \begin{corollary}[One exceptional point]
 \label{cauchy-theorem:cor:exceptional}
 The conclusion of \cref{cauchy-theorem:thm:goursat} still holds if $f$ is
 continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \end{corollary}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (p) at (0,0); \coordinate (b) at (3,0);
+  \coordinate (c) at (1.2,2);
+  \coordinate (bp) at (0.9,0); \coordinate (cp) at (0.36,0.6);
+  \fill[bookaccent!25] (p) -- (bp) -- (cp) -- cycle;
+  \draw[thick] (p) -- (b) -- (c) -- cycle;
+  \draw[bookexample, thick] (bp) -- (cp);
+  \draw[bookexample, thick] (bp) -- (c);
+  \fill (p) circle (1.4pt) node[below left, font=\small] {$p$};
+  \node[below, font=\small] at (b) {$b$};
+  \node[above, font=\small] at (c) {$c$};
+  \node[below, font=\small] at (bp) {$b'$};
+  \node[left, font=\small] at (cp) {$c'$};
+  \node[bookaccent, font=\small] at (0.42,0.2) {$T'$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (a) at (0,0); \coordinate (b) at (3,0);
+  \coordinate (c) at (1.2,2); \coordinate (p) at (1.7,0);
+  \draw[thick] (a) -- (b) -- (c) -- cycle;
+  \draw[bookexample, thick] (p) -- (c);
+  \fill (p) circle (1.4pt) node[below, font=\small] {$p$};
+  \node[below left, font=\small] at (a) {$a$};
+  \node[below, font=\small] at (b) {$b$};
+  \node[above, font=\small] at (c) {$c$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (a) at (0,0); \coordinate (b) at (3,0);
+  \coordinate (c) at (1.2,2); \coordinate (p) at (1.4,0.7);
+  \draw[thick] (a) -- (b) -- (c) -- cycle;
+  \draw[bookexample, thick] (p) -- (a) (p) -- (b) (p) -- (c);
+  \fill (p) circle (1.4pt) node[below, font=\small, yshift=-2pt] {$p$};
+  \node[below left, font=\small] at (a) {$a$};
+  \node[below, font=\small] at (b) {$b$};
+  \node[above, font=\small] at (c) {$c$};
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{cauchy-theorem:cor:exceptional}; the
+cuts are drawn in orange. Left: when the exceptional point $p$ is a vertex,
+the segments $[b',c']$ and $[b',c]$ cut $T$ into the small triangle $T'$
+(shaded blue) and two triangles that do not contain $p$; the integral
+around $T$ equals the integral around $T'$, which is as small as we wish.
+Middle: $p$ on a side; one cut makes $p$ a vertex of two triangles. Right:
+$p$ in the interior; three cuts make $p$ a vertex of three triangles.}
+\label{cauchy-theorem:fig:exceptional}
+\end{minipage}
+\end{center}
 
 \begin{proof}
 \emph{Step 1: degenerate triangles and $p\notin T$.}
@@ -159,14 +230,31 @@ the theorem applies.
 If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
 choose points $b'$ on $[p,b]$ and $c'$ on $[p,c]$ close to $p$; $T$ is cut
 into the small triangle $T'$ with vertices $p,b',c'$ and two triangles not
-containing $p$ (with vertices $b',b,c$ and $b',c,c'$), whose integrals vanish.
-So $I(T)=I(T')$, and $\abs{I(T')}\le\max_T\abs f\cdot L(\partial T')$, which
-tends to $0$ as $b',c'\to p$.
+containing $p$, with vertices $b',b,c$ and $b',c,c'$
+(\cref{cauchy-theorem:fig:exceptional}, left). As in Step~1 of the proof of
+\cref{cauchy-theorem:thm:goursat}, when the three boundaries are oriented
+like $\partial T$ the integrals along the inner segments $[b',c']$ and
+$[b',c]$ cancel in pairs, so
+\[
+  I(T)=I(T')+\int_{[b',b,c,b']}f+\int_{[b',c,c',b']}f=I(T'),
+\]
+because the last two integrals vanish by Step~1 (the two triangles do not
+contain $p$). By the estimation,
+$\abs{I(T)}=\abs{I(T')}\le\max_T\abs f\cdot L(\partial T')$. The number
+$\max_T\abs f$ is finite because $f$ is continuous on the compact set $T$,
+and $L(\partial T')=\abs{b'-p}+\abs{c'-b'}+\abs{p-c'}\to0$ as
+$b',c'\to p$; the left side does not depend on $b',c'$; therefore
+$I(T)=0$.
 
 \emph{Step 3: the other positions of $p$.}
-If $p$ lies on a side or in the interior, cut
-$T$ into two or three triangles having $p$ as a vertex and apply the
-previous case to each.
+If $p$ lies on a side of $T$ and is not a vertex, the segment from $p$ to
+the opposite vertex cuts $T$ into two triangles having $p$ as a vertex
+(\cref{cauchy-theorem:fig:exceptional}, middle). If $p$ lies in the
+interior of $T$, the segments from $p$ to the three vertices cut $T$ into
+three triangles having $p$ as a vertex (right). In both cases the
+integrals along the inner segments cancel in pairs, $I(T)$ is the sum of
+the integrals around the small triangles, and each of these is $0$ by
+Step~2.
 \end{proof}
 
 % =====================================================================
@@ -181,8 +269,58 @@ $[z_0,z]\subseteq U$ for every $z\in U$.
 \end{definition}
 
 Convex sets, in particular discs and half-planes, are star-shaped with respect
-to each of their points; the slit plane $\C\setminus(-\infty,0]$ is star-shaped
-with respect to $1$.
+to each of their points. The slit plane $U=\C\setminus(-\infty,0]$ is
+star-shaped with respect to $1$: let $z\in U$ and $w=(1-t)+tz$,
+$t\in[0,1]$, a point of $[1,z]$. If $z$ is real, then $z>0$ and $w>0$. If
+$z$ is not real, then $\Im w=t\Im z\ne0$ for $t>0$, and $w=1$ for $t=0$.
+In both cases $w\notin(-\infty,0]$. The same set is \emph{not} star-shaped
+with respect to $-1+i$: the segment from $-1+i$ to $-1-i$ passes through
+the point $-1$ of the cut (\cref{cauchy-theorem:fig:star}). So the base
+point matters. The punctured plane $\C\setminus\{0\}$ is star-shaped with
+respect to no point $z_0$: the segment $[z_0,-z_0]$ passes through $0$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=0.85]
+  \draw[gray!60] (-3,0) -- (3,0);
+  \draw[gray!60] (0,-2) -- (0,2);
+  \draw[bookpitfall, very thick] (-3,0) -- (0,0);
+  \fill[bookpitfall] (0,0) circle (2pt);
+  \foreach \x/\y in {-2.4/1.1, -2.4/-1.1, 1.6/1.7, -0.6/-1.8, 2.7/-0.9,
+    -1/1.8}{
+    \draw[bookaccent, thick] (1,0) -- (\x,\y);
+    \fill[bookaccent] (\x,\y) circle (1.6pt);}
+  \fill (1,0) circle (2pt);
+  \node[font=\small, anchor=north] at (1.05,-0.12) {$1$};
+  \node[bookpitfall, font=\small, below] at (-1.9,-0.02) {cut};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85]
+  \draw[gray!60] (-3,0) -- (3,0);
+  \draw[gray!60] (0,-2) -- (0,2);
+  \draw[bookpitfall, very thick] (-3,0) -- (0,0);
+  \fill[bookpitfall] (0,0) circle (2pt);
+  \draw[bookaccent, thick] (-1,1) -- (2,1.2);
+  \fill[bookaccent] (2,1.2) circle (1.6pt);
+  \draw[bookexample, thick] (-1,1) -- (-1,-1);
+  \fill[bookexample] (-1,-1) circle (1.6pt)
+    node[below, font=\small, black] {$-1-i$};
+  \fill (-1,1) circle (2pt) node[above, font=\small] {$-1+i$};
+  \draw[bookpitfall, thick] (-1.14,-0.14) -- (-0.86,0.14)
+    (-1.14,0.14) -- (-0.86,-0.14);
+  \node[bookpitfall, font=\small, below] at (-2.2,-0.02) {cut};
+\end{tikzpicture}
+\captionof{figure}{The slit plane $\C\setminus(-\infty,0]$; the cut
+$(-\infty,0]$ is drawn in red. Left: every segment from the base point
+$1$ to a point of the slit plane (blue) avoids the cut, so the slit plane
+is star-shaped with respect to $1$ (\cref{cauchy-theorem:def:star}).
+Right: from the base point $-1+i$, the blue segment to $2+1.2i$ avoids the
+cut, but the orange segment to $-1-i$ crosses the cut at $-1$ (red cross):
+the slit plane is not star-shaped with respect to $-1+i$.}
+\label{cauchy-theorem:fig:star}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Cauchy's theorem for star-shaped sets]
 \label{cauchy-theorem:thm:star}
@@ -228,8 +366,17 @@ On the slit plane $\C\setminus(-\infty,0]$, star-shaped with respect to $1$,
 $F(z)=\int_{[1,z]}\frac{\dd w}w$ is a primitive of $1/z$ with $F(1)=0$. So is
 $\Log$; on the domain $\C\setminus(-\infty,0]$ they differ by a constant
 (\cref{differentiability:prop:zero-derivative}), which is $0$ at $z=1$. So
-$\Log z=\int_{[1,z]}\frac{\dd w}w$. For $z=i$: the segment $w=1+t(i-1)$ gives
-$\int_0^1\frac{i-1}{1+t(i-1)}\dd t$, whose value is $\Log i=\frac{i\pi}2$.
+$\Log z=\int_{[1,z]}\frac{\dd w}w$. For $z=i$: the segment $w=1+t(i-1)
+=(1-t)+it$ gives $\int_0^1\frac{i-1}{(1-t)+it}\dd t$. We check that its
+value is $\Log i=\frac{i\pi}2$. Multiplying numerator and denominator by
+$(1-t)-it$, and using $(1-t)^2+t^2=2t^2-2t+1$ and
+$(i-1)\bigl((1-t)-it\bigr)=(2t-1)+i$,
+\[
+  \int_0^1\frac{(2t-1)+i}{2t^2-2t+1}\dd t
+  =\Bigl[\tfrac12\ln(2t^2-2t+1)\Bigr]_0^1+i\Bigl[\arctan(2t-1)\Bigr]_0^1
+  =0+i\Bigl(\frac\pi4+\frac\pi4\Bigr)=\frac{i\pi}2 ,
+\]
+since $\frac{\dd}{\dd t}\arctan(2t-1)=\frac2{1+(2t-1)^2}=\frac1{2t^2-2t+1}$.
 \end{example}
 
 % =====================================================================
@@ -261,6 +408,17 @@ $t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ and a primitive $F$ of $f$ on a
 disc $D\subseteq U$ with $\gamma(J)\subseteq D$ and $\Phi=F\circ\gamma$ on $J$.
 \end{definition}
 
+\begin{intuition}
+Along a path that leaves every disc, no single primitive $F$ need exist
+(think of $1/z$ along the unit circle). A primitive along $\gamma$ replaces
+$F(\gamma(t))$: it is a function of the parameter $t$, not of the point
+$\gamma(t)$, which on each small piece of the path is $F\circ\gamma$ for a
+local primitive $F$, the local primitives being chosen so that the pieces
+fit together continuously (\cref{cauchy-theorem:fig:chain}). If $\gamma$
+passes twice through the same point, $\Phi$ may take two different values
+there.
+\end{intuition}
+
 \begin{proposition}[Existence and uniqueness]
 \label{cauchy-theorem:prop:primitive-along}
 Let $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$ continuous. A primitive of $f$
@@ -283,6 +441,46 @@ points and is a primitive along $\gamma$:
 near $t_j$, $\gamma(t)\in D_j\cap D_{j+1}$ by
 continuity, where $F_j=F_{j+1}$, so
 $\Phi=F_j\circ\gamma$ on a neighbourhood of $t_j$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \coordinate (P0) at (0,0); \coordinate (P1) at (1.7,0.6);
+  \coordinate (P2) at (3.4,0.3); \coordinate (P3) at (5.0,0.9);
+  \begin{scope}
+    \clip (P0) circle (1.9);
+    \fill[gray!25] (P1) circle (1.9);
+  \end{scope}
+  \draw[bookaccent, thick, dashed] (P0) circle (1.9);
+  \draw[bookexample, thick, dashed] (P1) circle (1.9);
+  \draw[bookdef, thick, dashed] (P2) circle (1.9);
+  \draw[very thick] plot[smooth, tension=0.7] coordinates
+    {(P0) (0.85,0.45) (P1) (2.55,0.3) (P2) (4.2,0.75) (P3)};
+  \fill (P0) circle (2pt) (P1) circle (2pt) (P2) circle (2pt)
+        (P3) circle (2pt);
+  \node[font=\small, anchor=east] at (-0.2,0) {$\gamma(t_0)$};
+  \node[font=\small, anchor=west] at (1.95,-0.55) {$\gamma(t_1)$};
+  \draw[thin] (2.05,-0.38) -- (1.73,0.5);
+  \node[font=\small, anchor=north west] at (3.62,0.22) {$\gamma(t_2)$};
+  \node[font=\small, right] at (5.05,0.9) {$\gamma(t_3)$};
+  \node[bookaccent, font=\small] at (-1.7,1.5) {$D_1$};
+  \node[bookexample, font=\small] at (1.7,2.75) {$D_2$};
+  \node[bookdef, font=\small] at (5.2,-1.25) {$D_3$};
+\end{tikzpicture}
+\captionof{figure}{The existence proof of
+\cref{cauchy-theorem:prop:primitive-along}, drawn for $n=3$. The path
+$\gamma$ (black) is cut at $\gamma(t_0),\dots,\gamma(t_3)$; the piece from
+$\gamma(t_{j-1})$ to $\gamma(t_j)$ lies in the disc $D_j$ of centre
+$\gamma(t_{j-1})$ and radius $r$ ($D_1$ blue, $D_2$ orange, $D_3$ green,
+dashed). The function $f$ has a primitive $F_j$ on each $D_j$. On the
+overlap $D_1\cap D_2$ (grey), which is convex and contains
+$\gamma(t_1)$, the primitives $F_1$ and $F_2$ differ by a constant; after
+subtracting this constant from $F_2$ they agree there, then $F_3$ is
+adjusted to $F_2$ on $D_2\cap D_3$ in the same way.}
+\label{cauchy-theorem:fig:chain}
+\end{minipage}
+\end{center}
 
 \emph{Uniqueness.} If $\Phi_1,\Phi_2$ are primitives along $\gamma$, each $t$
 has a neighbourhood $J$ on which
@@ -359,6 +557,49 @@ closed path is \emph{null-homotopic} in $U$ if it is homotopic, as a closed
 path, to a constant path.
 \end{definition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.05]
+  \foreach \h in {0.8,0,-0.8}{
+    \draw[gray] (0,0) .. controls (1.2,\h) and (2.8,\h) .. (4,0);}
+  \draw[bookaccent, very thick] (0,0) .. controls (1.2,1.6) and (2.8,1.6) ..
+    (4,0);
+  \draw[bookexample, very thick] (0,0) .. controls (1.2,-1.6) and
+    (2.8,-1.6) .. (4,0);
+  \fill (0,0) circle (1.6pt) (4,0) circle (1.6pt);
+  \node[font=\small, left] at (0,0) {$\gamma_s(a)$};
+  \node[font=\small, right] at (4,0) {$\gamma_s(b)$};
+  \node[bookaccent, font=\small, above] at (2,1.2) {$\gamma_0$};
+  \node[bookexample, font=\small, below] at (2,-1.2) {$\gamma_1$};
+  \node[gray, font=\small] at (2,0.32) {$\gamma_s$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.05]
+  \draw[gray] (0.4,0.133) circle (1.267);
+  \draw[gray] (0.2,0.067) circle (0.933);
+  \draw[bookaccent, very thick] (0.6,0.2) circle (1.6);
+  \draw[bookexample, very thick] (0,0) circle (0.6);
+  \draw[fill=white] (0,0) circle (1.8pt);
+  \node[font=\small, below] at (0,-0.05) {$c$};
+  \fill (0.6,0.2) circle (1.4pt);
+  \node[font=\small, above] at (0.6,0.22) {$a$};
+  \node[bookaccent, font=\small, right] at (2.2,0.6) {$C(a;\rho)$};
+  \node[bookexample, font=\small, anchor=east] at (-1.2,-0.9) {$C(c;r)$};
+  \draw[bookexample, thin] (-1.2,-0.9) -- (-0.45,-0.42);
+\end{tikzpicture}
+\captionof{figure}{Homotopies (\cref{cauchy-theorem:def:homotopy}). Left: a
+homotopy with fixed end points from $\gamma_0$ (blue) to $\gamma_1$
+(orange); the intermediate paths $\gamma_s$ (grey) all run from the same
+initial point to the same final point. Right: a homotopy of closed paths
+in $\C\setminus\{c\}$ from the circle $C(a;\rho)$ (blue) to the circle
+$C(c;r)$ (orange), the one of \cref{cauchy-theorem:ex:deform}; the grey
+intermediate circles are $\gamma_s$ for $s=\frac13$ and $s=\frac23$, and
+none of the circles passes through the excluded point $c$ (hollow dot).}
+\label{cauchy-theorem:fig:homotopy}
+\end{minipage}
+\end{center}
+
 \begin{theorem}[Cauchy's theorem, homotopy version]
 \label{cauchy-theorem:thm:homotopy}
 Let $f\in\Hol(U)$, and let $\gamma_0,\gamma_1$ be paths in $U$ that are
@@ -384,7 +625,12 @@ $D_j=D_{ij}$. Both $\gamma([t_{j-1},t_j])$ and $\tilde\gamma([t_{j-1},t_j])$ lie
 in $D_j$. As in the proof of \cref{cauchy-theorem:prop:primitive-along},
 choose primitives $F_j$ of $f$ on $D_j$ with $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$;
 then $F_j\circ\gamma$ and $F_j\circ\tilde\gamma$ on $[t_{j-1},t_j]$ define
-primitives along $\gamma$ and along $\tilde\gamma$. So
+primitives $\Phi$ along $\gamma$ and $\tilde\Phi$ along $\tilde\gamma$
+(the points $\gamma(t_j)$ and $\tilde\gamma(t_j)$ lie in
+$D_j\cap D_{j+1}$, where $F_j=F_{j+1}$). By
+\cref{cauchy-theorem:def:integral-continuous},
+$\int_\gamma f=\Phi(b)-\Phi(a)=F_n(\gamma(b))-F_1(\gamma(a))$ and
+$\int_{\tilde\gamma}f=F_n(\tilde\gamma(b))-F_1(\tilde\gamma(a))$. So
 \[
   \int_{\tilde\gamma}f-\int_\gamma f
   =\bigl(F_n(\tilde\gamma(b))-F_n(\gamma(b))\bigr)
@@ -424,7 +670,13 @@ Let $f$ be holomorphic on $\C\setminus\{c\}$ and $\gamma$ a closed path with
 $\wind\gamma c=1$ that is homotopic to $C(c;r)$ in $\C\setminus\{c\}$, for
 instance any circle $C(a;\rho)$ with $\abs{c-a}<\rho$: the homotopy
 $H(s,t)=(1-s)(a+\rho e^{it})+s(c+re^{it})$ avoids $c$, because
-$\abs{H(s,t)-c}\ge(1-s)\rho+sr-(1-s)\abs{a-c}>0$. Then
+$H(s,t)-c=(1-s)(a-c)+\bigl((1-s)\rho+sr\bigr)e^{it}$ and, by the two-sided
+bound (p.~\pageref{complex-plane:triangle-forms}),
+\[
+  \abs{H(s,t)-c}\ge(1-s)\rho+sr-(1-s)\abs{a-c}
+  =(1-s)\bigl(\rho-\abs{a-c}\bigr)+sr>0
+\]
+(\cref{cauchy-theorem:fig:homotopy}, right). Then
 $\int_\gamma f=\int_{C(c;r)}f$. For $f(z)=1/(z-c)$ the value is $2\pi i$,
 whatever the shape of $\gamma$.
 \end{example}
@@ -440,13 +692,54 @@ A domain $U$ is \emph{simply connected} if every closed path in $U$ is
 null-homotopic in $U$.
 \end{definition}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=0.75]
+  \fill[gray!12] (0,0) circle (1.9);
+  \draw[gray, dashed] (0,0) circle (1.9);
+  \draw[gray, shift={(-0.4,-0.3)}, scale=0.5, shift={(0.4,0.3)}]
+    plot[smooth cycle, tension=0.8] coordinates
+    {(1.4,0.2) (0.6,1.3) (-0.8,1.1) (-1.3,-0.2) (-0.3,-1.2) (1.0,-0.9)};
+  \draw[bookaccent, very thick] plot[smooth cycle, tension=0.8] coordinates
+    {(1.4,0.2) (0.6,1.3) (-0.8,1.1) (-1.3,-0.2) (-0.3,-1.2) (1.0,-0.9)};
+  \fill (-0.4,-0.3) circle (1.6pt);
+  \node[font=\small, anchor=west] at (-0.38,-0.3) {$z_0$};
+  \node[bookaccent, font=\small] at (1.25,1.05) {$\gamma$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.75]
+  \fill[gray!12] (0,0) circle (1.9);
+  \fill[white] (0,0) circle (0.6);
+  \draw[gray, dashed] (0,0) circle (1.9);
+  \draw[gray, dashed] (0,0) circle (0.6);
+  \draw[bookpitfall, very thick] (0,0) circle (1.2);
+  \draw[bookpitfall, very thick, -{Stealth}] (60:1.2) arc (60:95:1.2);
+  \fill (0,0) circle (1.4pt);
+  \node[font=\small, below] at (0,-0.03) {$0$};
+  \node[bookpitfall, font=\small, anchor=west] at (2.2,0.4)
+    {$n(\gamma;0)=1$, so $\gamma$ is};
+  \node[bookpitfall, font=\small, anchor=west] at (2.2,-0.3)
+    {not null-homotopic};
+\end{tikzpicture}
+\captionof{figure}{Left: a disc (grey), star-shaped with respect to $z_0$,
+is simply connected: $H(s,t)=(1-s)\gamma(t)+sz_0$ shrinks the closed path
+$\gamma$ (blue) to $z_0$; the grey curve is $\gamma_s$ for $s=\frac12$.
+Right: an annulus (grey) is not simply connected: the
+circle $\gamma$ around the hole (red) has winding number $1$ around $0$,
+and a null-homotopic path has winding number $0$.}
+\label{cauchy-theorem:fig:simply-connected}
+\end{minipage}
+\end{center}
+
 A domain star-shaped with respect to $z_0$ is simply connected:
 $H(s,t)=(1-s)\gamma(t)+sz_0$ stays in $U$ because each segment
 $[\gamma(t),z_0]$ does. So discs, half-planes, the plane and the slit plane
 are simply connected. The punctured plane $\C\setminus\{0\}$ and the annuli
 $\{r<\abs z<R\}$ are not: the unit circle (or a circle in the annulus) has
 winding number $1$ around $0$, but a null-homotopic path would have winding
-number $0$ by \cref{cauchy-theorem:cor:winding-homotopy}.
+number $0$ by \cref{cauchy-theorem:cor:winding-homotopy}
+(\cref{cauchy-theorem:fig:simply-connected}).
 
 \begin{theorem}[Primitives on simply connected domains]
 \label{cauchy-theorem:thm:simply-connected}
@@ -500,17 +793,10 @@ By \cref{cauchy-theorem:thm:star} the integral is $0$:
   \int_{-R}^Rf(x)\dd x+\int_{[R,R+i\xi]}f-\int_{-R}^Rf(x+i\xi)\dd x
   -\int_{[-R,-R+i\xi]}f=0 .
 \]
-On the vertical sides, $z=\pm R+iy$ with $y$ between $0$ and $\xi$, and
-$\abs{f(z)}=e^{-\Re(z^2)/2}=e^{-(R^2-y^2)/2}\le e^{-(R^2-\xi^2)/2}$; each side
-has length $\abs\xi$, so its integral tends to $0$ as $R\to\infty$. Letting
-$R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
-(The integrals converge absolutely because $\abs{e^{-(x+i\xi)^2/2}}
-=e^{-(x^2-\xi^2)/2}$.)
-\end{example}
-
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[scale=1.3]
+\begin{tikzpicture}[scale=1.1]
   \draw[-{Stealth}] (-3.2,0) -- (3.4,0) node[right] {$\Re$};
   \draw[-{Stealth}] (0,-0.4) -- (0,1.8) node[above] {$\Im$};
   \draw[thick, bookaccent, -{Stealth}] (-2.5,0) -- (0.6,0);
@@ -527,28 +813,21 @@ $R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
   \node[above, font=\small] at (-2.5,1.2) {$-R+i\xi$};
   \node[above right, font=\small] at (0,1.2) {$i\xi$};
 \end{tikzpicture}
-\caption{The rectangle of \cref{cauchy-theorem:ex:gaussian} (drawn for
+\captionof{figure}{The rectangle of \cref{cauchy-theorem:ex:gaussian} (drawn for
 $\xi>0$). The integral of the entire function $e^{-z^2/2}$ around it is
 $0$; on the vertical sides $\abs{e^{-z^2/2}}\le e^{-(R^2-\xi^2)/2}$, so as
 $R\to\infty$ the integral along the top equals the integral along the real
 axis: the line of integration can be moved.}
 \label{cauchy-theorem:fig:gaussian}
-\end{figure}
-
-\begin{mlthread}[Characteristic functions and random features]
-\Cref{cauchy-theorem:ex:gaussian} says that the characteristic function of a
-standard normal variable $X$ is $\mathbb E[e^{i\xi X}]=e^{-\xi^2/2}$, and,
-rescaled, that the Fourier transform of a Gaussian is a Gaussian. This is the
-computation behind \emph{random Fourier features}: the Gaussian kernel
-$k(x,y)=e^{-\norm{x-y}^2/2\sigma^2}$ on $\R^d$ equals
-$\mathbb E_\omega[\cos(\omega\cdot(x-y))]$ for $\omega\sim N(0,\sigma^{-2}I)$,
-so averaging $\cos(\omega_j\cdot x+b_j)$-type features over a few hundred
-random frequencies approximates the kernel and turns kernel regression into
-linear regression (\emph{Functional Analysis}, Chapter~9, Bochner's theorem).
-The same contour shift computes the moment generating function of a Gaussian
-at imaginary arguments, a step that is often justified by the identity
-theorem instead (\cref{ch:cauchy-formula}).
-\end{mlthread}
+\end{minipage}
+\end{center}
+On the vertical sides, $z=\pm R+iy$ with $y$ between $0$ and $\xi$, and
+$\abs{f(z)}=e^{-\Re(z^2)/2}=e^{-(R^2-y^2)/2}\le e^{-(R^2-\xi^2)/2}$; each side
+has length $\abs\xi$, so its integral tends to $0$ as $R\to\infty$. Letting
+$R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
+(The integrals converge absolutely because $\abs{e^{-(x+i\xi)^2/2}}
+=e^{-(x^2-\xi^2)/2}$.)
+\end{example}
 
 \begin{example}[A half-plane integral with an indentation]
 \label{cauchy-theorem:ex:sinc}
@@ -570,15 +849,20 @@ $\int_{-R}^{-\eps}\frac{e^{ix}}x\dd x=-\int_\eps^R\frac{e^{-ix}}x\dd x$,
 =2\int_0^{\pi/2}e^{-R\sin t}\dd
 t\le2\int_0^{\pi/2}e^{-2Rt/\pi}\dd t<\frac\pi R$,
 using $\sin t\ge\frac{2t}\pi$ on $[0,\frac\pi2]$ (concavity). \emph{Small
-semicircle.} $\frac{e^{iz}}z=\frac1z+g(z)$ with $g(z)=\frac{e^{iz}-1}z$ bounded
-near $0$, so $\int_{C_\eps}f=\int_0^\pi\frac{i\eps e^{it}}{\eps e^{it}}\dd t
-+O(\eps)=i\pi+O(\eps)$. Letting $\eps\to0$, $R\to\infty$:
+semicircle.} $\frac{e^{iz}}z=\frac1z+g(z)$ with $g(z)=\frac{e^{iz}-1}z
+=\sum_{n\ge1}\frac{i^nz^{n-1}}{n!}$, so $\abs{g(z)}\le\sum_{n\ge1}
+\frac1{n!}<e$ for $\abs z\le1$. For $\eps\le1$ the estimation gives
+$\abs{\int_{C_\eps}g}\le e\cdot\pi\eps$, and with $z=\eps e^{it}$,
+$\int_{C_\eps}\frac{\dd z}z=\int_0^\pi\frac{i\eps e^{it}}{\eps e^{it}}\dd
+t=i\pi$; so $\int_{C_\eps}f\to i\pi$ as $\eps\to0$. Letting $\eps\to0$ and
+$R\to\infty$ in the displayed identity:
 $2i\int_0^\infty\frac{\sin x}x\dd x=i\pi$.
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[scale=1.3]
+\begin{tikzpicture}[scale=1.1]
   \draw[-{Stealth}] (-3,0) -- (3.2,0) node[right] {$\Re$};
   \draw[-{Stealth}] (0,-1.3) -- (0,2.9) node[above] {$\Im$};
   \draw[bookpitfall, very thick, dashed] (0,0) -- (0,-1.25);
@@ -597,13 +881,14 @@ $2i\int_0^\infty\frac{\sin x}x\dd x=i\pi$.
   \node[below, font=\small] at (2.5,0) {$R$};
   \node[below, font=\small] at (-2.5,0) {$-R$};
 \end{tikzpicture}
-\caption{The indented contour of \cref{cauchy-theorem:ex:sinc}: the large
+\captionof{figure}{The indented contour of \cref{cauchy-theorem:ex:sinc}: the large
 semicircle $C_R$, the small one $C_\eps^-$ traversed clockwise around the
 singularity at $0$, and the two segments of the real axis. It lies in the
 plane slit along the negative imaginary axis, which is star-shaped with
 respect to $i$, so the integral of $e^{iz}/z$ around it is $0$.}
 \label{cauchy-theorem:fig:sinc}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \begin{pitfall}[Is the region really star-shaped?]
 In \cref{cauchy-theorem:ex:sinc} the indentation matters: $f$ is not
@@ -613,6 +898,21 @@ say ``by Cauchy's theorem'' without naming the region; it is a good habit to
 name one, or to note that the contour is null-homotopic in the domain of
 $f$.
 \end{pitfall}
+
+\begin{mlthread}[Characteristic functions and random features]
+\Cref{cauchy-theorem:ex:gaussian} says that the characteristic function of a
+standard normal variable $X$ is $\mathbb E[e^{i\xi X}]=e^{-\xi^2/2}$, and,
+rescaled, that the Fourier transform of a Gaussian is a Gaussian. This is the
+computation behind \emph{random Fourier features}: the Gaussian kernel
+$k(x,y)=e^{-\norm{x-y}^2/2\sigma^2}$ on $\R^d$ equals
+$\mathbb E_\omega[\cos(\omega\cdot(x-y))]$ for $\omega\sim N(0,\sigma^{-2}I)$,
+so averaging $\cos(\omega_j\cdot x+b_j)$-type features over a few hundred
+random frequencies approximates the kernel and turns kernel regression into
+linear regression (\emph{Functional Analysis}, Chapter~9, Bochner's theorem).
+The same contour shift computes the moment generating function of a Gaussian
+at imaginary arguments, a step that is often justified by the identity
+theorem instead (\cref{ch:cauchy-formula}).
+\end{mlthread}
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} Their Section~3.4 states the Cauchy integral
