@@ -44,7 +44,61 @@ uniformly if its partial sums do.
 \end{definition}
 
 A uniform limit of continuous
-functions is continuous (\emph{Topology}, Chapter~22).
+functions is continuous (\emph{Topology}, Chapter~22). The sequence
+$(f_n)$ converges \emph{pointwise} to $f$ on $S$ if $f_n(z)\to f(z)$ for
+each $z\in S$ separately; uniform convergence is stronger, because one
+bound $\sup_{z\in S}\abs{f_n(z)-f(z)}$ controls all the points of $S$ at
+once.
+
+\begin{pitfall}[Pointwise but not uniform: $z^n$ on the unit disc]
+\label{power-series:pit:zn}
+Let $f_n(z)=z^n$. For each $z\in\D$, $\abs{z^n}=\abs z^n\to0$: the sequence
+converges pointwise to $0$ on $\D$. The convergence is not uniform on
+$\D$: the point $z_n=2^{-1/n}$ lies in $\D$ and $\abs{f_n(z_n)}=\frac12$,
+so $\sup_{z\in\D}\abs{f_n(z)-0}\ge\frac12$ for every $n$. On a smaller
+closed disc $\cball0r$, $r<1$, the convergence is uniform:
+$\sup_{\abs z\le r}\abs{z^n}=r^n\to0$ (\cref{power-series:fig:zn}). The
+same contrast between the open disc and the smaller closed discs appears
+in \cref{power-series:thm:radius} below.
+\end{pitfall}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm, height=5.2cm, axis lines=left, xmin=0, xmax=1.08,
+  ymin=0, ymax=1.1, xtick={0,0.2,0.4,0.6,0.8,1}, ytick={0,0.5,1},
+  xlabel={$\abs z$}, samples=120, domain=0:1,
+  legend style={draw=none, font=\small, at={(1.03,0.5)}, anchor=west},
+  legend cell align=left]
+  \addplot[thick, bookaccent] {x};
+  \addplot[thick, bookexample] {x^3};
+  \addplot[thick, bookpitfall] {x^10};
+  \addplot[thick, bookdef] {x^40};
+  \addplot[gray, dashed, domain=0:1.1, samples=2] ({0.8},{x});
+  \addplot[only marks, mark=*, mark size=1.6pt, bookaccent]
+    coordinates {(0.8,0.8)};
+  \addplot[only marks, mark=*, mark size=1.6pt, bookexample]
+    coordinates {(0.8,0.512)};
+  \addplot[only marks, mark=*, mark size=1.6pt, bookpitfall]
+    coordinates {(0.8,0.107)};
+  \addplot[only marks, mark=*, mark size=1.6pt, bookdef]
+    coordinates {(0.8,0.00013)};
+  \legend{{$n=1$},{$n=3$},{$n=10$},{$n=40$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The moduli $\abs{z^n}=\abs z^n$ as functions of $\abs z$,
+plotted from the formula for $n=1$ (blue), $3$ (orange), $10$ (red) and
+$40$ (green). At each fixed $\abs z<1$ the values tend to $0$, but every
+curve climbs to $1$ as $\abs z\to1$, so the supremum over $\D$ is $1$ for
+every $n$: no uniform convergence on $\D$. On the closed disc
+$\abs z\le r=0.8$ (left of the dashed line) the supremum is the marked
+value $r^n$, namely $0.8$, $0.512$, $0.107$ and $0.00013$, which tends to
+$0$: uniform convergence on $\cball0{0.8}$
+(pitfall on p.~\pageref{power-series:pit:zn}).}
+\label{power-series:fig:zn}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Weierstrass $M$-test]
 \label{power-series:thm:m-test}
@@ -55,9 +109,17 @@ uniformly on $S$.
 
 \begin{proof}
 For each $z$, $\sum_n\abs{f_n(z)}\le\sum_nM_n<\infty$, so the series
-converges absolutely to some $F(z)$. For the partial sums $s_N$,
-$\abs{F(z)-s_N(z)}=\abs{\sum_{n>N}f_n(z)}\le\sum_{n>N}M_n$, a bound
-independent of $z$ that tends to $0$.
+$\sum_nf_n(z)$ converges absolutely, hence converges
+(\cref{complex-plane:sec:topology}), to some $F(z)$. For the partial sums
+$s_N=\sum_{n\le N}f_n$ and $K>N$, the triangle inequality gives
+$\abs{s_K(z)-s_N(z)}=\abs{\sum_{n=N+1}^Kf_n(z)}\le\sum_{n=N+1}^KM_n
+\le\sum_{n>N}M_n$; letting $K\to\infty$,
+\[
+  \abs{F(z)-s_N(z)}\le\sum_{n>N}M_n\qquad\text{for all }z\in S.
+\]
+The right side does not depend on $z$, so
+$\sup_{z\in S}\abs{F(z)-s_N(z)}\le\sum_{n>N}M_n$, and this tail of a
+convergent series tends to $0$ as $N\to\infty$.
 \end{proof}
 
 % =====================================================================
@@ -76,6 +138,17 @@ $\sum_{n=0}^\infty c_n(z-a)^n$ with coefficients $c_n\in\C$. Its
 with the conventions $1/0=\infty$ and $1/\infty=0$.
 \end{definition}
 
+Recall that the upper limit of a sequence of real numbers $a_n\ge0$ is
+\[
+  L=\limsup_{n\to\infty}a_n=\lim_{N\to\infty}\,\sup_{n\ge N}a_n
+  \in[0,\infty].
+\]
+Two properties are used below. If $\beta>L$, then $a_n<\beta$ for all $n$
+from some rank on (because $\sup_{n\ge N}a_n<\beta$ for $N$ large). If
+$\beta<L$, then $a_n>\beta$ for infinitely many $n$ (because
+$\sup_{n\ge N}a_n\ge L>\beta$ for every $N$). When $(a_n)$ converges,
+$\limsup a_n=\lim a_n$.
+
 \begin{theorem}[Cauchy--Hadamard]
 \label{power-series:thm:radius}
 Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$.
@@ -90,15 +163,22 @@ Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$.
 \begin{proof}
 Let $L=\limsup\abs{c_n}^{1/n}$, so $R=1/L$.
 
-(i) Let $r<R$ and choose $\rho$ with $r<\rho<R$ (so $L<1/\rho$). By the
-definition of $\limsup$, $\abs{c_n}^{1/n}<1/\rho$ for all $n\ge N$, that is,
+(i) If $R=0$ there is nothing to prove. Let $0<r<R$ and choose $\rho$ with
+$r<\rho<R$ (so $L<1/\rho$). By the first property of $\limsup$, there is
+$N$ with $\abs{c_n}^{1/n}<1/\rho$ for all $n\ge N$, that is,
 $\abs{c_n}<\rho^{-n}$. For $\abs{z-a}\le r$ and $n\ge N$,
-$\abs{c_n(z-a)^n}\le(r/\rho)^n$, and $\sum(r/\rho)^n<\infty$ since
-$r/\rho<1$. The $M$-test (applied to the terms with $n\ge N$; the finitely
-many others do not matter) gives absolute and uniform convergence on
-$\cball ar$. Every $z$ with $\abs{z-a}<R$ lies in such a disc.
+\[
+  \abs{c_n(z-a)^n}\le\rho^{-n}r^n=\Bigl(\frac r\rho\Bigr)^n=:M_n,
+\]
+and $\sum M_n<\infty$ (a geometric series of ratio $r/\rho<1$). The
+$M$-test (\cref{power-series:thm:m-test}), applied on $S=\cball ar$ to the
+terms with $n\ge N$, gives absolute and uniform convergence of
+$\sum_{n\ge N}c_n(z-a)^n$ on $\cball ar$; adding the finitely many terms
+with $n<N$ changes neither. Every $z$ with $\abs{z-a}<R$ lies in such a
+disc: take $r$ with $\abs{z-a}<r<R$.
 
-(ii) If $\abs{z-a}>R$, then $L>1/\abs{z-a}$, so
+(ii) If $R=\infty$ there is no such $z$. If $\abs{z-a}>R$, then
+$L>1/\abs{z-a}$, so by the second property of $\limsup$,
 $\abs{c_n}^{1/n}>1/\abs{z-a}$ for infinitely many $n$, and for these
 $\abs{c_n(z-a)^n}>1$. Since infinitely many terms have modulus $>1$, they
 do not tend to $0$, and the series diverges. (Choosing $\rho$ with
@@ -108,9 +188,44 @@ many $n$, which is unbounded.)
 
 Consequently $R=\sup\{\abs{z-a}:\text{the series converges at }z\}$: two
 power series centred at $a$ that converge at the same points have the same
-radius. The open disc $\ball aR$ is the \emph{disc of convergence}. On its
-boundary
+radius. The open disc $\ball aR$ is the \emph{disc of convergence}
+(\cref{power-series:fig:disc}). On its boundary
 circle anything can happen (\cref{power-series:ex:boundary}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \fill[bookaccent!10] (0,0) circle (2);
+  \draw[bookaccent, thick, dashed] (0,0) circle (2);
+  \fill[bookexample!22] (0,0) circle (1.35);
+  \draw[bookexample, thick] (0,0) circle (1.35);
+  \fill (0,0) circle (1.4pt) node[left, font=\small] {$a$};
+  \draw[-{Stealth}] (0,0) -- (40:1.35)
+    node[pos=0.55, above left, font=\small, inner sep=1pt] {$r$};
+  \draw[-{Stealth}] (0,0) -- (160:2)
+    node[pos=0.84, above, font=\small, inner sep=3pt] {$R$};
+  \node[bookexample, font=\small, align=center] at (0.1,-0.7)
+    {uniform\\on $\cball ar$};
+  \node[bookaccent, font=\small, anchor=west] at (2.25,1.1)
+    {$\abs{z-a}<R$: absolute convergence};
+  \node[bookpitfall, font=\small, anchor=west] at (2.25,0.3)
+    {$\abs{z-a}>R$: unbounded terms, divergence};
+  \node[font=\small, anchor=west] at (2.25,-0.5)
+    {$\abs{z-a}=R$ (dashed circle): no general rule};
+\end{tikzpicture}
+\captionof{figure}{The Cauchy--Hadamard theorem
+(\cref{power-series:thm:radius}). The series converges absolutely in the
+open disc $\ball aR$ (light blue, bounded by the dashed circle) and
+uniformly on each smaller closed disc $\cball ar$, $r<R$ (orange); outside
+the dashed circle the series diverges; on the dashed circle the theorem
+says nothing. Uniform convergence on the whole open disc $\ball aR$ is not
+claimed, and is false in general (pitfall on
+p.~\pageref{power-series:pit:zn}: for $\sum z^n$, a uniformly convergent
+series would have terms $z^n$ tending to $0$ uniformly on $\D$).}
+\label{power-series:fig:disc}
+\end{minipage}
+\end{center}
 
 \begin{proposition}[Ratio test]
 \label{power-series:prop:ratio}
@@ -151,10 +266,24 @@ $\lim\abs{c_n}^{1/n}=1/\ell$, and $R=\ell$ by
 \cref{power-series:def:power-series}.
 \end{proof}
 
+\begin{pitfall}[When the ratio has no limit]
+The ratio test needs $c_n\ne0$ and a limit of $\abs{c_n/c_{n+1}}$; the
+formula $R=1/\limsup\abs{c_n}^{1/n}$ always applies. For
+$\sum_{k\ge0}\frac{z^{2k}}{4^k}$ the coefficients are $c_{2k}=4^{-k}$ and
+$c_{2k+1}=0$, so the ratios are not defined. But
+$\abs{c_{2k}}^{1/(2k)}=(4^{-k})^{1/(2k)}=\frac12$ and
+$\abs{c_{2k+1}}^{1/(2k+1)}=0$; hence
+$\limsup\abs{c_n}^{1/n}=\frac12$ and $R=2$. (Check: the series is the
+geometric series $\sum(z^2/4)^k$, which converges iff $\abs{z^2/4}<1$,
+that is, iff $\abs z<2$.) \Cref{power-series:exr:ratio} gives a series with
+all $c_n\ne0$ whose ratios have no limit.
+\end{pitfall}
+
 \begin{example}[Three radii]
 \label{power-series:ex:radii}
-(a) $\sum z^n$: $c_n=1$, $R=1$; inside the disc, $\sum_{n=0}^Nz^n=
-\frac{1-z^{N+1}}{1-z}\to\frac1{1-z}$. (b) $\sum\frac{z^n}{n!}$: for fixed $z$
+(a) $\sum z^n$: $c_n=1$, so $\abs{c_n}^{1/n}=1$ and $R=1$; inside the disc,
+$\sum_{n=0}^Nz^n=\frac{1-z^{N+1}}{1-z}\to\frac1{1-z}$, because
+$\abs{z^{N+1}}=\abs z^{N+1}\to0$. (b) $\sum\frac{z^n}{n!}$: for fixed $z$
 and $n\ge2\abs z$, the ratio of consecutive terms is $\frac{\abs z}{n+1}\le
 \frac12$, so the terms are eventually bounded by a geometric sequence of
 ratio $\frac12$ and the series converges for every $z$; by
@@ -205,23 +334,35 @@ $\abs{z+h}<r$. Let $g(z)=\sum nc_nz^{n-1}$. Then
   \frac{f(z+h)-f(z)}h-g(z)=\sum_{n=1}^\infty c_n\Bigl(\frac{(z+h)^n-z^n}h
   -nz^{n-1}\Bigr).
 \]
+(The three series $f(z+h)$, $f(z)$ and $g(z)$ converge, so they may be
+combined term by term; the term $n=0$ cancels.)
 By the identity $u^n-w^n=(u-w)\sum_{k=0}^{n-1}u^kw^{n-1-k}$ with $u=z+h$,
-$w=z$,
+$w=z$, so that $u-w=h$, and by $nz^{n-1}=\sum_{k=0}^{n-1}z^kz^{n-1-k}$,
 \[
-  \frac{(z+h)^n-z^n}h-nz^{n-1}=\sum_{k=0}^{n-1}\bigl((z+h)^k-z^k\bigr)z^{n-1-k},
+  \frac{(z+h)^n-z^n}h-nz^{n-1}
+  =\sum_{k=0}^{n-1}(z+h)^kz^{n-1-k}-\sum_{k=0}^{n-1}z^kz^{n-1-k}
+  =\sum_{k=0}^{n-1}\bigl((z+h)^k-z^k\bigr)z^{n-1-k}.
 \]
-and applying the identity again to each $(z+h)^k-z^k$, each term is at most
-$\abs h\,k\,r^{k-1}r^{n-1-k}$ in modulus. Summing over $k<n$,
+Apply the identity again to each difference:
+$(z+h)^k-z^k=h\sum_{j=0}^{k-1}(z+h)^jz^{k-1-j}$, a sum of $k$ terms of
+modulus at most $r^jr^{k-1-j}=r^{k-1}$, since $\abs{z+h}<r$ and
+$\abs z<r$. Hence $\abs{(z+h)^k-z^k}\le\abs h\,k\,r^{k-1}$, and the term of
+index $k$ has modulus at most $\abs h\,k\,r^{k-1}r^{n-1-k}
+=\abs h\,k\,r^{n-2}$. Summing over $k<n$,
 \[
   \Bigl\lvert\frac{(z+h)^n-z^n}h-nz^{n-1}\Bigr\rvert\le\abs h\,r^{n-2}
   \sum_{k=0}^{n-1}k=\abs h\frac{n(n-1)}2r^{n-2}.
 \]
 Hence
 $\bigl\lvert\frac{f(z+h)-f(z)}h-g(z)\bigr\rvert\le\abs h\sum_{n\ge2}
-\frac{n(n-1)}2\abs{c_n}r^{n-2}$. The last series converges: it is the
-series of second derivatives evaluated at $r$, which has radius $R>r$ by
-the first part applied twice. So the left side is $O(\abs h)$ and tends to
-$0$: $f'(z)=g(z)$.
+\frac{n(n-1)}2\abs{c_n}r^{n-2}$. The last series converges: by the first
+part applied to $\sum c_nz^n$ and then to $\sum nc_nz^{n-1}$, the series
+$\sum n(n-1)c_nz^{n-2}$ has radius of convergence $R$, so it converges
+absolutely at the point $z=r$, because $r<R$
+(\cref{power-series:thm:radius}(i)). Its sum
+$C=\sum_{n\ge2}\frac{n(n-1)}2\abs{c_n}r^{n-2}$ does not depend on $h$; so
+the left side is at most $C\abs h$ and tends to $0$ as $h\to0$:
+$f'(z)=g(z)$.
 
 \emph{Higher derivatives.} Apply the result to $g$, and so on: $f^{(k)}(z)=
 \sum_{n\ge k}n(n-1)\cdots(n-k+1)c_nz^{n-k}$. At $z=0$ only the term $n=k$
@@ -353,6 +494,35 @@ $\cos2<0$, and $\sin x>0$ for $0<x\le2$. Hence $\cos$ has a smallest
 positive zero, which lies in $(0,2)$.
 \end{lemma}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5cm, axis lines=left, xmin=0, xmax=2.6,
+  ymin=-1.3, ymax=1.2, xtick={0,0.5,1,1.5,2,2.5}, ytick={-1,-0.5,0,0.5,1},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  samples=100, domain=0:2.5, legend style={draw=none, font=\small,
+  at={(0.5,-0.15)}, anchor=north}, legend columns=4,
+  legend cell align=left]
+  \addplot[thick, gray] {1-x^2/2};
+  \addplot[thick, bookexample] {1-x^2/2+x^4/24};
+  \addplot[thick, bookpitfall, dashed] {1-x^2/2+x^4/24-x^6/720};
+  \addplot[very thick, bookaccent] {cos(deg(x))};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
+    coordinates {(2,-1/3)};
+  \legend{{$1-\frac{x^2}2$},{$1-\frac{x^2}2+\frac{x^4}{24}$},
+    {$\dots-\frac{x^6}{720}$},{$\cos x$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{power-series:lem:cos-zero}: on $[0,2]$ the
+alternating series of $\cos x$ lies between consecutive partial sums, so
+$\cos2<1-2+\frac23=-\frac13$ (the marked point). The cosine therefore
+crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
+\cref{power-series:def:pi}. All curves are plotted from their formulas.}
+\label{power-series:fig:cos-zero}
+\end{minipage}
+\end{center}
+
 \begin{proof}
 For real $x$ with $0<x\le2$, the series of $\cos x$ and $\sin x$ are
 alternating, and from the second term on their terms decrease in modulus:
@@ -374,33 +544,6 @@ Since $\cos0=1>0$ and $\cos2<0$, the intermediate value theorem gives a
 zero in $(0,2)$. The set of zeros in $[0,2]$ is closed (continuity) and does
 not contain $0$, so it has a smallest element.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10cm, height=6cm, axis lines=left, xmin=0, xmax=2.6,
-  ymin=-1.3, ymax=1.2, xtick={0,0.5,1,1.5,2,2.5}, ytick={-1,-0.5,0,0.5,1},
-  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
-  samples=100, domain=0:2.5, legend style={draw=none, font=\small,
-  at={(0.5,-0.15)}, anchor=north}, legend columns=4,
-  legend cell align=left]
-  \addplot[thick, gray] {1-x^2/2};
-  \addplot[thick, bookexample] {1-x^2/2+x^4/24};
-  \addplot[thick, bookpitfall, dashed] {1-x^2/2+x^4/24-x^6/720};
-  \addplot[very thick, bookaccent] {cos(deg(x))};
-  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
-    coordinates {(2,-1/3)};
-  \legend{{$1-\frac{x^2}2$},{$1-\frac{x^2}2+\frac{x^4}{24}$},
-    {$\dots-\frac{x^6}{720}$},{$\cos x$}}
-\end{axis}
-\end{tikzpicture}
-\caption{The proof of \cref{power-series:lem:cos-zero}: on $[0,2]$ the
-alternating series of $\cos x$ lies between consecutive partial sums, so
-$\cos2<1-2+\frac23=-\frac13$ (the marked point). The cosine therefore
-crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
-\cref{power-series:def:pi}. All curves are plotted from their formulas.}
-\label{power-series:fig:cos-zero}
-\end{figure}
 
 \begin{definition}[$\pi$]
 \label{power-series:def:pi}
@@ -441,13 +584,27 @@ contradiction shows $t=0$.
 
 (iii) Injectivity: if $e^{is}=e^{it}$ with $s,t\in(-\pi,\pi]$, then
 $e^{i(s-t)}=1$, so $s-t\in2\pi\Z$ by (ii), and $\abs{s-t}<2\pi$ forces $s=t$.
-Surjectivity: let $w=u+iv$ with $\abs w=1$, and suppose first $u,v\ge0$. On
+Surjectivity: let $w=u+iv$ with $\abs w=1$, and suppose first $u,v\ge0$
+(then $0\le u\le1$). On
 $[0,\frac\pi2]$, $\cos$ is continuous with $\cos0=1$ and
-$\cos\frac\pi2=0$, so there is $t$ with $\cos t=u$; then $\sin t\ge0$ (by the
-lemma, or $t=0$) and $\sin^2t=1-u^2=v^2$, so $\sin t=v$ and $e^{it}=w$. In
-the other quadrants, $w$ is $i$, $-1$ or $-i$ times a point of the first
-quadrant, and $e^{i\pi/2}=i$, $e^{i\pi}=-1$, $e^{-i\pi/2}=-i$ turn this into an
-$e^{it}$ with $t\in(-\pi,\pi]$ after subtracting $2\pi$ if needed.
+$\cos\frac\pi2=0$, so by the intermediate value theorem there is
+$t\in[0,\frac\pi2]$ with $\cos t=u$; then $\sin t\ge0$ (by
+\cref{power-series:lem:cos-zero}, since $0<t\le\frac\pi2<2$, or $t=0$) and
+$\sin^2t=1-u^2=v^2$, so $\sin t=v$ and $e^{it}=w$. In the other quadrants
+we turn $w$ back into the first quadrant:
+\begin{itemize}
+  \item if $u\le0\le v$, then $w'=-iw=v-iu$ has non-negative real and
+        imaginary parts, so $w'=e^{it}$ with $t\in[0,\frac\pi2]$ and
+        $w=iw'=e^{i(t+\pi/2)}$, with $t+\frac\pi2\in[\frac\pi2,\pi]$;
+  \item if $u\ge0\ge v$, then $w'=iw=-v+iu$ is in the first quadrant, so
+        $w'=e^{it}$ and $w=-iw'=e^{i(t-\pi/2)}$, with
+        $t-\frac\pi2\in[-\frac\pi2,0]$;
+  \item if $u<0$ and $v<0$, then $w'=-w=e^{it}$ with $t\in(0,\frac\pi2)$
+        (the values $t=0$ and $t=\frac\pi2$ would give $v=0$ or $u=0$),
+        and $w=e^{i\pi}e^{it}=e^{i(t+\pi)}=e^{i(t-\pi)}$ by the period
+        $2\pi i$, with $t-\pi\in(-\pi,-\frac\pi2)$.
+\end{itemize}
+In every case $w=e^{is}$ with $s\in(-\pi,\pi]$.
 \end{proof}
 
 \begin{remark}[This is the familiar $\pi$]
@@ -502,7 +659,9 @@ and~2 give $\Arg z\to t_0$ as $z\to z_0$.
 \end{proof}
 
 \begin{pitfall}[Complex sine and cosine are unbounded]
-For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$.
+For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$
+as $y\to\infty$; already $\cos i=\frac{e^{-1}+e}2\approx
+\frac{0.368+2.718}2=1.543>1$.
 The inequalities $\abs{\cos z}\le1$,
 $\abs{\sin z}\le1$ hold on the real axis but
 not on $\C$. On the other hand, the zeros of $\sin$ and $\cos$ are all real
@@ -556,6 +715,56 @@ $z-z_0\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)). Conversely
 $e^{z_0+2\pi ik}=e^{z_0}=w$ (\cref{power-series:thm:periodic}(i)).
 \end{proof}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=0.62]
+  \fill[gray!10] (-3.2,-3.14159) rectangle (3.2,3.14159);
+  \draw[gray, thick] (-3.2,3.14159) -- (3.2,3.14159);
+  \draw[gray, thick, dashed] (-3.2,-3.14159) -- (3.2,-3.14159);
+  \draw[-{Stealth}, gray] (-3.4,0) -- (3.8,0) node[right, black] {$\Re z$};
+  \draw[-{Stealth}, gray] (0,-3.6) -- (0,4.2) node[above, black] {$\Im z$};
+  \draw[very thick, bookaccent] (0.6,-3.14159) -- (0.6,3.14159);
+  \draw[very thick, bookexample] (-3.2,0.7854) -- (3.2,0.7854);
+  \node[font=\small, anchor=east] at (-3.25,3.14159) {$\pi$};
+  \node[font=\small, anchor=east] at (-3.25,-3.14159) {$-\pi$};
+  \node[bookaccent, font=\small, anchor=north west] at (0.65,-0.1)
+    {$x=0.6$};
+  \node[bookexample, font=\small, anchor=south] at (-1.9,0.85)
+    {$y=\frac\pi4$};
+  \fill (0.6,0.7854) circle (3pt);
+  \node[font=\small, anchor=south west] at (0.6,0.82) {$z_0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.95]
+  \draw[-{Stealth}, gray] (-2.6,0) -- (2.9,0) node[right, black] {$\Re w$};
+  \draw[-{Stealth}, gray] (0,-2.3) -- (0,2.6) node[above, black] {$\Im w$};
+  \draw[very thick, bookaccent] (0,0) circle (1.822);
+  \draw[very thick, bookexample] (0,0) -- (45:2.9);
+  \draw[fill=white] (0,0) circle (2pt);
+  \fill (45:1.822) circle (2pt);
+  \node[font=\small, anchor=west] at (1.42,1.15) {$e^{z_0}$};
+  \node[bookaccent, font=\small, anchor=east] at (-1.4,-1.55)
+    {$\abs w=e^{0.6}$};
+  \node[bookexample, font=\small, anchor=west] at (2.1,2.05)
+    {$\arg w=\frac\pi4$};
+\end{tikzpicture}
+\captionof{figure}{The exponential as a map ($e^{x+iy}=e^xe^{iy}$,
+\cref{power-series:prop:euler}). Left: the strip $-\pi<\Im z\le\pi$ (grey;
+its upper edge, drawn solid, belongs to the strip, its lower edge, dashed,
+does not), with the vertical segment $x=0.6$ (blue) and the horizontal line
+$y=\frac\pi4$ (orange), which meet at $z_0=0.6+\frac{i\pi}4$. Right: the
+exponential sends the blue segment once around the circle of radius
+$e^{0.6}\approx1.82$, and the orange line onto the open ray of argument
+$\frac\pi4$ (the origin, drawn as a hollow dot, is not reached); they meet
+at $e^{z_0}$. By \cref{power-series:prop:exp-onto} and
+\cref{power-series:thm:periodic}(iii), each $w\ne0$ is the image of exactly
+one point of the strip, $\ln\abs w+i\Arg w$, and of all its translates by
+$2\pi ik$: choosing a logarithm of $w$ means choosing one of them.}
+\label{power-series:fig:exp-strip}
+\end{minipage}
+\end{center}
+
 \begin{definition}[Branch of the logarithm]
 \label{power-series:def:branch}
 Let $U\subseteq\C\setminus\{0\}$ be open. A \emph{branch of the logarithm}
@@ -580,21 +789,40 @@ $z\in U$. The \emph{principal logarithm} is
 \end{theorem}
 
 \begin{proof}
-(ii) Let $b\in U$ and $a=L(b)$. The exponential is injective on the disc
-$\ball a\pi$: if $e^{z_1}=e^{z_2}$ there, $z_1-z_2\in2\pi i\Z$ and
-$\abs{z_1-z_2}<2\pi$, so $z_1=z_2$. By continuity of $L$ there is a disc
-$\ball b\delta\subseteq U$ with $L(\ball b\delta)\subseteq\ball a\pi$. On
-$W=\ball b\delta$, $L$ is injective (it has a left inverse, $\exp$), and it
-is the inverse of the restriction of $\exp$ to the set $L(W)$, which is
-open: $L(W)=\exp^{-1}(W)\cap\ball a\pi$, because a point $z\in\ball a\pi$
-with $e^z\in W$ equals $L(e^z)$ (both lie in $\ball a\pi$ and have the same
-exponential). So \cref{differentiability:prop:inverse}, applied to the
-bijection $\exp\colon L(W)\to W$ with continuous inverse $L$, gives
-$L'(z)=1/\exp'(L(z))=1/e^{L(z)}=1/z$ on $W$.
+(ii) Let $b\in U$ and $a=L(b)$. We apply
+\cref{differentiability:prop:inverse} to $\exp$ near $a$, in four steps.
 
-(i) $\Log$ is continuous because $\ln\abs z$ and $\Arg$ are
-(\cref{power-series:lem:arg}), and
-$e^{\Log z}=\abs ze^{i\Arg z}=z$. Apply (ii).
+\emph{The exponential is injective on the disc $\ball a\pi$.} If
+$e^{z_1}=e^{z_2}$ with $z_1,z_2\in\ball a\pi$, then $e^{z_1-z_2}=1$, so
+$z_1-z_2\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)); and
+$\abs{z_1-z_2}\le\abs{z_1-a}+\abs{a-z_2}<2\pi$; hence $z_1=z_2$.
+
+\emph{A disc $W$ around $b$.} By the continuity of $L$ at $b$ there is a
+disc $W=\ball b\delta\subseteq U$ with $L(W)\subseteq\ball a\pi$.
+
+\emph{The set $L(W)$ is open, and $\exp\colon L(W)\to W$ is a bijection
+with inverse $L$.} We claim that $L(W)=\exp^{-1}(W)\cap\ball a\pi$. If
+$z=L(w)$ with $w\in W$, then $z\in\ball a\pi$ and $e^z=e^{L(w)}=w\in W$.
+Conversely, let $z\in\ball a\pi$ with $e^z\in W$. The points $z$ and
+$L(e^z)$ both lie in $\ball a\pi$ and have the same exponential $e^z$;
+by the injectivity of $\exp$ on $\ball a\pi$, $z=L(e^z)\in L(W)$. This
+proves the claim. The set $\exp^{-1}(W)$ is open because $\exp$ is
+continuous; therefore $L(W)$, the intersection of two open sets, is open.
+For $w\in W$, $\exp(L(w))=w$, and for $z=L(w)\in L(W)$,
+$L(\exp z)=L(w)=z$: the maps $\exp\colon L(W)\to W$ and
+$L\colon W\to L(W)$ are inverse bijections, and $L$ is continuous.
+
+\emph{Conclusion.} For $w\in W$, $\exp$ is complex differentiable at
+$L(w)$ with $\exp'(L(w))=e^{L(w)}=w\ne0$. Therefore, by
+\cref{differentiability:prop:inverse}, $L$ is complex differentiable at
+$w$ and $L'(w)=1/\exp'(L(w))=1/w$. In particular this holds at $w=b$, an
+arbitrary point of $U$.
+
+(i) $\Log$ is continuous on $\C\setminus(-\infty,0]$ because $z\mapsto
+\ln\abs z$ is (the real logarithm is continuous on $(0,\infty)$) and
+$\Arg$ is (\cref{power-series:lem:arg}); and
+$e^{\Log z}=e^{\ln\abs z}e^{i\Arg z}=\abs ze^{i\Arg z}=z$. So $\Log$ is a
+branch of the logarithm; by (ii), $\Log$ is holomorphic with $\Log'z=1/z$.
 
 (iii) $e^{L_1(z)-L_2(z)}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by
 \cref{power-series:thm:periodic}. The function
@@ -602,6 +830,47 @@ $k(z)=(L_1(z)-L_2(z))/(2\pi i)$ is continuous with integer values, hence
 locally constant (near $z$, $\abs{k(w)-k(z)}<1$ forces $k(w)=k(z)$), hence
 constant on the domain $U$ (\cref{complex-plane:prop:locally-constant}).
 \end{proof}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=6cm, axis lines=middle, xmin=0,
+  xmax=13.2, ymin=-3.6, ymax=13.2, xtick={3.14159,6.28319,9.42478,12.5664},
+  xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$},
+  ytick={-3.14159,3.14159,6.28319,12.5664},
+  yticklabels={$-\pi$,$\pi$,$2\pi$,$4\pi$}, xlabel={$t$}, samples=2,
+  legend style={draw=none, font=\small, at={(0.04,0.98)},
+  anchor=north west}, legend cell align=left]
+  \addplot[thick, bookaccent, domain=0:pi] {x};
+  \addplot[thick, bookaccent, domain=pi:3*pi, forget plot] {x-2*pi};
+  \addplot[thick, bookaccent, domain=3*pi:4*pi, forget plot] {x-4*pi};
+  \addplot[thick, bookexample, dashed, domain=0:4*pi] {x};
+  \legend{{$\Arg(e^{it})$},{$t$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The argument along the unit circle $t\mapsto e^{it}$: the
+principal value $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
+crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, while the continuous
+choice $t$ (dashed) keeps growing and does not return to its starting value
+after one turn. This is why $\Log$ needs the cut, and why no branch of the
+logarithm exists on $\C\setminus\{0\}$
+(\cref{contour-integrals:cor:no-log}).}
+\label{power-series:fig:arg}
+\end{minipage}
+\end{center}
+
+\paragraph{Values of the principal logarithm.} $\Log z$ is the solution
+of $e^\zeta=z$ that lies in the strip of \cref{power-series:fig:exp-strip}.
+For instance $\abs{1+i}=\sqrt2$ and $\Arg(1+i)=\frac\pi4$, so
+$\Log(1+i)=\ln\sqrt2+\frac{i\pi}4=\frac12\ln2+\frac{i\pi}4\approx
+0.347+0.785i$; $\Log(-1-i)=\frac12\ln2-\frac{3i\pi}4$, because
+$\Arg(-1-i)=-\frac{3\pi}4$; $\Log i=\frac{i\pi}2$ and $\Log(-i)=
+-\frac{i\pi}2$; and for real $x>0$, $\Log x=\ln x$. On the cut
+$(-\infty,0]$, $\Log$ is not defined in this book: just above and just
+below a point $-s<0$ of the cut, $\Log$ takes values close to
+$\ln s+i\pi$ and to $\ln s-i\pi$ respectively, so $\Log$ has no continuous
+extension to $-s$ (\cref{power-series:fig:arg}).
 
 \begin{pitfall}[The logarithm does not turn products into sums]
 $\Log(zw)=\Log z+\Log w$ fails in general: for $z=w=e^{3i\pi/4}$,
@@ -620,33 +889,6 @@ imaginary part in $(-\pi,\pi)$, and $\Arg(zw)$ is the only argument of
 $zw$ in that interval. There is no branch of the logarithm on
 $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
 \end{pitfall}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10cm, height=7.5cm, axis lines=middle, xmin=0,
-  xmax=13.2, ymin=-3.6, ymax=13.2, xtick={3.14159,6.28319,9.42478,12.5664},
-  xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$},
-  ytick={-3.14159,3.14159,6.28319,12.5664},
-  yticklabels={$-\pi$,$\pi$,$2\pi$,$4\pi$}, xlabel={$t$}, samples=2,
-  legend style={draw=none, font=\small, at={(0.04,0.98)},
-  anchor=north west}, legend cell align=left]
-  \addplot[thick, bookaccent, domain=0:pi] {x};
-  \addplot[thick, bookaccent, domain=pi:3*pi, forget plot] {x-2*pi};
-  \addplot[thick, bookaccent, domain=3*pi:4*pi, forget plot] {x-4*pi};
-  \addplot[thick, bookexample, dashed, domain=0:4*pi] {x};
-  \legend{{$\Arg(e^{it})$},{$t$}}
-\end{axis}
-\end{tikzpicture}
-\caption{The argument along the unit circle $t\mapsto e^{it}$: the
-principal value $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
-crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, while the continuous
-choice $t$ (dashed) keeps growing and does not return to its starting value
-after one turn. This is why $\Log$ needs the cut, and why no branch of the
-logarithm exists on $\C\setminus\{0\}$
-(\cref{contour-integrals:cor:no-log}).}
-\label{power-series:fig:arg}
-\end{figure}
 
 \begin{definition}[Complex powers]
 \label{power-series:def:powers}
@@ -675,6 +917,17 @@ For $\alpha=n\in\Z$, $e^{n\Log z}=(e^{\Log z})^n=z^n$ by
 \cref{power-series:thm:exp}(i), applied $\abs n$ times. For
 $\alpha=\frac1n$, $(e^{\frac1n\Log z})^n=e^{\Log z}=z$ in the same way.
 \end{proof}
+
+\begin{pitfall}[The rules for real powers can fail]
+For principal powers, $z^\alpha z^\beta=e^{\alpha\Log z}e^{\beta\Log z}
+=z^{\alpha+\beta}$ always holds, but $(zw)^\alpha=z^\alpha w^\alpha$ can
+fail, for the same reason as $\Log(zw)=\Log z+\Log w$. For
+$z=w=e^{3i\pi/4}$ and $\alpha=\frac12$: $z^{1/2}w^{1/2}=e^{3i\pi/8}
+e^{3i\pi/8}=e^{3i\pi/4}$, while $zw=-i$ and
+$(zw)^{1/2}=e^{\frac12\Log(-i)}=e^{-i\pi/4}=-e^{3i\pi/4}$. The two square
+roots of $-i$ are $\pm e^{3i\pi/4}$; the product of principal roots picked
+one, and the principal root of the product is the other.
+\end{pitfall}
 
 \begin{example}[$i^i$]
 \label{power-series:ex:ii}
