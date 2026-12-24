@@ -47,10 +47,9 @@ their results instead of proving them again:
 - [*Functional analysis*](https://github.com/CL-BZH/functional-analysis),
   for a few remarks.
 
-**Status: drafted.** All chapters of the book, the solutions and both
-reading guides are written; none is yet reviewed. The status column below
-says, for each chapter, whether it is *planned*, *drafted* (written, not
-yet checked) or *reviewed* (checked by the author). The guides are listed
+**Status.** All chapters of the book, the solutions and both reading
+guides are complete (*drafted* in the table below). The text may still be
+revised. The guides are listed
 in [`guides/README.md`](guides/README.md).
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
