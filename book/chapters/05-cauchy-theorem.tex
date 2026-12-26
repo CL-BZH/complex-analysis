@@ -30,7 +30,7 @@ You will learn:
   \item the evaluation of real integrals by shifting contours.
 \end{itemize}
 \prerequisites{\cref{ch:contour-integrals}; uniform continuity and
-Lebesgue numbers on compact sets (\emph{Topology}, Chapter~11).}
+Lebesgue numbers on compact sets (\topobook{}, Chapter~11).}
 \end{chapterintro}
 
 % =====================================================================
@@ -68,7 +68,7 @@ perimeters and diameters are halved at each step.)
 
 \emph{Step 2: the limit point.}
 The $T_n$ are non-empty, compact and nested with diameters tending to $0$, so
-their intersection is a single point $z_0\in T\subseteq U$ (\emph{Topology},
+their intersection is a single point $z_0\in T\subseteq U$ (\topobook{},
 Chapter~9).
 
 \emph{Step 3: linear approximation at $z_0$.}
@@ -493,7 +493,7 @@ connected interval $[a,b]$ is constant.
 $\Phi=F\circ\gamma$ the fundamental theorem gives
 $\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$; summing over a partition of $[a,b]$
 subordinate to these neighbourhoods (a Lebesgue number of the cover;
-\emph{Topology}, Chapter~11) gives
+\topobook{}, Chapter~11) gives
 $\Phi(b)-\Phi(a)=\int_\gamma f$.
 \end{proof}
 
@@ -786,7 +786,7 @@ We compute, for real $\xi$,
 Complete the square: $-\frac{x^2}2-ix\xi=-\frac{(x+i\xi)^2}2-\frac{\xi^2}2$. So
 the integral is $e^{-\xi^2/2}\int_\R e^{-(x+i\xi)^2/2}\dd x$, and we must show
 that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$
-(\emph{Measure Theory}, Chapter~8): the
+(\measurebook{}, Chapter~8): the
 horizontal line can be moved from $\Im z=\xi$
 to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
 entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$.
@@ -910,7 +910,7 @@ $k(x,y)=e^{-\norm{x-y}^2/2\sigma^2}$ on $\R^d$ equals
 $\mathbb E_\omega[\cos(\omega\cdot(x-y))]$ for $\omega\sim N(0,\sigma^{-2}I)$,
 so averaging $\cos(\omega_j\cdot x+b_j)$-type features over a few hundred
 random frequencies approximates the kernel and turns kernel regression into
-linear regression (\emph{Functional Analysis}, Chapter~9, Bochner's theorem).
+linear regression (\funcanbook{}, Chapter~9, Bochner's theorem).
 The same contour shift computes the moment generating function of a Gaussian
 at imaginary arguments, a step that is often justified by the identity
 theorem instead (\cref{ch:cauchy-formula}).

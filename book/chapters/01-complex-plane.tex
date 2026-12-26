@@ -9,7 +9,7 @@ point. Addition is the addition of vectors of $\R^2$; multiplication is new,
 and it has a simple geometric meaning: lengths multiply and angles add. This
 chapter sets up the field $\C$, its geometry, and the topology that the rest
 of the book uses: open sets, discs, connectedness and compactness are those
-of $\R^2$, which \emph{Topology} has studied in detail. It ends by adding a
+of $\R^2$, which \topobook{} has studied in detail. It ends by adding a
 single point at infinity, which turns the plane into a sphere and makes
 statements about the behaviour of functions ``at infinity'' precise.
 
@@ -24,8 +24,8 @@ You will learn:
   \item the Riemann sphere and the chordal metric.
 \end{itemize}
 \prerequisites{the real numbers and the functions $\cos$, $\sin$, $\exp$
-of real calculus; metric spaces (\emph{Topology}, Chapters~1--11) and
-connectedness (\emph{Topology}, Chapter~19).}
+of real calculus; metric spaces (\topobook{}, Chapters~1--11) and
+connectedness (\topobook{}, Chapter~19).}
 \end{chapterintro}
 
 % =====================================================================
@@ -470,7 +470,7 @@ positions, as a consequence of \cref{complex-plane:prop:polar-product}.
 
 Since $\abs{z-w}$ is the Euclidean distance of $\R^2$, the metric
 $d(z,w)=\abs{z-w}$ makes $\C$ a metric space isometric to $\R^2$ with its
-Euclidean metric. Everything \emph{Topology} proves for $\R^2$ holds for
+Euclidean metric. Everything \topobook{} proves for $\R^2$ holds for
 $\C$. We fix the vocabulary.
 
 \begin{definition}[Discs, open and closed sets]
@@ -524,7 +524,7 @@ sequence has a convergent subsequence (Bolzano--Weierstrass).
 If $(z_n)$ is Cauchy, $(\Re z_n)$ and $(\Im z_n)$ are Cauchy sequences of
 real numbers, which converge to some $x$ and $y$ by completeness of $\R$;
 then $z_n\to x+iy$. The other two statements are those of $\R^2$
-(\emph{Topology}, Chapter~11).
+(\topobook{}, Chapter~11).
 \end{proof}
 
 A series $\sum_nz_n$ of complex numbers converges if its partial sums do. If
@@ -546,7 +546,7 @@ functions are continuous; so are $z\mapsto\conj z$, $z\mapsto\abs z$,
 $\Re$ and $\Im$. The same rules hold for limits at a point: if $f\to L$ and
 $g\to M$, then $f+g\to L+M$, $fg\to LM$, and $f/g\to L/M$ when $M\ne0$. The
 proofs are those of real analysis, which use only the triangle inequality
-and $\abs{zw}=\abs z\abs w$ (\emph{Topology}, Chapter~7). Polynomials are
+and $\abs{zw}=\abs z\abs w$ (\topobook{}, Chapter~7). Polynomials are
 continuous on $\C$, and rational functions $p/q$ on $\{q\ne0\}$.
 
 \begin{pitfall}[The principal argument is not continuous]
@@ -587,7 +587,7 @@ Let $U$ be a non-empty open subset of $\C$. The following are equivalent:
 \begin{proof}
 (iii)$\Rightarrow$(ii) is clear, and (ii)$\Rightarrow$(i) holds because a
 polygonal path is a path, and a path-connected space is connected
-(\emph{Topology}, Chapter~19).
+(\topobook{}, Chapter~19).
 
 (i)$\Rightarrow$(iii). Fix $a\in U$ and let $A$ be the set of points of $U$
 that can be joined to $a$ by a polygonal path in $U$ with horizontal and
@@ -661,7 +661,7 @@ and $U$ is not connected.
 \begin{remark}
 The theorem shows that for open subsets of $\C$, connected and
 path-connected mean the same thing. For general subsets they differ
-(\emph{Topology}, Chapter~19, the topologist's sine curve).
+(\topobook{}, Chapter~19, the topologist's sine curve).
 \end{remark}
 
 \begin{proposition}[Locally constant functions]
@@ -880,7 +880,7 @@ $\chi(z_n,z)\to0$ with $z_n,z\in\C$, then $\pi^{-1}(z_n)\to\pi^{-1}(z)$ in
 $S\setminus\{N\}$, and the continuity of $\pi$ on $S\setminus\{N\}$ gives
 $z_n\to z$. Two metrics on the same set with the same convergent sequences
 have the same closed sets (a set is closed iff it contains the limits of
-its convergent sequences; \emph{Topology}, Chapter~5), hence the same open
+its convergent sequences; \topobook{}, Chapter~5), hence the same open
 sets: $\chi$ induces the usual topology on $\C$. The formula for
 $\chi(z,\infty)$ shows that $\chi(z_n,\infty)\to0$ iff $\abs{z_n}\to\infty$.
 For $0<r<2$ the $\chi$-ball of radius $r$ about $\infty$ is

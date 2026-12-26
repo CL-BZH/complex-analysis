@@ -6,9 +6,9 @@
 \begin{chapterintro}
 This appendix lists, without proofs, the results from the other books of the
 series that are used in this one, with the chapters where they are proved:
-\emph{Topology} for metric spaces, compactness, connectedness and function
-spaces, \emph{Measure Theory} for the convergence theorems and Fubini's
-theorem, and \emph{Functional Analysis} for the few remarks that use it. It
+\topobook{} for metric spaces, compactness, connectedness and function
+spaces, \measurebook{} for the convergence theorems and Fubini's
+theorem, and \funcanbook{} for the few remarks that use it. It
 ends with the facts from real calculus that are assumed throughout. The
 statements are given in the form in which they are used, for subsets of
 $\C=\R^2$, and each entry says where this book uses the result, so that
@@ -22,25 +22,25 @@ it quotes, and from a result to the places that depend on it.
 \label{background:sec:metric}
 % =====================================================================
 
-From \emph{Topology}, Chapters~1--9; the numbers are those of the results
-of \emph{Topology}.
+From \topobook{}, Chapters~1--9; the numbers are those of the results
+of \topobook{}.
 \begin{itemize}
   \item Open and closed sets, closure, interior, boundary and limits of
         sequences in metric spaces (the definitions of Chapters~3--5); a
         map is continuous iff preimages of open sets are open, iff it
-        preserves limits of sequences (\emph{Topology}, Theorem~7.6).
-  \item $\R$ and $\R^n$, hence $\C$, are complete (\emph{Topology},
+        preserves limits of sequences (\topobook{}, Theorem~7.6).
+  \item $\R$ and $\R^n$, hence $\C$, are complete (\topobook{},
         Theorem~5.23); a closed subset of a complete space is complete
-        (\emph{Topology}, Theorem~9.4).
+        (\topobook{}, Theorem~9.4).
   \item \emph{Cantor's intersection theorem.} A decreasing sequence of non-empty
         closed sets in a complete metric space whose diameters tend to $0$ has
-        exactly one common point (\emph{Topology}, Theorem~9.6). Used for
+        exactly one common point (\topobook{}, Theorem~9.6). Used for
         the nested triangles in Goursat's lemma
         (\cref{cauchy-theorem:thm:goursat}).
   \item The space of bounded continuous functions with the supremum norm is
-        complete (\emph{Topology}, Theorem~9.8).
+        complete (\topobook{}, Theorem~9.8).
   \item Two continuous maps from a metric space $X$ into a metric space
-        that agree on a dense subset of $X$ are equal (\emph{Topology},
+        that agree on a dense subset of $X$ are equal (\topobook{},
         Exercise~7.2, solved in its solutions volume):
         each point of $X$ is a limit of points of the dense subset, and
         both maps preserve limits. Used with $X=\Chat$ and the chordal
@@ -62,27 +62,27 @@ maps are homeomorphisms of $\Chat$, not of $\C$.
 \label{background:sec:compactness}
 % =====================================================================
 
-From \emph{Topology}, Chapters~8 and~11.
+From \topobook{}, Chapters~8 and~11.
 \begin{itemize}
   \item \emph{Heine--Borel.} A subset of $\R^n$ is compact iff it is closed and
-        bounded (\emph{Topology}, Theorem~11.7); compactness in metric
+        bounded (\topobook{}, Theorem~11.7); compactness in metric
         spaces is equivalent to sequential
         compactness, and to being complete and totally bounded
-        (\emph{Topology}, Theorem~11.3).
-  \item Continuous images of compact sets are compact (\emph{Topology},
+        (\topobook{}, Theorem~11.3).
+  \item Continuous images of compact sets are compact (\topobook{},
         Theorem~11.8); a continuous real
         function on a non-empty compact set attains its maximum and minimum
-        (\emph{Topology}, Corollary~11.9).
+        (\topobook{}, Corollary~11.9).
   \item A continuous map on a compact metric space is uniformly continuous
-        (\emph{Topology}, Corollary~11.10(i); Theorem~8.4 for closed
+        (\topobook{}, Corollary~11.10(i); Theorem~8.4 for closed
         bounded subsets of $\R^n$).
   \item \emph{Lebesgue number lemma.} For every open cover of a compact metric
         space there is $r>0$ such that every ball of radius $r$ lies in one
-        member of the cover (\emph{Topology}, Lemma~11.2). Used in the
+        member of the cover (\topobook{}, Lemma~11.2). Used in the
         proof of \cref{cauchy-theorem:prop:primitive-along}.
   \item The distance from a compact set $K$ to a disjoint closed set $F$ is
         positive: $\dist(K,F)=\inf\{\abs{z-w}:z\in K,\ w\in F\}>0$
-        (\emph{Topology}, Corollary~11.10(iii)). The form
+        (\topobook{}, Corollary~11.10(iii)). The form
         used most often: if $K$ is a compact subset of an open set
         $U\ne\C$, there is $\delta>0$ such that every point at distance
         less than $\delta$ from $K$ lies in $U$. Used in
@@ -92,7 +92,7 @@ From \emph{Topology}, Chapters~8 and~11.
         $\R^2$ are disjoint and at distance $0$.
   \item An infinite subset of a compact metric space has a limit point in
         the space: a sequence of distinct points of the subset has a
-        convergent subsequence (sequential compactness, \emph{Topology},
+        convergent subsequence (sequential compactness, \topobook{},
         Theorem~11.3), and its limit is a limit point. Used to see that
         the zeros of a non-zero entire function, which have no limit
         point, are finitely many in each closed disc
@@ -104,35 +104,35 @@ From \emph{Topology}, Chapters~8 and~11.
 \label{background:sec:connectedness}
 % =====================================================================
 
-From \emph{Topology}, Chapter~19.
+From \topobook{}, Chapter~19.
 \begin{itemize}
-  \item The connected subsets of $\R$ are the intervals (\emph{Topology},
+  \item The connected subsets of $\R$ are the intervals (\topobook{},
         Theorem~19.5); continuous images of
-        connected spaces are connected (\emph{Topology}, Theorem~19.6);
-        path-connected spaces are connected (\emph{Topology},
+        connected spaces are connected (\topobook{}, Theorem~19.6);
+        path-connected spaces are connected (\topobook{},
         Theorem~19.17).
   \item Open connected subsets of $\R^n$ are path-connected
-        (\emph{Topology}, Theorem~19.20; reproved, with
+        (\topobook{}, Theorem~19.20; reproved, with
         polygonal paths, as \cref{complex-plane:thm:polygonal}).
   \item The components of a space are its maximal connected subsets; they
-        partition the space (\emph{Topology}, Proposition~19.14). The
+        partition the space (\topobook{}, Proposition~19.14). The
         components of an open subset of $\C$ are open (proved here as
-        \cref{contour-integrals:lem:components}; \emph{Topology},
+        \cref{contour-integrals:lem:components}; \topobook{},
         Chapter~19, proves it for open subsets of $\R$ in
         Example~19.15(c), and for open subsets of $\R^n$ in the remark
         ``Components of open sets are open in a locally connected space''
         that follows this example).
   \item If $A$ is connected and $A\subseteq B\subseteq\cl A$, then $B$ is
         connected; in particular the closure of a connected set is
-        connected (\emph{Topology}, Proposition~19.10(ii)). Used in \cref{conformal:cor:sides} to add the point
+        connected (\topobook{}, Proposition~19.10(ii)). Used in \cref{conformal:cor:sides} to add the point
         $\infty$ to the exterior of a circle.
   \item A homeomorphism maps connected sets onto connected sets
-        (\emph{Topology}, Theorem~19.6, applied to the homeomorphism and
+        (\topobook{}, Theorem~19.6, applied to the homeomorphism and
         to its inverse), hence the maximal connected subsets of a space,
         its components, onto the components of its image. Used in
         \cref{conformal:cor:sides}.
   \item A locally constant map on a connected space is constant
-        (\emph{Topology}, Proposition~19.2: each set on which the map
+        (\topobook{}, Proposition~19.2: each set on which the map
         takes a given value is open and closed); the form
         used for domains of $\C$ is
         \cref{complex-plane:prop:locally-constant}, and for the interval
@@ -146,17 +146,17 @@ From \emph{Topology}, Chapter~19.
 \label{background:sec:functions}
 % =====================================================================
 
-From \emph{Topology}, Chapters~7 and~22.
+From \topobook{}, Chapters~7 and~22.
 \begin{itemize}
   \item A uniform limit of continuous functions is continuous
-        (\emph{Topology}, Theorem~7.18).
+        (\topobook{}, Theorem~7.18).
   \item \emph{Arzelà--Ascoli.} A uniformly bounded, equicontinuous sequence of
         functions on a compact metric space has a uniformly convergent
-        subsequence (\emph{Topology}, Theorem~22.4 and the box ``The form
+        subsequence (\topobook{}, Theorem~22.4 and the box ``The form
         used in practice'' that follows it). Used for Montel's
         theorem (\cref{conformal:thm:montel}).
   \item \emph{Weierstrass approximation.} Every continuous function on a compact
-        interval is a uniform limit of polynomials (\emph{Topology},
+        interval is a uniform limit of polynomials (\topobook{},
         Corollary~22.13, a consequence of the Stone--Weierstrass theorem,
         Theorem~22.12; quoted in the pitfall
         ``Real analogues fail'',
@@ -168,7 +168,7 @@ From \emph{Topology}, Chapters~7 and~22.
 \label{background:sec:integration}
 % =====================================================================
 
-From \emph{Measure Theory}, Chapters~2 and~6--8. Used from \cref{ch:entire}
+From \measurebook{}, Chapters~2 and~6--8. Used from \cref{ch:entire}
 on, in \cref{cauchy-theorem:ex:gaussian} (the value of the Gaussian
 integral), in the proof of \cref{cauchy-formula:thm:homology}, and in a few
 solutions.
@@ -205,7 +205,7 @@ solutions.
 \label{background:sec:functional}
 % =====================================================================
 
-From \emph{Functional Analysis}. Only remarks and solutions use these.
+From \funcanbook{}. Only remarks and solutions use these.
 \begin{itemize}
   \item \emph{Bochner's theorem} and random Fourier features (Chapter~9), in the
         machine-learning threads of \cref{ch:cauchy-theorem,ch:residues}.
@@ -219,11 +219,9 @@ From \emph{Functional Analysis}. Only remarks and solutions use these.
 \label{background:sec:calculus}
 % =====================================================================
 
-Assumed throughout. The one-variable facts are proved in \emph{Real
-Analysis} (the integral in Chapter~8, the mean value theorem in Chapter~7,
+Assumed throughout. The one-variable facts are proved in \realanbook{} (the integral in Chapter~8, the mean value theorem in Chapter~7,
 $\limsup$ and the tests in Chapters~3 and~4, the real elementary functions
-in Chapter~10), and the several-variable facts in \emph{Advanced Calculus
-for Machine Learning}, Part~II (the chain rule, the symmetry of the second
+in Chapter~10), and the several-variable facts in \acmlbook{}, Part~II (the chain rule, the symmetry of the second
 differential, and the theorem on continuous partial derivatives).
 \begin{itemize}
   \item the real functions $\exp$, $\ln$,
@@ -240,9 +238,9 @@ differential, and the theorem on continuous partial derivatives).
   \item $\limsup$ of real sequences, and the comparison, ratio and root tests
         for series;
   \item elementary linear algebra: an injective square linear system is
-        invertible (\emph{Linear and Multilinear Algebra},
+        invertible (\linalgbook{},
         Corollary~3.12), and $\sum_nA^n=(I-A)^{-1}$ for a matrix of norm
-        $<1$ (\emph{Functional Analysis}, Theorem~2.14);
+        $<1$ (\funcanbook{}, Theorem~2.14);
   \item the Euclidean inner product $\langle u,v\rangle$ and norm of
         $\C^n$, the Cauchy--Schwarz inequality
         $\abs{\langle u,v\rangle}\le\norm u\norm v$, and the operator norm
