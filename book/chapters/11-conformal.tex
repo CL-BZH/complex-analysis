@@ -167,7 +167,7 @@ is continuous on $\Chat$, as a composition of continuous maps.
 \emph{The inverse.} Solving $w=\frac{az+b}{cz+d}$ for $z$ gives
 $w(cz+d)=az+b$, that is $z(cw-a)=-dw+b$, so
 $z=\frac{dw-b}{-cw+a}$. This is the Möbius map $T^{-1}$ with matrix
-$\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}$, of determinant
+$\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$, of determinant
 $da-bc\ne0$. At the special points, for $c\ne0$: $T^{-1}(\infty)=-d/c$
 and $T^{-1}(a/c)=\infty$, matching $T(-d/c)=\infty$ and $T(\infty)=a/c$;
 for $c=0$ both maps fix $\infty$. Therefore $T$ is a bijection of $\Chat$
@@ -186,15 +186,15 @@ the proof reads
 translate by $i$, invert, multiply by $-2i$ (a rotation by $-\frac\pi2$
 and a dilation by $2$), translate by $1$. Check at $z=i$:
 $1-\frac{2i}{2i}=0=T(i)$. The inverse has matrix
-$\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}
-=\begin{psmallmatrix}i&i\\-1&1\end{psmallmatrix}$:
+$\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}
+=\begin{bsmallmatrix}i&i\\-1&1\end{bsmallmatrix}$:
 $T^{-1}(w)=\frac{iw+i}{-w+1}=i\frac{1+w}{1-w}$.
 \end{example*}
 
 \begin{proposition}[The Möbius group]
 \label{conformal:prop:group}
 The composition of the Möbius maps with matrices $M_1,M_2$ (in the notation
-$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$) is the Möbius map with
+$\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$) is the Möbius map with
 matrix $M_1M_2$. So the Möbius maps form a group under composition, and two
 matrices define the same map iff they are proportional.
 \end{proposition}
@@ -219,7 +219,7 @@ map; so the Möbius maps form a group.
 factor $\lambda$ cancels: $\frac{\lambda az+\lambda b}{\lambda cz+\lambda
 d}=\frac{az+b}{cz+d}$. Conversely, let $M_1$ and $M_2$ give the same map
 $T$. By the first part, the matrix $M_1^{-1}M_2=
-\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ gives $T^{-1}\circ T$, the
+\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$ gives $T^{-1}\circ T$, the
 identity: $\frac{az+b}{cz+d}=z$ for all $z\in\C$ with $cz+d\ne0$. Then
 $az+b=z(cz+d)$, that is, $cz^2+(d-a)z-b=0$, for infinitely many $z$. A
 polynomial of degree at most $2$ with more than two roots has all its
@@ -228,9 +228,9 @@ $M_1^{-1}M_2=aI$, where $I$ is the identity matrix, and $M_2=aM_1$.
 \end{proof}
 
 For example, $J(z)=1/z$ has matrix
-$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, and
-$\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}^2
-=\begin{psmallmatrix}1&0\\0&1\end{psmallmatrix}$: indeed $J\circ J$ is the
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, and
+$\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}^2
+=\begin{bsmallmatrix}1&0\\0&1\end{bsmallmatrix}$: indeed $J\circ J$ is the
 identity. The proposition turns compositions of Möbius maps into products
 of $2\times2$ matrices, and it is the quick way to compute them.
 
@@ -850,7 +850,7 @@ $\varphi_a'(0)=1-\abs a^2$, $\varphi_a'(a)=\frac1{1-\abs a^2}$.
 \end{lemma}
 
 \begin{proof}
-The matrix $\begin{psmallmatrix}1&-a\\-\bar a&1\end{psmallmatrix}$ has
+The matrix $\begin{bsmallmatrix}1&-a\\-\bar a&1\end{bsmallmatrix}$ has
 determinant $1-\abs a^2>0$, so $\varphi_a$ is Möbius, and
 $\varphi_a(a)=\frac{a-a}{1-\abs a^2}=0$. Expanding with
 $\abs{u-v}^2=\abs u^2-2\Re(\bar vu)+\abs v^2$,

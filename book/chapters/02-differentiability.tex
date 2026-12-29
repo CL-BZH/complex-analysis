@@ -306,7 +306,7 @@ of real calculus quoted above), and the first part applies at every point.
 \label{differentiability:prop:similarity}
 \begin{enumerate}[label=(\roman*)]
   \item A real-linear map of $\R^2$ with matrix
-        $\begin{pmatrix}p&q\\r&s\end{pmatrix}$ is multiplication by a
+        $\begin{bmatrix}p&q\\r&s\end{bmatrix}$ is multiplication by a
         complex number $\alpha+i\beta$ iff $p=s=\alpha$ and $r=-q=\beta$.
   \item Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. If $f$
         is complex differentiable at $a$, it is real differentiable at $a$
@@ -320,7 +320,7 @@ of real calculus quoted above), and the first part applies at every point.
 \begin{proof}
 (i) Since $(\alpha+i\beta)(h_1+ih_2)=(\alpha h_1-\beta h_2)
 +i(\beta h_1+\alpha h_2)$, multiplication by $\alpha+i\beta$ is the linear
-map with matrix $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$,
+map with matrix $\begin{bmatrix}\alpha&-\beta\\\beta&\alpha\end{bmatrix}$,
 and two linear maps are equal iff their matrices are.
 
 (ii) By \eqref{differentiability:eq:linear},
@@ -332,8 +332,8 @@ $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
 
 \begin{keyidea}
 By (i), the Cauchy--Riemann equations say exactly that the Jacobian matrix
-of $f$ has the form $\begin{pmatrix}\alpha&-\beta\\\beta&\alpha
-\end{pmatrix}$. So a real differentiable $f$ is complex differentiable iff
+of $f$ has the form $\begin{bmatrix}\alpha&-\beta\\\beta&\alpha
+\end{bmatrix}$. So a real differentiable $f$ is complex differentiable iff
 its differential is multiplication by a complex number: a rotation composed
 with a dilation, or zero (\cref{differentiability:fig:similarity}).
 \end{keyidea}
@@ -387,17 +387,16 @@ with a dilation, or zero (\cref{differentiability:fig:similarity}).
 \captionof{figure}{Three real-linear maps applied to the unit square
 (first picture; sides along $1$ in blue, along $i$ in orange). Second
 picture: multiplication by $1+i=\sqrt2\,e^{i\pi/4}$, with matrix
-$\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$, turns the
+$\begin{bsmallmatrix}1&-1\\1&1\end{bsmallmatrix}$, turns the
 square by $45^\circ$ and scales it by $\sqrt2$: the image is a square, and
 the turn from blue to orange is still anticlockwise. Third picture: the
-shear with matrix $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$
+shear with matrix $\begin{bsmallmatrix}1&1\\0&1\end{bsmallmatrix}$
 sends $1$ to $1$ and $i$ to $1+i$: the right angle becomes $45^\circ$.
 Fourth picture: conjugation, with matrix
-$\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, keeps the
+$\begin{bsmallmatrix}1&0\\0&-1\end{bsmallmatrix}$, keeps the
 square a square but makes the turn from blue to orange clockwise. Only the
 second matrix has the form
-$\bigl(\begin{smallmatrix}\alpha&-\beta\\\beta&\alpha\end{smallmatrix}
-\bigr)$ of \cref{differentiability:prop:similarity}.}
+$\begin{bsmallmatrix}\alpha&-\beta\\\beta&\alpha\end{bsmallmatrix}$ of \cref{differentiability:prop:similarity}.}
 \label{differentiability:fig:similarity}
 \end{minipage}
 \end{center}
@@ -562,7 +561,7 @@ differentiating, $uu_x+vv_x=0$ and $uu_y+vv_y=0$. With the Cauchy--Riemann
 equations the second reads $-uv_x+vu_x=0$. So the vector $(u_x,v_x)$ is
 orthogonal to both $(u,v)$ and $(v,-u)$:
 \[
-  \begin{pmatrix}u&v\\v&-u\end{pmatrix}\begin{pmatrix}u_x\\v_x\end{pmatrix}=0,
+  \begin{bmatrix}u&v\\v&-u\end{bmatrix}\begin{bmatrix}u_x\\v_x\end{bmatrix}=0,
 \]
 and the determinant $-u^2-v^2=-c^2$ is non-zero. Hence $u_x=v_x=0$, so
 $f'=u_x+iv_x=0$ and $f$ is constant.

@@ -110,6 +110,7 @@ book ("*Topology*, Theorem 9.6").
 
 | Symbol | Macro | Meaning |
 |---|---|---|
+| $(3,1)$ versus $\begin{bmatrix}3\\1\end{bmatrix}$ | `bmatrix`, `bsmallmatrix` | a tuple (vector or point given by numbers): round brackets, commas; a matrix: square brackets, no commas. A vector has a column, it is not one: no transposed tuple, a column of numbers only in a product of matrices |
 | $\operatorname{Re} z$, $\operatorname{Im} z$, $\bar z$ | `\Re`, `\Im`, `\conj` | real and imaginary parts, conjugate |
 | $\mathbb D$, $\mathbb H$, $\widehat{\mathbb C}$ | `\D`, `\Hp`, `\Chat` | unit disc, upper half-plane, Riemann sphere |
 | $B(a; r)$, $B[a; r]$ | `\ball{a}{r}`, `\cball{a}{r}` | open and closed discs |
