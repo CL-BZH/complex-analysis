@@ -7,27 +7,36 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-2.1 & limits, complex differentiability, holomorphic and entire functions;
-      the rules, the chain rule; $\abs z^2$ and $\bar z$ &
+2.1 & limits & Section~\bookref{complex-plane:sec:topology} \\
+ & complex differentiable, holomorphic and entire functions (Definition~2.1); linear
+  approximation (Lemma~2.1) &
   Definition~\bookref{differentiability:def:holomorphic},
-  Proposition~\bookref{differentiability:prop:rules},
-  Examples~\bookref{differentiability:ex:conjugate},
-  \bookref{differentiability:ex:modulus-squared} \\
-2.2 & Cauchy--Riemann equations, necessity (Theorem~2.4) and sufficiency
-      (Theorem~2.5); $\exp$ is entire; $\Log$ is holomorphic off $(-\infty,0]$;
-      zero derivative on a domain &
+  Proposition~\bookref{differentiability:prop:linear} \\
+ & the rules and the chain rule (Propositions~2.2, 2.3) &
+  Proposition~\bookref{differentiability:prop:rules} \\
+ & $z^2$ and $\conj z$ (Examples~2.1, 2.2) &
+  Examples~\bookref{differentiability:ex:powers},
+  \bookref{differentiability:ex:conjugate} \\
+2.2 & Cauchy--Riemann equations: necessity (Theorem~2.4) and sufficiency
+  (Theorem~2.5) &
   Theorems~\bookref{differentiability:thm:cr-necessary},
-  \bookref{differentiability:thm:cr-sufficient},
+  \bookref{differentiability:thm:cr-sufficient} \\
+ & $\exp$, $\sin$, $\cos$ are entire (Example~2.7) &
   Example~\bookref{differentiability:ex:exp-cr},
-  Theorem~\bookref{power-series:thm:log},
-  Proposition~\bookref{differentiability:prop:zero-derivative} \\
-2.3 & the derivative as a local rotation and amplification; conformality &
-  Theorem~\bookref{differentiability:thm:conformal},
-  Proposition~\bookref{differentiability:prop:jacobian} \\
+  Proposition~\bookref{power-series:prop:euler} \\
+ & $\Log$ is holomorphic off $(-\infty,0]$ (Example~2.9) &
+  Theorem~\bookref{power-series:thm:log} \\
+ & functions of constant modulus (Example~2.10) &
+  Proposition~\bookref{differentiability:prop:rigidity} \\
+2.3 & the derivative as a local rotation and dilation; angles &
+  Section~\bookref{differentiability:sec:geometry},
+  Theorem~\bookref{differentiability:thm:conformal} \\
+ & the matrix of the real derivative &
+  Proposition~\bookref{differentiability:prop:similarity} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -36,102 +45,153 @@ Section & Topic & The book \\
 \section{What Sasane and Sasane do differently}
 % =====================================================================
 
-\paragraph{Limits from scratch.} They develop limits of functions at a point
-(their Lemma~2.1 is the ``$f(z)-f(z_0)-L(z-z_0)=o(\abs{z-z_0})$''
-reformulation) and prove the rules from it. The book states the same
-reformulation as \eqref{book-differentiability:eq:linear} and takes limits from
-\emph{Topology}.
+\paragraph{Limits from scratch.} They define the limit of a function at a point and prove
+the rules in exercises. The book takes them from \emph{Topology} and lists them in
+Section~\bookref{complex-plane:sec:topology}.
 
-\paragraph{$\exp$ and $\Log$ by hand.} Because $\exp$ is defined by
-$e^x(\cos y+i\sin y)$, they check that it is entire with the Cauchy--Riemann
-equations, and they show that $\Log$ is
-holomorphic off $(-\infty,0]$ by a direct
-$\eps$--$\delta$ argument with the inverse
-of $\exp$ (an inverse function argument,
-their Exercise~2.14). The book gets both from power series
-(Theorems~\bookref{power-series:thm:exp} and~\bookref{power-series:thm:log}) and
-proves the inverse rule once
-(Proposition~\bookref{differentiability:prop:inverse}).
+Their Lemma~2.1 writes $f(z)=f(z_0)+(L+h(z))(z-z_0)$ with $h(z)\to0$. This is the
+formula~\eqref{book-differentiability:eq:linear} of the book, with $z=a+h$ there, and with
+the name $\eps$ for the small function.
 
-\paragraph{Geometry of the derivative.} Their Section~2.3 explains the
-derivative as a local amplification and twist (Needham's
-``amplitwist'': local rotation by $\arg f'(z_0)$ and dilation by
-$\abs{f'(z_0)}$), in Needham's spirit, with exercises that recover derivatives
-from local behaviour. The book proves the angle-preservation statement
-(Theorem~\bookref{differentiability:thm:conformal}) and computes the Jacobian
-$\abs{f'}^2$ (Proposition~\bookref{differentiability:prop:jacobian}).
+\paragraph{$\exp$ and $\Log$ by hand.} Since they define $\exp(x+iy)$ as
+$e^x(\cos y+i\sin y)$, they prove that $\exp$ is entire with the Cauchy--Riemann equations.
+
+For $\Log$ they give three proofs: a direct one with $\eps$ and $\delta$ (Example~2.9),
+one with the Cauchy--Riemann equations (Exercise~2.13), and one with the derivative of an
+inverse function (Exercise~2.14).
+
+The book obtains $\exp$ from power series (Theorem~\bookref{power-series:thm:exp},
+Theorem~\bookref{power-series:thm:holomorphic}) and $\Log$ from the rule for inverse
+functions (Proposition~\bookref{differentiability:prop:inverse}).
+
+\paragraph{Pictures for the derivative.} Their Section~2.3 finds derivatives from pictures:
+a small displacement of $z_0$ along the ray from $0$ shows the local rotation, and one
+along a circle around $0$ shows the local dilation. Example~2.11 does so for $z^2$, and
+Exercises~2.21--2.24 for $z^n$, $1/z$, $\exp$ and $\Log$.
+
+The book proves the statement on angles with tangent vectors
+(Theorem~\bookref{differentiability:thm:conformal}), and the statement on areas with the
+Jacobian determinant (Proposition~\bookref{differentiability:prop:jacobian}).
 
 \paragraph{Wirtinger derivatives as an exercise.} Their Exercise~2.28
-introduces $\partial/\partial z$ and
-$\partial/\partial\bar z$; the book does so in the text
-(Proposition~\bookref{differentiability:prop:wirtinger}).
+introduces $\partial/\partial z$ and $\partial/\partial\conj z$. The book does so in the
+text (Definition~\bookref{differentiability:def:wirtinger}).
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Cauchy--Riemann alone is not enough]
-Their sufficiency theorem (Theorem~2.5) assumes that $u$ and $v$ are real
-differentiable at the point, as the book's
-Theorem~\bookref{differentiability:thm:cr-sufficient} does; continuous partial
-derivatives near the point are the usual way to check this. The equations at a
-single point alone do not imply complex differentiability (the book's
-Exercise~\bookref{differentiability:exr:cr-not-enough}).
+\begin{pitfall}[The Cauchy--Riemann equations alone are not enough]
+Their Theorem~2.5 assumes that $u$ and $v$ are real differentiable at the point, as the
+book's Theorem~\bookref{differentiability:thm:cr-sufficient} does. The usual way to check
+this is to see that the partial derivatives are continuous near the point.
+
+The equations at a single point do not imply complex differentiability there
+(Exercise~\bookref{differentiability:exr:cr-not-enough} of the book).
 \end{pitfall}
 
 \begin{pitfall}[Holomorphic at a point]
-Holomorphic means complex differentiable on an open set. A function such as
-$\abs z^2$, differentiable only at $0$ (their Exercises~2.3 and~2.12), is not
-holomorphic anywhere.
+A function that is complex differentiable at one point need not be holomorphic anywhere.
+The function $\abs z^2$ is complex differentiable at $0$ only (their Exercises~2.3
+and~2.12); so it is holomorphic on no non-empty open set.
 \end{pitfall}
 
+\begin{pitfall}[Angles are preserved where $f'\ne0$]
+Their paragraph on conformality (pages~44 and~45) does not say that the derivative must not
+vanish at the point where the two curves meet.
+
+The condition is needed: $z\mapsto z^2$ has derivative $0$ at $0$, and it doubles the
+angles at $0$ (Example~\bookref{differentiability:ex:square} of the book). The theorem of
+the book assumes $f'(a)\ne0$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~29, in the list of the three main things: the local amplification is by
+        $\abs{f'(z_0)}$ (printed: $\abs{f(z_0)}$).
+  \item Page~44, Example~2.12: for the point $w$ above $z_0$,
+        $\conj w-\conj{z_0}=-(w-z_0)$ (printed: $-(z-z_0)$).
+\end{itemize}
+\end{pitfall}
+
+\bookroom{12\baselineskip}
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}>{\raggedright}p{0.14\linewidth}p{0.45\linewidth}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}lP{0.52\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-2.1--2.2 & limits of sums, products and reciprocals & --- \\
-2.3, 2.12 & $\abs z^2$ is complex differentiable at $0$ only &
+2.1 & limits of sums and products &
+  Section~\bookref{complex-plane:sec:topology}, ``Limits and continuity'' \\
+2.2 & the limit of $1/f$ when $f$ has a limit $\ne0$ & the same list \\
+2.3 & $\abs z^2$ has the derivative $0$ at $0$ &
   Example~\bookref{differentiability:ex:modulus-squared} \\
-2.4 & $z\mapsto\overline{f(\bar z)}$ is holomorphic on the conjugate
-domain & proof of Theorem~\bookref{continuation:thm:reflection} \\
-2.5, 2.9--2.10 & derivatives of $1/z$, $1/f$, $z^m$ &
-Proposition~\bookref{differentiability:prop:rules} \\
-2.6--2.7 & differentiability implies continuity; sum and scalar
-rules & Proposition~\bookref{differentiability:prop:rules} \\
-2.8 & $\Hol(\C)$ is infinite-dimensional & --- \\
-2.11 & $\exp\bigl(-\frac{1+z}{1-z}\bigr)$ is holomorphic on $\D$
-(chain rule) & Proposition~\bookref{differentiability:prop:rules} \\
-2.13 & $\Log$ is holomorphic off $(-\infty,0]$, by the
-Cauchy--Riemann equations & Theorem~\bookref{power-series:thm:log} \\
-2.14 & the inverse function rule; $\Log'=1/z$ &
-Proposition~\bookref{differentiability:prop:inverse} \\
-2.15 & $z^3$ is entire, by the Cauchy--Riemann equations
-& Exercise~\bookref{differentiability:exr:where} \\
+2.4 & if $f$ is holomorphic on a domain $D$, then $z\mapsto\conj{f(\conj z)}$ is holomorphic
+  on the mirror image of $D$ & Theorem~\bookref{continuation:thm:reflection}, first part of
+  the proof \\
+2.5 & the derivative of $1/z$ & after
+  Proposition~\bookref{differentiability:prop:rules} \\
+2.6 & complex differentiable implies continuous &
+  Proposition~\bookref{differentiability:prop:linear} \\
+2.7 & the rules for $f+g$, $\alpha f$ and $fg$ &
+  Proposition~\bookref{differentiability:prop:rules} \\
+2.8 & is the vector space of entire functions finite-dimensional? &
+  Corollary~\bookref{power-series:cor:uniqueness} ($1,z,z^2,\dots$ are linearly
+  independent) \\
+2.9 & the derivative of $1/f$ &
+  Proposition~\bookref{differentiability:prop:rules} \\
+2.10 & the derivative of $z^m$, $m\in\Z$, on $\C\setminus\{0\}$ &
+  Example~\bookref{differentiability:ex:powers} ($m\ge1$),
+  Proposition~\bookref{differentiability:prop:rules} \\
+2.11 & $\exp\bigl(-\frac{1+z}{1-z}\bigr)$ is holomorphic on $\D$; its derivative &
+  Proposition~\bookref{differentiability:prop:rules}, chain rule \\
+\addlinespace
+2.12 & $\abs z^2$ is not complex differentiable at any $z\ne0$ &
+  Example~\bookref{differentiability:ex:modulus-squared} \\
+2.13 & $\Log$ is holomorphic off $(-\infty,0]$, by the Cauchy--Riemann equations; its
+  derivative & Theorem~\bookref{power-series:thm:log}~(i) (another proof) \\
+2.14 & the derivative of an inverse function; $\Log'z=1/z$ &
+  Proposition~\bookref{differentiability:prop:inverse},
+  Theorem~\bookref{power-series:thm:log} \\
+2.15 & $z^3$ is entire, by the Cauchy--Riemann equations &
+  Exercise~\bookref{differentiability:exr:where}~(c) \\
 2.16 & $\Re z$ is nowhere complex differentiable &
-Example~\bookref{differentiability:ex:conjugate} \\
-2.17--2.19 & real-valued, zero-derivative, or
-$u=h\circ v$ holomorphic functions are constant &
-  Propositions~\bookref{differentiability:prop:zero-derivative},
-  \bookref{differentiability:prop:rigidity},
-  Exercise~\bookref{differentiability:exr:constraints} \\
-2.20 & $x^2-y^2+ikxy$ is entire iff $k=2$ &
-Exercise~\bookref{differentiability:exr:where} \\
-2.21--2.24 & derivatives of $z^n$, $1/z$, $\exp$, $\Log$ from their
-local action & Theorem~\bookref{differentiability:thm:conformal} \\
-2.25 & a picture showing that $\Re z$ is not complex differentiable & --- \\
-2.26 & the area ratio of Exercise~1.55 is $\abs{\exp'}^2$
-& Proposition~\bookref{differentiability:prop:jacobian} \\
-2.27 & the rotation matrix & the remark after
-Theorem~\bookref{differentiability:thm:cr-sufficient} \\
-2.28 & the operators $\partial/\partial z$,
-$\partial/\partial\bar z$ and the Cauchy--Riemann equations &
+  Exercise~\bookref{differentiability:exr:wirtinger} (its derivative in
+  $\conj z$ is $\frac12$) \\
+2.17 & a real-valued holomorphic function on a domain is constant &
+  Proposition~\bookref{differentiability:prop:rigidity} \\
+2.18 & a function with derivative $0$ on a domain is constant &
+  Proposition~\bookref{differentiability:prop:zero-derivative} \\
+2.19 & an entire $f=u+iv$ with $u=h(v)$ for a differentiable $h\colon\R\to\R$ is constant &
+  Exercise~\bookref{differentiability:exr:constraints}~(a) (the case $v=u^2$) \\
+2.20 & $x^2-y^2+ikxy$, $k\in\R$, is entire if and only if $k=2$ &
+  Section~\bookref{differentiability:sec:cr}, ``Check on two functions'' ($k=2$) \\
+\addlinespace
+2.21 & the derivative of $z^n$ from its local action &
+  Example~\bookref{differentiability:ex:square} ($n=2$) \\
+2.22 & the derivative of $1/z$ from its local action &
+  Section~\bookref{differentiability:sec:geometry} \\
+2.23 & the derivative of $\exp$ from its local action &
+  Figure~\bookref{power-series:fig:exp-strip} \\
+2.24 & the derivative of $\Log$ from its local action &
+  Section~\bookref{differentiability:sec:geometry} \\
+2.25 & a picture showing that $\Re z$ is nowhere complex differentiable &
+  Figure~\bookref{differentiability:fig:similarity} (other maps) \\
+2.26 & the limit of Exercise~1.55 is $\abs{\exp'(a)}^2$; is this expected? &
+  Proposition~\bookref{differentiability:prop:jacobian} \\
+2.27 & the matrix with the rows $[\,\cos\theta\ \ -\sin\theta\,]$ and
+  $[\,\sin\theta\ \ \cos\theta\,]$ rotates the plane by $\theta$ &
+  Propositions~\bookref{differentiability:prop:similarity}~(i),
+  \bookref{complex-plane:prop:polar-product} \\
+2.28 & the operators $\partial/\partial z$ and $\partial/\partial\conj z$: (1) $f$ is complex
+  differentiable where $\partial f/\partial\conj z=0$; (2) then $f'=\partial f/\partial z$;
+  (3) $\partial/\partial\conj z$ of $\conj z$ and of $\abs z^2$; (4) both derivatives of
+  $z^2$ &
   Proposition~\bookref{differentiability:prop:wirtinger},
-  Exercise~\bookref{differentiability:exr:wirtinger} \\
+  Example~\bookref{differentiability:ex:wirtinger} \\
 \bottomrule
 \end{longtable}}
