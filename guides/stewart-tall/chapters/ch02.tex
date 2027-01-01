@@ -7,23 +7,38 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-2.1--2.3 & open and closed sets, limit points, limits and continuity &
-  Section~\bookref{complex-plane:sec:topology};
-  \emph{Topology}, Chapters~1--7 \\
-2.4--2.6 & paths, standard paths, change of parameter, subpaths and sums &
-  Definitions~\bookref{contour-integrals:def:path},
-  \bookref{contour-integrals:def:operations} \\
-2.7 & the paving lemma & proof of
-Proposition~\bookref{cauchy-theorem:prop:primitive-along};
-  \emph{Topology}, Chapter~11 (uniform continuity) \\
-2.8 & connectedness, step paths, domains &
+2.1 & discs, open and closed sets &
+  Definition~\bookref{complex-plane:def:discs} \\
+ & limit points, isolated points; a set is closed if and only if it contains its limit
+  points (Proposition~2.4); closure & \topobook{}, Definition~2.19,
+  Theorem~5.16 \\
+2.2, 2.3 & limits and continuity; rules (Propositions~2.8, 2.14, 2.15); real and imaginary
+  parts (Propositions~2.9, 2.18) &
+  Section~\bookref{complex-plane:sec:topology}, ``Limits and continuity'' \\
+ & continuity by preimages of open sets (Proposition~2.12) & \topobook{}, Theorem~7.8 \\
+2.4 & paths, segments, circles; a path and its image &
+  Definition~\bookref{contour-integrals:def:path},
+  Example~\bookref{contour-integrals:ex:contours}, the pitfall ``A path is more than its
+  trace'' \\
+2.5, 2.6 & change of parameter, sums, opposite path &
+  Definition~\bookref{contour-integrals:def:operations} \\
+2.7 & the paving lemma (Lemma~2.33) &
+  Lemma~\bookref{cauchy-theorem:lem:radius}, and Step~1 of the proof of
+  Proposition~\bookref{cauchy-theorem:prop:primitive-along} \\
+2.8 & open sets: path-connected, step-connected (Proposition~2.39); domains &
   Definition~\bookref{complex-plane:def:domain},
   Theorem~\bookref{complex-plane:thm:polygonal} \\
-2.9 & space-filling curves & --- \\
+ & components of an open set &
+  Lemma~\bookref{contour-integrals:lem:components} \\
+ & the complement of a path has one unbounded component (Proposition~2.41) &
+  Theorem~\bookref{contour-integrals:thm:winding-properties}~(ii), with its proof \\
+2.9 & space-filling curves & not in the book \\
+2.10 & a continuous image of a path-connected set is path-connected (Exercise~2.10) &
+  \topobook{}, Theorem~19.31 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -32,48 +47,81 @@ Proposition~\bookref{cauchy-theorem:prop:primitive-along};
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Paving lemma.} Their main tool is the paving lemma: a path in an open
-set is covered by finitely many discs in the set, each containing a subpath.
-It is a Lebesgue-number argument done by hand (a supremum argument on
-$[a,b]$). The book does the same with a smallest distance to the complement and uniform
-continuity (\emph{Topology}, Chapter~11), in the proofs of
-Proposition~\bookref{cauchy-theorem:prop:primitive-along} and
+\paragraph{Paving lemma.} Their main tool is the paving lemma: a path in an open set can be
+cut into finitely many subpaths, each contained in an open disc inside the set. They prove
+it twice by hand, with a least upper bound and with bisections of $[a,b]$.
+
+The book obtains the same discs from compactness. The image of the path has a positive
+distance $r$ to the complement of the open set
+(Lemma~\bookref{cauchy-theorem:lem:radius}), and the path is uniformly continuous; so on
+each short parameter interval it stays in a disc of radius $r$. This is used for
+Proposition~\bookref{cauchy-theorem:prop:primitive-along} and, in two variables, for
 Theorem~\bookref{cauchy-theorem:thm:homotopy}.
 
-\paragraph{Path-connected rather than connected.} They define a domain as a
-non-empty path-connected open set and show that path-connected open sets are
-step-connected (their Proposition~2.39). The book defines domains through
-connectedness and proves the equivalence
-(Theorem~\bookref{complex-plane:thm:polygonal}).
+\paragraph{Path-connected or connected.} They define a domain as a
+non-empty path-connected open set, and show that such a set is
+step-connected (Proposition~2.39). The book defines domains through
+connectedness, and proves the equivalence of the three properties for non-empty open sets
+(Theorem~\bookref{complex-plane:thm:polygonal}). So the domains are the same.
 
 \paragraph{Space-filling curves.} Their
 Section~2.9 constructs a continuous map of
-$[0,1]$ onto the unit square as a uniform limit of polygonal paths, to warn
-that continuous paths can be wild. The book has no such section; the
-lesson it draws is the same: integrals are taken along contours, and
-general paths are handled by primitives along the path
+$[0,1]$ onto the unit square, as a uniform limit of polygonal paths. It warns the reader
+that a continuous path can be wild.
+
+The book does not treat such curves. It defines integrals along contours first, and
+treats paths that are only continuous later, with primitives along the path
 (Definition~\bookref{cauchy-theorem:def:integral-continuous}).
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Limit points exclude the point]
-Their limit points are points $z_0$ every
-neighbourhood of which contains a point
-of the set \emph{other than} $z_0$. With
-their Exercise~2.12 the boundary is then
-the set of points that are limit points of both $S$ and its complement, which
-misses isolated points of $S$ or of the complement (see the solution of
-Exercise~2.12(ii)). The usual definition,
-which the book follows, says that every
-neighbourhood meets both $S$ and $\C\setminus S$.
+\begin{pitfall}[Limit points and the boundary]
+A limit point $z_0$ of $S$ is a point every neighbourhood of which contains a point of $S$
+\emph{other than} $z_0$; the book uses the same definition.
+
+Exercise~2.12 defines the boundary of $S$ as the set of the points that are limit
+points of both $S$ and its complement. This misses the isolated points of $S$ and of the
+complement. For $S=\C\setminus\{0\}$ it gives the empty set instead of $\{0\}$; see
+the solution.
+
+The usual definition asks that every
+neighbourhood of $z_0$ meets both $S$ and $\C\setminus S$ (\topobook{},
+Definition~3.1).
 \end{pitfall}
 
-\begin{pitfall}[Garbled conditions]
-In Exercise~2.12(iv) the condition
-``$0\le z\le1$'' should read $0\le\Im z\le1$: $S$
-is the closed unit square.
+\begin{pitfall}[A wrong hypothesis on page 28]
+In Proposition~2.8~(iv), the limit of a quotient $f(z)/g(z)$, the condition is $k\ne0$,
+where $k$ is the limit of the denominator $g$. The text prints $l\ne0$, where $l$ is the
+limit of $f$. The proof on page~29 uses $k\ne0$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~28, proof of Proposition~2.7: the two implications are for
+        $0<\abs{z-z_0}<\delta_1$ and $0<\abs{z-z_0}<\delta_2$ (the upper bounds are
+        missing). On page~29 too, read $\delta$ or $\delta_0$ where the index does not fit.
+  \item Page~30: the converse gives (2.4), not (2.5).
+  \item Page~37, Definition~2.22: $\sigma$ is defined on $[c,d]$; read $\sigma(c)=z_1$,
+        $\sigma(d)=z_2$, and take $[c,d]$ as the parametric interval.
+  \item Page~38: the change of parameter with $\gamma_2=\gamma_1\circ\rho$ is
+        $\rho\colon[0,1]\to[0,\frac12]$, $\rho(t)=\frac12t^2$; its inverse goes from
+        $[0,\frac12]$ to $[0,1]$. The text exchanges the two intervals.
+  \item Page~39, proof of Lemma~2.25: the theorem used is the Intermediate Value Theorem,
+        not the Mean Value Theorem.
+  \item Page~42, Example~2.29: $S(t)=z_0+r(\cos t+i\sin t)$; the centre $z_0$ is missing.
+  \item Page~45, proof of the paving lemma: read $\gamma(c)\in D\subseteq S$ for
+        $c\in D\subseteq S$.
+  \item Page~49: that $\sim$ is an equivalence relation is Exercise~2.9, not
+        Exercise~2.7.
+  \item Page~54: the density of the union of the images is condition~(ii) of
+        Proposition~2.45, and the estimate for $\gamma_n-\gamma_{n+1}$ gives
+        condition~(i). The text exchanges the two numbers.
+  \item Page~55: the statement on the hypercube of $\R^n$ is Exercise~2.16;
+        Exercise~2.15 is the case $n=3$.
+  \item Page~56, Exercise~2.12~(iv): ``$0\le z\le1$'' should read $0\le\Im z\le1$.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
@@ -82,109 +130,189 @@ is the closed unit square.
 
 \begin{stexercise}{2.1}{Open or closed}
 For $z_0\in\C$ and $a,b\in\R$, draw the
-sets defined below and say whether each is
-open, closed or neither: (i) $1<\abs z<2$; (ii) $\Re z\ge0$ and $\Im z\le\Re z$;
+sets of all $z$ with the following property, and say whether each is open, closed or
+neither:
+(i) $1<\abs z<2$; (ii) $\Re z\ge0$ and $\Im z\le\Re z$;
 (iii) $\Re z\ge0$ and $1<\abs z<2$; (iv)
-$\Re(zz_0)>0$; (v) $a<\arg(z-z_0)<b$ with
-$-\pi<a<b\le\pi$; (vi)--(viii) $\abs{z-\bar z_0}=$, $<$, $\le\abs{\bar z-z_0}$;
-(ix)--(xii) $\Re(z^2)>0$, $\le0$, $>1$, $\le1$.
+$\Re(zz_0)>0$; (v) $a<\arg(z-z_0)<b$, where
+$-\pi<a<b\le\pi$; (vi) $\abs{z-\conj{z_0}}=\abs{\conj z-z_0}$;
+(vii) the same with $<$; (viii) the same with $\le$;
+(ix) $\Re(z^2)>0$; (x) $\Re(z^2)\le0$; (xi) $\Re(z^2)>1$; (xii) $\Re(z^2)\le1$.
 \end{stexercise}
 \solutionhead
-Write $z=x+iy$. Sets of the form $\{g>c\}$ with $g$ continuous are open, and
-$\{g\ge c\}$, $\{g\le c\}$, $\{g=c\}$ are closed (\emph{Topology}, Chapter~7).
+We use two facts. For a continuous $g\colon\C\to\R$, the set $\{g>c\}$ is open and the sets
+$\{g\ge c\}$, $\{g\le c\}$ are closed (\topobook{}, Example~7.9). And $\C$ is connected, so
+only $\emptyset$ and $\C$ are both open and closed. Write $z=x+iy$.
 
-(i) The open annulus: open, not closed.
+(i) The annulus between the circles of radii $1$ and $2$ (\cref{st1:fig:regions}~(vi)):
+open.
 
-(ii) $x\ge0$ and $y\le x$: the closed sector
-between the rays $\arg z=-\frac\pi2$ and
-$\arg z=\frac\pi4$ (an angle of $\frac{3\pi}4$): closed, not open.
+(ii) $x\ge0$ and $y\le x$: the sector between the directions $-\frac\pi2$ and $\frac\pi4$,
+with its boundary. It is the intersection of two closed sets: closed.
 
-(iii) The right half of the open annulus, including the segments $i(1,2)$ and
-$-i(1,2)$ of the imaginary axis: neither.
-It is not open (no disc around $\frac32i$
-lies in $\{x\ge0\}$) and not closed ($1$ is a limit point not in the set).
+(iii) The right half of the annulus, with the two segments of the imaginary axis between
+the circles. It is neither. It is not open: every disc around $\frac32i$ contains points
+with $x<0$. It is not closed: $1$ is a limit point that does not belong to the set.
 
-(iv) If $z_0=0$ the set is empty (open and closed). Otherwise
-$\Re(zz_0)=\Re\bigl(z\overline{\bar z_0}\bigr)$ is the
-scalar product of $z$ and $\bar z_0$ in $\R^2$, so the
-set is the open half-plane of the points making an acute angle with $\bar z_0$,
-bounded by the line through $0$ perpendicular to $\bar z_0$: open.
+(iv) If $z_0=0$, the set is empty: open and closed. Otherwise let $z_0=x_0+iy_0$. Then
+$\Re(zz_0)=x_0x-y_0y$, the scalar product of the vectors $(x,y)$ and $(x_0,-y_0)$. So the
+set is the half-plane on the side of the point $\conj{z_0}=x_0-iy_0$, bounded by the line
+through $0$ perpendicular to the direction of $\conj{z_0}$: open.
 
-(v) The open sector with vertex $z_0$ (excluded) between the rays of directions
-$a$ and $b$. It is open: the principal argument is continuous off the ray
-$\arg=\pi$, and the condition $\arg<b\le\pi$ excludes that ray.
+(v) The sector with vertex $z_0$ between the directions $a$ and $b$, without the vertex and
+without the two rays. We take the principal argument. On the open set of the $z$ with
+$z-z_0\notin(-\infty,0]$ the function $z\mapsto\Arg(z-z_0)$ is continuous
+(Lemma~\bookref{power-series:lem:arg} of the book). The condition $\Arg(z-z_0)<b\le\pi$
+excludes the other points. Therefore the set is open.
 
-(vi)--(viii) $\bar z-z_0=\overline{z-\bar z_0}$, so
-the two moduli are always equal. The set (vi) is
-$\C$, (vii) is empty, (viii) is $\C$: all three are both open and closed.
+(vi)--(viii) Since $\conj z-z_0=\conj{z-\conj{z_0}}$, the
+two moduli are equal for every $z$. So the set (vi) is $\C$, the set (vii) is empty and the
+set (viii) is $\C$: all three are open and closed.
 
-(ix) $x^2-y^2>0$, that is $\abs x>\abs y$:
-the open double sector around the real axis
-between the diagonals, without $0$: open.
-(x) $\abs x\le\abs y$: the complementary
-closed double sector: closed. (xi) $x^2-y^2>1$: the two open regions beyond the
-branches of the hyperbola $x^2-y^2=1$
-(containing $\pm2$): open. (xii) The closed
-region between the branches: closed.
+For the last four sets, $\Re(z^2)=x^2-y^2$.
+
+(ix) $\abs x>\abs y$: the double sector around the real axis between the two diagonals,
+without the diagonals: open.
+
+(x) $\abs x\le\abs y$: the complement of the previous set, the double sector around the
+imaginary axis with the diagonals: closed.
+
+(xi) $x^2-y^2>1$: the two regions beyond the branches of the hyperbola $x^2-y^2=1$, one
+containing $2$ and the other $-2$: open.
+
+(xii) $x^2-y^2\le1$: the region between the two branches, with the hyperbola: closed.
+
+\bookroom{8.5cm}
+\figureintro{\Cref{st2:fig:sets} shows the sets that are not drawn in \cref{st1:fig:regions}
+and are neither $\emptyset$ nor $\C$.}
+\begin{figure}[H]
+\centering
+\stpanel{(ii)}{\fill[bookaccent!25] (0,0) -- (3.2,3.2) -- (3.2,-3.2) -- (0,-3.2) -- cycle;
+  \draw[bookaccent, very thick] (3.2,3.2) -- (0,0) -- (0,-3.2);}\hfill
+\stpanel{(iii)}{\fill[bookaccent!25, even odd rule] (0,-2) arc (-90:90:2) -- (0,1)
+    arc (90:-90:1) -- cycle;
+  \draw[bookaccent, thick, dashed] (0,-2) arc (-90:90:2) (0,-1) arc (-90:90:1);
+  \draw[bookaccent, very thick] (0,1) -- (0,2) (0,-1) -- (0,-2);}\hfill
+\stpanel{(iv)}{\fill[bookaccent!25] (-3.2,-3.2) -- (3.2,3.2) -- (3.2,-3.2) -- cycle;
+  \draw[bookaccent, thick, dashed] (-3.2,-3.2) -- (3.2,3.2);
+  \fill[bookpitfall] (1,1) circle (2.6pt);
+  \fill[bookexample] (1,-1) circle (2.6pt);}\hfill
+\stpanel{(v)}{\fill[bookaccent!25] (-1,-1) -- (3.2,-1) -- (3.2,3.2) -- (-3.42,3.2) -- cycle;
+  \draw[bookaccent, thick, dashed] (3.2,-1) -- (-1,-1) -- ++(120:6);
+  \fill[bookpitfall] (-1,-1) circle (2.6pt);}\\[4pt]
+\stpanel{(ix)}{\fill[bookaccent!25] (0,0) -- (3.2,3.2) -- (3.2,-3.2) -- cycle
+    (0,0) -- (-3.2,3.2) -- (-3.2,-3.2) -- cycle;
+  \draw[bookaccent, thick, dashed] (-3.2,-3.2) -- (3.2,3.2) (-3.2,3.2) -- (3.2,-3.2);}\hfill
+\stpanel{(x)}{\fill[bookaccent!25] (0,0) -- (3.2,3.2) -- (-3.2,3.2) -- cycle
+    (0,0) -- (3.2,-3.2) -- (-3.2,-3.2) -- cycle;
+  \draw[bookaccent, very thick] (-3.2,-3.2) -- (3.2,3.2) (-3.2,3.2) -- (3.2,-3.2);}\hfill
+\stpanel{(xi)}{\fill[bookaccent!25] plot[domain=-3.2:3.2, samples=60]
+    ({sqrt(1+\x*\x)},\x) -- (3.6,3.2) -- (3.6,-3.2) -- cycle;
+  \fill[bookaccent!25] plot[domain=-3.2:3.2, samples=60]
+    ({-sqrt(1+\x*\x)},\x) -- (-3.6,3.2) -- (-3.6,-3.2) -- cycle;
+  \draw[bookaccent, thick, dashed] plot[domain=-3.2:3.2, samples=60]
+    ({sqrt(1+\x*\x)},\x);
+  \draw[bookaccent, thick, dashed] plot[domain=-3.2:3.2, samples=60]
+    ({-sqrt(1+\x*\x)},\x);}\hfill
+\stpanel{(xii)}{\fill[bookaccent!25] plot[domain=-3.2:3.2, samples=60]
+    ({sqrt(1+\x*\x)},\x) -- plot[domain=3.2:-3.2, samples=60]
+    ({-sqrt(1+\x*\x)},\x) -- cycle;
+  \draw[bookaccent, very thick] plot[domain=-3.2:3.2, samples=60]
+    ({sqrt(1+\x*\x)},\x);
+  \draw[bookaccent, very thick] plot[domain=-3.2:3.2, samples=60]
+    ({-sqrt(1+\x*\x)},\x);}
+\caption{Sets of Exercise~2.1 (blue), cut off at the edge of each panel. Full lines belong
+to the set, dashed lines do not. Panel~(iv) is drawn for $z_0=1+i$ (red point), with
+$\conj{z_0}=1-i$ (orange point); panel~(v) for $z_0=-1-i$ (red point), $a=0$ and
+$b=\frac{2\pi}3$.}
+\label{st2:fig:sets}
+\end{figure}
 
 \begin{stexercise}{2.2}{Limits of sums and differences}
 Prove parts (i) and (ii) of their Proposition~2.8:
-if $f\to l$ and $g\to k$ as $z\to z_0$,
-then $f\pm g\to l\pm k$.
+if $f(z)\to l$ and $g(z)\to k$ as $z\to z_0$,
+then $f(z)\pm g(z)\to l\pm k$.
 \end{stexercise}
 \solutionhead
-Let $\eps>0$. There are $\delta_1,\delta_2>0$ with
-$\abs{f(z)-l}<\frac\eps2$ for $0<\abs{z-z_0}<\delta_1$ and
-$\abs{g(z)-k}<\frac\eps2$ for $0<\abs{z-z_0}<\delta_2$
-($z$ in the domain of $f$ and $g$). For
-$0<\abs{z-z_0}<\min(\delta_1,\delta_2)$,
-$\abs{(f(z)\pm g(z))-(l\pm k)}\le\abs{f(z)-l}+\abs{g(z)-k}<\eps$.
+Let $S$ be the set on which $f$ and $g$ are defined, and $\eps>0$. There are
+$\delta_1,\delta_2>0$ such that, for $z\in S$,
+\begin{align*}
+  \abs{f(z)-l}&<\tfrac\eps2\quad\text{if }0<\abs{z-z_0}<\delta_1,\\
+  \abs{g(z)-k}&<\tfrac\eps2\quad\text{if }0<\abs{z-z_0}<\delta_2 .
+\end{align*}
+Let $\delta=\min(\delta_1,\delta_2)$. For $z\in S$ with $0<\abs{z-z_0}<\delta$, the triangle
+inequality gives
+\[
+  \bigl\lvert(f(z)\pm g(z))-(l\pm k)\bigr\rvert\le\abs{f(z)-l}+\abs{g(z)-k}<\eps .
+\]
+Therefore $f(z)\pm g(z)\to l\pm k$.
 
 \begin{stexercise}{2.3}{Some limits}
-Find, if they exist: (i) $\lim_{z\to0}\frac{\abs z}z$;
+Find, if they exist, (i) $\lim_{z\to0}\frac{\abs z}z$;
 (ii) $\lim_{z\to0}\frac{\abs z^2}z$;
 (iii) $\lim_{z\to0}\frac z{\abs z^2}$; (iv) $\lim_{z\to0}\frac{z-\Re z}{\Im z}$.
 \end{stexercise}
 \solutionhead
-(i) On the positive real axis the quotient is $1$, on the negative real axis
-$-1$: no limit. (ii) $\frac{\abs z^2}z=\bar z\to0$. (iii)
-$\frac z{\abs z^2}=\frac1{\bar z}$, whose modulus $\frac1{\abs z}$ tends to
-$\infty$: no limit in $\C$. (iv) The
-function is defined where $\Im z\ne0$ (a set
-having $0$ as a limit point), and there
-$\frac{z-\Re z}{\Im z}=\frac{iy}y=i$: the limit is $i$.
+(i) The quotient is $1$ for real $z>0$ and $-1$ for real $z<0$. So every disc around $0$
+contains points with both values, and there is no limit.
+
+(ii) $\frac{\abs z^2}z=\frac{z\conj z}z=\conj z$, and $\abs{\conj z}=\abs z\to0$: the limit
+is $0$.
+
+(iii) $\frac z{\abs z^2}=\frac z{z\conj z}=\frac1{\conj z}$. Its modulus $\frac1{\abs z}$ is
+unbounded near $0$, whereas a function with a limit at $0$ is bounded near $0$. So there is
+no limit.
+
+(iv) The function is defined where $\Im z\ne0$, and $0$ is a limit point of this set. With
+$z=x+iy$ the quotient is $\frac{iy}y=i$. So the limit is $i$.
 
 \begin{stexercise}{2.4}{Continuity from first principles}
-Prove that $\Re z$, $\Im z$, $z+\abs z$, $\frac1z$
-($z\ne0$) and $\abs z^2$ are continuous.
+Prove that the functions (i) $\Re z$, (ii) $\Im z$, (iii) $z+\abs z$, (iv) $\frac1z$
+($z\ne0$), (v) $\abs z^2$ are continuous.
 \end{stexercise}
 \solutionhead
-Fix $z_0$ and $\eps>0$.
-(i), (ii) $\abs{\Re z-\Re z_0}\le\abs{z-z_0}$ and
-$\abs{\Im z-\Im z_0}\le\abs{z-z_0}$: take $\delta=\eps$.
-(iii) $\abs{(z+\abs z)-(z_0+\abs{z_0})}\le\abs{z-z_0}+\bigl\lvert\abs
-z-\abs{z_0}\bigr\rvert\le2\abs{z-z_0}$: take $\delta=\frac\eps2$.
-(iv) For $z_0\ne0$ and $\abs{z-z_0}<\frac{\abs{z_0}}2$
-we have $\abs z>\frac{\abs{z_0}}2$, so
-$\abs{\frac1z-\frac1{z_0}}=\frac{\abs{z-z_0}}{\abs
-z\abs{z_0}}<\frac{2\abs{z-z_0}}{\abs{z_0}^2}$: take
-$\delta=\min\bigl(\frac{\abs{z_0}}2,\frac{\eps\abs{z_0}^2}2\bigr)$.
-(v) For $\abs{z-z_0}<1$, $\bigl\lvert\abs z^2-\abs{z_0}^2\bigr\rvert=(\abs
-z+\abs{z_0})\bigl\lvert\abs
-z-\abs{z_0}\bigr\rvert\le(2\abs{z_0}+1)\abs{z-z_0}$:
-take $\delta=\min\bigl(1,\frac\eps{2\abs{z_0}+1}\bigr)$.
+Fix $z_0$ and $\eps>0$. We look for $\delta>0$ such that the values at $z$ and $z_0$ differ
+by less than $\eps$ if $\abs{z-z_0}<\delta$.
+
+(i), (ii) $\abs{\Re z-\Re z_0}=\abs{\Re(z-z_0)}\le\abs{z-z_0}$, and
+$\abs{\Im z-\Im z_0}\le\abs{z-z_0}$ for the same reason. Take $\delta=\eps$.
+
+(iii) By the triangle inequality
+\[
+  \bigl\lvert(z+\abs z)-(z_0+\abs{z_0})\bigr\rvert
+  \le\abs{z-z_0}+\bigl\lvert\abs z-\abs{z_0}\bigr\rvert\le2\abs{z-z_0} .
+\]
+Take $\delta=\frac\eps2$.
+
+(iv) Let $z_0\ne0$ and $\abs{z-z_0}<\frac{\abs{z_0}}2$. Then
+$\abs z\ge\abs{z_0}-\abs{z-z_0}>\frac{\abs{z_0}}2$, so
+\[
+  \Bigl\lvert\frac1z-\frac1{z_0}\Bigr\rvert=\frac{\abs{z-z_0}}{\abs
+  z\abs{z_0}}<\frac{2\abs{z-z_0}}{\abs{z_0}^2}\qquad(z\ne z_0) .
+\]
+Take $\delta=\min\bigl(\frac{\abs{z_0}}2,\frac{\eps\abs{z_0}^2}2\bigr)$.
+
+(v) For $\abs{z-z_0}<1$ we have $\abs z<\abs{z_0}+1$, so
+\[
+  \bigl\lvert\abs z^2-\abs{z_0}^2\bigr\rvert
+  =(\abs z+\abs{z_0})\bigl\lvert\abs z-\abs{z_0}\bigr\rvert
+  \le(2\abs{z_0}+1)\abs{z-z_0} .
+\]
+Take $\delta=\min\bigl(1,\frac\eps{2\abs{z_0}+1}\bigr)$.
 
 \begin{stexercise}{2.5}{Composition}
-Prove their Proposition~2.14: if $f$ is
-continuous at $z_0$ and $g$ at $f(z_0)$, then
+Prove their Proposition~2.14: let $f\colon S\to\C$ and $g\colon T\to\C$ with
+$f(S)\subseteq T$. If $f$ is continuous at $z_0$ and $g$ at $f(z_0)$, then
 $g\circ f$ is continuous at $z_0$.
 \end{stexercise}
 \solutionhead
-Let $\eps>0$. Choose $\eta>0$ with $\abs{g(w)-g(f(z_0))}<\eps$
-for $\abs{w-f(z_0)}<\eta$ ($w$ in the
-domain of $g$), then $\delta>0$ with $\abs{f(z)-f(z_0)}<\eta$
-for $\abs{z-z_0}<\delta$. For such $z$,
-$\abs{g(f(z))-g(f(z_0))}<\eps$.
+Let $\eps>0$. By the continuity of $g$ there is $\eta>0$ with
+$\abs{g(w)-g(f(z_0))}<\eps$ for all $w\in T$ with $\abs{w-f(z_0)}<\eta$. By the continuity
+of $f$ there is $\delta>0$ with $\abs{f(z)-f(z_0)}<\eta$ for all $z\in S$ with
+$\abs{z-z_0}<\delta$.
+
+For such $z$, the point $w=f(z)$ is in $T$ and $\abs{w-f(z_0)}<\eta$. Hence
+$\abs{g(f(z))-g(f(z_0))}<\eps$, and $g\circ f$ is continuous at $z_0$.
 
 \begin{stexercise}{2.6}{Paths and step paths}
 In each set, join the two points by a path and by a step path, if possible:
@@ -194,251 +322,317 @@ $i$. (iii) $1\le\abs z\le2$; $\sqrt2$, $-\sqrt2$.
 $\bigl\lvert1-\abs z\bigr\rvert>\frac12$; $\frac i3$, $49(1+i)$.
 \end{stexercise}
 \solutionhead
-(i) The vertical segment $[1+i,1-i]$ stays in
-$\abs z\le\sqrt2<2$; it is both a path and
-a step path.
+(i) The vertical segment $[1+i,1-i]$ is a path and a step path. On it
+$\abs z\le\sqrt2<2$.
 
-(ii) $\gamma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$.
-There is no step path: a circle contains no
-non-degenerate segment, so a step path in it would be constant.
+(ii) A path is $\gamma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$.
 
-(iii) $\gamma(t)=\sqrt2e^{it}$, $t\in[0,\pi]$. A step path: $[\sqrt2,\sqrt2
-  +\sqrt2i]+[\sqrt2+\sqrt2i,-\sqrt2+\sqrt2i]+[-\sqrt2+\sqrt2i,-\sqrt2]$;
-on the first and last segments $\sqrt2\le\abs z\le2$,
-and on the middle one $\abs z^2=x^2+2\in[2,4]$.
+There is no step path. Each piece of a step path lies on a horizontal or vertical line, and
+such a line meets the circle in at most two points. A continuous piece with values in a set
+of two points is constant. So a step path in the circle is constant, and cannot go from $-i$
+to $i$.
 
-(iv) Impossible. The set is $\{\Re z<-5\}\cup\{\Re z>5\}$;
-along a path $\gamma$ from the first point
-to the second, $\Re\gamma$ is continuous,
-negative at the start and positive at the end,
-so it takes the value $0$ by the intermediate value theorem, at a point outside
-the set.
+\bookroom{9.5cm}
+(iii) A path is $\gamma(t)=\sqrt2\,e^{it}$, $t\in[0,\pi]$. A step path is
+\[
+  [\sqrt2,\ \sqrt2+\sqrt2i]+[\sqrt2+\sqrt2i,\ -\sqrt2+\sqrt2i]
+  +[-\sqrt2+\sqrt2i,\ -\sqrt2] .
+\]
+On each of the three segments one coordinate has modulus $\sqrt2$ and the other has modulus
+at most $\sqrt2$; so $2\le\abs z^2\le4$, and the path stays in the set
+(\cref{st2:fig:steps}).
 
-(v) Impossible. The set is $\{\abs z<\frac12\}\cup\{\abs z>\frac32\}$,
-with $\abs{\frac i3}=\frac13$ and
-$\abs{49(1+i)}=49\sqrt2$; along a path, $\abs\gamma$ would take the value $1$.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \fill[bookaccent!15, even odd rule] (0,0) circle (2) (0,0) circle (1);
+  \draw[bookaccent] (0,0) circle (1) (0,0) circle (2);
+  \draw[-{Stealth}] (-2.5,0) -- (2.7,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-2.2) -- (0,2.5) node[above] {$\Im$};
+  \draw[very thick, bookexample, -{Stealth}] (0:1.4142) arc (0:60:1.4142);
+  \draw[very thick, bookexample] (60:1.4142) arc (60:180:1.4142);
+  \draw[very thick, bookpitfall, -{Stealth}] (1.4142,0) -- (1.4142,0.9);
+  \draw[very thick, bookpitfall] (1.4142,0.9) -- (1.4142,1.4142) -- (-1.4142,1.4142)
+    -- (-1.4142,0);
+  \fill (1.4142,0) circle (1.6pt) node[below, font=\small] {$\sqrt2$};
+  \fill (-1.4142,0) circle (1.6pt) node[below, font=\small] {$-\sqrt2$};
+\end{tikzpicture}
+\caption{Exercise~2.6~(iii): in the closed annulus $1\le\abs z\le2$ (blue), a half circle
+(orange) and a step path (red) from $\sqrt2$ to $-\sqrt2$. The two corners of the step path
+are on the circle $\abs z=2$.}
+\label{st2:fig:steps}
+\end{figure}
+
+(iv) Impossible. Along a path $\gamma$ from the first point to the second, the continuous
+function $\Re\gamma$ goes from $-9$ to $1066$. By the intermediate value theorem it takes the
+value $0$, at a point that is not in the set.
+
+(v) Impossible. The set consists of the points with $\abs z<\frac12$ or $\abs z>\frac32$.
+Along a path $\gamma$ from $\frac i3$ to $49(1+i)$, the continuous function $\abs\gamma$ goes
+from $\frac13$ to $49\sqrt2$. So it takes the value $1$, at a point that is not in the set.
 
 \begin{stexercise}{2.7}{Sums need matching ends}
 For $\gamma_1=[i,0]$ and $\gamma_2=[0,1]$, show that
 $\gamma_1+\gamma_2$ is defined but $\gamma_2+\gamma_1$ is not.
 \end{stexercise}
 \solutionhead
-A sum $\alpha+\beta$ is defined when $\alpha$ ends where
-$\beta$ starts. $\gamma_1$ ends at $0$, where $\gamma_2$
-starts; $\gamma_2$ ends at $1$, but $\gamma_1$ starts at $i\ne1$.
+A sum of two paths is defined if the first path ends where the second one starts.
+
+The path $\gamma_1$ ends at $0$, and $\gamma_2$ starts at $0$: the sum $\gamma_1+\gamma_2$
+is defined. The path $\gamma_2$ ends at $1$, but $\gamma_1$ starts at $i\ne1$: the sum
+$\gamma_2+\gamma_1$ is not defined.
 
 \begin{stexercise}{2.8}{Sums do not commute}
 For $\gamma_1=[0,1]$ and $\gamma_2=[1,0]$, show that
-$\gamma_1+\gamma_2$ and $\gamma_2+\gamma_1$ are defined and
+$\gamma_1+\gamma_2$ and $\gamma_2+\gamma_1$ are both defined, and
 different.
 \end{stexercise}
 \solutionhead
-Both are defined since each segment ends where
-the other starts. $\gamma_1+\gamma_2$ starts
-(and ends) at $0$, $\gamma_2+\gamma_1$ starts
-at $1$; as maps they differ at the initial
-parameter, although they have the same image $[0,1]$.
+Each of the two segments ends where the other one starts; so both sums are defined. The path
+$\gamma_1+\gamma_2$ starts at $0$, and $\gamma_2+\gamma_1$ starts at $1$. So they are
+different maps, although they have the same image $[0,1]$.
 
 \begin{stexercise}{2.9}{Path components}
-On $S\subseteq\C$ let $z\sim w$ iff there is a path
+For $z,w\in S\subseteq\C$ let $z\sim w$ if there is a path
 in $S$ from $z$ to $w$. Show that $\sim$ is an
-equivalence relation, and that if $S$ is open and non-empty, each class is a
-domain.
+equivalence relation. Its classes are the components of $S$. If $S$ is open and non-empty,
+show that each component is a domain.
 \end{stexercise}
 \solutionhead
-Reflexive: the constant path. Symmetric: if
-$\gamma\colon[a,b]\to S$ goes from $z$ to $w$, the
-reverse path $t\mapsto\gamma(a+b-t)$ goes from $w$
-to $z$. Transitive: if $\gamma$ goes from $z$ to $w$
-and $\sigma$ from $w$ to $u$, the sum $\gamma+\sigma$ goes from $z$ to $u$.
+\emph{Reflexive.} A constant path goes from $z$ to $z$.
 
-Let $S$ be open and $C$ the class of $z$. If
-$w\in C$, choose $\ball w\eps\subseteq S$; every
-$u\in\ball w\eps$ is joined to $w$ by the segment
-$[w,u]\subseteq\ball w\eps\subseteq S$, so $u\in C$. Hence $C$ is
-open. It is non-empty ($z\in C$) and
-path-connected by definition (a path from $u$
-to $u'$ through $z$ stays in $C$, since
-every point on a path from $z$ is joined to
-$z$ by a subpath). So $C$ is a domain.
+\emph{Symmetric.} If $\gamma\colon[a,b]\to S$ goes from $z$ to $w$, the
+opposite path $t\mapsto\gamma(a+b-t)$ goes from $w$ to $z$.
+
+\emph{Transitive.} If $\gamma$ goes from $z$ to $w$ and $\sigma$ from $w$ to $u$, the sum
+$\gamma+\sigma$ goes from $z$ to $u$.
+
+Now let $S$ be open and let $K$ be the class of a point $z\in S$. It contains $z$, so it is
+not empty.
+
+\emph{$K$ is open.} Let $w\in K$ and choose $\eps>0$ with $\ball w\eps\subseteq S$. Every
+$u\in\ball w\eps$ is joined to $w$ by the segment $[w,u]$, which lies in the disc, hence in
+$S$. So $u\sim w\sim z$ and $u\in K$. Thus $\ball w\eps\subseteq K$.
+
+\emph{$K$ is path-connected.} Let $u,v\in K$. There are paths in $S$ from $z$ to $u$ and
+from $z$ to $v$. Every point of such a path is joined to $z$ by a subpath, so these paths
+lie in $K$. The opposite of the first path, followed by the second one, goes from $u$ to $v$
+in $K$.
+
+Therefore $K$ is a domain.
 
 \begin{stexercise}{2.10}{Images of path-connected sets}
 If $S$ is path-connected and $f\colon S\to\C$ is continuous, show that $f(S)$ is
 path-connected.
 \end{stexercise}
 \solutionhead
-Let $f(z),f(w)\in f(S)$ and $\gamma$ a path in $S$ from
-$z$ to $w$. Then $f\circ\gamma$ is continuous, hence a
-path, in $f(S)$, from $f(z)$ to $f(w)$.
+Two points of $f(S)$ are $f(z)$ and $f(w)$ with $z,w\in S$. Let $\gamma$ be a path in $S$
+from $z$ to $w$. Then $f\circ\gamma$ is continuous, with values in $f(S)$, and goes from
+$f(z)$ to $f(w)$. Therefore $f(S)$ is path-connected.
 
-\begin{stexercise}{2.11}{Six standard contours}
-Their Figure~2.28 shows six paths made of segments and circular arcs; write
-formulas for them.
+\begin{stexercise}{2.11}{Six standard paths}
+Their Figure~2.28 shows six paths made of segments and of arcs of circles; write
+formulas for them. Here $0<\eps<R$, and $x_1,x_2,y_1,y_2>0$.
 \end{stexercise}
 \solutionhead
-With $[a,b]$ the segment from $a$ to $b$ and
-$\sum$ for sums of paths, the six paths of
-the figure, in the directions of its arrows, are as follows ($0<\eps<R$).
+The six paths are, row by row and in the direction of the arrows:
 \begin{enumerate}[label=(\alph*)]
-  \item The semicircular contour: $[-R,R]+\sigma_R$,
-  $\sigma_R(t)=Re^{it}$, $t\in[0,\pi]$.
-  \item The indented half-annulus: $[\eps,R]+\sigma_R+[-R,-\eps]+\tau$,
-  where $\tau(t)=\eps e^{i(\pi-t)}$,
-        $t\in[0,\pi]$, is the small half-circle
-        from $-\eps$ to $\eps$ through $i\eps$.
-  \item The rectangle with vertices $-x_2-iy_1$,
-  $x_1-iy_1$, $x_1+iy_2$, $-x_2+iy_2$, traversed
-        anticlockwise: $[-x_2-iy_1,x_1-iy_1]+[x_1-iy_1,x_1+iy_2]+[x_1+iy_2,-x_2
-          +iy_2]+[-x_2+iy_2,-x_2-iy_1]$.
-  \item The sector of opening $\frac\pi4$ cut off by two arcs:
-        $[\eps,R]+\alpha+[R\omega,\eps\omega]+\beta$,
-        where $\omega=\frac{1+i}{\sqrt2}$, $\alpha(t)=Re^{it}$ and
-        $\beta(t)=\eps e^{i(\pi/4-t)}$ for $t\in[0,\frac\pi4]$.
-  \item The annulus cut along $[\eps,R]$:
-  $[\eps,R]+\alpha+[R,\eps]+\beta$, where $\alpha(t)=Re^{it}$ and
-        $\beta(t)=\eps e^{-it}$ for $t\in[0,2\pi]$
-        (the outer circle anticlockwise, the inner one
-        clockwise).
-  \item The indented segment (not closed):
-  $[-R,-\eps]+\tau+[\eps,R]$, with $\tau$ as in (b).
+  \item The large half disc: $[-R,R]+\sigma_R$ with
+        \[ \sigma_R(t)=Re^{it},\qquad t\in[0,\pi]. \]
+  \item The half annulus: $[-R,-\eps]+\tau+[\eps,R]+\sigma_R$, where
+        \[ \tau(t)=\eps e^{i(\pi-t)},\qquad t\in[0,\pi], \]
+        is the small half circle from $-\eps$ to $\eps$ through $i\eps$.
+  \item The rectangle with vertices $-x_2-iy_1$, $x_1-iy_1$, $x_1+iy_2$, $-x_2+iy_2$:
+        \[
+          [-x_2-iy_1,\,x_1-iy_1]+[x_1-iy_1,\,x_1+iy_2]
+          +[x_1+iy_2,\,-x_2+iy_2]+[-x_2+iy_2,\,-x_2-iy_1].
+        \]
+  \item The part of the annulus between the angles $0$ and $\frac\pi4$. With
+        $\omega=e^{i\pi/4}=\frac{1+i}{\sqrt2}$ it is
+        $[\eps,R]+\alpha+[R\omega,\eps\omega]+\beta$, where
+        \[
+          \alpha(t)=Re^{it},\qquad\beta(t)=\eps e^{i(\pi/4-t)},\qquad
+          t\in[0,\tfrac\pi4].
+        \]
+  \item The annulus cut along $[\eps,R]$: $[\eps,R]+\alpha+[R,\eps]+\beta$, where
+        \[ \alpha(t)=Re^{it},\qquad\beta(t)=\eps e^{-it},\qquad t\in[0,2\pi]. \]
+        The large circle is described anticlockwise, the small one clockwise.
+  \item The segment with a half circle around $0$: $[-R,-\eps]+\tau+[\eps,R]$, with $\tau$
+        as in~(b). This path is not closed.
 \end{enumerate}
 
 \begin{stexercise}{2.12}{Boundaries}
-With $\partial S$ the set of points that are limit
-points of both $S$ and $\C\setminus S$, describe
-$\partial S$ and say whether it is path-connected,
-for: (i) $1<\abs z<2$; (ii) $z\ne0$;
-(iii) $\Re z,\Im z\in\Q$; (iv) the closed
-unit square; (v) the intersection of (iii)
-and (iv); (vi) $\C$ minus the closed half-line $\{iy:y\le0\}$; (vii) the
-intersection of (vi) and (ii).
+The boundary $\bd S$ is the set of the points that are limit
+points of both $S$ and $\C\setminus S$. Describe
+$\bd S$ and say whether it is path-connected, for (i) $S=\{1<\abs z<2\}$;
+(ii) $S=\{z\ne0\}$; (iii) $S=\{x+iy:x,y\in\Q\}$;
+(iv) $S=\{0\le\Re z\le1,\ 0\le\Im z\le1\}$; (v) the intersection of the sets (iii)
+and (iv); (vi) $S=\{z:z\ne iy\text{ for all real }y\le0\}$; (vii) the
+intersection of the sets (vi) and (ii).
 \end{stexercise}
 \solutionhead
-(i) The two circles $\abs z=1$ and $\abs z=2$:
-not path-connected (a path from one to
-the other would have $\abs\gamma$ taking
-the value $\frac32$, outside $\partial S$).
+(i) The two circles $\abs z=1$ and $\abs z=2$. This set is not path-connected: along a path
+from one circle to the other $\abs\gamma$ would take the value $\frac32$.
 
-(ii) With the usual definition, $\partial S=\{0\}$,
-path-connected. With the literal
-definition, $0$ is not a limit point of
-$\C\setminus S=\{0\}$ (there is no point of
-$\{0\}$ other than $0$), so $\partial S=\emptyset$;
-the intended answer is $\{0\}$.
+(ii) With the definition of the exercise, $0$ is not a limit point of
+$\C\setminus S=\{0\}$, because this set has no point other than $0$. So $\bd S$ is empty.
+With the usual definition $\bd S=\{0\}$, which is path-connected; this is certainly the
+answer that is meant.
 
-(iii) Both $S$ and its complement are dense
-in $\C$, so $\partial S=\C$: path-connected.
+(iii) Every disc contains infinitely many points with rational coordinates, and infinitely
+many points whose real part is irrational. So $\bd S=\C$: path-connected.
 
-(iv) The boundary of the square (four sides): path-connected.
+(iv) The four sides of the square: path-connected.
 
-(v) Every point of the closed square is a limit of rational points of the square
-and of non-rational points; points outside the square are at positive
-distance from $S$. So $\partial S$ is the closed square: path-connected.
+(v) Every disc around a point of the closed square contains infinitely many points of the
+square with rational coordinates, and infinitely many points that are not of this kind. A
+point outside the square has a neighbourhood that does not meet $S$. So $\bd S$ is the closed
+square: path-connected.
 
 (vi) The half-line $\{iy:y\le0\}$: path-connected.
 
-(vii) $0$ is already excluded in (vi), so the
-set is the same and $\partial S$ is again
-the half-line.
+(vii) The point $0=i\cdot0$ is already excluded in (vi). So the set is the one of (vi), and
+$\bd S$ is the same half-line.
 
+\bookroom{9.5cm}
 \begin{stexercise}{2.13}{Boundaries as paths}
-Describe the boundary of $S$ by a path, for: (i) $\abs z\le1$, $\Im z\ge0$;
-(ii) $1\le\abs z\le2$, $\Im z\ge0$; (iii) the unit square $[0,1]\times[0,1]$;
+Draw $S$, and describe its boundary by a path, for (i) $\abs z\le1$, $\Im z\ge0$;
+(ii) $1\le\abs z\le2$, $\Im z\ge0$; (iii) $0\le\Re z\le1$, $0\le\Im z\le1$;
 (iv) $1\le\abs z\le2$, $0\le\Im z\le\Re z$.
 \end{stexercise}
 \solutionhead
-(i) $[-1,1]+\sigma$, $\sigma(t)=e^{it}$, $t\in[0,\pi]$.
+The four paths below are closed and run anticlockwise (\cref{st2:fig:boundaries}).
+
+\begin{figure}[H]
+\centering
+\stpanel{(i)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+    (-1,0) -- (1,0) arc (0:180:1) -- cycle;
+  \draw[bookaccent, very thick, -{Stealth}] (1,0) arc (0:70:1);}\hfill
+\stpanel{(ii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+    (1,0) -- (2,0) arc (0:180:2) -- (-1,0) arc (180:0:1) -- cycle;
+  \draw[bookaccent, very thick, -{Stealth}] (2,0) arc (0:60:2);
+  \draw[bookaccent, very thick, -{Stealth}] (-1,0) arc (180:60:1);}\hfill
+\stpanel{(iii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+    (0,0) rectangle (1,1);
+  \draw[bookaccent, very thick, -{Stealth}] (1,1) -- (0.3,1);}\hfill
+\stpanel{(iv)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+    (1,0) -- (2,0) arc (0:45:2) -- (45:1) arc (45:0:1) -- cycle;
+  \draw[bookaccent, very thick, -{Stealth}] (2,0) arc (0:30:2);}
+\caption{The sets of Exercise~2.13 (blue), which contain their boundary. The arrows show the
+direction of the paths.}
+\label{st2:fig:boundaries}
+\end{figure}
+
+(i) $[-1,1]+\alpha$ with $\alpha(t)=e^{it}$, $t\in[0,\pi]$.
+
 (ii) $[1,2]+\alpha+[-2,-1]+\beta$ with $\alpha(t)=2e^{it}$
 and $\beta(t)=e^{i(\pi-t)}$, $t\in[0,\pi]$.
+
 (iii) $[0,1]+[1,1+i]+[1+i,i]+[i,0]$.
-(iv) The sector of the annulus between the angles $0$ and $\frac\pi4$:
-$[1,2]+\alpha+[2\omega,\omega]+\beta$, with $\omega=\frac{1+i}{\sqrt2}$,
+
+(iv) $0\le y\le x$ is the sector between the angles $0$ and $\frac\pi4$. With
+$\omega=e^{i\pi/4}$ the path is $[1,2]+\alpha+[2\omega,\omega]+\beta$, where
 $\alpha(t)=2e^{it}$ and $\beta(t)=e^{i(\pi/4-t)}$ for
 $t\in[0,\frac\pi4]$.
 
 \begin{stexercise}{2.14}{Why zigzags fail}
-In their construction of a space-filling
-curve, why can $\gamma_n$ not be taken to be a
+In the construction of a space-filling
+curve, why can $\gamma_n$ not be a
 path that zigzags $n$ times across the
-square, as in their Figure~2.29 (horizontal
-back-and-forth strokes stacked upwards)?
+square, as in their Figure~2.29 (horizontal strokes, back and forth, stacked upwards)?
 \end{stexercise}
 \solutionhead
-Their Proposition~2.45 needs the $\gamma_n$
-to converge uniformly. No subsequence of the
-zigzags converges uniformly. Write $\gamma_n=x_n+iy_n$, where the
-horizontal coordinate $x_n$ goes from $0$ to $1$ and back on successive
-parameter intervals of length about $\frac1n$ (constant speed; for another
-parametrisation, use the uniform continuity of $x$ and a stroke of
-parameter length at most $\frac1n$). Suppose a subsequence
-$\gamma_{n_k}\to\gamma=x+iy$ uniformly, and write $n$ for $n_k$; then $x$ is
-continuous. Fix $t_0$ and $\eps=\frac14$. For
-large $n$, $\abs{x_n-x}<\frac14$ everywhere and
-$\abs{x(s)-x(t_0)}<\frac14$ for $\abs{s-t_0}<\frac2n$.
-But within $\frac2n$ of $t_0$ there are parameters
-$s,s'$ with $x_n(s)=0$ and $x_n(s')=1$, so
-$1=\abs{x_n(s)-x_n(s')}\le\abs{x_n(s)-x(s)}+\abs{x(s)-x(s')}+\abs{x(s')
-  -x_n(s')}<\frac14+\frac12+\frac14=1$, a
-contradiction. Their T-shaped refinements move each point of the path by at
-most the size of the current grid, which is what makes the sequence uniformly
-Cauchy.
+Their Proposition~2.45 needs uniform convergence. We show that no subsequence of the zigzags
+converges uniformly, whatever the parametrisation of the paths.
+
+Write $\gamma_n=x_n+iy_n$ on $[0,1]$. The path $\gamma_n$ makes $n$ strokes, and on each of
+them $x_n$ goes from $0$ to $1$ or from $1$ to $0$.
+
+Suppose that a subsequence converges uniformly to $\gamma=x+iy$. Then $x$ is continuous on
+$[0,1]$, hence uniformly continuous. So there is $\delta>0$ with
+$\abs{x(s)-x(t)}<\frac13$ whenever $\abs{s-t}<\delta$.
+
+Choose an index $n>\frac1\delta$ of the subsequence with $\abs{x_n(t)-x(t)}<\frac13$ for all
+$t$. The parameter intervals of the $n$ strokes do not overlap, so one of them, from $s$ to
+$t$, has length at most $\frac1n<\delta$. At its ends $x_n$ takes the values $0$ and $1$.
+Hence
+\[
+  1=\abs{x_n(s)-x_n(t)}\le\abs{x_n(s)-x(s)}+\abs{x(s)-x(t)}+\abs{x(t)-x_n(t)}
+  <\tfrac13+\tfrac13+\tfrac13=1,
+\]
+a contradiction.
+
+In their own construction the step from $\gamma_n$ to $\gamma_{n+1}$ moves each point by at
+most $\sqrt2\cdot2^{-n}$. This is why the sequence converges uniformly.
 
 \begin{stexercise}{2.15}{Filling a cube}
-Show that there is a continuous map of $[0,1]$ onto the unit cube $U^3$.
+Show that there is a continuous map of $[0,1]$ onto the unit cube $\mathbb U^3$ of $\R^3$.
 \end{stexercise}
 \solutionhead
-Let $\gamma\colon[0,1]\to U^2=[0,1]^2$ be
+Here $\mathbb U^n=[0,1]^n$. Let $\gamma\colon[0,1]\to\mathbb U^2$ be
 continuous and onto (their Section~2.9). The map
-$\Phi\colon U^2\to U^2\times[0,1]=U^3$, $\Phi(s,t)=(\gamma(s),t)$,
-is continuous and onto. So $\Phi\circ\gamma$ is a
-continuous map of $[0,1]$ onto $U^3$.
+\[
+  \Phi\colon\mathbb U^2\to\mathbb U^2\times[0,1]=\mathbb U^3,\qquad
+  \Phi(s,t)=(\gamma(s),t),
+\]
+is continuous, because its components are. It is onto: for $(p,t)\in\mathbb U^2\times[0,1]$
+choose $s$ with $\gamma(s)=p$. Therefore $\Phi\circ\gamma$ is a
+continuous map of $[0,1]$ onto $\mathbb U^3$.
 
 \begin{stexercise}{2.16}{Filling a hypercube}
-Show that there is a continuous map of $[0,1]$ onto $U^n$ for every $n$.
+Show that there is a continuous map of $[0,1]$ onto $\mathbb U^n$ for every $n\ge1$.
 \end{stexercise}
 \solutionhead
-By induction. For $n=1$ take the identity. If
-$g_{n-1}\colon[0,1]\to U^{n-1}$ is continuous
-and onto, then $\Phi(s,t)=(g_{n-1}(s),t)$ maps
-$U^2$ continuously onto $U^{n-1}\times[0,1]=U^n$,
-and $g_n=\Phi\circ\gamma$ works.
+By induction on $n$. For $n=1$ take $g_1(t)=t$. Suppose that
+$g_{n-1}\colon[0,1]\to\mathbb U^{n-1}$ is continuous and onto. As in Exercise~2.15, the map
+$\Phi(s,t)=(g_{n-1}(s),t)$ is continuous from
+$\mathbb U^2$ onto $\mathbb U^{n-1}\times[0,1]=\mathbb U^n$. Therefore, with the same
+$\gamma\colon[0,1]\to\mathbb U^2$, the map $g_n=\Phi\circ\gamma$ is continuous and onto
+$\mathbb U^n$.
 
-\begin{stexercise}{2.17}{Raising dimension}
-For integers $m,n>0$, show that there is a continuous map of $U^m$ onto $U^n$.
+\begin{stexercise}{2.17}{Raising the dimension}
+For integers $m,n>0$, show that there is a continuous map of $\mathbb U^m$ onto
+$\mathbb U^n$, even when $m<n$.
 \end{stexercise}
 \solutionhead
 The projection $p(x_1,\dots,x_m)=x_1$ maps
-$U^m$ continuously onto $[0,1]$, and $g_n$ of
-Exercise~2.16 maps $[0,1]$ onto $U^n$; take
-$g_n\circ p$. (For $m\ge n$ a projection onto
-$n$ coordinates also works.)
+$\mathbb U^m$ continuously onto $[0,1]$, and the map $g_n$ of
+Exercise~2.16 maps $[0,1]$ continuously onto $\mathbb U^n$. Therefore $g_n\circ p$ is a
+continuous map of $\mathbb U^m$ onto $\mathbb U^n$.
 
 \begin{stexercise}{2.18}{Step paths cannot fill the square}
-If $(\gamma_n)$ is a sequence of step paths in
-$U^2$, can the union of their images be all
-of $U^2$?
+Let $(\gamma_n)$ be a sequence of step paths in
+$\mathbb U^2$. Can the union of their images be the whole
+of $\mathbb U^2$?
 \end{stexercise}
 \solutionhead
-No. Each $\gamma_n$ is a finite sum of horizontal and vertical segments. The
-horizontal segments of all the $\gamma_n$
+No. The image of each $\gamma_n$ consists of finitely many horizontal and vertical segments.
+So the horizontal segments of all the paths
 lie on countably many lines $y=c_k$, and the
-vertical ones on countably many lines
-$x=d_k$. Since $[0,1]$ is uncountable, choose
-$x^*\in[0,1]$ different from all $d_k$ and
-$y^*\in[0,1]$ different from all $c_k$. The point
-$x^*+iy^*$ of $U^2$ lies on none of these segments.
+vertical ones on countably many lines $x=d_k$.
+
+The interval $[0,1]$ is not countable. So there are $x_\star\in[0,1]$ different from all
+$d_k$, and $y_\star\in[0,1]$ different from all $c_k$. The point
+$x_\star+iy_\star$ of $\mathbb U^2$ lies on none of the segments.
 
 \begin{stexercise}{2.19}{No continuous bijection}
-Is there a continuous bijection of $[0,1]$ onto $U^2$?
+Is there a continuous map of $[0,1]$ onto $\mathbb U^2$ that is one-to-one?
 \end{stexercise}
 \solutionhead
-No. A continuous bijection from a compact space onto a metric space is a
-homeomorphism (\emph{Topology}, Chapter~11:
-closed subsets of $[0,1]$ are compact,
-so their images are compact, hence closed).
-If $\gamma$ were one, it would restrict to a
-homeomorphism of $[0,1]\setminus\{\frac12\}$ onto
-$U^2\setminus\{\gamma(\frac12)\}$. The first set is not
-connected, while the second is path-connected (a square minus one point:
-join two points by a polygonal path avoiding the point). Connectedness is
-preserved by homeomorphisms, a contradiction. (This is Netto's theorem of 1879.)
+No. Suppose that $\gamma$ is one. A continuous bijection from a compact space onto a metric
+space is a homeomorphism (\topobook{}, Corollary~11.10~(ii)). So the inverse of $\gamma$ is
+continuous. Let $p=\gamma(\frac12)$. Then $\gamma^{-1}$ maps $\mathbb U^2\setminus\{p\}$
+continuously onto $[0,1]\setminus\{\frac12\}$.
+
+\emph{The set $\mathbb U^2\setminus\{p\}$ is path-connected.} Let $u$, $v$ be two distinct
+points of it. If $p$ is not on the segment $[u,v]$, this segment joins them. Otherwise
+choose $w\in\mathbb U^2$ that is not on the line through $u$ and $v$. The segments $[u,w]$ and
+$[w,v]$ meet this line only at $u$ and at $v$; so they avoid $p$, and $[u,w]+[w,v]$ joins
+$u$ to $v$.
+
+\emph{The set $[0,1]\setminus\{\frac12\}$ is not path-connected:} by the intermediate value
+theorem, a path from $0$ to $1$ takes the value $\frac12$.
+
+This contradicts Exercise~2.10: a continuous image of a path-connected set is
+path-connected. Therefore there is no such map. (This is the theorem of Netto that they
+quote in Section~2.9.)
