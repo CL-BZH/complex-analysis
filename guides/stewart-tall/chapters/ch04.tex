@@ -7,26 +7,47 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-4.1 & derivative, rules, chain rule &
+4.1 & derivative (Definition~4.1); a differentiable function is continuous
+  (Proposition~4.3) &
   Definition~\bookref{differentiability:def:holomorphic},
+  Proposition~\bookref{differentiability:prop:linear} \\
+ & rules, chain rule (Propositions~4.4, 4.6) &
   Proposition~\bookref{differentiability:prop:rules} \\
-4.2 & Cauchy--Riemann equations, necessity (Theorem~4.7) and sufficiency
-      (Theorem~4.12) &
-  Theorems~\bookref{differentiability:thm:cr-necessary},
-  \bookref{differentiability:thm:cr-sufficient} \\
-4.3 & zero derivative on a domain; rigidity (Theorem~4.14, Proposition~4.15) &
-  Propositions~\bookref{differentiability:prop:zero-derivative},
-  \bookref{differentiability:prop:rigidity} \\
-4.4 & hybrid functions $\R\to\C$ and $\C\to\R$; the chain rule along a path &
-  Lemma~\bookref{differentiability:lem:curve} \\
-4.5 & term-by-term differentiation of power series (Theorem~4.20) &
+ & derivative of $z^n$ (Corollary~4.5) &
+  Example~\bookref{differentiability:ex:powers} \\
+4.2 & Cauchy--Riemann equations, necessity (Theorem~4.7) &
+  Theorem~\bookref{differentiability:thm:cr-necessary} \\
+ & sufficiency (Theorem~4.12) &
+  Theorem~\bookref{differentiability:thm:cr-sufficient} \\
+ & $\abs z^2$ is differentiable at $0$ only (Example~4.13) &
+  Example~\bookref{differentiability:ex:modulus-squared} \\
+4.3 & zero derivative on a domain (Theorem~4.14) &
+  Proposition~\bookref{differentiability:prop:zero-derivative} \\
+ & $\Re f$, $\Im f$ or $\abs f$ constant (Proposition~4.15) &
+  Proposition~\bookref{differentiability:prop:rigidity} \\
+4.4 & chain rule along a path (Proposition~4.17); tangent (Proposition~4.18) &
+  Lemma~\bookref{differentiability:lem:curve},
+  Definition~\bookref{differentiability:def:angle} \\
+4.5 & differentiation of power series (Theorem~4.20); the coefficients are
+  $f^{(k)}(z_0)/k!$ (Corollary~4.22) &
   Theorem~\bookref{power-series:thm:holomorphic} \\
-4.6 & real functions that are not analytic; the blancmange function &
-  Example~\bookref{cauchy-formula:ex:radius}; Exercise~4.17 below \\
+4.6 & real functions without a second derivative, or different from their Taylor series &
+  the pitfall ``None of this holds for real differentiable functions'',
+  p.~\pageref*{book-cauchy-formula:real-contrast} \\
+ & the blancmange function, continuous and nowhere differentiable (Proposition~4.24) &
+  another such function: \realanbook{}, Theorem~9.26 \\
+4.7 & a square root on the cut plane (Exercise~4.5) &
+  Definition~\bookref{power-series:def:powers},
+  Proposition~\bookref{power-series:prop:powers} \\
+ & $\sqrt{\abs{xy}}$ (Exercise~4.10) &
+  Exercise~\bookref{differentiability:exr:cr-not-enough} \\
+ & the equation $f'=f$ (Exercise~4.13) &
+  Theorem~\bookref{power-series:thm:exp} \\
+ & binomial series, Bessel functions (Exercises~4.14, 4.16) & not in the book \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -35,37 +56,74 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Zero derivative via steps.} They
-prove that $f'=0$ on a domain forces $f$
-to be constant by moving along step paths, where the derivative along
-horizontal and vertical segments is a real derivative (their Theorem~4.14). The
-book (Proposition~\bookref{differentiability:prop:zero-derivative})
-does the same locally: the
-Cauchy--Riemann equations and the real mean value theorem on a horizontal and a
-vertical segment in a disc, then
-Proposition~\bookref{complex-plane:prop:locally-constant}.
+\paragraph{Words.} They say \emph{differentiable} where the book says
+\emph{complex differentiable} (at a point) or \emph{holomorphic} (on an open set).
 
-\paragraph{A glimpse of the future.} Their
-Section~4.6 contrasts real and complex
-differentiability: $C^k$ functions that
-are not $C^{k+1}$, smooth functions with a
-non-convergent or wrong Taylor series, and a continuous nowhere
-differentiable function. The book makes a related point in the pitfall after
-Theorem~\bookref{cauchy-formula:thm:weierstrass}.
+\paragraph{The Cauchy--Riemann equations.} Their Theorem~4.12 supposes that the four
+partial derivatives are continuous at the point. The book supposes that $u$ and $v$ are
+real differentiable at the point
+(Theorem~\bookref{differentiability:thm:cr-sufficient}), which is less, and obtains a
+condition that is necessary and sufficient. Lemma~4.11 is the step from
+continuous partial derivatives to a differentiable function.
+
+\paragraph{Zero derivative.} They move along a step path, on which $u$ and $v$ are
+constant because a real derivative is $0$.
+
+The book uses the same argument inside one disc, and then
+Proposition~\bookref{complex-plane:prop:locally-constant} on locally constant functions.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Misprints in Exercises~4.13--4.15]
-In Exercise~4.13 the functional equation should read $f(a+b)=f(a)f(b)$. In
-Exercise~4.14 the sum defining $f_\alpha$
-must start at $n=0$ (with the term $1$);
-otherwise $f_\alpha(0)=0$ and the identities
-fail. In Exercise~4.15 the second recursion
-should read $b_n=-b_{n-2}/(n(n-1))$. In
-Exercise~4.12 the chain rule is printed as
-$f(\gamma'(t))\gamma'(t)$; read $f'(\gamma(t))\gamma'(t)$.
+\begin{pitfall}[The step in the proof on the blancmange function]
+The proof of Proposition~4.24 (pages~90 and~91) needs three corrections. Recall that
+$G_m(x)=4^{-m}G(4^mx)$.
+\begin{itemize}
+  \item The teeth of $G_{n+1}$ have length $4^{-(n+1)}$, so the step is
+        $\alpha_n=\alpha\pm4^{-(n+1)}$ (printed: $4^{-n}$). With $4^{-n}$ the points $\alpha$
+        and $\alpha_n$ are not on the same line segment of $G_n$.
+  \item For $m\le n$ the quotient $\frac{G_m(\alpha_n)-G_m(\alpha)}{\alpha_n-\alpha}$ is
+        $1$ or $-1$ (printed: $1$).
+  \item In the formula for $\gamma(\alpha_n)$ read $=$ for $\le$, and the sum over
+        $m\ge0$.
+\end{itemize}
+Then $\gamma(\alpha_n)$ is a sum of $n+1$ terms $\pm1$, and the conclusion holds: an integer
+of the parity of $n+1$ for every $n$ cannot have a limit.
+
+The graphs of Figure~4.3 show another function of the same kind, where $4$ is replaced by
+$2$: each row of teeth is half as high as the one before.
+\end{pitfall}
+
+\begin{pitfall}[Misprints that change an exercise]
+\begin{itemize}
+  \item Page~93, Exercise~4.11: the quotient is $\frac{f(z)-f(0)}z$.
+  \item Page~93, Exercise~4.12: the chain rule is
+        $(f\circ\gamma)'(t)=f'(\gamma(t))\gamma'(t)$ (printed: $f(\gamma'(t))\gamma'(t)$).
+  \item Page~94, Exercise~4.13: the result is $f(a+b)=f(a)f(b)$ (printed: a sum).
+  \item Page~94, Exercise~4.14: the sum starts at $n=0$, with the term $1$ (printed:
+        $n=1$). Otherwise $f_\alpha(0)=0$ and the identities fail.
+  \item Page~94, Exercise~4.15: the second relation is $b_n=-b_{n-2}/(n(n-1))$ (printed:
+        $a_{n-2}$).
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~77, proof of~(4.1): the product rule is part~(iii) of Proposition~4.4.
+  \item Page~78: ``in (3.1)'' refers to~(4.2).
+  \item Page~79: in the second computation the denominator is $k$, not $h$.
+  \item Page~82: $f'=\frac{\partial v}{\partial y}-i\frac{\partial u}{\partial y}$ (printed
+        with an extra ``$=0$'').
+  \item Page~84, proof of Proposition~4.18: read $\gamma'(t)=x'(t)+iy'(t)$.
+  \item Page~85, proof of Lemma~4.19: that $\sum\abs{a_n}r^n$ converges is the hypothesis
+        (or Theorem~3.19), not Theorem~3.25.
+  \item Page~85, proof of Theorem~4.20: in the first sum read $na_nz_0^{n-1}$ for
+        $na_nz^{n-1}$.
+  \item Page~88: a factor $x^n$ is missing in the Taylor series.
+  \item Pages~89 and~90: the sums are continuous by uniform \emph{convergence}, not by
+        uniform continuity.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
@@ -73,316 +131,471 @@ $f(\gamma'(t))\gamma'(t)$; read $f'(\gamma(t))\gamma'(t)$.
 % =====================================================================
 
 \begin{stexercise}{4.1}{From first principles}
-Differentiate from the definition: (i) $z^2+2z$; (ii) $1/z$; (iii) $z^3+z^2$.
+Differentiate, from the definition, (i) $z^2+2z$; (ii) $1/z$ ($z\ne0$); (iii) $z^3+z^2$.
 \end{stexercise}
 \solutionhead
-(i) $\frac{(z+h)^2+2(z+h)-z^2-2z}h=2z+h+2\to2z+2$.
-(ii) $\frac1h\bigl(\frac1{z+h}-\frac1z\bigr)=\frac{-1}{z(z+h)}\to-\frac1{z^2}$
-($z\ne0$; $z+h\ne0$ for small $h$).
-(iii) $\frac{(z+h)^3-z^3+(z+h)^2-z^2}h=3z^2+3zh+h^2+2z+h\to3z^2+2z$.
+Let $h\ne0$ and let $h\to0$.
+
+(i) $\displaystyle\frac{(z+h)^2+2(z+h)-z^2-2z}h=\frac{2zh+h^2+2h}h=2z+h+2\to2z+2$.
+
+(ii) Take $\abs h<\abs z$, so that $z+h\ne0$:
+$\displaystyle\frac1h\Bigl(\frac1{z+h}-\frac1z\Bigr)=\frac1h\cdot\frac{-h}{z(z+h)}
+=\frac{-1}{z(z+h)}\to-\frac1{z^2}$.
+
+(iii) $\displaystyle\frac{(z+h)^3-z^3+(z+h)^2-z^2}h=3z^2+3zh+h^2+2z+h\to3z^2+2z$.
 
 \begin{stexercise}{4.2}{$\abs z$ and $\abs z^2$}
-Show that $\abs z$ is continuous and nowhere
-differentiable, and that $\abs z^2$ is
-continuous and differentiable only at $0$.
+Show that $f(z)=\abs z$ is continuous everywhere and differentiable nowhere, and that
+$f(z)=\abs z^2$ is continuous everywhere and differentiable at $0$, but nowhere else.
 \end{stexercise}
 \solutionhead
-Both are continuous ($\bigl\lvert\abs z-\abs{z_0}\bigr\rvert\le\abs{z-z_0}$,
-and products of continuous functions
-are continuous). For $\abs z$ at $z_0\ne0$: with $h=tz_0$, $t>0$ real,
-$\frac{\abs{z_0+h}-\abs{z_0}}h=\frac{t\abs{z_0}}{tz_0}=\frac{\abs{z_0}}{z_0}$;
-with $h=itz_0$, the numerator is
-$\abs{z_0}(\sqrt{1+t^2}-1)=O(t^2)$, so the quotient
-tends to $0\ne\frac{\abs{z_0}}{z_0}$. At $0$,
-$\frac{\abs h}h$ has no limit. For $\abs z^2$: $\frac{\abs{z_0+h}^2
-  -\abs{z_0}^2}h=\bar z_0+z_0\frac{\bar h}h+\bar h$. At $z_0=0$ this is
-$\bar h\to0$; for $z_0\ne0$, $\frac{\bar h}h$
-takes the values $1$ and $-1$ on the real and
-imaginary axes, so there is no limit (see
-Example~\bookref{differentiability:ex:modulus-squared}).
+\emph{Continuity.} $\bigl\lvert\abs z-\abs{z_0}\bigr\rvert\le\abs{z-z_0}$, so $z\mapsto\abs z$
+is continuous. The product $\abs z\abs z$ of continuous functions is continuous.
+
+\emph{$\abs z$ at $0$.} $\frac{\abs h}h$ is $1$ for real $h>0$ and $-1$ for real $h<0$: no
+limit.
+
+\emph{$\abs z$ at $z_0\ne0$.} Let $t>0$ tend to $0$. In the direction of $z_0$, with $h=tz_0$,
+\[
+  \frac{\abs{z_0+h}-\abs{z_0}}h=\frac{t\abs{z_0}}{tz_0}=\frac{\abs{z_0}}{z_0}\ne0 .
+\]
+In the perpendicular direction, with $h=itz_0$, the numerator is
+$\abs{z_0}(\sqrt{1+t^2}-1)$. It is at most $\abs{z_0}\frac{t^2}2$, so the quotient has modulus
+at most $\frac t2\to0$. Two directions give two limits; so $\abs z$ is not differentiable at
+$z_0$.
+
+\emph{$\abs z^2$.} For every $z_0$ and $h\ne0$,
+\[
+  \frac{\abs{z_0+h}^2-\abs{z_0}^2}h
+  =\frac{z_0\conj h+\conj{z_0}h+h\conj h}h
+  =\conj{z_0}+\conj h+z_0\frac{\conj h}h .
+\]
+At $z_0=0$ this is $\conj h\to0$: the derivative is $0$. If $z_0\ne0$, the last term is $z_0$
+for real $h$ and $-z_0$ for imaginary $h$, while $\conj h\to0$; so there is no limit.
 
 \begin{stexercise}{4.3}{Derivatives}
 Differentiate (i) $3z^2+2z^3$; (ii)
 $(z^2+3iz-4)(z^3-7i)$; (iii) $(z^5-13iz^2)^{99}$;
 (iv) $(z^3+3)^5(z^4+(26-11i)z)^{12}$; (v)
-$\frac{z^2+3}{(4z^3+5-3i)^2}$; (vi) $\bigl(\frac{z+n}{z-n}\bigr)^n$.
+$\frac{z^2+3}{(4z^3+5-3i)^2}$; (vi) $\bigl(\frac{z+n}{z-n}\bigr)^n$, where $n$ is a positive
+integer and $z\ne n$.
 \end{stexercise}
 \solutionhead
-By the rules (Proposition~\bookref{differentiability:prop:rules}):
-\begin{enumerate}[label=(\roman*)]
-  \item $6z+6z^2$.
-  \item $(2z+3i)(z^3-7i)+3z^2(z^2+3iz-4)=5z^4+12iz^3-12z^2-14iz+21$.
-  \item $99(z^5-13iz^2)^{98}(5z^4-26iz)$.
-  \item $15z^2(z^3+3)^4\bigl(z^4+(26-11i)z\bigr)^{12}+12(z^3+3)^5\bigl(z^4+(26
-    -11i)z\bigr)^{11}(4z^3+26-11i)$.
-  \item $\frac{2z(4z^3+5-3i)-24z^2(z^2+3)}{(4z^3+5-3i)^3}=\frac{-16z^4-72z^2+(10
-    -6i)z}{(4z^3+5-3i)^3}$.
-  \item $n\bigl(\frac{z+n}{z-n}\bigr)^{n-1}\frac{(z-n)-(z+n)}{(z-n)^2}=
-    -\frac{2n^2(z+n)^{n-1}}{(z-n)^{n+1}}$.
-\end{enumerate}
+We use the product, quotient and chain rules.
 
-\begin{stexercise}{4.4}{Towards $\exp$}
-For $f_n(z)=(1+\frac zn)^n$, show that
-$f_n'(z)=f_{n-1}\bigl(\frac{(n-1)z}n\bigr)$, and comment as $n\to\infty$.
+(i) $6z+6z^2$.
+
+(ii) $(2z+3i)(z^3-7i)+(z^2+3iz-4)\,3z^2=5z^4+12iz^3-12z^2-14iz+21$.
+
+(iii) $99(z^5-13iz^2)^{98}(5z^4-26iz)$.
+
+(iv) With $p=z^3+3$ and $q=z^4+(26-11i)z$ the function is $p^5q^{12}$, and the derivative is
+\[
+  5p^4p'q^{12}+12p^5q^{11}q'
+  =15z^2p^4q^{12}+12p^5q^{11}(4z^3+26-11i) .
+\]
+
+(v) With $w=4z^3+5-3i$ and $w'=12z^2$, where $w\ne0$,
+\[
+  \frac{2z\,w^2-(z^2+3)\,2w\cdot12z^2}{w^4}
+  =\frac{2zw-24z^2(z^2+3)}{w^3}
+  =\frac{-16z^4-72z^2+(10-6i)z}{(4z^3+5-3i)^3} .
+\]
+
+(vi) The derivative of $\frac{z+n}{z-n}$ is
+$\frac{(z-n)-(z+n)}{(z-n)^2}=\frac{-2n}{(z-n)^2}$. So the answer is
+\[
+  n\Bigl(\frac{z+n}{z-n}\Bigr)^{n-1}\frac{-2n}{(z-n)^2}
+  =-\frac{2n^2(z+n)^{n-1}}{(z-n)^{n+1}} .
+\]
+
+\begin{stexercise}{4.4}{Towards the exponential}
+Let $f_n(z)=\bigl(1+\frac zn\bigr)^n$. Show that
+$f_n'(z)=f_{n-1}\bigl(\frac{(n-1)z}n\bigr)$. What happens as $n\to\infty$?
 \end{stexercise}
 \solutionhead
-$f_n'(z)=n(1+\frac zn)^{n-1}\cdot\frac1n=(1+\frac zn)^{n-1}$, and
-$f_{n-1}\bigl(\frac{(n-1)z}n\bigr)=\bigl(1+\frac zn\bigr)^{n-1}$.
-Formally, as $n\to\infty$, $f_n(z)\to e^z$ and $\frac{(n-1)z}n\to z$, so
-the relation becomes $\exp'=\exp$. A proof needs the locally uniform
-convergence $f_n\to\exp$ (for $\abs z\le R<n$, $n\Log(1+\frac zn)=z+
-O(R^2/n)$ uniformly, which we do not detail) and
-Theorem~\bookref{cauchy-formula:thm:weierstrass} for $f_n'\to\exp'$.
+For $n\ge2$, the chain rule gives
+$f_n'(z)=n\bigl(1+\frac zn\bigr)^{n-1}\frac1n=\bigl(1+\frac zn\bigr)^{n-1}$, and by definition
+\[
+  f_{n-1}\Bigl(\frac{(n-1)z}n\Bigr)
+  =\Bigl(1+\frac1{n-1}\cdot\frac{(n-1)z}n\Bigr)^{n-1}=\Bigl(1+\frac zn\Bigr)^{n-1} .
+\]
+
+\emph{What we notice.} As in real analysis $f_n(z)\to e^z$, and $\frac{(n-1)z}n\to z$. So in
+the limit the relation suggests that the derivative of $\exp$ is $\exp$.
+
+\emph{A proof.} By the binomial theorem
+\[
+  f_n(z)=\sum_{k=0}^nc_{n,k}z^k,\qquad
+  c_{n,k}=\binom nk\frac1{n^k}=\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\frac1{k!} .
+\]
+Here $0\le c_{n,k}\le\frac1{k!}$; put $c_{n,k}=0$ for $k>n$. For $\abs z\le R$ it follows that
+\[
+  \abs{e^z-f_n(z)}\le\sum_{k\ge0}\Bigl(\frac1{k!}-c_{n,k}\Bigr)R^k
+  =e^R-\Bigl(1+\frac Rn\Bigr)^n ,
+\]
+which tends to $0$ by the real limit. So $f_n\to\exp$ uniformly for $\abs z\le R$, for every
+$R$. Since $\bigl\lvert\frac{(n-1)z}n\bigr\rvert\le\abs z$ and $\exp$ is continuous,
+$f_n'(z)\to e^z$. A theorem of Weierstrass
+(Theorem~\bookref{cauchy-formula:thm:weierstrass} of the book) says that $f_n'\to\exp'$.
+Therefore $\exp'=\exp$.
 
 \begin{stexercise}{4.5}{The square root on the cut plane}
 Let $\C_\pi=\C\setminus(-\infty,0]$. Show that
-$\C_\pi$ is a domain; that the square root $r$
-with $\Re r>0$ is continuous; and that $r'=\frac1{2r}$.
+$\C_\pi$ is a domain. Define $r\colon\C_\pi\to\C$ by $r(z)^2=z$ and $\Re r(z)>0$. Show that
+$r$ is continuous, and deduce from the definition of the derivative that
+$r'(z)=\frac1{2r(z)}$.
 \end{stexercise}
 \solutionhead
-$\C_\pi$ is open (complement of a closed
-set) and star-shaped with respect to $1$:
-for $z=x+iy$ with $y\ne0$, the points $1+t(z-1)$,
-$0<t\le1$, have imaginary part $ty\ne0$;
-for $z>0$ the segment $[1,z]$ lies in $(0,\infty)$.
-So it is a domain. For $z\in\C_\pi$, the
-two square roots $\pm w$ are not purely
-imaginary (otherwise $z=w^2\le0$), so exactly
-one has positive real part: $r$ is well defined. For $z,z_0\in\C_\pi$,
-$\abs{r(z)+r(z_0)}\ge\Re\bigl(r(z)+r(z_0)\bigr)>\Re r(z_0)>0$, and
+\emph{$\C_\pi$ is a domain.} The half-line $(-\infty,0]$ is closed, so $\C_\pi$ is open. Every
+$z\in\C_\pi$ is joined to $1$ by the segment $[1,z]$ inside $\C_\pi$. If $z$ is real, then
+$z>0$ and the segment lies in $(0,\infty)$. If $\Im z\ne0$, the point $1+t(z-1)$ with
+$0<t\le1$ has the imaginary part $t\Im z\ne0$. So $\C_\pi$ is path-connected.
+
+\emph{$r$ is well defined.} Let $z\in\C_\pi$ and let $w$, $-w$ be its two square roots. If
+$\Re w=0$, then $w=is$ with $s$ real and $z=-s^2\le0$, which is excluded. So exactly one of
+$w$, $-w$ has a positive real part.
+
+\emph{$r$ is continuous.} For $z,z_0\in\C_\pi$,
+$\bigl(r(z)-r(z_0)\bigr)\bigl(r(z)+r(z_0)\bigr)=z-z_0$, and
 \[
-  r(z)-r(z_0)=\frac{z-z_0}{r(z)+r(z_0)},\qquad\abs{r(z)-r(z_0)}\le\frac{\abs{z
-    -z_0}}{\Re r(z_0)}.
+  \abs{r(z)+r(z_0)}\ge\Re\bigl(r(z)+r(z_0)\bigr)>\Re r(z_0)>0 .
 \]
-So $r$ is continuous, and
-$\frac{r(z)-r(z_0)}{z-z_0}=\frac1{r(z)+r(z_0)}\to\frac1{2r(z_0)}$.
+Hence $\abs{r(z)-r(z_0)}\le\frac{\abs{z-z_0}}{\Re r(z_0)}$, which tends to $0$ as $z\to z_0$.
+
+\emph{The derivative.} For $z\ne z_0$,
+\[
+  \frac{r(z)-r(z_0)}{z-z_0}=\frac1{r(z)+r(z_0)}\longrightarrow\frac1{2r(z_0)} .
+\]
 
 \begin{stexercise}{4.6}{Conjugating polynomials}
-For a polynomial $f$, show that $g(z)=\overline{f(\bar z)}$
+For a polynomial $f$, show that $g(z)=\conj{f(\conj z)}$
 is differentiable everywhere, and
-that $h(z)=\overline{f(z)}$ is differentiable at $0$ iff $f'(0)=0$.
+that $h(z)=\conj{f(z)}$ is differentiable at $0$ if and only if $f'(0)=0$.
 \end{stexercise}
 \solutionhead
-If $f(z)=\sum a_kz^k$, then $g(z)=\sum\bar a_kz^k$,
-a polynomial. Write $f(z)=f(0)+f'(0)z+z^2q(z)$
-with $q$ a polynomial. Then
-$\frac{h(z)-h(0)}z=\overline{f'(0)}\frac{\bar z}z+\frac{\bar
-z^2}z\overline{q(z)}$. The last term tends to $0$. If $f'(0)=0$ the
-limit is $0$; otherwise $\frac{\bar z}z$ takes
-the values $1$ and $-1$ on the axes, and there is
-no limit.
+Let $f(z)=\sum_{k=0}^na_kz^k$. Then
+$g(z)=\conj{\sum_ka_k\conj z^k}=\sum_k\conj{a_k}z^k$. This is a polynomial, so it is
+differentiable everywhere.
+
+Write $f(z)=f(0)+f'(0)z+z^2q(z)$ with a polynomial $q$. For $z\ne0$,
+\[
+  \frac{h(z)-h(0)}z=\conj{f'(0)}\,\frac{\conj z}z+\frac{\conj z^2}z\,\conj{q(z)} .
+\]
+The modulus of the last term is $\abs z\abs{q(z)}$, which tends to $0$.
+
+If $f'(0)=0$, the quotient tends to $0$, and $h'(0)=0$. If $f'(0)\ne0$, the first term is
+$\conj{f'(0)}$ for real $z$ and $-\conj{f'(0)}$ for imaginary $z$; so there is no limit.
 
 \begin{stexercise}{4.7}{Real and imaginary parts}
-Find $u,v$ for $f(z)=\frac1z$, $\abs z$, $\bar z$,
-and check the Cauchy--Riemann equations.
+Find $u$ and $v$ for (i) $f(z)=\frac1z$, $z\ne0$; (ii) $f(z)=\abs z$; (iii) $f(z)=\conj z$.
+Show that the Cauchy--Riemann equations hold everywhere in (i) and nowhere in (ii), (iii).
 \end{stexercise}
 \solutionhead
-(i) $\frac1z=\frac{\bar z}{\abs z^2}$: $u=\frac x{x^2+y^2}$,
-$v=\frac{-y}{x^2+y^2}$. With $\rho=x^2+y^2$:
-$u_x=\frac{y^2-x^2}{\rho^2}=v_y$ and
-$u_y=\frac{-2xy}{\rho^2}=-v_x$, everywhere on $z\ne0$.
-(ii) $u=\sqrt{x^2+y^2}$, $v=0$: the equations require $u_x=u_y=0$; for $z\ne0$,
-$(u_x,u_y)=\frac{(x,y)}{\abs z}\ne0$, and at $0$
-the partial derivatives do not exist. They hold
-nowhere.
-(iii) $u=x$, $v=-y$: $u_x=1\ne-1=v_y$ everywhere.
+We write $u_x$ for $\frac{\partial u}{\partial x}$, and so on. The equations are $u_x=v_y$
+and $v_x=-u_y$.
 
-\begin{stexercise}{4.8}{Checking Cauchy--Riemann}
-Verify the equations and identify $f=u+iv$ for: (i) $x^3-3xy^2$, $3x^2y-y^3$;
-(ii) $\sin x\cosh y$, $\cos x\sinh y$; (iii)
-$\frac x{x^2+y^2}$, $\frac{-y}{x^2+y^2}$;
-(iv) $\frac12\log(x^2+y^2)$, $\arcsin\frac y{\sqrt{x^2+y^2}}$ ($x>0$).
+(i) $\frac1z=\frac{\conj z}{\abs z^2}$, so with $\rho=x^2+y^2$ we have $u=\frac x\rho$ and
+$v=-\frac y\rho$. Then
+\[
+  u_x=\frac{\rho-2x^2}{\rho^2}=\frac{y^2-x^2}{\rho^2},\quad
+  v_y=-\frac{\rho-2y^2}{\rho^2}=\frac{y^2-x^2}{\rho^2},\quad
+  u_y=-\frac{2xy}{\rho^2},\quad v_x=\frac{2xy}{\rho^2} .
+\]
+So $u_x=v_y$ and $v_x=-u_y$ for all $z\ne0$.
+
+(ii) $u=\sqrt{x^2+y^2}$ and $v=0$. The equations ask that $u_x=u_y=0$. For $z\ne0$,
+$u_x=\frac x{\abs z}$ and $u_y=\frac y{\abs z}$ are not both $0$. At $z=0$ the partial
+derivatives do not exist, since $u(x,0)=\abs x$. So the equations hold nowhere.
+
+(iii) $u=x$ and $v=-y$, so $u_x=1$ and $v_y=-1$ everywhere.
+
+\begin{stexercise}{4.8}{Checking the Cauchy--Riemann equations}
+Verify the equations for
+\begin{enumerate}
+  \item $u=x^3-3xy^2$, $v=3x^2y-y^3$;
+  \item $u=\sin x\cosh y$, $v=\cos x\sinh y$;
+  \item $u=\frac x{x^2+y^2}$, $v=\frac{-y}{x^2+y^2}$, for $x^2+y^2\ne0$;
+  \item $u=\frac12\log(x^2+y^2)$, $v=\arcsin\frac y{\sqrt{x^2+y^2}}$, for $x>0$.
+\end{enumerate}
+In each case give a complex function $f$ with $f=u+iv$.
 \end{stexercise}
 \solutionhead
-(i) $u_x=3x^2-3y^2=v_y$, $u_y=-6xy=-v_x$; $f(z)=z^3$.
-(ii) $u_x=\cos x\cosh y=v_y$, $u_y=\sin x\sinh y=-v_x$; $f(z)=\sin z$, since
-$\sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)=\sin x\cosh y+i\cos x\sinh y$.
-(iii) As in Exercise~4.7(i): $f(z)=\frac1z$.
-(iv) With $r=\sqrt{x^2+y^2}$ and $x>0$: $u_x=\frac x{r^2}$,
-$u_y=\frac y{r^2}$; since $\sqrt{1-y^2/r^2}=\frac xr$,
-$v_x=\frac rx\cdot\frac{-xy}{r^3}=-\frac y{r^2}=-u_y$ and
-$v_y=\frac rx\cdot\frac{r^2-y^2}{r^3}=\frac x{r^2}=u_x$. For $x>0$,
-$\arcsin\frac yr$ is the principal argument, so $f(z)=\Log z$.
+(i) $u_x=3x^2-3y^2=v_y$ and $v_x=6xy=-u_y$. Since
+$(x+iy)^3=x^3+3ix^2y-3xy^2-iy^3$, $f(z)=z^3$.
 
-\begin{stexercise}{4.9}{Cauchy--Riemann at a point is not enough}
+(ii) $u_x=\cos x\cosh y=v_y$ and $v_x=-\sin x\sinh y=-u_y$. Here $f(z)=\sin z$: by the
+addition formula, with $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$,
+\[
+  \sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)=\sin x\cosh y+i\cos x\sinh y .
+\]
+
+(iii) This is Exercise~4.7~(i): $f(z)=\frac1z$.
+
+(iv) Let $r=\sqrt{x^2+y^2}$. Then $u_x=\frac x{r^2}$ and $u_y=\frac y{r^2}$. Since $x>0$,
+$\sqrt{1-y^2/r^2}=\frac xr$, and the derivative of $\arcsin$ at $\frac yr$ is $\frac rx$. So
+\begin{align*}
+  v_x&=\frac rx\cdot\frac\partial{\partial x}\Bigl(\frac yr\Bigr)
+    =\frac rx\cdot\frac{-xy}{r^3}=-\frac y{r^2}=-u_y,\\
+  v_y&=\frac rx\cdot\frac\partial{\partial y}\Bigl(\frac yr\Bigr)
+    =\frac rx\cdot\frac{r^2-y^2}{r^3}=\frac rx\cdot\frac{x^2}{r^3}=\frac x{r^2}=u_x .
+\end{align*}
+For $x>0$ the principal argument $\theta$ of $z$ is in $(-\frac\pi2,\frac\pi2)$ and has
+$\sin\theta=\frac yr$; so $v=\Arg z$. Also $u=\log\abs z$. Therefore $f(z)=\Log z$.
+
+\begin{stexercise}{4.9}{The equations at one point are not enough}
 Let $f(z)=\frac{x^3(1+i)-y^3(1-i)}{x^2+y^2}$ for
-$z\ne0$, $f(0)=0$. Show that $f$ is continuous at $0$
-and satisfies the Cauchy--Riemann equations
-there, but is not differentiable at $0$.
-Why is there no contradiction with their Theorem~4.12?
+$z=x+iy\ne0$ and $f(0)=0$. Show that $f$ is continuous at $0$, that the Cauchy--Riemann
+equations hold at $0$, and that $f'(0)$ does not exist. Why does this not contradict
+Theorem~4.12?
 \end{stexercise}
 \solutionhead
-$\abs{f(z)}\le\frac{\sqrt2(\abs x^3+\abs y^3)}{x^2+y^2}\le2\sqrt2\abs z\to0$.
-Here $u=\frac{x^3-y^3}{x^2+y^2}$, $v=\frac{x^3+y^3}{x^2+y^2}$, so on the
-axes $u(x,0)=x$, $u(0,y)=-y$, $v(x,0)=x$,
-$v(0,y)=y$: $u_x=1=v_y$ and $u_y=-1=-v_x$ at $0$.
-But $\frac{f(x)}x=1+i$ on the real axis, while on the diagonal
-$f(x+ix)=\frac{x^3(1+i)-x^3(1-i)}{2x^2}=ix$ and
-$\frac{ix}{x+ix}=\frac i{1+i}=\frac{1+i}2$. The difference quotient
-has no limit. Theorem~4.12 assumes the partial derivatives continuous near
-the point; here they are not continuous at $0$ (on the line $y=x$, for instance,
-$u_x=\frac{x^4+3x^2y^2+2xy^3}{(x^2+y^2)^2}=\frac32$, not $1$).
+\emph{Continuity at $0$.} Since $\abs x\le\abs z$ and $\abs y\le\abs z$,
+\[
+  \abs{f(z)}\le\frac{\sqrt2(\abs x^3+\abs y^3)}{x^2+y^2}
+  \le\frac{\sqrt2\,\abs z(x^2+y^2)}{x^2+y^2}=\sqrt2\,\abs z\to0 .
+\]
 
-\begin{stexercise}{4.10}{$\sqrt{\abs{xy}}$}
-Show that $f=\sqrt{\abs{xy}}$ satisfies the
-Cauchy--Riemann equations at $0$ but is not
-differentiable there.
+\emph{The equations at $0$.} Here $u=\frac{x^3-y^3}{x^2+y^2}$ and
+$v=\frac{x^3+y^3}{x^2+y^2}$. On the axes $u(x,0)=x$, $u(0,y)=-y$, $v(x,0)=x$ and
+$v(0,y)=y$. So at $0$ we have $u_x=1$, $u_y=-1$, $v_x=1$, $v_y=1$, and the equations hold.
+
+\emph{No derivative at $0$.} For real $x\ne0$, $\frac{f(x)}x=1+i$. On the line $y=x$,
+\[
+  f(x+ix)=\frac{x^3(1+i)-x^3(1-i)}{2x^2}=ix,\qquad
+  \frac{f(x+ix)}{x+ix}=\frac i{1+i}=\frac{1+i}2 .
+\]
+The quotients have two different limits; so $f'(0)$ does not exist.
+
+\emph{No contradiction.} Theorem~4.12 supposes that the partial derivatives are continuous at
+the point. Here $u_x=\frac{x^4+3x^2y^2+2xy^3}{(x^2+y^2)^2}$ for $z\ne0$. On the line $y=x$
+this is $\frac64=\frac32$, whereas $u_x=1$ at $0$. So $u_x$ is not continuous at $0$.
+
+\begin{stexercise}{4.10}{The function $\sqrt{\abs{xy}}$}
+Show that $f(x+iy)=\sqrt{\abs{xy}}$ satisfies the
+Cauchy--Riemann equations at $0$, and that $f'(0)$ does not exist. Why does this not contradict
+Theorem~4.12?
 \end{stexercise}
 \solutionhead
-$u=\sqrt{\abs{xy}}$ and $v=0$ vanish on both
-axes, so all four partial derivatives at $0$
-are $0$, and the equations hold. On the diagonal,
-$\frac{f(t+it)}{t+it}=\frac{\abs t}{t(1+i)}$, which is
-$\frac1{1+i}$ for $t>0$ and $-\frac1{1+i}$ for $t<0$;
-on the real axis it is $0$. No limit. Near $0$
-the partial derivatives fail to exist at
-the points of the axes other than $0$ (for
-instance $u_y(x,0)$ for $x\ne0$, since
-$u=\sqrt{\abs x}\sqrt{\abs y}$), and off the axes they are unbounded
-($u_x=\frac12\sqrt{\abs y/\abs x}\operatorname{sgn}x$); so
-they are not continuous at $0$, and Theorem~4.12 does not
-apply.
+\emph{The equations at $0$.} $u=\sqrt{\abs{xy}}$ and $v=0$ vanish on both
+axes. So the four partial derivatives at $0$ are $0$, and the equations hold.
+
+\emph{No derivative at $0$.} On the real axis $\frac{f(x)}x=0$. For $z=t+it$ with $t>0$,
+$\frac{f(z)}z=\frac t{t(1+i)}=\frac1{1+i}\ne0$. Two directions give two limits.
+
+\emph{No contradiction.} For $x,y>0$ we have $u=\sqrt x\sqrt y$ and
+$u_x=\frac12\sqrt{y/x}$. On the line $y=x$ this is $\frac12$, whereas $u_x=0$ at $0$. So
+$u_x$ is not continuous at $0$, and Theorem~4.12 does not apply.
 
 \begin{stexercise}{4.11}{Lines are not enough}
-Let $f(z)=\frac{xy^2(x+iy)}{x^2+y^4}$, $f(0)=0$. Show
-that $\frac{f(z)}z\to0$ along every line through $0$,
-but not along the parabola $z=t^2+it$.
+Let $f(z)=\frac{xy^2(x+iy)}{x^2+y^4}$ for $z=x+iy\ne0$, and $f(0)=0$. Show
+that $\frac{f(z)-f(0)}z\to0$ along every line $z=(a+ib)t$, $t$ real. With the path
+$z(t)=t^2+it$, show that $f$ is not differentiable at $0$.
 \end{stexercise}
 \solutionhead
-$\frac{f(z)}z=\frac{xy^2}{x^2+y^4}$. On
-$z=(a+ib)t$: if $a=0$ this is $0$; otherwise it is
-$\frac{ab^2t^3}{a^2t^2+b^4t^4}=\frac{ab^2t}{a^2+b^4t^2}\to0$. On
-$z=t^2+it$: $\frac{t^2\cdot t^2}{t^4+t^4}=\frac12$. So the limit of
-$\frac{f(z)-f(0)}{z-0}$ along the parabola is $\frac12$,
-and along lines $0$: $f$ is not differentiable
-at $0$.
+For $z\ne0$, $\frac{f(z)-f(0)}z=\frac{xy^2}{x^2+y^4}$.
+
+\emph{Lines.} Let $x=at$ and $y=bt$ with $t\ne0$. If $a=0$, the quotient is $0$. If $a\ne0$,
+it is
+\[
+  \frac{ab^2t^3}{a^2t^2+b^4t^4}=\frac{ab^2t}{a^2+b^4t^2}\longrightarrow0\qquad(t\to0) .
+\]
+
+\emph{The parabola.} Let $x=t^2$ and $y=t$. The quotient is
+$\frac{t^2\cdot t^2}{t^4+t^4}=\frac12$ for every $t\ne0$. As $t\to0$ the point tends to $0$,
+and the quotient does not tend to $0$.
+
+Therefore the quotient has no limit as $z\to0$, and $f$ is not differentiable at $0$.
 
 \begin{stexercise}{4.12}{The chain rule along paths}
-Verify $(f\circ\gamma)'(t)=f'(\gamma(t))\gamma'(t)$
-for (i) $f=z^2$, $\gamma=t^3+it^4$; (ii) $f=\frac1z$,
-$\gamma=\cos t+i\sin t$; (iii) $f=\sum z^n$, $\gamma=t+it^2$, $t\in[0,\frac12]$.
+Compute $f'(\gamma(t))$, $\gamma'(t)$ and $(f\circ\gamma)'(t)$, and verify that
+$(f\circ\gamma)'(t)=f'(\gamma(t))\gamma'(t)$, for
+(i) $f(z)=z^2$, $\gamma(t)=t^3+it^4$, $t\in[0,1]$; (ii) $f(z)=\frac1z$,
+$\gamma(t)=\cos t+i\sin t$, $t\in[0,2\pi]$; (iii) $f(z)=1+z+z^2+\cdots$ for $\abs z<1$,
+$\gamma(t)=t+it^2$, $t\in[0,\frac12]$.
 \end{stexercise}
 \solutionhead
-(i) $f(\gamma)=t^6-t^8+2it^7$, with derivative $6t^5-8t^7+14it^6$; and
-$f'(\gamma)\gamma'=2(t^3+it^4)(3t^2+4it^3)=6t^5-8t^7+14it^6$.
-(ii) $f(\gamma)=e^{-it}=\cos t-i\sin t$, with
-derivative $-\sin t-i\cos t=-ie^{-it}$; and
-$f'(\gamma)\gamma'=-e^{-2it}\cdot ie^{it}=-ie^{-it}$.
-(iii) $\abs{\gamma(t)}^2=t^2+t^4\le\frac5{16}<1$, and
-$f(z)=\frac1{1-z}$ there, $f'(z)=\frac1{(1-z)^2}$. Then
-$f(\gamma)=\frac1{1-t-it^2}$ has derivative
-$\frac{1+2it}{(1-t-it^2)^2}=f'(\gamma)\gamma'$.
+(i) $f'(\gamma(t))=2t^3+2it^4$ and $\gamma'(t)=3t^2+4it^3$, with the product
+$6t^5-8t^7+14it^6$. Directly, $f(\gamma(t))=t^6-t^8+2it^7$, and its derivative is
+$6t^5-8t^7+14it^6$.
 
-\begin{stexercise}{4.13}{The exponential series}
-If $f=\sum a_nz^n$ converges on $\C$ with $f'=f$
-and $f(0)=1$, find $a_n$; using $g(z)=f(c-z)f(z)$,
-show $f(a+b)=f(a)f(b)$; compute $f(1)$ to five decimals.
+(ii) $\gamma(t)=e^{it}$, so $f'(\gamma(t))=-e^{-2it}$ and
+$\gamma'(t)=-\sin t+i\cos t=ie^{it}$, with the product $-ie^{-it}$. Directly,
+$f(\gamma(t))=e^{-it}=\cos t-i\sin t$, and its derivative is
+$-\sin t-i\cos t=-ie^{-it}$.
+
+(iii) $\abs{\gamma(t)}^2=t^2+t^4\le\frac14+\frac1{16}<1$, so $\gamma(t)$ is in the unit disc,
+where $f(z)=\frac1{1-z}$. Here $f'(\gamma(t))=\frac1{(1-t-it^2)^2}$ and $\gamma'(t)=1+2it$.
+Directly, $f(\gamma(t))=\frac1{1-t-it^2}$, and its derivative is
+$\frac{1+2it}{(1-t-it^2)^2}$.
+
+\begin{stexercise}{4.13}{The equation $f'=f$}
+Let $f(z)=\sum a_nz^n$ converge on $\C$, with $f'=f$
+and $f(0)=1$. Find $a_n$. With $g(z)=f(c-z)f(z)$,
+show that $f(a+b)=f(a)f(b)$. Compute $f(1)$ to five decimal places.
 \end{stexercise}
 \solutionhead
-Term-by-term differentiation gives $(n+1)a_{n+1}=a_n$
-and $a_0=1$, so $a_n=\frac1{n!}$. Then
-$g'(z)=-f'(c-z)f(z)+f(c-z)f'(z)=0$, so $g$
-is constant on $\C$, equal to $g(0)=f(c)$.
-With $c=a+b$ and $z=b$: $f(a)f(b)=f(a+b)$. Finally
-$f(1)=\sum_n\frac1{n!}=2.718281\ldots$; the terms
-up to $\frac1{9!}$ give $2.7182815$, and the tail
-is less than $\frac2{10!}<10^{-6}$, so $f(1)=2.71828$ to five decimals.
+\emph{The coefficients.} By Theorem~4.20, $f'(z)=\sum_{n\ge0}(n+1)a_{n+1}z^n$. The
+coefficients of a power series are determined by its sum (Corollary~4.22); so
+$(n+1)a_{n+1}=a_n$ for all $n\ge0$. Since $a_0=f(0)=1$, $a_n=\frac1{n!}$.
+
+\emph{The functional equation.} By the product and chain rules
+\[
+  g'(z)=-f'(c-z)f(z)+f(c-z)f'(z)=-f(c-z)f(z)+f(c-z)f(z)=0 .
+\]
+So $g$ is constant on $\C$ (Theorem~4.14), and $g(z)=g(0)=f(c)f(0)=f(c)$. Take $c=a+b$ and
+$z=b$: $f(a)f(b)=f(a+b)$.
+
+\emph{The number $f(1)=\sum\frac1{n!}$.} The terms up to $n=9$ give
+$2.7182815\ldots$. The rest is
+\[
+  \sum_{n\ge10}\frac1{n!}\le\frac1{10!}\Bigl(1+\frac1{11}+\frac1{11^2}+\cdots\Bigr)
+  =\frac1{10!}\cdot\frac{11}{10}<4\cdot10^{-7} .
+\]
+So $2.7182815<f(1)<2.7182820$, and $f(1)=2.71828$ to five decimal places.
 
 \begin{stexercise}{4.14}{The binomial series}
-Show that $f_\alpha(z)=\sum_{n\ge0}\binom\alpha nz^n$
-converges for $\abs z<1$ and satisfies
-$(1+z)f_\alpha'=\alpha f_\alpha$; is the radius always $1$?
-Show $f_{\alpha+\beta}=f_\alpha f_\beta$, $f_n=(1+z)^n$ for
-$n\in\Z$, and $f_{1/n}^n=1+z$.
+For $\alpha\in\C$ let $f_\alpha(z)=\sum_{n\ge0}\binom\alpha nz^n$, where
+$\binom\alpha n=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$. Show that the series
+converges for $\abs z<1$ and that $f_\alpha'(z)=\frac{\alpha f_\alpha(z)}{1+z}$ there. Is the
+radius of convergence always $1$? Show that $f_{\alpha+\beta}=f_\alpha f_\beta$. Deduce
+that $f_n(z)=(1+z)^n$ for every integer $n$, and that $f_{1/n}(z)^n=1+z$ for $n\ge1$.
 \end{stexercise}
 \solutionhead
-If $\alpha\in\{0,1,2,\dots\}$ the series is a
-polynomial (radius $\infty$); otherwise the ratio of
-consecutive coefficients is $\frac{\abs{\alpha-n}}{n+1}\to1$,
-and the radius is $1$. The coefficient of $z^n$
-in $(1+z)f_\alpha'$ is $(n+1)\binom\alpha{n+1}+n\binom\alpha
-n=\binom\alpha n\bigl((\alpha-n)+n\bigr)=\alpha\binom\alpha n$, using
-$(n+1)\binom\alpha{n+1}=(\alpha-n)\binom\alpha n$;
-so $(1+z)f_\alpha'=\alpha f_\alpha$.
+\emph{The radius.} If $\alpha\in\{0,1,2,\dots\}$, then $\binom\alpha n=0$ for $n>\alpha$. The
+series is a polynomial, and its radius is $\infty$. For other $\alpha$ no coefficient is $0$,
+and $\bigl\lvert\binom\alpha n\big/\binom\alpha{n+1}\bigr\rvert
+=\frac{n+1}{\abs{\alpha-n}}\to1$; the radius is $1$.
 
-Let $F=f_\alpha f_\beta-f_{\alpha+\beta}$. Then
-$(1+z)F'=\alpha f_\alpha f_\beta+\beta f_\alpha
-f_\beta-(\alpha+\beta)f_{\alpha+\beta}=(\alpha+\beta)F$ and $F(0)=0$. Writing
-$F=\sum c_nz^n$ (a product of power series is a power series, their
-Section~3.5), this says $(n+1)c_{n+1}+nc_n=(\alpha+\beta)c_n$,
-so $c_{n+1}=\frac{\alpha+\beta-n}{n+1}c_n$, and $c_0=0$
-gives $F=0$. For $n\in\N$, $f_n(z)=\sum_{k\le n}\binom nkz^k=(1+z)^n$
-by the binomial theorem; $f_0=1$;
-and $f_{-n}f_n=f_0=1$ gives $f_{-n}=(1+z)^{-n}$.
-Finally, by induction $f_\alpha^k=f_{k\alpha}$, so
-$f_{1/n}^n=f_1=1+z$.
+\emph{The derivative.} From the definition $(n+1)\binom\alpha{n+1}=(\alpha-n)\binom\alpha n$.
+So the coefficient of $z^n$ in $(1+z)f_\alpha'(z)=f_\alpha'(z)+zf_\alpha'(z)$ is
+\[
+  (n+1)\binom\alpha{n+1}+n\binom\alpha n=\bigl((\alpha-n)+n\bigr)\binom\alpha n
+  =\alpha\binom\alpha n .
+\]
+Therefore $(1+z)f_\alpha'(z)=\alpha f_\alpha(z)$ for $\abs z<1$.
+
+\emph{The product.} Let $F=f_\alpha f_\beta-f_{\alpha+\beta}$ for $\abs z<1$. Then
+\[
+  (1+z)F'=\alpha f_\alpha f_\beta+\beta f_\alpha f_\beta-(\alpha+\beta)f_{\alpha+\beta}
+  =(\alpha+\beta)F,\qquad F(0)=1\cdot1-1=0 .
+\]
+By Section~3.4 a product of power series is a power series; so $F(z)=\sum c_nz^n$. The
+equation gives $(n+1)c_{n+1}+nc_n=(\alpha+\beta)c_n$, that is
+$c_{n+1}=\frac{\alpha+\beta-n}{n+1}\,c_n$. Since $c_0=F(0)=0$, all $c_n$ are $0$. Hence
+$f_\alpha f_\beta=f_{\alpha+\beta}$.
+
+\emph{Integers.} For an integer $n\ge0$, $f_n(z)=\sum_{k=0}^n\binom nkz^k=(1+z)^n$ by the
+binomial theorem. Moreover $f_{-n}f_n=f_0=1$; so $f_{-n}(z)=(1+z)^{-n}$.
+
+\emph{Roots.} Applying the product formula $n-1$ times, $(f_{1/n})^n=f_{n\cdot\frac1n}=f_1$,
+that is $f_{1/n}(z)^n=1+z$.
 
 \begin{stexercise}{4.15}{Sine and cosine from differential equations}
-If $s=\sum a_nz^n$ and $c=\sum b_nz^n$ converge on
-$\C$ with $s'=c$, $c'=-s$, find the recursions,
-then $s$ and $c$ when $s(0)=0$, $c(0)=1$, and prove $c^2+s^2=1$.
+Let $s(z)=\sum a_nz^n$ and $c(z)=\sum b_nz^n$ converge on
+$\C$, with $s'=c$ and $c'=-s$. Show that $a_n=-\frac{a_{n-2}}{n(n-1)}$ and
+$b_n=-\frac{b_{n-2}}{n(n-1)}$ for $n\ge2$. Find $s$ and $c$ when $s(0)=0$ and $c(0)=1$, and
+prove that then $c(z)^2+s(z)^2=1$.
 \end{stexercise}
 \solutionhead
-Comparing coefficients, $(n+1)a_{n+1}=b_n$ and $(n+1)b_{n+1}=-a_n$. Hence
-$a_n=\frac{b_{n-1}}n=-\frac{a_{n-2}}{n(n-1)}$ and $b_n=-\frac{a_{n-1}}n=
-  -\frac{b_{n-2}}{n(n-1)}$. With $a_0=0$, $b_0=1$: $a_1=1$, $b_1=0$, so
-$a_{2k}=0$, $a_{2k+1}=\frac{(-1)^k}{(2k+1)!}$,
-$b_{2k}=\frac{(-1)^k}{(2k)!}$, $b_{2k+1}=0$: $s=\sin$, $c=\cos$. Finally
-$(c^2+s^2)'=2cc'+2ss'=-2cs+2sc=0$, so $c^2+s^2$ is
-constant on $\C$, equal to its value $1$ at $0$.
+\emph{The relations.} Comparing the coefficients of $z^{n-1}$ in $s'=c$ and $c'=-s$,
+$na_n=b_{n-1}$ and $nb_n=-a_{n-1}$ for $n\ge1$. So for $n\ge2$
+\[
+  a_n=\frac{b_{n-1}}n=-\frac{a_{n-2}}{n(n-1)},\qquad
+  b_n=-\frac{a_{n-1}}n=-\frac{b_{n-2}}{n(n-1)} .
+\]
+
+\emph{The functions.} Let $a_0=s(0)=0$ and $b_0=c(0)=1$. Then $a_1=b_0=1$ and $b_1=-a_0=0$. By
+induction on $k$,
+\[
+  a_{2k}=0,\quad a_{2k+1}=\frac{(-1)^k}{(2k+1)!},\quad
+  b_{2k}=\frac{(-1)^k}{(2k)!},\quad b_{2k+1}=0 .
+\]
+So $s=\sin$ and $c=\cos$.
+
+\emph{The identity.} $(c^2+s^2)'=2cc'+2ss'=-2cs+2sc=0$. So $c^2+s^2$ is
+constant on $\C$ (Theorem~4.14), and equal to its value $1$ at $0$.
 
 \begin{stexercise}{4.16}{Bessel functions}
-For $n\in\N$ let $J_n(z)=\sum_{r\ge0}\frac{(-1)^r(z/2)^{n+2r}}{r!(n+r)!}$
-(and $J_0$ likewise). Show that $J_n$ is entire
-and solves $z^2y''+zy'+(z^2-n^2)y=0$, and
-prove: (i) $J_{n-1}+J_{n+1}=\frac{2n}zJ_n$;
-(ii) $J_n'=\frac nzJ_n-J_{n+1}$; (iii)
-$J_n'=\frac12(J_{n-1}-J_{n+1})$; (iv) $J_n'=J_{n-1}-\frac nzJ_n$;
-(v) $(z^nJ_n)'=z^nJ_{n-1}$; (vi) $J_2-J_0=2J_0''$.
+For an integer $n\ge0$ let
+\[ J_n(z)=\sum_{r=0}^\infty\frac{(-1)^r(\frac12z)^{n+2r}}{r!\,(n+r)!} . \]
+Show that the series converges for all $z$, and that $y=J_n$ solves
+$z^2y''+zy'+(z^2-n^2)y=0$. Verify, for $n\ge1$ in (i), (iii), (iv), (v) and $n\ge0$ in (ii),
+\begin{enumerate}
+  \item $J_{n-1}(z)+J_{n+1}(z)=\frac{2n}zJ_n(z)$;
+  \item $J_n'(z)=\frac nzJ_n(z)-J_{n+1}(z)$;
+  \item $J_n'(z)=\frac12\bigl(J_{n-1}(z)-J_{n+1}(z)\bigr)$;
+  \item $J_n'(z)=J_{n-1}(z)-\frac nzJ_n(z)$;
+  \item $\frac{\mathrm d}{\mathrm dz}\bigl(z^nJ_n(z)\bigr)=z^nJ_{n-1}(z)$;
+  \item $J_2(z)-J_0(z)=2J_0''(z)$.
+\end{enumerate}
 \end{stexercise}
 \solutionhead
-Write $J_n=\sum_rc_rz^{n+2r}$ with $c_r=\frac{(-1)^r}{2^{n+2r}r!(n+r)!}$;
-$\abs{c_{r+1}/c_r}=\frac1{4(r+1)(n+r+1)}\to0$, so
-$J_n$ is entire. Then
-$z^2J_n''+zJ_n'-n^2J_n=\sum_rc_r\bigl((n+2r)^2-n^2\bigr)z^{n+2r}=\sum_{r
-  \ge1}4r(n+r)c_rz^{n+2r}$, and
-$z^2J_n=\sum_{r\ge1}c_{r-1}z^{n+2r}$. Since
-$4r(n+r)c_r=-c_{r-1}$, the equation holds.
+\emph{Convergence.} Write $J_n(z)=\sum_{r\ge0}c_rz^{n+2r}$ with
+$c_r=\frac{(-1)^r}{2^{n+2r}r!(n+r)!}$. Then
+\begin{equation}
+  \frac{c_r}{c_{r-1}}=-\frac1{4r(n+r)}\qquad(r\ge1), \label{st4:eq:bessel}
+\end{equation}
+which tends to $0$. So the series $\sum c_rw^r$ converges for all $w=z^2$, and the series of
+$J_n$ for all $z$.
 
-(v) Differentiate term by term:
-$(z^nJ_n)'=\sum_r\frac{(-1)^r(2n+2r)z^{2n+2r-1}}{2^{n+2r}r!(n+r)!}
-  =z^n\sum_r\frac{(-1)^rz^{n-1+2r}}{2^{n-1+2r}r!(n-1+r)!}=z^nJ_{n-1}$.
+\emph{The differential equation.} Applied to $z^{n+2r}$, the operator
+$z^2\frac{\mathrm d^2}{\mathrm dz^2}+z\frac{\mathrm d}{\mathrm dz}-n^2$ gives the factor
+$(n+2r)(n+2r-1)+(n+2r)-n^2=(n+2r)^2-n^2=4r(n+r)$. By~\eqref{st4:eq:bessel},
+\[
+  z^2J_n''+zJ_n'-n^2J_n=\sum_{r\ge1}4r(n+r)c_rz^{n+2r}=-\sum_{r\ge1}c_{r-1}z^{n+2r}
+  =-z^2J_n .
+\]
 
-In the same way $(z^{-n}J_n)'=-z^{-n}J_{n+1}$, for
-every $n\ge0$: the $r=0$ term of $z^{-n}J_n$ is
-constant, and with $r=s+1$,
-$\sum_{r\ge1}\frac{(-1)^r2rz^{2r-1}}{2^{n+2r}r!(n+r)!}=-\sum_s\frac{(-1)^sz^{2s
-  +1}}{2^{n+1+2s}s!(n+1+s)!}=-z^{-n}J_{n+1}$.
+(v) We differentiate term by term, and use $\frac{2(n+r)}{(n+r)!}=\frac2{(n-1+r)!}$:
+\[
+  \frac{\mathrm d}{\mathrm dz}\bigl(z^nJ_n\bigr)
+  =\sum_{r\ge0}\frac{(-1)^r(2n+2r)z^{2n+2r-1}}{2^{n+2r}r!(n+r)!}
+  =z^n\sum_{r\ge0}\frac{(-1)^rz^{n-1+2r}}{2^{n-1+2r}r!(n-1+r)!}=z^nJ_{n-1} .
+\]
 
-Expanding the two product rules: (iv) $J_n'=J_{n-1}-\frac nzJ_n$ and (ii)
-$J_n'=\frac nzJ_n-J_{n+1}$. Adding gives (iii);
-subtracting gives (i). For (vi), (ii) with
-$n=0$ gives $J_0'=-J_1$, and (iii) with
-$n=1$ gives $J_0''=-J_1'=-\frac12(J_0-J_2)$.
+\emph{A second formula.} For $n\ge0$ and $z\ne0$ the series of $z^{-n}J_n$ is
+$\sum_{r\ge0}c_rz^{2r}$, with a constant term for $r=0$. With $r=q+1$,
+\[
+  \frac{\mathrm d}{\mathrm dz}\bigl(z^{-n}J_n\bigr)
+  =\sum_{r\ge1}\frac{(-1)^r2r\,z^{2r-1}}{2^{n+2r}r!(n+r)!}
+  =-\sum_{q\ge0}\frac{(-1)^qz^{2q+1}}{2^{n+1+2q}q!(n+1+q)!}=-z^{-n}J_{n+1} .
+\]
 
-\begin{stexercise}{4.17}{A smooth non-analytic function}
-Let $f(x)=0$ for $x\le0$ and $f(x)=e^{-1/x}$ for
-$x>0$. Show that $f$ is $C^\infty$ with $f^{(n)}(0)=0$
+(iv), (ii) We apply the product rule on the left sides and solve for $J_n'$. From (v),
+$nz^{n-1}J_n+z^nJ_n'=z^nJ_{n-1}$, which is (iv) after division by $z^n$. From the second
+formula, $-nz^{-n-1}J_n+z^{-n}J_n'=-z^{-n}J_{n+1}$, which is (ii).
+
+(iii), (i) Half the sum of (ii) and (iv) is (iii). Their difference is (i).
+
+(vi) By (ii) with $n=0$, $J_0'=-J_1$. By (iii) with $n=1$,
+$J_0''=-J_1'=-\frac12(J_0-J_2)$. So $2J_0''=J_2-J_0$.
+
+\begin{stexercise}{4.17}{A smooth function that is not its Taylor series}
+Let $f\colon\R\to\R$ be $0$ for $x\le0$ and $e^{-1/x}$ for
+$x>0$. Show that $f$ has derivatives of all orders, and that $f^{(n)}(0)=0$
 for all $n$.
 \end{stexercise}
 \solutionhead
-For $x>0$, by induction $f^{(n)}(x)=p_n(\frac1x)e^{-1/x}$
-with $p_n$ a polynomial: $p_0=1$ and
-$\frac d{dx}\bigl(p(\frac1x)e^{-1/x}\bigr)=\frac1{x^2}\bigl(p(\frac1x)
-  -p'(\frac1x)\bigr)e^{-1/x}$, so $p_{n+1}(t)=t^2(p_n(t)-p_n'(t))$. For $x<0$,
-$f^{(n)}=0$. At $0$, suppose $f^{(n)}(0)=0$. The
-left difference quotient of $f^{(n)}$ is $0$,
-and the right one is $\frac1hp_n(\frac1h)e^{-1/h}=q(t)e^{-t}$
-with $t=\frac1h\to+\infty$ and $q(t)=tp_n(t)$ a
-polynomial, which tends to $0$. So $f^{(n+1)}(0)=0$;
-and $f^{(n+1)}$ is continuous at $0$, since
-$p_{n+1}(t)e^{-t}\to0$. Hence $f\in C^\infty$ with all
-derivatives $0$ at $0$; its Taylor series at $0$ is
-$0$, which equals $f$ on no interval to
-the right of $0$. No holomorphic function
-behaves so (Theorem~\bookref{cauchy-formula:thm:identity} of the book).
+\emph{For $x<0$} all derivatives are $0$.
+
+\emph{For $x>0$} there are polynomials $p_n$ with $f^{(n)}(x)=p_n(\frac1x)e^{-1/x}$. For $n=0$
+take $p_0=1$. If the formula holds for $n$, then
+\[
+  f^{(n+1)}(x)=-\frac1{x^2}p_n'\Bigl(\frac1x\Bigr)e^{-1/x}
+  +p_n\Bigl(\frac1x\Bigr)\frac1{x^2}e^{-1/x} ,
+\]
+which has the same form, with $p_{n+1}(t)=t^2\bigl(p_n(t)-p_n'(t)\bigr)$.
+
+\emph{At $0$} we show by induction that $f^{(n)}(0)$ exists and is $0$. For $n=0$ this is the
+definition. Suppose that it holds for $n$. The quotient
+$\frac{f^{(n)}(h)-f^{(n)}(0)}h$ is $0$ for $h<0$. For $h>0$ put $t=\frac1h$; the quotient is
+\[
+  \frac1h\,p_n\Bigl(\frac1h\Bigr)e^{-1/h}=t\,p_n(t)e^{-t} ,
+\]
+a polynomial in $t$ times $e^{-t}$. It tends to $0$ as $t\to\infty$, that is as $h\to0^+$.
+Therefore $f^{(n+1)}(0)=0$.
+
+So the Taylor series of $f$ at $0$ is $0$, whereas $f(x)>0$ for every $x>0$. A holomorphic
+function cannot behave in this way: near each point it is the sum of its Taylor series
+(Theorem~\bookref{cauchy-formula:thm:taylor} of the book).
