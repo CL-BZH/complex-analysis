@@ -789,9 +789,15 @@ For example, the closed disc $\cball ar$ and the circle $\{z:\abs{z-a}=r\}$ are
 compact; the open disc is not compact, because it is not closed, and the real
 axis is not compact, because it is not bounded.
 
-\paragraph{Series.} A series $\sum_nz_n$ of complex numbers \emph{converges} if the sequence of its
-partial sums does; the limit is the \emph{sum} of the series. The series is
-\emph{absolutely convergent} if $\sum_n\abs{z_n}<\infty$.
+\paragraph{Series.} A series $\sum_nz_n$ of complex numbers \emph{converges} if
+the sequence of its partial sums does; the limit is the \emph{sum} of the
+series. The series is \emph{absolutely convergent} if $\sum_n\abs{z_n}<\infty$.
+
+\pagelabel{complex-plane:par:terms}%
+If a series converges, with partial sums $s_n=\sum_{k=0}^nz_k$ and sum $s$, then
+its terms tend to $0$, because $z_n=s_n-s_{n-1}\to s-s=0$. Its tails tend to $0$
+too: $\sum_{k=n+1}^\infty z_k=s-s_n\to0$. For example, $\sum_ni^n$ diverges,
+because all its terms have modulus $1$.
 
 \bookroom{8\baselineskip}
 \begin{proposition}[Absolutely convergent series converge]
