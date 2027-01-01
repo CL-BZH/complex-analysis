@@ -11,10 +11,11 @@ is the reverse of the ray $\rho(t)=te^{i\pi/4}$, $0\le t\le R$. The plane
 $\C$ is convex, hence star-shaped; therefore, by
 Theorem~\ref*{book-cauchy-theorem:thm:star}, the integral of $f$ around this
 closed contour is $0$, and by
-Proposition~\ref*{book-contour-integrals:prop:properties}(ii)
+Proposition~\ref*{book-contour-integrals:prop:properties}~(ii)
 \begin{equation}\tag{$\ast$}\label{sol:fresnel}
   \int_{[0,R]}f+\int_\alpha f-\int_\rho f=0 .
 \end{equation}
+
 \emph{The two straight pieces.} On the real axis,
 $\int_{[0,R]}f=\int_0^Re^{-x^2}\dd x$. On the ray, $\rho'(t)=e^{i\pi/4}$ and
 $\rho(t)^2=t^2e^{i\pi/2}=it^2$, so
@@ -22,12 +23,13 @@ $\rho(t)^2=t^2e^{i\pi/2}=it^2$, so
   \int_\rho f=\int_0^Re^{-it^2}e^{i\pi/4}\dd t
   =e^{i\pi/4}\int_0^Re^{-it^2}\dd t .
 \]
+
 \emph{The inequality of the hint.} Let $g(u)=\sin u-\frac{2u}\pi$ on
 $[0,\frac\pi2]$. Then $g(0)=0$, $g(\frac\pi2)=1-1=0$, and
 $g'(u)=\cos u-\frac2\pi$ is decreasing on $[0,\frac\pi2]$ (because $\cos$
 is), from $g'(0)=1-\frac2\pi>0$ to $g'(\frac\pi2)=-\frac2\pi<0$. So $g$
 first increases, then decreases, and its minimum on $[0,\frac\pi2]$ is
-attained at an end point, where $g=0$. Hence $\sin u\ge\frac{2u}\pi$ for
+attained at an endpoint, where $g=0$. Hence $\sin u\ge\frac{2u}\pi$ for
 $u\in[0,\frac\pi2]$, and with $u=2s$:
 $\sin2s\ge\frac{4s}\pi$ for $s\in[0,\frac\pi4]$.
 
@@ -97,9 +99,12 @@ integrand.)
   H(s,t)=\bigl((1-s)r_0+sr_1\bigr)e^{it},\qquad(s,t)\in[0,1]\times[0,2\pi].
 \]
 The map $H$ is continuous, $H(0,t)=r_0e^{it}$ is the circle $C(0;r_0)$ and
-$H(1,t)=r_1e^{it}$ is $C(0;r_1)$; each path $t\mapsto H(s,t)$ is closed,
-because $e^{i\cdot0}=e^{2\pi i}$; and $\abs{H(s,t)}=(1-s)r_0+sr_1\in[r_0,r_1]
-\subseteq(1,3)$, so $H$ takes its values in $A$. Thus $H$ is a homotopy
+$H(1,t)=r_1e^{it}$ is $C(0;r_1)$. Each path $t\mapsto H(s,t)$ is closed,
+because $e^{i\cdot0}=e^{2\pi i}$. Finally,
+$\abs{H(s,t)}=(1-s)r_0+sr_1\in[r_0,r_1]
+\subseteq(1,3)$, so $H$ takes its values in $A$.
+
+Thus $H$ is a homotopy
 of closed paths in $A$ from $C(0;r_0)$ to $C(0;r_1)$
 (Definition~\ref*{book-cauchy-theorem:def:homotopy}); therefore, by
 Theorem~\ref*{book-cauchy-theorem:thm:homotopy},
@@ -113,9 +118,11 @@ $\int_{C(0;r)}\frac{\dd z}z=2\pi i$
 $\ball03$.} Let $f(z)=\frac1{z^2}$, holomorphic on $A$. The function
 $-\frac1z$ is a primitive of $f$ on $A$, so $\int_{C(0;r)}f=0$ by
 Theorem~\ref*{book-contour-integrals:thm:ftc} (this is also
-Example~\ref*{book-contour-integrals:ex:powers} with $n=-2$). And $f$ is
-not the restriction to $A$ of a function $g\in\Hol(\ball03)$. Indeed, if
-such a $g$ existed, the function $z\mapsto zg(z)$ would be holomorphic on
+Example~\ref*{book-contour-integrals:ex:powers} with $n=-2$).
+
+And $f$ is
+not the restriction to $A$ of a function $g\in\Hol(\ball03)$. Suppose that
+such a $g$ existed. Then the function $z\mapsto zg(z)$ would be holomorphic on
 the disc $\ball03$, which is convex, hence star-shaped; therefore, by
 Theorem~\ref*{book-cauchy-theorem:thm:star},
 $\int_{C(0;2)}zg(z)\dd z=0$. But on the circle $C(0;2)^*\subseteq A$,
@@ -128,8 +135,11 @@ contradiction.
 $U$: it is the quotient of the holomorphic functions $g'$ and $g$, and $g$
 has no zero (Proposition~\ref*{book-differentiability:prop:rules}).
 Since $U$ is simply connected, $\frac{g'}g$ has a primitive $\tilde h$
-on $U$ (Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}(ii)):
-$\tilde h'=\frac{g'}g$. By the product rule and the chain rule,
+on $U$ (Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}~(ii)):
+$\tilde h'=\frac{g'}g$.
+
+We show that $g$ is a constant times $e^{\tilde h}$. By the product rule and the chain
+rule,
 \[
   \bigl(ge^{-\tilde h}\bigr)'=g'e^{-\tilde h}-g\tilde h'e^{-\tilde h}
   =e^{-\tilde h}\Bigl(g'-g\cdot\frac{g'}g\Bigr)=0
@@ -137,15 +147,19 @@ $\tilde h'=\frac{g'}g$. By the product rule and the chain rule,
 on the domain $U$; therefore, by
 Proposition~\ref*{book-differentiability:prop:zero-derivative},
 $ge^{-\tilde h}$ is a constant $C$, and $C\ne0$ because neither $g$ nor
-the exponential vanishes. By
+the exponential vanishes.
+
+By
 Proposition~\ref*{book-power-series:prop:exp-onto} there is $c\in\C$ with
 $e^c=C$. Let $h=\tilde h+c\in\Hol(U)$: then
 $e^h=e^ce^{\tilde h}=Ce^{\tilde h}=g$.
 
 \emph{The square root of $1-z^2$.} Let
 $V=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$. The set $V$ is
-open, because $(-\infty,-1]\cup[1,\infty)$ is closed. The set $V$ is
-star-shaped with respect to $0$: let $z\in V$ and $0\le t\le1$. If $t=0$,
+open, because $(-\infty,-1]\cup[1,\infty)$ is closed.
+
+The set $V$ is
+star-shaped with respect to $0$. To see this, let $z\in V$ and $0\le t\le1$. If $t=0$,
 then $tz=0\in V$. If $t>0$ and $tz\notin V$, then $tz$ is real with
 $\abs{tz}\ge1$, so $z=\frac1t(tz)$ is real with
 $\abs z=\frac{\abs{tz}}t\ge1$, that is, $z\notin V$, which is excluded.
@@ -157,7 +171,9 @@ On $V$, $g(z)=1-z^2$ has no zero (its zeros $\pm1$ are not in $V$), and
 $g'(z)=-2z$ is holomorphic. By the first part there is $h\in\Hol(V)$ with
 $e^h=1-z^2$. Let $k=e^{h/2}$: then $k\in\Hol(V)$ and
 $k(z)^2=e^{h(z)}=1-z^2$, so $k$ is a holomorphic branch of
-$\sqrt{1-z^2}$ on $V$. The function $-k$ is another
+$\sqrt{1-z^2}$ on $V$.
+
+The function $-k$ is another
 one. There is no third: if $k_1$ is a holomorphic function on $V$ with
 $k_1(z)^2=1-z^2$, then $\bigl(\frac{k_1}k\bigr)^2=1$, so $\frac{k_1}k$ is a
 continuous function on the domain $V$ with values in $\{1,-1\}$, hence
@@ -172,7 +188,9 @@ $[a,b]$.
 \emph{Homotopy is an equivalence relation.} It is reflexive: $H(s,t)=
 \gamma(t)$ is a homotopy from $\gamma$ to $\gamma$. It is symmetric: if
 $H$ is a homotopy from $\gamma_0$ to $\gamma_1$, then
-$(s,t)\mapsto H(1-s,t)$ is one from $\gamma_1$ to $\gamma_0$. It is
+$(s,t)\mapsto H(1-s,t)$ is one from $\gamma_1$ to $\gamma_0$.
+
+It is
 transitive: if $H_1$ is a homotopy from $\gamma_0$ to $\gamma_1$ and
 $H_2$ one from $\gamma_1$ to $\gamma_2$, let
 $H_3(s,t)=H_1(2s,t)$ for $0\le s\le\frac12$ and $H_3(s,t)=H_2(2s-1,t)$ for
@@ -276,7 +294,7 @@ $R$. Orient their boundaries anticlockwise. Each of the four inner
 segments (from the centre of $R$ to the midpoint of a side) is a side of
 two of the small rectangles and is traversed in opposite directions by
 their boundaries, so its two integrals cancel
-(Proposition~\ref*{book-contour-integrals:prop:properties}(ii)); the
+(Proposition~\ref*{book-contour-integrals:prop:properties}~(ii)); the
 remaining sides make up $\partial R$. Hence
 $I(R)=\sum_{k=1}^4I(R^{(k)})$, and
 $\abs{I(R)}\le\sum_{k=1}^4\abs{I(R^{(k)})}$, so at least one $k$ has
@@ -310,7 +328,7 @@ contour $\partial R_n$ is $0$
 (Theorem~\ref*{book-contour-integrals:thm:ftc}). For $z$ on
 $\partial R_n$, both $z$ and $z_0$ belong to $R_n$, so
 $\abs{z-z_0}\le\diam R_n$. Hence, by the estimation
-(Proposition~\ref*{book-contour-integrals:prop:properties}(iv)),
+(Proposition~\ref*{book-contour-integrals:prop:properties}~(iv)),
 \[
   \abs{I(R_n)}=\Bigl\lvert\int_{\partial R_n}\eps(z)(z-z_0)\dd z\Bigr\rvert
   \le\max_{\partial R_n}\abs\eps\cdot\diam R_n\cdot L(\partial R_n)
@@ -344,12 +362,14 @@ $-\frac{(x-z)^2}2=-\frac{x^2}2+zx-\frac{z^2}2$,
   =e^{z^2/2}\int_\R e^{-(x-z)^2/2}\dd x
   =e^{z^2/2}\int_\R e^{-(x-\alpha-i\beta)^2/2}\dd x .
 \]
+
 \emph{A real translation.} Substituting $y=x-\alpha$ (a translation of
 the real line, which does not change an integral over $\R$),
 \[
   \int_\R e^{-(x-\alpha-i\beta)^2/2}\dd x
   =\int_\R e^{-(y-i\beta)^2/2}\dd y .
 \]
+
 \emph{Moving the line.} Example~\ref*{book-cauchy-theorem:ex:gaussian}
 shows, by integrating $e^{-w^2/2}$ around a rectangle, that for every
 real $\xi$

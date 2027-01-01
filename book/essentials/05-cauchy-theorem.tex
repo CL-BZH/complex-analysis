@@ -90,6 +90,10 @@ continuous. A primitive of $f$ along $\gamma$ is a continuous
 $\Phi\colon[a,b]\to\C$ such that every $t\in[a,b]$ has a neighbourhood $J$ in
 $[a,b]$ and a primitive $F$ of $f$ on a disc $D\subseteq U$ with
 $\gamma(J)\subseteq D$ and $\Phi=F\circ \gamma$ on $J$.
+
+For $f(z)=1/z$ on $\C\setminus\{0\}$ and $\gamma(t)=e^{it}$, $0\le t\le2\pi$,
+$\Phi(t)=it$ is a primitive along $\gamma$, although $f$ has no primitive on
+$\C\setminus\{0\}$ (\bk{cauchy-theorem:ex:primitive-circle}).
 \end{essdef}
 
 \begin{essthm}[2]{Existence and uniqueness}{cauchy-theorem:prop:primitive-along}
@@ -119,7 +123,7 @@ being taken in the sense of \bk{cauchy-theorem:def:integral-continuous}.
 Let $U\subseteq\C$ be open and $\gamma_0,\gamma_1\colon[a,b]\to U$ paths. A
 homotopy from $\gamma_0$ to $\gamma_1$ in $U$ is a continuous
 $H\colon[0,1]\times[a,b] \to U$ with $H(0,\cdot)=\gamma_0$ and
-$H(1,\cdot)=\gamma_1$; write $\gamma_s=H(s,\cdot)$. It has fixed end points if
+$H(1,\cdot)=\gamma_1$; write $\gamma_s=H(s,\cdot)$. It has fixed endpoints if
 $\gamma_s(a)$ and $\gamma_s(b)$ do not depend on $s$, and it is a homotopy of
 closed paths if every $\gamma_s$ is closed. A closed path is null-homotopic in
 $U$ if it is homotopic, as a closed path, to a constant path.
@@ -127,7 +131,7 @@ $U$ if it is homotopic, as a closed path, to a constant path.
 
 \begin{essthm}[3]{Cauchy's theorem, homotopy version}{cauchy-theorem:thm:homotopy}
 Let $U\subseteq\C$ be open, $f\in\Hol(U)$, and $\gamma_0$, $\gamma_1$ paths in
-$U$ that are homotopic in $U$ with fixed end points, or as closed paths. Then
+$U$ that are homotopic in $U$ with fixed endpoints, or as closed paths. Then
 $\int_{\gamma_0}f=\int_{\gamma_1}f$. In particular $\int_\gamma f=0$ for every
 closed path $\gamma$ null-homotopic in $U$. Taking $f(z)=\frac1{z-c}$: closed
 paths homotopic as closed paths in $\C\setminus\{c\}$ have the same winding
@@ -138,6 +142,12 @@ number around $c$ (\bk{cauchy-theorem:cor:winding-homotopy}).
 Let $f$ be holomorphic on $\C\setminus\{c\}$ and $r>0$. Every circle
 $C(a;\rho)$ with $\abs{c-a}<\rho$ is homotopic to $C(c;r)$ as closed paths
 in $\C\setminus\{c\}$, so $\int_{C(a;\rho)}f=\int_{C(c;r)}f$.
+\end{essex}
+
+\begin{essex}[1]{Two half circles}{cauchy-theorem:ex:half-circles}
+From $1$ to $-1$, the integrals of $1/z$ along the upper and the lower half of the unit
+circle are $i\pi$ and $-i\pi$. So no homotopy with fixed endpoints in
+$\C\setminus\{0\}$ leads from one half circle to the other.
 \end{essex}
 
 \begin{essdef}[3]{Simply connected}{cauchy-theorem:def:simply-connected}
