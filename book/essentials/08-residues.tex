@@ -133,7 +133,10 @@ For real $x$, $\int_\R\frac{e^{i\omega x}}{\pi(1+\omega^2)}\dd\omega=
 e^{-\abs x}$. For $x>0$, close $[-r,r]$ by the upper semicircle of
 radius $r$; Jordan's lemma (\bk{residues:lem:jordan}) kills the
 semicircle, and the residue at $i$ is $\frac{e^{-x}}{2\pi i}$.
-For $x<0$ close in the lower half-plane; for $x=0$ use $\arctan$.
+
+For $x<0$ close in the lower half-plane: the residue at $-i$ is
+$-\frac{e^x}{2\pi i}$, and the integral is $-2\pi i$ times this residue, $e^x$.
+For $x=0$ use $\arctan$.
 \end{essex}
 
 \begin{essthm}[3]{Small arcs around a simple pole}{residues:lem:small-arc}
@@ -163,7 +166,10 @@ $\delta\to0$ the two rays give $(1-e^{2\pi i(a-1)})\int_\eps^r\frac{x^{a-1}}
         roots: semicircle, residues in the upper half-plane.
   \item $R(x)e^{i\xi x}$ with $\xi>0$, $R=p/q$ rational, $\deg q\ge\deg p+1$
         and $q$ without real roots: semicircle in the upper half-plane and
-        Jordan's lemma (\bk{residues:prop:fourier}); if $R$ is real on $\R$,
+        Jordan's lemma (\bk{residues:prop:fourier}). For $\xi<0$: semicircle in
+        the lower half-plane, which is described clockwise, so the integral is
+        $-2\pi i\sum_{\Im c<0}\Res(f,c)$ with $f(z)=R(z)e^{i\xi z}$
+        (\bk{residues:cor:fourier-negative}). If $R$ is real on $\R$,
         take real or imaginary parts for $\cos$ and $\sin$.
   \item A simple pole on $\R$: indent by a small half circle and use the
         small-arc lemma; the result is a principal value. If all the
