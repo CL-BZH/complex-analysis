@@ -60,43 +60,72 @@
 \chapter*{How to use this guide}
 \addcontentsline{toc}{chapter}{How to use this guide}
 
-This guide follows Ian Stewart and David Tall's \emph{Complex Analysis} (second
-edition), keeping their chapter numbers. Their Chapter~17 is a survey without
-exercises, and is discussed briefly. The guide does not explain the theory
-again: that is the job of the book \emph{Complex Analysis}, referred to below as
-\emph{the book}. For each chapter of Stewart and Tall it has four parts.
+This guide follows Ian Stewart and David Tall's \emph{Complex Analysis} (second edition), and
+keeps their chapter numbers.
+
+The guide does not explain the theory again. That is the job of the book \emph{Complex
+Analysis}, which is called \emph{the book} below. The other titles in italics are companion books
+of the same series; a click on a title opens the book.
+
+Their Chapter~0, on the history of the subject, has no chapter here. Their Chapter~17 is a
+survey without exercises.
+
+Each chapter of the guide has four parts.
 \begin{itemize}
-  \item \textbf{Where it is in the book}: a table matching each section to the
-        chapters and results of the book.
-  \item \textbf{What Stewart and Tall do differently}: definitions, proof
-        strategies, notation, order of results.
-  \item \textbf{Points to watch}: conventions that differ from the book, and
-        places to read carefully.
-  \item \textbf{Exercises}: Stewart and Tall give no solutions. The guide solves
-        every exercise in full; when an exercise repeats one verification for
-        several functions, one is written out and the others are said to
-        follow the same pattern. Each is
-        restated in our own words and referred to
-        by their number (Exercise~2.7 is the seventh exercise of their
-        Chapter~2). Results of Stewart and Tall are cited by their numbers
-        (Theorem~6.11); results of the book by ``the book''. When an exercise
-        refers to one of their figures, the guide describes what the figure
-        shows.
+  \item \textbf{Where it is in the book}: a table that gives, for each section of Stewart and
+        Tall, the matching results of the book.
+  \item \textbf{What Stewart and Tall do differently}: definitions, proofs, order of the
+        results.
+  \item \textbf{Points to watch}: conventions that differ from those of the book, hypotheses to
+        add, and misprints.
+  \item \textbf{Exercises}: every exercise, restated in our own words, with a full solution.
+        Stewart and Tall give no solutions.
 \end{itemize}
 
-\paragraph{Notation.} Stewart and Tall write \emph{differentiable} for
-holomorphic, $N_\eps(z_0)$ for the open disc
-$\ball{z_0}\eps$, $\operatorname{re}$ and
-$\operatorname{im}$ for $\Re$ and $\Im$, $w(\gamma,z_0)$
-for the winding number $\wind\gamma{z_0}$,
-and $\operatorname{res}(f,z_0)$ for
-$\Res(f,z_0)$. Their \emph{domain} is a non-empty
-path-connected open set; the book's domains are the non-empty connected open
-sets, which are the same sets (Theorem~\bookref{complex-plane:thm:polygonal}).
-Their \emph{contours} are piecewise
-smooth paths, as in the book, and their \emph{paths} are continuous, as in the
-book. They define $\exp$, $\cos$, $\sin$ and
-$\pi$ by power series, as the book does.
+\paragraph{References.} A number alone is a number of Stewart and Tall: Theorem~6.33 is a
+theorem of their Chapter~6, and Exercise~2.7 is the seventh exercise of their Chapter~2. A page
+number alone is a page of their book.
+
+For a result of the book the guide says so, or gives the number in the table, in the column
+``The book''. When an exercise refers to one of their figures, the guide describes what the
+figure shows.
+
+The solutions use the results that come before the exercise in their text, and sometimes a
+result of the book. In the second case the number is given.
+
+\paragraph{Words.} Stewart and Tall say \emph{differentiable} where the book says
+\emph{holomorphic}, and \emph{antiderivative} where the book says \emph{primitive}.
+
+Their \emph{domain} is a non-empty open set that is path-connected. The domain of the book is a
+non-empty connected open set. These are the same sets
+(Theorem~\bookref{complex-plane:thm:polygonal}). A \emph{path} is continuous and a \emph{contour}
+is piecewise smooth, in both books.
+
+Their $\N$ is $\{0,1,2,\dots\}$; the $\N$ of the book is $\{1,2,3,\dots\}$. In the guide, as in the
+book, $\log$ of a positive number is the natural logarithm, a \emph{positive} number is $>0$ and
+a \emph{non-negative} one is $\ge0$.
+
+\bookroom{20\baselineskip}
+\paragraph{Notation.} The guide keeps the signs of Stewart and Tall in their exercises. They are
+on the left, those of the book on the right.
+\begin{center}
+\begin{tabular}{@{}P{0.38\linewidth}P{0.56\linewidth}@{}}
+\toprule
+Stewart and Tall & The book \\
+\midrule
+$\operatorname{re}z$, $\operatorname{im}z$ & $\Re z$, $\Im z$; the guide also writes these \\
+$N_\eps(z_0)$ & $\ball{z_0}\eps$: open disc \\
+$\arg z$, principal value or any value & $\Arg z$ is the principal value \\
+$\Log z$, defined for all $z\ne0$ & $\Log z$, defined on $\C\setminus(-\infty,0]$ \\
+$\C_\pi$ & $\C\setminus(-\infty,0]$: slit plane \\
+$-\gamma$, the opposite path & $\gamma^-$: the reverse path \\
+the image of a path $\gamma$ & $\gamma^*$: the trace of $\gamma$; also in the guide \\
+$w(\gamma,z_0)$ & $\wind\gamma{z_0}$: winding number \\
+$z_*$ & $z_\star$: star centre; also in the guide \\
+$\operatorname{res}(f,z_0)$ & $\Res(f,z_0)$: residue \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \tableofcontents
 
