@@ -107,9 +107,11 @@ $\abs{F(x+iy)}\le\frac{\norm{\hat f}_1}{2\pi}e^{M\abs y}
 \le\frac{\norm{\hat f}_1}{2\pi}e^{M\abs z}$. So a function $f$ as in the
 exercise whose transform has compact support in $[-M,M]$ is the
 restriction to $\R$ of an entire function of exponential type $M$
-(Definition~\ref*{book-transforms:def:type}); in particular it is never
-zero on an interval unless it is identically zero
-(Theorem~\ref*{book-cauchy-formula:thm:identity}). An example of such a
+(Definition~\ref*{book-transforms:def:type}). In particular it is never
+zero on an interval of positive length unless it is identically zero
+(Theorem~\ref*{book-cauchy-formula:thm:identity}).
+
+An example of such a
 formula: with $g=1$ on $[-M,M]$,
 $\frac1{2\pi}\int_{-M}^Me^{ix\xi}\dd\xi=\frac{\sin Mx}{\pi x}$, an entire
 function of exponential type $M$. (This function is not integrable on
@@ -188,13 +190,18 @@ function.)
 In both cases we first find the solution with the Laplace transform,
 assuming that a solution exists and that $y$, $y'$, $y''$ have
 exponential order, and then check the result directly; the check makes
-the answer independent of these assumptions. The solution is unique: the
+the answer independent of these assumptions.
+
+\emph{The solution is unique.} The
 difference $w$ of two solutions of $y''+\omega^2y=\sin t$ ($\omega>0$)
 with the same initial values satisfies $w''+\omega^2w=0$,
-$w(0)=w'(0)=0$; then $E=\abs{w'}^2+\omega^2\abs w^2$ has derivative
-$E'=2\Re\bigl(w''\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)
-=2\Re\bigl(-\omega^2w\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)=0$,
-so $E=E(0)=0$ and $w=0$.
+$w(0)=w'(0)=0$. The function $E=\abs{w'}^2+\omega^2\abs w^2$ has the derivative
+\[
+  E'=2\Re\bigl(w''\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)
+  =-2\omega^2\Re\bigl(w\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)=0,
+\]
+because $w\conj{w'}$ and $w'\conj w$ are conjugate and have the same real part.
+So $E=E(0)=0$ and $w=0$.
 
 \emph{The equation $y''+4y=\sin t$.} Let $Y=\Lap y$. By
 Theorem~\ref*{book-transforms:thm:laplace}(ii) applied twice,
@@ -205,7 +212,9 @@ $(s^2+4)Y=\frac1{s^2+1}$ and
 \[
   Y(s)=\frac1{(s^2+1)(s^2+4)},
 \]
-a rational function with simple poles at $\pm i$ and $\pm2i$. By
+a rational function with simple poles at $\pm i$ and $\pm2i$.
+
+By
 Theorem~\ref*{book-transforms:thm:bromwich}, the function with this
 transform is the sum of the residues of $Y(s)e^{st}$. With
 $h(s)=(s^2+1)(s^2+4)$, $h'(s)=2s(s^2+4)+2s(s^2+1)$, and
@@ -219,7 +228,9 @@ $\frac{e^{st}}{h'(s)}$ at each pole:
   \frac{e^{2it}}{-12i}+\frac{e^{-2it}}{12i}&=-\frac{2i\sin2t}{12i}
   =-\frac{\sin2t}6.
 \end{align*}
-So $y(t)=\frac13\sin t-\frac16\sin2t$. Check: $y(0)=0$;
+So $y(t)=\frac13\sin t-\frac16\sin2t$.
+
+Check: $y(0)=0$;
 $y'(t)=\frac13\cos t-\frac13\cos2t$, so $y'(0)=0$;
 $y''(t)=-\frac13\sin t+\frac23\sin2t$, and
 \[
@@ -251,7 +262,9 @@ $y''+y=\frac12(\sin t+t\cos t)+\frac12(\sin t-t\cos t)=\sin t$.
 
 \emph{Resonance.} In the first equation the forcing $\sin t$ contributes
 the poles $\pm i$ and the equation the poles $\pm2i$; all four are
-simple, and the solution is bounded. In the second, the forcing
+simple, and the solution is bounded.
+
+In the second, the forcing
 frequency equals the natural frequency of the equation: the poles
 coincide and become double poles on the imaginary axis. A pole of order
 $m$ at $s_k$ gives a term $ct^{m-1}e^{s_kt}$ with $c\ne0$ (paragraph
@@ -288,7 +301,9 @@ Proposition~\ref*{book-residues:prop:computing}(i) and (iii),
   \Res=\frac{\dd}{\dd z}\frac{z^n}{z-2}\Big|_{z=1}
   =\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1\ \ (\text{at }1).
 \]
-So $x_n=2^n-n-1$. Check: $x_0=1-0-1=0$, $x_1=2-1-1=0$, and
+So $x_n=2^n-n-1$.
+
+Check: $x_0=1-0-1=0$, $x_1=2-1-1=0$, and
 \[
   x_{n+2}-3x_{n+1}+2x_n=(4-6+2)2^n-(n+3)+3(n+2)-2(n+1)=0+1=1 .
 \]
@@ -326,7 +341,9 @@ $A$, and choose $q$ with $\frac{\rho(A)}{\abs z}<q<1$. By the spectral
 radius formula $\rho(A)=\lim\norm{A^n}^{1/n}$ (\funcanbook{}, Theorem~10.10),
 $\norm{(A/z)^n}^{1/n}\to\frac{\rho(A)}{\abs z}<q$, so
 $\norm{(A/z)^n}\le q^n$ for $n$ large, and the series
-$T=\sum_{n\ge0}(A/z)^n$ converges. As above,
+$T=\sum_{n\ge0}(A/z)^n$ converges.
+
+As above,
 $(I-A/z)\sum_{n<N}(A/z)^n=I-(A/z)^N\to I$, so $(I-A/z)T=I$: the square
 matrix $I-A/z$ is invertible with inverse $T$. Hence
 \[
@@ -351,7 +368,9 @@ only if $n=m$. Hence, for $0\le m<L$,
   =\sum_{n<L}K_n\cdot\frac1L\sum_{j<L}\omega_j^{n-m}=K_m .
 \]
 This is an inverse discrete Fourier transform, computed by the FFT in
-$O(L\log L)$ operations. It is the trapezoidal-rule version of the Cauchy
+$O(L\log L)$ operations.
+
+It is the trapezoidal-rule version of the Cauchy
 coefficient formula
 $K_m=\frac1{2\pi i}\int_{C(0;1)}\frac{P(w)}{w^{m+1}}\dd w$ for the
 polynomial $P(w)=\sum_{n<L}K_nw^n$, and it is exact for polynomials of

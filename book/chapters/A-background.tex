@@ -5,11 +5,14 @@
 
 \begin{chapterintro}
 This appendix lists, without proofs, the results from the other books of the
-series that are used in this one, with the chapters where they are proved:
-\topobook{} for metric spaces, compactness, connectedness and function
+series that are used in this one, with the chapters where they are proved.
+
+They come from \topobook{} for metric spaces, compactness, connectedness and function
 spaces, \measurebook{} for the convergence theorems and Fubini's
-theorem, and \funcanbook{} for the few remarks and solutions that use it. It
-ends with the facts from real calculus that are assumed throughout. The
+theorem, and \funcanbook{} for the few remarks and solutions that use it. The
+appendix ends with the facts from real calculus that are assumed throughout.
+
+The
 statements are given in the form in which they are used, mostly for subsets of
 $\C=\R^2$. For a result that is used in a few places only, the entry names
 them.
@@ -34,7 +37,8 @@ of \topobook{}.
         Proposition~7.13).
   \item A subset $A$ of a metric space is closed if and only if it contains the
         limit of every sequence of points of $A$ that converges in the space
-        (\topobook{}, Theorem~5.16(iii)). So two metrics on one set that have
+        (\topobook{}, Theorem~5.16(iii)). For example, $(0,1]$ is not closed in
+        $\R$: $\frac1n\in(0,1]$ and $\frac1n\to0\notin(0,1]$. So two metrics on one set that have
         the same convergent sequences, with the same limits, have the same
         closed sets, hence the same open sets. Used for the chordal metric in
         \cref{complex-plane:sec:sphere}.
@@ -108,6 +112,7 @@ From \topobook{}, Chapters~5, 8 and~11.
         (\cref{entire:thm:weierstrass}).
 \end{itemize}
 
+\bookroom{9\baselineskip}
 % =====================================================================
 \section{Connectedness}
 \label{background:sec:connectedness}
@@ -156,7 +161,8 @@ From \topobook{}, Chapter~19.
 From \topobook{}, Chapters~7 and~22.
 \begin{itemize}
   \item A uniform limit of continuous functions is continuous
-        (\topobook{}, Theorem~7.22).
+        (\topobook{}, Theorem~7.22). A pointwise limit need not be: on $[0,1]$,
+        $x^n$ tends to $0$ for $x<1$ and to $1$ for $x=1$.
   \item \emph{Arzelà--Ascoli.} A uniformly bounded, equicontinuous sequence of
         complex functions on a non-empty compact metric space has a uniformly
         convergent
@@ -171,6 +177,7 @@ From \topobook{}, Chapters~7 and~22.
         p.~\pageref{cauchy-formula:real-analogues}).
 \end{itemize}
 
+\bookroom{9\baselineskip}
 % =====================================================================
 \section{Integration}
 \label{background:sec:integration}
@@ -197,7 +204,8 @@ solutions.
         integrands that are integrable for each value of the parameter and
         whose derivative in the parameter is dominated by an
         integrable function that does not depend on the parameter. For a
-        complex parameter this book uses \cref{entire:lem:integral} instead.
+        complex parameter in an integral over a compact interval this book uses
+        \cref{entire:lem:integral} instead.
   \item \emph{Riemann and Lebesgue integrals.} For continuous
         functions on compact intervals, and for absolutely convergent improper
         integrals, the two integrals agree (\measurebook{}, Theorems~7.1
@@ -217,6 +225,24 @@ solutions.
         \cref{cauchy-theorem:ex:gaussian}.
 \end{itemize}
 
+\begin{pitfall}[A limit under the integral needs a dominating function]
+For $n\ge1$ let $f_n(x)=n$ for $0<x<\frac1n$ and $f_n(x)=0$ for the other real $x$.
+For every $x$, $f_n(x)\to0$ as $n\to\infty$; but
+\[
+  \int_{-\infty}^\infty f_n(x)\dd x=n\cdot\frac1n=1
+  \qquad\text{for every }n,
+\]
+which does not tend to $\int_{-\infty}^\infty0\dd x=0$.
+
+No integrable function dominates all the $f_n$: a
+function $g$ with $g\ge f_n$ for every $n$ satisfies $g(x)\ge n$ for
+$\frac1{n+1}\le x<\frac1n$, so $\int g\ge\sum_nn\bigl(\frac1n-\frac1{n+1}\bigr)
+=\sum_n\frac1{n+1}=\infty$.
+
+So, whenever dominated convergence is used, look for the dominating function.
+\end{pitfall}
+
+\bookroom{9\baselineskip}
 % =====================================================================
 \section{Functional analysis}
 \label{background:sec:functional}
