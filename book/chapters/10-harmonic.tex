@@ -9,8 +9,8 @@ $u_{xx}+u_{yy}=0$. Conversely, on a simply connected domain every solution is
 the real part of a holomorphic function, unique up to an imaginary constant.
 
 This two-way traffic transfers the theorems of the previous chapters to
-\emph{harmonic functions}. They are smooth and satisfy a mean value property
-and a maximum principle.
+\emph{harmonic functions}. They are infinitely differentiable and satisfy a mean
+value property and a maximum principle.
 
 A function that is continuous on the closed disc and
 harmonic inside is the \emph{Poisson integral} of its boundary values, and
@@ -31,7 +31,9 @@ You will learn:
         property, and the invariance of harmonicity under holomorphic maps.
 \end{itemize}
 \prerequisites{\cref{ch:differentiability,ch:cauchy-theorem,ch:cauchy-formula};
-for \cref{harmonic:exr:annulus} also Laurent series (\cref{ch:laurent}).}
+for \cref{harmonic:ex:half-check} also the integral of
+\cref{residues:ex:trig}, and for \cref{harmonic:exr:annulus} Laurent series
+(\cref{ch:laurent}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -53,7 +55,8 @@ conjugate} of $u$ if $f=u+iv$ is holomorphic on $U$.
 \end{definition}
 
 Here $C^2$ means that $u$, as a function of the two real variables
-$(x,y)$, has continuous partial derivatives up to order $2$. For example
+$(x,y)$, has continuous partial derivatives up to order $2$; $C^1$ means the
+same with order $1$, and $C^\infty$ with every order. For example
 \[
   \Delta(x^2-y^2)=2-2=0,\qquad\Delta(xy)=0+0=0,\qquad
   \Delta(e^x\cos y)=e^x\cos y-e^x\cos y=0,
@@ -395,7 +398,7 @@ $u(c)=\frac1{2\pi}\int_0^{2\pi}u(c+re^{it})\dd t$ for all $0<r<\rho_c$.
 A harmonic function has it, with any $\rho_c$ such that
 $\ball c{\rho_c}\subseteq U$ (\cref{harmonic:thm:mvp}, applied to the
 closed discs $\cball cr$, $r<\rho_c$). The function $\abs z^2$ does not have it,
-by \cref{harmonic:ex:means}(b). The maximum principle needs only
+by \cref{harmonic:ex:means}~(b). The maximum principle needs only
 this property.
 
 \begin{theorem}[Maximum principle]
@@ -467,7 +470,7 @@ $U$, and equal on $\partial U$, then $u_1=u_2$.
 
 \begin{proof}
 The function $u_1-u_2$ is harmonic on $U$, continuous on $\cl U$ and equal
-to $0$ on $\partial U$. By \cref{harmonic:thm:maximum}(ii) with $M=0$,
+to $0$ on $\partial U$. By \cref{harmonic:thm:maximum}~(ii) with $M=0$,
 $u_1-u_2\le0$ on $U$; the same for $u_2-u_1$ gives $u_2-u_1\le0$. Hence
 $u_1=u_2$.
 \end{proof}
@@ -492,12 +495,12 @@ The idea is to add to $u$ a small multiple of the harmonic function $\log\abs
 z$, which is $0$ on the unit circle and tends to $-\infty$ at $0$: it pushes the
 values near $0$ below $0$.
 
-Let $K$ be the maximum of $\abs u$ on the compact set $\cl U=\cl\D$. Let
+Let $M$ be the maximum of $\abs u$ on the compact set $\cl U=\cl\D$. Let
 $\eps>0$ and $u_\eps(z)=u(z)+\eps\log\abs z$, a harmonic function on $U$.
-Take $s\in(0,1)$ so small that $\eps\log s\le-K$. On the boundary of the
+Take $s\in(0,1)$ so small that $\eps\log s\le-M$. On the boundary of the
 annulus $\{s<\abs z<1\}$, $u_\eps\le0$: on $\abs z=1$ both terms are $0$, and
-on $\abs z=s$, $u_\eps\le K-K=0$. By \cref{harmonic:thm:maximum}(ii),
-$u_\eps\le0$ on the annulus. This holds for every small $s$, so
+on $\abs z=s$, $u_\eps\le M-M=0$. By \cref{harmonic:thm:maximum}~(ii) with the
+bound $0$, $u_\eps\le0$ on the annulus. This holds for every small $s$, so
 \[
   u(z)\le-\eps\log\abs z\qquad\text{for all }z\in U\text{ and all }\eps>0 .
 \]
@@ -615,7 +618,7 @@ the opposite point $-1$; its mean over the circle is $1$.}
 \end{minipage}
 \end{center}
 
-The weight in Cauchy's formula, $\frac\zeta{\zeta-z}$
+The weight in Cauchy's formula, $\frac\zeta{\zeta-z}$ for $\zeta=e^{it}$
 (p.~\pageref{cauchy-formula:cor:mean-value}), is not real; the proof corrects
 it by adding a term whose integral is $0$.
 
@@ -723,7 +726,7 @@ proof of \cref{harmonic:thm:dirichlet} below.
 $P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$
 for $r=0.5,0.8,0.9$ (blue, from the palest to the darkest), plotted from
 the formula. Each has mean value $1$ over
-a period (the dashed line), as in \cref{harmonic:lem:kernel}(i); as $r\to1$
+a period (the dashed line), as in \cref{harmonic:lem:kernel}~(i); as $r\to1$
 the mass concentrates at $\theta=0$ (the peak is $\frac{1+r}{1-r}=19$ for
 $r=0.9$) and the kernel tends to $0$ away from it, as in (ii).}
 \label{harmonic:fig:poisson}
@@ -790,7 +793,7 @@ real part $u$ is harmonic.
 $\zeta_0=e^{i\theta_0}$ and let $z=re^{i\theta}\in\D$. Since
 $P(re^{i\theta},e^{it})=P_r(\theta-t)$, the substitution $s=\theta-t$ and
 the $2\pi$-periodicity of the integrand give the first equality below; the
-second one follows from \cref{harmonic:lem:kernel}(i):
+second one follows from \cref{harmonic:lem:kernel}~(i):
 \[
   u(z)=\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)\varphi(e^{i(\theta-s)})\dd s,
   \qquad
@@ -819,7 +822,7 @@ For $\frac\delta2\le\abs s\le\pi$, the bracket is at most
 $2\max\abs\varphi$ in modulus, so this part is at most
 $2\max\abs\varphi\cdot\sup_{\delta/2\le\abs s\le\pi}P_r(s)$,
 which is less than $\eps$ for $r$ close enough to $1$, say $r>r_1$, by
-\cref{harmonic:lem:kernel}(ii).
+\cref{harmonic:lem:kernel}~(ii).
 
 So $\abs{u(z)-\varphi(\zeta_0)}<2\eps$ for all $z=re^{i\theta}\in\D$ with
 $r>r_1$ and $\abs{\theta-\theta_0}<\frac\delta2$. For the points
@@ -839,8 +842,7 @@ $\varphi$ on the circle \emph{is} the Poisson integral of $\varphi$; no
 integral needs to be computed when such a function can be guessed.
 \begin{itemize}
   \item For $\varphi(e^{it})=\cos t$, the function $u(x+iy)=x=\Re z$ is harmonic
-  and
-        equals $\cos t$ at $e^{it}$: it is the solution.
+        and equals $\cos t$ at $e^{it}$: it is the solution.
   \item For $\varphi(e^{it})=\cos3t$, the solution is
         $u=\Re(z^3)=x^3-3xy^2$, since $\Re(e^{3it})=\cos3t$.
 \end{itemize}
@@ -958,7 +960,7 @@ function $v$ satisfies it for $0<r<R-\abs{z-c}$
 (\cref{harmonic:thm:mvp}); hence $u-v$ satisfies it for
 $0<r<\min(\rho_z,R-\abs{z-c})$.
 
-By \cref{harmonic:thm:maximum}(ii) with $M=0$, applied on the bounded domain
+By \cref{harmonic:thm:maximum}~(ii) with $M=0$, applied on the bounded domain
 $\ball cR$ to
 $u-v$ and to $v-u$, we get $u-v\le0$ and $v-u\le0$. So $u=v$ on
 $\ball cR$, and $u$ is harmonic there. Every point of $U$ is the centre of
@@ -993,8 +995,8 @@ harmonic on $V$.
 \begin{proof}
 Let $z_0\in V$. Choose a disc $\ball{h(z_0)}\rho\subseteq U$; on it
 $u=\Re f$ with $f$ holomorphic (\cref{harmonic:cor:local}). By continuity
-of $h$ there is a disc $\ball{z_0}\sigma\subseteq V$ that $h$ maps into
-$\ball{h(z_0)}\rho$. On $\ball{z_0}\sigma$,
+of $h$ there is a disc $\ball{z_0}\delta\subseteq V$ that $h$ maps into
+$\ball{h(z_0)}\rho$. On $\ball{z_0}\delta$,
 $u\circ h=\Re(f\circ h)$ is the real part of a holomorphic function;
 therefore, by \cref{harmonic:prop:real-parts}, $u\circ h$ is harmonic there.
 \end{proof}
@@ -1050,7 +1052,8 @@ Random walks give the same picture in the discrete and in the continuous case
 (quoted here): the harmonic solution
 at $i$ is the expected label at the first labelled vertex hit by a random walk
 from $i$ that moves from $j$ to $k$ with probability
-$w_{jk}/\sum_lw_{jl}$. In the same way the solution of the Dirichlet problem at
+$w_{jk}/\sum_\ell w_{j\ell}$. In the same way the solution of the Dirichlet
+problem at
 $z$ is the expected boundary value at the exit point of a Brownian motion
 started at $z$, and $t\mapsto\frac1{2\pi}P(z,e^{it})$ is the density of the
 argument $t$ of the exit point from $\D$.
@@ -1171,10 +1174,11 @@ $\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$, and deduce
 
 \begin{exercise}[The discrete Dirichlet problem]
 \label{harmonic:exr:graph}
-Let $G$ be a finite connected graph with positive symmetric weights, and
-$B\subseteq V$ a non-empty set of ``labelled'' vertices. Call $u\colon V\to\R$
-harmonic at $i\notin B$ if $u(i)$ is the
-weighted mean of its neighbours' values.
+Consider a finite connected graph with vertex set $V$ and symmetric weights
+$w_{ij}\ge0$, positive exactly when $i$ and $j$ are neighbours. Let
+$B\subseteq V$ be a non-empty set of ``labelled'' vertices. Call
+$u\colon V\to\R$ harmonic at $i\notin B$ if $u(i)$ is the
+weighted mean $\sum_jw_{ij}u(j)/\sum_jw_{ij}$ of its neighbours' values.
 Show the maximum principle (if $u$ is harmonic off $B$, then
 $\max_Vu=\max_Bu$), and deduce that for every $y\colon B\to\R$ there is exactly
 one $u$ harmonic off $B$ with $u=y$ on $B$.
