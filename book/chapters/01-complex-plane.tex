@@ -182,7 +182,7 @@ the Euclidean distance between the points $z$ and $w$
 \begin{proposition}[Rules for conjugate and modulus]
 \label{complex-plane:prop:rules}
 For $z,w\in\C$:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}
   \item $\conj{z+w}=\conj z+\conj w$, $\conj{zw}=\conj z\,\conj w$,
         $\conj{\conj z}=z$;
   \item $\Re z=\frac{z+\conj z}2$, $\Im z=\frac{z-\conj z}{2i}$, and $z$ is
@@ -906,7 +906,8 @@ open sets that are in one piece. An open set $U\subseteq\C$ is
 
 \begin{definition}[Domain]
 \label{complex-plane:def:domain}
-A \emph{domain} (or region) is a non-empty open connected subset of $\C$.
+A \emph{domain} is a non-empty open connected subset of $\C$ (some textbooks say
+\emph{region}).
 
 For $a,b\in\C$ the \emph{segment} from $a$ to $b$ is
 $[a,b]=\{(1-t)a+tb:t\in[0,1]\}$. A \emph{polygonal path} from $z_0$ to $z_n$ is
@@ -929,7 +930,7 @@ $z_k$; so the pieces fit together.
 \begin{theorem}[Open connected sets are polygonally connected]
 \label{complex-plane:thm:polygonal}
 Let $U$ be a non-empty open subset of $\C$. The following are equivalent:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}
   \item $U$ is connected;
   \item any two points of $U$ are joined by a polygonal path in $U$;
   \item any two points of $U$ are joined by a staircase path in $U$.
@@ -1035,7 +1036,8 @@ is a domain.
 (a) Let $z,w\in\C\setminus\{0\}$. If the segment $[z,w]$ does not contain $0$, it
 joins $z$ to $w$. If it contains $0$, take a point $c$ outside the line through
 $z$ and $w$: neither $[z,c]$ nor $[c,w]$ contains $0$, and $[z,c]\cup[c,w]$ joins
-$z$ to $w$. So the open set $\C\setminus\{0\}$ is a domain.
+$z$ to $w$. So the open set $\C\setminus\{0\}$, the \emph{punctured plane}, is a
+domain.
 
 For instance $-1$ and $1$ are joined by the staircase path
 $[-1,-1+i]\cup[-1+i,1+i]\cup[1+i,1]$ (\cref{complex-plane:fig:domains}, left).
@@ -1219,9 +1221,8 @@ $x_1+ix_2$ of $\C$ being the point $(x_1,x_2,0)$ of this plane. The line
 through $N$ and a point $P\in S\setminus\{N\}$ meets the plane in exactly
 one point $z$. This defines the \emph{stereographic projection}
 \[
-  \pi\colon S\setminus\{N\}\to\C,\qquad P\mapsto z .
+  \sigma\colon S\setminus\{N\}\to\C,\qquad P\mapsto z .
 \]
-In this section $\pi$ is this map, not the number.
 
 \figureintro{\Cref{complex-plane:fig:stereographic} shows the construction in the
 plane $x_2=0$, for two points.}
@@ -1242,21 +1243,21 @@ plane $x_2=0$, for two points.}
   \node[bookaccent, below, font=\small] at (2.5,0) {$2.5$};
   \node[bookexample, below left, font=\small] at (0.55,0) {$0.5$};
   \node[bookaccent, above right, font=\small] at (0.69,0.72)
-    {$\pi^{-1}(2.5)$};
-  \node[bookexample, right, font=\small] at (0.8,-0.6) {$\pi^{-1}(0.5)$};
+    {$\sigma^{-1}(2.5)$};
+  \node[bookexample, right, font=\small] at (0.8,-0.6) {$\sigma^{-1}(0.5)$};
 \end{tikzpicture}
 \caption{Stereographic projection (\cref{complex-plane:prop:stereographic}),
 in the plane $x_2=0$: the line through the north pole $N$ and a point $P$ of
-the sphere meets the plane $x_3=0$ at $\pi(P)$, between $N$ and $P$ when $P$
+the sphere meets the plane $x_3=0$ at $\sigma(P)$, between $N$ and $P$ when $P$
 is in the lower hemisphere, beyond $P$ when $P$ is in the upper one. The points
-of the sphere are computed from the formula for $\pi^{-1}$ in
+of the sphere are computed from the formula for $\sigma^{-1}$ in
 \cref{complex-plane:prop:stereographic}: for $z=2.5$,
-$\abs z^2+1=7.25$ and $\pi^{-1}(2.5)=\bigl(\frac5{7.25},0,
+$\abs z^2+1=7.25$ and $\sigma^{-1}(2.5)=\bigl(\frac5{7.25},0,
 \frac{5.25}{7.25}\bigr)\approx(0.69,0,0.72)$ (blue); for $z=0.5$,
-$\abs z^2+1=1.25$ and $\pi^{-1}(0.5)=\bigl(\frac1{1.25},0,
+$\abs z^2+1=1.25$ and $\sigma^{-1}(0.5)=\bigl(\frac1{1.25},0,
 \frac{-0.75}{1.25}\bigr)=(0.8,0,-0.6)$ (orange). Points outside the unit
 circle go to the upper hemisphere, points inside to the lower one, and
-$\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
+$\abs z\to\infty$ pushes $\sigma^{-1}(z)$ towards $N$.}
 \label{complex-plane:fig:stereographic}
 \end{figure}
 
@@ -1265,22 +1266,23 @@ $\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
 \label{complex-plane:prop:stereographic}
 For $(x_1,x_2,x_3)\in S\setminus\{N\}$,
 \[
-  \pi(x_1,x_2,x_3)=\frac{x_1+ix_2}{1-x_3},
+  \sigma(x_1,x_2,x_3)=\frac{x_1+ix_2}{1-x_3},
 \]
-and $\pi$ is a bijection of $S\setminus\{N\}$ onto $\C$ with inverse
+and $\sigma$ is a bijection of $S\setminus\{N\}$ onto $\C$ with inverse
 \[
-  \pi^{-1}(z)=\Bigl(\frac{2\Re z}{\abs z^2+1},\ \frac{2\Im z}{\abs z^2+1},\
+  \sigma^{-1}(z)=\Bigl(\frac{2\Re z}{\abs z^2+1},\ \frac{2\Im z}{\abs z^2+1},\
   \frac{\abs z^2-1}{\abs z^2+1}\Bigr).
 \]
-Both maps are continuous, and $\abs{\pi(P)}\to\infty$ if and only if $P\to N$.
+Both maps are continuous, and $\abs{\sigma(P)}\to\infty$ if and only if $P\to
+N$.
 
-Extending $\pi$ by $\pi(N)=\infty$ gives a bijection $S\to\Chat$, under which
-the basic neighbourhoods of $\infty$ correspond to the caps
+Extending $\sigma$ by $\sigma(N)=\infty$ gives a bijection $S\to\Chat$, under
+which the basic neighbourhoods of $\infty$ correspond to the caps
 $\{(x_1,x_2,x_3)\in S:x_3>c\}$, $-1<c<1$, around $N$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the formula for $\pi$.}
+\emph{Step 1: the formula for $\sigma$.}
 The points of the line through $N$ and $P=(x_1,x_2,x_3)$, $x_3\ne1$, are
 $N+t(P-N)=(tx_1,tx_2,1+t(x_3-1))$, $t\in\R$. The third coordinate vanishes for
 $t=\frac1{1-x_3}$ only; so the line meets the plane $x_3=0$ at the point
@@ -1288,8 +1290,8 @@ $\bigl(\frac{x_1}{1-x_3},\frac{x_2}{1-x_3},0\bigr)$, which is the complex number
 $\frac{x_1+ix_2}{1-x_3}$.
 
 \emph{Step 2: the inverse.}
-Let $z=a+ib$ and write $\sigma(z)$ for the right side of the formula
-claimed for $\pi^{-1}(z)$. The points of the line through $N$ and $(a,b,0)$
+Let $z=a+ib$ and write $\tau(z)$ for the right side of the formula
+claimed for $\sigma^{-1}(z)$. The points of the line through $N$ and $(a,b,0)$
 are $N+s\bigl((a,b,0)-N\bigr)=(sa,sb,1-s)$, $s\in\R$. Such a point is on $S$ if
 and only if $s^2(a^2+b^2)+(1-s)^2=1$. Since $a^2+b^2=\abs z^2$, this equation is
 \[
@@ -1302,28 +1304,28 @@ with the coordinates
   sa=\frac{2a}{\abs z^2+1},\qquad sb=\frac{2b}{\abs z^2+1},\qquad
   1-s=\frac{\abs z^2+1-2}{\abs z^2+1}=\frac{\abs z^2-1}{\abs z^2+1},
 \]
-which is $\sigma(z)$; and $\sigma(z)\ne N$, since the third coordinate of
-$\sigma(z)$ is $<1$.
+which is $\tau(z)$; and $\tau(z)\ne N$, since the third coordinate of
+$\tau(z)$ is $<1$.
 
 So the line through $N$ and $(a,b,0)$ meets
-$S\setminus\{N\}$ in exactly one point, $\sigma(z)$.
+$S\setminus\{N\}$ in exactly one point, $\tau(z)$.
 
-\emph{$\pi(\sigma(z))=z$.} The point $\sigma(z)$ lies on the line through
+\emph{$\sigma(\tau(z))=z$.} The point $\tau(z)$ lies on the line through
 $N$ and $(a,b,0)$. The third coordinate $1-s$ of a point of this line
 vanishes only for $s=1$, so the line meets the plane $x_3=0$ only at
-$(a,b,0)$; by the definition of $\pi$, $\pi(\sigma(z))=a+ib=z$.
+$(a,b,0)$; by the definition of $\sigma$, $\sigma(\tau(z))=a+ib=z$.
 
-\emph{$\sigma(\pi(P))=P$ for $P\in S\setminus\{N\}$.} The line through $N$
-and $\pi(P)$ is the line through $N$ and $P$. By the computation above,
-the only point of this line on $S\setminus\{N\}$ is $\sigma(\pi(P))$; since
-$P$ is such a point, $\sigma(\pi(P))=P$.
+\emph{$\tau(\sigma(P))=P$ for $P\in S\setminus\{N\}$.} The line through $N$
+and $\sigma(P)$ is the line through $N$ and $P$. By the computation above,
+the only point of this line on $S\setminus\{N\}$ is $\tau(\sigma(P))$; since
+$P$ is such a point, $\tau(\sigma(P))=P$.
 
-Hence $\pi$ is a bijection with inverse $\sigma$. Both maps are continuous,
+Hence $\sigma$ is a bijection with inverse $\tau$. Both maps are continuous,
 because their coordinates are quotients of continuous functions whose
 denominators $1-x_3$ (on $S\setminus\{N\}$) and $\abs z^2+1$ do not vanish.
 
 \emph{Step 3: neighbourhoods of $N$ and of $\infty$.}
-Let $P=(x_1,x_2,x_3)\in S\setminus\{N\}$ and $z=\pi(P)$. Since
+Let $P=(x_1,x_2,x_3)\in S\setminus\{N\}$ and $z=\sigma(P)$. Since
 $x_1^2+x_2^2=1-x_3^2=(1-x_3)(1+x_3)$,
 \[
   \abs{z}^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}
@@ -1332,7 +1334,7 @@ $x_1^2+x_2^2=1-x_3^2=(1-x_3)(1+x_3)$,
 \]
 Recall that $-1\le x_3<1$. The first quantity tends to $\infty$ if and only if
 $x_3\to1$, and the second tends to $0$ if and only if $x_3\to1$; therefore
-$\abs{\pi(P)}\to\infty$ if and only if $P\to N$.
+$\abs{\sigma(P)}\to\infty$ if and only if $P\to N$.
 
 For $R>0$,
 \[
@@ -1344,14 +1346,14 @@ $\{P\in S:x_3>c\}$ with $c=\frac{R^2-1}{R^2+1}$. When $R$ runs through
 $(0,\infty)$, the number $c=1-\frac2{R^2+1}$ runs through $(-1,1)$.
 \end{proof}
 
-\paragraph{With numbers.} The formula for $\pi^{-1}$ sends $0$ to the south pole
-$(0,0,-1)$, and a point $z$ with $\abs z=1$ to the point $(\Re z,\Im z,0)$ of the
-equator, for instance $i$ to $(0,1,0)$. For $z=1+i$, $\abs z^2=2$ and
+\paragraph{With numbers.} The formula for $\sigma^{-1}$ sends $0$ to the south
+pole $(0,0,-1)$, and a point $z$ with $\abs z=1$ to the point $(\Re z,\Im z,0)$
+of the equator, for instance $i$ to $(0,1,0)$. For $z=1+i$, $\abs z^2=2$ and
 \[
-  \pi^{-1}(1+i)=\Bigl(\frac23,\ \frac23,\ \frac13\Bigr),\qquad
+  \sigma^{-1}(1+i)=\Bigl(\frac23,\ \frac23,\ \frac13\Bigr),\qquad
   \Bigl(\frac23\Bigr)^2+\Bigl(\frac23\Bigr)^2+\Bigl(\frac13\Bigr)^2=1 ;
 \]
-and back, $\pi\bigl(\frac23,\frac23,\frac13\bigr)
+and back, $\sigma\bigl(\frac23,\frac23,\frac13\bigr)
 =\dfrac{\frac23+\frac23i}{1-\frac13}=1+i$.
 
 \bookroom{16\baselineskip}
@@ -1361,9 +1363,10 @@ defines a metric on $\Chat$.
 
 \begin{proposition}[Chordal metric]
 \label{complex-plane:prop:chordal}
-For $z,w\in\Chat$ let $\chi(z,w)=\norm{\pi^{-1}(z)-\pi^{-1}(w)}_{\R^3}$ be the
-\emph{chordal distance}, with $\pi^{-1}(\infty)=N$: the length of the chord, a
-straight segment of $\R^3$, between the two points of the sphere. For $z,w\in\C$,
+For $z,w\in\Chat$ let $\chi(z,w)=\norm{\sigma^{-1}(z)-\sigma^{-1}(w)}_{\R^3}$ be
+the \emph{chordal distance}, with $\sigma^{-1}(\infty)=N$: the length of the
+chord, a straight segment of $\R^3$, between the two points of the sphere. For
+$z,w\in\C$,
 \[
   \chi(z,w)=\frac{2\abs{z-w}}{\sqrt{1+\abs z^2}\sqrt{1+\abs w^2}},\qquad
   \chi(z,\infty)=\frac2{\sqrt{1+\abs z^2}}.
@@ -1376,9 +1379,10 @@ $\chi(z_n,\infty)\to0$. The open sets of $(\Chat,\chi)$ are exactly the open set
 
 \begin{proof}
 \emph{Step 1: the formula for finite $z,w$.}
-Let $P=\pi^{-1}(z)$, $Q=\pi^{-1}(w)$, and write $P\cdot Q$ for the dot product of
-$\R^3$. Since $\norm P=\norm Q=1$,
-$\norm{P-Q}^2=\norm P^2-2P\cdot Q+\norm Q^2=2-2P\cdot Q$. With the formula for $\pi^{-1}$,
+Let $P=\sigma^{-1}(z)$, $Q=\sigma^{-1}(w)$, and write $P\cdot Q$ for the dot
+product of $\R^3$. Since $\norm P=\norm Q=1$,
+$\norm{P-Q}^2=\norm P^2-2P\cdot Q+\norm Q^2=2-2P\cdot Q$. With the formula for
+$\sigma^{-1}$,
 \[
   P\cdot Q=\frac{4\Re(z\conj w)+(\abs z^2-1)(\abs w^2-1)}
   {(\abs z^2+1)(\abs w^2+1)},
@@ -1405,30 +1409,31 @@ $x_3=\frac{\abs z^2-1}{\abs z^2+1}$,
 \]
 
 \emph{Step 3: the metric and its topology.}
-Write $\pi^{-1}$ also for the extended bijection $\Chat\to S$, with
-$\pi^{-1}(\infty)=N$.
+Write $\sigma^{-1}$ also for the extended bijection $\Chat\to S$, with
+$\sigma^{-1}(\infty)=N$.
 
 The function $\chi$ is a metric. If $\chi(z,w)=0$, then
-$\pi^{-1}(z)=\pi^{-1}(w)$ and $z=w$, because $\pi^{-1}$ is injective. The
-symmetry and the triangle inequality of $\chi$ are those of the Euclidean
-distance of $\R^3$, applied to the points $\pi^{-1}(z)$, $\pi^{-1}(w)$ and
-$\pi^{-1}(u)$ for $z,w,u\in\Chat$.
+$\sigma^{-1}(z)=\sigma^{-1}(w)$ and $z=w$, because $\sigma^{-1}$ is injective.
+The symmetry and the triangle inequality of $\chi$ are those of the Euclidean
+distance of $\R^3$, applied to the points $\sigma^{-1}(z)$, $\sigma^{-1}(w)$ and
+$\sigma^{-1}(u)$ for $z,w,u\in\Chat$.
 
 The space $(\Chat,\chi)$ is compact. By the definition of $\chi$, the bijection
-$\pi^{-1}\colon(\Chat,\chi)\to S$ preserves distances, and $S$ is compact
+$\sigma^{-1}\colon(\Chat,\chi)\to S$ preserves distances, and $S$ is compact
 (closed and bounded in $\R^3$); therefore $(\Chat,\chi)$ is compact.
 
 On $\C$, the metrics $\chi$ and $(z,w)\mapsto\abs{z-w}$ have the same convergent
-sequences. If $\abs{z_n-z}\to0$, then $\pi^{-1}(z_n)\to\pi^{-1}(z)$ by the
-continuity of $\pi^{-1}$ on $\C$, that is, $\chi(z_n,z)\to0$. Conversely, if
-$\chi(z_n,z)\to0$ with $z_n,z\in\C$, then $\pi^{-1}(z_n)\to\pi^{-1}(z)$ in
-$S\setminus\{N\}$, and the continuity of $\pi$ on $S\setminus\{N\}$ gives
+sequences. If $\abs{z_n-z}\to0$, then $\sigma^{-1}(z_n)\to\sigma^{-1}(z)$ by the
+continuity of $\sigma^{-1}$ on $\C$, that is, $\chi(z_n,z)\to0$. Conversely, if
+$\chi(z_n,z)\to0$ with $z_n,z\in\C$, then $\sigma^{-1}(z_n)\to\sigma^{-1}(z)$ in
+$S\setminus\{N\}$, and the continuity of $\sigma$ on $S\setminus\{N\}$ gives
 $z_n\to z$.
 
 Two metrics on the same set with the same convergent sequences
 have the same closed sets, because a set is closed if and only if it contains the
-limits of its convergent sequences (\topobook{}, Theorem~5.16(iii)); hence they
-have the same open sets. Therefore $\chi$ induces the usual topology on $\C$.
+limits of its convergent sequences (\topobook{}, Theorem~5.16~(iii)); hence
+they have the same open sets. Therefore $\chi$ induces the usual topology on
+$\C$.
 
 Near $\infty$: the formula for $\chi(z,\infty)$ shows that
 $\chi(z_n,\infty)\to0$ if and only if $\abs{z_n}\to\infty$. For $0<r<2$ and
@@ -1647,7 +1652,8 @@ $K\setminus\{0\}$, where $K$ is a circle or a line of $\C$, onto itself.
 \label{complex-plane:exr:inversion}
 Let $J\colon\Chat\to\Chat$ be the inversion of
 \cref{complex-plane:prop:inversion}. Describe $J$ as a map of the sphere
-$S$: show that $\pi^{-1}(J(z))$ is obtained from $\pi^{-1}(z)$ by a rotation.
+$S$: show that $\sigma^{-1}(J(z))$ is obtained from $\sigma^{-1}(z)$ by a
+rotation.
 \end{exercise}
 
 \begin{exercise}[Staircase paths and the components of an open set]
