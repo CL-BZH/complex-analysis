@@ -10,7 +10,7 @@ z=\frac1z+\sum\frac{2z}{z^2-n^2}$ and $\sin\pi z=\pi
 z\prod(1-\frac{z^2}{n^2})$. The Gamma function extends to a meromorphic
 function with simple poles at $0,-1,-2,\dots$, satisfies the reflection
 formula, and $1/\Gamma$ is entire. Zeta extends to $\C$ with a single pole at
-$1$, and its values at negative integers are Bernoulli numbers.}
+$1$, and its values at $0,-1,-2,\dots$ are given by the Bernoulli numbers.}
 
 \esssection{Infinite products}
 
@@ -114,14 +114,14 @@ constant is $1$ by letting $z\to0$.
 \begin{essthm}[3]{Holomorphic integrals}{entire:lem:integral}
 Let $U\subseteq\C$ be open, $[a,b]\subset\R$ a compact interval, and
 $\phi\colon[a,b]\times U\to\C$ continuous and holomorphic in $z\in U$ for each
-$t\in[a,b]$. Then $\Phi(z)=\int_a^b \phi(t,z)\dd t$ is holomorphic on $U$; if
-moreover $\partial_z\phi$ is continuous on $[a,b]\times U$, then
+$t\in[a,b]$. Then $\Phi(z)=\int_a^b \phi(t,z)\dd t$ is holomorphic on $U$,
+$\partial_z\phi$ is continuous on $[a,b]\times U$, and
 $\Phi'(z)=\int_a^b\partial_z\phi(t,z) \dd t$.
 \end{essthm}
 
 \begin{essdef}[3]{Gamma function}{entire:def:gamma}
 For $\Re z>0$, $\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t$, where
-$t^{z-1}=e^{(z-1)\ln t}$.
+$t^{z-1}=e^{(z-1)\log t}$.
 \end{essdef}
 
 \bookroom{12\baselineskip}
@@ -162,12 +162,12 @@ removable singularities, with simple zeros, at the poles of $\Gamma$.
 Let $\Gamma$ be the meromorphic extension to $\C$ of
 $\int_0^\infty t^{z-1}e^{-t}\dd t$, $\Re z>0$, so that $1/\Gamma$ is
 entire (\bk{entire:thm:gamma}). For all $z\in\C$, with
-$n^z=e^{z\ln n}$,
+$n^z=e^{z\log n}$,
 \[
 \frac1{\Gamma(z)}=\lim_{n\to\infty}\frac{z(z+1)\cdots(z+n)}{n!\,n^z}=
 ze^{\gamma z}\prod_{k\ge1}\Bigl(1+\frac zk\Bigr)e^{-z/k},
 \]
-where $\gamma=\lim(1+\frac12+\dots+\frac1n-\ln n)$ is Euler's constant.
+where $\gamma=\lim(1+\frac12+\dots+\frac1n-\log n)$ is Euler's constant.
 Taking logarithmic derivatives gives the digamma function $\psi=
 \frac{\Gamma'}\Gamma=-\gamma-\frac1z+\sum_{k\ge1}\bigl(\frac1k-\frac1
 {z+k}\bigr)$ on $\C\setminus\{0,-1,-2,\dots\}$.
@@ -251,7 +251,8 @@ $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for $m\ge1$.
         $\psi'(z)=\sum_{k\ge0}(z+k)^{-2}$, $\psi'(1)=\frac{\pi^2}6$ and
         $\Gamma'(1)=-\gamma$ (\stars{1}).
   \item \exr{entire:exr:duplication}: $\Gamma(z)\Gamma(z+\frac12)=
-        2^{1-2z}\sqrt\pi\,\Gamma(2z)$ (\stars{1}).
+        2^{1-2z}\sqrt\pi\,\Gamma(2z)$ for $2z\notin\{0,-1,-2,\dots\}$
+        (\stars{1}).
   \item \exr{entire:exr:zeta-values}: $\zeta(-3)=\frac1{120}$, and
         $\zeta<0$ on $(0,1)$ (\stars{1}).
 \end{tight}

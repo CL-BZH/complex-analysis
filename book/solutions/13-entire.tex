@@ -33,7 +33,7 @@ $2$ in exactly one way.)
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:euler-product}
-Let $\Re s=\sigma>1$; recall $n^{-s}=e^{-s\ln n}$ and
+Let $\Re s=\sigma>1$; recall $n^{-s}=e^{-s\log n}$ and
 $\abs{n^{-s}}=n^{-\sigma}$.
 
 \emph{Step 1: one prime.} For a prime $p$, $\abs{p^{-s}}=p^{-\sigma}<1$,
@@ -49,7 +49,7 @@ products of one term from each:
   =\sum_{k_1,\dots,k_r\ge0}q_1^{-k_1s}\cdots q_r^{-k_rs}
   =\sum_{k_1,\dots,k_r\ge0}\bigl(q_1^{k_1}\cdots q_r^{k_r}\bigr)^{-s},
 \]
-because $\ln(q_1^{k_1}\cdots q_r^{k_r})=\sum_ik_i\ln q_i$. Let $N_x$ be
+because $\log(q_1^{k_1}\cdots q_r^{k_r})=\sum_ik_i\log q_i$. Let $N_x$ be
 the set of integers $n\ge1$ all of whose prime factors are $\le x$. By
 unique factorisation, every $n\in N_x$ is $q_1^{k_1}\cdots q_r^{k_r}$ for
 exactly one $(k_1,\dots,k_r)$. Hence
@@ -126,11 +126,11 @@ $\cos\frac\pi4=\frac1{\sqrt2}$:
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:prescribed}
-Remark~\ref*{book-entire:rem:genus} applies to the sequence $a_n=\sqrt n$
+Proposition~\ref*{book-entire:rem:genus} applies to the sequence $a_n=\sqrt n$
 and the integer $p\ge0$ when $\sum_n\abs{a_n}^{-p-1}<\infty$. Here
-$\abs{a_n}^{-p-1}=n^{-(p+1)/2}$, and $\sum_nn^{-(p+1)/2}<\infty$ iff
-$\frac{p+1}2>1$, iff $p>1$. So the smallest integer $p$ for which the
-remark applies is $p=2$, and by the remark
+$\abs{a_n}^{-p-1}=n^{-(p+1)/2}$, and $\sum_nn^{-(p+1)/2}<\infty$ if and only if
+$\frac{p+1}2>1$, that is, $p>1$. So the smallest integer $p$ for which the
+proposition applies is $p=2$, and by the proposition
 \[
   f(z)=\prod_{n\ge1}E_2\Bigl(\frac z{\sqrt n}\Bigr)
   =\prod_{n\ge1}\Bigl(1-\frac z{\sqrt n}\Bigr)
@@ -141,7 +141,7 @@ with the order $1$, since each occurs once in the sequence.
 
 With $p=1$ the product does not converge. For real $x>0$ and $n>x^2$,
 put $w=\frac x{\sqrt n}\in(0,1)$; then
-$\ln E_1(w)=\ln(1-w)+w=-\sum_{j\ge2}\frac{w^j}j\le-\frac{w^2}2
+$\log E_1(w)=\log(1-w)+w=-\sum_{j\ge2}\frac{w^j}j\le-\frac{w^2}2
 =-\frac{x^2}{2n}$. Since $\sum_n\frac{x^2}{2n}=\infty$, the logarithms of
 the partial products of $\prod_{n>x^2}E_1(x/\sqrt n)$ tend to $-\infty$,
 and the partial products tend to $0$ although no factor vanishes: the
@@ -230,8 +230,8 @@ $\Gamma(\frac52)=\frac{3\sqrt\pi}4$.
 $V=\C\setminus\{0,-1,-2,\dots\}$, a domain
 (Lemma~\ref*{book-laurent:lem:discrete}) that is symmetric under
 conjugation. For $\Re z>0$ and $t>0$,
-$\conj{t^{z-1}}=\conj{e^{(z-1)\ln t}}=e^{(\bar z-1)\ln t}=t^{\bar z-1}$
-because $\ln t$ is real; conjugating under the integral sign,
+$\conj{t^{z-1}}=\conj{e^{(z-1)\log t}}=e^{(\bar z-1)\log t}=t^{\bar z-1}$
+because $\log t$ is real; conjugating under the integral sign,
 $\conj{\Gamma(z)}=\Gamma(\bar z)$. The function
 $G(z)=\conj{\Gamma(\bar z)}$ is holomorphic on $V$: for $z\in V$,
 \[
@@ -263,7 +263,7 @@ Hence
 % ---------------------------------------------------------------------
 \solution{entire:exr:digamma}
 We use the formula of the book
-(p.~\pageref*{book-entire:digamma}), valid on
+(Proposition~\ref*{book-entire:prop:digamma}), valid on
 $V=\C\setminus\{0,-1,-2,\dots\}$:
 \[
   \psi(z)=\frac{\Gamma'(z)}{\Gamma(z)}
@@ -312,7 +312,7 @@ $\Gamma'(1)=\psi(1)\Gamma(1)=-\gamma\cdot0!=-\gamma$.
 \solution{entire:exr:duplication}
 Let $z\in\C$ with $2z\notin\{0,-1,-2,\dots\}$; then none of $z$,
 $z+\frac12$, $2z$ is a pole of $\Gamma$, and the identity to prove makes
-sense. Here $n^w=e^{w\ln n}$.
+sense. Here $n^w=e^{w\log n}$.
 
 \emph{Step 1: three uses of Gauss's formula.} Let
 \[
@@ -347,7 +347,7 @@ $z+i+\frac12$ of $D_2$ ($i=0,\dots,n$).
   =\lim_{n\to\infty}\Bigl(\frac n{2n+1}\Bigr)^{2z}c_n,
   \qquad c_n=\frac{(n!)^2\,2^{2n+2}\sqrt n}{(2n+1)!}.
 \]
-The first factor is $e^{2z\ln\frac n{2n+1}}\to e^{2z\ln\frac12}=2^{-2z}
+The first factor is $e^{2z\log\frac n{2n+1}}\to e^{2z\log\frac12}=2^{-2z}
 \ne0$. So $c_n$, the quotient of two convergent sequences the second of
 which has a non-zero limit, converges to a limit $C$; and $C$ does not
 depend on $z$, because $c_n$ does not. Hence
@@ -401,7 +401,7 @@ Theorem~\ref*{book-cauchy-formula:thm:weierstrass}, its sum $H$ is
 holomorphic on $\{\Re s>0\}$, and $H=\eta$ for $\Re s>1$.
 
 \emph{Step 3: the identity on $\Re s>0$.} The functions
-$(1-2^{1-s})\zeta(s)$ and $H(s)$ are holomorphic on the domain
+$s\mapsto(1-2^{1-s})\zeta(s)$ and $H$ are holomorphic on the domain
 $W=\{\Re s>0\}\setminus\{1\}$ (Theorem~\ref*{book-entire:thm:zeta};
 $W$ is a domain by Lemma~\ref*{book-laurent:lem:discrete}), and they
 agree on the open subset $\{\Re s>1\}$ by Steps~1 and~2. Therefore, by
