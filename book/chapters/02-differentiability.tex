@@ -677,6 +677,7 @@ $\frac{\partial}{\partial\conj z}x^2=\frac14(2z+2\conj z)=x$; and directly, for
 $f=x^2$, $\frac12(f_x+if_y)=\frac12(2x+0)=x$.
 
 \begin{mlthread}[Optimising real losses of complex parameters]
+\pagelabel{differentiability:box:real-loss}%
 Complex-valued networks (for radar, MRI reconstruction or audio spectra)
 and the complex weights of some sequence models are trained by minimising a
 real loss $L$; on a domain, a real-valued function is holomorphic only if it is
@@ -1075,6 +1076,7 @@ above, multiplied by $2\sqrt2$, give indeed the area $8\cdot0.1^2$.
 
 \bookroom{30\baselineskip}
 \begin{intuition}
+\pagelabel{differentiability:box:level-curves}%
 Level curves of $u$ and $v$ cross at right angles where $f'\ne0$. Their
 normals are $\nabla u=(u_x,u_y)$ and $\nabla v=(v_x,v_y)=(-u_y,u_x)$, and
 $\nabla u\cdot\nabla v=-u_xu_y+u_yu_x=0$.

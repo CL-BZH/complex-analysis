@@ -1,263 +1,460 @@
 % Essentials of Chapter 2: Complex Differentiability
-\esschapter{ch:differentiability}{Complex Differentiability}{A function
-is complex differentiable when its difference quotient has a limit as $h$
-tends to $0$ in $\C$, from every direction at once. In coordinates this
-is real differentiability plus the Cauchy--Riemann equations, that is,
-$\partial f/\partial\conj z=0$: the differential is a rotation composed
-with a dilation, or zero. Hence holomorphic maps preserve angles where $f'\ne0$, and
-a holomorphic function on a domain with zero derivative, or with constant
-real part, imaginary part or modulus, is constant.}
+\esschapter{ch:differentiability}{Complex Differentiability}{A function is
+complex differentiable at a point when its difference quotient has a limit as
+the increment $h$ tends to $0$ in $\C$, from every direction at once. In
+coordinates this means real differentiability and the Cauchy--Riemann equations:
+the differential is a rotation composed with a dilation, or zero. Hence a
+holomorphic function preserves angles where its derivative is not zero, and, on
+a domain, a holomorphic function with zero derivative, or with constant real
+part, imaginary part or modulus, is constant.}
 
 \esssection{The complex derivative}
 
-\begin{essdef}[3]{Complex derivative, holomorphic function}{differentiability:def:holomorphic}
+\begin{essdef}[3]{Complex derivative, holomorphic
+function}{differentiability:def:holomorphic}
 Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. The function $f$ is
-complex differentiable at $a$ if the limit
-$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$, over $h\in\C\setminus\{0\}$ with
-$a+h\in U$, exists in $\C$. It is holomorphic on $U$ if it is complex
-differentiable at every point of $U$; $\Hol(U)$ is the set of holomorphic
-functions on $U$. A function holomorphic on all of $\C$ is entire. A function is
-holomorphic at a point $a$ if it is holomorphic on some open set that contains
-$a$.
+\emph{complex differentiable} at $a$ if the limit
+\[
+  f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\qquad(h\in\C\setminus\{0\},\ a+h\in U)
+\]
+exists in $\C$; the number $f'(a)$ is the \emph{derivative} of $f$ at $a$.
+\begin{itemize}
+  \item $f$ is \emph{holomorphic} on $U$ if it is complex differentiable at
+        every point of $U$; $\Hol(U)$ is the set of holomorphic functions on $U$.
+  \item A function that is holomorphic on all of $\C$ is \emph{entire}.
+  \item A function is \emph{holomorphic at} a point $a$ if it is defined and
+        holomorphic on some open set that contains $a$.
+\end{itemize}
 \end{essdef}
 
-\begin{essthm}[2]{Linear approximation, continuity}{differentiability:prop:linear}
+\begin{essthm}[2]{Linear approximation,
+continuity}{differentiability:prop:linear}
 Let $U\subseteq\C$ be open, $f\colon U\to\C$, $a\in U$ and $c\in\C$. Then $f$ is
 complex differentiable at $a$ with $f'(a)=c$ if and only if
 \[
-f(a+h)=f(a)+ch+\eps(h)h\qquad\text{with }\eps(h)\to0\text{ as }h\to0.
+  f(a+h)=f(a)+ch+\eps(h)h\qquad\text{with }\eps(0)=0\text{ and }
+  \eps(h)\to0\text{ as }h\to0 .
 \]
 In particular, a function that is complex differentiable at $a$ is continuous at
 $a$.
+
+For example, for $f(z)=z^2$ and $a=1+i$,
+\[
+  f(1+i+h)=2i+(2+2i)h+h^2 ;
+\]
+here $f'(1+i)=2+2i$ and $\eps(h)=h$.
 \end{essthm}
 
-\begin{essex}[1]{Powers, conjugate, modulus squared}{differentiability:ex:powers}
-\begin{tight}
-  \item For $n\ge1$, $z^n$ is entire with derivative $nz^{n-1}$, by the
-        binomial formula.
-  \item $\conj z$ is nowhere complex differentiable: the quotient
-        $\conj h/h$ is $1$ for real $h$ and $-1$ for imaginary $h$
-        (\bk{differentiability:ex:conjugate}).
-  \item $\abs z^2$ is complex differentiable at $0$ only, with derivative $0$,
-        so it is holomorphic on no non-empty open set
-        (\bk{differentiability:ex:modulus-squared}).
-\end{tight}
+\begin{essex}[2]{Powers, conjugate, modulus
+squared}{differentiability:ex:powers}
+\begin{itemize}
+  \item For $n\ge1$, the function $z\mapsto z^n$ is entire, with derivative
+        $nz^{n-1}$ (binomial formula).
+  \item The function $z\mapsto\conj z$ is nowhere complex differentiable. At
+        every point the quotient is $\conj h/h$, which is $1$ for real $h$ and
+        $-1$ for imaginary $h$ (\bk{differentiability:ex:conjugate}).
+  \item The function $z\mapsto\abs z^2=z\conj z$ is complex differentiable at $0$
+        only, with derivative $0$. So it is not holomorphic at $0$, nor on any
+        non-empty open set (\bk{differentiability:ex:modulus-squared}).
+\end{itemize}
 \end{essex}
 
-\begin{essthm}[1]{Rules of differentiation}{differentiability:prop:rules}
-Let $U\subseteq\C$ be open, $f,g\colon U\to\C$ complex differentiable at $a\in
-U$, and $\lambda\in\C$. Then $f+g$, $\lambda f$, $fg$ and, if $g(a)\ne0$,
-$f/g$ are complex differentiable at $a$, with the usual formulas
-$(fg)'=f'g+fg'$ and $(f/g)'=(f'g-fg')/g^2$. If $f$ is complex differentiable
-at $a$ and $g$, defined on an open set containing the values of $f$, is
-complex differentiable at $f(a)$, then $(g\circ f)'(a)=g'(f(a))f'(a)$.
+\begin{essthm}[2]{Rules of differentiation}{differentiability:prop:rules}
+Let $U\subseteq\C$ be open, $a\in U$, $\lambda\in\C$, and let
+$f,g\colon U\to\C$ be complex differentiable at $a$. Then $f+g$, $\lambda f$,
+$fg$ and, if $g(a)\ne0$, $f/g$ are complex differentiable at $a$, with
+\[
+  (f+g)'=f'+g',\quad(\lambda f)'=\lambda f',\quad(fg)'=f'g+fg',\quad
+  \Bigl(\frac fg\Bigr)'=\frac{f'g-fg'}{g^2}\qquad\text{at }a .
+\]
+
+\emph{Chain rule.} Let $f\colon U\to\C$ be complex differentiable at $a$ and
+$g\colon V\to\C$ complex differentiable at $f(a)$, where $V$ is open and
+$f(U)\subseteq V$. Then $g\circ f$ is complex differentiable at $a$ and
+\[
+  (g\circ f)'(a)=g'(f(a))\,f'(a) .
+\]
+
+So polynomials are entire, and a quotient $p/q$ of polynomials is holomorphic on
+$\{z:q(z)\ne0\}$. For example, $(1/z)'=-1/z^2$ on $\C\setminus\{0\}$.
 \end{essthm}
 
-\begin{essthm}[3]{Derivative of an inverse function}{differentiability:prop:inverse}
+\begin{essthm}[2]{Derivative of an inverse
+function}{differentiability:prop:inverse}
 Let $U$, $V$ be open subsets of $\C$, $f\colon U\to V$ a bijection with
 continuous inverse $g$, and $b\in V$. If $f$ is complex differentiable at
 $a=g(b)$ with $f'(a)\ne0$, then $g$ is complex differentiable at $b$ and
-$g'(b)=1/f'(g(b))$.
+\[
+  g'(b)=\frac1{f'(g(b))} .
+\]
+For example, $f(z)=z^2$ is a bijection of $\{z:\Re z>0\}$ onto
+$\C\setminus(-\infty,0]$ with a continuous inverse, a square root $g$; hence
+$g'(w)=\frac1{2g(w)}$ (\exr{differentiability:exr:inverse}).
 \end{essthm}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{Complex differentiable at a point does not mean holomorphic at this
+        point.} The function $z\mapsto\abs z^2$ is complex differentiable at $0$
+        and at no other point.
+  \item \emph{Infinitely differentiable in $x$ and $y$ does not mean
+        holomorphic.} The function $z\mapsto\conj z$ is real-linear and nowhere
+        complex differentiable.
+  \item \emph{The derivative of an inverse needs $f'(a)\ne0$.} The map
+        $f(z)=z\abs z$ is a bijection of $\C$ onto $\C$ with continuous inverse
+        $g$, $g(0)=0$ and $g(w)=w/\sqrt{\abs w}$ for $w\ne0$. Here $f'(0)=0$, and
+        $g$ is not complex differentiable at $0$, because
+        $\frac{g(k)-g(0)}k=\frac1{\sqrt{\abs k}}\to\infty$ as $k\to0$.
+\end{itemize}
+\end{esspitfall}
 
 \esssection{The Cauchy--Riemann equations}
 
-\begin{essthm}[3]{Cauchy--Riemann equations, necessity}{differentiability:thm:cr-necessary}
-Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$. If $f$ is complex
-differentiable at $a=\alpha+i\beta\in U$, then the
-partial derivatives of $u$ and $v$ exist at $(\alpha,\beta)$ and satisfy
-$u_x=v_y$ and $u_y=-v_x$ there; moreover $f'(a)=u_x+iv_x=v_y-iu_y$.
+\begin{essthm}[3]{Cauchy--Riemann equations,
+necessity}{differentiability:thm:cr-necessary}
+Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$ with $u=\Re f$ and
+$v=\Im f$, seen as functions of $(x,y)$. If $f$ is complex differentiable at
+$a=\alpha+i\beta\in U$, then the partial derivatives of $u$ and $v$ exist at
+$(\alpha,\beta)$ and satisfy
+\[
+  u_x=v_y,\qquad u_y=-v_x\qquad\text{at }(\alpha,\beta) .
+\]
+Moreover $f'(a)=u_x+iv_x=v_y-iu_y$.
+
+For example, $z^2$ has $u=x^2-y^2$ and $v=2xy$; then $u_x=2x=v_y$,
+$u_y=-2y=-v_x$, and $u_x+iv_x=2x+2iy=2z$. For $\conj z$, $u=x$ and $v=-y$, so
+that $u_x=1\ne-1=v_y$ at every point.
 \end{essthm}
 
-\bookroom{7\baselineskip}
-\begin{essproof}[2]{Let $h$ tend to $0$ along two directions}{differentiability:thm:cr-necessary}
-Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$ complex
-differentiable at $a\in U$, with $c=f'(a)$ the limit of the quotient
-$\frac{f(a+h)-f(a)}h$. Along real $h=t$, the real and imaginary parts of
-the quotient tend to $u_x$ and $v_x$, so these exist and $c=u_x+iv_x$. Along
-imaginary $h=it$, the quotient tends to $\frac1i(u_y+iv_y)=v_y-iu_y$.
-Comparing real and imaginary parts of the two expressions of $c$ gives
-$u_x=v_y$ and $v_x=-u_y$.
+\begin{essproof}[2]{Let $h$ tend to $0$ along two
+directions}{differentiability:thm:cr-necessary}
+Let $f=u+iv$ be complex differentiable at $a$, and let $c=f'(a)$ be the limit of
+the quotient $\frac{f(a+h)-f(a)}h$. The claim is $u_x=v_y$ and $u_y=-v_x$ at $a$.
+
+\emph{Real increments.} For $h=t$ real, the real and imaginary parts of the
+quotient tend to $u_x$ and $v_x$; so these partial derivatives exist and
+$c=u_x+iv_x$.
+
+\emph{Imaginary increments.} For $h=it$ with $t$ real, the quotient tends to
+$\frac1i(u_y+iv_y)=v_y-iu_y$; so $c=v_y-iu_y$.
+
+\emph{Comparison.} The real and the imaginary parts of the two expressions of $c$
+are equal: $u_x=v_y$ and $v_x=-u_y$.
 \end{essproof}
 
-\begin{essthm}[2]{Cauchy--Riemann equations, sufficiency}{differentiability:thm:cr-sufficient}
-Let $U\subseteq\C$ be open, $f=u+iv\colon U\to\C$ and $a\in U$. Let $f$
-be real differentiable at $a$, as a map of $\R^2$, with
-$u_x=v_y$ and $u_y=-v_x$ at $a$. Then $f$ is complex differentiable at $a$
-and $f'(a)=u_x+iv_x$. In particular, if $u$ and $v$ have continuous
-partial derivatives on an open set $U$ that satisfy the Cauchy--Riemann
-equations, then $f\in\Hol(U)$. Example: $e^x\cos y+ie^x\sin y$ is entire
-(\bk{differentiability:ex:exp-cr}).
+\begin{essthm}[3]{Cauchy--Riemann equations,
+sufficiency}{differentiability:thm:cr-sufficient}
+Let $U\subseteq\C$ be open, $f=u+iv\colon U\to\C$ and $a\in U$. Suppose that
+\begin{itemize}
+  \item $f$ is real differentiable at $a$, as a map of $\R^2$, and
+  \item $u_x=v_y$ and $u_y=-v_x$ at $a$.
+\end{itemize}
+Then $f$ is complex differentiable at $a$ and $f'(a)=u_x+iv_x$.
+
+In particular, if $u$ and $v$ have continuous partial derivatives on $U$ that
+satisfy the Cauchy--Riemann equations at every point of $U$, then $f\in\Hol(U)$.
 \end{essthm}
 
-\begin{essthm}[2]{The differential is multiplication by a complex number}{differentiability:prop:similarity}
-A real-linear map of $\R^2$ with matrix $\begin{bsmallmatrix}p&q\\
-r&s\end{bsmallmatrix}$ is multiplication by a complex number
-$\alpha+i\beta$ if and only if $p=s=\alpha$ and $r=-q=\beta$. Let
-$U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. A complex
-differentiable $f$ is real differentiable with differential $h\mapsto
-f'(a)h$, and $f$ is complex differentiable at $a$ if and only if it is
-real differentiable there and its differential is multiplication by a
-complex number: a rotation composed with a dilation, or zero.
+\begin{essex}[2]{The exponential in
+coordinates}{differentiability:ex:exp-cr}
+Let $f(x+iy)=e^x\cos y+ie^x\sin y$. Then
+\[
+  u_x=e^x\cos y=v_y,\qquad u_y=-e^x\sin y=-v_x ,
+\]
+and these partial derivatives are continuous on $\R^2$. Therefore $f$ is entire,
+and $f'=u_x+iv_x=f$.
+\end{essex}
+
+\begin{essthm}[2]{The differential is multiplication by a complex
+number}{differentiability:prop:similarity}
+\begin{enumerate}
+  \item A real-linear map of $\R^2=\C$ is multiplication by a complex number
+        $\alpha+i\beta$ if and only if its matrix is
+        \[
+          \begin{bmatrix}\alpha&-\beta\\\beta&\alpha\end{bmatrix} .
+        \]
+  \item Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. Then $f$ is
+        complex differentiable at $a$ if and only if $f$ is real differentiable
+        at $a$ and its differential is multiplication by a complex number $c$.
+        In this case $c=f'(a)$.
+\end{enumerate}
+For example, $f(z)=z^2$ has at $1+i$ the Jacobian matrix
+$\begin{bsmallmatrix}2&-2\\2&2\end{bsmallmatrix}$: its differential is
+multiplication by $2+2i$.
+
+\inwords{near a point, a holomorphic function acts as a rotation composed with a
+dilation, or its differential is zero.}
 \end{essthm}
 
 \begin{essdef}[1]{Wirtinger derivatives}{differentiability:def:wirtinger}
-Let $U\subseteq\C$ be open and $f\colon U\to\C$. At a point where the partial
-derivatives $f_x$ and $f_y$ exist, $\frac{\partial f}{\partial
-z}=\frac12(f_x-if_y)$ and $\frac{\partial f}{\partial\conj
-z}=\frac12(f_x+if_y)$.
+Let $f=u+iv$ be a complex-valued function on an open subset of $\C$. At a point
+where the partial derivatives $f_x=u_x+iv_x$ and $f_y=u_y+iv_y$ exist,
+\[
+  \frac{\partial f}{\partial z}=\frac12(f_x-if_y),\qquad
+  \frac{\partial f}{\partial\conj z}=\frac12(f_x+if_y) .
+\]
+A polynomial in $z$ and $\conj z$ is differentiated as if $z$ and $\conj z$ were
+independent variables (\bk{differentiability:ex:wirtinger}): for instance
+\[
+  \frac\partial{\partial z}(z\conj z)=\conj z,\qquad
+  \frac\partial{\partial\conj z}(z\conj z)=z,\qquad
+  \frac\partial{\partial\conj z}z=0 .
+\]
 \end{essdef}
 
-\begin{essthm}[1]{Holomorphy as $\partial f/\partial\conj z=0$}{differentiability:prop:wirtinger}
-Let $U\subseteq\C$ be open, $f\colon U\to\C$, and $f$ real differentiable at
-$a\in U$. Then $f(a+h)=f(a)+ \frac{\partial f}{\partial z}(a)h+\frac{\partial
-f}{\partial\conj z}(a) \conj h+o(\abs h)$, and $f$ is complex differentiable
-at $a$ if and only if $\frac{\partial f}{\partial\conj z}(a)=0$; then
-$f'(a)=\frac{\partial f}{\partial z}(a)$. For instance
-$\frac{\partial}{\partial z}z=1$, $\frac{\partial}{\partial\conj z}z=0$,
-$\frac{\partial}{\partial z}\conj z=0$ and $\frac{\partial}{\partial\conj
-z}\conj z=1$.
+\begin{essthm}[2]{Holomorphy as $\partial f/\partial\conj
+z=0$}{differentiability:prop:wirtinger}
+Let $f$ be a complex-valued function on an open subset of $\C$, real
+differentiable at the point $a$. With
+$\frac{\partial f}{\partial z}=\frac12(f_x-if_y)$ and
+$\frac{\partial f}{\partial\conj z}=\frac12(f_x+if_y)$,
+\[
+  f(a+h)=f(a)+\frac{\partial f}{\partial z}(a)\,h
+  +\frac{\partial f}{\partial\conj z}(a)\,\conj h+o(\abs h)\qquad(h\to0) .
+\]
+The function $f$ is complex differentiable at $a$ if and only if
+\[
+  \frac{\partial f}{\partial\conj z}(a)=0 ,
+\]
+and then $f'(a)=\frac{\partial f}{\partial z}(a)$.
 \end{essthm}
 
-\begin{essmethod}[2]{decide where $f$ is complex differentiable}
+\begin{essmethod}[2]{decide where a function $f=u+iv$ is complex
+differentiable}
 \begin{steps}
-  \item Write $f=u+iv$ in terms of $x$ and $y$, or compute
-        $\partial f/\partial\conj z$ treating $z$ and $\conj z$ as
-        independent (\bk{differentiability:ex:wirtinger}).
-  \item Check that $f$ is real differentiable, for instance with continuous
-        partial derivatives.
-  \item $f$ is complex differentiable exactly where $u_x=v_y$ and
-        $u_y=-v_x$, that is, where $\partial f/\partial\conj z=0$; there
-        $f'=u_x+iv_x$.
-  \item $f$ is holomorphic on the interior of that set only.
+  \item Check that $f$ is real differentiable, for instance because $u$ and $v$
+        have continuous partial derivatives.
+  \item Find the points where $u_x=v_y$ and $u_y=-v_x$. If $f$ is given by $z$ and
+        $\conj z$, solve the equivalent equation
+        $\frac{\partial f}{\partial\conj z}=0$.
+  \item At these points, and only there, $f$ is complex differentiable, and
+        $f'=u_x+iv_x=\frac{\partial f}{\partial z}$.
+  \item The function $f$ is holomorphic on the open sets that consist of such
+        points.
 \end{steps}
+For example, for $f(z)=\abs z^2=z\conj z$ the equation
+$\frac{\partial f}{\partial\conj z}=z=0$ holds at $0$ only: $f$ is complex
+differentiable at $0$ only, and nowhere holomorphic.
 \end{essmethod}
+
+\begin{essex}[1]{The gradient of a real loss of a complex
+parameter}{differentiability:box:real-loss}
+Let $L$ be a real-valued function on an open subset of $\C$, real differentiable
+at $z$. Then
+\[
+  L(z+h)=L(z)+2\Re\Bigl(\frac{\partial L}{\partial\conj z}\,\conj h\Bigr)
+  +o(\abs h)\qquad(h\to0),
+\]
+and $2\frac{\partial L}{\partial\conj z}=L_x+iL_y$ has the coordinates of the
+gradient $(L_x,L_y)$. So gradient descent with step $\eta>0$ is
+\[
+  z\leftarrow z-2\eta\frac{\partial L}{\partial\conj z} .
+\]
+For $L(z)=\abs z^2$ at $1+2i$, the gradient is $2z=2+4i$.
+\end{essex}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{The Cauchy--Riemann equations at a point do not give complex
+        differentiability.} For $f(x+iy)=\sqrt{\abs{xy}}$ the four partial
+        derivatives at $0$ are $0$. But along $h=t(1+i)$, $t>0$, the quotient
+        $\frac{f(h)-f(0)}h$ is $\frac1{1+i}$, which does not tend to $0$. The
+        function is not real differentiable at $0$.
+  \item \emph{Even the equations at every point are not enough.} The function
+        with $f(0)=0$ and $f(z)=e^{-1/z^4}$ for $z\ne0$ satisfies them on all of
+        $\C$. It is not continuous at $0$: for $z=te^{i\pi/4}$, $t>0$, $z^4=-t^4$
+        and $f(z)=e^{1/t^4}\to\infty$ as $t\to0$
+        (p.~\pageref*{book-differentiability:ex:cr-everywhere}).
+  \item \emph{Real differentiability is not enough either.} The map
+        $z\mapsto\conj z$ is real-linear, and $u_x=1\ne-1=v_y$.
+\end{itemize}
+\end{esspitfall}
 
 \esssection{Rigidity}
 
 \begin{essthm}[3]{Zero derivative}{differentiability:prop:zero-derivative}
-If $U$ is a domain, $f\in\Hol(U)$ and $f'=0$ on $U$, then $f$ is
-constant.
+If $U$ is a domain, $f\in\Hol(U)$ and $f'=0$ on $U$, then $f$ is constant.
+
+Connectedness is needed: on $\ball{-2}1\cup\ball21$, the function equal to $0$ on
+the first disc and to $1$ on the second has zero derivative and is not constant.
 \end{essthm}
 
-\begin{essproof}[3]{Constant on discs, hence on $U$}{differentiability:prop:zero-derivative}
-Let $U$ be a domain and $f=u+iv\in\Hol(U)$ with $f'=0$ on $U$.
-By the Cauchy--Riemann equations all four partial derivatives of $u$ and
-$v$ vanish on $U$. In a disc $\ball ar\subseteq U$, join $a$ to $z$ by a
-horizontal and then a vertical segment; on each, $u$ and $v$ are constant
-by the real mean value theorem. So $f$ is constant on each disc in $U$,
-hence on $U$ (\bk{complex-plane:prop:locally-constant}).
+\begin{essproof}[2]{Constant on discs, hence on
+$U$}{differentiability:prop:zero-derivative}
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$ with $f'=0$ on $U$. The claim is that
+$f$ is constant.
+
+\emph{Step 1: partial derivatives.} Since $0=f'=u_x+iv_x$, $u_x=v_x=0$; the
+Cauchy--Riemann equations give $u_y=-v_x=0$ and $v_y=u_x=0$.
+
+\emph{Step 2: constant on each disc.} In a disc $\ball ar\subseteq U$, join $a$
+to $z$ by a horizontal and a vertical segment. On each of them $u$ and $v$ are
+functions of one real variable with zero derivative; by the real mean value
+theorem they are constant. So $f(z)=f(a)$.
+
+\emph{Step 3: constant on $U$.} A function that is constant on a disc around each
+point of a domain is constant (\bk{complex-plane:prop:locally-constant}).
 \end{essproof}
 
-\begin{essthm}[3]{Rigidity}{differentiability:prop:rigidity}
-Let $U$ be a domain and $f=u+iv\in\Hol(U)$. If $u$, $v$ or $\abs f$ is
-constant on $U$, or if $f$ takes only real values, then $f$ is constant.
+\begin{essthm}[2]{Rigidity}{differentiability:prop:rigidity}
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$. Then $f$ is constant if one of the
+following holds:
+\begin{itemize}
+  \item $u$ is constant, or $v$ is constant;
+  \item $f$ takes only real values;
+  \item $\abs f$ is constant.
+\end{itemize}
+Consequently $z\mapsto\Re z$, $z\mapsto\Im z$ and $z\mapsto\abs z$, which are
+real-valued and not constant on any domain, are not holomorphic on any domain.
 \end{essthm}
 
-\begin{essproof}[3]{Show $f'=0$}{differentiability:prop:rigidity}
-Let $U$ be a domain and $f=u+iv\in\Hol(U)$. If $u$ is constant,
-$f'=v_y-iu_y=u_x-iu_y=0$. If $v$ is constant, apply this to $-if=v-iu$; if $f$
-is real, $v=0$. If $\abs f=c$ is constant: if $c=0$, $f=0$; otherwise
-differentiate $u^2+v^2=c^2$: $uu_x+vv_x=0$ and, with the Cauchy--Riemann
-equations, $vu_x-uv_x=0$. This linear system in $(u_x,v_x)$ has determinant
-$-u^2-v^2=-c^2\ne0$, so $u_x=v_x=0$ and $f'=0$. In every case $f$ is constant
-by \bk{differentiability:prop:zero-derivative}.
+\begin{essproof}[2]{Show that $f'=0$}{differentiability:prop:rigidity}
+Let $U$ be a domain and $f=u+iv\in\Hol(U)$. In each case $f'=0$ on $U$, or $f$ is
+reduced to an earlier case; a holomorphic function with zero derivative on a
+domain is constant (\bk{differentiability:prop:zero-derivative}).
+
+\emph{$u$ constant.} Then $f'=v_y-iu_y=u_x-iu_y=0$.
+
+\emph{$v$ constant, or $f$ real-valued.} The real part of $-if=v-iu$ is $v$, which
+is constant ($v=0$ if $f$ is real-valued). By the first case $-if$ is constant, and
+so is $f$.
+
+\emph{$\abs f=c$ constant.} If $c=0$, then $f=0$. If $c>0$, differentiate
+$u^2+v^2=c^2$ in $x$ and in $y$, and use the Cauchy--Riemann equations in the
+second result:
+\[
+  uu_x+vv_x=0,\qquad vu_x-uv_x=0 .
+\]
+This linear system for $(u_x,v_x)$ has the determinant $-u^2-v^2=-c^2\ne0$. Hence
+$u_x=v_x=0$ and $f'=u_x+iv_x=0$.
 \end{essproof}
 
 \esssection{Conformality}
 
-\begin{essdef}[1]{Smooth curves and angles}{differentiability:def:angle}
-Let $U\subseteq\C$ be open. A smooth curve through $a\in U$ is a map
-$\gamma\colon(-\delta,\delta)\to U$ with $\gamma(0)=a$, differentiable at $0$
-with $\gamma'(0)\ne0$; its tangent vector at $a$ is $\gamma'(0)$. The angle at
-$a$ from a smooth curve $\gamma_1$ through $a$ to another one, $\gamma_2$, is
-an argument of $\gamma_2'(0)/\gamma_1'(0)$.
+\begin{essdef}[2]{Smooth curves and angles}{differentiability:def:angle}
+Let $U\subseteq\C$ be open and $a\in U$. A \emph{smooth curve} through $a$ is a
+map $\gamma\colon(-\delta,\delta)\to U$, $\delta>0$, with $\gamma(0)=a$, such that
+the derivative $\gamma'(0)=\lim_{t\to0}\frac{\gamma(t)-\gamma(0)}t$ exists and is
+not $0$. The number $\gamma'(0)$ is its \emph{tangent vector} at $a$.
+
+The \emph{angle} from a smooth curve $\gamma_1$ through $a$ to a smooth curve
+$\gamma_2$ through $a$ is an argument of
+\[
+  \frac{\gamma_2'(0)}{\gamma_1'(0)} ,
+\]
+determined up to a multiple of $2\pi$. It is an oriented angle: the angle from
+$\gamma_2$ to $\gamma_1$ is the opposite one.
+
+For example, the angle at $a$ from $t\mapsto a+t$ to $t\mapsto a+te^{i\pi/3}$ is
+$\frac\pi3$.
 \end{essdef}
 
-\begin{essthm}[1]{Chain rule along a curve}{differentiability:lem:curve}
-Let $U\subseteq\C$ be open and $f\colon U\to\C$. If $\gamma\colon
-(-\delta,\delta)\to U$ is differentiable at $0$ and $f$ is complex
-differentiable at $a=\gamma(0)$, then $f\circ\gamma$ is
-differentiable at $0$ and $(f\circ\gamma)'(0)=f'(a)\gamma'(0)$.
+\begin{essthm}[2]{Chain rule along a curve}{differentiability:lem:curve}
+Let $U\subseteq\C$ be open and $f\colon U\to\C$. If
+$\gamma\colon(-\delta,\delta)\to U$ is differentiable at $0$ and $f$ is complex
+differentiable at $a=\gamma(0)$, then $f\circ\gamma$ is differentiable at $0$ and
+\[
+  (f\circ\gamma)'(0)=f'(a)\,\gamma'(0) .
+\]
 \end{essthm}
 
 \begin{essthm}[3]{Conformality}{differentiability:thm:conformal}
-Let $U\subseteq\C$ be open, $f\colon U\to\C$ complex differentiable at $a\in
-U$ with $f'(a)\ne0$. For smooth curves $\gamma_1$, $\gamma_2$ through $a$, the
-curves $f\circ\gamma_1$ and $f\circ\gamma_2$ are smooth through $f(a)$, and
-the angle between them equals the angle between $\gamma_1$ and $\gamma_2$; all
-tangent vectors are scaled by the same factor $\abs{f'(a)}$. Example: at
-$1+i$, $z^2$ rotates by $\pi/4$ and scales by $2\sqrt2$
-(\bk{differentiability:ex:square}).
+Let $U\subseteq\C$ be open and $f\colon U\to\C$ complex differentiable at
+$a\in U$ with $f'(a)\ne0$. Then $f$ preserves oriented angles at $a$ (it is
+\emph{conformal} at $a$): for smooth curves $\gamma_1$, $\gamma_2$ through $a$,
+the curves $f\circ\gamma_1$, $f\circ\gamma_2$ are smooth through $f(a)$, and the
+angle from $f\circ\gamma_1$ to $f\circ\gamma_2$ equals the angle from $\gamma_1$
+to $\gamma_2$. All tangent vectors are scaled by the same factor $\abs{f'(a)}$.
+
+\emph{Reason.} By the chain rule along a curve, both tangent vectors are
+multiplied by $f'(a)$, so that
+\[
+  \frac{(f\circ\gamma_2)'(0)}{(f\circ\gamma_1)'(0)}
+  =\frac{f'(a)\gamma_2'(0)}{f'(a)\gamma_1'(0)}
+  =\frac{\gamma_2'(0)}{\gamma_1'(0)} .
+\]
 \end{essthm}
 
-\begin{essthm}[0]{Jacobian determinant}{differentiability:prop:jacobian}
-Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$. If $f$ is complex
-differentiable at $a\in U$, the Jacobian determinant of
-$(u,v)$ at $a$ is $u_xv_y-u_yv_x=\abs{f'(a)}^2\ge0$; so a holomorphic map
-preserves orientation wherever $f'\ne0$.
+\begin{essex}[2]{Squaring doubles angles at the
+origin}{differentiability:ex:square}
+Let $f(z)=z^2$, with $f'(z)=2z$.
+
+\emph{At $1+i$,} $f'(1+i)=2+2i=2\sqrt2\,e^{i\pi/4}$: near $1+i$, $f$ turns by
+$45^\circ$ and scales by $2\sqrt2\approx2.83$. It is conformal there, and at every
+point $z\ne0$.
+
+\emph{At $0$,} $f'(0)=0$. The rays $t\mapsto t$ and $t\mapsto te^{i\theta}$,
+$t\ge0$, at the angle $\theta$, are mapped to rays at the angle $2\theta$: $f$ is
+not conformal at $0$.
+\end{essex}
+
+\begin{essthm}[1]{Jacobian determinant}{differentiability:prop:jacobian}
+Let $U\subseteq\C$ be open and let $f=u+iv\colon U\to\C$ be complex
+differentiable at $a\in U$. The Jacobian determinant of $(u,v)$ at $a$ is
+\[
+  u_xv_y-u_yv_x=u_x^2+v_x^2=\abs{f'(a)}^2\ge0 .
+\]
+So a holomorphic map preserves orientation where $f'\ne0$, and its differential
+multiplies areas by $\abs{f'(a)}^2$. For $f(z)=z^2$ at $1+i$ this factor is
+$\abs{2+2i}^2=8$.
 \end{essthm}
 
-\bookroom{10\baselineskip}
+\begin{essthm}[1]{Level curves of the real and the imaginary
+part}{differentiability:box:level-curves}
+Let $f=u+iv$ be holomorphic on an open set. At a point where $f'\ne0$, the level
+curves of $u$ and $v$ cross at right angles: their normals are
+$\nabla u=(u_x,u_y)$ and $\nabla v=(v_x,v_y)=(-u_y,u_x)$, and
+$\nabla u\cdot\nabla v=0$.
+
+For $f(z)=z^2$ at $2+i$, the hyperbolas $x^2-y^2=3$ and $2xy=4$ meet, with the
+normals $(4,-2)$ and $(2,4)$, whose dot product is $8-8=0$.
+\end{essthm}
+
 \begin{esspitfall}
-\begin{tight}
-  \item The Cauchy--Riemann equations at a point do not give complex
-        differentiability: $f(x+iy)=\sqrt{\abs{xy}}$ satisfies them at
-        $0$ but is not complex differentiable there
-        (\exr{differentiability:exr:cr-not-enough}). Even the equations at
-        every point are not enough: $f(z)=e^{-1/z^4}$, $f(0)=0$, satisfies them
-        on all of $\C$ and is not continuous at $0$
-        (p.~\pageref*{book-differentiability:ex:cr-everywhere} of the book).
-        Real differentiability is needed.
-  \item Complex differentiable at a point is not holomorphic near it:
-        $\abs z^2$ is complex differentiable at $0$ only.
-  \item Conformality needs $f'(a)\ne0$: $z^2$ maps rays from $0$ at angle
-        $\theta$ to rays at angle $2\theta$
-        (\bk{differentiability:ex:square}).
-  \item Infinitely differentiable in $x$ and $y$ does not mean holomorphic:
-        $\conj z$ is real-linear but nowhere complex differentiable.
-\end{tight}
+\begin{itemize}
+  \item \emph{Conformality needs $f'(a)\ne0$.} At $0$, $z\mapsto z^2$ doubles the
+        angles between rays.
+  \item \emph{Preserving the size of angles is not enough.} Conjugation
+        $z\mapsto\conj z$ keeps the size of angles and reverses their sense: an
+        angle of $60^\circ$ becomes an angle of $-60^\circ$. It is not conformal
+        in the sense used here, and not holomorphic.
+\end{itemize}
 \end{esspitfall}
 
-\bookroom{21\baselineskip}
 \begin{essexercises}
-\begin{tight}
-  \item \exr{differentiability:exr:where}: $x+iy\mapsto x^2+iy^2$ is
-        complex differentiable exactly on the line $y=x$, with derivative
-        $2x$ there; $z\mapsto z\Re z$ at $0$ only, with derivative $0$;
-        $x+iy\mapsto x^3-3xy^2+i(3x^2y-y^3)$ is the entire function $z^3$,
-        with derivative $3z^2$ (\stars{2}).
+\begin{itemize}
+  \item \exr{differentiability:exr:where}: $x+iy\mapsto x^2+iy^2$ is complex
+        differentiable exactly at the points of the line $y=x$, with derivative
+        $2x$; $z\mapsto z\Re z$ at $0$ only, with derivative $0$; and
+        $x+iy\mapsto x^3-3xy^2+i(3x^2y-y^3)$ is the entire function $z\mapsto z^3$
+        (\stars{2}).
   \item \exr{differentiability:exr:cr-not-enough}: the function
-        $f(x+iy)=\sqrt{\abs{xy}}$ satisfies the Cauchy--Riemann equations
-        at $0$ without being complex differentiable there (\stars{2}).
-  \item \exr{differentiability:exr:polar}: for $f=u+iv$ with continuous
-        partial derivatives on an open set not containing $0$, and
-        $U(r,\theta)=u(r\cos\theta,r\sin\theta)$,
-        $V(r,\theta)=v(r\cos\theta,r\sin\theta)$, the Cauchy--Riemann
-        equations are equivalent to $U_r=\frac1rV_\theta$,
-        $V_r=-\frac1rU_\theta$ (\stars{1}).
-  \item \exr{differentiability:exr:constraints}: $f=u+iv$ holomorphic on
-        a domain $U$ is constant if $v=u^2$ on $U$, if its values lie on
-        a line, or if $\conj f$ is holomorphic on $U$ too (\stars{2}).
-  \item \exr{differentiability:exr:wirtinger}: the Wirtinger derivatives
-        $\frac\partial{\partial z}$ and $\frac\partial{\partial\conj z}$
-        are $2\abs z^2$ and $z^2$ for $z^2\conj z$, $\frac12$ and
-        $\frac12$ for $\Re z$, $\conj ze^{\abs z^2}$ and $ze^{\abs z^2}$
-        for $e^{\abs z^2}$; and $\Delta f=f_{xx}+f_{yy}=4\frac\partial
-        {\partial z}\frac{\partial f}{\partial\conj z}$ for $f$ of class
-        $C^2$.
-  \item \exr{differentiability:exr:parabolas}: $z\mapsto z^2$ maps the
-        lines $x=a>0$ and $y=b>0$ onto two parabolas that meet at two
+        $f(x+iy)=\sqrt{\abs{xy}}$ satisfies the Cauchy--Riemann equations at $0$
+        and is not complex differentiable there (\stars{2}).
+  \item \exr{differentiability:exr:polar}: let $f=u+iv$ have continuous partial
+        derivatives on an open set that does not contain $0$, and write
+        $U(r,\theta)=u(r\cos\theta,r\sin\theta)$ and
+        $V(r,\theta)=v(r\cos\theta,r\sin\theta)$. The Cauchy--Riemann equations
+        are equivalent to $U_r=\frac1rV_\theta$ and $V_r=-\frac1rU_\theta$
+        (\stars{1}).
+  \item \exr{differentiability:exr:constraints}: a holomorphic function $f=u+iv$
+        on a domain $U$ is constant if $v=u^2$ on $U$, if its values lie on a
+        line, or if $\conj f$ is holomorphic on $U$ too (\stars{2}).
+  \item \exr{differentiability:exr:wirtinger}: the derivatives
+        $\frac\partial{\partial z}$ and $\frac\partial{\partial\conj z}$ are
+        $2\abs z^2$ and $z^2$ for $z^2\conj z$, $\frac12$ and $\frac12$ for
+        $\Re z$, and $\conj ze^{\abs z^2}$ and $ze^{\abs z^2}$ for
+        $e^{\abs z^2}$. For $f$ of class $C^2$,
+        $f_{xx}+f_{yy}=4\frac\partial{\partial z}\frac{\partial f}{\partial\conj z}$.
+  \item \exr{differentiability:exr:parabolas}: $z\mapsto z^2$ maps the lines
+        $x=a$ with $a>0$ and $y=b$ with $b>0$ onto two parabolas that meet at two
         points, at right angles at both.
-  \item \exr{differentiability:exr:converse}: a map that is real
-        differentiable with invertible differential at a point $a$ and
-        preserves oriented angles between smooth curves through $a$ is
-        complex differentiable at $a$.
-  \item \exr{differentiability:exr:inverse}: $z\mapsto z^2$ is a
-        bijection of $\{z:\Re z>0\}$ onto $\C\setminus(-\infty,0]$; its
-        inverse, the square root $g(w)=\sqrt{\abs w}e^{i\Arg(w)/2}$, is
-        holomorphic on $\C\setminus(-\infty,0]$, with derivative
-        $g'(w)=\frac1{2g(w)}$ by the inverse function rule
-        (\bk{differentiability:prop:inverse}).
-\end{tight}
+  \item \exr{differentiability:exr:converse}: a map that is real differentiable
+        at $a$ with invertible differential, and that preserves oriented angles
+        between smooth curves through $a$, is complex differentiable at $a$.
+  \item \exr{differentiability:exr:inverse}: $z\mapsto z^2$ is a bijection of
+        $\{z:\Re z>0\}$ onto $\C\setminus(-\infty,0]$; its inverse
+        $g(w)=\sqrt{\abs w}\,e^{i\Arg(w)/2}$ is holomorphic, with
+        $g'(w)=\frac1{2g(w)}$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
