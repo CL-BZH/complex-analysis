@@ -9,10 +9,10 @@ $u_{xx}+u_{yy}=0$. Conversely, on a simply connected domain every solution is
 the real part of a holomorphic function, unique up to an imaginary constant.
 This two-way traffic transfers the theorems of the previous chapters to
 \emph{harmonic functions}. They are smooth and satisfy a mean value property
-and a maximum principle. On the disc, they are given by the \emph{Poisson
-integral} of their boundary values, which solves the Dirichlet problem:
-find a harmonic function in the disc with prescribed continuous boundary
-values. Harmonic functions model steady temperature, electrostatic potential
+and a maximum principle. A function that is continuous on the closed disc and
+harmonic inside is the \emph{Poisson integral} of its boundary values, and
+the Poisson integral solves the Dirichlet problem: find a harmonic function in
+the disc with prescribed continuous boundary values. Harmonic functions model steady temperature, electrostatic potential
 and ideal fluid flow, and their discrete analogue on graphs underlies label
 propagation in semi-supervised learning.
 
@@ -25,7 +25,8 @@ You will learn:
   \item the characterisation of harmonic functions by the mean value
         property, and the invariance of harmonicity under holomorphic maps.
 \end{itemize}
-\prerequisites{\cref{ch:differentiability,ch:cauchy-formula}.}
+\prerequisites{\cref{ch:differentiability,ch:cauchy-formula}; Laurent series
+(\cref{ch:laurent}) for \cref{harmonic:exr:annulus}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -52,17 +53,37 @@ $\Delta(x^2+y^2)=2+2=4$, so $x^2+y^2=\abs z^2$ is not harmonic. The first
 three are the real parts of $z^2$, $-\frac i2z^2$ and $e^z$, and this is no
 accident.
 
-\paragraph{Real parts of holomorphic functions are harmonic.}
+\begin{proposition}[Real parts of holomorphic functions are harmonic]
+\label{harmonic:prop:real-parts}%
 \label{harmonic:real-parts}
-If $f=u+iv$ is holomorphic, then $f$ is $C^\infty$: $f'$ is holomorphic
-(\cref{cauchy-formula:thm:taylor}), $\partial_xf=f'$ and $\partial_yf=if'$
-(\cref{differentiability:thm:cr-necessary}), and induction gives
-continuous partial derivatives of all orders. The Cauchy--Riemann equations
-$u_x=v_y$, $u_y=-v_x$ then give
-$u_{xx}=v_{yx}=v_{xy}=-u_{yy}$, using the symmetry of the mixed partial
-derivatives of the $C^2$ function $v$. So $u=\Re f$ is harmonic,
-and likewise $v=\Im f=\Re(-if)$. In terms of the Wirtinger derivatives of
-\cref{differentiability:prop:wirtinger}, $\Delta=4\partial_z\partial_{\bar z}$.
+Let $U\subseteq\C$ be open and $f=u+iv\in\Hol(U)$. Then $u$ and $v$ are
+$C^\infty$ and harmonic on $U$.
+\end{proposition}
+
+\begin{proof}
+The derivative $f'$ is holomorphic (\cref{cauchy-formula:thm:taylor}), and
+$\partial_xf=f'$, $\partial_yf=if'$
+(\cref{differentiability:thm:cr-necessary}). So the partial derivatives of
+order $1$ of every holomorphic function are again holomorphic functions, in
+particular continuous; by induction, $f$ has continuous partial derivatives of
+all orders, and so have $u$ and $v$.
+
+The Cauchy--Riemann equations $u_x=v_y$, $u_y=-v_x$ give
+\[
+  u_{xx}=v_{yx}=v_{xy}=-u_{yy},
+\]
+where the second equality is the symmetry of the mixed partial derivatives of
+the $C^2$ function $v$. Hence $\Delta u=0$. Since $v=\Im f=\Re(-if)$ is the
+real part of a holomorphic function, $v$ is harmonic too.
+\end{proof}
+
+In terms of the Wirtinger derivatives (\cref{differentiability:def:wirtinger}),
+for a $C^2$ function $w$,
+\[
+  4\,\frac{\partial}{\partial z}\frac{\partial w}{\partial\bar z}
+  =(\partial_x-i\partial_y)(w_x+iw_y)
+  =w_{xx}+w_{yy}+i(w_{yx}-w_{xy})=\Delta w .
+\]
 
 \begin{theorem}[Existence of harmonic conjugates]
 \label{harmonic:thm:conjugate}
@@ -92,23 +113,25 @@ equations for $g$; therefore, by the Cauchy--Riemann criterion
 \emph{Step 2: a primitive of $g$ has real part $u$, up to a constant.}
 Let $U$ be a simply connected domain. Then $g$ has a primitive $G$ on $U$
 (\cref{cauchy-theorem:thm:simply-connected}).
-Write $G=U_1+iV_1$. By \cref{differentiability:thm:cr-necessary},
-$G'=(U_1)_x-i(U_1)_y$; and $G'=g=u_x-iu_y$. Comparing real and imaginary
+Write $G=p+iq$ with $p,q$ real. By \cref{differentiability:thm:cr-necessary},
+$G'=p_x-ip_y$; and $G'=g=u_x-iu_y$. Comparing real and imaginary
 parts, the real function
-$h=U_1-u$ has $h_x=h_y=0$ on $U$. Regard $h$ as a function $U\to\C$ with
+$h=p-u$ has $h_x=h_y=0$ on $U$. Regard $h$ as a function $U\to\C$ with
 imaginary part $0$: its partial derivatives are continuous and satisfy the
 Cauchy--Riemann equations, so $h$ is holomorphic with $h'=h_x=0$
 (\cref{differentiability:thm:cr-sufficient}); hence $h$ is a real constant
 $c$ on the domain $U$ (\cref{differentiability:prop:zero-derivative}):
-$U_1=u+c$. Then
+$p=u+c$. Then
 $f=G-c$ is holomorphic
-with $\Re f=U_1-c=u$, and $v=\Im f$ is a harmonic conjugate of $u$.
+with $\Re f=p-c=u$, and $v=\Im f$ is a harmonic conjugate of $u$.
 
 \emph{Step 3: uniqueness.} If $v_1,v_2$ are two harmonic
 conjugates of $u$, then $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$
 is holomorphic on the domain $U$ and its real part is the constant $0$;
 therefore, by \cref{differentiability:prop:rigidity}, $i(v_1-v_2)$ is
-constant, and $v_1-v_2$ is a real constant.
+constant, and $v_1-v_2$ is a real constant. (This step uses only that $U$ is
+a domain: on every domain, two harmonic conjugates of $u$, if there are any,
+differ by a constant.)
 \end{proof}
 
 \paragraph{Finding a harmonic conjugate in practice.} The proof is a
@@ -181,8 +204,7 @@ derivatives are harmonic.
 A disc is simply connected, so
 \cref{harmonic:thm:conjugate} gives a holomorphic $f$ on the disc with
 $u=\Re f$. The function
-$f$ is $C^\infty$ (paragraph ``Real parts of holomorphic functions are
-harmonic'', p.~\pageref{harmonic:real-parts}), hence
+$f$ is $C^\infty$ (\cref{harmonic:prop:real-parts}), hence
 so is $u$. From $f'=u_x-iu_y$,
 $u_x=\Re f'$ and $u_y=-\Im f'=\Re(if')$ are real parts of holomorphic
 functions, hence harmonic; by induction, so are all partial derivatives.
@@ -194,12 +216,14 @@ property than it looks. The corollary is local. Whether a harmonic
 function is the real part of \emph{one} holomorphic function on its whole
 domain depends on the domain, as the next example shows.
 
-\begin{example}[$\ln\abs z$]
+\begin{example}[$\log\abs z$]
 \label{harmonic:ex:log}
-$u(z)=\ln\abs z=\frac12\ln(x^2+y^2)$ is
+$u(z)=\log\abs z=\frac12\log(x^2+y^2)$ is
 harmonic on $\C\setminus\{0\}$: every point of $\C\setminus\{0\}$ lies in
-a plane slit along a half-line from $0$, on which $u$ is the real part of a
-branch of the logarithm (\cref{power-series:thm:log}). Directly:
+a plane slit along a half-line from $0$,
+$\C\setminus\{-se^{i\alpha}:s\ge0\}$, on which $u$ is the real part of the
+branch $z\mapsto\Log(e^{-i\alpha}z)+i\alpha$ of the logarithm
+(\cref{power-series:thm:log}). Directly:
 $u_x=\frac x{x^2+y^2}$, $u_y=\frac y{x^2+y^2}$,
 $u_{xx}=\frac{y^2-x^2}{(x^2+y^2)^2}=-u_{yy}$. It has no harmonic
 conjugate on $\C\setminus\{0\}$. If $u+iv$
@@ -226,7 +250,7 @@ If $u$ is harmonic on $U$ and $\cball cr\subseteq U$, then
 \end{theorem}
 
 \begin{proof}
-A slightly larger disc $\ball c{r'}$, $r'>r$, is contained in $U$ (Step~1
+A slightly larger disc $\ball c{r_1}$, $r_1>r$, is contained in $U$ (Step~1
 of the proof of \cref{cauchy-formula:thm:formula-disc}), and on it
 $u=\Re f$ with $f$
 holomorphic (\cref{harmonic:cor:local}). The mean value property of
@@ -238,14 +262,22 @@ integral of the real part) gives the formula for $u$.
 
 \begin{intuition}
 The value of a harmonic function at a point is the average of its values
-on every circle around the point: a harmonic function has no bump and no
-dip. This is why harmonic functions describe equilibrium states, such as
+on every circle around the point, provided that the whole closed disc lies in
+the domain: a harmonic function has no strict local maximum (bump) and no
+strict local minimum (dip). This is why harmonic functions describe equilibrium states, such as
 a steady temperature: at equilibrium the temperature at a point is the
 mean of the temperatures around it. For $u=x^2-y^2$, $c=1$ and $r=1$:
 $u(1+e^{it})=(1+\cos t)^2-\sin^2t=1+2\cos t+\cos2t$, whose average over
 $[0,2\pi]$ is $1=u(1)$. For the non-harmonic function $\abs z^2=x^2+y^2$,
 $c=0$ and $r=1$, the average over the unit circle is $1$, not the value
 $0$ at the centre: the centre is a dip.
+
+The condition on the closed disc is needed. The function
+$u(z)=\log\abs z$ is harmonic near every point of the circle of centre $2$ and
+radius $3$, but not at the point $0$ inside. Its average over this circle is
+$\log3$, not $u(2)=\log2$: since $\abs{2+3e^{it}}=\abs{3+2e^{-it}}$, the
+average is the mean over the unit circle of $\zeta\mapsto\log\abs{3+2\zeta}$,
+which is harmonic on $\ball0{\frac32}$ and equal to $\log3$ at $0$.
 \end{intuition}
 
 \begin{definition}[Local mean value property]
@@ -270,7 +302,8 @@ property (for instance, harmonic).
   \item If $U$ is bounded, $u$ extends continuously to $\cl U$, and $u\le M$ on
         $\partial U$, then $u\le M$ on $U$.
 \end{enumerate}
-The same holds for minima, applied to $-u$.
+The corresponding statements for the infimum and for $u\ge M$ follow by
+applying (i) and (ii) to $-u$.
 \end{theorem}
 
 \begin{proof}
@@ -329,6 +362,33 @@ on $\cl U$, harmonic on $U$ and equal to $\varphi$ on $\partial U$:
 physically, the steady temperature inside a plate whose edge is kept at
 the temperature $\varphi$. The corollary says that there is at most one
 solution. The next section constructs the solution when $U$ is a disc.
+
+For other bounded domains there may be no solution.
+
+\begin{example*}[A Dirichlet problem without solution]
+\pagelabel{harmonic:ex:no-solution}
+Let $U=\D\setminus\{0\}$, whose boundary consists of the unit circle and the
+point $0$. Let $\varphi=0$ on the unit circle and $\varphi(0)=1$; this
+function is continuous on $\partial U$. Suppose that $u$ is a solution, and let
+$K$ be the maximum of $\abs u$ on the compact set $\cl U=\cl\D$.
+
+Let $\eps>0$ and $u_\eps(z)=u(z)+\eps\log\abs z$, a harmonic function on $U$.
+Take $s\in(0,1)$ so small that $\eps\log s\le-K$. On the boundary of the
+annulus $\{s<\abs z<1\}$, $u_\eps\le0$: on $\abs z=1$ both terms are $0$, and
+on $\abs z=s$, $u_\eps\le K-K=0$. By \cref{harmonic:thm:maximum}(ii),
+$u_\eps\le0$ on the annulus. This holds for every small $s$, so
+\[
+  u(z)\le-\eps\log\abs z\qquad\text{for all }z\in U\text{ and all }\eps>0 .
+\]
+Letting $\eps\to0$ gives $u\le0$ on $U$. But $u$ is continuous at $0$ with
+$u(0)=1$, a contradiction. The isolated boundary point $0$ is too small to
+hold a temperature.
+\end{example*}
+
+The problem has a solution for every continuous $\varphi$ if the boundary is
+regular enough, for instance on every bounded simply connected domain (quoted:
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, Cambridge University
+Press, 1995, Chapter~4).
 
 % =====================================================================
 \section{The Poisson integral}
@@ -430,7 +490,7 @@ $\dd\zeta=i\zeta\dd t$. Cauchy's formula
 
 \emph{Step 2: a second integral, equal to $0$.} The function
 $\zeta\mapsto f(\zeta)\frac{\bar z}{1-\bar z\zeta}$
-is holomorphic on a disc $\ball0{1+\eta'}$ with $0<\eta'\le\eta$: if
+is holomorphic on a disc $\ball0{1+\eta_1}$ with $0<\eta_1\le\eta$: if
 $z\ne0$ its only singularity is the point $\frac1{\bar z}$, of modulus
 $\frac1{\abs z}>1$. By Cauchy's theorem on this disc
 (\cref{cauchy-theorem:thm:star}), its integral over $C(0;1)$ is $0$:
@@ -470,14 +530,15 @@ The kernel is real; taking real parts gives the formula for $u=\Re f$.
 \endgroup
 
 \begin{proof}
-(i) Positivity is clear from
-$P=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ with $\abs z<1$. For the integral,
+(i) In $P(z,\zeta)=\frac{1-\abs z^2}{\abs{\zeta-z}^2}$ the numerator and the
+denominator are positive, because $\abs z<1=\abs\zeta$. For the integral,
 apply the Poisson formula (\cref{harmonic:thm:poisson}) to the constant
 function $u=1$ at the point $z=r$:
 $1=\frac1{2\pi}\int_0^{2\pi}P(r,e^{it})\dd t
 =\frac1{2\pi}\int_0^{2\pi}P_r(-t)\dd t$, and $P_r$ is even.
 
-(ii) For $\delta\le\abs\theta\le\pi$, $\cos\theta\le\cos\delta$, so
+(ii) Let $0<r<1$. For $\delta\le\abs\theta\le\pi$,
+$\cos\theta\le\cos\delta$, so
 \[
   1-2r\cos\theta+r^2=(1-r)^2+2r(1-\cos\theta)\ge2r(1-\cos\delta)>0,
   \qquad
@@ -614,14 +675,15 @@ makes it continuous there.
 
 \begin{proposition}[Dirichlet problem on any disc]
 \label{harmonic:prop:dirichlet-disc}
-Let $c\in\C$, $R>0$ and $\varphi$ continuous and real on the circle
+Let $c\in\C$, $R>0$ and $\varphi$ continuous and real-valued on the circle
 $\abs{z-c}=R$. With $\zeta=c+Re^{it}$, the function
 \[
   u(z)=\frac1{2\pi}\int_0^{2\pi}\frac{R^2-\abs{z-c}^2}{\abs{\zeta-z}^2}\,
   \varphi(\zeta)\dd t
 \]
 is harmonic on $\ball cR$, and setting $u=\varphi$ on the circle makes it
-continuous on $\cball cR$.
+continuous on $\cball cR$. By \cref{harmonic:cor:uniqueness} it is the only
+solution of this Dirichlet problem.
 \end{proposition}
 
 \begin{proof}
@@ -638,8 +700,10 @@ denominator by $R^2$, since $R(e^{it}-w)=\zeta-z$.
 
 \begin{corollary}[Mean value property characterises harmonicity]
 \label{harmonic:cor:mvp-converse}
-A continuous function with the local mean value property is harmonic. In
-particular, a locally uniform limit of harmonic functions is harmonic.
+Let $U\subseteq\C$ be open. A continuous function $u\colon U\to\R$ with the
+local mean value property is harmonic. In particular, if harmonic functions
+on $U$ converge uniformly on every compact subset of $U$, their limit is
+harmonic.
 \end{corollary}
 
 The idea: on a disc, replace $u$ by the harmonic function $v$ with the
@@ -683,7 +747,7 @@ and of Weierstrass's theorem on limits
 
 \begin{proposition}[Harmonicity is invariant under holomorphic maps]
 \label{harmonic:prop:invariance}
-If $h\colon V\to U$ is holomorphic and $u$
+Let $U,V\subseteq\C$ be open. If $h\colon V\to U$ is holomorphic and $u$
 is harmonic on $U$, then $u\circ h$ is
 harmonic on $V$.
 \end{proposition}
@@ -693,39 +757,52 @@ Let $z_0\in V$. Choose a disc $\ball{h(z_0)}\rho\subseteq U$; on it
 $u=\Re f$ with $f$ holomorphic (\cref{harmonic:cor:local}). By continuity
 of $h$ there is a disc $\ball{z_0}\sigma\subseteq V$ that $h$ maps into
 $\ball{h(z_0)}\rho$. On $\ball{z_0}\sigma$,
-$u\circ h=\Re(f\circ h)$, the real part of a holomorphic function, which
-is harmonic (\cref{harmonic:sec:conjugates}).
+$u\circ h=\Re(f\circ h)$ is the real part of a holomorphic function;
+therefore, by \cref{harmonic:prop:real-parts}, $u\circ h$ is harmonic there.
 \end{proof}
 
-For example $u(w)=\ln\abs w$ is harmonic on $\C\setminus\{0\}$, and
+For example $u(w)=\log\abs w$ is harmonic on $\C\setminus\{0\}$, and
 $h(z)=e^z$ maps $\C$ into $\C\setminus\{0\}$:
-$u\circ h(z)=\ln\abs{e^z}=\Re z=x$, which is indeed harmonic. A map that is
+$u\circ h(z)=\log\abs{e^z}=\Re z=x$, which is indeed harmonic. A map that is
 not holomorphic may destroy harmonicity: $u(w)=\Re(w^2)$ is harmonic, but
 with $h(x+iy)=x+2iy$ (a real-linear map that is not complex-linear),
 $u\circ h=x^2-4y^2$ has Laplacian $2-8=-6$.
 
-So a conformal bijection $h$ of a domain $V$ onto the disc transports the
-Dirichlet problem from $\D$ to $V$; the Riemann mapping theorem
-(\cref{ch:conformal}) supplies such bijections for every simply connected
-proper subdomain of $\C$.
+So let $V$ be a bounded domain and $h\colon V\to\D$ a holomorphic bijection
+that extends to a homeomorphism of $\cl V$ onto $\cl\D$. Then $h$ transports
+the Dirichlet problem from $\D$ to $V$: if $v$ solves the problem on $\D$ for
+the boundary values $\varphi\circ h^{-1}$, then $v\circ h$ solves it on $V$
+for $\varphi$. The Riemann mapping theorem (\cref{ch:conformal}) supplies
+holomorphic bijections onto $\D$ for every simply connected proper subdomain
+of $\C$; the extension to the boundary is an additional property, which
+depends on the domain.
 
 \begin{mlthread}[Harmonic functions on graphs and label propagation]
-On a graph with vertex set $V$ and symmetric weights $w_{ij}\ge0$, a function
-$u\colon V\to\R$ is harmonic at $i$ if
+On a finite graph with vertex set $V$ and symmetric weights $w_{ij}\ge0$,
+positive exactly when $i$ and $j$ are neighbours, a function
+$u\colon V\to\R$ is harmonic at a vertex $i$ that has neighbours if
 $u(i)=\sum_jw_{ij}u(j)/\sum_jw_{ij}$, a weighted mean of
 its neighbours: the discrete mean value property, equivalent to
-$(Lu)(i)=0$ for the graph Laplacian $L=D-W$. In semi-supervised learning
+$(Lu)(i)=0$ for the graph Laplacian $L=D-W$, where $W=[w_{ij}]$ and $D$ is
+the diagonal matrix with the entries $\sum_jw_{ij}$.
+
+In semi-supervised learning
 (Zhu, Ghahramani and Lafferty, 2003) the
 labels $u=y$ are given on a few vertices,
 and the \emph{harmonic solution} on the others is the prediction. It is the
-discrete Dirichlet problem, with the labelled vertices as the boundary. The
-maximum principle guarantees that predictions stay between the smallest and
-the largest label, and it gives uniqueness (\cref{harmonic:exr:graph}). The
-continuous picture carries over through random walks: the harmonic solution
+discrete Dirichlet problem, with the labelled vertices as the boundary. On a
+connected graph, the maximum principle guarantees that predictions stay
+between the smallest and the largest label, and it gives uniqueness
+(\cref{harmonic:exr:graph}).
+
+Random walks give the same picture in the discrete and in the continuous case
+(quoted here): the harmonic solution
 at $i$ is the expected label at the first labelled vertex hit by a random walk
-from $i$, just as the solution of the Dirichlet problem at $z$ is the expected
+from $i$ that moves from $j$ to $k$ with probability
+$w_{jk}/\sum_lw_{jl}$, just as the solution of the Dirichlet problem at $z$ is the expected
 boundary value at the exit point of a Brownian motion started at $z$, and
-$\frac1{2\pi}P(z,e^{it})$ is the density of that exit point.
+$t\mapsto\frac1{2\pi}P(z,e^{it})$ is the density of the argument $t$ of the
+exit point from $\D$.
 \end{mlthread}
 
 \begin{sources}
@@ -757,11 +834,14 @@ interpretations of vector fields).
   \item Harmonic functions have the mean value property and obey the maximum
         principle; the Dirichlet problem on a bounded domain has at most one
         solution.
-  \item On the disc, $u(z)=\frac1{2\pi}\int P(z,e^{it})u(e^{it})\dd t$,
-  and the Poisson integral
-        of continuous boundary data solves the Dirichlet problem.
-  \item The mean value property characterises harmonic functions; composition
-        with holomorphic maps preserves harmonicity.
+  \item The Poisson integral of continuous boundary data solves the Dirichlet
+        problem on the disc; so if $u$ is continuous on $\cl\D$ and harmonic on
+        $\D$, then
+        $u(z)=\frac1{2\pi}\int_0^{2\pi}P(z,e^{it})u(e^{it})\dd t$ for
+        $z\in\D$.
+  \item Among continuous functions, the harmonic ones are those with the local
+        mean value property; composition $u\circ h$ with a holomorphic $h$
+        preserves harmonicity.
 \end{itemize}
 \end{chaptersummary}
 
@@ -779,7 +859,7 @@ harmonic?
 \label{harmonic:exr:annulus}
 Let $u$ be harmonic on $A(0;r,R)$, $0\le r<R\le\infty$. Show that there are a
 real constant $c$ and a holomorphic $f$ on the annulus with
-$u(z)=c\ln\abs z+\Re f(z)$. Express $c$ as an integral of $u_x-iu_y$.
+$u(z)=c\log\abs z+\Re f(z)$. Express $c$ as an integral of $u_x-iu_y$.
 \end{exercise}
 
 \begin{exercise}[A Liouville theorem]
@@ -821,7 +901,8 @@ on the real segment $(-1,1)$?
 
 \begin{exercise}[The Laplacian of a composition]
 \label{harmonic:exr:composition}
-Let $h=p+iq$ be holomorphic and $u$ be $C^2$. Show that
+Let $h=p+iq\colon V\to U$ be holomorphic, with $U,V\subseteq\C$ open, and let
+$u\colon U\to\R$ be $C^2$. Show that
 $\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$, and deduce
 \cref{harmonic:prop:invariance} again.
 \end{exercise}

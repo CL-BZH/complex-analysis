@@ -13,7 +13,7 @@ $z^3-2iz+ic$, $c\in\R$.
 For $u=e^x\cos y+x$: $\Delta u=e^x\cos y-e^x\cos y=0$, and $u=\Re(e^z+z)$, so
 $f(z)=e^z+z$ (plus $ic$).
 
-$\Delta(x^2+ay^2)=2+2a$, which vanishes iff $a=-1$; then $x^2-y^2=\Re(z^2)$.
+$\Delta(x^2+ay^2)=2+2a$, which vanishes if and only if $a=-1$; then $x^2-y^2=\Re(z^2)$.
 
 % ---------------------------------------------------------------------
 \solution{harmonic:exr:annulus}
@@ -34,19 +34,19 @@ $\frac1{2\pi}$ times the flux of $\nabla u$ through the circle).
 The series $G(z)=\sum_{n\ne-1}\frac{a_n}{n+1}z^{n+1}$
 converges on $A$ (its two parts
 have the same radii of convergence as those of $g$), and $G'=g-\frac cz$. Let
-$h=u-c\ln\abs z$, harmonic on $A$, with
+$h=u-c\log\abs z$, harmonic on $A$, with
 $h_x-ih_y=g-c\frac{x-iy}{x^2+y^2}=g-\frac cz=G'$. If
-$G=U_1+iV_1$, then $G'=(U_1)_x-i(U_1)_y$,
-so $\nabla(h-U_1)=0$ on the connected set
-$A$, and $h=U_1+k$ for a real constant $k$ (as in the proof of
-Theorem~\ref*{book-harmonic:thm:conjugate}: $h-U_1$, a real function with
+$G=p+iq$ with $p,q$ real, then $G'=p_x-ip_y$,
+so $\nabla(h-p)=0$ on the connected set
+$A$, and $h=p+k$ for a real constant $k$ (as in the proof of
+Theorem~\ref*{book-harmonic:thm:conjugate}: $h-p$, a real function with
 continuous partial derivatives satisfying the Cauchy--Riemann equations,
 is holomorphic with derivative $0$). With $f=G+k$:
 \[
-  u(z)=c\ln\abs z+\Re f(z),\qquad c=\frac1{2\pi
+  u(z)=c\log\abs z+\Re f(z),\qquad c=\frac1{2\pi
   i}\int_{C(0;\rho)}(u_x-iu_y)\dd z.
 \]
-For example $u=\ln\abs z$ gives $g=\frac1z$, $c=1$, $f=0$.
+For example $u=\log\abs z$ gives $g=\frac1z$, $c=1$, $f=0$.
 
 % ---------------------------------------------------------------------
 \solution{harmonic:exr:liouville}
@@ -138,14 +138,19 @@ $w_x=u_pp_x+u_qq_x$ and
 \[
   w_{xx}=u_{pp}p_x^2+2u_{pq}p_xq_x+u_{qq}q_x^2+u_pp_{xx}+u_qq_{xx},
 \]
-and similarly for $w_{yy}$ with $y$ in place of $x$. Adding,
+and, with $y$ in place of $x$,
+\[
+  w_{yy}=u_{pp}p_y^2+2u_{pq}p_yq_y+u_{qq}q_y^2+u_pp_{yy}+u_qq_{yy} .
+\]
+Here the derivatives of $u$ are taken at the point $(p(x,y),q(x,y))$. Adding,
 \[
   \Delta w=u_{pp}(p_x^2+p_y^2)+2u_{pq}(p_xq_x+p_yq_y)+u_{qq}(q_x^2+q_y^2)
     +u_p\Delta p+u_q\Delta q.
 \]
 By Cauchy--Riemann, $p_x=q_y$ and $p_y=-q_x$, so $p_xq_x+p_yq_y=0$ and
 $p_x^2+p_y^2=q_x^2+q_y^2=\abs{h'}^2$ (as
-$h'=p_x+iq_x$); and $p,q$ are harmonic. Hence
+$h'=p_x+iq_x$); and $p,q$ are harmonic
+(Proposition~\ref*{book-harmonic:prop:real-parts}). Hence
 $\Delta(u\circ h)=\abs{h'}^2(\Delta u)\circ h$,
 which vanishes when $\Delta u=0$.
 

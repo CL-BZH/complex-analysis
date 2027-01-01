@@ -5,7 +5,8 @@ $u$; on a simply connected domain every harmonic function is a real part,
 so harmonic functions are $C^\infty$. They have the mean value property
 and obey the maximum principle, so the Dirichlet problem on a bounded
 domain has at most one solution. On the disc, the Poisson integral of
-continuous boundary data is the solution. Continuous functions with the
+continuous boundary data is the solution; on other bounded domains there may
+be none. Continuous functions with the
 local mean value property are harmonic, and harmonicity is preserved by
 composition with holomorphic maps.}
 
@@ -32,14 +33,14 @@ Let $u$ be harmonic on an open set $U\subseteq\C$ and $g=u_x-iu_y$. Then
 $g=P+iQ$ with $P=u_x$, $Q=-u_y$ is $C^1$ with $P_x=u_{xx}=-u_{yy}=Q_y$ and
 $P_y=u_{xy}=-Q_x$, so $g$ is holomorphic
 (\bk{differentiability:thm:cr-sufficient}). On a simply connected domain $g$
-has a primitive $G=U_1+iV_1$; $G'=(U_1)_x-i(U_1)_y=u_x-iu_y$, so $U_1=u+c$,
+has a primitive $G=p+iq$; $G'=p_x-ip_y=u_x-iu_y$, so $p=u+c$,
 and $f=G-c$ has $\Re f=u$. Two conjugates differ by a purely imaginary
 holomorphic function, which is constant
 (\bk{differentiability:prop:rigidity}).
 \end{essproof}
 
-\begin{essex}[2]{$\ln\abs z$}{harmonic:ex:log}
-$\ln\abs z$ is harmonic on $\C\setminus\{0\}$, the real part of a branch
+\begin{essex}[2]{$\log\abs z$}{harmonic:ex:log}
+$\log\abs z$ is harmonic on $\C\setminus\{0\}$, the real part of a branch
 of the logarithm on each slit plane, but it has no harmonic conjugate on
 $\C\setminus\{0\}$: the derivative of $u+iv$ would be $u_x-iu_y=1/z$,
 which has no primitive there.
@@ -94,6 +95,10 @@ boundary point or, by the first, at every point.
 \begin{essthm}[2]{Uniqueness for the Dirichlet problem}{harmonic:cor:uniqueness}
 If $U$ is a bounded domain and $u_1$, $u_2$ are continuous on $\cl U$,
 harmonic on $U$ and equal on $\partial U$, then $u_1=u_2$.
+
+A solution need not exist: on $\D\setminus\{0\}$ there is none with the
+boundary values $0$ on the unit circle and $1$ at $0$
+(p.~\pageref*{book-harmonic:ex:no-solution}).
 \end{essthm}
 
 \esssection{The Poisson integral}
@@ -174,7 +179,7 @@ and $u$ is harmonic on $U$, then $u\circ h$ is harmonic on $V$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Harmonic conjugates need simple connectivity: $\ln\abs z$ has none
+  \item Harmonic conjugates need simple connectivity: $\log\abs z$ has none
         on $\C\setminus\{0\}$.
   \item The maximum principle on the boundary and the uniqueness for the
         Dirichlet problem need a \emph{bounded} domain: on the half-plane
@@ -195,7 +200,7 @@ and $u$ is harmonic on $U$, then $u\circ h$ is harmonic on $V$.
         $e^x\cos y+x=\Re(e^z+z)$ are harmonic on $\C$; $x^2+ay^2$, with
         $a$ real, is harmonic if and only if $a=-1$ (\stars{3}).
   \item \exr{harmonic:exr:annulus}: a harmonic $u$ on an annulus
-        $\{r<\abs z<R\}$, $0\le r<R\le\infty$, is $c\ln\abs z+\Re f$ with
+        $\{r<\abs z<R\}$, $0\le r<R\le\infty$, is $c\log\abs z+\Re f$ with
         $c$ a real constant and $f$ holomorphic on the annulus
         (\stars{2}).
   \item \exr{harmonic:exr:liouville}: a harmonic function on $\C$ bounded
