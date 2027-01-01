@@ -869,7 +869,12 @@ multiple of the integral we want.
   \draw[thick, bookaccent] (120:\R) arc (120:360-\d:\R);
   \draw[thick, bookaccent, -{Stealth}] (-\d:\R) -- (-\d:1.4);
   \draw[thick, bookaccent] (-\d:1.4) -- (-\d:\e);
-  \draw[thick, bookaccent] (-\d:\e) arc (360-\d:\d:\e);
+  \draw[thick, bookaccent, -{Stealth[length=1.6mm]}] (-\d:\e)
+    arc (360-\d:225:\e);
+  \draw[thick, bookaccent] (225:\e) arc (225:\d:\e);
+  \draw (1.95,0) arc (0:\d:1.95);
+  \draw[very thin] (4:1.95) -- (1.72,0.62);
+  \node[font=\small, above, inner sep=1.5pt] at (1.7,0.62) {$\delta$};
   \fill[bookpitfall] (-1,0) circle (2pt) node[below, font=\small] {$-1$};
   \node[font=\small, above left] at (130:\R) {$\abs z=r$};
   \node[font=\small] at (115:0.72) {$\eps$};
@@ -1099,8 +1104,8 @@ $e^{-2\pi iz}$). So $B=\frac{1+e^{-\pi}}{1-e^{-\pi}}
 Let $f(z)=\frac{\pi\cot\pi z}{z^2}$. Its poles
 are the integers (\cref{power-series:cor:trig-zeros}). At $n\ne0$ the pole is
 simple with residue $g(n)=\frac1{n^2}$, where $g(z)=\frac1{z^2}$ (see the
-beginning of the section). The contour $Q_N$ winds once around
-$-N,\dots,N$ and not around the other integers
+beginning of the section). The contour $Q_N$
+(\cref{residues:fig:squares}) winds once around $-N,\dots,N$ and not around the other integers
 (\cref{residues:lem:cot-square}). At $0$,
 $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+O(z^3)$
 (from $\cos w=1-\frac{w^2}2+\cdots$, $\sin w=w(1-\frac{w^2}6+\cdots)$, so
