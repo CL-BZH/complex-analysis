@@ -42,7 +42,7 @@ path $1-\gamma$ avoids $0$ and starts at $1$; by
 Lemma~\ref*{book-contour-integrals:lem:lifting} it has a continuous
 argument $\theta$, and we choose the one with $\theta(0)=0$. Put
 \[
-  c_t=\ln\abs{1-\gamma(t)}+i\theta(t),\qquad\text{so that}\qquad
+  c_t=\log\abs{1-\gamma(t)}+i\theta(t),\qquad\text{so that}\qquad
   e^{c_t}=\abs{1-\gamma(t)}e^{i\theta(t)}=1-\gamma(t),
 \]
 and let $D_t=\ball{\gamma(t)}{\abs{1-\gamma(t)}}$, the largest disc
@@ -78,11 +78,11 @@ $q=\frac{1-\gamma(s)}{1-\gamma(t)}$,
 so
 \begin{align*}
   f_s(\gamma(s))-f_t(\gamma(s))&=-(c_s-c_t)+\Log q\\
-  &=\bigl(-\ln\abs{1-\gamma(s)}+\ln\abs{1-\gamma(t)}+\ln\abs q\bigr)
+  &=\bigl(-\log\abs{1-\gamma(s)}+\log\abs{1-\gamma(t)}+\log\abs q\bigr)
   +i\bigl(-(\theta(s)-\theta(t))+\Arg q\bigr).
 \end{align*}
 The first bracket is $0$, because
-$\ln\abs q=\ln\abs{1-\gamma(s)}-\ln\abs{1-\gamma(t)}$. The second bracket
+$\log\abs q=\log\abs{1-\gamma(s)}-\log\abs{1-\gamma(t)}$. The second bracket
 is a multiple of $2\pi$, because $\theta(s)-\theta(t)$ and $\Arg q$ are
 two arguments of $q$; and it tends to $0$ as $s\to t$, because $\theta$
 is continuous, $q\to1$, and $\Arg$ is continuous at $1$ with $\Arg1=0$
@@ -101,16 +101,16 @@ ends with $f_1$, and by Theorem~\ref*{book-continuation:thm:uniqueness}
 every continuation of $(S,\D)$ along $\gamma$ ends with the same germ at
 $z$. Its value at $z$ is
 \[
-  f_1(z)=-c_1-\Log1=-\ln\abs{1-z}-i\theta(1),
+  f_1(z)=-c_1-\Log1=-\log\abs{1-z}-i\theta(1),
 \]
 where $\theta(1)$ is an argument of $1-z$. If $z\notin[1,\infty)$, then
 $1-z\notin(-\infty,0]$ and $\theta(1)=\Arg(1-z)+2\pi k$ for some
 $k\in\Z$, so
 \[
-  f_1(z)=-\ln\abs{1-z}-i\Arg(1-z)-2\pi ik=-\Log(1-z)-2\pi ik .
+  f_1(z)=-\log\abs{1-z}-i\Arg(1-z)-2\pi ik=-\Log(1-z)-2\pi ik .
 \]
 (For real $z>1$, $\Log(1-z)$ is not defined in this book; the values are
-then $-\ln\abs{1-z}-i(\pi+2\pi k)$.) So every possible value is of the
+then $-\log\abs{1-z}-i(\pi+2\pi k)$.) So every possible value is of the
 form $-\Log(1-z)+2\pi ik$ with $k\in\Z$.
 
 \emph{Every $k$ occurs.} Let $z\notin[1,\infty)$ and $k\in\Z$. Let

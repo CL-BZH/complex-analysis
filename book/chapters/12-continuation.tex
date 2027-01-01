@@ -530,6 +530,8 @@ at $t=1$: $g_1$ and $f_1$ are restrictions of $F_1$, so the two
 continuations end with the same germ.
 \end{proof}
 
+\figureintro{\Cref{continuation:fig:nearby} shows two such paths and one of the discs
+of the proof.}
 \begin{center}
 \begin{minipage}{\linewidth}
 \centering
@@ -653,7 +655,7 @@ $\theta$ of $\gamma$ with $\theta(0)=0$
 (\cref{contour-integrals:lem:lifting}), the discs
 $D_t=\ball{\gamma(t)}{\abs{\gamma(t)}}$ and
 \[
-  f_t(z)=\ln\abs{\gamma(t)}+i\theta(t)+\Log\frac z{\gamma(t)}
+  f_t(z)=\log\abs{\gamma(t)}+i\theta(t)+\Log\frac z{\gamma(t)}
   \qquad(z\in D_t).
 \]
 As in \cref{continuation:ex:log}, $z/\gamma(t)\in\ball11$ and
@@ -665,13 +667,13 @@ $D_s\cap D_t$. For $s$ near $t$, $\gamma(s)\in D_t$, and at $z=\gamma(s)$
   =i\Bigl(\theta(s)-\theta(t)-\Arg\frac{\gamma(s)}{\gamma(t)}\Bigr),
 \]
 because $\Log1=0$ and
-$\ln\abs{\gamma(t)}+\ln\abs{\gamma(s)/\gamma(t)}=\ln\abs{\gamma(s)}$. The
+$\log\abs{\gamma(t)}+\log\abs{\gamma(s)/\gamma(t)}=\log\abs{\gamma(s)}$. The
 bracket is a multiple of $2\pi$ (both $\theta(s)-\theta(t)$ and the
 principal argument are arguments of $\gamma(s)/\gamma(t)$), and it tends
 to $0$ as $s\to t$ ($\theta$ is continuous, and $\Arg$ is continuous at
 $1$); so the bracket is $0$ for $s$ near $t$. Thus $(f_t,D_t)$ is a
 continuation along $\gamma$, with $f_0=\Log$ on $\ball11$. Its value at
-the end point is $f_1(\gamma(1))=\ln\abs{\gamma(1)}+i\theta(1)$.
+the end point is $f_1(\gamma(1))=\log\abs{\gamma(1)}+i\theta(1)$.
 
 
 \begin{center}
@@ -1139,8 +1141,8 @@ $\C\setminus\{0\}$, and above each $z\ne0$ there are infinitely many
 points $(z,w)$, one for each logarithm $w$ of $z$. Over the slit plane
 $\C\setminus(-\infty,0]$ these form infinitely many sheets,
 the graphs of $\Log+2\pi ik$, $k\in\Z$. For $x<0$,
-$\Log(x+i\eps)+2\pi ik\to\ln\abs x+i\pi(2k+1)$ and
-$\Log(x-i\eps)+2\pi i(k+1)\to\ln\abs x+i\pi(2k+1)$ as $\eps\to0^+$: the
+$\Log(x+i\eps)+2\pi ik\to\log\abs x+i\pi(2k+1)$ and
+$\Log(x-i\eps)+2\pi i(k+1)\to\log\abs x+i\pi(2k+1)$ as $\eps\to0^+$: the
 upper edge of sheet $k$ is glued to the lower edge of sheet $k+1$.
 
 \begin{center}
