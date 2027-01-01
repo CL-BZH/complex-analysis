@@ -221,18 +221,18 @@ right branch of the hyperbola $x^2-y^2=1$, described upwards.
 
 \begin{figure}[H]
 \centering
-\stpanel{(i)}{\draw[bookaccent, very thick] (1,0) arc (0:-180:1);
+\stpathpanel{(i)}{\draw[bookaccent, very thick] (1,0) arc (0:-180:1);
   \draw[bookaccent, very thick, -{Stealth}] (1,0) arc (0:-60:1);
   \fill[bookaccent] (1,0) circle (3pt);}\hfill
-\stpanel{(ii)}{\draw[bookaccent, very thick] (1,1) circle (1.97);
+\stpathpanel{(ii)}{\draw[bookaccent, very thick] (1,1) circle (1.97);
   \draw[bookaccent, very thick, -{Stealth}] (2.97,1) arc (0:-50:1.97);
   \fill[bookaccent] (1,1) circle (2pt);}\hfill
-\stpanel{(iv)}{\draw[bookaccent, very thick, domain=-1:1, samples=40]
+\stpathpanel{(iv)}{\draw[bookaccent, very thick, domain=-1:1, samples=40]
     plot (\x,{cosh(\x)});
   \draw[bookaccent, very thick, -{Stealth}, domain=-1:0.45, samples=40]
     plot (\x,{cosh(\x)});
   \fill[bookaccent] (-1,1.543) circle (3pt);}\hfill
-\stpanel{(v)}{\draw[bookaccent, very thick, domain=-1.9:1.9, samples=60]
+\stpathpanel{(v)}{\draw[bookaccent, very thick, domain=-1.9:1.9, samples=60]
     plot ({cosh(\x)},{sinh(\x)});
   \draw[bookaccent, very thick, -{Stealth}, domain=-1.9:0.9, samples=60]
     plot ({cosh(\x)},{sinh(\x)});}
@@ -298,6 +298,7 @@ With $\sin^2x=1-\cos^2x$ and $\sinh^2y=\cosh^2y-1$ this is $\cosh^2y-\cos^2x$. W
 $\sin^2x=\frac12(1-\cos2x)$ and $\sinh^2y=\frac12(\cosh2y-1)$ it is
 $\frac12(\cosh2y-\cos2x)$.
 
+\bookroom{6\baselineskip}
 \emph{The cosine.} By~\eqref{st5:eq:cos},
 \begin{align*}
   \abs{\cos z}^2&=\cos^2x\cosh^2y+\sin^2x\sinh^2y\\
@@ -357,8 +358,8 @@ and the conjugate is $\cos z\,\conj{\sin z}=\frac12(\sin2x-i\sinh2y)$. The denom
 Exercise~5.9. This gives $\tan=\frac\sin\cos$, $\cot=\frac\cos\sin$ and
 $\operatorname{cosec}=\frac1\sin$:
 \begin{align*}
-  \tan z&=\frac{\sin2x+i\sinh2y}{\cos2x+\cosh2y}, & z&\ne(n+\tfrac12)\pi,\\
-  \cot z&=\frac{\sin2x-i\sinh2y}{\cosh2y-\cos2x}, & z&\ne n\pi,\\
+  \tan z&=\frac{\sin2x+i\sinh2y}{\cos2x+\cosh2y}, & z&\ne(n+\tfrac12)\pi,\\*
+  \cot z&=\frac{\sin2x-i\sinh2y}{\cosh2y-\cos2x}, & z&\ne n\pi,\\*
   \operatorname{cosec}z&=\frac{\sin x\cosh y-i\cos x\sinh y}{\sin^2x+\sinh^2y},
   & z&\ne n\pi .
 \end{align*}

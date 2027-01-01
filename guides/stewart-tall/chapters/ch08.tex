@@ -132,6 +132,8 @@ are $-2\pi i$, $0$ and $2\pi i$.
   \item Page~176, proof of Lemma~8.5: the step path is $\sigma=\sigma_1+\dots+\sigma_n$.
   \item Page~177, Figure~8.9: the labels $\mathrm ic$ and $\mathrm id$ are exchanged, since
         $z_1=a+\mathrm ic$ is the lower left corner.
+  \item Page~179: in the winding number round $z_s$ the last term is $-q\,w(\partial R_s,z_s)$
+        (printed: $z_r$).
   \item Page~184: the last integral of the proof is along $\gamma_0$.
   \item Page~185, Exercise~8.8: the sums start at $r=1$ (printed: $r-1$).
   \item Page~185, Exercise~8.10: the rectangles are those of Section~8.5 (printed: 8.4). In (3)
@@ -312,22 +314,14 @@ Consider the edges of the pentagon.
         the line through the edge. The same is true of all points close to $v$.
   \item The two other edges start from $v$. The points strictly on the left of both lines form a
         wedge with its tip at $v$. Near $v$ this wedge lies in $P$: it is the interior angle at
-        $v$ if this angle is less than $\pi$, and a part of it if the angle is greater.
+        $v$ if this angle is at most $\pi$, and a part of it if the angle is greater.
 \end{itemize}
 A point $p$ of the wedge close enough to $v$ satisfies the condition above, and is a star
 centre.
 
+\bookroom{8cm}
 \emph{Hexagons: not always.} Take the vertices $(0,0)$, $(2,3)$, $(6,0)$, $(6,5)$, $(4,2)$,
 $(0,5)$ in this order, which is anticlockwise (\cref{st8:fig:hexagon}).
-
-A star centre $p$ cannot be strictly on the right of the line through an edge. Otherwise take
-points $z\in P$ that tend to the midpoint $m$ of this edge. The segment $[p,z]$ crosses the line in
-a point that tends to $m$. So this point is on the edge when $z$ is close to $m$, and $[p,z]$ is
-not in $P$.
-
-Let $p=(x,y)$ be a star centre. For the edge from $(0,0)$ to $(2,3)$ the condition is
-$2y-3x\ge0$. For the parallel edge from $(6,5)$ to $(4,2)$ it is $3x-2y-8\ge0$. The sum of the
-two inequalities is $-8\ge0$, which is false. So this hexagon is not a star domain.
 
 \begin{figure}[H]
 \centering
@@ -350,6 +344,15 @@ on it, and on the right of the orange line or on it, as the lines are seen on th
 is.}
 \label{st8:fig:hexagon}
 \end{figure}
+
+A star centre $p$ cannot be strictly on the right of the line through an edge. Otherwise take
+points $z\in P$ that tend to the midpoint $m$ of this edge. The segment $[p,z]$ crosses the line in
+a point that tends to $m$. So this point is on the edge when $z$ is close to $m$, and $[p,z]$ is
+not in $P$.
+
+Let $p=(x,y)$ be a star centre. For the edge from $(0,0)$ to $(2,3)$ the condition is
+$2y-3x\ge0$. For the parallel edge from $(6,5)$ to $(4,2)$ it is $3x-2y-8\ge0$. The sum of the
+two inequalities is $-8\ge0$, which is false. So this hexagon is not a star domain.
 
 \begin{stexercise}{8.6}{All possible values}
 Let $D=\C\setminus\{i,-i\}$. Find all possible values of $\int_\gamma\frac{\dd z}{z^2+1}$ for
@@ -394,6 +397,7 @@ $w(\gamma_2,z)$ & $2$ & $1$ & $0$ \\
 \end{tabular}
 \end{center}
 
+\bookroom{5\baselineskip}
 \emph{Inside and outside.}
 \begin{itemize}
   \item $I(\gamma_1)$ is the annulus $1<\abs z<2$ without the segment $L$, and $O(\gamma_1)$ is

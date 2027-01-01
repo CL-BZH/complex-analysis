@@ -145,7 +145,7 @@ We read the coordinates on the figure, with the radius of the circle as unit:
   u\approx0.51-0.38i,\qquad v\approx0.71+0.73i,\qquad w\approx-1.64+1.25i .
 \]
 So $u$ is inside the circle, below the real axis, and $v$ is on the circle. Then we
-compute, and look for the nearest point:
+compute the eight values:
 \begin{center}
 \begin{tabular}{@{}lll@{\qquad\qquad}lll@{}}
 \toprule
@@ -158,8 +158,15 @@ $u+v+w$ & $-0.42+1.60i$ & $g$ & $uvw$ & $-1.17+0.64i$ & $d$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The figure is not quite to scale: $d$ and $e$ are drawn on the unit circle, whereas
-$\abs{uvw}=\abs{uw}=\abs u\abs w\approx1.3$.
+Six of the values are at a distance less than $0.1$ from a point of the figure: this gives
+$a$, $b$, $c$, $f$, $g$ and $h$.
+
+The points $d$ and $e$ are left for $uw$ and $uvw$. The arguments decide: $uw$ has the
+argument $106^\circ$ and $uvw$ the argument $152^\circ$, while $e$ is on the imaginary axis
+(argument $90^\circ$) and $d$ has the argument $141^\circ$. So $e$ is $uw$ and $d$ is $uvw$.
+
+The figure is not to scale for these two points: $d$ and $e$ are drawn on the unit circle,
+whereas $\abs{uvw}=\abs{uw}=\abs u\abs w\approx1.3$.
 
 \emph{A check without arithmetic.} Since $\abs v=1$, multiplication by $v$ is the rotation
 by $\arg v\approx46^\circ$. So $uv$ is inside the circle like $u$ (point~$b$), $vw$ is as

@@ -46,8 +46,8 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{The radius of convergence.} They define the radius as a supremum (the radii of
-the points where the series converges) and then prove the formula
+\paragraph{The radius of convergence.} They define the radius as a supremum (of the moduli
+$\abs z$ of the points where the series converges absolutely) and then prove the formula
 $1/R=\limsup\abs{a_n}^{1/n}$. The book takes the formula as the definition, and the
 supremum is Corollary~\bookref{power-series:cor:radius-sup}.
 
@@ -177,7 +177,8 @@ $\frac{\abs z}{n+1}\to0$.
 \emph{Case $a\in\{0,1,2,\dots\}$.} Then $t_n=0$ for $n>a$: the sequence converges to $0$ for
 every $z$.
 
-\emph{Other $a$, $\abs z\ne1$.} For $z\ne0$ no factor vanishes, and
+\emph{Other $a$, $\abs z\ne1$.} For $z=0$ the limit is $0$. For $z\ne0$ no factor vanishes,
+and
 \[
   \frac{t_{n+1}}{t_n}=\frac{a-n}{n+1}\,z\longrightarrow-z .
 \]
@@ -188,14 +189,24 @@ $\frac{a-j+1}j=-\bigl(1-\frac cj\bigr)$,
 \[
   \binom an=(-1)^n\prod_{j=1}^n\Bigl(1-\frac cj\Bigr).
 \]
-For $\abs w\le\frac12$ the series of the logarithm gives
-$\abs{\Log(1-w)+w}\le\sum_{k\ge2}\frac{\abs w^k}k\le\abs w^2$. Let $m$ be an integer with
-$m\ge2\abs c$ and $m\ge1$. For $j\ge m$ we can take $w=\frac cj$, and since
-$\sum\frac1{j^2}$ converges, we obtain
+We use the series $\Log(1-w)=-\sum_{k\ge1}\frac{w^k}k$ for $\abs w<1$
+(Exercise~\bookref{power-series:exr:log-series} of the book). For $\abs w\le\frac12$ it gives
 \[
-  \prod_{j=m}^n\Bigl(1-\frac cj\Bigr)=\exp(-cH_n+E_n),\qquad H_n=\sum_{j=m}^n\frac1j ,
+  \abs{\Log(1-w)+w}\le\sum_{k\ge2}\frac{\abs w^k}k
+  \le\frac{\abs w^2}2\sum_{k\ge0}\abs w^k\le\abs w^2 .
 \]
-where $(E_n)$ is a convergent sequence. The factors with $j<m$ are not $0$. So there
+
+Let $m$ be an integer with $m\ge2\abs c$ and $m\ge1$. For $j\ge m$ we can take
+$w=\frac cj$. So
+\[
+  \prod_{j=m}^n\Bigl(1-\frac cj\Bigr)=\exp(-cH_n+E_n),\quad
+  H_n=\sum_{j=m}^n\frac1j,\quad
+  E_n=\sum_{j=m}^n\Bigl(\Log\Bigl(1-\frac cj\Bigr)+\frac cj\Bigr).
+\]
+The terms of $E_n$ have modulus at most $\frac{\abs c^2}{j^2}$; therefore the sequence
+$(E_n)$ converges.
+
+The factors with $j<m$ are not $0$, because $c=a+1$ is not a positive integer. So there
 is a convergent sequence $(P_n)$ with a limit $P\ne0$ such that, for $n\ge m$,
 \[
   t_n=(-z)^nP_n\,e^{-cH_n},\qquad

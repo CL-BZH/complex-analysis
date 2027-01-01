@@ -120,6 +120,8 @@ $2$: each row of teeth is half as high as the one before.
         (or Theorem~3.19), not Theorem~3.25.
   \item Page~85, proof of Theorem~4.20: in the first sum read $na_nz_0^{n-1}$ for
         $na_nz^{n-1}$.
+  \item Page~87: in the Taylor series after Corollary~4.22 read $(z-z_0)^n$ for $z^n$; at the
+        end of Example~4.23 read $\frac{z^n}{n!}$ for $\frac{z^n}n$.
   \item Page~88: a factor $x^n$ is missing in the Taylor series.
   \item Pages~89 and~90: the sums are continuous by uniform \emph{convergence}, not by
         uniform continuity.
@@ -324,8 +326,9 @@ In each case give a complex function $f$ with $f=u+iv$.
 (i) $u_x=3x^2-3y^2=v_y$ and $v_x=6xy=-u_y$. Since
 $(x+iy)^3=x^3+3ix^2y-3xy^2-iy^3$, $f(z)=z^3$.
 
-(ii) $u_x=\cos x\cosh y=v_y$ and $v_x=-\sin x\sinh y=-u_y$. Here $f(z)=\sin z$: by the
-addition formula, with $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$,
+(ii) $u_x=\cos x\cosh y=v_y$ and $v_x=-\sin x\sinh y=-u_y$. Here $f(z)=\sin z$. This follows
+from the addition formula, with $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$ (these formulas
+are proved in their Chapter~5):
 \[
   \sin(x+iy)=\sin x\cos(iy)+\cos x\sin(iy)=\sin x\cosh y+i\cos x\sinh y .
 \]
@@ -341,7 +344,8 @@ $\sqrt{1-y^2/r^2}=\frac xr$, and the derivative of $\arcsin$ at $\frac yr$ is $\
     =\frac rx\cdot\frac{r^2-y^2}{r^3}=\frac rx\cdot\frac{x^2}{r^3}=\frac x{r^2}=u_x .
 \end{align*}
 For $x>0$ the principal argument $\theta$ of $z$ is in $(-\frac\pi2,\frac\pi2)$ and has
-$\sin\theta=\frac yr$; so $v=\Arg z$. Also $u=\log\abs z$. Therefore $f(z)=\Log z$.
+$\sin\theta=\frac yr$; so $v=\Arg z$. Also $u=\log\abs z$. Therefore $f(z)=\Log z$, the
+principal logarithm of their Chapter~7.
 
 \begin{stexercise}{4.9}{The equations at one point are not enough}
 Let $f(z)=\frac{x^3(1+i)-y^3(1-i)}{x^2+y^2}$ for

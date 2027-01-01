@@ -44,6 +44,23 @@
     \node[font=\small] at (0,-3.6) {#1};
   \end{tikzpicture}}
 
+% The same for paths: the axes are drawn first, under the picture, so that a path along an
+% axis can be seen:  \stpathpanel{(i)}{<tikz commands>}
+\newcommand{\stpathpanel}[2]{%
+  \begin{tikzpicture}[scale=0.5]
+    \useasboundingbox (-3.3,-3.9) rectangle (3.5,3.5);
+    \draw[-{Stealth}, thin] (-3.2,0) -- (3.3,0);
+    \draw[-{Stealth}, thin] (0,-3.2) -- (0,3.3);
+    \foreach \k in {-2,-1,1,2}{
+      \draw[thin] (\k,-0.08) -- (\k,0.08);
+      \draw[thin] (-0.08,\k) -- (0.08,\k);}
+    \begin{scope}
+      \clip (-3,-3) rectangle (3,3);
+      #2
+    \end{scope}
+    \node[font=\small] at (0,-3.6) {#1};
+  \end{tikzpicture}}
+
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
 
 \title{\Huge\bfseries Reading Guide\\[0.4em]

@@ -124,6 +124,9 @@ $0$ too: one integrates over $[\eps,a]$ and lets $\eps\to0$ and $a\to\infty$
   \item Page~134, proof of Theorem~6.33: read $w(t)=F'(\gamma(t))\gamma'(t)=W'(t)$. Two
         paragraphs later, a continuous real function has an antiderivative by
         Theorem~6.2~(ii); there is no part~(iii).
+  \item Page~135: in the antiderivative of a polynomial read $\frac12a_1z^2$ for
+        $\frac12a_1z$. In the proof of Theorem~6.36 the numerator is
+        $\abs{a_n(z-z_0)^{n+1}/(n+1)}$.
   \item Page~138, Theorem~6.38: $\gamma$ must be a contour, and $f'$, $g'$ continuous. That
         $f'$ and $g'$ are always continuous is proved in their Chapter~10.
   \item Page~147, Exercise~6.10: the signed area is the one of Exercise~6.9.
@@ -349,7 +352,9 @@ $S=\frac12\beta\kappa\sin(\varphi-\theta)$. Its modulus is the area of the trian
 product of two sides and the sine of their angle.
 
 \emph{The sign.} $S$ is positive if the contour runs anticlockwise around the circle or the
-triangle, and negative if it runs clockwise.
+triangle, and negative if it runs clockwise. For the triangle $0,b,c$: $\sin(\varphi-\theta)>0$
+says that the direction of $c$ is obtained from the one of $b$ by an anticlockwise turn of less
+than $\pi$ around $0$.
 
 \emph{Figure~6.14.} The contour crosses itself at two points. We cut it there into three
 closed contours without crossings: the left loop, the large right loop, and the small loop
@@ -517,5 +522,30 @@ $\frac{4\sqrt\pi}3\approx2.363$ & $-\frac{8\sqrt\pi}{15}\approx-0.945$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The graph of $x!$ has vertical asymptotes at $x=-1,-2,-3,\dots$. Between two of them the sign of
-$x!$ does not change, and it alternates from one interval to the next.
+
+\bookroom{9cm}
+The graph of $x!$ has vertical asymptotes at $x=-1,-2,-3,\dots$. Between two neighbouring
+asymptotes the sign of $x!$ does not change, and this sign alternates from one interval to the
+next (\cref{st6:fig:factorial}).
+
+\begin{figure}[H]
+\centering
+\input{../../book/figures/ch13-gamma}
+\begin{tikzpicture}
+\begin{axis}[width=11.5cm, height=7cm, axis lines=left, xmin=-4.7, xmax=3.9,
+  ymin=-6.2, ymax=6.2, xtick={-4,-3,-2,-1,0,1,2,3}, ytick={-6,-4,-2,0,2,4,6},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
+  unbounded coords=jump, xlabel={$x$}, title={$x!$}, ticklabel style={font=\small}]
+  \addplot[thick, bookaccent, x filter/.expression={x-1}] coordinates {\gammacurve};
+  \foreach \n in {-1,-2,-3,-4}{
+    \addplot[thin, gray, dashed] coordinates {(\n,-6.2) (\n,6.2)};}
+  \addplot[only marks, mark=*, mark size=1.9pt, bookexample]
+    coordinates {(0.5,0.886) (1.5,1.329) (2.5,3.323) (-0.5,1.772) (-1.5,-3.545)
+      (-2.5,2.363) (-3.5,-0.945)};
+\end{axis}
+\end{tikzpicture}
+\caption{The graph of $x!=\Gamma(x+1)$ (blue), cut off at $\pm6$, and its asymptotes (dashed).
+The orange points are the values $(n+\frac12)!$ for $n=-4,-3,-2,-1,0,1,2$. The point for $n=3$,
+of height $11.632$ at $x=3.5$, is above the frame.}
+\label{st6:fig:factorial}
+\end{figure}

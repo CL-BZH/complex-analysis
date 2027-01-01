@@ -35,7 +35,8 @@ Section & Topic & The book \\
  & components of an open set &
   Lemma~\bookref{contour-integrals:lem:components} \\
  & the complement of a path has one unbounded component (Proposition~2.41) &
-  Theorem~\bookref{contour-integrals:thm:winding-properties}~(ii), with its proof \\
+  Theorem~\bookref{contour-integrals:thm:winding-properties}~(ii), stated for closed paths;
+  this part of its proof holds for every path \\
 2.9 & space-filling curves & not in the book \\
 2.10 & a continuous image of a path-connected set is path-connected (Exercise~2.10) &
   \topobook{}, Theorem~19.31 \\
@@ -66,8 +67,8 @@ connectedness, and proves the equivalence of the three properties for non-empty 
 
 \paragraph{Space-filling curves.} Their
 Section~2.9 constructs a continuous map of
-$[0,1]$ onto the unit square, as a uniform limit of polygonal paths. It warns the reader
-that a continuous path can be wild.
+$[0,1]$ onto the unit square, as a uniform limit of polygonal paths. The section warns the
+reader that a continuous path can be wild.
 
 The book does not treat such curves. It defines integrals along contours first, and
 treats paths that are only continuous later, with primitives along the path
@@ -351,9 +352,9 @@ at most $\sqrt2$; so $2\le\abs z^2\le4$, and the path stays in the set
   \draw[-{Stealth}] (0,-2.2) -- (0,2.5) node[above] {$\Im$};
   \draw[very thick, bookexample, -{Stealth}] (0:1.4142) arc (0:60:1.4142);
   \draw[very thick, bookexample] (60:1.4142) arc (60:180:1.4142);
-  \draw[very thick, bookpitfall, -{Stealth}] (1.4142,0) -- (1.4142,0.9);
-  \draw[very thick, bookpitfall] (1.4142,0.9) -- (1.4142,1.4142) -- (-1.4142,1.4142)
+  \draw[very thick, bookpitfall] (1.4142,0) -- (1.4142,1.4142) -- (-1.4142,1.4142)
     -- (-1.4142,0);
+  \draw[very thick, bookpitfall, -{Stealth}] (1.4142,0) -- (1.4142,0.9);
   \fill (1.4142,0) circle (1.6pt) node[below, font=\small] {$\sqrt2$};
   \fill (-1.4142,0) circle (1.6pt) node[below, font=\small] {$-\sqrt2$};
 \end{tikzpicture}
@@ -464,13 +465,31 @@ The six paths are, row by row and in the direction of the arrows:
 \begin{stexercise}{2.12}{Boundaries}
 The boundary $\bd S$ is the set of the points that are limit
 points of both $S$ and $\C\setminus S$. Describe
-$\bd S$ and say whether it is path-connected, for (i) $S=\{1<\abs z<2\}$;
+$\bd S$, draw a picture, and say whether $\bd S$ is path-connected, for (i) $S=\{1<\abs z<2\}$;
 (ii) $S=\{z\ne0\}$; (iii) $S=\{x+iy:x,y\in\Q\}$;
 (iv) $S=\{0\le\Re z\le1,\ 0\le\Im z\le1\}$; (v) the intersection of the sets (iii)
 and (iv); (vi) $S=\{z:z\ne iy\text{ for all real }y\le0\}$; (vii) the
 intersection of the sets (vi) and (ii).
 \end{stexercise}
 \solutionhead
+The boundaries (i), (iv), (v) and (vi) are drawn in \cref{st2:fig:boundary-sets}.
+
+\begin{figure}[H]
+\centering
+\stpanel{(i)}{\fill[bookaccent!25, even odd rule] (0,0) circle (2) (0,0) circle (1);
+  \draw[bookpitfall, very thick] (0,0) circle (1) (0,0) circle (2);}\hfill
+\stpathpanel{(iv)}{\filldraw[fill=bookaccent!25, draw=bookpitfall, very thick]
+    (0,0) rectangle (1,1);}\hfill
+\stpathpanel{(v)}{\filldraw[fill=bookpitfall!60, draw=bookpitfall, very thick]
+    (0,0) rectangle (1,1);}\hfill
+\stpanel{(vi)}{\fill[bookaccent!25] (-3.2,-3.2) rectangle (3.2,3.2);
+  \draw[bookpitfall, line width=2pt] (0,0) -- (0,-3.2);}
+\caption{Exercise~2.12: the boundary $\bd S$ (red) in four of the cases, and the set $S$
+(blue) in (i), (iv) and (vi). In (v) the boundary is the whole closed square. In (vi) the set
+is the plane without the red half-line.}
+\label{st2:fig:boundary-sets}
+\end{figure}
+
 (i) The two circles $\abs z=1$ and $\abs z=2$. This set is not path-connected: along a path
 from one circle to the other $\abs\gamma$ would take the value $\frac32$.
 
@@ -505,17 +524,17 @@ The four paths below are closed and run anticlockwise (\cref{st2:fig:boundaries}
 
 \begin{figure}[H]
 \centering
-\stpanel{(i)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+\stpathpanel{(i)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
     (-1,0) -- (1,0) arc (0:180:1) -- cycle;
   \draw[bookaccent, very thick, -{Stealth}] (1,0) arc (0:70:1);}\hfill
-\stpanel{(ii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+\stpathpanel{(ii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
     (1,0) -- (2,0) arc (0:180:2) -- (-1,0) arc (180:0:1) -- cycle;
   \draw[bookaccent, very thick, -{Stealth}] (2,0) arc (0:60:2);
   \draw[bookaccent, very thick, -{Stealth}] (-1,0) arc (180:60:1);}\hfill
-\stpanel{(iii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+\stpathpanel{(iii)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
     (0,0) rectangle (1,1);
   \draw[bookaccent, very thick, -{Stealth}] (1,1) -- (0.3,1);}\hfill
-\stpanel{(iv)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
+\stpathpanel{(iv)}{\filldraw[fill=bookaccent!25, draw=bookaccent, very thick]
     (1,0) -- (2,0) arc (0:45:2) -- (45:1) arc (45:0:1) -- cycle;
   \draw[bookaccent, very thick, -{Stealth}] (2,0) arc (0:30:2);}
 \caption{The sets of Exercise~2.13 (blue), which contain their boundary. The arrows show the
@@ -615,6 +634,7 @@ The interval $[0,1]$ is not countable. So there are $x_\star\in[0,1]$ different 
 $d_k$, and $y_\star\in[0,1]$ different from all $c_k$. The point
 $x_\star+iy_\star$ of $\mathbb U^2$ lies on none of the segments.
 
+\bookroom{10\baselineskip}
 \begin{stexercise}{2.19}{No continuous bijection}
 Is there a continuous map of $[0,1]$ onto $\mathbb U^2$ that is one-to-one?
 \end{stexercise}
