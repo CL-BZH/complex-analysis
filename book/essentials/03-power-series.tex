@@ -1,12 +1,12 @@
 % Essentials of Chapter 3: Power Series and the Elementary Functions
 \esschapter{ch:power-series}{Power Series and the Elementary
-Functions}{A power series converges on the disc of radius
-$R=1/\limsup\abs{c_n}^{1/n}$ and diverges outside it; inside, it is
-holomorphic and may be differentiated term by term, so its coefficients
-are $f^{(n)}(a)/n!$. The exponential, cosine and sine are defined by
-series; $\pi$ comes from the first positive zero of the cosine, and
-$\exp$ has period $2\pi i$. A logarithm is a continuous inverse of
-$\exp$: it exists on $\C\setminus(-\infty,0]$, is holomorphic with
+Functions}{A power series converges on the open disc of radius
+$R=1/\limsup\abs{c_n}^{1/n}$ and diverges outside the closed one; inside, its sum
+$f$ is holomorphic and may be differentiated term by term, so the coefficients
+are $f^{(n)}(a)/n!$. The exponential is defined by its series, the cosine and the
+sine from the exponential; $\pi$ comes from the first positive zero of the cosine,
+and $\exp$ has period $2\pi i$. A branch of the logarithm is a continuous function
+$L$ with $e^{L(z)}=z$: it exists on $\C\setminus(-\infty,0]$, is holomorphic with
 derivative $1/z$, and is unique up to a constant in $2\pi i\Z$ on a
 domain.}
 
@@ -37,6 +37,9 @@ power series $\sum c_n(z-a)^n$, with $a,c_n\in\C$. If
 $\abs{z-a}<R$ the series converges absolutely, and for every $r<R$ it
 converges uniformly on $\cball ar$. If $\abs{z-a}>R$ the terms
 $c_n(z-a)^n$ are unbounded and the series diverges.
+
+Hence $R=\sup\{\abs{z-a}:\text{the series converges at }z\}$
+(\bk{power-series:cor:radius-sup}).
 \end{essthm}
 
 \begin{essthm}[2]{Ratio test}{power-series:prop:ratio}
@@ -50,7 +53,7 @@ convergence of $\sum c_n(z-a)^n$ is $\ell$.
 \begin{tight}
   \item $\sum z^n$ has $R=1$ and sum $\frac1{1-z}$; $\sum\frac{z^n}{n!}$
         has $R=\infty$; $\sum n!\,z^n$ has $R=0$ and converges only at $0$.
-  \item On $\abs z=1$ anything can happen (\bk{power-series:ex:boundary}):
+  \item On $\abs z=1$ there is no general rule (\bk{power-series:ex:boundary}):
         $\sum z^n$ diverges everywhere, $\sum\frac{z^n}{n^2}$ converges
         everywhere, and $\sum\frac{z^n}n$ diverges at $1$ only.
 \end{tight}
@@ -175,9 +178,8 @@ in $2\pi i\Z$.
 Let $L_1$, $L_2$ be branches of the logarithm on a domain
 $U\subseteq\C\setminus\{0\}$: continuous, with $e^{L_j(z)}=z$ on $U$. Then
 $e^{L_1-L_2}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by periodicity. The
-function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence locally
-constant, hence constant on the domain $U$
-(\bk{complex-plane:prop:locally-constant}).
+function $(L_1-L_2)/(2\pi i)$ is continuous with integer values, hence constant on
+the domain $U$ (\bk{complex-plane:cor:integer-valued}).
 \end{essproof}
 
 \begin{essdef}[1]{Complex powers}{power-series:def:powers}

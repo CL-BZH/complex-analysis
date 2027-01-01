@@ -4,15 +4,16 @@
 \chaptersubtitle{Polynomials of infinite degree}
 
 \begin{chapterintro}
-Power series are the simplest holomorphic functions that are not
-polynomials, and \cref{ch:cauchy-formula} will show that every holomorphic
-function is locally one of them. This chapter proves that a power series
-converges in a disc and is holomorphic there, with a derivative obtained by
-differentiating term by term. It then defines the exponential, the cosine
-and the sine by their series, derives their properties (including the
+Power series generalise polynomials: the sum is infinite, and
+\cref{ch:cauchy-formula} will show that every holomorphic
+function is locally the sum of one. This chapter proves that a power series
+converges in a disc and that its sum is holomorphic there, with a derivative
+obtained by differentiating term by term. It then defines the exponential by its
+series, and the cosine and the sine from the exponential, derives their properties (including the
 definition of $\pi$ and the polar form promised in \cref{ch:complex-plane}),
 and constructs logarithms and complex powers. Unlike in real analysis, the
-logarithm cannot be defined on the whole punctured plane; it needs a
+logarithm cannot be defined as a continuous function on the whole punctured
+plane; it needs a
 \emph{branch}, and the resulting pitfalls are part of the subject.
 
 You will learn:
@@ -44,7 +45,7 @@ uniformly if its partial sums do.
 \end{definition}
 
 A uniform limit of continuous
-functions is continuous (\topobook{}, Chapter~7). The sequence
+functions is continuous (\topobook{}, Theorem~7.22). The sequence
 $(f_n)$ converges \emph{pointwise} to $f$ on $S$ if $f_n(z)\to f(z)$ for
 each $z\in S$ separately; uniform convergence is stronger, because one
 bound $\sup_{z\in S}\abs{f_n(z)-f(z)}$ controls all the points of $S$ at
@@ -110,7 +111,7 @@ uniformly on $S$.
 \begin{proof}
 For each $z$, $\sum_n\abs{f_n(z)}\le\sum_nM_n<\infty$, so the series
 $\sum_nf_n(z)$ converges absolutely, hence converges
-(\cref{complex-plane:sec:topology}), to some $F(z)$. For the partial sums
+(\cref{complex-plane:prop:absolute}), to some $F(z)$. For the partial sums
 $s_N=\sum_{n\le N}f_n$ and $K>N$, the triangle inequality gives
 $\abs{s_K(z)-s_N(z)}=\abs{\sum_{n=N+1}^Kf_n(z)}\le\sum_{n=N+1}^KM_n
 \le\sum_{n>N}M_n$; letting $K\to\infty$,
@@ -149,12 +150,19 @@ $\beta<L$, then $a_n>\beta$ for infinitely many $n$ (because
 $\sup_{n\ge N}a_n\ge L>\beta$ for every $N$). When $(a_n)$ converges,
 $\limsup a_n=\lim a_n$.
 
+The lower limit is
+$\liminf_{n\to\infty}a_n=\lim_{N\to\infty}\inf_{n\ge N}a_n\in[0,\infty]$; if
+$\beta<\liminf a_n$, then $a_n>\beta$ for all $n$ from some rank on (because
+$\inf_{n\ge N}a_n>\beta$ for $N$ large). Always $\liminf a_n\le\limsup a_n$, and
+$(a_n)$ has a limit in $[0,\infty]$ exactly when the two are equal; the limit is
+then their common value.
+
 \begin{theorem}[Cauchy--Hadamard]
 \label{power-series:thm:radius}
 Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$.
 \begin{enumerate}[label=(\roman*)]
   \item If $\abs{z-a}<R$, the series converges absolutely; for every
-        $r<R$ it converges uniformly on $\cball ar$.
+        $r$ with $0<r<R$ it converges uniformly on $\cball ar$.
   \item If $\abs{z-a}>R$, the terms $c_n(z-a)^n$ are unbounded, so the
         series diverges.
 \end{enumerate}
@@ -178,19 +186,38 @@ with $n<N$ changes neither. Every $z$ with $\abs{z-a}<R$ lies in such a
 disc: take $r$ with $\abs{z-a}<r<R$.
 
 (ii) If $R=\infty$ there is no such $z$. If $\abs{z-a}>R$, then
-$L>1/\abs{z-a}$, so by the second property of $\limsup$,
-$\abs{c_n}^{1/n}>1/\abs{z-a}$ for infinitely many $n$, and for these
-$\abs{c_n(z-a)^n}>1$. Since infinitely many terms have modulus $>1$, they
-do not tend to $0$, and the series diverges. (Choosing $\rho$ with
-$1/\abs{z-a}<\rho<L$ gives $\abs{c_n(z-a)^n}>(\rho\abs{z-a})^n$ for infinitely
-many $n$, which is unbounded.)
+$L>1/\abs{z-a}$; choose $\beta$ with $1/\abs{z-a}<\beta<L$. By the second
+property of $\limsup$, $\abs{c_n}^{1/n}>\beta$ for infinitely many $n$, and for
+these $n$
+\[
+  \abs{c_n(z-a)^n}>\bigl(\beta\abs{z-a}\bigr)^n,\qquad\beta\abs{z-a}>1 .
+\]
+The right side tends to $\infty$ along these $n$; hence the terms are unbounded.
+In particular they do not tend to $0$; therefore the series diverges.
 \end{proof}
 
-Consequently $R=\sup\{\abs{z-a}:\text{the series converges at }z\}$: two
-power series centred at $a$ that converge at the same points have the same
-radius. The open disc $\ball aR$ is the \emph{disc of convergence}
-(\cref{power-series:fig:disc}). On its boundary
-circle anything can happen (\cref{power-series:ex:boundary}).
+\begin{corollary}[The radius read from the points of convergence]
+\label{power-series:cor:radius-sup}
+Let $R$ be the radius of convergence of $\sum c_n(z-a)^n$. Then
+\[
+  R=\sup\{\abs{z-a}:\text{the series converges at }z\}.
+\]
+So convergence at $z_0$ gives $R\ge\abs{z_0-a}$, divergence at $z_0$ gives
+$R\le\abs{z_0-a}$, and two power series centred at $a$ that converge at the same
+points have the same radius.
+\end{corollary}
+
+\begin{proof}
+Let $\sigma$ be the supremum; $\sigma\ge0$, because the series converges at $a$.
+By \cref{power-series:thm:radius}(i) the series converges at every $z$ with
+$\abs{z-a}<R$, so $\sigma\ge R$. By \cref{power-series:thm:radius}(ii) it
+converges at no $z$ with $\abs{z-a}>R$, so $\sigma\le R$. If the series diverges
+at $z_0$, then $\abs{z_0-a}\ge R$ by \cref{power-series:thm:radius}(i).
+\end{proof}
+
+If $R>0$, the open disc $\ball aR$ is the \emph{disc of convergence}
+(\cref{power-series:fig:disc}; for $R=\infty$ it is $\C$). On its boundary
+circle there is no general rule (\cref{power-series:ex:boundary}).
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -243,21 +270,21 @@ convergence of $\sum c_n(z-a)^n$ is $\ell$.
 The middle inequality holds for every sequence.
 
 \emph{Right inequality.} Let $\beta=\limsup\abs{c_{n+1}/c_n}$; if
-$\beta=\infty$ there is nothing to prove. For $\beta'>\beta$ there is
-$N\ge n_0$ with $\abs{c_{n+1}}\le\beta'\abs{c_n}$ for $n\ge N$, hence, by
-induction, $\abs{c_n}\le\abs{c_N}\beta'^{\,n-N}$ for $n\ge N$. So
-$\abs{c_n}^{1/n}\le(\abs{c_N}\beta'^{-N})^{1/n}\beta'$, and the right side
-tends to $\beta'$ because $s^{1/n}\to1$ for every $s>0$. Hence
-$\limsup\abs{c_n}^{1/n}\le\beta'$ for every $\beta'>\beta$, that is,
+$\beta=\infty$ there is nothing to prove. For every real $q>\beta$ there is
+$N\ge n_0$ with $\abs{c_{n+1}}\le q\abs{c_n}$ for $n\ge N$, hence, by
+induction, $\abs{c_n}\le\abs{c_N}q^{n-N}$ for $n\ge N$. So
+$\abs{c_n}^{1/n}\le(\abs{c_N}q^{-N})^{1/n}q$, and the right side
+tends to $q$ because $s^{1/n}\to1$ for every $s>0$. Hence
+$\limsup\abs{c_n}^{1/n}\le q$ for every $q>\beta$, that is,
 $\limsup\abs{c_n}^{1/n}\le\beta$.
 
 \emph{Left inequality.} Let $\alpha=\liminf\abs{c_{n+1}/c_n}$; if
-$\alpha=0$ there is nothing to prove. For $0<\alpha'<\alpha$ there is
-$N\ge n_0$ with $\abs{c_{n+1}}\ge\alpha'\abs{c_n}$ for $n\ge N$, hence
-$\abs{c_n}\ge\abs{c_N}\alpha'^{\,n-N}$ for $n\ge N$, and
-$\abs{c_n}^{1/n}\ge(\abs{c_N}\alpha'^{-N})^{1/n}\alpha'\to\alpha'$, since
-$c_N\ne0$. So $\liminf\abs{c_n}^{1/n}\ge\alpha'$ for every
-$\alpha'<\alpha$, that is, $\liminf\abs{c_n}^{1/n}\ge\alpha$.
+$\alpha=0$ there is nothing to prove. For every real $p$ with $0<p<\alpha$ there
+is $N\ge n_0$ with $\abs{c_{n+1}}\ge p\abs{c_n}$ for $n\ge N$, hence, by
+induction, $\abs{c_n}\ge\abs{c_N}p^{n-N}$ for $n\ge N$, and
+$\abs{c_n}^{1/n}\ge(\abs{c_N}p^{-N})^{1/n}p\to p$, since
+$c_N\ne0$. So $\liminf\abs{c_n}^{1/n}\ge p$ for every
+$p<\alpha$, that is, $\liminf\abs{c_n}^{1/n}\ge\alpha$.
 
 \emph{The limit case.} If $\abs{c_n/c_{n+1}}\to\ell$, then
 $\abs{c_{n+1}/c_n}\to1/\ell$ (with $1/0=\infty$ and $1/\infty=0$), so the
@@ -270,7 +297,7 @@ $\lim\abs{c_n}^{1/n}=1/\ell$, and $R=\ell$ by
 The ratio test needs $c_n\ne0$ and a limit of $\abs{c_n/c_{n+1}}$; the
 formula $R=1/\limsup\abs{c_n}^{1/n}$ always applies. For
 $\sum_{k\ge0}\frac{z^{2k}}{4^k}$ the coefficients are $c_{2k}=4^{-k}$ and
-$c_{2k+1}=0$, so the ratios are not defined. But
+$c_{2k+1}=0$, so the ratios $c_n/c_{n+1}$ with even $n$ are not defined. But
 $\abs{c_{2k}}^{1/(2k)}=(4^{-k})^{1/(2k)}=\frac12$ and
 $\abs{c_{2k+1}}^{1/(2k+1)}=0$; hence
 $\limsup\abs{c_n}^{1/n}=\frac12$ and $R=2$. (Check: the series is the
@@ -300,7 +327,7 @@ All three series below have $R=1$ (since $n^{1/n}\to1$, see the proof of
 \cref{power-series:thm:holomorphic}). $\sum z^n$ diverges at every point of
 the unit circle (its terms have modulus $1$). $\sum\frac{z^n}{n^2}$ converges
 absolutely at every point of the circle, since $\sum\frac1{n^2}<\infty$. And
-$\sum\frac{z^n}n$ diverges at $z=1$ (the harmonic series) but converges at
+$\sum_{n\ge1}\frac{z^n}n$ diverges at $z=1$ (the harmonic series) but converges at
 every other point of the circle (\cref{power-series:exr:dirichlet}).
 \end{example}
 
@@ -318,15 +345,18 @@ $c_n=\dfrac{f^{(n)}(a)}{n!}$.
 \end{theorem}
 
 \begin{proof}
-We may take $a=0$.
+We may take $a=0$: if the theorem holds for $f_0(z)=\sum c_nz^n$ on
+$\ball0R$, then it holds for $f(z)=f_0(z-a)$ on $\ball aR$, since
+$\frac{f(z+h)-f(z)}h=\frac{f_0(z-a+h)-f_0(z-a)}h$.
 
 \emph{Same radius.} $n^{1/n}\to1$ (since $\ln n/n\to0$), so for $\eps>0$
 and $n$ large, $(1-\eps)\abs{c_n}^{1/n}\le\abs{nc_n}^{1/n}\le(1+\eps)
 \abs{c_n}^{1/n}$, and
 $\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$ (also when it is $0$ or
 $\infty$); the series
-$\sum nc_nz^{n-1}$ and $\sum nc_nz^n=z\sum nc_nz^{n-1}$ converge for the same
-$z\ne0$, so they have the same radius.
+$\sum nc_nz^{n-1}$ and $\sum nc_nz^n$ converge for the same
+$z\ne0$ (the terms of the second are those of the first times $z$), so they have
+the same radius (\cref{power-series:cor:radius-sup}).
 
 \emph{Derivative.} Let $\abs z<r<R$ and $0<\abs h<r-\abs z$, so that
 $\abs{z+h}<r$. Let $g(z)=\sum nc_nz^{n-1}$. Then
@@ -376,8 +406,10 @@ $r>0$, then $c_n=d_n$ for all $n$.
 \end{corollary}
 
 \begin{proof}
-Both series define the same function $f$ on $\ball ar$, and by
-\cref{power-series:thm:holomorphic} $c_n=f^{(n)}(a)/n!=d_n$.
+Both series converge on $\ball ar$, so their radii are at least $r>0$
+(\cref{power-series:cor:radius-sup}), and both define the same function $f$ on
+$\ball ar$; therefore, by \cref{power-series:thm:holomorphic},
+$c_n=f^{(n)}(a)/n!=d_n$ for all $n$.
 \end{proof}
 
 % =====================================================================
@@ -523,7 +555,7 @@ crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
 \end{minipage}
 \end{center}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{power-series:lem:cos-zero}]
 For real $x$ with $0<x\le2$, the series of $\cos x$ and $\sin x$ are
 alternating, and from the second term on their terms decrease in modulus:
 the ratio of consecutive terms is $\frac{x^2}{(2k+1)(2k+2)}\le\frac4{12}<1$
@@ -540,9 +572,11 @@ So
   \cos2<1-\frac{2^2}2+\frac{2^4}{24}=1-2+\frac23=-\frac13<0,\qquad
   \sin x>x-\frac{x^3}6=x\Bigl(1-\frac{x^2}6\Bigr)\ge x\cdot\frac13>0 .
 \]
+The first bound is the marked point of \cref{power-series:fig:cos-zero}.
 Since $\cos0=1>0$ and $\cos2<0$, the intermediate value theorem gives a
-zero in $(0,2)$. The set of zeros in $[0,2]$ is closed (continuity) and does
-not contain $0$, so it has a smallest element.
+zero in $(0,2)$. The set of the zeros of $\cos$ in $[0,2]$ is non-empty and, by
+continuity, closed; so it has a smallest element, which is not $0$ since
+$\cos0=1$, nor $2$ since $\cos2<0$.
 \end{proof}
 
 \begin{definition}[$\pi$]
@@ -570,11 +604,12 @@ and $e^{i\pi/2}=i$. Squaring and squaring again: $e^{i\pi}=i^2=-1$,
 $e^{2\pi i}=1$. Then $e^{z+2\pi i}=e^ze^{2\pi i}=e^z$.
 
 (ii) If $z=2\pi ik$, $e^z=(e^{2\pi i})^k=1$. Conversely let $e^{x+iy}=1$. By
-\cref{power-series:thm:exp}, $e^x=\abs{e^z}=1$, so $x=0$. Write
-$y=2\pi k+t$ with $k\in\Z$ and $0\le t<2\pi$; then $e^{it}=1$, and we show
+\cref{power-series:thm:exp}, $e^x=\abs{e^{x+iy}}=1$, so $x=0$, because the real
+exponential is strictly increasing. Write
+$y=2\pi k+t$ with $k\in\Z$ and $0\le t<2\pi$; then $e^{it}=e^{iy}e^{-2\pi ik}=1$, and we show
 $t=0$. Suppose $0<t<2\pi$ and put $s=t/4\in(0,\frac\pi2)$, $a=\cos s$,
-$b=\sin s$. On $[0,\frac\pi2)$ the cosine has no zero and $\cos0=1$, so $a>0$;
-and $b>0$ by \cref{power-series:lem:cos-zero}. Now $(a+ib)^4=e^{it}=1$, and
+$b=\sin s$. On $[0,\frac\pi2)$ the cosine has no zero and $\cos0=1$, so $a>0$ by
+the intermediate value theorem; and $b>0$ by \cref{power-series:lem:cos-zero}. Now $(a+ib)^4=e^{it}=1$, and
 \[
   (a+ib)^4=a^4-6a^2b^2+b^4+4iab(a^2-b^2).
 \]
@@ -593,15 +628,17 @@ $t\in[0,\frac\pi2]$ with $\cos t=u$; then $\sin t\ge0$ (by
 $\sin^2t=1-u^2=v^2$, so $\sin t=v$ and $e^{it}=w$. In the other quadrants
 we turn $w$ back into the first quadrant:
 \begin{itemize}
-  \item if $u\le0\le v$, then $w'=-iw=v-iu$ has non-negative real and
-        imaginary parts, so $w'=e^{it}$ with $t\in[0,\frac\pi2]$ and
-        $w=iw'=e^{i(t+\pi/2)}$, with $t+\frac\pi2\in[\frac\pi2,\pi]$;
-  \item if $u\ge0\ge v$, then $w'=iw=-v+iu$ is in the first quadrant, so
-        $w'=e^{it}$ and $w=-iw'=e^{i(t-\pi/2)}$, with
+  \item if $u\le0\le v$, then $w_1=-iw=v-iu$ has non-negative real and
+        imaginary parts, so $w_1=e^{it}$ with $t\in[0,\frac\pi2]$ and
+        $w=iw_1=e^{i(t+\pi/2)}$, with $t+\frac\pi2\in[\frac\pi2,\pi]$;
+  \item if $u\ge0\ge v$, then $w_1=iw=-v+iu$ has non-negative real and
+        imaginary parts, so $w_1=e^{it}$ with $t\in[0,\frac\pi2]$ and
+        $w=-iw_1=e^{i(t-\pi/2)}$, with
         $t-\frac\pi2\in[-\frac\pi2,0]$;
-  \item if $u<0$ and $v<0$, then $w'=-w=e^{it}$ with $t\in(0,\frac\pi2)$
+  \item if $u<0$ and $v<0$, then $w_1=-w$ has positive real and imaginary parts, so
+        $w_1=e^{it}$ with $t\in(0,\frac\pi2)$
         (the values $t=0$ and $t=\frac\pi2$ would give $v=0$ or $u=0$),
-        and $w=e^{i\pi}e^{it}=e^{i(t+\pi)}=e^{i(t-\pi)}$ by the period
+        and $w=-w_1=e^{i\pi}e^{it}=e^{i(t+\pi)}=e^{i(t-\pi)}$ by the period
         $2\pi i$, with $t-\pi\in(-\pi,-\frac\pi2)$.
 \end{itemize}
 In every case $w=e^{is}$ with $s\in(-\pi,\pi]$.
@@ -669,8 +706,9 @@ not on $\C$. On the other hand, the zeros of $\sin$ and $\cos$ are all real
 \end{pitfall}
 
 \begin{mlthread}[Complex-step differentiation]
-Let $f$ be a real function given by a power series with real coefficients,
-$f(x+h)=\sum_nf^{(n)}(x)h^n/n!$. Evaluating at the complex point $x+ih$,
+Let $f$ be a real function given near the real point $x$ by a power series with
+real coefficients, $f(x+h)=\sum_nf^{(n)}(x)h^n/n!$ for small $h$; the same series
+defines $f$ at the complex points near $x$. Evaluating at the complex point $x+ih$,
 \[
   f(x+ih)=f(x)+ihf'(x)-\frac{h^2}2f''(x)-\frac{ih^3}6f'''(x)+\cdots,
 \]
@@ -678,16 +716,21 @@ so that
 \[
   \frac{\Im f(x+ih)}h=f'(x)-\frac{h^2}6f'''(x)+O(h^4).
 \]
-Unlike the finite difference $\frac{f(x+h)-f(x)}h$, this formula subtracts
-nothing, so it suffers no cancellation: $h$ can be taken as small as
-$10^{-20}$, and the derivative is obtained to machine precision. For
+The finite difference $\frac{f(x+h)-f(x)}h$ subtracts two nearly equal numbers,
+and loses digits by cancellation when $h$ is small. The quotient above contains no
+such subtraction: $h$ can be taken as small as $10^{-20}$, where the error
+$\frac{h^2}6f'''(x)$ is negligible, and only the rounding errors made in the
+evaluation of $f$ remain. For
 $f(x)=e^x$ at $x=1$ with $h=10^{-20}$, $\Im e^{1+ih}/h=e\sin(h)/h$, which
 equals $e=2.718281828\ldots$ to all printed digits, while a forward
 difference in double precision with the best step ($h\approx10^{-8}$) gives
-only about $8$ correct digits. The method is used to verify gradients in
-scientific computing and in the implementation of automatic differentiation;
-it needs code that accepts complex inputs and keeps the computation
-holomorphic (no $\abs\cdot$, no comparisons).
+only about $8$ correct digits.
+
+The method is used to compute and to verify gradients in scientific computing
+(J.~Martins, P.~Sturdza and J.~Alonso, ``The complex-step derivative
+approximation'', \emph{ACM Transactions on Mathematical Software}~29, 2003). It
+needs code that accepts complex inputs and keeps the computation
+holomorphic: no $\abs\cdot$ and no conjugation.
 \end{mlthread}
 
 % =====================================================================
@@ -715,6 +758,8 @@ $z-z_0\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)). Conversely
 $e^{z_0+2\pi ik}=e^{z_0}=w$ (\cref{power-series:thm:periodic}(i)).
 \end{proof}
 
+\figureintro{\Cref{power-series:fig:exp-strip} shows $\exp$ on a strip that
+contains exactly one solution of $e^z=w$ for each $w\ne0$.}
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -781,9 +826,10 @@ $z\in U$. The \emph{principal logarithm} is
 \begin{enumerate}[label=(\roman*)]
   \item $\Log$ is a branch of the logarithm on $\C\setminus(-\infty,0]$; it
         is holomorphic there, with $\Log'z=1/z$.
-  \item Every branch $L$ of the logarithm on an open set $U$ is holomorphic,
-        with $L'(z)=1/z$.
-  \item If $L_1,L_2$ are branches of the logarithm on a domain $U$, then
+  \item Every branch $L$ of the logarithm on an open set
+        $U\subseteq\C\setminus\{0\}$ is holomorphic, with $L'(z)=1/z$.
+  \item If $L_1,L_2$ are branches of the logarithm on a domain
+        $U\subseteq\C\setminus\{0\}$, then
         $L_1-L_2$ is a constant in $2\pi i\Z$.
 \end{enumerate}
 \end{theorem}
@@ -824,11 +870,11 @@ $\Arg$ is (\cref{power-series:lem:arg}); and
 $e^{\Log z}=e^{\ln\abs z}e^{i\Arg z}=\abs ze^{i\Arg z}=z$. So $\Log$ is a
 branch of the logarithm; by (ii), $\Log$ is holomorphic with $\Log'z=1/z$.
 
-(iii) $e^{L_1(z)-L_2(z)}=z/z=1$, so $L_1(z)-L_2(z)\in2\pi i\Z$ by
-\cref{power-series:thm:periodic}. The function
-$k(z)=(L_1(z)-L_2(z))/(2\pi i)$ is continuous with integer values, hence
-locally constant (near $z$, $\abs{k(w)-k(z)}<1$ forces $k(w)=k(z)$), hence
-constant on the domain $U$ (\cref{complex-plane:prop:locally-constant}).
+(iii) For $z\in U$, $e^{L_1(z)-L_2(z)}=z/z=1$, so
+$L_1(z)-L_2(z)\in2\pi i\Z$ by \cref{power-series:thm:periodic}(ii). The function
+$z\mapsto(L_1(z)-L_2(z))/(2\pi i)$ is continuous on $U$ with integer values;
+therefore, by \cref{complex-plane:cor:integer-valued}, it is constant on the
+domain $U$.
 \end{proof}
 
 \begin{center}
@@ -935,8 +981,8 @@ one, and the principal root of the product is the other.
 With the principal branch, $i^i=e^{i\Log i}=e^{i\cdot i\pi/2}=e^{-\pi/2}
 \approx0.2079$, a real number. With the other values $\log i=i(\frac\pi2+2\pi
 k)$ one obtains $e^{-\pi/2-2\pi k}$, $k\in\Z$: infinitely many real
-numbers. This is why a complex power is only defined once a branch is
-chosen.
+numbers. This is why a power whose exponent is not an integer is only defined
+once a branch is chosen.
 \end{example}
 
 \begin{sources}
@@ -944,8 +990,8 @@ chosen.
 principal logarithm in Section~1.4 (Definitions~1.1--1.3,
 Proposition~1.3); they define $e^z$ as $e^x(\cos y+i\sin y)$ from real
 trigonometry instead of by its series. Series and power series in
-Sections~4.1--4.3 (Theorem~4.1 on the radius of convergence, term-by-term
-differentiation in Theorem~4.3), and the holomorphy of $\Log$ in
+Sections~4.1--4.2 (Theorem~4.1 on the radius of convergence, the ratio test in
+Theorem~4.3, term-by-term differentiation in Theorem~4.4), and the holomorphy of $\Log$ in
 Example~2.9.
 
 \textbf{Stewart \& Tall.} Their Chapter~3 (sequences, series, power series,
@@ -974,7 +1020,8 @@ series).
   \item $\exp$, $\cos$, $\sin$ are entire; $e^{z+w}=e^ze^w$,
         $e^{iz}=\cos z+i\sin z$; $\pi$ is twice the first positive zero of
         $\cos$, and $e^z=1$ iff $z\in2\pi i\Z$.
-  \item A branch of the logarithm is a continuous inverse of $\exp$; it is
+  \item A branch of the logarithm on an open set $U\subseteq\C\setminus\{0\}$ is
+        a continuous function $L$ with $e^{L(z)}=z$ on $U$; it is
         automatically holomorphic with derivative $1/z$, and two branches
         on a domain differ by a constant in $2\pi i\Z$. Complex powers
         depend on the branch.
