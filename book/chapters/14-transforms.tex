@@ -516,7 +516,6 @@ $n=0,\pm1$ already give $\pi(1+2e^{-2\pi})\approx3.1533$. Trading a slowly
 convergent sum for a rapidly convergent one is a typical use of the
 formula.
 
-
 Applied to Gaussians, Poisson summation gives the transformation law of the
 theta function (\cref{transforms:exr:theta}), the starting point of one of
 Riemann's two proofs of the functional equation of $\zeta$.
@@ -602,10 +601,17 @@ $\abs\xi>2$. Since $g$ is even, an integration by parts gives, for $x\ne0$,
   \frac1{2\pi}\int_{-2}^2g(\xi)e^{ix\xi}\dd\xi
   =\int_0^2\Bigl(1-\frac\xi2\Bigr)\cos x\xi\dd\xi
   =\frac1{2x}\int_0^2\sin x\xi\dd\xi=\frac{1-\cos2x}{2x^2}
-  =\frac{\sin^2x}{x^2}=f(x).
+  =\frac{\sin^2x}{x^2}=f(x);
 \]
-By the same inversion theorem, with the roles of the two functions exchanged,
-$\hat f=g$. So the band of $f$ is $[-2,2]$; its extension
+for $x=0$ the integral is $\int_0^2\bigl(1-\frac\xi2\bigr)\dd\xi=1=f(0)$.
+
+Hence $\hat g(x)=2\pi f(-x)=2\pi f(x)$. Both $g$ and $\hat g$ are continuous and
+integrable; so the same inversion theorem, applied to $g$, gives
+\[
+  g(\xi)=\frac1{2\pi}\int_{-\infty}^\infty\hat g(x)e^{ix\xi}\dd x
+  =\int_{-\infty}^\infty f(x)e^{ix\xi}\dd x=\hat f(-\xi) .
+\]
+Since $g$ is even, $\hat f=g$. So $f$ is band-limited, with $M=2$, and its extension
 $\bigl(\frac{\sin z}z\bigr)^2$ is entire, of exponential type $2$.
 
 \bookroom{9\baselineskip}
@@ -649,6 +655,7 @@ $\abs{f(t)e^{-st}}=\abs{f(t)}e^{-t\Re s}\le Me^{-(\Re s-c)t}$, and
 \]
 so $\int_0^\infty f(t)e^{-st}\dd t$ converges absolutely.
 
+\bookroom{9\baselineskip}
 \begin{definition}[Laplace transform]
 \label{transforms:def:laplace}
 Let $f\colon[0,\infty)\to\C$ be continuous and of \emph{exponential order} $c$:
@@ -1091,8 +1098,8 @@ so both modes decay.}
 \end{center}
 
 The poles of $Y$ are among the roots of the characteristic polynomial (a root
-may cancel against the numerator), and the solution is a sum of terms
-$t^je^{s_kt}$ over the poles $s_k$. The next proposition makes this precise
+may cancel against the numerator), and the solution is a linear combination of
+functions $t^je^{s_kt}$, where the $s_k$ are these poles. The next proposition makes this precise
 for every solution, not only those known in advance to be of exponential
 order.
 
@@ -1263,6 +1270,9 @@ what the Laplace transform is to functions on $[0,\infty)$:
     \text{becomes a multiplication}&f\mapsto f'&(x_n)\mapsto(x_{n+1})
   \end{array}
 \]
+The last row holds up to a term with the initial value: the transform of $f'$ is
+$sF(s)-f(0)$, and the one of $(x_{n+1})$ is $zX(z)-zx_0$
+(\cref{transforms:prop:z}~(ii) below).
 
 \bookroom{0.4\textheight}
 \figureintro{\Cref{transforms:fig:regions} shows the two regions of convergence in one
@@ -1371,9 +1381,10 @@ has for $n\ge0$ the single pole $a$, with residue $a^n$.
 \paragraph{Two links.} The substitution $w=1/z$ turns $X$ into
 the generating function $\sum x_nw^n$.
 
-Sampling a function $f$ at the times $nT$, $T>0$, gives the sequence $x_n=f(nT)$, with
+Sampling a function $f$ of exponential order $c$ at the times $nT$, $T>0$, gives the
+sequence $x_n=f(nT)$, with
 \[
-  X(e^{sT})=\sum_{n\ge0}f(nT)e^{-snT} ;
+  X(e^{sT})=\sum_{n\ge0}f(nT)e^{-snT}\qquad(\Re s>c) ;
 \]
 so $T\,X(e^{sT})$ is a Riemann sum for $\Lap f(s)=\int_0^\infty f(t)e^{-st}\dd t$. The
 two variables are
@@ -1475,9 +1486,8 @@ action of the Fourier transform on it, with inversion and Poisson summation
 proved by contour integration (Section~2), and the Paley--Wiener theorem
 (Section~3).
 
-\textbf{Eiderman.} Chapter~9: the Laplace transform, with the inversion formula
-stated without proof (9.1), its properties (9.2), and applications to
-differential equations, with the inversion of rational transforms by residues
+\textbf{Eiderman.} Chapter~9: the Laplace transform, its inversion formula without
+proof (9.1), its properties (9.2), differential equations and inversion by residues
 (9.3).
 \end{sources}
 
