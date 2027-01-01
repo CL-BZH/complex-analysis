@@ -1,7 +1,8 @@
 % Essentials of Chapter 8: The Residue Theorem
 \esschapter{ch:residues}{The Residue Theorem}{The residue of $f$ at an
 isolated singularity is the coefficient of $\frac1{z-c}$ in its Laurent
-series. The integral of $f$ over a cycle homologous to zero is $2\pi i$
+series. The integral of $f$ over a cycle homologous to zero in an open set
+where $f$ is holomorphic except at isolated singularities is $2\pi i$
 times the sum of the residues, each counted with its winding number.
 Residues at poles are computed by limits or derivatives. This evaluates
 trigonometric integrals over a period, integrals of rational functions
@@ -15,6 +16,10 @@ $\sum f(n)$ (with $\pi\cot\pi z$ on squares).}
 Let $c$ be an isolated singularity of $f$: $f$ is holomorphic on a
 punctured disc $A(c;0,R)=\ball cR\setminus\{c\}$, with Laurent expansion
 $\sum a_n(z-c)^n$ there. The residue of $f$ at $c$ is $\Res(f,c)=a_{-1}$.
+
+The expansion is the one on a punctured disc around $c$: for
+$f(z)=\frac1{z(z-1)}$, $\Res(f,0)=-1$, although the coefficient of $\frac1z$
+in the expansion on $\abs z>1$ is $0$.
 \end{essdef}
 
 \begin{essthm}[3]{Residue as an integral}{residues:prop:integral}
@@ -46,7 +51,7 @@ $K$ is compact and $K\cap S=\{c_1,\dots,c_k\}$ is finite.
 
 \emph{Step 2: the remainder.} Let $P_j$ be the principal part of $f$ at
 $c_j$. Then $g=f-\sum_jP_j$ has removable singularities at the $c_j$ and is
-holomorphic on $U'=U\setminus(S\setminus\{c_1,\dots,c_k\})$, an open set in
+holomorphic on $V=U\setminus(S\setminus\{c_1,\dots,c_k\})$, an open set in
 which $\Gamma$ is homologous to zero. So $\int_\Gamma g=0$
 (\bk{cauchy-formula:thm:homology}).
 
@@ -61,9 +66,10 @@ Let $c$ be an isolated singularity of $f$: $f$ is holomorphic on a
 punctured disc $\ball cR\setminus\{c\}$.
 \begin{tight}
   \item If $c$ is a simple pole, $\Res(f,c)=\lim_{z\to c}(z-c)f(z)$.
-  \item If $f=g/h$ with $g$, $h$ holomorphic at $c$, $g(c)\ne0$ and $h$
-        has a simple zero at $c$, then $\Res(f,c)=g(c)/h'(c)$.
-  \item If $c$ is a pole of order at most $m$, then $\Res(f,c)=
+  \item If $f=g/h$ with $g$, $h$ holomorphic at $c$ and $h$ has a simple
+        zero at $c$, then $\Res(f,c)=g(c)/h'(c)$ (which is $0$ if $g(c)=0$:
+        the singularity is then removable).
+  \item If $c$ is a pole of order at most $m$, $m\ge1$, then $\Res(f,c)=
         \frac1{(m-1)!}\lim_{z\to c}\frac{d^{m-1}}{dz^{m-1}}
         \bigl((z-c)^mf(z)\bigr)$.
 \end{tight}
@@ -98,7 +104,7 @@ $\frac{2\pi}{\sqrt{a^2-1}}$.
 \end{essex}
 
 \begin{essthm}[3]{Rational functions over $\R$}{residues:prop:rational}
-Let $R=p/q$ with polynomials $p$, $q$, $\deg q\ge\deg p+2$ and $q$
+Let $R=p/q$ with non-zero polynomials $p$, $q$, $\deg q\ge\deg p+2$ and $q$
 without real roots. Then $\int_{-\infty}^\infty R(x)\dd x=2\pi i\sum
 _{\Im c>0}\Res(R,c)$, the sum being over the poles $c$ of $R$ in the
 upper half-plane: on the upper semicircle $\sigma_r(t)=re^{it}$,
@@ -155,16 +161,20 @@ $\delta\to0$ the two rays give $(1-e^{2\pi i(a-1)})\int_\eps^r\frac{x^{a-1}}
 \begin{steps}
   \item Rational $R=p/q$ with $\deg q\ge\deg p+2$ and $q$ without real
         roots: semicircle, residues in the upper half-plane.
-  \item $R(x)e^{i\xi x}$ with $\xi>0$ and $R\to0$ at infinity: semicircle
-        in the upper half-plane and Jordan's lemma; take real or imaginary
-        parts for $\cos$ and $\sin$.
+  \item $R(x)e^{i\xi x}$ with $\xi>0$, $R=p/q$ rational, $\deg q\ge\deg p+1$
+        and $q$ without real roots: semicircle in the upper half-plane and
+        Jordan's lemma (\bk{residues:prop:fourier}); if $R$ is real on $\R$,
+        take real or imaginary parts for $\cos$ and $\sin$.
   \item A simple pole on $\R$: indent by a small half circle and use the
-        small-arc lemma; the result is a principal value.
+        small-arc lemma; the result is a principal value. If all the
+        real poles of $R=p/q$ are simple and $\deg q\ge\deg p+2$, it is
+        $2\pi i\sum_{\Im c>0}\Res(R,c)+\pi i\sum_{c\in\R}\Res(R,c)$
+        (\bk{residues:prop:pv}).
   \item $x^{a-1}R(x)$ on $(0,\infty)$: keyhole contour with a branch of
         the logarithm on $\C\setminus[0,\infty)$.
-  \item In every case, check that the added arcs tend to $0$ and that the
-        contour is homologous to zero where $f$ is holomorphic off its
-        poles.
+  \item In every case, check that the real integral converges, find the
+        limits of the integrals over the added arcs, and compute the winding
+        numbers of the contour around the singularities.
 \end{steps}
 \end{essmethod}
 
@@ -204,14 +214,17 @@ length is $8(N+\frac12)$.
         $f$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
         $\frac\pi{\sin\pi z}$ (residue $(-1)^n$ at $n$) for alternating
         series.
-  \item Compute the residues at the integers and at the poles of $f$.
+  \item Compute the residues at the integers (with $\pi\cot\pi z$: $f(n)$)
+        and at the poles of $f$.
   \item Integrate anticlockwise over the boundary $Q_N$ of the square
         with vertices $(N+\frac12)(\pm1\pm i)$, which winds once around the
         integers $\abs n\le N$; the residue theorem gives the integral.
   \item Bound it with $\abs{\cot\pi z}\le B$ on $Q_N$
         (\bk{residues:lem:cot-square}), or with $\abs{\sin\pi z}\ge1$ on
         $Q_N$ (\exr{residues:exr:series}), and the decay of $f$: the
-        integral is $O(1/N)$. Let $N\to\infty$.
+        integral is $O(1/N)$. Let $N\to\infty$: $\sum_{n\in\Z}f(n)$ is minus
+        the sum of the residues of $f(z)\pi\cot\pi z$ at the poles of $f$
+        (\bk{residues:prop:series}).
 \end{steps}
 \end{essmethod}
 

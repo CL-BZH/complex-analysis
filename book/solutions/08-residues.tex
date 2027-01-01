@@ -27,7 +27,7 @@ $\int_{C(0;2)}z^3e^{1/z}\dd z=\frac{2\pi i}{24}=\frac{\pi i}{12}$
 \solution{residues:exr:trig}
 First, $I(a,b)=\int_0^{2\pi}\frac{\dd\theta}{a+b\cos\theta}
   =\frac{2\pi}{\sqrt{a^2-b^2}}$ for $a>\abs b$. For
-$b=0$ this is clear. For $b>0$,
+$b=0$ the integrand is $\frac1a$ and both sides are $\frac{2\pi}a$. For $b>0$,
 Example~\ref*{book-residues:ex:trig} with $a/b>1$
 gives $\frac1b\cdot\frac{2\pi}{\sqrt{(a/b)^2-1}}=\frac{2\pi}{\sqrt{a^2-b^2}}$.
 For $b<0$, the
@@ -106,21 +106,20 @@ The real part of the integrand,
 $\frac{x\cos x}{x^2+a^2}$, is odd and integrates
 to $0$ over $[-r,r]$; the imaginary part
 gives $\int_{-r}^r\frac{x\sin x}{x^2+a^2}\dd x\to\pi e^{-a}$.
-(The improper integral
-$\int_0^\infty\frac{x\sin x}{x^2+a^2}\dd x$
-converges, since $\frac x{x^2+a^2}$ decreases to $0$
-for $x\ge a$, by the alternating-series argument; so the symmetric limit is the
-integral.)
+The improper integral $\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+a^2}\dd x$
+converges (Proposition~\ref*{book-residues:prop:fourier}, Step~2 of the
+proof), hence so does its imaginary part, and the symmetric limit is the
+integral.
 
 % ---------------------------------------------------------------------
 \solution{residues:exr:pv}
 \emph{First integral.} Let $f(z)=\frac1{(z-1)(z^2+1)}$,
 with simple poles at $1$, $i$,
 $-i$. For $0<\eps<1$ and $r>2$, take the
-closed contour: $[-r,1-\eps]$, the upper
-semicircle $\alpha_\eps$ from $1-\eps$ to
-$1+\eps$ (centre $1$, traversed clockwise),
-$[1+\eps,r]$, and $\sigma_r$. It winds once
+closed contour: $[-r,1-\eps]$, the upper half circle of centre $1$ and
+radius $\eps$ from $1-\eps$ to $1+\eps$, traversed clockwise (the reverse of
+$\alpha_\eps(t)=1+\eps e^{it}$, $t\in[0,\pi]$), $[1+\eps,r]$, and
+$\sigma_r$. It winds once
 around $i$ and not around $1$ or $-i$. Indeed, it lies in the closed upper
 half-plane, hence in the convex set $\{\Im z>-1\}$, where
 $\frac1{z+i}$ is holomorphic, so the winding number around $-i$ is $0$
@@ -130,14 +129,14 @@ $1+i$ (as in the proof of Lemma~\ref*{book-residues:lem:rectangle}), so the
 winding number around $1$ is $0$. Finally, it differs from the contour
 $[-r,r]+\sigma_r$ of the proof of
 Proposition~\ref*{book-residues:prop:rational} by the
-closed contour formed by $\alpha_\eps$ and the segment from $1+\eps$ to
+closed contour formed by this half circle and the segment from $1+\eps$ to
 $1-\eps$, which lies in the convex disc $\ball1{2\eps}$; for $\eps<\frac13$
 this disc misses $i$, so the two winding numbers around $i$ are equal, and
 the second is $1$.
 $\Res(f,i)=\frac1{(i-1)2i}=\frac1{-2-2i}=-\frac{1-i}4$ and $\Res(f,1)=\frac12$.
-Lemma~\ref*{book-residues:lem:small-arc},
-with the angle running from $\pi$ to $0$,
-gives $\int_{\alpha_\eps}f\to-i\pi\cdot\frac12$, and
+Lemma~\ref*{book-residues:lem:small-arc}
+gives $\int_{\alpha_\eps}f\to i\pi\cdot\frac12$, so the reversed half circle
+contributes $-\frac{i\pi}2$ in the limit, and
 $\abs{\int_{\sigma_r}f}\le\frac{\pi r}{(r-1)(r^2-1)}\to0$.
 Hence
 \[
@@ -147,8 +146,9 @@ Hence
 \]
 Check by partial fractions:
 $f(x)=\frac1{2(x-1)}-\frac{x+1}{2(x^2+1)}$;
-the principal value of the first term is
-$\lim\frac12\ln\frac{r-1}{r+1}=0$, the term $\frac x{x^2+1}$ is odd, and
+over $[-r,r]$, the principal value of the first term is
+$\frac12\log\frac{r-1}{r+1}\to0$ and the odd term $\frac x{x^2+1}$ has
+integral $0$, and
 $-\frac12\int_\R\frac{\dd x}{x^2+1}=-\frac\pi2$.
 
 \emph{Second integral.} Let $f(z)=\frac{e^{iz}}z$,
@@ -163,9 +163,17 @@ $\to-i\pi$
 (Lemma~\ref*{book-residues:lem:small-arc}), and $\sigma_r$ contributes $\to0$ by
 Jordan's lemma with $g=\frac1z$. Therefore
 $\lim_{\eps\to0,r\to\infty}\bigl(\int_{-r}^{-\eps}
-  +\int_\eps^r\bigr)\frac{e^{ix}}x\dd x=i\pi$. The
+  +\int_\eps^r\bigr)\frac{e^{ix}}x\dd x=i\pi$.
+
+This limit is the principal value, because
+$\int_\eps^\infty\frac{e^{ix}}x\dd x$ and
+$\int_{-\infty}^{-\eps}\frac{e^{ix}}x\dd x$ converge: integration by parts
+gives $\int_\eps^r\frac{e^{ix}}x\dd x=\bigl[\frac{e^{ix}}{ix}\bigr]_\eps^r
++\frac1i\int_\eps^r\frac{e^{ix}}{x^2}\dd x$, where $\frac{e^{ir}}{ir}\to0$ and
+the last integral converges absolutely as $r\to\infty$; the substitution
+$x\mapsto-x$ and a conjugation give the other one. The
 imaginary part is $\bigl(\int_{-r}^{-\eps}+\int_\eps^r\bigr)\frac{\sin
-x}x\dd x=2\int_\eps^r\frac{\sin x}x\dd x$, so
+x}x\dd x=2\int_\eps^r\frac{\sin x}x\dd x$; so
 $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$, as in
 Example~\ref*{book-cauchy-theorem:ex:sinc}. (The
 real part $\frac{\cos x}x$ is odd, consistent with the real part $0$.)
@@ -256,7 +264,7 @@ and $\Res(f,\infty)=-a_{-1}$.
 clockwise; with $w=1/z$, $\Res(f,\infty)=\Res\bigl(-w^{-2}f(1/w),0\bigr)$.)
 
 Let $f$ be rational with poles $c_1,\dots,c_k$,
-and $\rho>\max\abs{c_j}$. The circle
+and $\rho>\max\abs{c_j}$ ($\rho>0$ if there is no pole). The circle
 $C(0;\rho)$ is a cycle homologous to zero in $\C$ and winds once around each
 $c_j$, so by Theorem~\ref*{book-residues:thm:residue},
 $\int_{C(0;\rho)}f=2\pi i\sum_j\Res(f,c_j)$. Comparing with the definition,
