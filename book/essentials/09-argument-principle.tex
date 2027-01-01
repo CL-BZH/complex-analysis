@@ -51,8 +51,9 @@ $z$ runs along $\gamma$.
 Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ bounds $D$ in $V$ if
 it is homologous to zero in $V$ ($\wind\Gamma a=0$ for every
 $a\notin V$), $\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
-$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. For $f\in\Hol(V)$, $N_D(f)$ is
-the number of zeros of $f$ in $D$, counted with order.
+$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$; then $D\subseteq V$. If $V$ is a
+domain and $f\in\Hol(V)$ is not identically zero, $N_D(f)$ is the number of
+zeros of $f$ in $D$, counted with order.
 \end{essdef}
 
 \begin{essthm}[2]{Counting zeros in a bounded set}{argument-principle:prop:counting}
@@ -111,10 +112,14 @@ with $z^n$ on $\abs z=r$ gives $n$ zeros in $\ball0r$.
 \esssection{Local behaviour of holomorphic maps}
 
 \begin{essthm}[3]{Local mapping theorem}{argument-principle:thm:local}
-Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and $m$
-the order of the zero of $f-w_0$ at $z_0$. There are $\rho,\delta>0$ such
-that for every $w\in\ball{w_0}\delta\setminus\{w_0\}$, the equation
-$f(z)=w$ has exactly $m$ solutions in $\ball{z_0}\rho$, all simple.
+Let $f$ be holomorphic and non-constant on a disc around $z_0$, $w_0=f(z_0)$,
+and $m$ the order of the zero of $f-w_0$ at $z_0$. There are $\rho,\delta>0$
+such that for every $w\in\ball{w_0}\delta\setminus\{w_0\}$, the equation
+$f(z)=w$ has exactly $m$ solutions in $\ball{z_0}\rho$, all simple. Here
+$\rho$ can be taken as small as we like.
+
+Consequently $f$ is injective near $z_0$ if and only if $f'(z_0)\ne0$
+(\bk{argument-principle:cor:injective}).
 \end{essthm}
 
 \begin{essproof}[3]{Rouché on a small circle}{argument-principle:thm:local}
@@ -143,8 +148,8 @@ i}\int_{C(z_0;\rho)}\frac{zf'(z)}{f(z)-w}\dd z$.
 
 \begin{essthm}[2]{Hurwitz}{argument-principle:thm:hurwitz}
 Let $U$ be a domain and $f_n\in\Hol(U)$ converge to $f$ uniformly on
-compact subsets of $U$. If $f$ is not identically zero, $\cball cr
-\subseteq U$ and $f\ne0$ on $C(c;r)$, then for large $n$, $f_n$ and $f$
+compact subsets of $U$. If $\cball cr\subseteq U$ and $f$ has no zero on the
+circle $C(c;r)$, then for large $n$, $f_n$ and $f$
 have the same number of zeros in $\ball cr$, counted with order.
 Consequently: if no $f_n$ has a zero in $U$, then $f$ has no zero in $U$
 or is identically zero; if every $f_n$ is injective on $U$, then $f$ is
@@ -158,6 +163,8 @@ injective or constant.
         the local mapping theorem; book p.~\pageref*{book-conformal:pit:local}).
   \item Near a zero of $f'$ the map is $m$-to-one: $z^2$ takes each $w\ne0$
         near $0$ twice near $0$.
+  \item In a limit, zeros can escape through the boundary: on $\D$, the
+        functions $z-(1-\frac1n)$ have a zero, their limit $z-1$ has none.
 \end{tight}
 \end{esspitfall}
 
