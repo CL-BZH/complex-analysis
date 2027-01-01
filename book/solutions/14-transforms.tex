@@ -20,7 +20,7 @@ $h(z)=\cosh\pi z$. Then $h'(z)=\pi\sinh\pi z$ and
 $h'(\frac i2)=\pi\sinh\frac{i\pi}2=\pi\cdot\frac{e^{i\pi/2}-e^{-i\pi/2}}2
 =\pi i\ne0$, so $\frac i2$ is a simple zero of $h$; and
 $g(\frac i2)=e^{-i(i/2)\xi}=e^{\xi/2}$. By
-Proposition~\ref*{book-residues:prop:computing}(ii),
+Proposition~\ref*{book-residues:prop:computing}~(ii),
 \[
   \Res\bigl(f,\tfrac i2\bigr)=\frac{g(\frac i2)}{h'(\frac i2)}
   =\frac{e^{\xi/2}}{\pi i}.
@@ -47,7 +47,7 @@ Example~\ref*{book-transforms:ex:class} gives
 $\abs{\cosh\pi z}\ge\sinh\pi R$, and
 $\abs{e^{-iz\xi}}=e^{y\xi}\le e^{\abs\xi}$. Each vertical side has
 length $1$, so by the estimation
-(Proposition~\ref*{book-contour-integrals:prop:properties}(iv)) its
+(Proposition~\ref*{book-contour-integrals:prop:properties}~(iv)) its
 integral has modulus at most $\frac{e^{\abs\xi}}{\sinh\pi R}\to0$.
 
 \emph{Conclusion.} Letting $R\to\infty$ in \eqref{sol:sech},
@@ -171,15 +171,15 @@ $\Re s>\abs\omega$,
 \emph{$t\sin\omega t$.} By
 Example~\ref*{book-transforms:ex:basic},
 $\Lap(\sin\omega t)=\frac\omega{s^2+\omega^2}$ for $\Re s>0$, and by
-Theorem~\ref*{book-transforms:thm:laplace}(i),
+Theorem~\ref*{book-transforms:thm:laplace}~(i),
 $\Lap\bigl(tf(t)\bigr)=-F'$. Hence, for $\Re s>0$,
 \[
-  \Lap(t\sin\omega t)=-\frac{\dd}{\dd s}\frac\omega{s^2+\omega^2}
+  \Lap(t\sin\omega t)=-\frac d{ds}\frac\omega{s^2+\omega^2}
   =\frac{2\omega s}{(s^2+\omega^2)^2}.
 \]
 \emph{No function has transform $1$.} Let $f$ be continuous with
 $\abs{f(t)}\le Me^{ct}$ and $F=\Lap f$. By
-Theorem~\ref*{book-transforms:thm:laplace}(i),
+Theorem~\ref*{book-transforms:thm:laplace}~(i),
 $\abs{F(s)}\le\frac M{s-c}$ for real $s>c$, which tends to $0$ as
 $s\to+\infty$. So $F$ is not the constant $1$ on $\{\Re s>c\}$. (The
 transform $1$ belongs to the Dirac measure at $0$, which is not a
@@ -195,7 +195,11 @@ the answer independent of these assumptions.
 \emph{The solution is unique.} The
 difference $w$ of two solutions of $y''+\omega^2y=\sin t$ ($\omega>0$)
 with the same initial values satisfies $w''+\omega^2w=0$,
-$w(0)=w'(0)=0$. The function $E=\abs{w'}^2+\omega^2\abs w^2$ has the derivative
+$w(0)=w'(0)=0$; so $w=0$, by Step~1 of the proof of
+Proposition~\ref*{book-transforms:prop:stability}.
+
+For this equation there is also a direct argument, the conservation of energy.
+The function $E=\abs{w'}^2+\omega^2\abs w^2$ has the derivative
 \[
   E'=2\Re\bigl(w''\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)
   =-2\omega^2\Re\bigl(w\conj{w'}\bigr)+2\omega^2\Re\bigl(w'\conj w\bigr)=0,
@@ -204,7 +208,7 @@ because $w\conj{w'}$ and $w'\conj w$ are conjugate and have the same real part.
 So $E=E(0)=0$ and $w=0$.
 
 \emph{The equation $y''+4y=\sin t$.} Let $Y=\Lap y$. By
-Theorem~\ref*{book-transforms:thm:laplace}(ii) applied twice,
+Theorem~\ref*{book-transforms:thm:laplace}~(ii) applied twice,
 $\Lap(y'')=s^2Y-sy(0)-y'(0)=s^2Y$, and
 $\Lap(\sin t)=\frac1{s^2+1}$
 (Example~\ref*{book-transforms:ex:basic}). So
@@ -218,7 +222,7 @@ By
 Theorem~\ref*{book-transforms:thm:bromwich}, the function with this
 transform is the sum of the residues of $Y(s)e^{st}$. With
 $h(s)=(s^2+1)(s^2+4)$, $h'(s)=2s(s^2+4)+2s(s^2+1)$, and
-Proposition~\ref*{book-residues:prop:computing}(ii) gives the residue
+Proposition~\ref*{book-residues:prop:computing}~(ii) gives the residue
 $\frac{e^{st}}{h'(s)}$ at each pole:
 \begin{align*}
   h'(\pm i)&=\pm2i\cdot3=\pm6i,&
@@ -239,15 +243,15 @@ $y''(t)=-\frac13\sin t+\frac23\sin2t$, and
 \]
 \emph{The equation $y''+y=\sin t$.} Now $(s^2+1)Y=\frac1{s^2+1}$, so
 $Y(s)=\frac1{(s^2+1)^2}=\frac1{(s-i)^2(s+i)^2}$, with poles of order $2$
-at $\pm i$. By Proposition~\ref*{book-residues:prop:computing}(iii) with
+at $\pm i$. By Proposition~\ref*{book-residues:prop:computing}~(iii) with
 $m=2$,
 \begin{align*}
   \Res\bigl(Y(s)e^{st},i\bigr)
-  &=\frac{\dd}{\dd s}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}
+  &=\frac d{ds}\frac{e^{st}}{(s+i)^2}\Big|_{s=i}
   =\frac{te^{it}}{(2i)^2}-\frac{2e^{it}}{(2i)^3}
   =-\frac{te^{it}}4+\frac{e^{it}}{4i},\\
   \Res\bigl(Y(s)e^{st},-i\bigr)
-  &=\frac{\dd}{\dd s}\frac{e^{st}}{(s-i)^2}\Big|_{s=-i}
+  &=\frac d{ds}\frac{e^{st}}{(s-i)^2}\Big|_{s=-i}
   =\frac{te^{-it}}{(-2i)^2}-\frac{2e^{-it}}{(-2i)^3}
   =-\frac{te^{-it}}4-\frac{e^{-it}}{4i},
 \end{align*}
@@ -282,7 +286,7 @@ $\abs{x_{n+2}}\le3\cdot4^{n+1}+2\cdot4^n+1=14\cdot4^n+1\le16\cdot4^n
 $\abs z>4$ (Definition~\ref*{book-transforms:def:z}).
 
 \emph{Step 2: the transform.} By
-Proposition~\ref*{book-transforms:prop:z}(ii) with $x_0=x_1=0$, the
+Proposition~\ref*{book-transforms:prop:z}~(ii) with $x_0=x_1=0$, the
 transforms of $(x_{n+2})$ and $(x_{n+1})$ are $z^2X$ and $zX$; by (iv)
 with $a=1$, the constant sequence $1$ has the transform $\frac z{z-1}$.
 The recurrence gives $(z^2-3z+2)X=\frac z{z-1}$, and
@@ -292,13 +296,13 @@ $z^2-3z+2=(z-1)(z-2)$, so
   X(z)z^{n-1}=\frac{z^n}{(z-1)^2(z-2)}.
 \]
 \emph{Step 3: inversion.} By
-Proposition~\ref*{book-transforms:prop:z}(i), $x_n$ is the sum of the
+Proposition~\ref*{book-transforms:prop:z}~(i), $x_n$ is the sum of the
 residues of $X(z)z^{n-1}$ at its poles, which for $n\ge0$ are $2$
 (simple) and $1$ (double). By
-Proposition~\ref*{book-residues:prop:computing}(i) and (iii),
+Proposition~\ref*{book-residues:prop:computing}~(i) and (iii),
 \[
   \Res=\frac{2^n}{(2-1)^2}=2^n\ \ (\text{at }2),\qquad
-  \Res=\frac{\dd}{\dd z}\frac{z^n}{z-2}\Big|_{z=1}
+  \Res=\frac d{dz}\frac{z^n}{z-2}\Big|_{z=1}
   =\frac{nz^{n-1}(z-2)-z^n}{(z-2)^2}\Big|_{z=1}=-n-1\ \ (\text{at }1).
 \]
 So $x_n=2^n-n-1$.
@@ -309,11 +313,11 @@ Check: $x_0=1-0-1=0$, $x_1=2-1-1=0$, and
 \]
 \emph{The transform of $(na^n)$.} For $\abs z>\abs a$,
 $\sum_{n\ge0}a^nz^{-n}=\frac z{z-a}$
-(Proposition~\ref*{book-transforms:prop:z}(iv)). This is a power series
+(Proposition~\ref*{book-transforms:prop:z}~(iv)). This is a power series
 in $\frac1z$, so it converges uniformly on compact subsets of
 $\{\abs z>\abs a\}$ and may be differentiated term by term
 (Theorem~\ref*{book-cauchy-formula:thm:weierstrass}):
-$\sum_n(-n)a^nz^{-n-1}=\frac{\dd}{\dd z}\frac z{z-a}=\frac{-a}{(z-a)^2}$.
+$\sum_n(-n)a^nz^{-n-1}=\frac d{dz}\frac z{z-a}=\frac{-a}{(z-a)^2}$.
 Multiplying by $-z$,
 \[
   \sum_{n\ge0}na^nz^{-n}=\frac{az}{(z-a)^2}\qquad(\abs z>\abs a).
@@ -384,15 +388,15 @@ numerator of degree $1<4$ and poles of order $2$ at $\pm i$.
 \emph{By residues.} By Theorem~\ref*{book-transforms:thm:bromwich}, a
 function with transform $F$ is $f(t)=\Res(F(s)e^{st},i)
 +\Res(F(s)e^{st},-i)$. By
-Proposition~\ref*{book-residues:prop:computing}(iii) with $m=2$,
+Proposition~\ref*{book-residues:prop:computing}~(iii) with $m=2$,
 \begin{align*}
   \Res\bigl(F(s)e^{st},i\bigr)
-  &=\frac{\dd}{\dd s}\frac{se^{st}}{(s+i)^2}\Big|_{s=i}
+  &=\frac d{ds}\frac{se^{st}}{(s+i)^2}\Big|_{s=i}
   =\frac{(1+st)e^{st}}{(s+i)^2}-\frac{2se^{st}}{(s+i)^3}\Big|_{s=i}
   =\frac{(1+it)e^{it}}{-4}-\frac{2ie^{it}}{-8i}
   =-\frac{it}4e^{it},\\
   \Res\bigl(F(s)e^{st},-i\bigr)
-  &=\frac{\dd}{\dd s}\frac{se^{st}}{(s-i)^2}\Big|_{s=-i}
+  &=\frac d{ds}\frac{se^{st}}{(s-i)^2}\Big|_{s=-i}
   =\frac{(1-it)e^{-it}}{-4}-\frac{-2ie^{-it}}{8i}
   =\frac{it}4e^{-it}.
 \end{align*}
@@ -401,12 +405,12 @@ $-\frac{it}4\bigl(e^{it}-e^{-it}\bigr)=-\frac{it}4\cdot2i\sin t
 =\frac t2\sin t$. So $f(t)=\frac t2\sin t$.
 
 \emph{As a derivative.} Since
-$\frac{\dd}{\dd s}\frac1{s^2+1}=-\frac{2s}{(s^2+1)^2}$ and
+$\frac d{ds}\frac1{s^2+1}=-\frac{2s}{(s^2+1)^2}$ and
 $\frac1{s^2+1}=\Lap(\sin t)$
 (Example~\ref*{book-transforms:ex:basic}),
 \[
-  \frac s{(s^2+1)^2}=-\frac12\,\frac{\dd}{\dd s}\Lap(\sin t)
+  \frac s{(s^2+1)^2}=-\frac12\,\frac d{ds}\Lap(\sin t)
   =\frac12\Lap(t\sin t),
 \]
-by Theorem~\ref*{book-transforms:thm:laplace}(i). This gives
+by Theorem~\ref*{book-transforms:thm:laplace}~(i). This gives
 $f(t)=\frac t2\sin t$ again.

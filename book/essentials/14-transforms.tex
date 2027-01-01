@@ -180,8 +180,9 @@ $(a^n)$, $a\in\C$, is $\frac z{z-a}$ on $\abs z>\abs a$.
 For $x_0=0$, $x_1=1$, $x_{n+2}=x_{n+1}+x_n$, one has $0\le x_n\le2^n$, and the
 $z$-transform $X(z)=\sum_{n\ge0}x_nz^{-n}$, $\abs z>2$, satisfies
 $z^2X-z=zX+X$ by the shift rule, so $X(z)=\frac z{z^2-z-1}$. With
-$\phi,\psi=\frac{1\pm\sqrt5}2$, the residues of $X(z)z^{n-1}$ give Binet's
-formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
+$\phi=\frac{1+\sqrt5}2$ and the other root $1-\phi=\frac{1-\sqrt5}2$ of
+$z^2-z-1$, the residues of $X(z)z^{n-1}$ give Binet's formula
+$x_n=\frac{\phi^n-(1-\phi)^n}{\sqrt5}$.
 \end{essex}
 
 \begin{esspitfall}
