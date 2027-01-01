@@ -9,74 +9,106 @@ the cross-ratio
   S(z)=\frac{(z-1)(i+1)}{(z+1)(i-1)}=-i\,\frac{z-1}{z+1},
 \]
 since $\frac{1+i}{-1+i}=\frac{(1+i)(-1-i)}{2}=-i$.
-Check: $S(1)=0$, $S(-1)=\infty$,
-$S(i)=-i\frac{i-1}{i+1}=-i\cdot i=1$. The
-unit circle passes through $1,i,-1$, so it is
-mapped onto the generalised circle through
-$0,1,\infty$, that is $\R\cup\{\infty\}$
-(Theorem~\ref*{book-conformal:thm:circles}). The disc, a connected component of
-the complement of the circle in $\Chat$, goes onto a component of the
-complement of $\R\cup\{\infty\}$, a half-plane; since $S(0)=i$, it is $\Hp$.
+Check: $S(1)=0$, $S(-1)=\infty$, $S(i)=-i\frac{i-1}{i+1}=-i\cdot i=1$.
 
+\emph{The image of $\D$.} The unit circle passes through $1,i,-1$, so it is
+mapped onto the generalised circle through $0,1,\infty$, that is,
+$\R\cup\{\infty\}$ (Theorem~\ref*{book-conformal:thm:circles} and
+Proposition~\ref*{book-conformal:prop:cross-ratio}(ii)). By
+Corollary~\ref*{book-conformal:cor:sides}, $\D$, a side of the unit circle, goes
+onto a side of $\R\cup\{\infty\}$, that is, a half-plane, and one point decides
+which one: $S(0)=-i\cdot\frac{-1}1=i$. Hence $S(\D)=\Hp$.
+
+\emph{The maps of $\D$ onto the right half-plane.}
 Let $g(z)=\frac{1+z}{1-z}$, which maps $\D$ onto the right half-plane
 ($\Re g(z)=\frac{1-\abs z^2}{\abs{1-z}^2}$) with
-$g(0)=1$. If $T$ is a Möbius map of $\D$ onto the
-right half-plane with $T(0)=1$, then
-$g^{-1}\circ T$ is an automorphism of $\D$ fixing
-$0$ (as $g^{-1}(T(0))=g^{-1}(1)=0$), hence a rotation
-$z\mapsto e^{i\theta}z$
-(Theorem~\ref*{book-conformal:thm:aut-disc}). So $T(z)=g(e^{i\theta}z)$:
-the maps are
-$T(z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z}$, $\theta\in\R$. Conversely
-each of these is a Möbius map of $\D$ onto the right half-plane with
-$T(0)=1$, as the composition of a rotation of $\D$ with $g$.
+$g(0)=1$. Let $T$ be a Möbius map of $\D$ onto the right half-plane with
+$T(0)=1$. Then $g^{-1}\circ T$ is an automorphism of $\D$, and it fixes $0$,
+because $g^{-1}(T(0))=g^{-1}(1)=0$. Hence it is a rotation
+$z\mapsto e^{i\theta}z$ (Theorem~\ref*{book-conformal:thm:aut-disc}), and
+\[
+  T(z)=g(e^{i\theta}z)=\frac{1+e^{i\theta}z}{1-e^{i\theta}z},
+  \qquad\theta\in\R.
+\]
+Conversely, each of these maps is a Möbius map of $\D$ onto the right half-plane
+with $T(0)=1$, as the composition of a rotation of $\D$ with $g$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:cross-ratio}
-By Proposition~\ref*{book-conformal:prop:cross-ratio}(iii) we compute
-$(z,0,1,i)=\frac{(z-0)(1-i)}{(z-i)(1-0)}=\frac{z(1-i)}{z-i}$. For $z=1+i$:
-$\frac{(1+i)(1-i)}{1}=2$, real, so $0,1,i,1+i$ lie on one generalised
-circle (the circle with centre $\frac{1+i}2$ and radius
-$\frac{\sqrt2}2$). For $z=2i$: $\frac{2i(1-i)}{i}=2-2i$, not real, so
-$0,1,i,2i$ do not (indeed $0,i,2i$ lie on the imaginary axis, which, with
-$\infty$, is the only generalised circle through these three points, and it
-misses $1$).
+By Proposition~\ref*{book-conformal:prop:cross-ratio}(iii), four distinct points
+lie on one generalised circle if and only if their cross-ratio is real. Here
+\[
+  (z,0,1,i)=\frac{(z-0)(1-i)}{(z-i)(1-0)}=\frac{z(1-i)}{z-i}.
+\]
+
+For $z=1+i$ this is $\frac{(1+i)(1-i)}{1}=2$, which is real: $0,1,i,1+i$ lie on
+one generalised circle. They are the corners of a square, and the circle has the
+centre $\frac{1+i}2$ and the radius $\frac{\sqrt2}2$.
+
+For $z=2i$ it is $\frac{2i(1-i)}{i}=2-2i$, which is not real: $0,1,i,2i$ do not
+lie on one generalised circle. One can see it directly: $0,i,2i$ lie on the
+imaginary axis, which, with $\infty$, is the only generalised circle through
+these three points, and it misses $1$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:schwarz-pick}
-Fix $w\in\D$ and let $g=\varphi_{f(w)}\circ f\circ\varphi_{-w}$,
-a holomorphic map $\D\to\D$ (the maps $\varphi_a$, $a\in\D$, are
-automorphisms of $\D$: Lemma~\ref*{book-conformal:lem:phi}) with
-$g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0$. By the Schwarz lemma
-(Theorem~\ref*{book-conformal:thm:schwarz}),
-$\abs{g(\zeta)}\le\abs\zeta$. With $\zeta=\varphi_w(z)$, so
-that $\varphi_{-w}(\zeta)=z$, this reads
-$\abs{\varphi_{f(w)}(f(z))}\le\abs{\varphi_w(z)}$, which is the first
-inequality.
+The idea is to move $w$ and $f(w)$ to the centre, where the Schwarz lemma
+applies.
 
-For $z\ne w$, divide it by $\abs{z-w}$:
+\emph{The first inequality.} Fix $w\in\D$ and let
+$g=\varphi_{f(w)}\circ f\circ\varphi_{-w}$. The maps
+$\varphi_a(z)=\frac{z-a}{1-\bar az}$, $a\in\D$, are automorphisms of $\D$ with
+$\varphi_a(a)=0$ and $\varphi_a^{-1}=\varphi_{-a}$
+(Lemma~\ref*{book-conformal:lem:phi}); so $g$ is a holomorphic map $\D\to\D$, and
+\[
+  g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0.
+\]
+By the Schwarz lemma (Theorem~\ref*{book-conformal:thm:schwarz}),
+$\abs{g(\zeta)}\le\abs\zeta$ for $\zeta\in\D$. Take $\zeta=\varphi_w(z)$, so
+that $\varphi_{-w}(\zeta)=z$. Then
+\[
+  \abs{\varphi_{f(w)}(f(z))}\le\abs{\varphi_w(z)},
+\]
+which is the first inequality.
+
+\emph{The second inequality.} For $z\ne w$, divide the first one by
+$\abs{z-w}$:
 \[
   \Bigl\lvert\frac{f(z)-f(w)}{z-w}\Bigr\rvert\cdot\frac1{\abs{1
     -\overline{f(w)}f(z)}}\le\frac1{\abs{1-\bar wz}},
 \]
-and let $z\to w$: the difference quotient tends to $f'(w)$,
-$1-\overline{f(w)}f(z)\to1-\abs{f(w)}^2$ and
-$1-\bar wz\to1-\abs w^2$, so
-$\abs{f'(w)}\frac1{1-\abs{f(w)}^2}\le\frac1{1-\abs w^2}$, that is,
-$\abs{f'(w)}\le\frac{1-\abs{f(w)}^2}{1-\abs w^2}$.
-Rename $w$ as $z$.
+and let $z\to w$. The difference quotient tends to $f'(w)$,
+$1-\overline{f(w)}f(z)$ tends to $1-\abs{f(w)}^2$ and $1-\bar wz$ tends to
+$1-\abs w^2$; hence
+\[
+  \frac{\abs{f'(w)}}{1-\abs{f(w)}^2}\le\frac1{1-\abs w^2},
+  \qquad\text{that is,}\quad
+  \abs{f'(w)}\le\frac{1-\abs{f(w)}^2}{1-\abs w^2}.
+\]
+This is the second inequality, with $w$ in place of $z$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:half-plane}
-A matrix gives the identity iff it is $\lambda I$
-(Proposition~\ref*{book-conformal:prop:group}); real entries and
-$\det=\lambda^2=1$ force $\lambda=\pm1$. Thus
-$\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$
-(Proposition~\ref*{book-conformal:prop:aut-plane}(ii)).
+\emph{The matrices of the identity.} The identity matrix $I$ gives the identity
+map; so, by Proposition~\ref*{book-conformal:prop:group}, a matrix gives the
+identity map if and only if it is $\lambda I$ with $\lambda\ne0$. Real entries
+and $\det(\lambda I)=\lambda^2=1$ force $\lambda=\pm1$.
 
+Together with Proposition~\ref*{book-conformal:prop:aut-plane}(ii) this says
+that an automorphism of $\Hp$ has exactly two real matrices of determinant $1$,
+$M$ and $-M$. In the language of groups,
+$\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$, where
+$\mathrm{SL}_2(\R)$ is the group of the real $2\times2$ matrices of determinant
+$1$.
+
+\emph{The automorphisms that fix $i$.}
 Let $T(z)=\frac{az+b}{cz+d}$ with real coefficients, $ad-bc=1$, and
-$T(i)=i$: $ai+b=i(ci+d)=-c+di$, so $a=d$ and $b=-c$, and $ad-bc=a^2+b^2=1$.
-Write $a=\cos\theta$, $b=\sin\theta$. The automorphisms fixing $i$ are
+$T(i)=i$. Then $ai+b=i(ci+d)=-c+di$. Comparing real and imaginary parts, $b=-c$
+and $a=d$; so $ad-bc=a^2+b^2=1$, and there is a real $\theta$ with
+$a=\cos\theta$, $b=\sin\theta$.
+
+Conversely, every such choice gives an automorphism of $\Hp$ that fixes $i$. So
+the automorphisms fixing $i$ are
 \[
   T_\theta(z)=\frac{z\cos\theta+\sin\theta}{-z\sin\theta+\cos\theta},
   \qquad\theta\in\R .
@@ -91,79 +123,113 @@ Theorem~\ref*{book-conformal:thm:aut-disc}.)
   2\bigl(\Phi(z)-\Phi(w)\bigr)=(z-w)+\Bigl(\frac1z-\frac1w\Bigr)
   =(z-w)-\frac{z-w}{zw}=(z-w)\Bigl(1-\frac1{zw}\Bigr).
 \]
-So $\Phi(z)=\Phi(w)$ iff $z=w$ or $zw=1$;
-the latter is impossible if $\abs z,\abs w>1$, since then $\abs{zw}>1$.
+So $\Phi(z)=\Phi(w)$ if and only if $z=w$ or $zw=1$. The latter is impossible if
+$\abs z,\abs w>1$, since then $\abs{zw}>1$. Hence $\Phi$ is injective on
+$\{\abs z>1\}$.
 
-\emph{Image.} For $z=re^{i\theta}$,
+\emph{Images of circles.} For $z=re^{i\theta}$,
 \[
   \Phi(z)=\frac12\Bigl(r+\frac1r\Bigr)\cos\theta+\frac
   i2\Bigl(r-\frac1r\Bigr)\sin\theta,
 \]
 so $\Phi$ maps the circle $\abs z=r>1$ onto the ellipse
 $\frac{x^2}{A^2}+\frac{y^2}{B^2}=1$ with semi-axes
-$A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)>0$,
-whose foci are $\pm\sqrt{A^2-B^2}=\pm1$, because
-$A^2-B^2=(A+B)(A-B)=r\cdot\frac1r=1$. On the
-unit circle, $\Phi(e^{i\theta})=\cos\theta\in[-1,1]$.
-Given $w\in\C$, the equation $\Phi(z)=w$ is
-$z^2-2wz+1=0$, whose two roots $z_1,z_2$ (with multiplicity) have product
-$1$, so $\abs{z_1}\abs{z_2}=1$. If
-$w\notin[-1,1]$, no root lies on the unit
-circle (a root of modulus $1$ would give $w=\Phi(e^{i\theta})\in[-1,1]$),
-so one root has modulus $>1$ and the other modulus $<1$. Hence $\Phi$ maps $\{\abs z>1\}$ bijectively
-onto $\C\setminus[-1,1]$, and it is a
-conformal equivalence (a holomorphic bijection). If $w\in[-1,1]$, the roots have
-modulus $1$, so no point of $\{\abs z>1\}$ maps there.
+$A=\frac12(r+\frac1r)$ and $B=\frac12(r-\frac1r)>0$. Its foci are
+$\pm\sqrt{A^2-B^2}=\pm1$, because
+$A^2-B^2=(A+B)(A-B)=r\cdot\frac1r=1$. For $r=2$, for instance, $A=\frac54$ and
+$B=\frac34$.
 
+On the unit circle, $\Phi(e^{i\theta})=\cos\theta\in[-1,1]$.
+
+\emph{The image of $\{\abs z>1\}$.} Given $w\in\C$, the equation $\Phi(z)=w$ is
+$z^2-2wz+1=0$. Its two roots $z_1,z_2$ (with multiplicity) have product $1$, so
+$\abs{z_1}\abs{z_2}=1$.
+
+If $w\notin[-1,1]$, no root lies on the unit circle, because a root of modulus
+$1$ would give $w=\Phi(e^{i\theta})\in[-1,1]$. So one root has modulus $>1$ and
+the other modulus $<1$: $w$ is the image of a point of $\{\abs z>1\}$.
+
+If $w\in[-1,1]$, write $w=\cos\theta$ with a real $\theta$. The two roots are
+$e^{i\theta}$ and $e^{-i\theta}$, both of modulus $1$; so $w$ is not the image
+of a point of $\{\abs z>1\}$.
+
+Hence $\Phi$ maps $\{\abs z>1\}$ bijectively onto $\C\setminus[-1,1]$, and it is
+a conformal equivalence (a holomorphic bijection).
+
+\emph{The image of $\D\setminus\{0\}$.}
 Since $\Phi(1/z)=\Phi(z)$ and $z\mapsto1/z$ maps
 $\D\setminus\{0\}$ onto $\{\abs z>1\}$, $\Phi$ also maps
 $\D\setminus\{0\}$ conformally onto
-$\C\setminus[-1,1]$. (In aerodynamics, the images under $\Phi$
+$\C\setminus[-1,1]$.
+
+(In aerodynamics, the images under $\Phi$
 of the circles through $-1$ that enclose $1$ and pass close to $1$ are used as
 airfoil-shaped curves, the Joukowski profiles.)
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:explicit}
 Let $C(z)=\frac{z-i}{z+i}$ be the Cayley map
-of $\Hp$ onto $\D$ and $g(z)=\frac{1+z}{1-z}$.
+of $\Hp$ onto $\D$ and $g(z)=\frac{1+z}{1-z}$. The quadrant is the simplest of
+the three domains, so we start with (b) and bring (a) and (c) back to it.
 
-(a) $g$ is a bijection of $\Chat$ and maps $\D$ onto the right half-plane
+(b) The map $z\mapsto z^2$ is a conformal equivalence of the open first quadrant
+onto $\Hp$, and $C$ is one of $\Hp$ onto $\D$. So
+\[
+  z\mapsto C(z^2)=\frac{z^2-i}{z^2+i}
+\]
+is a conformal equivalence of the quadrant onto $\D$.
+
+(a) We show that $g$ maps the half-disc $\D\cap\Hp$ onto the first quadrant. It
+is a bijection of $\Chat$ and maps $\D$ onto the right half-plane
 (Section~\ref*{book-conformal:sec:gallery}). For $z\ne1$,
-$\Im g(z)=\frac{\Im\bigl((1+z)(1-\bar z)\bigr)}{\abs{1-z}^2}=\frac{2\Im
-z}{\abs{1-z}^2}$, so $g$ maps $\Hp$ into $\Hp$ and $\Chat\setminus\Hp$ into
-$\Chat\setminus\Hp$ ($g(1)=\infty$, $g(\infty)=-1$); being a bijection, it
-maps $\Hp$ onto $\Hp$. So it maps the half-disc $\D\cap\Hp$ onto
-$g(\D)\cap g(\Hp)$, the open first quadrant. Then $w\mapsto w^2$ maps the
-quadrant onto $\Hp$, and $C$ maps $\Hp$ onto $\D$. So
-$z\mapsto C\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}$ works.
+\[
+  \Im g(z)=\frac{\Im\bigl((1+z)(1-\bar z)\bigr)}{\abs{1-z}^2}
+  =\frac{2\Im z}{\abs{1-z}^2},
+\]
+so $g$ maps $\Hp$ into $\Hp$ and $\Chat\setminus\Hp$ into $\Chat\setminus\Hp$
+($g(1)=\infty$, $g(\infty)=-1$). Being a bijection of $\Chat$, $g$ maps $\Hp$
+onto $\Hp$. Hence
+\[
+  g(\D\cap\Hp)=g(\D)\cap g(\Hp)=\{\Re w>0,\ \Im w>0\}.
+\]
+With (b), the map
+\[
+  z\mapsto C\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}
+\]
+is a conformal equivalence of the half-disc onto $\D$.
 
-(b) $z\mapsto C(z^2)=\frac{z^2-i}{z^2+i}$.
-
-(c) $e^{x+iy}$ with $x<0$ and $0<y<\pi$ has
-modulus $e^x<1$ and argument $y\in(0,\pi)$,
-and every point of the half-disc arises from exactly one such $x+iy$. So $\exp$
-maps the half-strip conformally onto the half-disc, and the composite
-$z\mapsto C\bigl(g(e^z)^2\bigr)$ works.
+(c) The number $e^{x+iy}$ with $x<0$ and $0<y<\pi$ has modulus $e^x<1$ and
+argument $y\in(0,\pi)$, and every point of the half-disc arises from exactly one
+such $x+iy$. So $\exp$ maps the half-strip conformally onto the half-disc, and
+by (a) the map
+\[
+  z\mapsto C\bigl(g(e^z)^2\bigr)
+\]
+is a conformal equivalence of the half-strip onto $\D$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:inequivalent}
-Suppose $f\colon\D\setminus\{0\}\to\D$ is a conformal
-equivalence. It is bounded near $0$, so $0$
-is a removable singularity
-(Theorem~\ref*{book-laurent:thm:riemann}); extend $f$ to
-$\D$. The extension is non-constant, so $f(\D)$ is open
-(Theorem~\ref*{book-argument-principle:thm:open}),
-and $f(\D)\subseteq\cl\D$; hence $w=f(0)\in\D$.
-As $f(\D\setminus\{0\})=\D$, there is $z_1\ne0$
-with $f(z_1)=w$. Take disjoint discs $B_0$
-around $0$ and $B_1$ around $z_1$ inside
-$\D$. Then $f(B_0)\cap f(B_1)$ is an open set (open mapping theorem)
-containing $w$, so it contains some $\omega\ne w$.
-Then $\omega=f(u)=f(v)$ with $u\in B_0$,
-$v\in B_1$, and $u\ne0$ (as $f(0)=w\ne\omega$): two
-distinct points of $\D\setminus\{0\}$ with the
-same image, a contradiction.
+Suppose, for a contradiction, that $f\colon\D\setminus\{0\}\to\D$ is a conformal
+equivalence.
 
+\emph{Extension to $0$.} The function $f$ is bounded near $0$, so $0$ is a
+removable singularity (Theorem~\ref*{book-laurent:thm:riemann}); we write $f$
+also for the holomorphic extension to $\D$. The extension is not constant, so
+$f(\D)$ is open (Theorem~\ref*{book-argument-principle:thm:open}). By continuity
+$f(\D)\subseteq\cl\D$, and an open subset of $\C$ contained in $\cl\D$ lies in
+$\D$. Hence $w=f(0)\in\D$.
+
+\emph{The value $w$ is taken twice.} As $f(\D\setminus\{0\})=\D$, there is
+$z_1\ne0$ in $\D$ with $f(z_1)=w$. Take disjoint discs $B_0$ around $0$ and
+$B_1$ around $z_1$ inside $\D$. Then $f(B_0)\cap f(B_1)$ is an open set (open
+mapping theorem) containing $w$, so it contains some $\omega\ne w$.
+
+\emph{Then $f$ is not injective.} Write $\omega=f(u)=f(v)$ with $u\in B_0$ and
+$v\in B_1$. Here $u\ne0$, because $f(0)=w\ne\omega$; and $v\ne0$, because
+$0\in B_0$ is not in $B_1$. So $u$ and $v$ are two distinct points of
+$\D\setminus\{0\}$ with the same image, a contradiction.
+
+\emph{The hypothesis that fails.}
 The punctured disc is not simply connected:
 $C(0;\frac12)$ has winding number $1$
 around $0$, which is outside the domain
@@ -171,31 +237,45 @@ around $0$, which is outside the domain
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:fixed}
-(a) Let $T(z)=\frac{az+b}{cz+d}$. If $c\ne0$, then
-$T(\infty)=a/c\ne\infty$, and the finite fixed
-points solve $cz^2+(d-a)z-b=0$, a genuine quadratic: one or two roots. (The
-point $-d/c$, sent to $\infty$, is not fixed, and it is not a root: the
-left side is $\frac{ad-bc}c\ne0$ there.) If $c=0$,
-$\infty$ is fixed and the finite fixed points solve $(a-d)z=-b$: one solution if
-$a\ne d$, none if $a=d$, $b\ne0$ (a
-translation), and every $z$ if $a=d$, $b=0$ (the
-identity).
+(a) \emph{Fixed points of a Möbius map.} Let $T(z)=\frac{az+b}{cz+d}$.
 
+If $c\ne0$, then $T(\infty)=a/c\ne\infty$. The point $-d/c$, sent to $\infty$, is
+not fixed either. For $z\in\C$ with $z\ne-d/c$, $T(z)=z$ means
+\[
+  cz^2+(d-a)z-b=0.
+\]
+This is a genuine quadratic equation: it has one or two roots in $\C$, and
+$-d/c$ is not one of them, because the left side has the value
+$\frac{d^2}c-\frac{d^2}c+\frac{ad}c-b=\frac{ad-bc}c\ne0$ there. So $T$ has one
+or two fixed points.
+
+If $c=0$, $\infty$ is fixed and the fixed points in $\C$ solve $(a-d)z=-b$:
+\begin{itemize}
+  \item one solution if $a\ne d$;
+  \item none if $a=d$, $b\ne0$ (a translation);
+  \item every $z$ if $a=d$, $b=0$ (the identity).
+\end{itemize}
+So a Möbius map other than the identity has one or two fixed points.
+
+\emph{Automorphisms of $\D$.}
 Let $f\in\operatorname{Aut}(\D)$ fix $p\ne q$ in $\D$. Then
 $g=\varphi_p\circ f\circ\varphi_{-p}$ fixes $0$ and $\varphi_p(q)\ne0$.
 By Theorem~\ref*{book-conformal:thm:aut-disc},
 $g(z)=e^{i\theta}z$, and $g(\varphi_p(q))=\varphi_p(q)$ forces
 $e^{i\theta}=1$. So $g$, and hence $f$, is the identity.
 
-(b) Let $f$ be rational and injective on $\Chat$; it is not constant. Choose a
-Möbius map $T$ with $T(f(\infty))=\infty$, and let $g=T\circ f$, again rational
-(compose the formulas) and injective, with
-$g(\infty)=\infty$. By injectivity $g$ takes
-the value $\infty$ only at $\infty$, so $g=p/q$
-in lowest terms has no finite pole: $q$
-has no root, so $q$ is constant
-(Theorem~\ref*{book-cauchy-formula:thm:fta}) and $g$ is a
-polynomial. An injective polynomial has degree $1$
-(Proposition~\ref*{book-conformal:prop:aut-plane}(i)).
-So $g(z)=az+b$ and $f=T^{-1}\circ g$
-is Möbius.
+(b) Let $f$ be rational and injective on $\Chat$; then $f$ is not constant.
+
+\emph{We may assume that $\infty$ is fixed.} Choose a Möbius map $T$ with
+$T(f(\infty))=\infty$, and let $g=T\circ f$. This map is again rational (compose
+the formulas) and injective, with $g(\infty)=\infty$.
+
+\emph{$g$ is a polynomial.} By injectivity $g$ takes the value $\infty$ only at
+$\infty$. So, if $g=p/q$ in lowest terms, $q$ has no root in $\C$; therefore, by
+the fundamental theorem of algebra
+(Theorem~\ref*{book-cauchy-formula:thm:fta}), $q$ is constant, and $g$ is a
+polynomial.
+
+\emph{$g$ has degree $1$.} An injective polynomial has degree $1$
+(Proposition~\ref*{book-conformal:prop:aut-plane}(i)). So $g(z)=az+b$ with
+$a\ne0$, and $f=T^{-1}\circ g$ is a Möbius map.

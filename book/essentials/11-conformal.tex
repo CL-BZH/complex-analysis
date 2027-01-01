@@ -208,12 +208,24 @@ Let $U\subseteq\C$ be open. If $\mathcal F\subseteq\Hol(U)$ is uniformly
 bounded on each compact subset of $U$, then $\mathcal F$ is normal (every
 sequence in $\mathcal F$ has a subsequence that converges uniformly on
 compact subsets of $U$), and the limits are holomorphic.
+
+The bound is also necessary: a normal family is uniformly bounded on each
+compact subset of $U$. It is enough to check the bound near each point of $U$
+(\bk{conformal:prop:locally-bounded}).
 \end{essthm}
 
 \begin{essthm}[3]{Riemann mapping theorem}{conformal:thm:riemann}
 Let $U\ne\C$ be a simply connected domain and $z_0\in U$. There is exactly
 one conformal equivalence $f\colon U\to\D$ with $f(z_0)=0$ and
 $f'(z_0)>0$.
+\end{essthm}
+
+\begin{essthm}[1]{The Riemann map stretches the most}{conformal:cor:maximal}
+Let $U\ne\C$ be a simply connected domain, $z_0\in U$, and let $f_\star$ be the
+conformal equivalence of $U$ onto $\D$ with $f_\star(z_0)=0$ and
+$f_\star'(z_0)>0$. Every injective holomorphic $f\colon U\to\D$ with $f(z_0)=0$
+satisfies $\abs{f'(z_0)}\le f_\star'(z_0)$, with equality if and only if
+$f=e^{i\theta}f_\star$ for some real $\theta$.
 \end{essthm}
 
 \begin{essproof}[3]{Maximise $\abs{f'(z_0)}$ over injective maps into $\D$}{conformal:thm:riemann}
@@ -243,9 +255,9 @@ $\abs{f_n'(z_0)}\to s$. By Montel a subsequence converges to $f$ with
 $\abs{f'(z_0)}=s$; $f$ is not constant, so it is injective by Hurwitz,
 and $f(U)\subseteq\D$, because $f(U)$ is open and contained in $\cl\D$. So $f\in\mathcal F$.
 
-\emph{Step 3: $f$ is onto.} If $w\in\D\setminus f(U)$, let $g$ be a
-holomorphic square root of $\varphi_w\circ f$ and $F=\varphi_b\circ g\in
-\mathcal F$ with $b=g(z_0)$. Then $f=\psi\circ F$ with $\psi=\varphi_{-w}
+\emph{Step 3: $f$ is onto.} If $w\in\D\setminus f(U)$, let $k$ be a
+holomorphic square root of $\varphi_w\circ f$ and $F=\varphi_b\circ k\in
+\mathcal F$ with $b=k(z_0)$. Then $f=\psi\circ F$ with $\psi=\varphi_{-w}
 \circ q\circ\varphi_{-b}$, $q(\zeta)=\zeta^2$, a self-map of $\D$ fixing
 $0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
 <\abs{F'(z_0)}$, contradicting maximality.
