@@ -8,7 +8,7 @@ Residues at poles are computed by limits or derivatives. This evaluates
 trigonometric integrals over a period, integrals of rational functions
 over $\R$, Fourier integrals (with Jordan's lemma), principal values (with
 small arcs), integrals of $x^{a-1}R(x)$ (with a keyhole), and sums
-$\sum f(n)$ (with $\pi\cot\pi z$ on squares).}
+$\sum g(n)$ (with $\pi\cot\pi z$ on squares).}
 
 \esssection{Residues and the theorem}
 
@@ -212,24 +212,24 @@ left side tends to $0$ since $\abs f\le B\pi/(N+\frac12)^2$ on $Q_N$, whose
 length is $8(N+\frac12)$.
 \end{essex}
 
-\begin{essmethod}[2]{sum a series $\sum_nf(n)$}
+\begin{essmethod}[2]{sum a series $\sum_ng(n)$}
 \begin{steps}
-  \item For $f$ meromorphic on $\C$ with finitely many poles, none at
-        the integers, and $\abs{f(z)}\le C/\abs z^2$ for large $\abs z$,
+  \item For $g$ meromorphic on $\C$ with finitely many poles, none at
+        the integers, and $\abs{g(z)}\le C/\abs z^2$ for large $\abs z$,
         multiply
-        $f$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
+        $g$ by $\pi\cot\pi z$ (residue $1$ at each integer), or by
         $\frac\pi{\sin\pi z}$ (residue $(-1)^n$ at $n$) for alternating
         series.
-  \item Compute the residues at the integers (with $\pi\cot\pi z$: $f(n)$)
-        and at the poles of $f$.
+  \item Compute the residues of the product at the integers (with
+        $\pi\cot\pi z$: $g(n)$) and at the poles of $g$.
   \item Integrate anticlockwise over the boundary $Q_N$ of the square
         with vertices $(N+\frac12)(\pm1\pm i)$, which winds once around the
         integers $\abs n\le N$; the residue theorem gives the integral.
   \item Bound it with $\abs{\cot\pi z}\le B$ on $Q_N$
         (\bk{residues:lem:cot-square}), or with $\abs{\sin\pi z}\ge1$ on
-        $Q_N$ (\exr{residues:exr:series}), and the decay of $f$: the
-        integral is $O(1/N)$. Let $N\to\infty$: $\sum_{n\in\Z}f(n)$ is minus
-        the sum of the residues of $f(z)\pi\cot\pi z$ at the poles of $f$
+        $Q_N$ (\exr{residues:exr:series}), and the decay of $g$: the
+        integral is $O(1/N)$. Let $N\to\infty$: $\sum_{n\in\Z}g(n)$ is minus
+        the sum of the residues of $g(z)\,\pi\cot\pi z$ at the poles of $g$
         (\bk{residues:prop:series}).
 \end{steps}
 \end{essmethod}

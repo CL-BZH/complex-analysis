@@ -5,7 +5,7 @@
 \solution{residues:exr:residues}
 \emph{First function.} The poles of $\frac z{z^4+1}$ are the four zeros
 $z_k=e^{i\pi(2k+1)/4}$, $k=0,1,2,3$, of $h(z)=z^4+1$. They are simple, because
-$h'(z_k)=4z_k^3\ne0$. By Proposition~\ref*{book-residues:prop:computing}(ii)
+$h'(z_k)=4z_k^3\ne0$. By Proposition~\ref*{book-residues:prop:computing}~(ii)
 with $g(z)=z$,
 \[
   \Res\Bigl(\frac z{z^4+1},z_k\Bigr)=\frac{z_k}{4z_k^3}=\frac1{4z_k^2}.
@@ -51,7 +51,8 @@ $2\pi$) gives $I(a,b)=I(a,-b)$.
 
 \emph{Step 2: differentiate with respect to $a$.} Fix $b$ and $a_0>\abs b$. For
 $a$ in the open interval $(a_0,\infty)$ the integrand $(a+b\cos\theta)^{-1}$ is
-smooth in $(a,\theta)$, and its $a$-derivative $-(a+b\cos\theta)^{-2}$ is at
+continuously differentiable in $a$, and its derivative
+$-(a+b\cos\theta)^{-2}$ with respect to $a$ is at
 most the constant $(a_0-\abs b)^{-2}$ in modulus, so we may differentiate
 under the integral sign (\measurebook{}, Theorem~6.25):
 \[
@@ -71,10 +72,10 @@ $z_\pm=\frac{-a\pm\sqrt{a^2-b^2}}b$, so
 \]
 Only $z_+$ is inside the unit circle
 ($z_+z_-=1$ and $\abs{z_+}<\abs{z_-}$). By
-Proposition~\ref*{book-residues:prop:computing}(iii) with $m=2$, the residue
+Proposition~\ref*{book-residues:prop:computing}~(iii) with $m=2$, the residue
 at $z_+$ is
 \[
-  \frac4{ib^2}\,\frac{\dd}{\dd z}\frac z{(z-z_-)^2}\Big|_{z_+}
+  \frac4{ib^2}\,\frac d{dz}\frac z{(z-z_-)^2}\Big|_{z_+}
   =\frac4{ib^2}\cdot\frac{-(z_++z_-)}{(z_+-z_-)^3}
   =\frac4{ib^2}\cdot\frac{2a/b}{8(a^2-b^2)^{3/2}/b^3}
   =\frac a{i(a^2-b^2)^{3/2}},
@@ -163,7 +164,7 @@ $1$ or $-i$:
         winding numbers around $i$ are equal, and the second is $1$.
 \end{itemize}
 
-\emph{The residues.} By Proposition~\ref*{book-residues:prop:computing}(i),
+\emph{The residues.} By Proposition~\ref*{book-residues:prop:computing}~(i),
 \[
   \Res(f,i)=\frac1{(i-1)(i+i)}=\frac1{-2-2i}=-\frac{1-i}4,\qquad
   \Res(f,1)=\frac1{1+1}=\frac12 .
@@ -192,7 +193,7 @@ third term gives $-\frac12\int_\R\frac{\dd x}{x^2+1}=-\frac\pi2$.
 \emph{Second integral.} Let $f(z)=\frac{e^{iz}}z$,
 holomorphic on $\C\setminus\{0\}$, with a
 simple pole at $0$ of residue $1$. Use the contour $[-r,-\eps]$, the upper
-semicircle of radius $\eps$ around $0$
+half circle of radius $\eps$ around $0$
 clockwise, $[\eps,r]$, $\sigma_r$.
 
 The contour avoids the ray
@@ -253,8 +254,8 @@ $I-(-I)=2I$.
 \emph{The residues.} The poles are $i=e^{i\pi/2}$ and $-i=e^{3i\pi/2}$. Both are
 encircled once: the argument of the example applies, with the ray
 $\{ti:t\ge1\}$, resp. $\{-ti:t\ge1\}$, in place of $(-\infty,-1]$. By
-Proposition~\ref*{book-residues:prop:computing}(ii) the residue at a pole $c$ is
-$\frac{c^{1/2}}{2c}$, and the two residues add up to
+Proposition~\ref*{book-residues:prop:computing}~(ii) the residue at a pole $c$
+is $\frac{c^{1/2}}{2c}$, and the two residues add up to
 \[
   \frac{e^{i\pi/4}}{2i}+\frac{e^{3i\pi/4}}{-2i}=\frac{e^{i\pi/4}
     -e^{3i\pi/4}}{2i}

@@ -8,10 +8,10 @@ Around an isolated singularity $c$, every term of the Laurent series of $f$
 integrates to zero around a small circle, except the term $a_{-1}(z-c)^{-1}$,
 which contributes $2\pi ia_{-1}$. This
 coefficient is the \emph{residue} of $f$ at
-$c$, and the residue theorem says that the integral of $f$ along a closed path
-is $2\pi i$ times the sum of the residues inside, each counted with the winding
-number, provided that $f$ is holomorphic, apart from these isolated
-singularities, at every point around which the path winds.
+$c$, and the residue theorem says that the integral of $f$ along a closed
+contour is $2\pi i$ times the sum of the residues inside, each counted with the
+winding number, provided that $f$ is holomorphic, apart from these isolated
+singularities, at every point around which the contour winds.
 
 At a pole the
 residue is a limit or a derivative, so the theorem turns many contour
@@ -149,10 +149,10 @@ We show that $K$ is a compact subset of $U$.
         $\{z\notin\Gamma^*:\wind\Gamma z=0\}$, and this set is open, because
         the winding number is constant near each point of the open set
         $\C\setminus\Gamma^*$
-        (\cref{contour-integrals:thm:winding-properties}(i)).
+        (\cref{contour-integrals:thm:winding-properties}~(i)).
   \item The set $K$ is bounded: $\wind\Gamma z=0$ for $\abs z$ larger than
         $\max_{w\in\Gamma^*}\abs w$
-        (\cref{contour-integrals:thm:winding-properties}(ii)).
+        (\cref{contour-integrals:thm:winding-properties}~(ii)).
   \item The set $K$ lies in $U$: $\Gamma^*\subseteq U$, and
         $\wind\Gamma z=0$ for $z\notin U$ by hypothesis.
 \end{itemize}
@@ -174,7 +174,7 @@ It follows that $P_j(z)$ converges for every $z\ne c_j$ and that $P_j$ is
 holomorphic on $\C\setminus\{c_j\}$. Moreover the numbers
 $w=\frac1{z-c_j}$ with $z\in\Gamma^*$ form a bounded set, because $c_j$ is at a
 positive distance from $\Gamma^*$; therefore, by
-\cref{power-series:thm:radius}(i), the series of $P_j$ converges uniformly on
+\cref{power-series:thm:radius}~(i), the series of $P_j$ converges uniformly on
 $\Gamma^*$.
 
 \emph{Step 3: the remainder has integral $0$.} Let
@@ -362,7 +362,7 @@ $G^{(m-1)}$ is continuous at $c$; hence
 
 (i) is the case $m=1$ of (iii), where no derivative is taken.
 
-(ii) The zero $c$ of $h$ is isolated (\cref{cauchy-formula:thm:identity}(i)),
+(ii) The zero $c$ of $h$ is isolated (\cref{cauchy-formula:thm:identity}~(i)),
 so $f=g/h$ is holomorphic on a punctured disc around $c$. Since $h(c)=0$ and
 $h'(c)\ne0$ (the zero is simple),
 \[
@@ -478,7 +478,7 @@ $z_+$ counts.}
 \label{residues:fig:trig}
 \end{keeptogether}
 
-\emph{The residue.} By \cref{residues:prop:computing}(ii) with $g=1$ and
+\emph{The residue.} By \cref{residues:prop:computing}~(ii) with $g=1$ and
 $h(z)=z^2+2az+1$, $h'(z)=2z+2a$, the residue at $z_+$ is
 \[
   \frac1{2z_++2a}=\frac1{2\sqrt{a^2-1}};\quad\text{hence}\quad
@@ -595,7 +595,7 @@ So there is $r_0\ge1$ such that, with $C=\abs{\frac ab}+1$,
   \qquad(\abs z\ge r_0).
 \]
 For $r\ge r_0$, the estimation of
-\cref{contour-integrals:prop:properties}(iv), with the length $\pi r$ of
+\cref{contour-integrals:prop:properties}~(iv), with the length $\pi r$ of
 the semicircle, gives
 \[
   \Bigl\lvert\int_{\sigma_r}R\Bigr\rvert\le\frac C{r^2}\cdot\pi r
@@ -631,7 +631,7 @@ converge: $\int_0^r\frac x{1+x^2}\dd x=\frac12\log(1+r^2)\to\infty$.
 \label{residues:ex:rational}
 Here $R(z)=\frac1{(1+z^2)^2}=\frac1{(z-i)^2(z+i)^2}$, with $\deg p=0$ and
 $\deg q=4$. The only pole in the upper half-plane is $i$, of order $2$. Since
-$(z-i)^2R(z)=(z+i)^{-2}$, \cref{residues:prop:computing}(iii) with $m=2$ gives
+$(z-i)^2R(z)=(z+i)^{-2}$, \cref{residues:prop:computing}~(iii) with $m=2$ gives
 \[
   \Res(R,i)=\lim_{z\to i}\frac d{dz}(z+i)^{-2}
   =-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i};
@@ -846,7 +846,7 @@ variable of integration is $\omega$, and $x$ plays the part of $\xi$ in
   R(\omega)=\frac1{\pi(1+\omega^2)},\qquad
   f(\omega)=\frac{e^{ix\omega}}{\pi(1+\omega^2)},
 \]
-with the simple poles $i$ and $-i$. By \cref{residues:prop:computing}(ii), with
+with the simple poles $i$ and $-i$. By \cref{residues:prop:computing}~(ii), with
 the numerator $\frac{e^{ix\omega}}\pi$ and the denominator $1+\omega^2$ of
 derivative $2\omega$,
 \[
@@ -1022,7 +1022,7 @@ $\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}$.
 simple poles, the cube roots of $1$: the real pole $1$, the pole
 $\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt3}2i$ in the upper half-plane, and
 $\conj\omega$ in the lower one. Let $c$ be one of them. By
-\cref{residues:prop:computing}(ii) with $h(z)=z^3-1$ and $h'(z)=3z^2$, and
+\cref{residues:prop:computing}~(ii) with $h(z)=z^3-1$ and $h'(z)=3z^2$, and
 since $c^3=1$,
 \[
   \Res(R,c)=\frac1{3c^2}=\frac c{3c^3}=\frac c3;\quad\text{hence}\quad
@@ -1032,7 +1032,7 @@ since $c^3=1$,
 \bookroom{0.42\textheight}
 \emph{The contour.} For $0<\eps<\frac12$ and $r>2$, let $\Gamma$ be the closed
 contour of \cref{residues:fig:indented}: the segment $[-r,1-\eps]$, the upper
-half circle of radius $\eps$ about $1$ described clockwise from $1-\eps$ to
+half circle of radius $\eps$ around $1$ described clockwise from $1-\eps$ to
 $1+\eps$ (the reverse of $\alpha_\eps(t)=1+\eps e^{it}$, $t\in[0,\pi]$),
 the segment $[1+\eps,r]$, and the upper semicircle $\sigma_r$.
 
@@ -1174,7 +1174,7 @@ formula holds.
 \begin{example}[Two real poles]
 \label{residues:ex:pv-two}
 Let $R(z)=\frac1{z^2-1}$, with the simple real poles $-1$ and $1$ and no other
-pole. By \cref{residues:prop:computing}(ii) with $h(z)=z^2-1$ and $h'(z)=2z$,
+pole. By \cref{residues:prop:computing}~(ii) with $h(z)=z^2-1$ and $h'(z)=2z$,
 $\Res(R,1)=\frac12$ and $\Res(R,-1)=-\frac12$; therefore, by
 \cref{residues:prop:pv},
 \[
@@ -1266,17 +1266,18 @@ $(0,1]$ and at most $x^{a-2}$ on $[1,\infty)$, and $a-1>-1$, $a-2<-1$.
 \]
 The function $L$ is the branch $z\mapsto\Log(-z)+i\pi$ of the logarithm on
 $\C\setminus[0,\infty)$ (\cref{power-series:ex:other-branch}). So $z^{a-1}$ is
-not the principal power of \cref{power-series:def:powers}, whose cut $(-\infty,0]$ contains the pole $-1$.
+not the principal power of \cref{power-series:def:powers}, whose cut
+$(-\infty,0]$ contains the pole $-1$.
 
 \emph{Step 3: the contour.} For $0<\eps<1<r$ and small $\delta>0$, let $\Gamma$
 be the closed contour that goes along the ray of argument $\delta$ from radius
 $\eps$ to radius $r$, around the circle of radius $r$ anticlockwise to the
 argument $2\pi-\delta$, back along that ray to radius $\eps$, and around the
-circle of radius $\eps$ clockwise. The contour $\Gamma$ lies in the cut plane
+circle of radius $\eps$ clockwise. The contour $\Gamma$ lies in the slit plane
 $\C\setminus[0,\infty)$, which is star-shaped with respect to $-1$, hence simply
 connected (\cref{cauchy-theorem:prop:star-simply-connected}); so $\Gamma$ is
-homologous to zero in the cut plane
-(\cref{cauchy-theorem:thm:simply-connected}(iii)).
+homologous to zero in the slit plane
+(\cref{cauchy-theorem:thm:simply-connected}~(iii)).
 
 \emph{Step 4: the winding number around $-1$ is $1$.} The contour $\Gamma$
 differs from the circle $C(0;r)$, started at the argument $\delta$, by the
@@ -1390,7 +1391,7 @@ whose residue at each integer $n$ is $g(n)$.
 The function $\pi\cot\pi z=\frac{\pi\cos\pi z}{\sin\pi z}$ has simple poles at
 the integers, the zeros of $\sin\pi z$ (\cref{power-series:cor:trig-zeros}). Let
 $g$ be a function holomorphic near the integer $n$. By
-\cref{residues:prop:computing}(ii), with the numerator $g(z)\,\pi\cos\pi z$ and
+\cref{residues:prop:computing}~(ii), with the numerator $g(z)\,\pi\cos\pi z$ and
 the denominator $\sin\pi z$, of derivative $\pi\cos\pi z$,
 \[
   \Res\bigl(g(z)\,\pi\cot\pi z,n\bigr)
@@ -1656,7 +1657,7 @@ Let $g(z)=\frac1{(z+\frac12)^2}$. Its only pole is $-\frac12$, not an integer,
 and $\abs{g(z)}\le\frac4{\abs z^2}$ for $\abs z\ge1$, because then
 $\abs{z+\frac12}\ge\abs z-\frac12\ge\frac{\abs z}2$. The pole of
 $f(z)=\frac{\pi\cot\pi z}{(z+\frac12)^2}$ at $-\frac12$ has order at most $2$;
-by \cref{residues:prop:computing}(iii) with $m=2$, and since
+by \cref{residues:prop:computing}~(iii) with $m=2$, and since
 $\cot'=-\frac1{\sin^2}$,
 \[
   \Res\bigl(f,-\tfrac12\bigr)
@@ -1740,8 +1741,8 @@ residues).
 Compute the residues of $\frac{z}{z^4+1}$ at
 its poles, of $\frac{1}{z^2\sin z}$ at $0$,
 and of $z^3e^{1/z}$ at $0$. Deduce $\int_{C(0;2)}z^3e^{1/z}\dd z$.
-\hint{\cref{residues:prop:computing}(ii) for the first function, the first terms
-of a Laurent series for the two others.}
+\hint{\cref{residues:prop:computing}~(ii) for the first function, the first
+terms of a Laurent series for the two others.}
 \end{exercise}
 
 \begin{exercise}[A trigonometric integral]
