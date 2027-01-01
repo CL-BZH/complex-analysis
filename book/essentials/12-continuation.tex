@@ -3,7 +3,8 @@
 Surfaces}{A function element can be continued along a path by a chain of
 discs; when this is possible, the result is unique. Along a loop around
 $0$ the logarithm comes back increased by $2\pi i$, so continuation can
-depend on the path, but not on its homotopy class (monodromy): on a simply
+depend on the path; but when continuation is possible along every path of a
+domain, homotopic paths give the same result (monodromy): on a simply
 connected domain, a function element that continues along every path
 extends to a holomorphic function. Some series cannot be continued at all
 across their circle of convergence. A function continuous up to a real
@@ -121,9 +122,12 @@ Let $U\subseteq\C\setminus\{0\}$ be open with $1/\bar z\in U$ for $z\in U$.
 If $f$ is continuous on $U\cap\cl\D$, holomorphic and without zero on
 $U\cap\D$, and $\abs f=1$ on $U\cap\partial\D$, then $f$ extended by
 $1/\overline{f(1/\bar z)}$ for $\abs z>1$ is holomorphic on $U$; likewise
-for any circle. For example, if $f$ is holomorphic on $\D$, continuous on
+for any circle.
+
+If $f$ is holomorphic on $\D$, continuous on
 $\cl\D$ and $\abs f=1$ on $\partial\D$, then $1/\overline{f(1/\bar z)}$
-continues $f$ meromorphically outside the disc.
+continues $f$ meromorphically to $\C$, with the poles $1/\bar a$ for the
+zeros $a\ne0$ of $f$ in $\D$ (\bk{continuation:cor:modulus-one}).
 \end{essthm}
 
 \esssection{Riemann surfaces}
@@ -141,7 +145,8 @@ infinitely many sheets (\bk{continuation:ex:log-surface}).
 \begin{tight}
   \item Continuation along a loop need not return to the starting
         element: the logarithm gains $2\pi i$ around $0$. Monodromy needs
-        homotopic paths, or a simply connected domain.
+        homotopic paths, or a simply connected domain, and continuation must
+        be possible along every path of the domain.
   \item Continuation along a path need not exist: $(\frac1{1-z},\D)$
         cannot be continued along a path from $0$ through $1$: the element
         at $1$ would equal $\frac1{1-z}$ on a punctured disc around $1$, and
@@ -156,7 +161,7 @@ infinitely many sheets (\bk{continuation:ex:log-surface}).
         around $C(0;1)$ if and only if $\alpha\in\Z$; the element
         $\sum_{n\ge1}\frac{z^n}n$ on $\D$ can be continued along every
         path in $\C\setminus\{1\}$ starting at $0$, and the possible
-        values at a point $z$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$
+        values at a point $z\in\C\setminus[1,\infty)$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$
         (\stars{2}).
   \item \exr{continuation:exr:singular-point}: if $f(z)=\sum a_nz^n$ has
         radius of convergence $1$, there is $\zeta\in\partial\D$ such that $f$

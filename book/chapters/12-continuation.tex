@@ -6,15 +6,15 @@ functions, and where multivalued functions live}
 
 \begin{chapterintro}
 A power series converges in a disc, but the function it defines often makes
-sense far beyond: $\sum z^n$ is $\frac1{1-z}$,
-holomorphic on $\C\setminus\{1\}$. \emph{Analytic
+sense far beyond: the sum of $\sum z^n$ on $\D$ is $\frac1{1-z}$, a formula
+that is holomorphic on $\C\setminus\{1\}$. \emph{Analytic
 continuation} extends a holomorphic function step by step, from disc to
 overlapping disc. By the identity theorem each step is forced, so the result
 along a given path is unique. Going around a singular point, however, the
 continuation may come back changed: the
 logarithm gains $2\pi i$, the square root
 changes sign. The monodromy theorem says that this cannot happen in a simply
-connected domain. The multivalued ``functions'' that arise become genuine
+connected domain in which the function can be continued along every path. The multivalued ``functions'' that arise become genuine
 functions on a new space, their \emph{Riemann surface}. We also prove the
 Schwarz reflection principle, a basic tool for continuing functions across a
 line, and meet functions that cannot be continued at all.
@@ -334,7 +334,7 @@ $\gamma(t)=e^{2\pi it}$ has radius $R(t)=1$ for every $t$, the distance to
 $0$ (the derivative $\frac1z$ has the Taylor series
 $\sum_n(-1)^n\gamma(t)^{-n-1}(z-\gamma(t))^n$ of radius $\abs{\gamma(t)}=1$,
 and a series and its derivative have the same radius). The lemma says
-that along a continuation the radius cannot jump; it can shrink only as
+that along a continuation the radius cannot jump; it can change at most as
 fast as the path moves.
 
 
@@ -450,8 +450,8 @@ most $2k$ in modulus.}
 \end{center}
 
 \emph{Step 2: these roots of unity are dense in the circle.} They are the
-points $e^{2\pi ij/2^k}$, $j,k\in\N$. For fixed $k$ they cut the circle
-into $2^k$ arcs of length $2\pi/2^k$, so every point of the circle is at
+points $e^{2\pi ij/2^k}$ with $k\in\N_0$ and $j\in\{1,\dots,2^k\}$. For
+fixed $k$ they cut the circle into $2^k$ arcs of length $2\pi/2^k$, so every point of the circle is at
 distance at most $2\pi/2^k$ from one of them, and $2\pi/2^k\to0$
 (\cref{continuation:fig:natural}, left).
 
@@ -466,11 +466,23 @@ unbounded as $\rho\to1^-$ by Step~1: a contradiction. So every point of
 the circle is singular: $\partial\D$ is a natural boundary of $f$.
 \end{example}
 
-A natural boundary is the opposite extreme from $\frac1{1-z}$: the series
-$\sum z^{2^n}$ defines a holomorphic function on $\D$ that cannot be
-continued along any path leaving the disc. The long gaps between the
-exponents $2^n$ are responsible (\cref{continuation:exr:natural} has
-another series with gaps).
+A natural boundary is the opposite extreme from $\frac1{1-z}$: the function
+element $(f,\D)$ with $f(z)=\sum_{n\ge0}z^{2^n}$ cannot be continued along any
+path that starts at $0$ and leaves $\D$. Indeed, let $\tau$ be the first time
+at which the path $\gamma$ meets $\partial\D$, and suppose that there is a
+continuation $(f_t,D_t)$. As in the pitfall ``A continuation may not exist''
+(p.~\pageref{continuation:pit:pole}), $f_t=f$ near $\gamma(t)$ for $t<\tau$,
+by comparison with the elements
+$(f,\ball{\gamma(t)}{1-\abs{\gamma(t)}})$; hence $f_\tau=f$ near
+$\gamma(s)\in D_\tau$ for $s<\tau$ close to $\tau$, and so on the convex set
+$\D\cap D_\tau$. Then $\gamma(\tau)$ would be a regular point of $f$.
+
+The long gaps between the exponents $2^n$ are responsible
+(\cref{continuation:exr:natural} has another series with gaps).
+\emph{Hadamard's gap theorem}, not proved here (Rudin, \emph{Real and Complex
+Analysis}, Theorem~16.6), says: if $\sum_kc_kz^{p_k}$ has radius of
+convergence $1$ and there is $\delta>0$ with $p_{k+1}>(1+\delta)p_k$ for all
+$k$, then $\partial\D$ is a natural boundary.
 
 % =====================================================================
 \section{The monodromy theorem}
@@ -714,18 +726,26 @@ function, from which one wants a continuous phase. \emph{Phase unwrapping}
 (\texttt{numpy.unwrap}, for instance) adds
 to each principal argument the multiple
 of $2\pi$ that makes consecutive phases
-closest. This is analytic continuation of
-the logarithm along the polygonal path through the samples, done one disc at a
-time. The branch of $\log$ near $z_k$ has
-Taylor series of radius exactly $\abs{z_k}$
-(the distance to the singularity $0$), and \cref{continuation:exr:unwrap} shows
-that unwrapping is correct whenever
-$\abs{z_{k+1}-z_k}<\abs{z_k}$: the sampling must be
-fine where the signal passes near $0$. Unwrapping errors in practice come from
-violating exactly this condition, at near-zeros of the signal, where the
-phase is undetermined. Learned models that predict phase, such as
-neural vocoders, face the same issue and often predict $(\cos,\sin)$ of the
-phase or the phase increments instead of the phase itself.
+closest.
+
+When $\abs{z_{k+1}-z_k}<\abs{z_k}$ for all $k$, this is analytic continuation
+of the logarithm along the polygonal path through the samples, done one disc
+at a time: the Taylor series at $z_k$ of a branch of $\log$ has the radius
+$\abs{z_k}$ (the distance to $0$), so the next sample lies in the disc of
+convergence. \Cref{continuation:exr:unwrap} shows that the unwrapped phases
+are then the values of a continuous argument along the polygon. The condition
+is sufficient, not necessary: it is enough that no segment $[z_k,z_{k+1}]$
+contains $0$.
+
+Whether the result is also the phase of the signal between the samples is
+another question. It is when the phase of the signal changes by less than
+$\pi$ from each sample to the next. Errors appear where this fails, because
+the sampling is too coarse or because of noise, and above all near the zeros
+of the signal, where a small change of the value can change the phase a lot.
+
+Learned models that predict a phase meet the same difficulty. The audio
+generator GANSynth (Engel et al., 2019), for instance, works with the
+increments in time of the unwrapped phase instead of the phase itself.
 \end{mlthread}
 
 % =====================================================================
@@ -734,8 +754,8 @@ phase or the phase increments instead of the phase itself.
 % =====================================================================
 
 The second classical tool for continuation is explicit. If $f$ is
-holomorphic on one side of a segment of the real axis and takes real
-values on the segment, then the mirror image
+holomorphic on one side of a segment of the real axis, continuous up to the
+segment and real on it, then the mirror image
 $z\mapsto\overline{f(\bar z)}$ continues $f$ to the other side. Two
 things must be checked: that the mirror image is holomorphic (two
 conjugations cancel), and that gluing two holomorphic functions along a
@@ -755,7 +775,10 @@ holomorphic on $U$.
 \emph{Step 1: reduction to triangles.}
 By Morera's theorem (\cref{cauchy-formula:thm:morera}) it is enough to show
 $\int_{\partial T}F=0$ for every closed triangle
-$T\subseteq U$. If $T$ does not meet $\R$, this is
+$T\subseteq U$. If the three vertices of $T$ are on one line, $T$ is a
+segment, which $\partial T$ runs through as often in one direction as in the
+other, so the integral is $0$; let $T$ be non-degenerate from now on. If $T$
+does not meet $\R$, this is
 Cauchy's theorem in a convex neighbourhood of $T$ inside $U\setminus\R$
 (\cref{cauchy-theorem:thm:star}).
 
@@ -771,7 +794,8 @@ cancel (\cref{continuation:fig:reflection}, left). It remains to show
 that $\int_{\partial P}F=0$ for each of these polygons $P$.
 
 \emph{Step 3: moving off the line.}
-Let $P$ be such a polygon, say in $\{\Im z\ge0\}$, and
+Let $P$ be such a polygon, say in $\{\Im z\ge0\}$ (for a polygon in
+$\{\Im z\le0\}$, replace $\Im z\ge\eta$ by $\Im z\le-\eta$ below), and
 $P_\eta=P\cap\{\Im z\ge\eta\}$ for small $\eta>0$,
 a compact convex polygon in $U\setminus\R$ (or empty). For $r<\eta$ small,
 its $r$-neighbourhood is convex, open, and contained in $U\cap\Hp$
@@ -801,6 +825,8 @@ continuity lets the edge at height $\eta$ sink onto the real line. The
 same proof works for any line in place of $\R$ (apply the lemma to
 $z\mapsto F(az+b)$).
 
+\figureintro{\Cref{continuation:fig:reflection} shows the cut triangle of this
+proof (left) and the reflection principle, which comes next (right).}
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -814,8 +840,8 @@ $z\mapsto F(az+b)$).
   \draw[thick] (0,-1.1) -- (3,1.9) -- (5,-1.1) -- cycle;
   \draw[thick, bookpitfall] (1.1,0) -- (4.267,0);
   \draw[bookaccent, thick, dashed] (0.9,0.45) -- (4.7,0.45);
-  \draw[-{Stealth}, bookaccent] (3.0,0.14) -- (2.3,0.14);
-  \draw[-{Stealth}, bookexample] (2.3,-0.14) -- (3.0,-0.14);
+  \draw[-{Stealth}, bookaccent] (2.3,0.14) -- (3.0,0.14);
+  \draw[-{Stealth}, bookexample] (3.0,-0.14) -- (2.3,-0.14);
   \node[font=\small] at (2.85,0.95) {$P_\eta$};
   \node[font=\small, anchor=west] at (4.75,0.5) {$\Im z=\eta$};
   \node[bookexample, font=\small] at (2.6,-0.65) {lower polygon};
@@ -909,9 +935,13 @@ it. When the boundary values lie on another line or on a circle, compose
 with a map that brings them to $\R$ (for $f(z)=iz$: reflect $-if$), or
 use \cref{continuation:thm:circle} for the unit circle.
 
-The extension satisfies $F(\bar z)=\overline{F(z)}$ on $U$: a holomorphic
-function that is real on a real segment takes conjugate values at
-conjugate points (\cref{continuation:exr:reflection}). For example
+The extension satisfies $F(\bar z)=\overline{F(z)}$ on $U$, by its
+definition. More generally, let $U$ be a \emph{domain} symmetric under
+conjugation and $f\in\Hol(U)$ real on an open interval
+$I\subseteq U\cap\R$, $I\ne\emptyset$. Then $z\mapsto\overline{f(\bar z)}$ is
+holomorphic on $U$ and equal to $f$ on $I$, hence on $U$ by the identity
+theorem: $f$ takes conjugate values at conjugate points
+(\cref{continuation:exr:reflection}(a) is the case $U=\C$). For example
 $\sin\bar z=\overline{\sin z}$ and $e^{\bar z}=\overline{e^z}$, but
 $e^{i\bar z}\ne\overline{e^{iz}}$ in general, since $e^{iz}$ is not real
 on $\R$.
@@ -979,16 +1009,47 @@ so $F(z)\to1/\overline{f(\zeta)}=f(\zeta)$, as $\abs{f(\zeta)}=1$. Apply
 \cref{continuation:lem:circle}.
 \end{proof}
 
-For example, let $f$ be holomorphic on $\D$, continuous on $\cl\D$, with
-$\abs f=1$ on $\partial\D$. The set $\{z\in\cl\D:\abs{f(z)}\le\frac12\}$ is
-compact and misses $\partial\D$, so it lies in some $\cball0{r_0}$,
-$r_0<1$. The theorem applies on $U=\{r_0<\abs z<1/r_0\}$, and $f$ extends
-holomorphically across the circle. On $\{\abs z>1\}$,
-$\overline{f(1/\bar z)}$ is holomorphic, not identically zero, and its zeros
-are the points $1/\bar a$ for the finitely many zeros $a$ of $f$ in $\D$
-(they lie in the compact $\cball0{r_0}$ and have no limit point); so
-$1/\overline{f(1/\bar z)}$ continues $f$ meromorphically outside the disc.
-\Cref{continuation:exr:blaschke} finds all such $f$.
+\bookroom{9\baselineskip}
+\begin{corollary}[Modulus $1$ on the unit circle]
+\label{continuation:cor:modulus-one}
+Let $f$ be continuous on $\cl\D$ and holomorphic on $\D$, with $\abs f=1$ on
+$\partial\D$. Then $f$ has finitely many zeros in $\D$, and the function
+\[
+  F(z)=\begin{cases}f(z),&\abs z\le1,\\
+  1/\overline{f(1/\bar z)},&\abs z>1,\end{cases}
+\]
+is meromorphic on $\C$. Its poles are the points $1/\bar a$, where $a$ runs
+through the zeros $a\ne0$ of $f$ in $\D$.
+\end{corollary}
+
+\begin{proof}
+\emph{The zeros of $f$.} The set $\{z\in\cl\D:\abs{f(z)}\le\frac12\}$ is
+compact and does not meet $\partial\D$, so it lies in $\cball0{r_0}$ for some
+$r_0\in(0,1)$. In particular $f$ is not identically zero on $\D$, and all its
+zeros lie in the compact set $\cball0{r_0}\subseteq\D$. Infinitely many zeros
+would have a limit point there (\cref{background:sec:compactness}), which
+\cref{cauchy-formula:thm:identity}(i) excludes. So $f$ has finitely many
+zeros.
+
+\emph{Across the circle.} The open set $U=\{r_0<\abs z<1/r_0\}$ satisfies the
+hypotheses of \cref{continuation:thm:circle}, since $f$ has no zero on
+$U\cap\D$; therefore $F$ is holomorphic on $U$.
+
+\emph{Outside the disc.} On $\{\abs z>1\}$ the function
+$z\mapsto\overline{f(1/\bar z)}$ is holomorphic, as in the proof of
+\cref{continuation:thm:circle}. It is $0$ at $z$ if and only if $a=1/\bar z$
+is a zero of $f$ in $\D\setminus\{0\}$, that is, $z=1/\bar a$: finitely many
+points. So its quotient $F$ is meromorphic on $\{\abs z>1\}$, with poles at
+exactly these points.
+
+The open sets $\D$, where $F=f$ is holomorphic, $U$ and $\{\abs z>1\}$ cover
+$\C$; hence $F$ is meromorphic on $\C$.
+\end{proof}
+
+For example, $f(z)=z^2$ gives $F(z)=1/\overline{\bar z^{-2}}=z^2$ for
+$\abs z>1$, without a pole; and $f=\varphi_a$ with $a\in\D$, $a\ne0$
+(\cref{conformal:def:phi}) gives $F(z)=\frac{z-a}{1-\bar az}$ on $\C$, with
+the pole $1/\bar a$. \Cref{continuation:exr:blaschke} finds all such $f$.
 
 % =====================================================================
 \section{Riemann surfaces}
@@ -1055,9 +1116,9 @@ arrives at the point $(x,i\sqrt{\abs x})$ of $S$, and the same point is
 reached on the second sheet from below the slit, since
 $-\sqrt{x-i\eps}\to i\sqrt{\abs x}$. The surface $S$ itself has no seam
 there: the upper edge of each sheet continues into the lower edge of the
-other. The two sheets are glued crosswise along the slit, and the
-\emph{branch point} $(0,0)$, the only point of $S$ above $z=0$, belongs to
-both. Going once
+other. The two sheets are glued crosswise along the slit. The
+\emph{branch point} $(0,0)$, the only point of $S$ above $z=0$, lies in the
+closure of both sheets, since $\pm\sqrt z\to0$ as $z\to0$. Going once
 around $0$ on $S$ moves from one sheet to the
 other, which is the sign change of the square root found in
 \cref{continuation:ex:log}: the path $t\mapsto(e^{2\pi it},e^{i\pi t})$,
@@ -1106,22 +1167,24 @@ staircase, from one branch $\Log+2\pi ik$ to the next.}
 \end{center}
 
 The result is an infinite spiral
-staircase (\cref{continuation:fig:log-surface}), with no branch point:
-no point of $S$ lies above $z=0$. The closed path $e^{2\pi it}$ in the
+staircase (\cref{continuation:fig:log-surface}). No point of $S$ lies above
+$z=0$; the point $0$ of the plane, around which infinitely many sheets wind,
+is often called a \emph{logarithmic branch point}. The closed path $e^{2\pi it}$ in the
 plane is the projection of the path $t\mapsto(e^{2\pi it},2\pi it)$ on
 $S$, which is not closed: it climbs from $(1,0)$ to $(1,2\pi i)$, one
 level up. This is \cref{continuation:ex:log} seen on the surface.
 \end{example}
 
 In general, an algebraic equation $P(z,w)=0$, with $P$ an irreducible
-polynomial, defines a surface in $\C^2$ which,
+polynomial that contains the variable $w$, defines a surface in $\C^2$ which,
 away from finitely many points, is locally the graph of a holomorphic
 function $w(z)$ (by the holomorphic implicit
 function theorem; not proved here, see Forster, \emph{Lectures on Riemann
 Surfaces}, Section~8). An abstract
 \emph{Riemann surface} is a connected Hausdorff space with an atlas of charts
 to open subsets of $\C$ whose transition maps are holomorphic. The Riemann
-sphere $\Chat$, with the charts $z$ and $1/z$, is the simplest compact example.
+sphere $\Chat$, with the charts $z$ on $\C$ and $1/z$ on
+$\Chat\setminus\{0\}$ (equal to $0$ at $\infty$), is the simplest compact example.
 On a Riemann surface, holomorphic functions, meromorphic functions and
 integrals along paths make sense, and much of this book carries over. We do
 not pursue the theory here.
@@ -1156,8 +1219,9 @@ surface) and Section~6.6 (analytic continuations).
   \item Monodromy: continuations along homotopic paths agree; on a simply
         connected domain, a function element continuable along all paths
         extends to a holomorphic function.
-  \item Schwarz reflection: a function real on a segment of $\R$ extends by
-        $\overline{f(\bar z)}$.
+  \item Schwarz reflection: a function $f$ holomorphic above a segment of
+        $\R$, continuous up to the segment and real on it, extends
+        holomorphically below by $z\mapsto\overline{f(\bar z)}$.
   \item Multivalued functions become single-valued on their Riemann surfaces.
 \end{itemize}
 \end{chaptersummary}
@@ -1174,7 +1238,7 @@ $\sum_{n\ge1}\frac{z^n}n$ defines a function
 element on $\D$. Show that it can be continued
 along every path in $\C\setminus\{1\}$ starting
 at $0$, and that the possible values at a
-point $z$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$.
+point $z\in\C\setminus[1,\infty)$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$.
 \end{exercise}
 
 \begin{exercise}[A singular point on the circle]
