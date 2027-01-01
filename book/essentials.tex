@@ -29,12 +29,15 @@ This volume gathers, chapter by chapter, what one should retain from
 \emph{Complex Analysis}: the
 definitions, the statements, the methods, the few proofs worth knowing,
 the classic examples and counterexamples, the pitfalls, and the
-exercises that train each skill. It contains no full proofs, only the
-idea of the proofs worth knowing. Every box can be read on its own: it
-states its setting and all its hypotheses. The number and page in the
-corner of a box point to the book, where the proof, the figures and the
-discussion are; a number such as 1.19 inside a box is that of a result of
-the book.
+exercises that train each skill. It does not repeat the proofs of the book; it
+gives the idea of those worth knowing. Every box can be read on its own: it
+states its setting and all its hypotheses.
+
+The number and page in the corner of a box point to the book, where the
+proof, the figures and the discussion are. The numbers in brackets inside a
+box, such as (\bk{complex-plane:cor:integer-valued}), and those of the
+exercises, such as \exr{complex-plane:exr:disc}, are also numbers of the book. A
+page number in brackets is a page of the book.
 
 \paragraph{Stars.} Each item carries from zero to three stars.
 \begin{tight}
@@ -51,16 +54,52 @@ book and in the exercises, then adjusted by hand and against how many
 standard textbooks on the subject, English and French (Licence, classes
 pr\'eparatoires, graduate and agr\'egation texts), state it.
 
-\paragraph{Boxes.} Green: definitions. Blue: results. Purple: methods,
-as numbered steps. Light blue: proofs to know, as their idea in a few
-lines. Orange: classic examples and counterexamples. Red: pitfalls.
-Grey: typical exercises, with what each one trains.
+\paragraph{Boxes.} Green: definitions. Blue: results; a short definition
+that serves one result stands in the box of this result. Purple: methods, as
+numbered steps. Light blue: proofs to know, as their idea in a few lines.
+Orange: classic examples and counterexamples. Red: pitfalls. Grey: typical
+exercises, with what each one shows.
+
+\paragraph{Conventions.} The sets $\N$ and $\N_0$ are $\{1,2,3,\dots\}$ and
+$\{0,1,2,\dots\}$. A \emph{positive} number is $>0$, a \emph{non-negative} one is
+$\ge0$; \emph{increasing} allows equality, \emph{strictly increasing} does not.
+The inclusion $A\subseteq B$ allows $A=B$. A vector or a point given by numbers is
+a tuple, such as $(3,1)$; a matrix has square brackets.
+
+\emph{Sets.} The open and the closed disc with centre $a$ and radius $r$ are
+$\ball ar$ and $\cball ar$; $\D=\ball01$ is the unit disc and
+$\Hp=\{z:\Im z>0\}$ the upper half-plane. The set $\{\abs z>R\}$ is
+$\{z\in\C:\abs z>R\}$, and likewise with other conditions on $z$. For
+$0\le r<R\le\infty$, $A(c;r,R)=\{z:r<\abs{z-c}<R\}$ is an open annulus. The
+Riemann sphere is $\Chat=\C\cup\{\infty\}$. A \emph{domain} is a non-empty
+connected open subset of $\C$.
+
+\emph{Functions.} The set of holomorphic functions on an open set $U$ is $\Hol(U)$.
+For $f=u+iv$ with $u=\Re f$ and $v=\Im f$, the partial derivatives are
+$u_x,u_y,v_x,v_y$, with $z=x+iy$; $f^{(n)}$ is the complex derivative of order $n$.
+A prime always denotes a derivative. A \emph{primitive} of $f$ on $U$ is a function
+$F\in\Hol(U)$ with $F'=f$.
+
+\emph{Logarithm.} For a real number $x>0$, $\log x$ is the natural logarithm. The
+principal argument $\Arg z$ lies in $(-\pi,\pi]$, and
+$\Log z=\log\abs z+i\Arg z$ is the principal logarithm on
+$\C\setminus(-\infty,0]$.
+
+\emph{Paths.} A \emph{path} is a continuous map $\gamma\colon[\alpha,\beta]\to\C$;
+it is \emph{closed} if $\gamma(\alpha)=\gamma(\beta)$. Its \emph{trace} $\gamma^*$
+is the set of its points, and $\gamma^-$ is the reversed path. A \emph{contour} is a
+piecewise smooth path, \emph{smooth} meaning continuously differentiable. The
+segment from $z$ to $w$ is $[z,w]$, and $C(c;r)$ is the circle with centre $c$ and
+radius $r$, run through once anticlockwise. The winding number of a closed path
+$\gamma$ around a point $a\notin\gamma^*$ is $\wind\gamma a$, and $\Res(f,a)$ is the
+residue of $f$ at $a$.
 
 \paragraph{How to revise.} Read a chapter, cover each box and restate
 it; redo the starred exercises; for a \stars{3} item, explain to
 yourself why it is true before checking the proof idea.
 
-{\small\tableofcontents}
+% the contents follow on the same page
+{\small\let\clearpage\relax\let\cleardoublepage\relax\tableofcontents}
 
 \input{essentials/01-complex-plane}
 \input{essentials/02-differentiability}
