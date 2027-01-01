@@ -275,8 +275,9 @@ The inversion $J$ is an isometry of the chordal metric, hence continuous
 (\cref{complex-plane:prop:inversion}). Therefore every Möbius map is
 continuous on $\Chat$, as a composition of continuous maps.
 
-\emph{Step 3: $T$ is a bijection, and $T^{-1}$ is a Möbius map.} Let $R(w)=\frac{dw-b}{-cw+a}$, the Möbius map with
-matrix $\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$, of determinant
+\emph{Step 3: $T$ is a bijection, and $T^{-1}$ is a Möbius map.} Let
+$R(w)=\frac{dw-b}{-cw+a}$, the Möbius map with matrix
+$\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$, of determinant
 $da-bc\ne0$. For $z,w\in\C$ with $cz+d\ne0$ and $-cw+a\ne0$,
 \[
   w=\frac{az+b}{cz+d}\iff w(cz+d)=az+b\iff z(-cw+a)=dw-b
@@ -300,7 +301,7 @@ homeomorphism of $\Chat$.
 \end{proof}
 
 \begin{example*}[Decomposing a Möbius map]
-\label{conformal:box:decomposition}
+\pagelabel{conformal:box:decomposition}%
 For $T(z)=\frac{z-i}{z+i}$ (the Cayley map of \cref{conformal:ex:cayley}
 below), $a=1$, $b=-i$, $c=1$, $d=i$ and $ad-bc=i-(-i)=2i$. Formula
 \eqref{conformal:eq:decomposition} reads
@@ -644,7 +645,7 @@ to $\infty$ is the pole $-d/c$: a generalised circle through $-d/c$ goes to a
 line, and every other one to a circle.
 
 \begin{example*}[Three images under $J(z)=1/z$]
-\label{conformal:box:inversion}
+\pagelabel{conformal:box:inversion}%
 \emph{The line $\Re z=1$.} Its equation $z+\bar z-2=0$ has
 $(\alpha,\beta,\gamma)=(0,1,-2)$. The image has the coefficients
 $(\gamma,\bar\beta,\alpha)=(-2,1,0)$:
@@ -886,7 +887,7 @@ In the example just computed, $3$ lies on the real line through $0,1,-1$, and
 its cross-ratio $\frac32$ is real; $i$ does not, and its cross-ratio $1+i$ is
 not real.
 
-\begin{proof}
+\begin{proof}[Proof of \cref{conformal:prop:cross-ratio}]
 Let $S$ be the Möbius map $z\mapsto(z,z_1,z_2,z_3)$.
 
 (i) The map $S\circ T^{-1}$ is Möbius
@@ -970,7 +971,7 @@ that matches them (through $0,1,\infty$), and test one interior point to
 see which side is reached. The next example follows these steps.
 
 \begin{example*}[A disc onto the upper half-plane]
-\label{conformal:box:method}
+\pagelabel{conformal:box:method}%
 We look for a Möbius map of the disc $\ball11=\{\abs{z-1}<1\}$ onto
 $\Hp=\{\Im z>0\}$.
 
@@ -1302,6 +1303,7 @@ denominator vanishes only at $z=1/\bar a$, and $\abs{1/\bar a}=1/\abs a>1$: the
 pole lies outside the closed unit disc, so $\varphi_a$ is holomorphic on a
 neighbourhood of $\cl\D$.
 
+\bookroom{13\baselineskip}
 \begin{lemma}[Properties of $\varphi_a$]
 \label{conformal:lem:phi}
 Let $a\in\D$. Then $\varphi_a(a)=0$ and, for $z\in\C$ with $1-\bar az\ne0$,
@@ -1660,7 +1662,7 @@ which a power then opens to a half-plane.
 
 \bookroom{10\baselineskip}
 \begin{example*}[A lens onto a sector]
-\label{conformal:box:lens}
+\pagelabel{conformal:box:lens}%
 Let $D_1=\D$ and $D_2=\ball11$. Their boundary circles meet where
 $\abs z=1=\abs{z-1}$, at $p=e^{i\pi/3}=\frac12+\frac{\sqrt3}2i$ and
 $q=\conj p=e^{-i\pi/3}$. Let $T(z)=\frac{z-p}{z-q}$, so that $T(p)=0$ and
@@ -2050,8 +2052,8 @@ uniformly on $K$, and $\mathcal F$ is not normal.
 \end{proof}
 
 For example, the holomorphic maps of $U$ into $\D$ form a normal family: they
-are bounded by $1$ on all of $U$. This is the family that occurs in the proof of
-the next theorem.
+are bounded by $1$ on all of $U$. The proof of the next theorem uses a part of
+this family: the injective maps that send a given point of $U$ to $0$.
 
 \begin{theorem}[Riemann mapping theorem]
 \label{conformal:thm:riemann}
@@ -2427,8 +2429,8 @@ $\theta$.
 \end{proof}
 
 The existence proof uses simple connectedness only through square roots. So a
-domain on which these roots exist is equivalent to the disc, hence simply
-connected: the properties of simply connected domains met since
+domain other than $\C$ on which these roots exist is equivalent to the disc,
+hence simply connected: the properties of simply connected domains met since
 \cref{ch:cauchy-theorem} are in fact equivalent to one another.
 
 \bookroom{15\baselineskip}
@@ -2488,12 +2490,14 @@ simply connected, and there:
         around $C(0;\frac32)$ is $2\pi i\ne0$; and $z\mapsto z$, which has no
         zero there, has no logarithm, against (iv), because a logarithm would
         be a primitive of $z\mapsto\frac1z$;
-  \item $z\mapsto z$ has no square root, against (v): a holomorphic $k$ with
-        $k(z)^2=z$ would give $2k'(z)k(z)=1$, so
+  \item $z\mapsto z$ has no square root on the annulus, against (v): a holomorphic
+        $k$ with $k(z)^2=z$ would give $2k'(z)k(z)=1$, so
         $\frac{k'(z)}{k(z)}=\frac1{2z}$. The integral of this function around
         $C(0;\frac32)$ is $\pi i$; but the integral of $\frac{k'}k$ around
         this circle is $2\pi i$ times the winding number around $0$ of the
-        image of the circle under $k$, an integer multiple of $2\pi i$.
+        image of the circle under $k$, an integer multiple of $2\pi i$;
+  \item (vi) fails too, by the proposition: the annulus is not $\C$, and it is
+        not conformally equivalent to $\D$.
 \end{itemize}
 
 \begin{remark}[Topology and the boundary]
