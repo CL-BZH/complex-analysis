@@ -287,7 +287,7 @@ circle there is no general rule (\cref{power-series:ex:boundary}).
     node[pos=0.55, above left, font=\small, inner sep=1pt] {$r$};
   \draw[-{Stealth}] (0,0) -- (160:2)
     node[pos=0.84, above, font=\small, inner sep=3pt] {$R$};
-  \node[bookexample, font=\small, align=center] at (0.1,-0.7)
+  \node[bookexample, font=\small, align=center] at (0,-0.65)
     {uniform\\on $\cball ar$};
   \node[bookaccent, font=\small, anchor=west] at (2.25,1.1)
     {$\abs{z-a}<R$: absolute convergence};
@@ -858,8 +858,8 @@ before.
 $s_0=1$, the second has length $\pi$ and goes to $s_1=1+i\pi$, the third has length
 $\frac{\pi^2}2\approx4.93$, and so on. Each step is perpendicular to the one before;
 the lengths $\frac{\pi^n}{n!}$ decrease from $n=3$ on, and the path closes in on
-$e^{i\pi}=-1$ (orange). Already $s_5\approx0.12+0.52i$ and
-$s_{12}\approx-1.000$.}
+$e^{i\pi}=-1$ (orange): $s_5\approx0.12+0.52i$, $s_8\approx-0.98-0.08i$ and
+$s_{12}\approx-0.9999-0.0004i$.}
 \label{power-series:fig:euler-spiral}
 \end{figure}
 
@@ -1053,6 +1053,7 @@ $2\pi ik$: choosing a logarithm of $w$ means choosing one of them.}
 \end{minipage}
 \end{center}
 
+\bookroom{9\baselineskip}
 \begin{definition}[Branch of the logarithm]
 \label{power-series:def:branch}
 Let $U\subseteq\C\setminus\{0\}$ be open. A \emph{branch of the logarithm}
