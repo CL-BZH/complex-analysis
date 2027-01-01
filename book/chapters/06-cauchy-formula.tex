@@ -698,9 +698,9 @@ For $n\ge1$ the right side is largest at $r=n$, where its derivative
 $r^{n-1}e^{-r}(n-r)$ changes sign; hence $n!\ge(n/e)^n$. For $n=10$ this reads
 $3\,628\,800\ge\frac{10^{10}}{e^{10}}\approx454\,000$.
 
-The estimates say that a holomorphic function which is bounded by the same
-number $M$ on larger and larger circles has smaller and smaller derivatives at
-the centre. Letting the circle grow gives Liouville's theorem.
+If $f$ is bounded by the same number $M$ on larger and larger circles about $c$,
+the bound $n!\,M/r^n$ for the fixed number $\abs{f^{(n)}(c)}$, $n\ge1$, becomes
+smaller and smaller. Letting $r\to\infty$ gives Liouville's theorem.
 
 \begin{theorem}[Liouville]
 \label{cauchy-formula:thm:liouville}
@@ -1338,15 +1338,15 @@ inside, bound it on the boundary (\cref{cauchy-formula:exr:annulus,%
 cauchy-formula:exr:schwarz-preview}).
 \end{intuition}
 
-\begin{pitfall}[The domain must be bounded in (ii)]
+\begin{pitfall}[In (ii), a bounded domain and continuity up to the boundary]
 \label{cauchy-formula:maximum-unbounded}
 Let $U=\{\Re z>0\}$ and $f(z)=e^z$. The boundary of $U$ is the imaginary
 axis, on which $\abs{e^{iy}}=1$; but $\abs{e^x}=e^x$ is unbounded on
 $U$. A bound on the boundary of an unbounded domain says nothing about the
 inside without further information on the growth of $f$.
 
-The continuity of $f$ on $\cl U$ matters as well, at every point of the
-boundary. On the bounded domain $\D$ let $f(z)=e^{(1+z)/(1-z)}$, which is
+The function $f$ must also be continuous at every point of the boundary; one
+exception can make the conclusion false. On the bounded domain $\D$ let $f(z)=e^{(1+z)/(1-z)}$, which is
 continuous on $\cl\D\setminus\{1\}$. Since
 \[
   \Re\frac{1+z}{1-z}=\Re\frac{(1+z)(1-\conj z)}{\abs{1-z}^2}
@@ -1495,7 +1495,7 @@ The hypothesis that $U$ is simply connected cannot be dropped: on the
 punctured plane $\C\setminus\{0\}$ the function $g(z)=z$ has no zero, and
 no holomorphic logarithm (\cref{contour-integrals:cor:no-log}).
 
-Two cases where the logarithm is explicit. On the slit plane
+In two cases the logarithm is explicit. On the slit plane
 $\C\setminus(-\infty,0]$ (which is star-shaped, hence simply connected by
 \cref{cauchy-theorem:prop:star-simply-connected}) the corollary applied to
 $g(z)=z$ gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm,
@@ -1529,7 +1529,8 @@ The integral over $\Gamma$ and the winding number of $\Gamma$ are the sums
   \wind\Gamma c=\sum_{j=1}^k\wind{\gamma_j}c\quad(c\notin\Gamma^*).
 \]
 
-We write $-\gamma$ for the reverse path, and $\gamma_1-\gamma_2$ for the cycle
+We write $-\gamma$ for the reverse path $\gamma^-$
+(\cref{contour-integrals:def:operations}), and $\gamma_1-\gamma_2$ for the cycle
 $\gamma_1+(-\gamma_2)$. Then $\int_{-\gamma}f=-\int_\gamma f$
 and $\wind{-\gamma}c=-\wind\gamma c$
 (\cref{contour-integrals:prop:properties,%
@@ -1859,7 +1860,8 @@ exactly $a_n$.
 For general $f$ let $r<\rho<R$ and
 $M=\max_{\abs z=\rho}\abs f$; by Cauchy's estimates
 $\abs{a_{n+jN}}\le M\rho^{-n-jN}$, so the error is at most
-$M\rho^{-n}\sum_{j\ge1}(r/\rho)^{jN}$, which decays geometrically with $N$.
+$M\rho^{-n}\sum_{j\ge1}(r/\rho)^{jN}$, which for fixed $n$ decays geometrically
+with $N$.
 
 For example let $f(z)=(\frac12+\frac z2)^2=\frac14+\frac z2+\frac{z^2}4$, $r=1$
 and $N=4$. The values at $1,i,-1,-i$ are $1,\frac i2,0,-\frac i2$, and for $n=1$
@@ -1869,7 +1871,7 @@ the formula gives
   =\frac14\Bigl(1+\frac12+0+\frac12\Bigr)=\frac12=a_1 .
 \]
 
-With $r=1$ this computes, with one FFT and no discretisation error, the
+With $r=1$ the formula computes, with one FFT and no discretisation error, the
 distribution of a sum of fewer than $N$ independent Bernoulli variables with
 different probabilities $p_j$ (the Poisson binomial distribution; for instance
 the number of correct answers of a classifier whose $j$-th answer is correct
@@ -1877,8 +1879,8 @@ with probability $p_j$, independently of the others): the probability
 generating function $\prod_j(1-p_j+p_jz)$ is a polynomial whose coefficients
 are the probabilities.
 
-It is also a way to compute high-order derivatives
-numerically. Rounding errors in the values $f(w_k)$ are multiplied by
+The formula is also a way to compute the high-order derivatives
+$f^{(n)}(0)=n!\,a_n$ numerically. Rounding errors in the values $f(w_k)$ are multiplied by
 $r^{-n}$, so the radius $r$ must not be too small; its choice is studied by
 F.~Bornemann, \emph{Accuracy and stability of computing high-order
 derivatives of analytic functions by Cauchy integrals}, Found.\ Comput.\
