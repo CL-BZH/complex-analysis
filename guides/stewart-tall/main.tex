@@ -22,8 +22,8 @@
 % An exercise of Stewart & Tall solved in full, restated in our words:
 %   \begin{stexercise}{2.7}{Title} ... \end{stexercise}
 %   \solutionhead ...
-% The box is kept on the page of the first lines of its solution.
-\newtcolorbox{stexercise}[2]{bookbox=bookdef, after=\par\nobreak\vskip4pt,
+% The box is not cut, and it is kept on the page of the first lines of its solution.
+\newtcolorbox{stexercise}[2]{bookbox=bookdef, breakable=false, after=\par\nobreak\vskip4pt,
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
 

@@ -7,21 +7,37 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-3.1--3.2 & sequences and series of complex numbers; absolute convergence;
-           comparison and ratio tests &
-           Section~\bookref{complex-plane:sec:topology},
-  Exercise~\bookref{power-series:exr:ratio} \\
-3.3 & power series and the radius of convergence ($\limsup$ formula) &
+3.1 & limits of sequences by real and imaginary parts (Lemma~3.2) &
+  Section~\bookref{complex-plane:sec:topology}, ``Sequences'' \\
+ & Cauchy sequences converge (Theorem~3.4) &
+  Proposition~\bookref{complex-plane:prop:complete} \\
+3.2 & series; absolute convergence (Theorem~3.14) &
+  Proposition~\bookref{complex-plane:prop:absolute} \\
+ & comparison and ratio tests (Theorems~3.16, 3.17) & for power series,
+  Proposition~\bookref{power-series:prop:ratio} \\
+3.3 & power series, radius and disc of convergence (Theorem~3.19, Definition~3.20) &
   Definition~\bookref{power-series:def:power-series},
+  Corollary~\bookref{power-series:cor:radius-sup} \\
+ & $1/R=\limsup\abs{a_n}^{1/n}$ (Theorem~3.23) &
   Theorem~\bookref{power-series:thm:radius} \\
-3.4 & sums, scalar multiples, rearrangement
-of absolutely convergent series & --- \\
-3.5 & products of series (Cauchy product) &
-Exercise~\bookref{power-series:exr:cauchy-product} \\
+3.4 & definition of $\exp$, $\cos$, $\sin$ (Definition~3.26) &
+  Definitions~\bookref{power-series:def:exp}, \bookref{power-series:def:trig},
+  Lemma~\bookref{power-series:lem:trig-series} \\
+ & $\exp(i\theta)=\cos\theta+i\sin\theta$ &
+  Proposition~\bookref{power-series:prop:euler} \\
+ & $\exp(z+w)=\exp z\exp w$ & Theorem~\bookref{power-series:thm:exp} \\
+3.5 & product of two series (Theorem~3.25) &
+  Exercise~\bookref{power-series:exr:cauchy-product} \\
+3.6 & behaviour on the circle of convergence (Exercises~3.10, 3.14) &
+  Example~\bookref{power-series:ex:boundary},
+  Exercise~\bookref{power-series:exr:dirichlet} \\
+ & the series $\sum z^{n!}$ (Exercises~3.6, 3.9) &
+  Exercises~\bookref{power-series:exr:radii}, \bookref{continuation:exr:natural} \\
+ & rational functions as sums (Exercise~3.15) & not in the book \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -30,31 +46,82 @@ Exercise~\bookref{power-series:exr:cauchy-product} \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Series before functions.} Their Chapter~3 treats power series only as
-series of numbers depending on $z$; differentiation of power series comes in
-their Section~4.5. The book proves the holomorphy of the sum in the same chapter
-as the radius (Theorem~\bookref{power-series:thm:holomorphic}).
+\paragraph{The radius of convergence.} They define the radius as a supremum (the radii of
+the points where the series converges) and then prove the formula
+$1/R=\limsup\abs{a_n}^{1/n}$. The book takes the formula as the definition, and the
+supremum is Corollary~\bookref{power-series:cor:radius-sup}.
 
-\paragraph{Uniform convergence later.} They postpone uniform convergence of
-sequences of functions; the book introduces it first
-(Theorem~\bookref{power-series:thm:m-test}), since it is used for every limit
-interchange afterwards.
+\paragraph{No uniform convergence.} Their chapter treats the convergence of a series of
+numbers for each $z$. That the sum is differentiable is proved in their Section~4.5, by
+a direct estimate.
+
+The book introduces uniform convergence first, with the Weierstrass $M$-test
+(Theorem~\bookref{power-series:thm:m-test}), because later chapters need it to exchange
+sums and integrals. The sum is shown to be holomorphic in the same chapter
+(Theorem~\bookref{power-series:thm:holomorphic}).
+
+\paragraph{The law $\exp(z+w)=\exp z\exp w$.} They multiply the two series
+(Theorem~3.25). The book proves it with a derivative, and the product of the series is an
+exercise.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Exercise~3.4(iv)]
-In Exercise~3.4(iv) the terms of even index $n=2,4,\dots$ follow the pattern
-$1+\frac{(-1)^{n/2+1}}{n/2+1}$ ($\frac32,\frac23,\frac54,\frac45,\frac76$),
-which would give $0$ as first term,
-not the printed $1$. The solution below handles both readings.
+\begin{pitfall}[The natural numbers contain $0$]
+On page~60 they set $\N=\{0,1,2,\dots\}$. In the book, and in this guide,
+$\N=\{1,2,3,\dots\}$.
 \end{pitfall}
 
-\begin{pitfall}[Exercise~3.7]
-The denominator is printed $(n!)^2\,2n$, which
-is undefined at $n=0$; we read $(n!)^22^n$.
-The radius is $\infty$ in every reading.
+\begin{pitfall}[The upper limit in the proof of Theorem 3.23]
+For $\abs z>\rho>R$ the proof on page~68 says that $\frac1\rho<\abs{a_n}^{1/n}$ for
+\emph{all} $n$ larger than some $N$. This is true only for \emph{infinitely many} $n$.
+
+For $\sum z^{2n}$, for example, the coefficient $a_n$ is $1$ for even $n$ and $0$ for odd
+$n$; so $\limsup\abs{a_n}^{1/n}=1$, but $\abs{a_n}^{1/n}=0$ for infinitely many $n$.
+
+Infinitely many $n$ are enough. For these $n$ we have $\abs{a_nz^n}>\abs{z/\rho}^n>1$. So
+the terms do not tend to $0$, and the series diverges. (The book argues in this way in
+Theorem~\bookref{power-series:thm:radius}~(ii).)
+\end{pitfall}
+
+\begin{pitfall}[Alternating series]
+Example~3.11 says that an alternating series converges because its terms tend to $0$. The
+moduli of the terms must also be decreasing, which is the case there.
+
+Without this condition the statement is false:
+\[
+  1-\tfrac1{2^2}+\tfrac13-\tfrac1{4^2}+\tfrac15-\tfrac1{6^2}+\cdots
+\]
+is alternating and its terms tend to $0$. The negative terms have a finite sum, and the
+positive ones do not; so the series diverges.
+\end{pitfall}
+
+\begin{pitfall}[The end of the proof of Theorem 3.25]
+The proof on pages~71 and~72 shows that the partial sums $\sum_{n=0}^{2N}c_n$ tend to $ab$.
+This concerns only the partial sums with an even last index.
+
+The others follow, because $\sum\abs{c_n}$ converges: its partial sums are at most
+$\bigl(\sum\abs{a_n}\bigr)\bigl(\sum\abs{b_n}\bigr)$. So $c_{2N+1}\to0$, and
+$\sum_{n=0}^{2N+1}c_n$ tends to $ab$ too.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~61, Example~3.3: the second square bracket also needs the exponent $-1$.
+  \item Page~64, Lemma~3.10: the two real series are $\sum x_r$ and $\sum y_r$ (printed:
+        $\sum y_r$ twice).
+  \item Page~66, Theorem~3.17: the ratio is $\abs{a_r}/\abs{a_{r-1}}$.
+  \item Page~68, Example~3.24: the denominator in the series of the cosine is $(2n)!$.
+  \item Page~69: $\exp$, $\cos$ and $\sin$ are defined in the next section, not in the next
+        chapter.
+  \item Page~70: in the product $\exp z\cdot\exp w$ read $(n-r)!$ for $(n-r!)$.
+  \item Page~72, Exercise~3.4~(iv): the first term does not follow the pattern of the
+        others; see the solution.
+  \item Page~73, Exercise~3.7: the printed denominator $(n!)^2\,2n$ is $0$ for $n=0$. The
+        Bessel function is $J_0(z)=\sum_{n\ge0}\frac{(-1)^n}{(n!)^2}
+        \bigl(\frac z2\bigr)^{2n}$.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
@@ -68,277 +135,388 @@ Decide whether these sequences converge, and find the limits:
 (vi) $\frac{n!}{(1+i)^n}$.
 \end{stexercise}
 \solutionhead
-$\abs{1+i}=\sqrt2$, so the moduli are $2^{n/2}$,
-$\frac{2^{n/2}}n$, $\frac{2^{n/2}}{n!}$, $2^{-n/2}$, $n2^{-n/2}$,
-$\frac{n!}{2^{n/2}}$. Sequences (i), (ii), (vi) are
-unbounded ($2^{n/2}/n\to\infty$ and $n!\ge2^{n}$ for
-$n\ge4$), so diverge. Sequences (iii), (iv),
-(v) tend to $0$: for (iii), the ratio of
-consecutive moduli is $\frac{\sqrt2}{n+1}\to0$; for (v),
-the ratio is $\frac{n+1}{n\sqrt2}\to\frac1{\sqrt2}<1$.
+We have $\abs{1+i}=\sqrt2$, so $\abs{(1+i)^n}=2^{n/2}$.
+
+\emph{Divergent.} A convergent sequence is bounded. The moduli of (i), (ii), (vi) are
+$2^{n/2}$, $\frac{2^{n/2}}n$ and $\frac{n!}{2^{n/2}}$. The first two tend to $\infty$. For
+the third, $n!\ge2^n$ for $n\ge4$, so it is at least $2^{n/2}$. So these three sequences are
+not bounded, and they diverge.
+
+\emph{Convergent, with limit $0$.} We show that the moduli tend to $0$. For (iv) the modulus
+is $2^{-n/2}\to0$. For (iii) and (v) the ratio of a modulus to the previous one is
+\[
+  \frac{\sqrt2}{n+1}\to0\qquad\text{and}\qquad
+  \frac{n+1}{n\sqrt2}\to\frac1{\sqrt2}<1 ,
+\]
+so that the moduli are at most those of a convergent geometric sequence, up to a constant.
 
 \begin{stexercise}{3.2}{For which $z$?}
-For which $z$ do these sequences converge:
+For which $z\in\C$ do these sequences converge:
 (i) $z^n$; (ii) $\frac{z^n}n$; (iii) $n!z^n$;
-(iv) $\frac{z^n}{n!}$; (v) $\frac{z^n}{n^k}$, $k\in\N$;
-(vi) $\frac{a(a-1)\cdots(a-n+1)}{n!}z^n$, $a\in\C$ fixed?
+(iv) $\frac{z^n}{n!}$; (v) $\frac{z^n}{n^k}$, where $k$ is a positive integer;
+(vi) $\frac{a(a-1)\cdots(a-n+1)}{n!}z^n$, where $a\in\C$ is fixed?
 \end{stexercise}
 \solutionhead
-(i) For $\abs z<1$ (limit $0$) and $z=1$
-(limit $1$). If $\abs z>1$ it is unbounded; if
-$\abs z=1$, $z\ne1$, then $z^{n+1}-z^n=z^n(z-1)$
-has modulus $\abs{z-1}\ne0$, so the sequence is
-not Cauchy.
+(i) For $\abs z<1$, with limit $0$, and for $z=1$, with limit $1$.
 
-(ii), (v) For $\abs z\le1$ (limit $0$); for
-$\abs z>1$, $\frac{\abs z^n}{n^k}\to\infty$.
+If $\abs z>1$ the sequence is unbounded. If
+$\abs z=1$ and $z\ne1$, then $\abs{z^{n+1}-z^n}=\abs z^n\abs{z-1}=\abs{z-1}>0$ for every
+$n$, so the sequence is not a Cauchy sequence.
 
-(iii) Only for $z=0$: for $z\ne0$ the ratio $(n+1)\abs z\to\infty$.
+(ii), (v) For $\abs z\le1$, with limit $0$, since $\abs{z^n/n^k}\le n^{-k}$. If $\abs z>1$,
+then $\abs z^n/n^k\to\infty$.
 
-(iv) For all $z$, with limit $0$: the ratio $\frac{\abs z}{n+1}\to0$.
+(iii) Only for $z=0$. If $z\ne0$, the ratio of consecutive moduli is $(n+1)\abs z$, which
+tends to $\infty$; so the moduli tend to $\infty$.
 
-(vi) Let $t_n=\binom anz^n$. If $a\in\{0,1,2,\dots\}$,
-$t_n=0$ for $n>a$: convergence for all $z$.
-Otherwise no factor vanishes, $\abs{t_{n+1}/t_n}=\frac{\abs{a-n}}{n+1}\abs
-z\to\abs z$, so $t_n\to0$ for $\abs z<1$
-and $\abs{t_n}\to\infty$ for $\abs z>1$. For $\abs z=1$ write $c=a+1$; then
-$\abs{\binom an}=\prod_{j=1}^n\abs{1-\frac cj}$, and
-$\ln\abs{1-\frac cj}=-\frac{\Re c}j+O(j^{-2})$ for large $j$, so
-$\abs{\binom an}$ behaves like a positive
-constant times $n^{-\Re c}=n^{-\Re a-1}$ (using $\sum_{j\le n}\frac1j=\ln
-n+\gamma+o(1)$ and the convergence of $\sum j^{-2}$). Hence:
-if $\Re a>-1$, $t_n\to0$; if $\Re a<-1$,
-$\abs{t_n}\to\infty$. If $\Re a=-1$, $\abs{t_n}$ tends to a
-non-zero limit, so a limit $L$ would be
-non-zero and force $t_{n+1}/t_n\to1$; but
-$\frac{t_{n+1}}{t_n}=\frac{a-n}{n+1}z\to-z$, so $z=-1$. Then, with $a=-1+ib$,
-$t_n=\prod_{j=1}^n\bigl(1-\frac{ib}j\bigr)$, which
-is $1$ for $b=0$ (convergence) and for $b\ne0$ has
-argument $\theta_n=-\sum_{j\le n}\arctan\frac bj$. If $t_n\to L$, then
-$L\ne0$ and $t_n/\abs{t_n}=e^{i\theta_n}$ converges; since $\theta_{n+1}-
-\theta_n\to0$, $\theta_n$ would then converge in $\R$. But it is monotone
-and unbounded, because $\arctan\frac bj\sim\frac bj$:
-no convergence. In short, on $\abs z=1$: convergence
-iff $\Re a>-1$, or $a=-1$ and $z=-1$.
+(iv) For all $z$, with limit $0$: for $z\ne0$ the ratio of consecutive moduli is
+$\frac{\abs z}{n+1}\to0$.
+
+(vi) Let $t_n=\binom anz^n$, where $\binom an=\frac{a(a-1)\cdots(a-n+1)}{n!}$.
+
+\emph{Case $a\in\{0,1,2,\dots\}$.} Then $t_n=0$ for $n>a$: the sequence converges to $0$ for
+every $z$.
+
+\emph{Other $a$, $\abs z\ne1$.} For $z\ne0$ no factor vanishes, and
+\[
+  \frac{t_{n+1}}{t_n}=\frac{a-n}{n+1}\,z\longrightarrow-z .
+\]
+So $t_n\to0$ if $\abs z<1$, and $\abs{t_n}\to\infty$ if $\abs z>1$.
+
+\emph{Other $a$, $\abs z=1$: the size of $\binom an$.} Put $c=a+1$. Since
+$\frac{a-j+1}j=-\bigl(1-\frac cj\bigr)$,
+\[
+  \binom an=(-1)^n\prod_{j=1}^n\Bigl(1-\frac cj\Bigr).
+\]
+For $\abs w\le\frac12$ the series of the logarithm gives
+$\abs{\Log(1-w)+w}\le\sum_{k\ge2}\frac{\abs w^k}k\le\abs w^2$. Let $m$ be an integer with
+$m\ge2\abs c$ and $m\ge1$. For $j\ge m$ we can take $w=\frac cj$, and since
+$\sum\frac1{j^2}$ converges, we obtain
+\[
+  \prod_{j=m}^n\Bigl(1-\frac cj\Bigr)=\exp(-cH_n+E_n),\qquad H_n=\sum_{j=m}^n\frac1j ,
+\]
+where $(E_n)$ is a convergent sequence. The factors with $j<m$ are not $0$. So there
+is a convergent sequence $(P_n)$ with a limit $P\ne0$ such that, for $n\ge m$,
+\[
+  t_n=(-z)^nP_n\,e^{-cH_n},\qquad
+  \abs{t_n}=\abs{P_n}\,e^{-H_n\Re c},\qquad H_n\to\infty .
+\]
+
+\emph{If $\Re c>0$}, that is $\Re a>-1$, then $t_n\to0$.
+
+\emph{If $\Re c<0$}, that is $\Re a<-1$, then $\abs{t_n}\to\infty$.
+
+\emph{If $\Re c=0$}, then $c=ib$ with $b$ real, and $\abs{t_n}\to\abs P>0$. Suppose that
+$t_n\to L$. Then $L\ne0$, so $t_{n+1}/t_n\to1$. But this ratio tends to $-z$; hence $z=-1$.
+
+For $z=-1$ we have $t_n=P_ne^{-ibH_n}$. If $b=0$, that is $a=-1$, then
+$t_n=\binom{-1}n(-1)^n=1$ for every $n$: convergence. If $b\ne0$, the numbers $bH_n$ tend to
+$\infty$ or to $-\infty$ by steps that tend to $0$. So they come close to a multiple of
+$2\pi$, and close to an odd multiple of $\pi$, infinitely often and as closely as we want.
+Thus $1$ and $-1$ are both limits of subsequences of $(e^{-ibH_n})$, and $(t_n)$ does not
+converge.
+
+\emph{Result.} For $a\in\{0,1,2,\dots\}$ the sequence converges for all $z$. For other $a$
+it converges for $\abs z<1$, and on the circle $\abs z=1$ it converges if and only if
+$\Re a>-1$, or $a=-1$ and $z=-1$.
 
 \begin{stexercise}{3.3}{Decimal digits}
-For which real $a=a_0.a_1a_2\dots$ does the sequence of digits $(a_n)$ converge?
+A real $a$ has the decimal expansion $a_0.a_1a_2\dots$, with an integer $a_0$ and digits
+$0\le a_n\le9$ for $n\ge1$. For which $a$ does the sequence $(a_n)$ converge?
 \end{stexercise}
 \solutionhead
-A sequence of integers converges iff it is eventually constant. If $a_n=d$ for
-$n>k$, then $a=\frac N{10^k}+\frac d{9\cdot10^k}$ with
-$N$ an integer, so $9\cdot10^ka\in\Z$. Conversely, if
-$9\cdot10^ka=M\in\Z$, write $M=9N+d$ with $0\le d\le8$;
-then $a=\frac N{10^k}+\frac d{9\cdot10^k}$, whose
-expansion is that of $N/10^k$ followed by
-the digit $d$ repeated. So the answer is:
-the $a$ with $9\cdot10^ka\in\Z$ for some
-$k\ge0$ (for the expansions ending in $9$s of
-decimal fractions, the digits are eventually $9$, which also converge).
+Two different integers are at distance at least $1$. So a sequence of integers converges if
+and only if it is constant from some index on. We show that this happens exactly for the $a$
+such that $9\cdot10^ka$ is an integer for some $k\ge0$.
+
+\emph{The condition is necessary.} If $a_n=d$ for all $n>k$, then
+\[
+  a=\frac N{10^k}+\sum_{n>k}\frac d{10^n}=\frac N{10^k}+\frac d{9\cdot10^k}
+\]
+with an integer $N$. So $9\cdot10^ka=9N+d$ is an integer.
+
+\emph{The condition is sufficient.} Let $M=9\cdot10^ka$ be an integer. Write $M=9N+d$ with
+integers $N$ and $0\le d\le8$. Then $a=\frac N{10^k}+\frac d{9\cdot10^k}$: its
+expansion is the one of $N/10^k$, which has at most $k$ digits after the point, followed by
+the digit $d$ repeated.
+
+Some of these $a$ have a second expansion, with $a_n=9$ from some index on. It
+converges too. For example $\frac16=0.1666\dots$ is such a number, with $k=1$ and
+$9\cdot10\cdot\frac16=15$; but $\frac17$ is not.
 
 \begin{stexercise}{3.4}{Periodic patterns}
-With $z_n=\frac12(i^n+(-i)^n)$, find formulas
-for the sequences: (i) $1,0,0,0,1,0,0,0,\dots$;
+Write the first terms of $z_n=\frac12(i^n+(-i)^n)$. Find similar formulas
+for the sequences (i) $1,0,0,0,1,0,0,0,\dots$;
 (ii) $1,0,0,0,-1,0,0,0,1,\dots$; (iii)
 $1,0,-\frac12,0,\frac13,0,-\frac14,0,\dots$;
-(iv) $1,0,\frac32,0,\frac23,0,\frac54,0,\frac45,0,\frac76,0,\dots$.
+(iv) $1,0,1\frac12,0,\frac23,0,1\frac14,0,\frac45,0,1\frac16,0,\dots$.
 \end{stexercise}
 \solutionhead
-$z_n=\cos\frac{n\pi}2$: $1,0,-1,0,1,0,-1,0,\dots$.
-Index the sequences from $n=0$.
+Index the sequences from $n=0$. For even $n=2m$, $i^n=(-i)^n=(-1)^m$; for odd $n$,
+$(-i)^n=-i^n$. So $(z_n)$ is $1,0,-1,0,1,0,-1,0,\dots$.
 
-(i) $\frac14\bigl(1+i^n+(-1)^n+(-i)^n\bigr)$, the
-average of $w^n$ over the fourth roots of unity
-$w$, is $1$ if $4\mid n$ and $0$ otherwise.
+(i) $\frac14\bigl(1+i^n+(-1)^n+(-i)^n\bigr)$. If $4$ divides $n$ the four terms are $1$.
+Otherwise $i^n\ne1$, and the sum is $\sum_{j=0}^3(i^n)^j=\frac{1-i^{4n}}{1-i^n}=0$.
 
-(ii) With $\omega=e^{i\pi/4}$, the average
-of $w^n$ over the fourth roots of $-1$,
-$\frac14\bigl(\omega^n+(i\omega)^n+(-\omega)^n+(-i\omega)^n\bigr)=\omega^n
-  \cdot\frac14\sum_{j=0}^3i^{jn}$, is $\omega^{4k}=(-1)^k$ if $n=4k$ and $0$
-otherwise.
+(ii) Let $\omega=e^{i\pi/4}$, so $\omega^4=-1$. Multiply (i) by $\omega^n$:
+\[
+  \tfrac14\bigl(\omega^n+(i\omega)^n+(-\omega)^n+(-i\omega)^n\bigr) .
+\]
+For $n=4k$ this is $\omega^{4k}=(-1)^k$, and for other $n$ it is $0$.
 
-(iii) $\frac{2z_n}{n+2}$.
+(iii) $\frac{2z_n}{n+2}$: for $n=2m$ it is $\frac{(-1)^m}{m+1}$.
 
-(iv) $z_n^2$ is $1$ for even $n$ and $0$ for
-odd $n$, so $z_n^2-\frac{2z_n}{n+2}$ gives
-$0,0,\frac32,0,\frac23,0,\frac54,\dots$; this
-matches every printed term except the first, and
-is surely the intended pattern. To reproduce the printed first term $1$ as
-well, add the term $0^n$ (with $0^0=1$), which is $1$ for $n=0$ only.
+(iv) For $n=2m$ with $m\ge1$, the printed terms are $1-\frac{(-1)^m}{m+1}$. The sequence
+$z_n^2=\frac12\bigl(1+(-1)^n\bigr)$ is $1$ for even $n$ and $0$ for odd $n$; so the formula
+is
+\[
+  z_n^2-\frac{2z_n}{n+2}\qquad(n\ge1) .
+\]
+For $n=0$ it gives $0$, and not the printed $1$. To obtain the printed sequence, add $1$ for
+$n=0$.
 
-\begin{stexercise}{3.5}{Cesàro means}
-If $u_n\to L$ and $v_n=\frac1n\sum_{r=1}^nu_r$, show
-that $v_n\to L$, by splitting the sum at $\sqrt n$.
+\begin{stexercise}{3.5}{Arithmetic means}
+Let $(u_n)$ converge and $v_n=\frac1n\sum_{r=1}^nu_r$. Show
+that $(v_n)$ has the same limit, by splitting the sum at $\sqrt n$.
 \end{stexercise}
 \solutionhead
-Let $w_r=u_r-L$, so $w_r\to0$ and $\abs{w_r}\le M$ for all $r$; then
-$v_n-L=\frac1n\sum_{r\le n}w_r=v_n'+v_n''$ with
-$v_n'=\frac1n\sum_{r\le\sqrt n}w_r$ and $v_n''=\frac1n\sum_{\sqrt n<r\le n}w_r$.
-First $\abs{v_n'}\le\frac{\sqrt n\,M}n\to0$. Second,
-$\abs{v_n''}\le\frac{n}{n}\sup_{r>\sqrt n}\abs{w_r}\to0$,
-since $\sqrt n\to\infty$. So $v_n\to L$.
+Let $L=\lim u_n$ and $w_r=u_r-L$. Then $w_r\to0$, and there is $M$ with $\abs{w_r}\le M$ for
+all $r$. Since $\frac1n\sum_{r=1}^nL=L$,
+\[
+  v_n-L=\frac1n\sum_{r=1}^nw_r=\alpha_n+\beta_n,\qquad
+  \alpha_n=\frac1n\sum_{r\le\sqrt n}w_r,\quad
+  \beta_n=\frac1n\sum_{\sqrt n<r\le n}w_r .
+\]
+The sum $\alpha_n$ has at most $\sqrt n$ terms. So
+$\abs{\alpha_n}\le\frac{\sqrt n\,M}n=\frac M{\sqrt n}\to0$.
 
-\begin{stexercise}{3.6}{Radii}
-Find the radii of convergence of $\sum\frac{z^n}n$,
-$\sum\frac{z^n}{n!}$, $\sum n!z^n$, $\sum n^kz^n$, $\sum z^{n!}$.
+The sum $\beta_n$ has at most $n$ terms. So
+$\abs{\beta_n}\le\sup_{r>\sqrt n}\abs{w_r}$, which tends to $0$ because $w_r\to0$ and
+$\sqrt n\to\infty$.
+
+Therefore $v_n-L\to0$.
+
+\begin{stexercise}{3.6}{Radii of convergence}
+Find the radius of convergence of (i) $\sum\frac{z^n}n$,
+(ii) $\sum\frac{z^n}{n!}$, (iii) $\sum n!z^n$, (iv) $\sum n^kz^n$, where $k$ is a positive
+integer, (v) $\sum z^{n!}$.
 \end{stexercise}
 \solutionhead
-By the ratio test: $1$, $\infty$, $0$, and $1$
-(ratio $(\frac{n+1}n)^k\to1$). For $\sum z^{n!}$ the
-coefficients are $0$ or $1$, infinitely many equal to $1$, so
-$\limsup\abs{a_n}^{1/n}=1$ and the radius is $1$
-(Theorem~\bookref{power-series:thm:radius}).
+For (i)--(iv) the radius is $R=\lim\frac{\abs{a_n}}{\abs{a_{n+1}}}$:
+\begin{align*}
+  \text{(i)}\quad&\tfrac{n+1}n\to1=R, &
+  \text{(ii)}\quad&\tfrac{(n+1)!}{n!}=n+1\to\infty=R,\\
+  \text{(iii)}\quad&\tfrac{n!}{(n+1)!}=\tfrac1{n+1}\to0=R, &
+  \text{(iv)}\quad&\bigl(\tfrac n{n+1}\bigr)^k\to1=R .
+\end{align*}
 
-\begin{stexercise}{3.7}{Bessel's $J_0$}
-Find the radius of convergence of
-$J_0(z)=\sum_{n\ge0}(-1)^n\frac{z^n}{(n!)^22^n}$.
+(v) The coefficient of $z^m$ is $1$ if $m$ is a factorial and $0$ otherwise (it is $2$ for
+$m=1$ if the sum starts at $n=0$). Infinitely many coefficients are $1$, and all are at
+most $2$. So $\limsup\abs{a_m}^{1/m}=1$ and $R=1$.
+
+\begin{stexercise}{3.7}{Bessel's function $J_0$}
+Find the radius of convergence of the series of the Bessel function $J_0$.
 \end{stexercise}
 \solutionhead
-The ratio of consecutive coefficients has modulus
-$\frac1{2(n+1)^2}\to0$: the radius is $\infty$.
-(The usual Bessel function is $J_0(x)=\sum(-1)^n\frac{(x/2)^{2n}}{(n!)^2}$,
-which is $\sum(-1)^n\frac{w^n}{(n!)^2}$ with
-$w=x^2/4$; any such variant is entire.)
+\emph{The Bessel function.} It is
+\[
+  J_0(z)=\sum_{n=0}^\infty\frac{(-1)^n}{(n!)^2}\Bigl(\frac z2\Bigr)^{2n}
+  =\sum_{n=0}^\infty\frac{(-1)^n}{4^n(n!)^2}\,z^{2n} .
+\]
+With $w=z^2$ it is a power series in $w$. The ratio of its consecutive coefficients has
+modulus $\frac1{4(n+1)^2}\to0$; so it converges for all $w$. Therefore the series of $J_0$
+converges for every $z$: $R=\infty$.
+
+\emph{The printed series.} The term $\frac{z^n}{(n!)^22n}$ has no meaning for $n=0$. For
+$n\ge1$ the ratio of consecutive coefficients has modulus $\frac n{(n+1)^3}\to0$, and the
+radius is $\infty$ too.
 
 \begin{stexercise}{3.8}{More radii}
-Find the radii of: (i) $z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots$;
+Find the radius of convergence of (i) $z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots$;
 (ii) $1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots$;
-(iii) $z-\frac{z^2}2+\frac{z^3}3-\cdots$; (iv) $\sum_n\binom anz^n$, $a\in\C$.
+(iii) $z-\frac{z^2}2+\frac{z^3}3-\cdots$; (iv)
+$1+az+\frac{a(a-1)}{2!}z^2+\dots+\frac{a(a-1)\cdots(a-n+1)}{n!}z^n+\cdots$, where
+$a\in\C$.
 \end{stexercise}
 \solutionhead
-(i), (ii) Infinite: these are $\sin z$ and
-$\cos z$; the coefficients are bounded by
-$\frac1{n!}$. (iii) $1$ (ratio $\frac n{n+1}\to1$).
-(iv) If $a\in\{0,1,2,\dots\}$ the series is a
-polynomial, with infinite radius; otherwise the ratio of consecutive
-coefficients is $\frac{\abs{a-n}}{n+1}\to1$, and the radius is $1$.
+(i), (ii) The coefficient $a_n$ of $z^n$ satisfies $\abs{a_n}\le\frac1{n!}$. Since
+$\sum\frac{\abs z^n}{n!}$ converges for every $z$, both series converge for every $z$:
+$R=\infty$. Their sums are $\sin z$ and $\cos z$.
 
-\begin{stexercise}{3.9}{$\sum z^{n!}$ on the circle}
-Show that $\sum_{n\ge1}z^{n!}$ converges for
-$\abs z<1$ and diverges for infinitely many $z$
+(iii) $\frac{\abs{a_n}}{\abs{a_{n+1}}}=\frac{n+1}n\to1$: $R=1$.
+
+(iv) If $a\in\{0,1,2,\dots\}$, the coefficients vanish for $n>a$. The series is a
+polynomial, and $R=\infty$. Otherwise no coefficient is $0$, and
+$\frac{\abs{a_n}}{\abs{a_{n+1}}}=\frac{n+1}{\abs{a-n}}\to1$: $R=1$.
+
+\begin{stexercise}{3.9}{The series $\sum z^{n!}$}
+Show that $\sum_{n=1}^\infty z^{n!}$ converges for
+$\abs z<1$, and diverges for infinitely many $z$
 with $\abs z=1$.
 \end{stexercise}
 \solutionhead
-For $\abs z<1$ the terms are dominated by those of
-$\sum\abs z^m$. If $z=e^{2\pi ip/q}$ is a root of
-unity, then $q\mid n!$ for $n\ge q$, so
-$z^{n!}=1$: the terms do not tend to $0$ and the
-series diverges. There are infinitely many roots of unity on the circle (the
-book's Exercise~\bookref{continuation:exr:natural}
-shows more: the circle is a natural
-boundary).
+Let $\abs z<1$. The exponents $n!$, $n\ge1$, are distinct, so the partial sums of
+$\sum\abs z^{n!}$ are at most $\sum_{m\ge1}\abs z^m<\infty$. Hence the series converges
+absolutely.
+
+Let $z=e^{2\pi ip/q}$ with integers $p$ and $q\ge1$. For $n\ge q$ the integer $q$ divides
+$n!$, so $z^{n!}=1$. The terms do not tend to $0$, and the series diverges. There are
+infinitely many such $z$ on the unit circle.
+
+(Exercise~\bookref{continuation:exr:natural} of the book shows more: the sum cannot be
+continued analytically across any point of the circle.)
 
 \begin{stexercise}{3.10}{On the circle of convergence}
-For a power series with radius $R$ and $C=\{\abs z=R\}$, prove or disprove: (i)
-convergence at one point of $C$ implies convergence on $C$; (ii) absolute
-convergence at one point of $C$ implies absolute convergence on $C$; (iii)
-convergence at all points of $C$ but one implies absolute convergence on $C$.
+Let $\sum a_nz^n$ have radius of convergence $R$, $0<R<\infty$, and let $C=\{\abs z=R\}$.
+Prove or disprove: (i)
+convergence at one point of $C$ implies convergence at every point of $C$; (ii) absolute
+convergence at one point of $C$ implies absolute convergence at every point of $C$; (iii)
+convergence at every point of $C$, except possibly one, implies absolute convergence at
+every point of $C$.
 \end{stexercise}
 \solutionhead
-(i) False: $\sum\frac{z^n}n$ ($R=1$) converges
-at $-1$ (alternating series) but diverges at
-$1$. (ii) True: absolute convergence at $z_1\in C$
-means $\sum\abs{a_n}R^n<\infty$, which does not
-depend on the point of $C$. (iii) False:
-$\sum\frac{z^n}n$ converges at every point of the
-unit circle except $1$ (Exercise~3.14), but converges absolutely at none, since
-$\sum\frac1n=\infty$.
+(i) False. The series $\sum\frac{z^n}n$ has $R=1$. It converges at $-1$ (an alternating
+series with decreasing moduli) and diverges at $1$ (the harmonic series).
 
-\begin{stexercise}{3.11}{New radii from old}
-If $\sum a_nz^n$ has radius $R$, find the radii of
-$\sum n^3a_nz^n$, $\sum a_nz^{3n}$, $\sum a_n^3z^n$.
+(ii) True. Absolute convergence at $z_1\in C$ means that
+$\sum\abs{a_nz_1^n}=\sum\abs{a_n}R^n$ converges. This does not depend on the point of $C$.
+
+(iii) False. The series $\sum\frac{z^n}n$ converges at every point of the
+unit circle except $1$ (Exercise~3.14). But it converges absolutely at no point of the
+circle, since $\sum\frac1n$ diverges.
+
+\begin{stexercise}{3.11}{New radii from old ones}
+Let $\sum a_nz^n$ have radius of convergence $R$. Find, with the formula
+$1/R=\limsup\abs{a_n}^{1/n}$, the radius of
+(i) $\sum n^3a_nz^n$, (ii) $\sum a_nz^{3n}$, (iii) $\sum a_n^3z^n$.
 \end{stexercise}
 \solutionhead
-Let $\lambda=\limsup\abs{a_n}^{1/n}=\frac1R$ (with the
-conventions $\frac10=\infty$ and $\frac1\infty=0$).
-(i) $(n^3)^{1/n}\to1$, so $\limsup\abs{n^3a_n}^{1/n}=\lambda$: radius $R$.
-(ii) As a series in $w=z^3$ it converges for
-$\abs w<R$ and diverges for $\abs w>R$: radius
-$R^{1/3}$.
-(iii) $\limsup\abs{a_n^3}^{1/n}=\lambda^3$ ($t\mapsto t^3$
-is increasing and continuous): radius $R^3$.
+Let $\lambda=\limsup\abs{a_n}^{1/n}$, so $\lambda=\frac1R$, with $\frac10=\infty$ and
+$\frac1\infty=0$.
+
+(i) Since $n^{1/n}\to1$, $(n^3)^{1/n}\to1$. So
+$\limsup\abs{n^3a_n}^{1/n}=\limsup\abs{a_n}^{1/n}=\lambda$: the radius is $R$.
+
+(ii) With $w=z^3$ the series is $\sum a_nw^n$. It converges for
+$\abs z^3<R$ and diverges for $\abs z^3>R$: the radius is $R^{1/3}$.
+
+The formula gives the same: the coefficient of $z^{3n}$ is $a_n$ and the others are $0$, so
+the upper limit is $\limsup\bigl(\abs{a_n}^{1/n}\bigr)^{1/3}=\lambda^{1/3}$.
+
+(iii) The function $t\mapsto t^3$ is continuous and strictly increasing on $[0,\infty)$. So
+$\limsup\abs{a_n^3}^{1/n}=\limsup\bigl(\abs{a_n}^{1/n}\bigr)^3=\lambda^3$: the
+radius is $R^3$.
 
 \begin{stexercise}{3.12}{Products of coefficients}
 If $\sum a_nz^n$, $\sum b_nz^n$ and $\sum a_nb_nz^n$
-all have radius $1$, show that $\sum a_n^2b_nz^n$ and
-$\sum a_nb_n^2z^n$ have radius $1$.
+all have radius of convergence $1$, show that $\sum a_n^2b_nz^n$ and
+$\sum a_nb_n^2z^n$ have radius of convergence $1$.
 \end{stexercise}
 \solutionhead
-Let $\alpha_n=\abs{a_n}^{1/n}$ and $\beta_n=\abs{b_n}^{1/n}$. By hypothesis,
-$\limsup\alpha_n=\limsup\beta_n=\limsup\alpha_n\beta_n=1$. Upper bound:
+Let $\alpha_n=\abs{a_n}^{1/n}$ and $\beta_n=\abs{b_n}^{1/n}$. By hypothesis
+\[
+  \limsup\alpha_n=\limsup\beta_n=\limsup\alpha_n\beta_n=1 .
+\]
+We show that $\limsup\alpha_n^2\beta_n=1$.
+
+\emph{At most $1$.}
 $\limsup\alpha_n^2\beta_n\le\limsup\alpha_n\cdot\limsup\alpha_n\beta_n=1$.
-Lower bound: let $\eps\in(0,1)$. Choose
-infinitely many $n$ with $\alpha_n\beta_n>1-\eps$;
-for large $n$, $\beta_n<1+\eps$, so along these $n$,
-$\alpha_n>\frac{1-\eps}{1+\eps}$ and $\alpha_n^2\beta_n=\alpha_n
-  \cdot\alpha_n\beta_n>\frac{(1-\eps)^2}{1+\eps}$. Hence
-$\limsup\alpha_n^2\beta_n\ge1$. So
-$\limsup\abs{a_n^2b_n}^{1/n}=1$ and the radius is
-$1$; exchange $a$ and $b$ for the other series.
+
+\emph{At least $1$.} Let $0<\eps<1$. There are infinitely many $n$ with
+$\alpha_n\beta_n>1-\eps$, and $\beta_n<1+\eps$ for all large $n$. So for infinitely many $n$
+both hold; for these $n$
+\[
+  \alpha_n=\frac{\alpha_n\beta_n}{\beta_n}>\frac{1-\eps}{1+\eps}\qquad\text{and}\qquad
+  \alpha_n^2\beta_n=\alpha_n\cdot\alpha_n\beta_n>\frac{(1-\eps)^2}{1+\eps} .
+\]
+Hence $\limsup\alpha_n^2\beta_n\ge\frac{(1-\eps)^2}{1+\eps}$ for every such $\eps$. Let
+$\eps\to0$: the upper limit is at least $1$.
+
+Since $\abs{a_n^2b_n}^{1/n}=\alpha_n^2\beta_n$, the radius of $\sum a_n^2b_nz^n$ is $1$. The
+hypothesis is symmetric in $a$ and $b$; therefore the radius of $\sum a_nb_n^2z^n$ is $1$
+too.
 
 \begin{stexercise}{3.13}{Bounded coefficients}
-If $\abs{a_n}\le1$, show that $\sum a_nz^n$
-converges absolutely for $\abs z<1$ and that its sum
+If $\abs{a_n}\le1$ for all $n$, show that $\sum a_nz^n$
+converges absolutely for $\abs z<1$, and that its sum $f(z)$
 satisfies $\abs{f(z)}\le\frac1{1-\abs z}$.
 \end{stexercise}
 \solutionhead
-$\sum\abs{a_nz^n}\le\sum\abs z^n=\frac1{1-\abs z}<\infty$,
-and $\abs{f(z)}\le\sum\abs{a_nz^n}$.
+Let $\abs z<1$. Then $\abs{a_nz^n}\le\abs z^n$, and $\sum_{n\ge0}\abs z^n=\frac1{1-\abs z}$.
+By comparison the series converges absolutely, and
+\[
+  \abs{f(z)}\le\sum_{n\ge0}\abs{a_nz^n}\le\sum_{n\ge0}\abs z^n=\frac1{1-\abs z} .
+\]
 
-\begin{stexercise}{3.14}{$\sum z^n/n$ on the unit circle}
-Prove the summation-by-parts identity, for $z\ne1$,
+\begin{stexercise}{3.14}{The series $\sum z^n/n$ on the unit circle}
+Prove, for $z\ne1$,
 \[
   \sum_{n=1}^k\frac{z^n}n=\frac z{1-z}\Bigl(\sum_{n=1}^{k-1}\frac1{n(n+1)}
-    -\sum_{n=1}^{k-1}\frac{z^n}{n(n+1)}+\frac{1-z^k}k\Bigr),
+    -\sum_{n=1}^{k-1}\frac{z^n}{n(n+1)}+\frac{1-z^k}k\Bigr).
 \]
-and deduce that $\sum\frac{z^n}n$ and $\sum\frac{z^n}{n(n+1)}$
-have radius $1$, the second converging on
-the whole circle and the first everywhere on it except at $1$.
+Deduce that $\sum\frac{z^n}n$ and $\sum\frac{z^n}{n(n+1)}$
+have radius of convergence $1$, that the second series converges on
+the whole circle $\abs z=1$, and the first one everywhere on this circle except at $1$.
 \end{stexercise}
 \solutionhead
-Let $S=\sum_{n=1}^k\frac{z^n}n$. Then
+\emph{The identity.} For $z=0$ both sides are $0$. Let $z\ne0$ and
+$S=\sum_{n=1}^k\frac{z^n}n$. In $zS$ we shift the index:
 \[
-  (1-z)S=\sum_{n=1}^k\frac{z^n}n-\sum_{n=2}^{k+1}\frac{z^n}{n-1}=z-\sum_{n
-    =2}^k\frac{z^n}{n(n-1)}-\frac{z^{k+1}}k,
+  (1-z)S=\sum_{n=1}^k\frac{z^n}n-\sum_{n=2}^{k+1}\frac{z^n}{n-1}
+  =z-\sum_{n=2}^k\frac{z^n}{n(n-1)}-\frac{z^{k+1}}k ,
 \]
-since $\frac1n-\frac1{n-1}=-\frac1{n(n-1)}$.
-Dividing by $z$ and putting $m=n-1$,
-$\frac{(1-z)S}z=1-\sum_{m=1}^{k-1}\frac{z^m}{m(m+1)}-\frac{z^k}k$. Finally
-$1-\frac{z^k}k=\sum_{m=1}^{k-1}\frac1{m(m+1)}+\frac1k-\frac{z^k}k$,
-because the telescoping sum $\sum_{m<k}\bigl(\frac1m-\frac1{m+1}\bigr)$
-is $1-\frac1k$. This is the identity.
+because $\frac1n-\frac1{n-1}=-\frac1{n(n-1)}$. Divide by $z$ and put $m=n-1$:
+\[
+  \frac{1-z}zS=1-\sum_{m=1}^{k-1}\frac{z^m}{m(m+1)}-\frac{z^k}k .
+\]
+Finally $\sum_{m=1}^{k-1}\frac1{m(m+1)}=\sum_{m=1}^{k-1}\bigl(\frac1m-\frac1{m+1}\bigr)
+=1-\frac1k$, so $1=\sum_{m=1}^{k-1}\frac1{m(m+1)}+\frac1k$. Put this value of $1$ in the last
+formula and multiply by $\frac z{1-z}$: this is the identity.
 
-Both series have radius $1$ (ratio test). On
-$\abs z\le1$, $\sum\frac{z^n}{n(n+1)}$ converges
-absolutely by comparison with $\sum\frac1{n^2}$. For $\abs z=1$,
-$z\ne1$: $\abs{\frac{1-z^k}k}\le\frac2k\to0$ and the two
-other sums in the bracket converge as
-$k\to\infty$, so $\sum\frac{z^n}n$ converges, to
+\emph{The radii.} The ratios $\frac{n+1}n$ and $\frac{(n+1)(n+2)}{n(n+1)}=\frac{n+2}n$ of
+consecutive coefficients tend to $1$. So both radii are $1$.
+
+\emph{The second series on the circle.} For $\abs z=1$ the terms have modulus
+$\frac1{n(n+1)}\le\frac1{n^2}$: the series converges absolutely.
+
+\emph{The first series on the circle.} At $z=1$ it is the harmonic series, which diverges.
+Let $\abs z=1$, $z\ne1$, and $k\to\infty$ in the identity. The two sums in the bracket
+converge, and $\bigl\lvert\frac{1-z^k}k\bigr\rvert\le\frac2k\to0$. Therefore
+$\sum\frac{z^n}n$ converges, and its sum is
 $\frac z{1-z}\bigl(1-\sum_{n\ge1}\frac{z^n}{n(n+1)}\bigr)$.
-At $z=1$ it is the harmonic series, which diverges.
+
+(The book proves the convergence by a summation by parts in
+Exercise~\bookref{power-series:exr:dirichlet}.)
 
 \begin{stexercise}{3.15}{Periodic coefficients}
-If $a_{n+k}=a_n$ for all $n$, show that $\sum a_nz^n$
-converges for $\abs z<1$ to $p(z)/q(z)$ with
-$p,q$ polynomials and the roots of $q$ on
-the unit circle. What if $a_{n+k}=a_n/k$?
+Let $k$ be a positive integer. If $a_{n+k}=a_n$ for all $n$, show that $\sum a_nz^n$
+converges for $\abs z<1$ to a rational function $p(z)/q(z)$, where
+$p$, $q$ are polynomials and the roots of $q$ are on
+the unit circle. What happens if $a_{n+k}=a_n/k$ instead?
 \end{stexercise}
 \solutionhead
-The coefficients are bounded, so the series converges absolutely for $\abs z<1$
-(Exercise~3.13), and we may group the terms in blocks of $k$:
-\[
-  \sum_{n\ge0}a_nz^n=\sum_{m\ge0}z^{mk}\sum_{j=0}^{k-1}a_jz^j=\frac{p(z)}{1
-    -z^k},\qquad p(z)=\sum_{j=0}^{k-1}a_jz^j.
-\]
-The roots of $q(z)=1-z^k$ are the $k$-th
-roots of unity, on the unit circle (after
-cancelling common factors with $p$, the remaining roots are among them).
+Let $p(z)=\sum_{j=0}^{k-1}a_jz^j$.
 
-If $a_{n+k}=a_n/k$, then $a_{mk+j}=k^{-m}a_j$,
-and in the same way, for $\abs z<k^{1/k}$,
+\emph{Case $a_{n+k}=a_n$.} The coefficients take finitely many values, so they are bounded.
+As in Exercise~3.13 the series converges absolutely for $\abs z<1$. We group the terms in
+blocks of $k$, with $n=mk+j$ and $a_{mk+j}=a_j$:
 \[
-  \sum a_nz^n=p(z)\sum_m\Bigl(\frac{z^k}k\Bigr)^m=\frac{kp(z)}{k-z^k}.
+  \sum_{n\ge0}a_nz^n=\sum_{m\ge0}z^{mk}\sum_{j=0}^{k-1}a_jz^j=\frac{p(z)}{1-z^k} .
 \]
-The radius is $k^{1/k}$ (if $p\not\equiv0$ and
-$k\ge2$), and the roots of $q(z)=k-z^k$ lie
-on the circle $\abs z=k^{1/k}$.
+The roots of $q(z)=1-z^k$ are the $k$-th roots of unity, which are on the unit circle.
+
+\emph{Case $a_{n+k}=a_n/k$.} Now $a_{mk+j}=k^{-m}a_j$. Let $M=\max_{j<k}\abs{a_j}$. For
+$\abs z^k<k$ the block number $m$ of $\sum\abs{a_nz^n}$ is at most
+$\bigl(\frac{\abs z^k}k\bigr)^mM\sum_{j=0}^{k-1}\abs z^j$. So the series converges
+absolutely, and
+\[
+  \sum_{n\ge0}a_nz^n=p(z)\sum_{m\ge0}\Bigl(\frac{z^k}k\Bigr)^m=\frac{k\,p(z)}{k-z^k}
+  \qquad\bigl(\abs z<k^{1/k}\bigr) .
+\]
+The sum is again a rational function. The roots of $q(z)=k-z^k$ are on the circle of radius
+$k^{1/k}$ around $0$. For $k=1$ this is the previous case; for $k\ge2$ the radius is larger
+than $1$.
+
+If the $a_j$ are not all $0$, this is the radius of convergence: if $a_j\ne0$, the
+coefficients $a_{mk+j}=k^{-m}a_j$ give, at $\abs z=k^{1/k}$, the moduli
+$\abs{a_{mk+j}z^{mk+j}}=\abs{a_j}k^{j/k}$, which do not tend to $0$.
