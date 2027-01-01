@@ -7,14 +7,14 @@
 This appendix lists, without proofs, the results from the other books of the
 series that are used in this one, with the chapters where they are proved.
 
-They come from \topobook{} for metric spaces, compactness, connectedness and function
-spaces, \measurebook{} for the convergence theorems and Fubini's
-theorem, and \funcanbook{} for the few remarks and solutions that use it. The
-appendix ends with the facts from real calculus that are assumed throughout.
+They come from \topobook{} for metric spaces, compactness, connectedness and
+function spaces, \measurebook{} for the convergence theorems and Fubini's
+theorem, \funcanbook{} for the few remarks and solutions that use it, and
+\distribbook{} for the theorem of Fourier inversion. The appendix ends with the
+facts from real calculus that are assumed throughout.
 
-The
-statements are given in the form in which they are used, mostly for subsets of
-$\C=\R^2$. For a result that is used in a few places only, the entry names
+The statements are given in the form in which they are used, mostly for subsets
+of $\C=\R^2$. For a result that is used in a few places only, the entry names
 them.
 \prerequisites{none.}
 \end{chapterintro}
@@ -38,10 +38,10 @@ of \topobook{}.
   \item A subset $A$ of a metric space is closed if and only if it contains the
         limit of every sequence of points of $A$ that converges in the space
         (\topobook{}, Theorem~5.16(iii)). For example, $(0,1]$ is not closed in
-        $\R$: $\frac1n\in(0,1]$ and $\frac1n\to0\notin(0,1]$. So two metrics on one set that have
-        the same convergent sequences, with the same limits, have the same
-        closed sets, hence the same open sets. Used for the chordal metric in
-        \cref{complex-plane:sec:sphere}.
+        $\R$: $\frac1n\in(0,1]$ and $\frac1n\to0\notin(0,1]$. So two metrics on
+        one set that have the same convergent sequences, with the same limits,
+        have the same closed sets, hence the same open sets. Used for the
+        chordal metric in \cref{complex-plane:sec:sphere}.
   \item $\R$ and $\R^n$, hence $\C$, are complete (\topobook{},
         Theorem~5.29); a closed subset of a complete space is complete
         (\topobook{}, Theorem~9.4).
@@ -94,8 +94,8 @@ From \topobook{}, Chapters~5, 8 and~11.
         (\topobook{}, Corollary~11.10(i); Theorem~8.4 for closed
         bounded subsets of $\R^n$).
   \item The distance from a non-empty compact set $K$ to a disjoint non-empty
-        closed set $F$ is positive: $\dist(K,F)=\inf\{\abs{z-w}:z\in K,\ w\in F\}>0$
-        (\topobook{}, Corollary~11.10(iii)). The form
+        closed set $F$ is positive: $\dist(K,F)=\inf\{\abs{z-w}:z\in K,\ w\in
+        F\}>0$ (\topobook{}, Corollary~11.10(iii)). The form
         used most often: if $K$ is a compact subset of an open set
         $U\ne\C$, there is $\delta>0$ such that every point at distance
         less than $\delta$ from $K$ lies in $U$. Used in
@@ -136,8 +136,9 @@ From \topobook{}, Chapter~19.
         open subsets of a locally connected space, for example of $\R^n$).
   \item If $A$ is connected and $A\subseteq B\subseteq\cl A$, then $B$ is
         connected; in particular the closure of a connected set is
-        connected (\topobook{}, Proposition~19.18(ii)). Used in \cref{conformal:cor:sides} to add the point
-        $\infty$ to the exterior of a circle.
+        connected (\topobook{}, Proposition~19.18(ii)). Used in
+        \cref{conformal:cor:sides} to add the point $\infty$ to the exterior of
+        a circle.
   \item A homeomorphism maps connected sets onto connected sets
         (\topobook{}, Theorem~19.11, applied to the homeomorphism and
         to its inverse), hence the maximal connected subsets of a space,
@@ -185,9 +186,9 @@ From \topobook{}, Chapters~7 and~22.
 
 From \measurebook{}, Chapters~6--8. The theorems are stated there for
 real functions; for a complex function they are applied to the real and the
-imaginary part. They are used from \cref{ch:entire} on, in \cref{cauchy-theorem:ex:gaussian} (the value of the Gaussian
-integral), in the proof of \cref{cauchy-formula:thm:homology}, and in a few
-solutions.
+imaginary part. They are used from \cref{ch:entire} on, in
+\cref{cauchy-theorem:ex:gaussian} (the value of the Gaussian integral), in the
+proof of \cref{cauchy-formula:thm:homology}, and in a few solutions.
 \begin{itemize}
   \item \emph{Monotone convergence} (\measurebook{}, Theorem~6.8). If the
         $f_n$ are measurable and $0\le f_n\uparrow f$,
@@ -226,8 +227,8 @@ solutions.
 \end{itemize}
 
 \begin{pitfall}[A limit under the integral needs a dominating function]
-For $n\ge1$ let $f_n(x)=n$ for $0<x<\frac1n$ and $f_n(x)=0$ for the other real $x$.
-For every $x$, $f_n(x)\to0$ as $n\to\infty$; but
+For $n\ge1$ let $f_n(x)=n$ for $0<x<\frac1n$ and $f_n(x)=0$ for the other real
+$x$. For every $x$, $f_n(x)\to0$ as $n\to\infty$; but
 \[
   \int_{-\infty}^\infty f_n(x)\dd x=n\cdot\frac1n=1
   \qquad\text{for every }n,
@@ -244,18 +245,25 @@ So, whenever dominated convergence is used, look for the dominating function.
 
 \bookroom{9\baselineskip}
 % =====================================================================
-\section{Functional analysis}
+\section{Functional analysis and Fourier inversion}
 \label{background:sec:functional}
 % =====================================================================
 
-From \funcanbook{}. Only remarks and solutions use these.
+From \funcanbook{} and \distribbook{}. Only remarks and solutions use these.
 \begin{itemize}
   \item \emph{Bochner's theorem} (\funcanbook{}, Theorem~9.27) and random
         Fourier features (\funcanbook{}, Section~9.5), in the
         machine-learning threads of \cref{ch:cauchy-theorem,ch:residues}.
   \item \emph{Spectral radius formula}
-  $\rho(A)=\lim\norm{A^n}^{1/n}$ (\funcanbook{}, Theorem~10.10), in the
+        $\rho(A)=\lim\norm{A^n}^{1/n}$ (\funcanbook{}, Theorem~10.10), in the
         solution of \cref{transforms:exr:ssm}.
+  \item \emph{Fourier inversion} (\distribbook{}, Theorem~11.10). Let
+        $f\colon\R\to\C$ be continuous and integrable, and let its transform
+        $\hat f(\xi)=\int_{-\infty}^\infty f(x)e^{-ix\xi}\dd x$ be integrable.
+        Then $f(x)=\frac1{2\pi}\int_{-\infty}^\infty\hat f(\xi)e^{ix\xi}\dd\xi$
+        for every $x\in\R$. Used for the band-limited signals of
+        \cref{transforms:sec:fourier}. (For the class $\mathcal F_a$ this book
+        proves the formula, \cref{transforms:thm:inversion}.)
 \end{itemize}
 
 % =====================================================================
