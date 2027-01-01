@@ -64,9 +64,9 @@ A dash means that the textbook does not treat the topic.
 | | Chapter | Sasane & Sasane | Stewart & Tall | Stein & Shakarchi | Needham | Eiderman |
 |---|---|---|---|---|---|---|
 | | **Part I — Holomorphic Functions** | | | | | |
-| 1 | The Complex Plane | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
+| 1 | The Complex Plane | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2, 3.3 | 1, 3.4 | 1, 2 |
 | 2 | Complex Differentiability | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
-| 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.2 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
+| 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.2 | 3, 4.5, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
 | | **Part II — Cauchy's Theory** | | | | | |
 | 4 | Paths, Contour Integrals and the Winding Number | 3.1–3.3, Ex. 3.29 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
 | 5 | Cauchy's Theorem | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.3, 3.5 | 8 | 5.2–5.3 |
@@ -80,8 +80,8 @@ A dash means that the textbook does not treat the topic.
 | 11 | Conformal Maps and the Riemann Mapping Theorem | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
 | 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
 | | **Part V — Further Topics** | | | | | |
-| 13 | Entire and Meromorphic Functions | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
-| 14 | Fourier, Laplace and z-Transforms | — | 6.11, 12.3 | 4 | — | 9 |
+| 13 | Entire and Meromorphic Functions | Ex. 4.6 | 6.11, Ex. 12.6.19–20, 17.1 | 5, 6 | — | — |
+| 14 | Fourier, Laplace and z-Transforms | — | 6.11, 12.3, Ex. 12.6.12, 12.6.14 | 4 | — | 9 |
 | | **Appendix** | | | | | |
 | A | Results Used from the Other Books | — | — | — | — | — |
 
