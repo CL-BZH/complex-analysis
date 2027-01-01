@@ -7,32 +7,45 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-1.1 & $\C$ as $\R^2$ with a product; the field axioms; $\C$ cannot be ordered &
+1.1 & $\C$ as $\R^2$ with a product; $\C$ is a field (Proposition~1.1); $\C$
+  cannot be ordered &
   Definition~\bookref{complex-plane:def:complex},
   Theorem~\bookref{complex-plane:thm:field},
   Exercise~\bookref{complex-plane:exr:order} \\
-1.2 & geometry of addition and multiplication; polar form, de Moivre, $n$-th
-      roots; modulus, conjugate &
-  Propositions~\bookref{complex-plane:prop:rules},
-  \bookref{complex-plane:prop:polar-product},
+1.2 & polar coordinates; geometry of addition and of multiplication; de Moivre's
+  formula &
+  Definition~\bookref{complex-plane:def:argument},
+  Proposition~\bookref{complex-plane:prop:polar-product} \\
+ & $n$-th roots (Proposition~1.2) &
   Theorem~\bookref{complex-plane:thm:roots} \\
-1.3 & distance and the triangle inequality, discs, open and closed sets,
-      sequences, completeness, continuity, domains (stepwise paths); the
-      Riemann sphere in exercises &
-  Theorem~\bookref{complex-plane:thm:triangle},
+ & modulus and conjugate &
+  Definition~\bookref{complex-plane:def:parts},
+  Proposition~\bookref{complex-plane:prop:rules} \\
+1.3 & the distance, the triangle inequality &
+  Theorem~\bookref{complex-plane:thm:triangle} \\
+ & discs, open, closed and compact sets; sequences; continuity &
   Section~\bookref{complex-plane:sec:topology},
-  Theorem~\bookref{complex-plane:thm:polygonal},
-  Proposition~\bookref{complex-plane:prop:stereographic} \\
-1.4 & $\exp$, $\sin$, $\cos$, $\operatorname{Arg}$,
-$\Log$, principal powers $a^b$ &
-  Definitions~\bookref{power-series:def:exp},
-  \bookref{power-series:def:trig},
-  \bookref{complex-plane:def:argument},
-  Theorem~\bookref{power-series:thm:log},
+  Proposition~\bookref{complex-plane:prop:complete} \\
+ & domains &
+  Definition~\bookref{complex-plane:def:domain},
+  Theorem~\bookref{complex-plane:thm:polygonal} \\
+ & the Riemann sphere (in Exercises~1.36 and~1.41) &
+  Section~\bookref{complex-plane:sec:sphere} \\
+1.4 & the exponential (Definition~1.1, Proposition~1.3) &
+  Theorems~\bookref{power-series:thm:exp}, \bookref{power-series:thm:periodic},
+  Proposition~\bookref{power-series:prop:euler} \\
+ & sine and cosine & Definition~\bookref{power-series:def:trig},
+  Exercise~\bookref{power-series:exr:addition} \\
+ & the principal argument and the principal logarithm (Definitions~1.2, 1.3),
+  continuity off $(-\infty,0]$ &
+  Definitions~\bookref{complex-plane:def:argument}, \bookref{power-series:def:branch},
+  Proposition~\bookref{power-series:prop:exp-onto},
+  Lemma~\bookref{power-series:lem:arg} \\
+ & principal powers $a^b$ (Definition~1.4) &
   Definition~\bookref{power-series:def:powers} \\
 \bottomrule
 \end{tabular}
@@ -43,150 +56,252 @@ $\Log$, principal powers $a^b$ &
 % =====================================================================
 
 \paragraph{Exponential first, power series later.} They define
-$\exp(x+iy)=e^x(\cos y+i\sin y)$, using the real functions $e^x$, $\cos$, $\sin$
-from calculus, and derive $\exp(z+w)=\exp z\exp w$ from the real addition
-formulas. Power series come only in their Chapter~4. The book does the
-opposite (\bookch{ch:power-series}): it
-defines $\exp$, $\cos$, $\sin$ and $\pi$ by
-power series, so that the polar form $re^{i\theta}$ of \bookch{ch:complex-plane}
-is justified there, and recovers the formula above from
-Theorem~\bookref{power-series:thm:exp} and Euler's formula (after
-Definition~\bookref{power-series:def:trig}). Both routes give the same
-functions; theirs is quicker, the book's does not rely on the geometric
-definition of $\cos$ and $\sin$.
+$\exp(x+iy)=e^x(\cos y+i\sin y)$, with the real functions $e^x$, $\cos$, $\sin$
+of calculus, and derive $\exp(z+w)=\exp z\exp w$ from the real addition
+formulas. Power series come only in their Chapter~4.
+
+The book does the opposite (\bookch{ch:power-series}): it defines $\exp$ by its power
+series, $\cos$ and $\sin$ from $\exp$, and $\pi$ from the first positive zero of
+$\cos$. The formula above is then a result
+(Proposition~\bookref{power-series:prop:euler}), and the polar form $re^{i\theta}$ of
+\bookch{ch:complex-plane} is justified.
+
+Both routes give the same functions. Theirs is quicker; the book's does not rely on the
+geometric definition of $\cos$ and $\sin$.
 
 \paragraph{Domains through stepwise paths.} Their domains are open sets in which
-any two points can be joined by a path made of horizontal and vertical
-segments; they remark that ordinary paths give the same class. The book
-defines domains as open connected sets and proves the equivalence with
-polygonal connectedness (Theorem~\bookref{complex-plane:thm:polygonal}), citing
-\emph{Topology}, Chapter~19, for connectedness.
+any two points can be joined by a path made of horizontal and vertical pieces. They
+remark, with an idea of proof, that ordinary paths give the same sets.
+
+The book defines domains as non-empty connected open sets. That any two points are then
+joined by a staircase path is proved in
+Theorem~\bookref{complex-plane:thm:polygonal}.
 
 \paragraph{Geometry as a source of exercises.} Many of their exercises are
-classical plane geometry done with complex numbers (similar triangles,
-squares on the sides of a quadrilateral, Routh's one-seventh triangle,
-products of chords of a regular polygon). The book keeps the geometry to what is
-needed later (rotations, roots of unity, circles and the Riemann sphere).
+plane geometry done with complex numbers: similar triangles, squares on the sides of a
+quadrilateral, the one-seventh triangle, chords of a regular polygon. The book keeps the
+geometry to what is needed later: rotations, roots of unity, circles and the
+sphere.
 
-\paragraph{The Riemann sphere in exercises.} Stereographic projection and the
-extended plane appear in their Exercises~1.36 and~1.41, and Möbius maps in
-Exercise~1.66. The book treats the sphere and the chordal metric in
-Section~\bookref{complex-plane:sec:sphere} and Möbius maps in
-\bookch{ch:conformal}.
+\paragraph{The sphere and Möbius maps in exercises.} The stereographic projection, the
+chordal metric and the extended plane appear in Exercises~1.36 and~1.41, and Möbius
+maps in Exercise~1.66. The book treats them in
+Sections~\bookref{complex-plane:sec:sphere} and~\bookref{conformal:sec:mobius}.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Principal powers]
-Their $a^b=\exp(b\Log a)$ (Definition~1.4) is the principal value, as in the
-book (Definition~\bookref{power-series:def:powers}). Familiar rules such as
-$(ab)^c=a^cb^c$ and $\Log(z^2)=2\Log z$ (their Exercise~1.62) fail in general;
-they hold up to factors $e^{2\pi ikc}$, or up to multiples of $2\pi i$.
+\begin{pitfall}[On the negative real axis]
+Their $\Log z=\log\abs z+i\Arg z$ is defined for every $z\ne0$, and so are their principal
+powers $a^b=\exp(b\Log a)$. For instance $\Log(-1)=i\pi$.
+
+The book defines $\Log$ and the principal powers only on $\C\setminus(-\infty,0]$
+(Definitions~\bookref{power-series:def:branch}, \bookref{power-series:def:powers}), where
+they are continuous. On this set the two definitions agree.
+
+They also put $\Arg0=0$; in the book $\Arg0$ is not defined.
+\end{pitfall}
+
+\begin{pitfall}[Rules for logarithms and powers]
+$\Log(z^2)=2\Log z$ can fail (their Exercise~1.62), and so can
+$\Log(zw)=\Log z+\Log w$: the two sides may differ by a multiple of $2\pi i$.
+
+Hence $(ab)^c=a^cb^c$ can fail too: for principal powers the two sides differ by a factor
+$e^{2\pi ikc}$ with $k\in\{-1,0,1\}$. Two pitfalls of
+Section~\bookref{power-series:sec:log} give examples and say when the rule for the
+logarithm holds.
 \end{pitfall}
 
 \begin{pitfall}[The argument is not continuous on $\C\setminus\{0\}$]
-$\Arg$ jumps on the negative real axis. That no continuous choice of argument
-exists on $\C\setminus\{0\}$ is proved in the book only after winding numbers
-(Corollary~\bookref{contour-integrals:cor:no-log}). Sasane and Sasane only show
-that the principal $\Arg$ and $\Log$ are
-discontinuous on the negative axis; that no
-other choice works on $\C\setminus\{0\}$ is behind their Exercise~3.21.
+They show that the principal $\Arg$ and $\Log$ jump on the negative real axis.
+
+This does not say that another choice of argument must jump somewhere. It is true that no
+choice is continuous on all of $\C\setminus\{0\}$; the book proves it with an integral
+(Corollary~\bookref{contour-integrals:cor:no-log}). Their Exercise~3.21 is the main step:
+$1/z$ has no primitive on $\C\setminus\{0\}$.
 \end{pitfall}
 
-\begin{pitfall}[A misprint]
-On their page~26, read $\Log z=\log\abs z+i\Arg z$
-(the printed formula has $\abs z$).
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~12, first part of the proof of Proposition~1.2: an $i$ is missing in front of
+        $\sin(\theta+2\pi k)$.
+  \item Page~14, Exercise~1.25: going anticlockwise, the points $A_1$, $B_1$, $C_1$ of the
+        picture (printed with primes) are at \emph{two} thirds of the sides, not at one
+        third as the text says. The solution follows the picture. The two readings are
+        mirror images of each other, and the ratio of the areas is $\frac17$ for both.
+  \item Page~22: that $\exp$ is not injective follows from part~(4) of
+        Proposition~1.3, the period $2\pi i$ (printed: part~(3)).
+  \item Page~26: read $\Log z=\log\abs z+i\Arg z$ in the paragraph on
+        continuity (printed: $\abs z+i\Arg z$).
+\end{itemize}
 \end{pitfall}
 
+\bookroom{12\baselineskip}
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-Sasane and Sasane solve every exercise in their ``Solutions'' section. The
-table describes each one and points to the related place in the book.
-
 {\small
-\begin{longtable}{@{}>{\raggedright}p{0.14\linewidth}p{0.45\linewidth}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}lP{0.52\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-1.1 & the inverse of a non-zero $(x,y)$ &
-Theorem~\bookref{complex-plane:thm:field} \\
-1.2 & the quotient $\frac{1+i\tan\theta}{1-i\tan\theta}$
-in Cartesian form & --- \\
+1.1 & the formula for the inverse of $(x,y)\ne(0,0)$ &
+  Theorem~\bookref{complex-plane:thm:field} \\
+1.2 & the real and imaginary parts of $\frac{1+i\tan\theta}{1-i\tan\theta}$,
+  $\theta\in(-\frac\pi2,\frac\pi2)$ &
+  Proposition~\bookref{complex-plane:prop:rules}~(iii) \\
 1.3 & $\C$ is not an ordered field &
-Exercise~\bookref{complex-plane:exr:order} \\
-1.4 & plotting a few complex numbers & --- \\
-1.5 & multiplication by $w$ gives similar triangles &
-Proposition~\bookref{complex-plane:prop:polar-product} \\
-1.6--1.8 & de Moivre: $\cos3\theta$, $(1+i)^{10}$, Machin-type
-identity $\frac\pi4=\arctan\frac12+\arctan\frac13$ &
+  Exercise~\bookref{complex-plane:exr:order} \\
+\addlinespace
+1.4 & placing $0$, $1$, $-\frac32$, $i$, $-\sqrt2\,i$, $\cos\frac\pi3+i\sin\frac\pi3$ in the
+  plane & Figure~\bookref{complex-plane:fig:plane} \\
+1.5 & the triangles $0,z,1$ and $0,zw,w$ are similar &
   Proposition~\bookref{complex-plane:prop:polar-product} \\
-1.9 & no equilateral triangle with Gaussian-integer vertices & --- \\
-1.10--1.11 & solving $w^4=-1$ and $z^6-z^3-2=0$
-& Theorem~\bookref{complex-plane:thm:roots} \\
-1.12 & $a^2+b^2+c^2=ab+bc+ca$ implies that $a,b,c$ are the vertices of
-an equilateral triangle & Exercise~\bookref{complex-plane:exr:roots} \\
-1.13 & sums of binomial coefficients with step $3$, via cube
-roots of unity & Exercise~\bookref{complex-plane:exr:roots} \\
-1.14 & squares on the sides of a quadrilateral (van Aubel) & --- \\
-1.15--1.17 & factor theorem, vanishing polynomials, division
-algorithm & assumed; Theorem~\bookref{cauchy-formula:thm:fta} \\
-1.18--1.20 & properties of modulus and conjugate &
-Proposition~\bookref{complex-plane:prop:rules} \\
-1.21 & $\abs{\frac{z-a}{1-\bar az}}\le1$ for $\abs a<1$,
-$\abs z\le1$ & Exercise~\bookref{complex-plane:exr:disc};
-Section~\bookref{conformal:sec:schwarz} \\
-1.22 & convex combinations describe segments & --- \\
-1.23 & non-real roots of real polynomials come in conjugate pairs & --- \\
-1.24 & the area of a triangle as $\frac12\abs{\Im(\bar ab)}$ & --- \\
-1.25 & Routh's one-seventh triangle & --- \\
-1.26 & a determinant with conjugates is purely imaginary & --- \\
-1.27 & an identity for $\abs{z+w}$, and its geometric meaning & --- \\
-1.28 & the circle group and its finite subgroups
-& Theorem~\bookref{complex-plane:thm:roots} \\
-1.29 & the $n$-th roots of unity sum to $0$ &
-Exercise~\bookref{complex-plane:exr:roots} \\
-1.30 & reverse triangle inequality &
-Theorem~\bookref{complex-plane:thm:triangle} \\
-1.31 & an equation of a circle & Exercise~\bookref{complex-plane:exr:circles} \\
-1.32--1.33 & parallelogram law; Thales' theorem &
-Exercise~\bookref{complex-plane:exr:parallelogram} \\
-1.34 & sketching discs, annuli, lines and bisectors
-& Section~\bookref{complex-plane:sec:topology} \\
-1.35 & the cosine rule & --- \\
-1.36 & stereographic projection &
-Proposition~\bookref{complex-plane:prop:stereographic} \\
-1.37 & $m\abs z^d\le\abs{p(z)}\le M\abs z^d$ for large $\abs z$
-& proof of Theorem~\bookref{cauchy-formula:thm:fta} \\
-1.38--1.40 & convergence by real and imaginary parts, of conjugates;
-$\C$ is complete & Proposition~\bookref{complex-plane:prop:complete} \\
-1.41 & sequences tending to $\infty$, on the sphere
-& Definition~\bookref{complex-plane:def:extended} \\
-1.42, 1.44--1.45 & continuity of $\Re$ and $\abs\cdot$; sequential continuity;
-continuity by parts & Section~\bookref{complex-plane:sec:topology} \\
-1.43 & the product of the chords of a regular polygon from one vertex & --- \\
-1.46 & an open set that is not a domain &
-Exercise~\bookref{complex-plane:exr:components} \\
-1.47 & the conjugate of a domain is a domain & --- \\
-1.48--1.53 & values, equations, images and parts of
-$\exp$ & Theorem~\bookref{power-series:thm:exp} \\
-1.54 & $\overline{\exp z}=\exp\bar z$ &
-Theorem~\bookref{power-series:thm:exp} \\
-1.55 & the area ratio of $\exp$ on small squares is $e^{2a}=\abs{\exp'}^2$
-& Proposition~\bookref{differentiability:prop:jacobian} \\
-1.56--1.59 & addition formulas, $\cos(x+iy)$,
-solving $\cos z=3$ and $\cos z+i\sin z=e$ &
-  Definition~\bookref{power-series:def:trig},
-  Exercise~\bookref{power-series:exr:trig-zeros} \\
-1.60--1.63 & sectors, values of $\Log$, $\Log(z^n)$ versus $n\Log z$,
-image of an annulus & Theorem~\bookref{power-series:thm:log} \\
-1.64 & the principal value of $(1+i)^{1-i}$
-& Example~\bookref{power-series:ex:ii} \\
-1.65 & negative powers & --- \\
-1.66 & Möbius transformations: bijections of the extended plane,
-group structure & Section~\bookref{conformal:sec:mobius} \\
+1.6 & $\cos3\theta=4\cos^3\theta-3\cos\theta$ by de Moivre's formula &
+  Proposition~\bookref{complex-plane:prop:polar-product} \\
+1.7 & $(1+i)^{10}$ without expanding &
+  computed after Proposition~\bookref{complex-plane:prop:polar-product} \\
+1.8 & $\frac\pi4=\arctan\frac12+\arctan\frac13$, from $(2+i)(3+i)$ &
+  Proposition~\bookref{complex-plane:prop:polar-product} \\
+1.9 & no equilateral triangle has its three vertices at Gaussian integers & --- \\
+1.10 & the solutions of $w^4=-1$, with a picture &
+  Theorem~\bookref{complex-plane:thm:roots},
+  Exercise~\bookref{complex-plane:exr:roots} \\
+1.11 & the solutions of $z^6-z^3-2=0$ &
+  Theorem~\bookref{complex-plane:thm:roots},
+  Example~\bookref{complex-plane:ex:cube-roots} \\
+1.12 & if $a^2+b^2+c^2=ab+bc+ca$, the points $a,b,c\in\C$ are the vertices of an
+  equilateral triangle, which may be a single point; the case of real $a,b,c$ & --- \\
+1.13 & $\binom{3n}0+\binom{3n}3+\dots+\binom{3n}{3n}
+  =\frac13\bigl(2^{3n}+2(-1)^n\bigr)$, by cube roots of unity &
+  the tool $1+\omega+\omega^2=0$ is in Exercise~\bookref{complex-plane:exr:roots} \\
+1.14 & squares are drawn outside on the four sides of a convex quadrilateral: the segments
+  joining the centres of opposite squares are perpendicular and equally long & --- \\
+1.15 & $p(z)=q(z)(z-z_0)+p(z_0)$ with a polynomial $q$ of degree $d-1$; the product
+  formula for $z^n-1$ & Theorem~\bookref{cauchy-formula:thm:fta}, Step~3 of the proof \\
+1.16 & a polynomial that vanishes on $\C$ has only zero coefficients &
+  Corollary~\bookref{power-series:cor:uniqueness} \\
+1.17 & the division algorithm for polynomials & --- \\
+\addlinespace
+1.18 & $\abs{z_1z_2}=\abs{z_1}\abs{z_2}$ in Cartesian coordinates &
+  Proposition~\bookref{complex-plane:prop:rules}~(iv) \\
+1.19 & $\conj{\conj z}=z$, $z\conj z=\abs z^2$; $\Re z$ and $\Im z$ from $z$ and
+  $\conj z$ & Proposition~\bookref{complex-plane:prop:rules}~(i)--(iii) \\
+1.20 & $\abs{\conj z}=\abs z$, $\abs{\Re z}\le\abs z$, $\abs{\Im z}\le\abs z$, with their
+  geometric meaning &
+  Proposition~\bookref{complex-plane:prop:rules}~(iv), (v) \\
+1.21 & $\bigl\lvert\frac{z-a}{1-\conj az}\bigr\rvert\le1$ for $\abs a<1$,
+  $\abs z\le1$ & Exercise~\bookref{complex-plane:exr:disc};
+  used in Section~\bookref{conformal:sec:schwarz} \\
+1.22 & the numbers $(1-t)z+tw$, $t\in[0,1]$, form the segment from $z$ to $w$ &
+  Definition~\bookref{complex-plane:def:domain} \\
+1.23 & if $w$ is a root of a polynomial with real coefficients, so is $\conj w$ &
+  Proposition~\bookref{complex-plane:prop:rules}~(i) \\
+1.24 & the triangle $0,a,b$ has the area $\frac12\abs{\Im(a\conj b)}$ & --- \\
+1.25 & the one-seventh triangle: each vertex is joined to a point that divides the
+  opposite side in the ratio $1:2$ & --- \\
+1.26 & $i$ times the determinant with the rows $[\,1\ \ z_k\ \ \conj{z_k}\,]$,
+  $k=1,2,3$, is real & --- \\
+1.27 & $\abs{z+w}=\bigl\lvert\frac{\abs w}{\abs z}z+\frac{\abs z}{\abs w}w\bigr\rvert$
+  for $z,w\ne0$, and its geometric meaning & --- \\
+1.28 & the unit circle is a group; it has a subgroup of every order $n$; does it have an
+  infinite countable subgroup? &
+  Proposition~\bookref{complex-plane:prop:polar-product},
+  Theorem~\bookref{complex-plane:thm:roots} \\
+1.29 & the $n$-th roots of unity have the sum $0$ for $n\ge2$ &
+  Exercise~\bookref{complex-plane:exr:roots} \\
+\addlinespace
+1.30 & $\abs{z_1-z_2}\ge\bigl\lvert\abs{z_1}-\abs{z_2}\bigr\rvert$ &
+  Theorem~\bookref{complex-plane:thm:triangle} \\
+1.31 & $\abs z^2-2\Re(\conj az)+\abs a^2=r^2$ is the circle with centre $a$ and radius
+  $r$ & Exercise~\bookref{complex-plane:exr:circles} \\
+1.32 & the parallelogram law and its geometric meaning &
+  Exercise~\bookref{complex-plane:exr:parallelogram} \\
+1.33 & $\abs{z+r}^2+\abs{z-r}^2$ for $\abs z=r$; the angle in a semicircle is a right
+  angle & Exercise~\bookref{complex-plane:exr:parallelogram} \\
+1.34 & eight sets to sketch: a circle, a disc, an annulus, a vertical line, a horizontal
+  strip, the points equidistant from $1-i$ and $1+i$, and the points whose distances to
+  $1-i$ and $1+i$ have the sum $2$, or a sum $<3$ &
+  Definition~\bookref{complex-plane:def:discs} (circle and disc) \\
+1.35 & the cosine rule & Exercise~\bookref{complex-plane:exr:parallelogram}
+  ($\Re(z\conj w)$) \\
+1.36 & the inverse of the stereographic projection; the formula for the chordal distance;
+  $z\mapsto1/z$ preserves this distance &
+  Propositions~\bookref{complex-plane:prop:stereographic},
+  \bookref{complex-plane:prop:chordal}, \bookref{complex-plane:prop:inversion} \\
+1.37 & $m\abs z^d\le\abs{p(z)}\le M\abs z^d$ for large $\abs z$, $p$ a polynomial of degree
+  $d$ & Theorem~\bookref{cauchy-formula:thm:fta}, Step~1 of the proof (lower bound) \\
+1.38 & $z_n\to L$ if and only if $\Re z_n\to\Re L$ and $\Im z_n\to\Im L$ &
+  Section~\bookref{complex-plane:sec:topology}, ``Sequences'' \\
+1.39 & $z_n\to L$ if and only if $\conj{z_n}\to\conj L$ &
+  Section~\bookref{complex-plane:sec:topology}, ``Limits and continuity'' \\
+1.40 & $\C$ is complete & Proposition~\bookref{complex-plane:prop:complete} \\
+1.41 & (1) $ni^n$ tends to $\infty$; (2) $z_n\to\infty$ if and only if the points of the
+  sphere tend to the north pole &
+  the examples after Definition~\bookref{complex-plane:def:extended},
+  Proposition~\bookref{complex-plane:prop:stereographic} \\
+1.42 & $\Re$ and $\abs\cdot$ are continuous &
+  Section~\bookref{complex-plane:sec:topology}, ``Limits and continuity'' \\
+1.43 & the product of the distances from one vertex of a regular $n$-gon in a circle of
+  radius $r$ to the others is $nr^{n-1}$ & --- \\
+1.44 & continuity at a point by sequences & \topobook{}, Theorem~7.3 \\
+1.45 & $f$ is continuous at $z_0$ if and only if $\Re f$ and $\Im f$ are &
+  Section~\bookref{complex-plane:sec:topology}, ``Limits and continuity'' \\
+1.46 & $\{z:(\Re z)(\Im z)>1\}$ is open and not a domain &
+  Example~\bookref{complex-plane:ex:punctured-plane}~(b) (the same argument) \\
+1.47 & the mirror image $\{\conj z:z\in D\}$ of a domain $D$ is a domain & --- \\
+\addlinespace
+1.48 & $\exp(3+\pi i)$ and $\exp(\frac{9\pi}2i)$ &
+  Proposition~\bookref{power-series:prop:euler} \\
+1.49 & the solutions of $\exp z=\pi i$ &
+  Proposition~\bookref{power-series:prop:exp-onto} \\
+1.50 & the path $t\mapsto\exp(it)$, $0\le t\le2\pi$ &
+  Theorem~\bookref{power-series:thm:periodic}~(iii) \\
+1.51 & which set is $\{z:\abs{\exp(-iz)}<1\}$, and is it a domain? &
+  Theorem~\bookref{power-series:thm:exp}~(iii),
+  Example~\bookref{complex-plane:ex:domains}~(a) \\
+1.52 & the image of the line $y=x$ under $\exp$ &
+  Proposition~\bookref{power-series:prop:euler} \\
+1.53 & modulus, real and imaginary parts of $\exp(z^2)$ and $\exp(1/z)$ &
+  Proposition~\bookref{power-series:prop:euler} \\
+1.54 & $\overline{\exp z}=\exp\conj z$ &
+  Theorem~\bookref{power-series:thm:exp}~(ii) \\
+1.55 & a small square around $a\in\R$ and its image under $\exp$: limit of the ratio of the
+  areas & Proposition~\bookref{differentiability:prop:jacobian} \\
+1.56 & the addition formula of the sine &
+  Exercise~\bookref{power-series:exr:addition} \\
+1.57 & $\cosh^2y-\sinh^2y=1$; $\cos z=\cos x\cosh y-i\sin x\sinh y$;
+  $\abs{\cos z}^2=\cosh^2y-\sin^2x$ &
+  Exercise~\bookref{power-series:exr:addition} (for the sine) \\
+1.58 & all solutions of $\cos z=3$ &
+  Exercise~\bookref{power-series:exr:trig-zeros} ($\cos z=2$) \\
+1.59 & all solutions of $\cos z+i\sin z=e$ &
+  Propositions~\bookref{power-series:prop:euler},
+  \bookref{power-series:prop:exp-onto} \\
+\addlinespace
+1.60 & the set $\frac\pi4<\abs{\Arg z}<\frac\pi3$ &
+  Definition~\bookref{complex-plane:def:argument} \\
+1.61 & $\Log(1+i)$ &
+  the values given after Theorem~\bookref{power-series:thm:log} \\
+1.62 & $\Log(-1)$ and $\Log1$; $\Log(z^2)$ and $2\Log z$ may differ; for which $z$ is
+  $\Log(z^n)=n\Log z$? &
+  Section~\bookref{power-series:sec:log}, pitfall ``The logarithm does not turn products
+  into sums'' \\
+1.63 & the image of the annulus $1<\abs w<e$ under $\Log$ &
+  Proposition~\bookref{power-series:prop:exp-onto} and
+  Figure~\bookref{power-series:fig:exp-strip} \\
+1.64 & the real and imaginary parts of the principal value of $(1+i)^{1-i}$ &
+  Definition~\bookref{power-series:def:powers},
+  Example~\bookref{power-series:ex:ii} \\
+1.65 & $w^{-n}=(1/w)^n$; $(e^{it})^m=e^{imt}$ for $m\in\Z$ &
+  Proposition~\bookref{complex-plane:prop:polar-product} \\
+1.66 & Möbius maps: (1) bijections of the extended plane, with the inverse; (2)
+  compositions; (3) images of lines and circles under translations, dilations, rotations
+  and $z\mapsto1/z$ &
+  Propositions~\bookref{conformal:prop:group}, \bookref{conformal:prop:generators},
+  Theorem~\bookref{conformal:thm:circles} \\
 \bottomrule
 \end{longtable}}
