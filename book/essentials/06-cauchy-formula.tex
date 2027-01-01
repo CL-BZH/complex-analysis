@@ -1,16 +1,17 @@
 % Essentials of Chapter 6: The Cauchy Integral Formula and Its Consequences
 \esschapter{ch:cauchy-formula}{The Cauchy Integral Formula and Its
-Consequences}{Inside a circle, a holomorphic function is the average
-$\frac1{2\pi i}\int\frac{f(w)}{w-z}\dd w$ of its boundary values. Expanding
+Consequences}{Inside a circle, a holomorphic function is given by its values
+on the circle: $f(z)=\frac1{2\pi i}\int\frac{f(w)}{w-z}\dd w$. Expanding
 $\frac1{w-z}$ in a geometric series shows that holomorphic functions are
 analytic: they equal their Taylor series on every disc in their domain,
 and have derivatives of all orders. Cauchy's estimates give Liouville's
 theorem and the fundamental theorem of algebra; Morera gives holomorphy
-of locally uniform limits. Zeros of a non-zero holomorphic function on a
-domain are isolated, so two functions that agree on a set with a limit
-point agree everywhere, and $\abs f$ has no interior maximum unless $f$
-is constant. The homology version: for a cycle with winding number zero
-around every point outside $U$, Cauchy's theorem and formula hold.}
+of locally uniform limits. On a domain, the zeros of a holomorphic function
+that is not identically zero are isolated, so two holomorphic functions that
+agree on a set with a limit point in the domain are equal, and $\abs f$ has no
+interior maximum unless $f$ is constant. The homology version: for a cycle with
+winding number zero around every point outside $U$, Cauchy's theorem and
+formula hold.}
 
 \esssection{The formula and analyticity}
 
@@ -24,9 +25,9 @@ $f(c)=\frac1{2\pi}\int_0^ {2\pi}f(c+re^{it})\dd t$
 
 \begin{essproof}[3]{Apply Cauchy to the difference quotient}{cauchy-formula:thm:formula-disc}
 Let $U\subseteq\C$ be open, $f\in\Hol(U)$ and $\cball cr\subseteq U$. There is
-$r'>r$ with $\ball c{r'}\subseteq U$ (\bk{cauchy-theorem:lem:radius}). Fix $z$
+$r_1>r$ with $\ball c{r_1}\subseteq U$ (\bk{cauchy-theorem:lem:radius}). Fix $z$
 with $\abs{z-c}<r$ and let $g(w)=\frac{f(w)-f(z)}{w-z}$ for $w\ne z$,
-$g(z)=f'(z)$: it is holomorphic on $\ball c{r'}\setminus\{z\}$ and continuous
+$g(z)=f'(z)$: it is holomorphic on $\ball c{r_1}\setminus\{z\}$ and continuous
 at $z$. The disc is convex, so $\int_{C(c;r)}g=0$
 (\bk{cauchy-theorem:thm:star}). Hence $\int_{C(c;r)}\frac{f(w)}{w-z}\dd
 w=f(z)\int_{C(c;r)}\frac{\dd w} {w-z}=2\pi i\,\wind{C(c;r)}z\,f(z)=2\pi
@@ -39,7 +40,7 @@ $k\ge1$ and $z\notin\gamma^*$ let $F_k(z)=\int_\gamma\frac{\varphi(w)}
 {(w-z)^k}\dd w$. For $z_0\notin\gamma^*$ and $d=\dist(z_0,\gamma^*)$,
 $F_1(z)=\sum_{n\ge0}F_{n+1}(z_0)(z-z_0)^n$ for $\abs{z-z_0}<d$. So $F_1$ is
 holomorphic on $\C\setminus\gamma^*$ and $F_1^{(n)}(z_0)=n!\,F_{n+1}
-(z_0)$.
+(z_0)$ for every $n\ge0$.
 \end{essthm}
 
 \begin{essthm}[3]{Holomorphic functions are analytic}{cauchy-formula:thm:taylor}
@@ -96,7 +97,8 @@ $f$ is constant (\bk{differentiability:prop:zero-derivative}).
 \begin{essthm}[3]{Fundamental theorem of algebra}{cauchy-formula:thm:fta}
 Every non-constant polynomial with complex coefficients has a root in
 $\C$. Consequently a polynomial $p$ of degree $n\ge1$ factors as
-$p(z)=a\prod_{k=1}^n(z-z_k)$ with $a,z_1,\dots,z_n\in\C$.
+$p(z)=a\prod_{k=1}^n(z-z_k)$, where $a\ne0$ is the leading coefficient and
+$z_1,\dots,z_n$ are the roots, not necessarily distinct.
 \end{essthm}
 
 \begin{essproof}[3]{Otherwise $1/p$ is bounded and entire}{cauchy-formula:thm:fta}
@@ -124,23 +126,23 @@ Let $U\subseteq\C$ be open and $f_n\in\Hol(U)$ converge to $f$ uniformly on
 every compact subset of $U$. Then $f$ is continuous, and for a closed triangle
 $T\subseteq U$, $\int_{\partial T}f=\lim\int_{\partial T}f_n=0$; so $f$ is
 holomorphic by Morera. For a compact $K\subseteq U$, take $r>0$ with $\cball
-z{2r} \subseteq U$ for $z\in K$; $K'=\{w:\dist(w,K)\le r\}$ is a compact
+z{2r} \subseteq U$ for $z\in K$; $K_r=\{w:\dist(w,K)\le r\}$ is a compact
 subset of $U$, and Cauchy's estimate on $\cball zr$ gives $\abs{f_n^{(k)}(z)-
-f^{(k)}(z)}\le k!\,r^{-k}\max_{K'}\abs{f_n-f}$ for all $z\in K$.
+f^{(k)}(z)}\le k!\,r^{-k}\max_{K_r}\abs{f_n-f}$ for all $z\in K$.
 \end{essproof}
 
 \begin{essex}[1]{The zeta function}{cauchy-formula:ex:zeta}
-$\zeta(z)=\sum_{n\ge1}n^{-z}$, with $n^{-z}=e^{-z\ln n}$, converges
+$\zeta(z)=\sum_{n\ge1}n^{-z}$, with $n^{-z}=e^{-z\log n}$, converges
 uniformly on each half-plane $\Re z\ge\sigma>1$ by the $M$-test; every
 compact subset of $\{\Re z>1\}$ lies in such a half-plane, so $\zeta$ is
-holomorphic there and $\zeta'(z)=-\sum_n\frac{\ln n}{n^z}$.
+holomorphic there and $\zeta'(z)=-\sum_n\frac{\log n}{n^z}$.
 \end{essex}
 
 \esssection{Zeros and the maximum modulus}
 
 \begin{essthm}[3]{Order of a zero}{cauchy-formula:prop:order}
 Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $c\in U$ with
-$f(c)=0$. There are a unique integer $m\ge1$ and a $g\in\Hol(U)$ with
+$f(c)=0$. There are a unique integer $m\ge1$ and a unique $g\in\Hol(U)$ with
 $g(c)\ne0$ and $f(z)=(z-c)^mg(z)$ on $U$; $m$, the order of the zero, is the
 smallest $n$ with $f^{(n)}(c)\ne0$.
 \end{essthm}
@@ -148,7 +150,8 @@ smallest $n$ with $f^{(n)}(c)\ne0$.
 \begin{essthm}[3]{Isolated zeros and the identity theorem}{cauchy-formula:thm:identity}
 Let $U$ be a domain and $f,g\in\Hol(U)$. If $f\not\equiv0$, each zero $c$
 of $f$ has a disc $\ball c\rho$ containing no other zero; so the zero set
-has no limit point in $U$ and is at most countable. (Identity theorem) If
+has no limit point in $U$, each compact subset of $U$ contains finitely many
+zeros, and the zero set is at most countable. (Identity theorem) If
 $f=g$ on a set $S\subseteq U$ that has a limit point in $U$, then $f=g$
 on $U$.
 \end{essthm}
@@ -206,11 +209,11 @@ $2\pi i\Z$, and for every $n\ge1$ there is $k\in\Hol(U)$ with $k^n=g$.
 
 \begin{essdef}[2]{Cycles}{cauchy-formula:def:cycle}
 A cycle is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of closed
-contours; its trace is $\Gamma^*=\bigcup\gamma_j^*$, $\int_\Gamma f=
+contours; its trace is $\Gamma^*=\bigcup_j\gamma_j^*$, $\int_\Gamma f=
 \sum_j\int_{\gamma_j}f$, and $\wind\Gamma c=\sum_j\wind{\gamma_j}c$ for
 $c\notin\Gamma^*$; $-\gamma$ denotes the reverse path. A cycle $\Gamma$ in an
-open set $U$ is homologous to zero in $U$ if $\wind\Gamma a=0$ for every
-$a\notin U$.
+open set $U$ ($\Gamma^*\subseteq U$) is homologous to zero in $U$ if
+$\wind\Gamma a=0$ for every $a\notin U$.
 \end{essdef}
 
 \begin{essthm}[3]{Cauchy's theorem and formula, homology version}{cauchy-formula:thm:homology}
@@ -258,7 +261,10 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
         and bounded on $\R$, but $\cos(iy)=\cosh y\to\infty$.
   \item The maximum is on the boundary only for a \emph{bounded} domain
         (\bk{cauchy-formula:thm:maximum}): on $\{\Re z>0\}$, $\abs{e^z}=1$
-        on the boundary (the imaginary axis), yet $e^z$ is unbounded.
+        on the boundary (the imaginary axis), yet $e^z$ is unbounded. And $f$
+        must be continuous on the whole closure: on $\D$,
+        $\abs{e^{(1+z)/(1-z)}}$ is $1$ at every $z\ne1$ of the unit circle
+        and unbounded inside.
   \item Cauchy's formula on $C(c;r)$ needs $f$ holomorphic on the whole
         closed disc: for $f(w)=\frac1w$ and $0<\abs z<1$,
         $\frac1{2\pi i}\int_{C(0;1)}\frac{f(w)}{w-z}\dd w=0\ne f(z)$.
@@ -272,8 +278,8 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
         z=-\frac{2\pi i}3$ and $\int_{C(0;2)}\frac{\dd z}{z^2+1}=0$
         (\stars{3}).
   \item \exr{cauchy-formula:exr:growth}: an entire function $f$ with
-        $\abs{f(z)}\le A+B\abs z^k$ for all $z\in\C$ is a polynomial of
-        degree at most $k$ (\stars{3}).
+        $\abs{f(z)}\le A+B\abs z^k$ for all $z\in\C$ ($k\ge0$ an
+        integer) is a polynomial of degree at most $k$ (\stars{3}).
   \item \exr{cauchy-formula:exr:one-sided}: an entire function with
         $\Re f\le M$ on $\C$ is constant (\stars{2}).
   \item \exr{cauchy-formula:exr:periodic}: an entire function $f$ with
