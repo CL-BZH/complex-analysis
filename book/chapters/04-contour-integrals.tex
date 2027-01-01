@@ -10,8 +10,8 @@ the integral of a continuous function along a piecewise smooth path and its
 basic properties, the most useful of which is a bound by the length of the
 path times the maximum of the function. The fundamental theorem of calculus
 holds for functions that have a primitive, and the integral of $1/z$ around
-a circle, which is $2\pi i$ and not $0$, shows that $1/z$ has no primitive on
-the punctured plane: the logarithm cannot be defined there. The same
+a circle centred at $0$, which is $2\pi i$ and not $0$, shows that $1/z$ has
+no primitive on the punctured plane: the logarithm cannot be defined there. The same
 integral counts how many times a closed path winds around a point. The
 winding number, defined both by an integral and by following a continuous
 argument along the path, is the topological ingredient of Cauchy's theory.
@@ -20,7 +20,7 @@ You will learn:
 \begin{itemize}
   \item paths, contours, their reparametrisations, sums and lengths;
   \item the contour integral, its properties and the estimate
-        $\abs{\int_\gamma f}\le\max_\gamma\abs f\cdot L(\gamma)$;
+        $\abs{\int_\gamma f}\le\max_{\gamma^*}\abs f\cdot L(\gamma)$;
   \item the fundamental theorem of contour integration and a criterion for
         the existence of a primitive;
   \item the winding number of a closed path around a point, as an integral
@@ -48,15 +48,27 @@ is a partition $a=t_0<t_1<\dots<t_n=b$ such that each restriction
 $\gamma|_{[t_{j-1},t_j]}$ is smooth.
 \end{definition}
 
+The trace is compact because it is the image of a compact interval under a
+continuous map (\topobook{}, Theorem~11.8). At a break point $t_j$ the two
+one-sided derivatives of a contour may differ.
+
+The derivative of a smooth path may vanish, unlike that of the smooth curves
+of \cref{differentiability:def:angle}. So a constant path is smooth, and so is
+$t\mapsto t^2+it^3$ on $[-1,1]$, although its trace has a cusp at $0$, where
+the derivative is $0$.
+
 \begin{example}[Standard contours]
 \label{contour-integrals:ex:contours}
 The \emph{segment} from $z$ to $w$ is $[z,w]\colon t\mapsto(1-t)z+tw$,
-$t\in[0,1]$. The \emph{circle} of centre $c$ and radius $r$, traversed once
+$t\in[0,1]$. The \emph{circle} of centre $c$ and radius $r>0$, traversed once
 anticlockwise, is $C(c;r)\colon t\mapsto c+re^{it}$, $t\in[0,2\pi]$; its
 derivative is $ire^{it}$. A \emph{polygon} $[z_0,z_1,\dots,z_n]$ is the
 contour that runs through the segments $[z_{j-1},z_j]$ in turn; it is closed
 if $z_n=z_0$; a closed polygon with three vertices is a \emph{triangle}.
 \end{example}
+
+The symbol $[z,w]$ also stands for the trace of the segment, a set of points,
+as in $[z,w]\subseteq U$.
 
 \begin{definition}[Operations on paths]
 \label{contour-integrals:def:operations}
@@ -71,6 +83,8 @@ $\varphi\colon[c,d]\to[a,b]$ is a continuously differentiable increasing
 bijection.
 \end{definition}
 
+\figureintro{\Cref{contour-integrals:fig:operations} shows a circle, a path with
+its reverse, and a sum of two paths.}
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -142,7 +156,7 @@ $\int_0^{2\pi}\abs{2ie^{2it}}\dd t=4\pi$, and the integrals of $1/z$ along
 them (\cref{contour-integrals:def:integral}) are $2\pi i$, $-2\pi i$ and
 $\int_0^{2\pi}\frac{2ie^{2it}}{e^{2it}}\dd t=4\pi i$. A reparametrisation,
 by contrast, keeps the direction and the number of passages, and changes
-neither the length nor the integrals
+neither the integrals nor the length
 (\cref{contour-integrals:prop:properties}(iii)).
 \end{pitfall}
 
@@ -152,6 +166,13 @@ The \emph{length} of a contour $\gamma$ is
 $L(\gamma)=\int_a^b\abs{\gamma'(t)}\dd t$ (the sum of the integrals over the
 smooth pieces).
 \end{definition}
+
+The sum does not depend on the partition into smooth pieces. Inserting one
+more point into a partition does not change the sum, because an integral is
+additive over adjacent intervals; and two partitions have a common refinement,
+obtained from each of them by inserting points. For the same reason the sum
+in the definition of the contour integral
+(\cref{contour-integrals:def:integral}) does not depend on the partition.
 
 For the segment, $\abs{\gamma'(t)}=\abs{w-z}$ and $L([z,w])=\abs{w-z}$. For the
 circle, $\abs{\gamma'(t)}=r$ and $L(C(c;r))=2\pi r$; with the definition of
@@ -163,7 +184,14 @@ circumference to the diameter.
 \label{contour-integrals:sec:integral}
 % =====================================================================
 
-For a piecewise continuous $g\colon[a,b]\to\C$, $\int_a^bg=\int_a^b\Re g
+A function $g$ on $[a,b]$ with values in $\C$ is \emph{piecewise continuous}
+if there is a partition $a=t_0<\dots<t_n=b$ such that on each open interval
+$(t_{j-1},t_j)$ it coincides with a continuous function on $[t_{j-1},t_j]$.
+Its values at the finitely many points $t_j$ have no influence on the integral,
+and $g$ need not be defined there. The derivative $\gamma'$ of a contour is an
+example.
+
+The integral of such a function is $\int_a^bg=\int_a^b\Re g
 +i\int_a^b\Im g$. This integral is complex linear, and if $G'=g$ on
 $[a,b]$ with $g$ continuous, then $\int_a^bg=G(b)-G(a)$ (apply the real
 fundamental theorem to the real and imaginary parts).
@@ -216,9 +244,12 @@ $\int_0^1t(1-i)(1+i)\dd t=2\int_0^1t\dd t=1$. Along
 $\gamma_2=[0,1]+[1,1+i]$: the first piece ($z=t$, $\dd z=\dd t$) gives
 $\int_0^1t\dd t=\frac12$, the second ($z=1+it$, $\conj z=1-it$,
 $\dd z=i\dd t$) gives $\int_0^1(1-it)i\dd t=\int_0^1(i+t)\dd t=i+\frac12$. So
-$\int_{\gamma_2}\conj z\dd z=1+i\ne1$. The function $\conj z$ is not
-holomorphic, and \cref{contour-integrals:thm:ftc} shows that this cannot
-happen for a function with a primitive.
+$\int_{\gamma_2}\conj z\dd z=1+i\ne1$.
+
+Two contours with the same end points give two different values
+(\cref{contour-integrals:fig:path-dependence}). By
+\cref{contour-integrals:thm:ftc} below, this cannot happen for a function
+that has a primitive on an open set containing both paths.
 \end{example}
 
 \begin{figure}[ht]
@@ -248,32 +279,60 @@ $\conj z$ has no primitive on any open set containing both paths.}
 
 \begin{proposition}[Properties of the contour integral]
 \label{contour-integrals:prop:properties}
-Let $\gamma,\gamma_1,\gamma_2$ be contours and $f,g$ continuous on their
-traces, $\lambda\in\C$.
+Let $\gamma,\gamma_1,\gamma_2$ be contours, where $\gamma_2$ starts at the
+final point of $\gamma_1$, let $f,g$ be continuous on their traces, and let
+$\lambda\in\C$.
 \begin{enumerate}[label=(\roman*)]
   \item $\int_\gamma(f+\lambda g)=\int_\gamma f+\lambda\int_\gamma g$.
   \item $\int_{\gamma^-}f=-\int_\gamma f$ and
         $\int_{\gamma_1+\gamma_2}f=\int_{\gamma_1}f+\int_{\gamma_2}f$.
-  \item The integral is unchanged by reparametrisation:
-        $\int_{\gamma\circ\varphi}f=\int_\gamma f$.
+  \item A reparametrisation $\gamma\circ\varphi$ of $\gamma$ is a contour,
+        and it has the same integrals and the same length:
+        $\int_{\gamma\circ\varphi}f=\int_\gamma f$ and
+        $L(\gamma\circ\varphi)=L(\gamma)$.
   \item (Estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le
         \max_{\gamma^*}\abs f\cdot L(\gamma)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) is linearity of the integral over $[a,b]$. We may assume $\gamma$
-smooth in (ii)--(iv), by summing over the pieces. (ii) For
+(i) is linearity of the integral over $[a,b]$.
+
+\emph{Reduction to smooth paths.} Let $\gamma$ be smooth on the intervals
+$[t_{j-1},t_j]$ of a partition, and let $\gamma_{(j)}$ be its restriction to
+$[t_{j-1},t_j]$. The pieces of $\gamma^-$ are the reverses of the
+$\gamma_{(j)}$, up to a translation of the parameter. The pieces of
+$\gamma\circ\varphi$ are reparametrisations of the $\gamma_{(j)}$: the
+bijection $\varphi$ is strictly increasing and continuous, so the points
+$\varphi^{-1}(t_j)$ form a partition of $[c,d]$. So the formulas for
+$\gamma^-$ and $\gamma\circ\varphi$ follow from those for smooth paths by
+addition. In (iv), if the estimate holds for each $\gamma_{(j)}$, then
+\[
+  \Bigl\lvert\int_\gamma f\Bigr\rvert
+  \le\sum_j\max_{\gamma_{(j)}^*}\abs f\cdot L(\gamma_{(j)})
+  \le\max_{\gamma^*}\abs f\cdot\sum_jL(\gamma_{(j)})
+  =\max_{\gamma^*}\abs f\cdot L(\gamma) .
+\]
+Hence we may assume that $\gamma$ is smooth.
+
+(ii) For
 $\gamma^-(t)=\gamma(a+b-t)$, $(\gamma^-)'(t)=-\gamma'(a+b-t)$, and the
 substitution $s=a+b-t$ gives
 $\int_a^bf(\gamma(a+b-t))(-\gamma'(a+b-t))\dd
 t=-\int_a^bf(\gamma(s))\gamma'(s)\dd s$.
 The formula for sums is additivity of the integral over $[a,c]=[a,b]\cup[b,c]$.
+
 (iii) By the chain rule
 $(\gamma\circ\varphi)'(s)=\gamma'(\varphi(s))\varphi'(s)$,
 and the substitution $t=\varphi(s)$, applied to real and imaginary parts,
 gives $\int_c^df(\gamma(\varphi(s)))\gamma'(\varphi(s))\varphi'(s)\dd s
-=\int_a^bf(\gamma(t))\gamma'(t)\dd t$. (iv) By
+=\int_a^bf(\gamma(t))\gamma'(t)\dd t$. Since $\varphi$ is increasing,
+$\varphi'\ge0$, so $\abs{(\gamma\circ\varphi)'(s)}
+=\abs{\gamma'(\varphi(s))}\varphi'(s)$, and the same substitution gives
+$L(\gamma\circ\varphi)=\int_c^d\abs{\gamma'(\varphi(s))}\varphi'(s)\dd s
+=\int_a^b\abs{\gamma'(t)}\dd t=L(\gamma)$.
+
+(iv) By
 \cref{contour-integrals:lem:modulus},
 $\abs{\int_\gamma f}\le\int_a^b\abs{f(\gamma(t))}\abs{\gamma'(t)}\dd t
 \le\max_{\gamma^*}\abs f\int_a^b\abs{\gamma'}$.
@@ -300,7 +359,8 @@ i}{2i}\bigl(\wind\gamma i-\wind\gamma{-i}\bigr)
 
 \begin{proposition}[Limits under the integral sign]
 \label{contour-integrals:prop:uniform}
-If $f_n\to f$ uniformly on $\gamma^*$, with $f_n$ continuous, then
+Let $\gamma$ be a contour and let the functions $f_n$ be continuous on
+$\gamma^*$. If $f_n\to f$ uniformly on $\gamma^*$, then
 $\int_\gamma f_n\to\int_\gamma f$. If $\sum_nf_n$ converges uniformly on
 $\gamma^*$, then $\int_\gamma\sum_nf_n=\sum_n\int_\gamma f_n$.
 \end{proposition}
@@ -396,8 +456,9 @@ contour avoiding $0$ vanishes. And on the smaller domain
 $\C\setminus(-\infty,0]$, the function $1/z$ has the primitive $\Log$
 (\cref{power-series:thm:log}): a closed contour in the cut plane cannot go
 around $0$. Whether $f$ has a primitive on $U$ depends on both $f$ and
-$U$; \cref{ch:cauchy-theorem} finds the domains on which \emph{every}
-holomorphic function has one.
+$U$. \Cref{ch:cauchy-theorem} shows that on a simply connected domain
+\emph{every} holomorphic function has one, and \cref{ch:conformal} that no
+other domain has this property.
 \end{pitfall}
 
 \begin{remark}[No continuous square root]
@@ -421,17 +482,17 @@ equivalent:
 
 \begin{proof}
 (i)$\Rightarrow$(ii) is \cref{contour-integrals:thm:ftc}, and
-(ii)$\Rightarrow$(iii) is clear.
+(ii)$\Rightarrow$(iii) holds because a closed polygon is a closed contour.
 
 (iii)$\Rightarrow$(i). Fix $z_0\in U$. For $z\in U$ choose a polygon
 $\gamma_z$ in $U$ from $z_0$ to $z$ (\cref{complex-plane:thm:polygonal}) and
 put $F(z)=\int_{\gamma_z}f$.
 
 \emph{$F(z)$ does not depend on the choice of the polygon.} If
-$\delta_z$ is another polygon in $U$ from $z_0$ to $z$, then
-$\gamma_z+\delta_z^-$ is a closed polygon in $U$; hence, by (iii) and
+$\sigma_z$ is another polygon in $U$ from $z_0$ to $z$, then
+$\gamma_z+\sigma_z^-$ is a closed polygon in $U$; hence, by (iii) and
 \cref{contour-integrals:prop:properties}(ii),
-$0=\int_{\gamma_z+\delta_z^-}f=\int_{\gamma_z}f-\int_{\delta_z}f$.
+$0=\int_{\gamma_z+\sigma_z^-}f=\int_{\gamma_z}f-\int_{\sigma_z}f$.
 
 \emph{$F'(z)=f(z)$.} Let $z\in U$, $\ball zr\subseteq U$
 and $0<\abs h<r$. The segment $[z,z+h]$ lies in the disc, so
@@ -487,6 +548,10 @@ $hf(z)$ when $h$ is small.}
 \label{contour-integrals:fig:primitive}
 \end{minipage}
 \end{center}
+
+The connectedness of $U$ is used to join $z_0$ to every point $z$ of $U$. On an
+open set that is not connected, the theorem is applied in each component
+(\cref{contour-integrals:def:component}), with a base point in each of them.
 
 % =====================================================================
 \section{The winding number}
@@ -597,29 +662,38 @@ Let $U\subseteq\C$ be open.
 \begin{enumerate}[label=(\roman*)]
   \item The components of $U$ are open and connected, and two of them are
         either equal or disjoint.
-  \item Every connected subset of $U$ lies in a single component.
+  \item Every non-empty connected subset of $U$ lies in a single component.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 (i) Staircase paths can be reversed and concatenated. So if the
-components of $z$ and $z'$ share a point $w$, then $z$ and $z'$ are joined
-through $w$, and the two components are equal. Openness is shown in the
+components of $z_1$ and $z_2$ share a point $w$, then $z_1$ and $z_2$ are
+joined through $w$, and the two components are equal.
+
+Openness is shown in the
 proof of \cref{complex-plane:thm:polygonal}: if $\ball wr\subseteq U$,
 every point of the disc is joined to $w$ by a staircase path of two
-segments inside it. Let $C$ be the component of $z$. Every point of a
+segments inside it, so the disc lies in the component of $w$.
+
+Let $C$ be the component of $z$. Every point of a
 staircase path in $U$ from $z$ to $w\in C$ is joined to $z$ by the initial
 part of the path, so the path lies in $C$. Hence any two points of $C$ are
 joined through $z$ by a staircase path in $C$, and $C$ is connected by
 \cref{complex-plane:thm:polygonal}.
-(ii) Let $S\subseteq U$ be connected and meet the component $C$. The sets
+
+(ii) Let $S\subseteq U$ be connected and non-empty, and let $C$ be the
+component of a point of $S$. The sets
 $S\cap C$ and $S\setminus C$ are open in $S$, since $C$ and the union of
 the other components are open by (i). They are disjoint and cover $S$, and
 the first is non-empty; so $S\subseteq C$.
 \end{proof}
 
 This is \cref{complex-plane:exr:components} without the countability
-statement.
+statement. By the lemma, the components of $U$ are its maximal connected
+subsets, that is, its components in the sense of \topobook{}, Chapter~19: a
+connected set that contains a component $C$ lies in a single component, which
+can only be $C$.
 
 \begin{theorem}[Properties of the winding number]
 \label{contour-integrals:thm:winding-properties}
@@ -639,20 +713,22 @@ Let $\gamma$ be a closed path.
 
 \begin{proof}
 (i) Let $c\notin\gamma^*$ and $d=\dist(c,\gamma^*)$; $d>0$ because
-$\gamma^*$ is compact. Let $\abs{c'-c}<d$. For every $t$,
-$\abs{\gamma(t)-c}\ge d>\abs{c'-c}$, so $c'\notin\gamma^*$ and the number
+$\gamma^*$ is compact. Let $\abs{c_1-c}<d$. For every $t$,
+$\abs{\gamma(t)-c}\ge d>\abs{c_1-c}$, so $c_1\notin\gamma^*$ and the number
 \[
-  q(t)=\frac{\gamma(t)-c'}{\gamma(t)-c}=1-\frac{c'-c}{\gamma(t)-c}
+  q(t)=\frac{\gamma(t)-c_1}{\gamma(t)-c}=1-\frac{c_1-c}{\gamma(t)-c}
 \]
-has real part $\ge1-\bigl\lvert\frac{c'-c}{\gamma(t)-c}\bigr\rvert>0$.
+has real part $\ge1-\bigl\lvert\frac{c_1-c}{\gamma(t)-c}\bigr\rvert>0$.
 Therefore $\alpha(t)=\Arg q(t)$ is defined and continuous
 (\cref{power-series:lem:arg}). If $\theta$ is a continuous argument of
 $\gamma-c$, then $\theta+\alpha$ is a continuous argument of
-$\gamma-c'=(\gamma-c)\,q$, because arguments add under multiplication
+$\gamma-c_1=(\gamma-c)\,q$, because arguments add under multiplication
 (\cref{complex-plane:prop:polar-product}). Since $\gamma$ is closed,
 $q(b)=q(a)$ and $\alpha(b)=\alpha(a)$; hence
 $(\theta+\alpha)(b)-(\theta+\alpha)(a)=\theta(b)-\theta(a)$, and
-$\wind\gamma{c'}=\wind\gamma c$. Thus $\wind\gamma\cdot$ is locally constant on the open
+$\wind\gamma{c_1}=\wind\gamma c$.
+
+Thus $\wind\gamma\cdot$ is locally constant on the open
 set $\C\setminus\gamma^*$, hence constant on its components (each component
 is open and connected by \cref{contour-integrals:lem:components};
 \cref{complex-plane:prop:locally-constant}).
@@ -665,16 +741,21 @@ Chapter~19). So $E$ lies in one component $C_0$
 (\cref{contour-integrals:lem:components}(ii)), which is unbounded. Every
 other component is disjoint from $C_0$, hence contained in the disc
 $\{\abs c\le R\}$ and bounded. So $C_0$ is
-the only unbounded component. For $\abs c>R$,
+the only unbounded component.
+
+For $\abs c>R$,
 $\frac{\gamma(t)-c}{-c}=1-\frac{\gamma(t)}c$ has positive real part, so
 $\Arg\frac{\gamma(t)-c}{-c}$ (continuous by \cref{power-series:lem:arg})
 plus an argument of $-c$ is a continuous argument
-of $\gamma-c$ that takes the same value at $a$ and $b$; the winding number is
-$0$.
+of $\gamma-c$ that takes the same value at $a$ and $b$; so
+$\wind\gamma c=0$. By (i), the winding number is $0$ on all of $C_0$, and not
+only for $\abs c>R$.
 
 (iii) If $\theta$ is a continuous argument of $\gamma-c$, then
 $t\mapsto\theta(a+b-t)$ is one of $\gamma^--c$, and its total change is
-$-(\theta(b)-\theta(a))$. For a sum, let $\gamma_1$ be defined on $[a,b]$
+$-(\theta(b)-\theta(a))$.
+
+For a sum, let $\gamma_1$ be defined on $[a,b]$
 and $\gamma_2$ on $[b,e]$, and let $\theta_1$, $\theta_2$ be continuous
 arguments of $\gamma_1-c$ and $\gamma_2-c$
 (\cref{contour-integrals:lem:lifting}). Both $\theta_1(b)$ and
@@ -696,19 +777,26 @@ and misses $\gamma^*$, so the value $1$ holds on it by
 \cref{contour-integrals:thm:winding-properties}(i). Outside, the set
 $\{\abs{a-c}>r\}$ is connected (as in the proof of (ii)) and unbounded, so
 it lies in the unbounded component, where the winding number
-is $0$. The path $t\mapsto c+re^{ikt}$, $t\in[0,2\pi]$, winds
-$k$ times around $c$ ($\theta(t)=kt$).
+is $0$. For $k\in\Z$, the path $t\mapsto c+re^{ikt}$, $t\in[0,2\pi]$, has
+winding number $k$ around $c$ ($\theta(t)=kt$).
 \end{example}
 
 \begin{intuition}[In words: the crossing rule]
 \label{contour-integrals:crossing-rule}
 To compute $\wind\gamma c$ by eye, draw a ray from $c$ to infinity that
-crosses $\gamma$ transversally, and count the crossings: $+1$ for each
-crossing where $\gamma$ goes anticlockwise as seen from $c$, $-1$ for each
-clockwise one. Each crossing changes the argument of $\gamma-c$ by a full
-turn ``through the ray''. We do not prove the rule in this generality;
-\cref{contour-integrals:exr:jump} proves its local version: crossing the
-path once changes the winding number by one.
+crosses $\gamma$ transversally, finitely many times, and count the crossings:
+$+1$ for each crossing where $\gamma$ goes anticlockwise as seen from $c$, $-1$
+for each clockwise one.
+
+The reason is the following. Let $\alpha$ be the direction of the ray. Off the
+ray, the argument of $\gamma(t)-c$ that lies in $(\alpha,\alpha+2\pi)$ is
+continuous. At an anticlockwise crossing it falls from $\alpha+2\pi$ to
+$\alpha$; a continuous argument $\theta$ does not fall, so it gains $2\pi$ on
+the other one. At a clockwise crossing it loses $2\pi$.
+
+We do not prove the rule in this generality;
+\cref{contour-integrals:exr:jump} proves a local version: when $c$ crosses a
+straight piece of the path once, the winding number changes by one.
 \end{intuition}
 
 \begin{figure}[ht]
@@ -784,14 +872,18 @@ trained, or to label sample points as inside or outside a shape. For a
 closed polygon $[z_0,\dots,z_n]$ not passing through $c$, following a
 continuous argument along each edge gives
 $\wind\gamma c=\frac1{2\pi}\sum_j\Arg\frac{z_j-c}{z_{j-1}-c}$ (seen from $c$, an
-edge subtends an angle less than $\pi$), a sum of signed angles that is $1$
-inside a simple polygon traversed anticlockwise and $0$ outside. For the
-defective meshes and point clouds of real data, which are not closed, the
-same sum (or its 3D analogue with solid angles) is
-no longer an integer but varies smoothly between $0$
-and $1$; this \emph{generalised winding number} is a robust soft
-inside--outside indicator, widely used to clean data and to define training
-targets.
+edge subtends an angle less than $\pi$). For a polygon without
+self-intersections, traversed anticlockwise, this sum of signed angles,
+divided by $2\pi$, is $1$ inside and $0$ outside.
+
+The defective meshes of real data are often not closed. For them the same
+sum (or its 3D analogue with solid angles) is in general not an integer. This
+\emph{generalised winding number} is a smooth function of $c$ away from the
+mesh. If the gaps are small and the pieces consistently oriented, it is close to $1$ at the points well inside the
+shape and close to $0$ at those well outside; it is therefore used as a soft
+inside--outside indicator (A.~Jacobson, L.~Kavan and O.~Sorkine-Hornung,
+\emph{Robust inside-outside segmentation using generalized winding numbers},
+2013).
 \end{mlthread}
 
 \begin{sources}
@@ -817,14 +909,14 @@ beginning of Chapter~8.
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item The integral of $f$ along a contour $\gamma$ is
+  \item The integral of a continuous $f$ along a contour $\gamma$ is
         $\int_a^bf(\gamma(t))\gamma'(t)\dd t$; it is unchanged by
         reparametrisation, changes sign under reversal, is additive under
         sums, and satisfies
         $\abs{\int_\gamma f}\le\max_{\gamma^*}\abs f\,L(\gamma)$.
   \item If $F'=f$, then $\int_\gamma f=F(\text{end})-F(\text{start})$; on a
-        domain, $f$ has a primitive iff its integrals along closed polygons
-        vanish.
+        domain, a continuous $f$ has a primitive if and only if its integrals
+        along closed polygons vanish.
   \item $\int_{C(c;r)}(z-c)^n\dd z$ is $2\pi i$ for $n=-1$ and $0$ otherwise;
         hence $1/z$ has no primitive and there is no logarithm on
         $\C\setminus\{0\}$.
@@ -865,9 +957,7 @@ $\int_\gamma p=0$ for every closed contour.
 \label{contour-integrals:exr:sqrt}
 Show that there is no continuous $g\colon\C\setminus\{0\}\to\C$ with
 $g(z)^2=z$ for all $z$.
-\hint{a continuous square root would be holomorphic, with $g'=1/(2g)$, by
-the argument of \cref{power-series:thm:log}; or use a continuous argument of
-$g$ along the unit circle.}
+\hint{use a continuous argument of $g$ along the unit circle.}
 \end{exercise}
 
 \begin{exercise}[Product of paths]
@@ -880,8 +970,8 @@ $\wind{\gamma_1}0=\wind{\gamma_2}0$ (the ``dog on a leash'' lemma).
 
 \begin{exercise}[Winding numbers of explicit paths]
 \label{contour-integrals:exr:explicit}
-Compute $\wind\gamma0$ for $\gamma(t)=\cos t+2i\sin t$ (an ellipse) and for
-$\gamma(t)=e^{2it}+\frac12e^{-it}$, $t\in[0,2\pi]$.
+For $t\in[0,2\pi]$, compute $\wind\gamma0$ for $\gamma(t)=\cos t+2i\sin t$ (an
+ellipse) and for $\gamma(t)=e^{2it}+\frac12e^{-it}$.
 \hint{use \cref{contour-integrals:exr:product}; for the second,
 $\gamma(t)=e^{2it}\bigl(1+\frac12e^{-3it}\bigr)$.}
 \end{exercise}
@@ -889,7 +979,7 @@ $\gamma(t)=e^{2it}\bigl(1+\frac12e^{-3it}\bigr)$.}
 \begin{exercise}[Crossing a path]
 \label{contour-integrals:exr:jump}
 Let $\gamma=\gamma_1+[p,q]$ be a closed contour in which the last piece is the
-segment from $p$ to $q$, and let $m$ be its midpoint. Suppose the segment
+segment from $p$ to $q\ne p$, and let $m$ be its midpoint. Suppose the segment
 $[p,q]$ meets $\gamma_1^*$ only at $p$ and $q$. Show that for small $\eps>0$
 the points $c_\pm=m\pm\eps i(q-p)$ satisfy
 $\wind\gamma{c_+}-\wind\gamma{c_-}=1$.
@@ -898,7 +988,7 @@ $\wind\gamma{c_+}-\wind\gamma{c_-}=1$.
 along $[p,q]$, and let $\eps\to0$.}
 \end{exercise}
 
-\begin{exercise}[Integrals along a uniformly continuous family]
+\begin{exercise}[An integral that depends on a point off the path]
 \label{contour-integrals:exr:continuity}
 Let $\gamma$ be a contour and $\varphi$ continuous on $\gamma^*$. Show that
 $F(z)=\int_\gamma\frac{\varphi(w)}{w-z}\dd w$ is continuous on

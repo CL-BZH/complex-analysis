@@ -52,11 +52,12 @@ e^{i(n+1)t}\dd t$, which is $2\pi i$ for $n=-1$ and $0$ for $n\ne-1$.
 \end{essex}
 
 \begin{essthm}[3]{Properties of the contour integral}{contour-integrals:prop:properties}
-Let $\gamma$, $\gamma_1$, $\gamma_2$ be contours, $f$, $g$ continuous on their
-traces and $\lambda\in\C$. The integral is linear in $f$;
+Let $\gamma$, $\gamma_1$, $\gamma_2$ be contours, where $\gamma_2$ starts at
+the final point of $\gamma_1$, and let $f$ be continuous on their traces. The
+integral is linear in $f$;
 $\int_{\gamma^-}f=-\int_\gamma f$ and $\int_{\gamma_1+\gamma_2}f=
-\int_{\gamma_1}f+\int_{\gamma_2}f$; it is unchanged by reparametrisation; and
-(estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le\max_{\gamma^*} \abs
+\int_{\gamma_1}f+\int_{\gamma_2}f$; a reparametrisation changes neither the
+integral nor the length; and (estimation) $\bigl\lvert\int_\gamma f\bigr\rvert\le\max_{\gamma^*} \abs
 f\cdot L(\gamma)$, which rests on $\bigl\lvert\int_a^b\varphi\bigr
 \rvert\le\int_a^b\abs\varphi$ for a continuous $\varphi\colon[a,b]\to\C$
 (\bk{contour-integrals:lem:modulus}).
@@ -141,8 +142,8 @@ in $U$ from $z_0$ to $z$ (\bk{complex-plane:thm:polygonal}); two such polygons
 give the same value, since together they form a closed polygon. For $\ball
 zr\subseteq U$ and $0<\abs h<r$,
 $F(z+h)-F(z)=\int_{[z,z+h]}f=hf(z)+\int_{[z,z+h]} (f(w)-f(z))\dd w$, and by
-the estimation the last integral is at most $\abs
-h\max_{[z,z+h]}\abs{f-f(z)}$, which is $o(\abs h)$ by continuity of $f$. So
+the estimation the last integral has modulus at most $\abs
+h\max_{w\in[z,z+h]}\abs{f(w)-f(z)}$, which is $o(\abs h)$ by continuity of $f$. So
 $F'(z)=f(z)$.
 \end{essproof}
 
@@ -189,13 +190,13 @@ $z$ is the set of points of $U$ joined to $z$ by a staircase path in $U$.
 
 \begin{essthm}[1]{Components of an open set}{contour-integrals:lem:components}
 Let $U\subseteq\C$ be open. Its components are open and connected, two of
-them are equal or disjoint, and every connected subset of $U$ lies in a
-single component.
+them are equal or disjoint, and every non-empty connected subset of $U$ lies
+in a single component.
 \end{essthm}
 
 \begin{essthm}[3]{Properties of the winding number}{contour-integrals:thm:winding-properties}
 Let $\gamma$ be a closed path. The map $c\mapsto\wind\gamma c$ is constant
-on each component of $\C\setminus\gamma^*$; it is $0$ on the unbounded
+on each component of $\C\setminus\gamma^*$; the value is $0$ on the unbounded
 component, of which there is exactly one since $\gamma^*$ is bounded.
 Moreover $\wind{\gamma^-}c=-\wind\gamma c$, and $\wind{\gamma_1+
 \gamma_2}c=\wind{\gamma_1}c+\wind{\gamma_2}c$ for closed paths $\gamma_1$,

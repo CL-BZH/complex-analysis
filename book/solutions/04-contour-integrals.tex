@@ -6,14 +6,15 @@ Contour Integrals and the Winding Number}
 \solution{contour-integrals:exr:compute}
 For $\gamma(t)=re^{it}$, $t\in[0,2\pi]$: $\conj{\gamma(t)}\gamma'(t)
 =re^{-it}\,ire^{it}=ir^2$, so $\int_\gamma\conj z\dd z=2\pi ir^2$. (By the
-fundamental theorem this shows that $\conj z$ has no primitive on any open set
-containing the circle.)
+fundamental theorem this shows that $z\mapsto\conj z$ has no primitive on any
+open set containing the circle.)
 
 Upper half circle, $\gamma(t)=e^{it}$, $t\in[0,\pi]$: $\abs{\gamma(t)}=1$, so
 $\int_\gamma\abs z\dd z=\int_0^\pi ie^{it}\dd t=e^{i\pi}-e^0=-2$. Segment
 $[1,-1]$, $\gamma(t)=1-2t$, $t\in[0,1]$, $\gamma'=-2$:
-$\int_0^1\abs{1-2t}(-2)\dd t=-2\cdot\frac12=-1$. The two values differ, as
-they may, since $\abs z$ is not holomorphic.
+$\int_0^1\abs{1-2t}(-2)\dd t=-2\cdot\frac12=-1$. The two values differ;
+therefore, by Theorem~\ref*{book-contour-integrals:thm:ftc}, $z\mapsto\abs z$
+has no primitive on any open set that contains both paths.
 
 $z^2$ has the primitive $z^3/3$, so along both paths
 $\int z^2\dd z=\frac{(-1)^3-1^3}3=-\frac23$
