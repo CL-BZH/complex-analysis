@@ -73,10 +73,10 @@ of its proof.
     node[pos=0.5, right, font=\small, xshift=1pt] {$r_1$};
   \fill[bookpitfall] (0.75,0.45) circle (1.5pt)
     node[below, font=\small] {$z$};
-  \fill[bookexample] (40:1.5) circle (1.5pt)
-    node[above right, font=\small] {$w$};
+  \fill[bookexample] (40:1.5) circle (1.5pt);
+  \node[bookexample, font=\small, inner sep=0pt] at (32:1.72) {$w$};
   \draw[bookexample, thin] (0.75,0.45) -- (40:1.5);
-  \node[bookaccent, font=\small] at (125:1.82) {$C(c;r)$};
+  \node[bookaccent, font=\small] at (-0.5,0.85) {$C(c;r)$};
 \end{tikzpicture}
 \captionof{figure}{The Cauchy integral formula
 (\cref{cauchy-formula:thm:formula-disc}). The closed disc $\cball cr$
@@ -504,7 +504,7 @@ nothing explains the radius, and the two discs of convergence in $\C$.
   \draw[-{Stealth}] (0,-1.7) -- (0,1.8) node[above] {$\Im$};
   \foreach \y in {1,-1}{\fill[bookpitfall] (0,\y) circle (2pt);}
   \node[bookpitfall, left, font=\small] at (0,1.12) {$i$};
-  \node[bookpitfall, left, font=\small] at (0,-1.12) {$-i$};
+  \node[bookpitfall, left, font=\small] at (0,-1.24) {$-i$};
   \fill (1,0) circle (1pt) node[below right, font=\small, inner sep=1.5pt]
     {$1$};
   \node[font=\small] at (1.4,2.0) {in $\C$};
@@ -513,12 +513,13 @@ nothing explains the radius, and the two discs of convergence in $\C$.
 \captionof{figure}{\Cref{cauchy-formula:ex:radius}. Left: $\frac1{1+x^2}$
 (blue)
 and the partial sums $\sum_{n\le N}(-1)^nx^{2n}=\frac{1-(-x^2)^{N+1}}
-{1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed), computed from this closed
-form. They differ from the function by $\frac{(-x^2)^{N+1}}{1+x^2}$, which
+{1+x^2}$ for $N=4$ (orange) and $N=5$ (dashed red), computed from this
+closed form. They differ from the function by $\frac{(-x^2)^{N+1}}{1+x^2}$, which
 tends to $0$ as $N\to\infty$ for $\abs x<1$; beyond, they fly apart.
-Right: the disc of convergence at $0$ (shaded) is limited by the points
-$\pm i$, near which $\frac1{1+z^2}$ is unbounded; the series at $1$ converges
-on the dashed disc of radius $\sqrt2$.}
+Right: the disc of convergence at $0$ (shaded blue) is limited by the points
+$\pm i$ (red), near which $\frac1{1+z^2}$ is unbounded; the series at $1$
+converges inside the dashed orange circle, of radius $\sqrt2$, which passes
+through the same two points.}
 \label{cauchy-formula:fig:radius}
 \end{minipage}
 \end{center}
@@ -1018,7 +1019,7 @@ not in the domain $\C\setminus\{0\}$
   \node[bookexample, font=\small, above] at (1,0.02) {$1$};
   \node[bookexample, font=\small, above] at (0.5,0.02) {$\frac12$};
   \node[bookexample, font=\small, above] at (-1,0.02) {$-1$};
-  \node[bookaccent, font=\small] at (-0.6,0.7) {$U=\C\setminus\{0\}$};
+  \node[bookaccent, font=\small] at (0.68,-0.7) {$U=\C\setminus\{0\}$};
 \end{tikzpicture}
 \captionof{figure}{The limit point must lie in the domain
 (\cref{cauchy-formula:ex:identity}). Left: the points $\frac1n$, $n\ge2$
@@ -1189,8 +1190,8 @@ $\abs{e^{2it}-1}=\abs{e^{it}}\abs{e^{it}-e^{-it}}=\abs{2i\sin t}$.
 
 \smallskip
 \captionof{figure}{\Cref{cauchy-formula:ex:max}: the level curves
-$\abs{z^2-1}=k$ in the closed unit disc, for $k=\frac12$ (orange, two
-ovals around the zeros $\pm1$), $k=1$ (blue, through the centre) and
+$\abs{z^2-1}=k$ in the closed unit disc, for $k=\frac12$ (orange, the
+parts in the disc of two ovals around the zeros $\pm1$), $k=1$ (blue, through the centre) and
 $k=\frac32$ (red). The value increases from $0$ at $\pm1$ to its maximum
 $2$ at the points $\pm i$ of the boundary circle (black); no point inside
 the disc is a local maximum.}
@@ -1525,28 +1526,34 @@ Math.\ 11 (2011).
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} The Cauchy integral formula (Section~3.6,
-Theorem~3.13, Corollaries~3.15--3.16), infinite differentiability (3.7),
-Liouville and the fundamental theorem of algebra (3.8, Theorem~3.17,
-Corollary~3.18), Morera (3.9, Theorem~3.19), Taylor series (4.3,
-Corollary~4.8, Cauchy's inequality in Corollary~4.10), zeros (4.4,
-Theorem~4.11), the identity theorem (4.5, Theorem~4.12) and the maximum
-modulus theorem (4.6).
+Theorem~3.13 and Corollary~3.15), infinite differentiability (3.7,
+Corollary~3.16), Liouville and the fundamental theorem of algebra (3.8,
+Theorem~3.17, Corollary~3.18), Morera (3.9, Theorem~3.19), Taylor series
+(4.3, Corollary~4.8), the formula for the derivatives (Corollary~4.9),
+Cauchy's inequality (Corollary~4.10), zeros (4.4, Theorem~4.11), the identity
+theorem (4.5, Theorem~4.12) and the maximum modulus theorem (4.6,
+Theorem~4.14).
 
 \textbf{Stewart \& Tall.} Chapter~10: the Cauchy integral formula (10.1),
-Taylor series (10.2), Morera (10.3), Cauchy's estimate (10.4), zeros (10.5),
-extension functions (10.6), local maxima and minima and the maximum modulus
-theorem (10.7--10.8). The homology version is in their Chapter~16 (cycles,
+Taylor series (10.2), Morera (10.3), Cauchy's estimate, Liouville's theorem
+and the fundamental theorem of algebra (10.4), zeros (10.5), extension
+functions (10.6), local maxima and minima and the maximum modulus theorem
+(10.7--10.8). The homology version is in their Chapter~16 (cycles,
 boundaries and homology, with a proof by a grid of rectangles).
 
 \textbf{Stein \& Shakarchi.} Chapter~2, Sections~4--5 (Cauchy's integral
 formulas, Morera, sequences of holomorphic functions, holomorphic functions
-defined by integrals, Schwarz reflection, Runge's theorem), and Chapter~3,
-Section~4 for the maximum modulus principle.
+defined by integrals, Schwarz reflection, Runge's theorem), and Chapter~3:
+Section~4 for the maximum modulus principle, Section~6 for the logarithm of a
+function without zeros on a simply connected domain.
 
-\textbf{Needham.} Chapter~9 (Cauchy's formula and its applications).
+\textbf{Needham.} Chapter~9 (Cauchy's formula, the mean value theorem,
+infinite differentiability and Taylor series); the maximum modulus theorem and
+Liouville's theorem are in Chapter~7 of the same book.
 
-\textbf{Eiderman.} Section~5.4 and Sections~6.4--6.5 (power series expansion
-and uniqueness).
+\textbf{Eiderman.} Section~5.4 (the formula, Liouville, Morera), Section~6.2
+(uniformly convergent series of holomorphic functions) and Sections~6.4--6.5
+(power series expansion, uniqueness, the maximum modulus principle).
 \end{sources}
 
 \begin{chaptersummary}
