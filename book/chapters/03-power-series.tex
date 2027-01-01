@@ -349,7 +349,8 @@ We may take $a=0$: if the theorem holds for $f_0(z)=\sum c_nz^n$ on
 $\ball0R$, then it holds for $f(z)=f_0(z-a)$ on $\ball aR$, since
 $\frac{f(z+h)-f(z)}h=\frac{f_0(z-a+h)-f_0(z-a)}h$.
 
-\emph{Same radius.} $n^{1/n}\to1$ (since $\ln n/n\to0$), so for $\eps>0$
+\emph{Same radius.} $n^{1/n}\to1$ (since $\frac1n\log n\to0$, with the natural
+logarithm), so for $\eps>0$
 and $n$ large, $(1-\eps)\abs{c_n}^{1/n}\le\abs{nc_n}^{1/n}\le(1+\eps)
 \abs{c_n}^{1/n}$, and
 $\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$ (also when it is $0$ or
@@ -745,14 +746,14 @@ surjective onto $\C\setminus\{0\}$.
 \label{power-series:prop:exp-onto}
 $\exp$ maps $\C$ onto $\C\setminus\{0\}$. If $w=\abs we^{i\theta}\ne0$,
 with $\theta$ an argument of $w$, the solutions of $e^z=w$ are exactly the
-numbers $\ln\abs w+i(\theta+2\pi k)$, $k\in\Z$.
+numbers $\log\abs w+i(\theta+2\pi k)$, $k\in\Z$.
 \end{proposition}
 
 \begin{proof}
 $e^z\ne0$ for all $z$ (\cref{power-series:thm:exp}(i)). Let $w\ne0$ and
-$z_0=\ln\abs w+i\theta$. Then $e^{z_0}=e^{\ln\abs w}e^{i\theta}=\abs
+$z_0=\log\abs w+i\theta$. Then $e^{z_0}=e^{\log\abs w}e^{i\theta}=\abs
 we^{i\theta}
-=w$, by \cref{power-series:thm:exp}(i) and since $e^{\ln s}=s$ for $s>0$
+=w$, by \cref{power-series:thm:exp}(i) and since $e^{\log s}=s$ for $s>0$
 (real calculus). If $e^z=w$, then $e^{z-z_0}=e^z/e^{z_0}=1$, so
 $z-z_0\in2\pi i\Z$ (\cref{power-series:thm:periodic}(ii)). Conversely
 $e^{z_0+2\pi ik}=e^{z_0}=w$ (\cref{power-series:thm:periodic}(i)).
@@ -804,7 +805,7 @@ $e^{0.6}\approx1.82$, and the orange line onto the open ray of argument
 $\frac\pi4$ (the origin, drawn as a hollow dot, is not reached); they meet
 at $e^{z_0}$. By \cref{power-series:prop:exp-onto} and
 \cref{power-series:thm:periodic}(iii), each $w\ne0$ is the image of exactly
-one point of the strip, $\ln\abs w+i\Arg w$, and of all its translates by
+one point of the strip, $\log\abs w+i\Arg w$, and of all its translates by
 $2\pi ik$: choosing a logarithm of $w$ means choosing one of them.}
 \label{power-series:fig:exp-strip}
 \end{minipage}
@@ -816,7 +817,7 @@ Let $U\subseteq\C\setminus\{0\}$ be open. A \emph{branch of the logarithm}
 on $U$ is a continuous function $L\colon U\to\C$ with $e^{L(z)}=z$ for all
 $z\in U$. The \emph{principal logarithm} is
 \[
-  \Log z=\ln\abs z+i\Arg z\qquad(z\in\C\setminus(-\infty,0]).
+  \Log z=\log\abs z+i\Arg z\qquad(z\in\C\setminus(-\infty,0]).
 \]
 \end{definition}
 
@@ -865,9 +866,9 @@ $w$ and $L'(w)=1/\exp'(L(w))=1/w$. In particular this holds at $w=b$, an
 arbitrary point of $U$.
 
 (i) $\Log$ is continuous on $\C\setminus(-\infty,0]$ because $z\mapsto
-\ln\abs z$ is (the real logarithm is continuous on $(0,\infty)$) and
+\log\abs z$ is (the real logarithm is continuous on $(0,\infty)$) and
 $\Arg$ is (\cref{power-series:lem:arg}); and
-$e^{\Log z}=e^{\ln\abs z}e^{i\Arg z}=\abs ze^{i\Arg z}=z$. So $\Log$ is a
+$e^{\Log z}=e^{\log\abs z}e^{i\Arg z}=\abs ze^{i\Arg z}=z$. So $\Log$ is a
 branch of the logarithm; by (ii), $\Log$ is holomorphic with $\Log'z=1/z$.
 
 (iii) For $z\in U$, $e^{L_1(z)-L_2(z)}=z/z=1$, so
@@ -909,13 +910,14 @@ logarithm exists on $\C\setminus\{0\}$
 \paragraph{Values of the principal logarithm.} $\Log z$ is the solution
 of $e^\zeta=z$ that lies in the strip of \cref{power-series:fig:exp-strip}.
 For instance $\abs{1+i}=\sqrt2$ and $\Arg(1+i)=\frac\pi4$, so
-$\Log(1+i)=\ln\sqrt2+\frac{i\pi}4=\frac12\ln2+\frac{i\pi}4\approx
-0.347+0.785i$; $\Log(-1-i)=\frac12\ln2-\frac{3i\pi}4$, because
+$\Log(1+i)=\log\sqrt2+\frac{i\pi}4=\frac12\log2+\frac{i\pi}4\approx
+0.347+0.785i$; $\Log(-1-i)=\frac12\log2-\frac{3i\pi}4$, because
 $\Arg(-1-i)=-\frac{3\pi}4$; $\Log i=\frac{i\pi}2$ and $\Log(-i)=
--\frac{i\pi}2$; and for real $x>0$, $\Log x=\ln x$. On the cut
+-\frac{i\pi}2$; and for real $x>0$, $\Log x=\log x$ is the
+natural logarithm. On the cut
 $(-\infty,0]$, $\Log$ is not defined in this book: just above and just
 below a point $-s<0$ of the cut, $\Log$ takes values close to
-$\ln s+i\pi$ and to $\ln s-i\pi$ respectively, so $\Log$ has no continuous
+$\log s+i\pi$ and to $\log s-i\pi$ respectively, so $\Log$ has no continuous
 extension to $-s$ (\cref{power-series:fig:arg}).
 
 \begin{pitfall}[The logarithm does not turn products into sums]
@@ -931,7 +933,7 @@ $\Re z=\abs z\cos\Arg z$, and $\cos\le0$ on $[\frac\pi2,\pi]$: there
 $\cos t=-\cos(\pi-t)$, by $e^{i(\pi-t)}=e^{i\pi}e^{-it}=-e^{-it}$, and
 $\cos>0$ on $[0,\frac\pi2)$, where it has no zero and $\cos0=1$. As
 $\cos$ is even, $\Re z>0$ forces $\abs{\Arg z}<\frac\pi2$.) Then
-$\Log z+\Log w=\ln\abs{zw}+i(\Arg z+\Arg w)$ is a logarithm of $zw$ with
+$\Log z+\Log w=\log\abs{zw}+i(\Arg z+\Arg w)$ is a logarithm of $zw$ with
 imaginary part in $(-\pi,\pi)$, and $\Arg(zw)$ is the only argument of
 $zw$ in that interval. There is no branch of the logarithm on
 $\C\setminus\{0\}$ at all (\cref{ch:contour-integrals}).
