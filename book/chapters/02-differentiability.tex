@@ -386,7 +386,7 @@ with a dilation, or zero (\cref{differentiability:fig:similarity}).
   \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (1,0);
   \draw[very thick, bookexample, -{Stealth}] (0,0) -- (1,1);
   \node[below, font=\small] at (1,0) {$1$};
-  \node[above left, font=\small] at (1,1) {$1+i$};
+  \node[above, font=\small] at (1.1,1) {$1+i$};
   \node[font=\small] at (1.05,-1.0) {$(h_1,h_2)\mapsto(h_1+h_2,h_2)$};
 \end{tikzpicture}
 \hfill
@@ -768,7 +768,8 @@ through $f(a)=2i$, with the tangent vectors $f'(a)\gamma_1'(0)=2+2i$ and
 $f'(a)\gamma_2'(0)=(2+2i)(\frac12+\frac{\sqrt3}2i)\approx-0.73+2.73i$,
 drawn with the same factor $0.8$. Both tangent vectors have been turned by
 $45^\circ$ and stretched by $2\sqrt2$, so the angle between them is still
-$60^\circ$, although the image curves are no longer straight.}
+$60^\circ$, although the image curves are no longer straight. (The scales
+differ: a unit is drawn about half as long on the right as on the left.)}
 \label{differentiability:fig:conformal}
 \end{minipage}
 \end{center}
@@ -786,9 +787,9 @@ $2\sqrt2\approx2.83$.
 
 \begin{center}
 \begin{minipage}{\linewidth}
-\centering
+\noindent
 \begin{tikzpicture}
-\begin{axis}[name=L, width=5.6cm, height=5.6cm, axis lines=left,
+\begin{axis}[width=5.6cm, height=5.6cm, axis lines=left,
   xmin=-0.1, xmax=2.2, ymin=-0.1, ymax=2.2, xtick={1,2}, ytick={1,2},
   title={$z=x+iy$}, axis equal image]
   \foreach \c in {0.5,1,1.5}{
@@ -796,8 +797,10 @@ $2\sqrt2\approx2.83$.
     \addplot[thick, bookexample, domain=0:2, samples=2] ({x},{\c});}
   \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(1,1)};
 \end{axis}
-\begin{axis}[at={(L.east)}, anchor=west, xshift=1.2cm, width=7.2cm,
-  height=5.6cm, axis lines=left, xmin=-4.2, xmax=4.2, ymin=-0.2,
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5.6cm, axis lines=left, xmin=-4.2, xmax=4.2, ymin=-0.2,
   ymax=6.4, xtick={-4,-2,0,2,4}, ytick={0,2,4,6}, title={$w=z^2$},
   axis equal image]
   \foreach \c in {0.5,1,1.5}{
@@ -813,7 +816,7 @@ the grid of vertical lines $x=c$ (blue) and horizontal lines $y=c$
 (orange), $c=\frac12,1,\frac32$, $0\le x,y\le2$. Their images are the
 parabolas $(c^2-t^2,2ct)$ and $(t^2-c^2,2ct)$, computed from the formula.
 They still cross at right angles, as \cref{differentiability:thm:conformal}
-predicts away from $0$; the point $1+i$ goes to $2i$. At the origin the
+predicts away from $0$; the point $1+i$ goes to $2i$ (black dots). At the origin the
 right angle between the axes is doubled to a straight angle.}
 \label{differentiability:fig:square}
 \end{minipage}
@@ -862,9 +865,9 @@ and a parabola of one family meets a parabola of the other at right angles
 \begin{sources}
 \textbf{Sasane \& Sasane.} Their Chapter~2: complex differentiability
 (Section~2.1, Definition~2.1, Lemma~2.1, Propositions~2.2--2.3, conjugation
-in Example~2.12), the Cauchy--Riemann equations (2.2, Theorems~2.4--2.5,
+in Examples~2.2 and~2.12), the Cauchy--Riemann equations (2.2, Theorems~2.4--2.5,
 constant modulus in Example~2.10), and the geometric meaning of the
-derivative (2.3). They write $\mathcal O(U)$ too.
+derivative (2.3; the Wirtinger derivatives are in Exercise~2.28). They write $\mathcal O(U)$ too.
 
 \textbf{Stewart \& Tall.} Their Chapter~4: basic results (4.1), the
 Cauchy--Riemann equations (4.2), connected sets and differentiability (4.3,
@@ -878,9 +881,10 @@ Conformality is in their Section~13.2.
 
 \textbf{Needham.} Chapter~4 (the amplitwist concept) and Chapter~5 (further
 geometry of differentiation), with vivid pictures of what the
-Cauchy--Riemann equations mean.
+Cauchy--Riemann equations mean (Sections~4.8 and~5.1).
 
-\textbf{Eiderman.} Chapter~3, Sections~3.1 and~3.3.
+\textbf{Eiderman.} Chapter~3: the derivative and the Cauchy--Riemann equations
+(3.1), harmonic functions (3.2), the geometric meaning of the derivative (3.3).
 \end{sources}
 
 \begin{chaptersummary}
