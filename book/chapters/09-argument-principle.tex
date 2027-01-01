@@ -6,11 +6,13 @@
 \begin{chapterintro}
 If $f$ has a zero of order $m$ at $a$, then $f'/f$ has a simple pole at $a$ with
 residue $m$; at a pole of order $m$ the residue is $-m$. The residue theorem
-applied to $f'/f$ therefore \emph{counts} zeros minus poles inside a contour,
-and the count equals the number of times the image curve $f\circ\gamma$ winds
-around $0$. This \emph{argument principle} has a robust corollary, Rouché's
-theorem: a perturbation that is small on the contour does not change the number
-of zeros inside. From it follow the local structure of holomorphic maps (near
+applied to $f'/f$ therefore \emph{counts} zeros minus poles inside a contour
+$\gamma$, and the count equals the number of times the image curve
+$f\circ\gamma$ winds around $0$.
+
+This \emph{argument principle} has a robust corollary, Rouché's theorem: a
+perturbation that is small on the contour does not change the number of zeros
+inside. From it follow the local structure of holomorphic maps (near
 a zero of order $m$ of $f-w_0$, $f$ takes each value $w\ne w_0$ close to $w_0$
 exactly $m$ times), the open mapping theorem, the holomorphy of
 inverse functions, and Hurwitz's theorem on limits of non-vanishing or
@@ -24,13 +26,20 @@ You will learn:
         inverses;
   \item Hurwitz's theorem.
 \end{itemize}
-\prerequisites{\cref{ch:residues}.}
+\prerequisites{\cref{ch:residues}; orders of zeros, the identity theorem and
+holomorphic logarithms (\cref{ch:cauchy-formula}), poles and meromorphic
+functions (\cref{ch:laurent}).}
 \end{chapterintro}
 
 % =====================================================================
 \section{The argument principle}
 \label{argument-principle:sec:principle}
 % =====================================================================
+
+How many zeros does a function have in a given region? The idea of this section
+is to replace the function $f$ by a function whose residues are the orders of
+the zeros and poles of $f$, and to let the residue theorem add them up. First we
+give zeros and poles a common bookkeeping.
 
 Let $f$ be meromorphic on a domain $U$, with poles $P$, and not identically
 zero. Then $U\setminus P$ is a domain (\cref{laurent:lem:discrete}) on which
@@ -45,41 +54,61 @@ $\ord_a(f)=-m$ if $f$ has a pole of order $m$ at $a$, and $\ord_a(f)=0$
 otherwise.
 \end{definition}
 
-In every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, with $h$ holomorphic
-and $h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}). For
-example, for
+In every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, $z\ne a$, with $h$
+holomorphic and $h(a)\ne0$ (\cref{cauchy-formula:prop:order,laurent:thm:poles}).
+For example, for
 \[
   f(z)=\frac{(z-1)^2}{z(z+2)^3}:\qquad
   \ord_1(f)=2,\quad\ord_0(f)=-1,\quad\ord_{-2}(f)=-3,
 \]
-and $\ord_a(f)=0$ at every other point $a$. The order is additive:
-if $f=(z-a)^mh$ and $g=(z-a)^nk$ near $a$ with $h(a)\ne0$ and $k(a)\ne0$,
-then $fg=(z-a)^{m+n}hk$ and $h(a)k(a)\ne0$, so
-$\ord_a(fg)=\ord_a(f)+\ord_a(g)$; likewise $\ord_a(f/g)=\ord_a(f)-\ord_a(g)$. (Here $fg$ and $f/g$ are
-meromorphic once their removable singularities are removed,
-\cref{laurent:prop:meromorphic}.)
+and $\ord_a(f)=0$ at every other point $a$.
+
+The order is additive. Let $f(z)=(z-a)^mh(z)$ and $g(z)=(z-a)^nk(z)$ near $a$
+with $h(a)\ne0$ and $k(a)\ne0$. Then $f(z)g(z)=(z-a)^{m+n}h(z)k(z)$ and
+$\frac{f(z)}{g(z)}=(z-a)^{m-n}\frac{h(z)}{k(z)}$, where $hk$ and $h/k$ are
+holomorphic near $a$ and not $0$ at $a$. So
+\[
+  \ord_a(fg)=\ord_a(f)+\ord_a(g),\qquad
+  \ord_a(f/g)=\ord_a(f)-\ord_a(g).
+\]
+(Here $fg$ and $f/g$ are meromorphic once their removable singularities are
+removed, \cref{laurent:prop:meromorphic}.)
 
 \begin{lemma}[Logarithmic derivative]
 \label{argument-principle:lem:log-derivative}
-If $f(z)=(z-a)^mh(z)$ near $a$, with $h$ holomorphic and $h(a)\ne0$, then
-$\frac{f'}f=\frac m{z-a}+\frac{h'}h$ for $z\ne a$
-near $a$. So $f'/f$ has a simple pole with
-residue $m$ at $a$ if $m\ne0$, and for $g$ holomorphic at $a$,
-$\Res\bigl(g\frac{f'}f,a\bigr)=m\,g(a)$.
+Let $m\in\Z$ and $f(z)=(z-a)^mh(z)$ for $z\ne a$ near $a$, with $h$ holomorphic
+at $a$ and $h(a)\ne0$. Then, for $z\ne a$ near $a$,
+\[
+  \frac{f'(z)}{f(z)}=\frac m{z-a}+\frac{h'(z)}{h(z)}.
+\]
+So $f'/f$ has a simple pole with residue $m$ at $a$ if $m\ne0$, and for $g$
+holomorphic at $a$, $\Res\bigl(g\frac{f'}f,a\bigr)=m\,g(a)$.
 \end{lemma}
 
 \begin{proof}
 Since $h(a)\ne0$ and $h$ is continuous, $h\ne0$ on a disc $\ball ar$, so
 $h'/h$ is holomorphic there ($h'$ is holomorphic,
-\cref{cauchy-formula:thm:taylor}). On $\ball ar\setminus\{a\}$,
-$f'=m(z-a)^{m-1}h+(z-a)^mh'$; dividing by $f=(z-a)^mh$ gives the formula.
-So $g\frac{f'}f=\frac{mg}{z-a}+g\frac{h'}h$, where $g\frac{h'}h$ is
-holomorphic at $a$ and contributes no residue. Writing
-$g(z)=g(a)+(z-a)g_1(z)$ with $g_1$ holomorphic at $a$
-(\cref{cauchy-formula:thm:taylor}), $\frac{mg}{z-a}=\frac{mg(a)}{z-a}+mg_1$,
-whose residue at $a$ is $mg(a)$. For $g=1$ and $m\ne0$, this is a simple
-pole with residue $m$.
+\cref{cauchy-formula:thm:taylor}). On $\ball ar\setminus\{a\}$ the product rule
+gives
+\[
+  f'(z)=m(z-a)^{m-1}h(z)+(z-a)^mh'(z),
+\]
+and division by $f(z)=(z-a)^mh(z)$ gives the formula.
+
+Multiply the formula by $g$. The term $g\frac{h'}h$ is holomorphic at $a$ and
+contributes no residue. For the other term write $g(z)=g(a)+(z-a)g_1(z)$ with
+$g_1$ holomorphic at $a$ (\cref{cauchy-formula:thm:taylor}). Then
+\[
+  \frac{m\,g(z)}{z-a}=\frac{m\,g(a)}{z-a}+m\,g_1(z),
+\]
+whose residue at $a$ is $m\,g(a)$. For $g=1$ and $m\ne0$, the singularity of
+$f'/f$ at $a$ is a simple pole with residue $m$.
 \end{proof}
+
+For example $f=\sin$ has a simple zero at every point $n\pi$, $n\in\Z$, and
+$\frac{f'}f=\frac\cos\sin=\cot$ has there a simple pole with residue $1$. For
+$f(z)=\frac1{z^3}$ we get $\frac{f'(z)}{f(z)}=\frac{-3z^{-4}}{z^{-3}}=-\frac3z$:
+the pole of order $3$ gives the residue $-3$.
 
 \begin{intuition}
 The \emph{logarithmic derivative} $\frac{f'}f$ (formally the derivative of
@@ -108,15 +137,21 @@ and with the winding number of $\Gamma$.
 \end{theorem}
 
 \begin{proof}
-The set $P$ of poles has no limit point in $U$, so $U\setminus P$ is a domain
-(\cref{laurent:lem:discrete}), on which $f$ is holomorphic and not
-identically zero. Its zeros have no limit point in $U\setminus P$
-(\cref{cauchy-formula:thm:identity}), nor at a pole, near which there is no
-zero because $\abs f\to\infty$ there (\cref{laurent:thm:poles}). So
-the set $S$ of zeros and poles has no limit point in $U$, and $gf'/f$ is
+We apply the residue theorem to $g\frac{f'}f$. Its singularities are among the
+zeros and poles of $f$; let $S$ be the set of these zeros and poles.
+
+\emph{Step 1: $S$ has no limit point in $U$.} The set $P$ of poles has no limit
+point in $U$, so $U\setminus P$ is a domain (\cref{laurent:lem:discrete}), on
+which $f$ is holomorphic and not identically zero. Therefore, by
+\cref{cauchy-formula:thm:identity}, the zeros of $f$ have no limit point in
+$U\setminus P$. A pole is not a limit point of zeros either:
+$\abs{f(z)}\to\infty$ at a pole (\cref{laurent:thm:poles}), so there is no zero
+near it. Hence $S$ has no limit point in $U$.
+
+\emph{Step 2: the residue theorem.} The function $g\frac{f'}f$ is
 holomorphic on $U\setminus S$. The cycle $\Gamma$ lies in $U\setminus S$
-and is homologous to zero in $U$. By the residue theorem
-(\cref{residues:thm:residue}), only finitely many $a\in S$ have
+and is homologous to zero in $U$. Therefore, by
+\cref{residues:thm:residue}, only finitely many $a\in S$ have
 $\wind\Gamma a\ne0$, and
 \[
   \frac1{2\pi i}\int_\Gamma g\frac{f'}f
@@ -129,15 +164,25 @@ $S$, $\ord_a(f)=0$; so the sum may be extended to all of
 $U\setminus\Gamma^*$.
 \end{proof}
 
-\paragraph{A check on an example.} Let $f(z)=\frac{(z-1)^2}{z(z+2)^3}$ and
-$\Gamma=C(0;\frac32)$. The zero $1$ (order $2$) and the pole $0$ (order
-$1$) are inside the circle, and the pole $-2$ is outside. The theorem
-gives $\frac1{2\pi i}\int_\Gamma\frac{f'}f=2-1=1$. Directly: by the
-additivity of the logarithmic derivative,
-$\frac{f'(z)}{f(z)}=\frac2{z-1}-\frac1z-\frac3{z+2}$, and
-$\frac1{2\pi i}\int_{C(0;3/2)}\frac{\dd z}{z-a}$ is $1$ for $a=1$ and
-$a=0$ and $0$ for $a=-2$ (\cref{contour-integrals:ex:winding-circle}); the
+\begin{example}[A check]
+\label{argument-principle:ex:check}
+Let $f(z)=\frac{(z-1)^2}{z(z+2)^3}$ and $\Gamma=C(0;\frac32)$. The zero $1$
+(order $2$) and the pole $0$ (order $1$) are inside the circle, and the pole
+$-2$ is outside. The theorem gives
+\[
+  \frac1{2\pi i}\int_\Gamma\frac{f'}f=2-1=1 .
+\]
+Directly: the three factors $(z-1)^2$, $z^{-1}$, $(z+2)^{-3}$ give
+\[
+  \frac{f'(z)}{f(z)}=\frac2{z-1}-\frac1z-\frac3{z+2}.
+\]
+The integral $\frac1{2\pi i}\int_{C(0;3/2)}\frac{\dd z}{z-a}$ is $1$ for $a=1$
+and $a=0$, and $0$ for $a=-2$ (\cref{contour-integrals:ex:winding-circle}); the
 sum is $2-1-0=1$.
+
+With $g(z)=z$ the zeros and poles are not counted but added up, with their
+orders: $\frac1{2\pi i}\int_\Gamma z\frac{f'(z)}{f(z)}\dd z=2\cdot1-1\cdot0=2$.
+\end{example}
 
 \begin{remark}[Why ``argument'']
 \label{argument-principle:rem:argument}
@@ -158,23 +203,72 @@ So let $\gamma$ wind once around each point of a region contained in $U$, and
 not around the other points off $\gamma^*$. Then the number of zeros minus
 the number of poles of $f$ in the region, counted with order, is the number
 of turns made by the argument of $f(z)$ as $z$ goes once around $\gamma$.
-For example $f(z)=z^2$ maps the unit circle $t\mapsto e^{it}$ to
-$t\mapsto e^{2it}$, which goes twice around $0$: the double zero at $0$.
-The count can be read off a plot of $f\circ\gamma$
-(\cref{argument-principle:fig:locating}). The \emph{Nyquist criterion} of
-control theory uses it in this way: from a plot of the open-loop transfer
-function $L$ along the imaginary axis, closed by a large half circle in the
-right half-plane, it computes the number of zeros of $1+L$ in the right
-half-plane minus the number of poles of $L$ there; the zeros of $1+L$ are
-poles of the closed loop, and those in the right half-plane make it
-unstable (\AA str\"om and Murray, \emph{Feedback Systems}, the
-chapter on frequency domain analysis).
 \end{remark}
+
+For example $f(z)=z^2$ maps the unit circle $t\mapsto e^{it}$ to
+$t\mapsto e^{2it}$, which goes twice around $0$: the double zero at $0$. If the
+double zero splits into two simple zeros inside the circle, the number of turns
+stays $2$ (\cref{argument-principle:fig:turns}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=1.35]
+  \draw[-{Stealth}] (-1.5,0) -- (1.65,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-1.4) -- (0,1.6) node[above, font=\small] {$\Im$};
+  \draw[bookaccent, thick] (0,0) circle (1);
+  \draw[bookaccent, thick, -{Stealth[length=2mm]}] (40:1) arc (40:47:1);
+  \fill[bookpitfall] (0,0) circle (1.4pt)
+    node[below right, font=\small, inner sep=2pt] {$0$};
+  \fill[bookpitfall] (-0.5,0) circle (1.4pt)
+    node[above, font=\small, inner sep=3pt] {$-\frac12$};
+  \fill (1,0) circle (1.3pt) node[above right, font=\small, inner sep=2pt]
+    {$1$};
+  \node[bookaccent, font=\small] at (1.0,0.98) {$\gamma$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
+    \draw[-{Stealth}] (-1.6,0) -- (2.1,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-1.7) -- (0,1.9) node[above, font=\small] {$\Im$};
+  \draw[bookaccent, thick] plot[domain=0:360, samples=181, smooth]
+    ({cos(2*\x)+0.5*cos(\x)},{sin(2*\x)+0.5*sin(\x)});
+  \foreach \a in {30,150,270}{
+    \draw[bookaccent, thick, -{Stealth[length=2mm]}]
+      ({cos(2*\a)+0.5*cos(\a)},{sin(2*\a)+0.5*sin(\a)}) --
+      ({cos(2*\a+4)+0.5*cos(\a+2)},{sin(2*\a+4)+0.5*sin(\a+2)});}
+  \fill[bookpitfall] (0,0) circle (1.6pt)
+    node[below right, font=\small, inner sep=2pt] {$0$};
+    \fill (1.5,0) circle (1.5pt) node[below right, font=\small, inner sep=3pt]
+    {$\frac32$};
+  \node[bookaccent, font=\small] at (-1.0,1.35) {$f\circ\gamma$};
+\end{tikzpicture}
+\captionof{figure}{The argument principle for
+$f(z)=z^2+\frac z2=z\bigl(z+\frac12\bigr)$. Left: the unit circle
+$\gamma(t)=e^{it}$ (blue) and the two zeros $0$ and $-\frac12$ of $f$ inside it
+(red). Right: the image $f\circ\gamma$ (blue), which starts at $f(1)=\frac32$
+and goes twice around $0$ (red), once on the outer loop and once on the inner
+one: two zeros, two turns.}
+\label{argument-principle:fig:turns}
+\end{minipage}
+\end{center}
+
+\paragraph{The Nyquist criterion.} So the number of zeros can be read off a plot
+of $f\circ\gamma$. Control theory uses the argument principle in this way: from
+a plot of the open-loop transfer function $L$ along the imaginary axis, closed
+by a large half circle in the right half-plane, the \emph{Nyquist criterion}
+computes the number of zeros of $1+L$ in the right half-plane minus the number
+of poles of $L$ there. The zeros of $1+L$ are poles of the closed loop, and
+those in the right half-plane make it unstable (\AA str\"om and Murray,
+\emph{Feedback Systems}, the chapter on frequency domain analysis).
 
 % =====================================================================
 \section{Rouché's theorem}
 \label{argument-principle:sec:rouche}
 % =====================================================================
+
+To find the zeros of a complicated function one compares it with a simple one.
+When do two functions have the same number of zeros in a region? We first say
+which cycles count every zero of a region exactly once.
 
 \begin{definition}[A cycle bounding a set]
 \label{argument-principle:def:bounds}
@@ -187,6 +281,7 @@ of zeros of $f$ in $D$, counted with order.
 
 The set $D$ is contained in $V$, because $\wind\Gamma z=0$ for $z\notin V$.
 
+\bookroom{0.2\textheight}
 \begin{proposition}[Counting zeros in a bounded set]
 \label{argument-principle:prop:counting}
 \leavevmode
@@ -216,13 +311,20 @@ other points off $\Gamma^*$. So the sum is $N_D(f)$.
 \end{proof}
 
 In the rest of this chapter, when the open set is clear, we say simply that
-\emph{$\Gamma$ bounds $D$}. Besides circles, the cycle
-$C(0;R)-C(0;r)$ bounds the annulus $\{r<\abs z<R\}$ in every open set
-containing the closed annulus (p.~\pageref{cauchy-formula:fig:annulus-cycle}),
-and the boundary of a rectangle bounds the open rectangle in every open set
-containing the closed rectangle (\cref{residues:lem:rectangle}). The
-notion depends on $V$: the unit circle bounds $\D$ in $\C$, but it bounds
-nothing in $\C\setminus\{0\}$, where it is not homologous to zero.
+\emph{$\Gamma$ bounds $D$}. Besides circles, there are two other examples.
+\begin{itemize}
+  \item The cycle $C(0;R)-C(0;r)$ bounds the annulus $\{r<\abs z<R\}$ in every
+        open set containing the closed annulus
+        (p.~\pageref{cauchy-formula:fig:annulus-cycle}).
+  \item The boundary of a rectangle bounds the open rectangle in every open set
+        containing the closed rectangle (\cref{residues:lem:rectangle}).
+\end{itemize}
+A circle described twice bounds nothing, because its winding number takes the
+value $2$. And the notion depends on $V$: the unit circle bounds $\D$ in $\C$,
+but it bounds nothing in $\C\setminus\{0\}$, where it is not homologous to zero.
+
+Rouché's theorem says that a function $g$ close to $f$ on $\Gamma^*$, where
+``close'' is measured against $\abs f$, has as many zeros in $D$ as $f$.
 
 \begin{theorem}[Rouché]
 \label{argument-principle:thm:rouche}
@@ -240,12 +342,15 @@ $\abs{f(z)}>\abs{f(z)-g(z)}\ge0$, so $f(z)\ne0$; and $g(z)\ne0$, since
 $g(z)=0$ would give $\abs{f(z)}<\abs{f(z)}$. In particular $f$ and $g$
 are not identically zero.
 
-\emph{Step 2: the quotient stays near $1$.} The set $V$ of points
-of $U$ where neither $f$ nor $g$ vanishes is open, contains $\Gamma^*$, and
-$h=g/f$ is holomorphic on $V$ and has no zero there. Dividing the
-hypothesis by $\abs{f(z)}$ gives $\abs{1-h(z)}<1$ on $\Gamma^*$. By
-continuity of $h$, the set $W=\{z\in V:\abs{1-h(z)}<1\}$ is open, and it
-contains $\Gamma^*$.
+\emph{Step 2: the quotient stays near $1$.} Let $V$ be the set of the points
+of $U$ where neither $f$ nor $g$ vanishes. The set $V$ is open and contains
+$\Gamma^*$, and $h=g/f$ is holomorphic on $V$ and has no zero there. Dividing
+the hypothesis by $\abs{f(z)}$ gives
+\[
+  \abs{1-h(z)}=\frac{\abs{f(z)-g(z)}}{\abs{f(z)}}<1\qquad(z\in\Gamma^*).
+\]
+Let $W=\{z\in V:\abs{1-h(z)}<1\}$. This set contains $\Gamma^*$, and it is open
+because $h$ is continuous.
 
 \emph{Step 3: $\int_\Gamma\frac{h'}h=0$.}
 On $W$, $h$ takes values in the disc
@@ -261,22 +366,24 @@ $\frac{g'}g=\frac{f'}f+\frac{h'}h$. Integrating over $\Gamma$ and using
 \[
   N_D(g)-N_D(f)=\frac1{2\pi i}\int_\Gamma\frac{g'}g
   -\frac1{2\pi i}\int_\Gamma\frac{f'}f
-  =\frac1{2\pi i}\int_\Gamma\frac{h'}h=0 .
+    =\frac1{2\pi i}\int_\Gamma\frac{h'}h=0 . \qedhere
 \]
 \end{proof}
 
 \begin{intuition}
 If $\Gamma$ is a single closed contour $\gamma$, $N_D(f)$ is the number of
 turns of the curve $f\circ\gamma$ around $0$
-(\cref{argument-principle:rem:argument}). Think of a person walking a dog
-around a tree planted at $0$: the person is at $f(z)$, the dog at $g(z)$,
-and the leash has the length $\abs{f(z)-g(z)}$. If the leash is always
-shorter than the distance $\abs{f(z)}$ from the person to the tree, the
-dog cannot go round the tree on its own: the person and the dog make the
-same number of turns around the tree. The left panel of
-\cref{argument-principle:fig:locating} shows such a walk: the person is at
-$f(z)=3z$ and the dog at $g(z)=z^5+3z+1$ while $z$ runs once round the unit
-circle (the polynomial of \cref{argument-principle:ex:locating} below).
+(\cref{argument-principle:rem:argument}).
+
+Think of a person walking a dog around a tree planted at $0$: the person is at
+$f(z)$, the dog at $g(z)$, and the leash has the length $\abs{f(z)-g(z)}$. If
+the leash is always shorter than the distance $\abs{f(z)}$ from the person to
+the tree, the dog cannot go round the tree on its own: the person and the dog
+make the same number of turns around the tree.
+
+The left panel of \cref{argument-principle:fig:locating} shows such a walk: the
+person is at $f(z)=3z$ and the dog at $g(z)=z^5+3z+1$ while $z$ runs once round
+the unit circle (the polynomial of \cref{argument-principle:ex:locating} below).
 \end{intuition}
 
 \begin{center}
@@ -291,7 +398,15 @@ circle (the polynomial of \cref{argument-principle:ex:locating} below).
   \addplot[thick, bookexample, dashed, domain=0:360, samples=120]
     ({3*cos(x)},{3*sin(x)});
   \addplot[thick, bookaccent, domain=0:360, samples=300]
-    ({cos(5*x)+3*cos(x)+1},{sin(5*x)+3*sin(x)});
+        ({cos(5*x)+3*cos(x)+1},{sin(5*x)+3*sin(x)});
+  \draw[gray] (axis cs:0,0) -- (axis cs:2.819,1.026);
+  \draw[bookkey, very thick] (axis cs:2.819,1.026) -- (axis cs:3.645,2.011);
+  \fill[bookexample] (axis cs:2.819,1.026) circle (2pt);
+  \fill[bookaccent] (axis cs:3.645,2.011) circle (2pt);
+  \node[bookexample, font=\small, anchor=north west, inner sep=2pt]
+    at (axis cs:2.85,1.0) {$3z$};
+  \node[bookaccent, font=\small, anchor=south west, inner sep=2pt]
+    at (axis cs:3.6,2.05) {$p(z)$};
   \addplot[only marks, mark=*, mark size=1.5pt, bookpitfall]
     coordinates {(0,0)};
 \end{axis}
@@ -317,24 +432,29 @@ $p(z)=z^5+3z+1$, plotted from the formula. The first image winds once
 around $0$ (red), the second five times: $p$ has one zero in the unit
 disc and five in $\ball02$. Rouché's theorem reads these numbers off
 without drawing the curves. In the left panel the dashed orange circle is
-the image of $\abs z=1$ under the dominant term $3z$: the point $p(z)$ of the
-blue curve is at distance at most $2$ from the point $3z$ of the circle of
-radius $3$, so both curves make the same number of turns around $0$.}
+the image of $\abs z=1$ under the dominant term $3z$. The leash from $3z$ to
+$p(z)$ (purple, drawn for $z=e^{i\pi/9}$) has length at most $2$, less than the
+distance $3$ from $3z$ to $0$ (grey), so both curves make the same number of
+turns around $0$.}
 \label{argument-principle:fig:locating}
 \end{minipage}
 \end{center}
 
 The inequality is used as $\abs{f-g}<\abs f$ with $g=f+(\text{small})$: a
-dominant term $f$, whose zeros are known, controls the zeros of $g$. The
-dominant term depends on the contour: for $z^5+3z+1$ it is $3z$ on the unit
+dominant term $f$, whose zeros are known, controls the zeros of $g$.
+
+The dominant term depends on the contour: for $z^5+3z+1$ it is $3z$ on the unit
 circle and $z^5$ on $\abs z=2$
 (\cref{argument-principle:ex:locating,argument-principle:fig:locating}).
 
 \begin{pitfall}[The inequality must hold on the whole contour]
 \label{argument-principle:rouche-strict}
-Let $f(z)=z$ and $D=\D$, bounded by the unit circle. For $g(z)=z-2$,
-$\abs{f-g}=2>1=\abs f$ on the circle, and indeed $N_D(f)=1$ but
-$N_D(g)=0$: a large perturbation can push a zero out of $D$. For
+Let $f(z)=z$ and $D=\D$, bounded by the unit circle.
+
+For $g(z)=z-2$, $\abs{f-g}=2>1=\abs f$ on the circle, and indeed $N_D(f)=1$ but
+$N_D(g)=0$: a large perturbation can push a zero out of $D$.
+
+For
 $g(z)=z-1$, $\abs{f-g}=1=\abs f$ on the circle: the inequality is not
 strict, and $g$ has its zero \emph{on} the contour, where zeros cannot be
 counted.
@@ -350,15 +470,24 @@ where in $D$ the zeros are.
 
 \begin{example}[Locating zeros]
 \label{argument-principle:ex:locating}
-(a) $p(z)=z^5+3z+1$. On $\abs z=1$, take $f(z)=3z$ and $g=p$:
-$\abs{p(z)-3z}=\abs{z^5+1}\le\abs z^5+1=2<3=\abs{3z}$. The function $3z$
-has exactly one zero in the unit disc (a simple zero at $0$), so $p$ has
-exactly one zero in the unit disc, and it is simple. On
-$\abs z=2$, take $f(z)=z^5$:
-$\abs{p(z)-z^5}=\abs{3z+1}\le3\cdot2+1=7<32=\abs{z^5}$. The function $z^5$
-has five zeros in $\ball02$ (the zero $0$, of order $5$), so all five
-zeros of $p$ lie in $\ball02$. By Rouch\'e's theorem $p$ has no zero on the
-circle $\abs z=1$; hence $5-1=4$ zeros lie in the annulus $1<\abs z<2$.
+(a) Let $p(z)=z^5+3z+1$. On $\abs z=1$ the largest term is $3z$; take $f(z)=3z$
+and $g=p$:
+\[
+  \abs{p(z)-3z}=\abs{z^5+1}\le\abs z^5+1=2<3=\abs{3z}.
+\]
+The function $3z$ has exactly one zero in the unit disc (a simple zero at $0$);
+therefore, by Rouch\'e's theorem, $p$ has exactly one zero in the unit disc, and
+it is simple.
+
+On $\abs z=2$ the largest term is $z^5$; take $f(z)=z^5$:
+\[
+  \abs{p(z)-z^5}=\abs{3z+1}\le3\cdot2+1=7<32=\abs{z^5}.
+\]
+The function $z^5$ has five zeros in $\ball02$ (the zero $0$, of order $5$), so
+all five zeros of $p$ lie in $\ball02$.
+
+By Rouch\'e's theorem $p$ has no zero on the circle $\abs z=1$; hence $5-1=4$
+zeros lie in the annulus $1<\abs z<2$.
 
 (b) The fundamental theorem of algebra again:
 let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
@@ -368,7 +497,9 @@ $k\le n-1$,
   \abs{p(z)-z^n}\le\sum_{k=0}^{n-1}\abs{a_k}r^k
   \le r^{n-1}\sum_{k=0}^{n-1}\abs{a_k}<r^{n-1}\cdot r=\abs{z^n};
 \]
-so $p$ has $n$ zeros in $\ball0r$, counted with order, like $z^n$. This also
+so $p$ has $n$ zeros in $\ball0r$, counted with order, like $z^n$.
+
+This also
 bounds the zeros: since $r$ is any number larger than
 $\max(1,\sum_k\abs{a_k})$, they all have modulus at most
 $\max(1,\sum_k\abs{a_k})$.
@@ -377,15 +508,24 @@ $\max(1,\sum_k\abs{a_k})$.
 \begin{mlthread}[Counting eigenvalues with contour integrals]
 If $A$ is an $n\times n$ matrix with
 characteristic polynomial $p(z)=\det(zI-A)$,
-then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$
-(triangularise, or use Jacobi's
-formula for the derivative of a determinant). So, for a cycle $\Gamma$ that
+then $\frac{p'(z)}{p(z)}=\operatorname{tr}\bigl((zI-A)^{-1}\bigr)$. Indeed $A$
+is similar to an upper triangular matrix with its eigenvalues
+$\lambda_1,\dots,\lambda_n$ on the diagonal. So $p(z)=\prod_j(z-\lambda_j)$, and
+$(zI-A)^{-1}$ is similar to an upper triangular matrix with the numbers
+$\frac1{z-\lambda_j}$ on the diagonal; both sides are equal to
+$\sum_j\frac1{z-\lambda_j}$.
+
+So, for a cycle $\Gamma$ that
 bounds a set $D$ in $\C$ and contains no eigenvalue of $A$,
 \[
   \frac1{2\pi i}\int_\Gamma\operatorname{tr}\bigl((zI-A)^{-1}\bigr)\dd z
 \]
 is the number of eigenvalues of $A$ in $D$, counted with their algebraic
-multiplicity. A linear recurrence $x_t=Ax_{t-1}$, the linear part of an RNN
+multiplicity. For $A=\begin{bsmallmatrix}1/2&1\\0&2\end{bsmallmatrix}$ the trace
+is $\frac1{z-1/2}+\frac1{z-2}$, and the integral over the unit circle is
+$1+0=1$: one of the two eigenvalues is in $\D$.
+
+A linear recurrence $x_t=Ax_{t-1}$, the linear part of an RNN
 or the recurrence of a discretised state-space sequence model, is
 asymptotically stable ($x_t\to0$ for every $x_0$) if and only if all the
 eigenvalues lie in the open unit disc. If no eigenvalue is on the unit
@@ -406,6 +546,11 @@ and the method of T.~Sakurai and H.~Sugiura (J.\ Comput.\ Appl.\ Math.\ 159
 \label{argument-principle:sec:local}
 % =====================================================================
 
+What does a holomorphic function look like near a point $z_0$? If
+$f'(z_0)\ne0$, it is close to a similarity, and we expect it to take each value
+near $f(z_0)$ once. If $f'(z_0)=0$, the function $z\mapsto z^2$ at $0$ shows
+that values can be taken twice. Rouché's theorem gives the general answer.
+
 \begin{theorem}[Local mapping theorem]
 \label{argument-principle:thm:local}
 Let $f$ be holomorphic and non-constant on a disc around $z_0$, $w_0=f(z_0)$,
@@ -419,8 +564,11 @@ that every $\rho\in(0,\rho_0)$ has such a $\delta$.
 
 The model is $f(z)=z^m$ at $z_0=0$, $w_0=0$: every $w\ne0$ has exactly $m$
 $m$-th roots (\cref{complex-plane:thm:roots}), all different, at the
-vertices of a regular polygon (\cref{argument-principle:fig:local}). The
-theorem says that every non-constant holomorphic function on a domain
+vertices of a regular polygon (\cref{argument-principle:fig:local}). Here every
+$\rho>0$ will do, with $\delta=\rho^m$: the $m$ roots of $w$ have modulus
+$\abs w^{1/m}$, which is less than $\rho$ when $\abs w<\rho^m$.
+
+The theorem says that every non-constant holomorphic function on a domain
 behaves in this way near every point, with an $m$ that depends on the point.
 
 \begin{proof}
@@ -506,6 +654,26 @@ triple solution $z_0$.}
 \end{minipage}
 \end{center}
 
+\begin{example}[The order depends on the point]
+\label{argument-principle:ex:cos}
+Let $f=\cos$.
+
+\emph{At $z_0=0$.} Here $w_0=1$ and $\cos z-1=-\frac{z^2}2+\cdots$ has a zero of
+order $m=2$. So near $0$ each value $w\ne1$ close to $1$ is taken exactly twice.
+The two solutions are opposite, because the cosine is even:
+\[
+  \cos z=0.99:\ z\approx\pm0.1415,\qquad
+  \cos z=1.01:\ z\approx\pm0.1413\,i .
+\]
+The second pair comes from $\cos(iy)=\cosh y$. On the real line the value $0.99$
+is taken twice near $0$ and the value $1.01$ not at all; in $\C$ there is no
+such difference.
+
+\emph{At $z_0=\frac\pi2$.} Here $w_0=0$ and
+$f'(\frac\pi2)=-\sin\frac\pi2=-1\ne0$, so $m=1$: near $\frac\pi2$ each value
+close to $0$ is taken exactly once.
+\end{example}
+
 The case $m=1$ gives a criterion for local injectivity.
 
 \begin{corollary}[Local injectivity]
@@ -518,8 +686,9 @@ $z_0$ on which $f$ is injective if and only if $f'(z_0)\ne0$.
 Let $f'(z_0)\ne0$. Then $f$ is not constant near $z_0$, and the zero $z_0$ of
 $f-w_0$, $w_0=f(z_0)$, has order $m=1$. With $\rho,\delta$ from
 \cref{argument-principle:thm:local}, every value $w\in\ball{w_0}\delta$ is
-taken exactly once in $\ball{z_0}\rho$. So $f$ is injective on the open
-neighbourhood $\ball{z_0}\rho\cap f^{-1}(\ball{w_0}\delta)$ of $z_0$.
+taken exactly once in $\ball{z_0}\rho$ (the value $w_0$ at $z_0$ only). So $f$
+is injective on the open neighbourhood $\ball{z_0}\rho\cap
+f^{-1}(\ball{w_0}\delta)$ of $z_0$.
 
 Let $f'(z_0)=0$, and let $N$ be a neighbourhood of $z_0$. If $f$ is constant
 near $z_0$, then $f$ is not injective on $N$. Otherwise the order of the zero
@@ -552,12 +721,19 @@ and let $m$ be the order of the zero of $f-w_0$ at $z_0$.
 \end{proposition}
 
 \begin{proof}
-(i) Write $f-w_0=(z-z_0)^mh$ with $h$ holomorphic and $h(z_0)\ne0$
-(\cref{cauchy-formula:prop:order}). On a disc around $z_0$ on which $h$ has
-no zero, $h=k^m$ for a holomorphic function $k$
+(i) Write $f(z)-w_0=(z-z_0)^mh(z)$ with $h$ holomorphic near $z_0$ and
+$h(z_0)\ne0$ (\cref{cauchy-formula:prop:order}). We take an $m$-th root of each
+factor. On a disc around $z_0$ on which $h$ has no zero, there is a holomorphic
+function $k$ with $k^m=h$
 (\cref{cauchy-formula:cor:log-simply-connected}; a disc is simply
-connected). Let $\varphi(z)=(z-z_0)k(z)$. Then $f=w_0+\varphi^m$,
-$\varphi(z_0)=0$ and $\varphi'(z_0)=k(z_0)\ne0$. By
+connected).
+
+Let $\varphi(z)=(z-z_0)k(z)$. Then
+\[
+  \varphi(z)^m=(z-z_0)^mk(z)^m=(z-z_0)^mh(z)=f(z)-w_0,
+\]
+$\varphi(z_0)=0$ and $\varphi'(z_0)=k(z_0)\ne0$, because
+$\varphi'(z)=k(z)+(z-z_0)k'(z)$. By
 \cref{argument-principle:cor:injective}, $\varphi$ is injective on a smaller
 disc around $z_0$.
 
@@ -567,9 +743,10 @@ disc around $z_0$.
   \frac{f(\gamma(t))-w_0}{t^m}=\Bigl(\frac{\varphi(\gamma(t))}t\Bigr)^m
   \longrightarrow\bigl(\varphi'(z_0)\gamma'(0)\bigr)^m .
 \]
-Since $t^m>0$, the direction $\frac{f(\gamma(t))-w_0}{\abs{f(\gamma(t))-w_0}}$
-from $w_0$ to the image point tends to the direction of this limit: the image
-curve leaves $w_0$ in the direction of $(\varphi'(z_0)\gamma'(0))^m$.
+Since $t^m>0$ for $t>0$, the direction
+$\frac{f(\gamma(t))-w_0}{\abs{f(\gamma(t))-w_0}}$ from $w_0$ to the image point
+tends to the direction of this limit: the image curve leaves $w_0$ in the
+direction of $(\varphi'(z_0)\gamma'(0))^m$.
 
 Let $\gamma_1,\gamma_2$ be two such curves, and let $\alpha$ be the angle from
 the first to the second, that is, an argument of $\gamma_2'(0)/\gamma_1'(0)$
@@ -583,6 +760,52 @@ For $m\ge2$, they are multiplied by $m$, and $f$ is not conformal at $z_0$.
 For example $f(z)=z^2$ maps the positive real axis and the positive imaginary
 axis, which leave $0$ at a right angle, to the positive and the negative real
 axis, which leave $0$ at the angle $\pi$.
+
+For a function that is not itself a power, take $f(z)=z^2+z^3=z^2(1+z)$ at
+$z_0=0$: $m=2$, $h(z)=1+z$, and $\varphi(z)=z\,(1+z)^{1/2}$ on $\D$, with the
+principal power. The two segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$
+leave $0$ at the angle $\frac\pi4$. Their images
+\[
+  f(\gamma_1(t))=t^2+t^3,\qquad f(\gamma_2(t))=it^2+e^{3i\pi/4}t^3
+\]
+leave $0$ in the directions of $1$ and $i$: at the angle $\frac\pi2$
+(\cref{argument-principle:fig:angles}).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\noindent
+\begin{tikzpicture}[scale=2]
+  \draw[-{Stealth}] (-0.5,0) -- (1.4,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,1.2) node[above, font=\small] {$\Im$};
+  \draw[bookaccent, very thick] (0,0) -- (1,0)
+    node[pos=0.75, below, font=\small] {$\gamma_1$};
+  \draw[bookexample, very thick] (0,0) -- (45:1)
+    node[pos=0.8, above left, font=\small, inner sep=2pt] {$\gamma_2$};
+  \draw (0.32,0) arc (0:45:0.32);
+  \node[font=\small] at (22.5:0.48) {$\frac\pi4$};
+  \fill (0,0) circle (0.7pt) node[below left, font=\small, inner sep=2pt] {$0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.4]
+  \draw[-{Stealth}] (-1.1,0) -- (2.4,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,2.0) node[above, font=\small] {$\Im$};
+  \draw[bookaccent, very thick] (0,0) -- (2,0)
+    node[pos=0.75, below, font=\small] {$f\circ\gamma_1$};
+  \draw[bookexample, very thick] plot[domain=0:1, samples=60, smooth]
+    ({-0.70711*\x^3},{\x^2+0.70711*\x^3});
+  \node[bookexample, font=\small, left] at (-0.42,1.1) {$f\circ\gamma_2$};
+  \draw (0.28,0) -- (0.28,0.28) -- (0,0.28);
+  \node[font=\small] at (0.5,0.5) {$\frac\pi2$};
+  \fill (0,0) circle (1pt) node[below left, font=\small, inner sep=2pt] {$0$};
+\end{tikzpicture}
+\captionof{figure}{Angles are multiplied by $m=2$ at the critical point $0$ of
+$f(z)=z^2+z^3$ (\cref{argument-principle:prop:normal-form}). Left: two segments
+$\gamma_1$ (blue) and $\gamma_2$ (orange) of length $1$ that leave $0$ at the
+angle $\frac\pi4$. Right: their images leave $0$ at the angle $\frac\pi2$; the
+orange image is a curve that is tangent to the imaginary axis at $0$.}
+\label{argument-principle:fig:angles}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Open mapping theorem]
 \label{argument-principle:thm:open}
@@ -598,15 +821,17 @@ is not constant on any disc around $z_0$.
 In \cref{argument-principle:thm:local} take $\rho$ so small that
 $\ball{z_0}\rho\subseteq V$, and the corresponding $\delta$. The order $m$ is
 at least $1$, so every $w\in\ball{w_0}\delta\setminus\{w_0\}$ is a value of
-$f$ on $V$, and so is $w_0=f(z_0)$. Hence
-$\ball{w_0}\delta\subseteq f(V)$; therefore $f(V)$ is open.
+$f$ on $V$, and so is $w_0=f(z_0)$. Hence $\ball{w_0}\delta\subseteq f(V)$:
+every point $w_0$ of $f(V)$ is the centre of a disc contained in $f(V)$;
+therefore $f(V)$ is open.
 \end{proof}
 
 The maximum modulus principle (\cref{cauchy-formula:thm:maximum}) is a
 consequence: if $\abs f$ had a local maximum at $z_0$ for a non-constant $f$,
 the image of a small disc would be an open set containing $w_0=f(z_0)$ and
 contained in $\cball0{\abs{w_0}}$. This is impossible: an open set containing
-$w_0$ contains points of modulus larger than $\abs{w_0}$ (\cref{argument-principle:exr:open-max}).
+$w_0$ contains points of modulus larger than $\abs{w_0}$
+(\cref{argument-principle:exr:open-max}).
 
 \begin{pitfall}[Real functions are different]
 \label{argument-principle:real-contrast}
@@ -621,13 +846,20 @@ $x\mapsto x^3$ is injective on $\R$ although its derivative vanishes at
 $0$. The complex function $z\mapsto z^3$ is not injective near $0$: each
 $w\ne0$ has three cube roots (\cref{argument-principle:cor:injective}).
 
-\emph{Constant functions.} The hypothesis ``non-constant'' is needed: a
-constant function maps every non-empty open set to a single point, which is
-not open. The word ``domain'' is needed for the same reason: on the union of
+\emph{The hypotheses of the theorem.} The hypothesis ``non-constant'' is needed:
+a constant function maps every non-empty open set to a single point, which is
+not open.
+
+The word ``domain'' is needed for the same reason: on the union of
 two disjoint discs, the function equal to $z$ on the first and to $0$ on the
 second is holomorphic and not constant, but it maps the second disc to a
 single point.
 \end{pitfall}
+
+\bookroom{0.25\textheight}
+The open mapping theorem has an important consequence: the inverse of an
+injective holomorphic function is automatically continuous, and then
+holomorphic.
 
 \begin{theorem}[Inverse functions]
 \label{argument-principle:thm:inverse}
@@ -647,34 +879,56 @@ Let $z_0\in U$. Since $f$ is injective on a disc around $z_0$, $f'(z_0)\ne0$
 by \cref{argument-principle:cor:injective}.
 
 \emph{Step 2: the inverse is continuous and holomorphic.}
-For every open $V\subseteq U$, the set $f(V)$ is open: by
-\cref{argument-principle:thm:open} applied on each disc contained in $V$
-(a domain on which $f$, being injective, is non-constant), $f(V)$ is a union
-of open sets. In
-particular $f(U)$ is open. And $f(V)$ is the preimage of $V$ under the map
-$f^{-1}\colon f(U)\to U$; so the preimage of every open set under $f^{-1}$
-is open, that is,
-$f^{-1}$ is continuous. Then \cref{differentiability:prop:inverse}, with
+First, $f(V)$ is open for every open $V\subseteq U$. Indeed $V$ is a union of
+discs; each disc is a domain on which $f$, being injective, is non-constant, so
+its image is open by \cref{argument-principle:thm:open}; and $f(V)$ is the union
+of these images. In particular $f(U)$ is open.
+
+Now $f(V)$ is also the preimage of $V$ under the map $f^{-1}\colon f(U)\to U$.
+So the preimage under $f^{-1}$ of every open set is open, that is, $f^{-1}$ is
+continuous. Then \cref{differentiability:prop:inverse}, with
 $f'\ne0$ from Step~1, gives the
 holomorphy of $f^{-1}$ and the formula for its derivative.
 
 \emph{Step 3: the integral formula.}
 Let $w\in f(\ball{z_0}\rho)$ and $a=f^{-1}(w)\in\ball{z_0}\rho$. Choose
 $\rho_1>\rho$ with $\ball{z_0}{\rho_1}\subseteq U$
-(Step~1 of the proof of \cref{cauchy-formula:thm:formula-disc}). On the
-domain $\ball{z_0}{\rho_1}$, the function $f-w$ has exactly one zero, the
-point $a$, because $f$ is injective; the zero is simple, because
-$(f-w)'(a)=f'(a)\ne0$; and it is not on the circle $C(z_0;\rho)$. Apply
+(Step~1 of the proof of \cref{cauchy-formula:thm:formula-disc}).
+
+On the domain $\ball{z_0}{\rho_1}$, the function $f-w$ has exactly one zero, the
+point $a$, because $f$ is injective. The zero is simple, because
+$(f-w)'(a)=f'(a)\ne0$, and it is not on the circle $C(z_0;\rho)$.
+
+Apply
 \cref{argument-principle:thm:argument} to the function $f-w$, whose
 logarithmic derivative is $\frac{f'}{f-w}$, with $g(z)=z$ and
 $\Gamma=C(z_0;\rho)$, which is homologous to zero in this domain
 (\cref{argument-principle:prop:counting}(i)) and winds once around $a$:
 \[
   \frac1{2\pi i}\int_{C(z_0;\rho)}z\,\frac{f'(z)}{f(z)-w}\dd z
-  =1\cdot\ord_a(f-w)\cdot g(a)=a=f^{-1}(w).
+    =1\cdot\ord_a(f-w)\cdot g(a)=a=f^{-1}(w). \qedhere
 \]
 \end{proof}
 
+\begin{example}[Two inverses]
+\label{argument-principle:ex:inverse}
+(a) The function $f(z)=z^2$ is injective on the half-plane
+$U=\{\Re z>0\}$, because $z^2=\zeta^2$ means $\zeta=\pm z$, and $-z\notin U$. A
+point $z=re^{i\theta}$ with $\abs\theta<\frac\pi2$ goes to $r^2e^{2i\theta}$
+with $\abs{2\theta}<\pi$; so $f(U)$ is the slit plane $\C\setminus(-\infty,0]$,
+and $f^{-1}$ is the principal square root. The theorem gives again
+\[
+  (f^{-1})'(w)=\frac1{f'(\sqrt w)}=\frac1{2\sqrt w}.
+\]
+
+(b) The integral formula can be followed by hand for $f(z)=2z+1$, whose inverse
+is $f^{-1}(w)=\frac{w-1}2$. Here $\frac{zf'(z)}{f(z)-w}=\frac{2z}{2z+1-w}$ has
+the only pole $a=\frac{w-1}2$, simple, with residue $\frac{2a}2=a$
+(\cref{residues:prop:computing}(ii)); so the integral along a circle that
+contains $a$ in its interior, divided by $2\pi i$, is $a=f^{-1}(w)$.
+\end{example}
+
+\bookroom{0.17\textheight}
 \begin{pitfall}[A non-vanishing derivative gives only local injectivity]
 \label{argument-principle:local-global}
 The theorem says: injective $\Rightarrow$ $f'\ne0$ everywhere. The converse
@@ -689,6 +943,10 @@ depends on $z_0$; injectivity on a given domain is a global property.
 \section{Hurwitz's theorem}
 \label{argument-principle:sec:hurwitz}
 % =====================================================================
+
+What becomes of the zeros of functions $f_n$ when $f_n\to f$? For large $n$ the
+function $f_n$ is a small perturbation of $f$, and Rouché's theorem applies on
+every circle on which $f$ has no zero.
 
 \begin{theorem}[Hurwitz]
 \label{argument-principle:thm:hurwitz}
@@ -718,6 +976,8 @@ The circle $C(c;r)$ bounds $\ball cr$ in $U$
 theorem (\cref{argument-principle:thm:rouche}),
 $N_{\ball cr}(f_n)=N_{\ball cr}(f)$ for $n\ge n_0$.
 
+This proves the first statement; the other two are proved by contradiction.
+
 (i) Suppose that $f\not\equiv0$ and $f(c)=0$ for some $c\in U$. The zero
 $c$ is isolated (\cref{cauchy-formula:thm:identity}), so there is $r>0$
 with $\cball cr\subseteq U$ and $f\ne0$ on $\cball cr\setminus\{c\}$, in
@@ -726,31 +986,45 @@ $N_{\ball cr}(f_n)=N_{\ball cr}(f)\ge1$ for large $n$: $f_n$ has a zero in
 $\ball cr$, a
 contradiction.
 
-(ii) Suppose $f$ is non-constant and $f(a)=f(b)=w$ with $a\ne b$. The functions
-$f_n-f_n(b)$ have no zero in the domain $U\setminus\{b\}$
-(\cref{laurent:lem:discrete}; by injectivity), and
-converge to $f-w$ uniformly on its compact subsets (since $f_n(b)\to f(b)$).
-By (i), $f-w$, which is not identically zero, has no zero in $U\setminus\{b\}$.
-But $f(a)=w$, a contradiction.
+(ii) Suppose that every $f_n$ is injective, that $f$ is not constant, and that
+$f(a)=f(b)=w$ with $a\ne b$. We apply (i) to the functions $g_n=f_n-f_n(b)$ on
+$U\setminus\{b\}$, which is a domain by \cref{laurent:lem:discrete}.
+\begin{itemize}
+  \item The function $g_n$ has no zero in $U\setminus\{b\}$: $g_n(z)=0$ means
+        $f_n(z)=f_n(b)$, hence $z=b$, because $f_n$ is injective.
+  \item On a compact set $K\subseteq U\setminus\{b\}$, $g_n\to f-w$ uniformly,
+        because
+        \[
+          \abs{g_n(z)-(f(z)-w)}\le\max_K\abs{f_n-f}+\abs{f_n(b)-f(b)}
+          \longrightarrow0 .
+        \]
+\end{itemize}
+Therefore, by (i), $f-w$ has no zero in $U\setminus\{b\}$ or is identically zero
+there. The second case is excluded, because $f$ is not constant; but $f(a)-w=0$
+with $a\in U\setminus\{b\}$, a contradiction.
 \end{proof}
 
 \begin{intuition}
 If the limit $f$ is not identically zero, zeros cannot appear in the limit: a
 zero of $f$ in $U$ is the limit of zeros of the $f_n$. Zeros of the $f_n$ that
 stay in a compact subset of $U$ do not disappear either: the limit of a
-subsequence of them is a zero of $f$. But zeros can escape through the
+subsequence of them is a zero of $f$.
+
+But zeros can escape through the
 boundary: on $U=\D$, the functions $f_n(z)=z-\bigl(1-\frac1n\bigr)$ have the
 zero $1-\frac1n\in\D$, and their uniform limit $z-1$ has no zero in $\D$.
 
 Both exceptional cases
 of (i) and (ii) occur: the functions $f_n(z)=\frac{e^z}n$ have no zero and
 tend to $0$; the functions $f_n(z)=\frac zn$ are injective and tend to the
-constant $0$. On the real line zeros do appear in the limit: the functions
+constant $0$.
+
+On the real line zeros do appear in the limit: the functions
 $x^2+\frac1n$ have no real zero, and their uniform limit $x^2$ on $[-1,1]$
-has one. In $\C$ no zero has appeared: $z^2+\frac1n$ has the two zeros
-$\pm\frac i{\sqrt n}$, which tend to the double zero $0$ of $z^2$, in
-agreement with the count $N_{\ball0r}(f_n)=N_{\ball0r}(f)=2$ for
-$f_n(z)=z^2+\frac1n$, $f(z)=z^2$, $r>0$ and $n>\frac1{r^2}$.
+has one. In $\C$ no zero has appeared: $f_n(z)=z^2+\frac1n$ has the two zeros
+$\pm\frac i{\sqrt n}$, which tend to the double zero $0$ of $f(z)=z^2$. This
+agrees with the theorem: $N_{\ball0r}(f_n)=N_{\ball0r}(f)=2$ for $r>0$ and
+$n>\frac1{r^2}$.
 \end{intuition}
 
 \begin{sources}
@@ -804,22 +1078,31 @@ theorem).
 \label{argument-principle:exr:count}
 How many zeros does $z^7-4z^3+z-1$ have in $\ball01$? In $\ball02$? How many
 zeros does $e^z-3z$ have in $\ball01$, and are they real?
+\hint{use Rouch\'e's theorem; look for the term that dominates on each circle.
+For the last question, study $e^x-3x$ on $[0,1]$.}
 \end{exercise}
 
 \begin{exercise}[Fixed points]
 \label{argument-principle:exr:fixed}
 Let $f$ be holomorphic on a neighbourhood of $\cball01$ with $\abs{f(z)}<1$ for
 $\abs z=1$. Show that $f$ has exactly one fixed point in $\ball01$.
+\hint{the fixed points are the zeros of $f(z)-z$; compare this function with
+$-z$ on the unit circle.}
 \end{exercise}
 
 \begin{exercise}[Consequences of the open mapping theorem]
 \label{argument-principle:exr:open-max}
-(a) Deduce the maximum modulus principle from the open mapping theorem.
-(b) Show that if $f$ is holomorphic on a
-domain $U$ and $\Re f$ has a local maximum,
-then $f$ is constant.
-(c) Show that if $f$ is holomorphic on a domain $U$ and $f(U)$ lies on a line or
-a circle, then $f$ is constant.
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Deduce the maximum modulus principle from the open mapping theorem.
+  \item Show that if $f$ is holomorphic on a domain $U$ and $\Re f$ has a local
+        maximum, then $f$ is constant.
+  \item Show that if $f$ is holomorphic on a domain $U$ and $f(U)$ lies on a
+  line
+        or a circle, then $f$ is constant.
+\end{enumerate}
+\hint{if $f$ is not constant, $f(U)$ contains a small disc around each of its
+points.}
 \end{exercise}
 
 \begin{exercise}[Stationary autoregressive models]
@@ -831,6 +1114,8 @@ lie in $\ball01$. Show that
 this holds when $\sum_k\abs{\phi_k}<1$. Give an example with $n=2$ where
 $\sum\abs{\phi_k}>1$ and the model is still stationary, so the condition is not
 necessary.
+\hint{compare $p(z)$ with $z^n$ on the unit circle. For the example, choose two
+zeros in $\ball01$ and expand.}
 \end{exercise}
 
 \begin{exercise}[Partial sums of the exponential]
@@ -838,6 +1123,7 @@ necessary.
 Let $s_n(z)=\sum_{k=0}^n\frac{z^k}{k!}$. Show
 that for every $R>0$, $s_n$ has no zero in
 $\ball0R$ for $n$ large enough. Where are the $n$ zeros of $s_n$, then?
+\hint{Hurwitz's theorem; the exponential has no zero.}
 \end{exercise}
 
 \begin{exercise}[Lagrange inversion]
@@ -862,4 +1148,7 @@ $\frac1{2\pi i}\int_{C(0;R)}z^k\frac{p'(z)}{p(z)}\dd z=\sum_jz_j^k$
 for $k\ge0$. For
 $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$, deduce $\sum_jz_j=-a_{n-1}$ by expanding
 $\frac{p'}p$ at $\infty$.
+\hint{for the second part, $\frac1{z-z_j}=\sum_{k\ge0}\frac{z_j^k}{z^{k+1}}$ for
+$\abs z>\abs{z_j}$; multiply $\frac{p'}p$ by $p$ and compare the coefficients of
+$z^{n-2}$.}
 \end{exercise}
