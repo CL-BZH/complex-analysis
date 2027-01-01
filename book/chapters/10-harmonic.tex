@@ -347,7 +347,7 @@ $\frac{4+0+0+0}4=1$ (\cref{harmonic:fig:mean}).
   \node[bookexample, font=\small, above left, inner sep=3pt] at (1,1.02) {$u=0$};
   \node[bookexample, font=\small, below left, inner sep=3pt] at (1,-1.02)
     {$u=0$};
-  \node[bookexample, font=\small, left, inner sep=3pt] at (-0.25,0.2) {$u=0$};
+  \node[bookexample, font=\small, left, inner sep=3pt] at (-0.36,0.16) {$u=0$};
 \end{tikzpicture}
 \captionof{figure}{The mean value property for $u=x^2-y^2$ on the circle
 $C(1;1)$ (orange). The values at four equally spaced points of the circle are
@@ -376,7 +376,8 @@ circle is not $u(2)=\log2$. To compute the mean, note that $\abs{e^{-it}}=1$, so
 So the mean of $u$ over $C(2;3)$ is the mean over the unit circle of the
 function $\zeta\mapsto\log\abs{3+2\zeta}$. This function is harmonic on
 $\ball0{\frac32}$, where $3+2\zeta\ne0$; therefore, by \cref{harmonic:thm:mvp},
-its mean over the unit circle is its value at $0$, which is $\log3$.
+its mean over the unit circle is its value at $0$, which is $\log3$, not
+$\log2$.
 \end{pitfall}
 
 A function with a maximum at $c$ cannot be the mean of its values on small
@@ -535,6 +536,7 @@ Explicitly,
   \qquad
   P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}.
 \]
+
 \emph{The first formula.} Multiply numerator and denominator by
 $\conj{\zeta-z}=\bar\zeta-\bar z$ and use $\zeta\bar\zeta=1$:
 \[
