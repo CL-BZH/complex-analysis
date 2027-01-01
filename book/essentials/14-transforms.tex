@@ -189,8 +189,8 @@ formula $x_n=\frac{\phi^n-\psi^n}{\sqrt5}$.
   \item Sign conventions differ: here $\hat f(\xi)=\int f(x)e^{-ix\xi}
         \dd x$ and the inverse carries $\frac1{2\pi}$; the computation of
         \bk{residues:ex:cauchy} uses $e^{+ix\xi}$, an inverse transform.
-  \item Laplace transforms vanish at infinity: $\abs F\le\frac M{\Re s-
-        c}$ (\bk{transforms:thm:laplace}), so no continuous $f$ of
+  \item A Laplace transform tends to $0$ as $\Re s\to+\infty$:
+        $\abs{F(s)}\le\frac M{\Re s-c}$ (\bk{transforms:thm:laplace}), so no continuous $f$ of
         exponential order has $\Lap f=1$.
   \item A pole of order $m\ge2$ on the imaginary axis signals growth, a
         term $ct^{m-1}e^{s_kt}$ with $c\ne0$ (\bk{transforms:prop:stability}
