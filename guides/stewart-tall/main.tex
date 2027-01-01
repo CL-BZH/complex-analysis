@@ -9,6 +9,9 @@
 \input{../../tex/packages}
 \input{../../tex/style}
 \usepackage{longtable}
+% text columns of the tables: ragged right
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\extrarowheight}{3pt}   % space above each row of a table
 \externaldocument[book-]{../../book/main}
 
 % A reference to the book "Complex Analysis": \bookref{label} prints the
@@ -19,9 +22,27 @@
 % An exercise of Stewart & Tall solved in full, restated in our words:
 %   \begin{stexercise}{2.7}{Title} ... \end{stexercise}
 %   \solutionhead ...
-\newtcolorbox{stexercise}[2]{bookbox=bookdef,
+% The box is kept on the page of the first lines of its solution.
+\newtcolorbox{stexercise}[2]{bookbox=bookdef, after=\par\nobreak\vskip4pt,
   title={#1\ifstrempty{#2}{}{\ (#2)}}}
 \newcommand{\solutionhead}{\par\smallskip\noindent\textbf{Solution.}\ }
+
+% A small drawing of a set of the plane, for |x|, |y| <= 3, with its name below:
+%   \stpanel{(i)}{<tikz commands>}
+\newcommand{\stpanel}[2]{%
+  \begin{tikzpicture}[scale=0.5]
+    \useasboundingbox (-3.3,-3.9) rectangle (3.5,3.5);
+    \begin{scope}
+      \clip (-3,-3) rectangle (3,3);
+      #2
+    \end{scope}
+    \draw[-{Stealth}, thin] (-3.2,0) -- (3.3,0);
+    \draw[-{Stealth}, thin] (0,-3.2) -- (0,3.3);
+    \foreach \k in {-2,-1,1,2}{
+      \draw[thin] (\k,-0.08) -- (\k,0.08);
+      \draw[thin] (-0.08,\k) -- (0.08,\k);}
+    \node[font=\small] at (0,-3.6) {#1};
+  \end{tikzpicture}}
 
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}
 
