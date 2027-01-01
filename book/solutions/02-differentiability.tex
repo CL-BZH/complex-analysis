@@ -12,7 +12,7 @@ $f'=u_x+iv_x$ there.
 
 (a) $u=x^2$, $v=y^2$: $u_x=2x$, $v_y=2y$, $u_y=0$, $v_x=0$. The equations
 read $2x=2y$ and $0=0$. So $f$ is complex differentiable exactly on the line
-$y=x$, with $f'(x+ix)=2x$. It is holomorphic on no open set, since the line
+$y=x$, with $f'(x+ix)=2x$. It is holomorphic on no non-empty open set, since the line
 contains no disc.
 
 (b) $z\Re z=(x+iy)x$, so $u=x^2$, $v=xy$: $u_x=2x$, $v_y=x$, $u_y=0$,
@@ -117,18 +117,29 @@ over $\R$, $v$ runs over $\R$, so the image is the whole parabola. On the
 line $y=b$, $z=x+ib$, $u=x^2-b^2$ and $v=2bx$, so $x=v/(2b)$ and
 $u=\frac{v^2}{4b^2}-b^2$, again the whole parabola.
 
-The two lines meet at right angles at $a+ib\ne0$, where the derivative $2z$
-does not vanish; by Theorem~\ref*{book-differentiability:thm:conformal} the
-image curves meet at right angles at $(a+ib)^2$. Directly: at the common
-point $v_0=2ab$, the first parabola has slope $\frac{du}{dv}=-\frac{v_0}{2a^2}
-=-\frac ba$ and the second $\frac{du}{dv}=\frac{v_0}{2b^2}=\frac ab$; as
-curves $u=u(v)$ their tangent vectors $(1,-\frac ba)$ and $(1,\frac ab)$ in the
-$(v,u)$-plane have dot product $1-1=0$.
+\emph{The common points.} At a common point,
+$a^2-\frac{v^2}{4a^2}=\frac{v^2}{4b^2}-b^2$, that is,
+$a^2+b^2=\frac{v^2}4\bigl(\frac1{a^2}+\frac1{b^2}\bigr)
+=\frac{v^2}4\cdot\frac{a^2+b^2}{a^2b^2}$, so $v^2=4a^2b^2$ and $v=\pm2ab$; then
+$u=a^2-b^2$. The two points are $(a+ib)^2=a^2-b^2+2iab$, the image of the common
+point $a+ib$ of the two lines, and its conjugate $(a-ib)^2=(-a+ib)^2$, the image
+of a point of the first line and of another point of the second one.
+
+\emph{The angles.} As curves $u=u(v)$ the parabolas have the slopes
+$\frac{du}{dv}=-\frac v{2a^2}$ and $\frac{du}{dv}=\frac v{2b^2}$. Their tangent
+vectors in the $(v,u)$-plane are $\bigl(1,-\frac v{2a^2}\bigr)$ and
+$\bigl(1,\frac v{2b^2}\bigr)$, with the dot product
+$1-\frac{v^2}{4a^2b^2}$, which is $0$ for $v=\pm2ab$. So the parabolas meet at
+right angles at both points.
+
+At $(a+ib)^2$ this is also a case of
+Theorem~\ref*{book-differentiability:thm:conformal}: the two lines meet at right
+angles at $a+ib\ne0$, where the derivative $2z$ does not vanish.
 
 % ---------------------------------------------------------------------
 \solution{differentiability:exr:converse}
 For $z\ne0$, the hypothesis with $h=1$, $k=z$ says that $L(z)/L(1)$ and $z/1$
-have the same argument, so $L(z)=\mu(z)L(1)z$ with $\mu(z)>0$. ($L(1)\ne0$
+have the same arguments, so $L(z)=\mu(z)L(1)z$ with $\mu(z)>0$. ($L(1)\ne0$
 since $L$ is invertible.) We show that $\mu$ is constant.
 
 If $t\in\R\setminus\{0\}$, linearity gives $L(tz)=tL(z)$, so

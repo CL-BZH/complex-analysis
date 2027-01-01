@@ -4,7 +4,7 @@ is complex differentiable when its difference quotient has a limit as $h$
 tends to $0$ in $\C$, from every direction at once. In coordinates this
 is real differentiability plus the Cauchy--Riemann equations, that is,
 $\partial f/\partial\conj z=0$: the differential is a rotation composed
-with a dilation. Hence holomorphic maps preserve angles where $f'\ne0$, and
+with a dilation, or zero. Hence holomorphic maps preserve angles where $f'\ne0$, and
 a holomorphic function on a domain with zero derivative, or with constant
 real part, imaginary part or modulus, is constant.}
 
@@ -16,8 +16,20 @@ complex differentiable at $a$ if the limit
 $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h$, over $h\in\C\setminus\{0\}$ with
 $a+h\in U$, exists in $\C$. It is holomorphic on $U$ if it is complex
 differentiable at every point of $U$; $\Hol(U)$ is the set of holomorphic
-functions on $U$. A function holomorphic on all of $\C$ is entire.
+functions on $U$. A function holomorphic on all of $\C$ is entire. A function is
+holomorphic at a point $a$ if it is holomorphic on some open set that contains
+$a$.
 \end{essdef}
+
+\begin{essthm}[2]{Linear approximation, continuity}{differentiability:prop:linear}
+Let $U\subseteq\C$ be open, $f\colon U\to\C$, $a\in U$ and $c\in\C$. Then $f$ is
+complex differentiable at $a$ with $f'(a)=c$ if and only if
+\[
+f(a+h)=f(a)+ch+\eps(h)h\qquad\text{with }\eps(h)\to0\text{ as }h\to0.
+\]
+In particular, a function that is complex differentiable at $a$ is continuous at
+$a$.
+\end{essthm}
 
 \begin{essex}[1]{Powers, conjugate, modulus squared}{differentiability:ex:powers}
 \begin{tight}
@@ -27,7 +39,7 @@ functions on $U$. A function holomorphic on all of $\C$ is entire.
         $\conj h/h$ is $1$ for real $h$ and $-1$ for imaginary $h$
         (\bk{differentiability:ex:conjugate}).
   \item $\abs z^2$ is complex differentiable at $0$ only, with derivative $0$,
-        so it is holomorphic on no open set
+        so it is holomorphic on no non-empty open set
         (\bk{differentiability:ex:modulus-squared}).
 \end{tight}
 \end{essex}
@@ -78,7 +90,7 @@ equations, then $f\in\Hol(U)$. Example: $e^x\cos y+ie^x\sin y$ is entire
 (\bk{differentiability:ex:exp-cr}).
 \end{essthm}
 
-\begin{essthm}[2]{The differential is a similarity}{differentiability:prop:similarity}
+\begin{essthm}[2]{The differential is multiplication by a complex number}{differentiability:prop:similarity}
 A real-linear map of $\R^2$ with matrix $\begin{bsmallmatrix}p&q\\
 r&s\end{bsmallmatrix}$ is multiplication by a complex number
 $\alpha+i\beta$ if and only if $p=s=\alpha$ and $r=-q=\beta$. Let
@@ -192,8 +204,11 @@ preserves orientation wherever $f'\ne0$.
   \item The Cauchy--Riemann equations at a point do not give complex
         differentiability: $f(x+iy)=\sqrt{\abs{xy}}$ satisfies them at
         $0$ but is not complex differentiable there
-        (\exr{differentiability:exr:cr-not-enough}). Real
-        differentiability is needed.
+        (\exr{differentiability:exr:cr-not-enough}). Even the equations at
+        every point are not enough: $f(z)=e^{-1/z^4}$, $f(0)=0$, satisfies them
+        on all of $\C$ and is not continuous at $0$
+        (p.~\pageref*{book-differentiability:ex:cr-everywhere} of the book).
+        Real differentiability is needed.
   \item Complex differentiable at a point is not holomorphic near it:
         $\abs z^2$ is complex differentiable at $0$ only.
   \item Conformality needs $f'(a)\ne0$: $z^2$ maps rays from $0$ at angle
@@ -232,8 +247,8 @@ preserves orientation wherever $f'\ne0$.
         {\partial z}\frac{\partial f}{\partial\conj z}$ for $f$ of class
         $C^2$.
   \item \exr{differentiability:exr:parabolas}: $z\mapsto z^2$ maps the
-        lines $x=a>0$ and $y=b>0$ onto two parabolas that meet at right
-        angles.
+        lines $x=a>0$ and $y=b>0$ onto two parabolas that meet at two
+        points, at right angles at both.
   \item \exr{differentiability:exr:converse}: a map that is real
         differentiable with invertible differential at a point $a$ and
         preserves oriented angles between smooth curves through $a$ is
