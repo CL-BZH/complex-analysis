@@ -3,7 +3,7 @@
 Number}{A contour integral is $\int_a^bf(\gamma(t))\gamma'(t)\dd t$; it is
 bounded by $\max\abs f$ times the length. A continuous function has a
 primitive on a domain exactly when its integrals over closed contours
-vanish, and then integrals depend only on the end points. On the unit
+vanish, and then integrals depend only on the endpoints. On the unit
 circle $\int\dd z/z=2\pi i$, so $1/z$ has no primitive and there is no
 logarithm on $\C\setminus\{0\}$. The winding number of a closed path
 around $c$ counts the turns of a continuous argument; it equals
@@ -47,9 +47,22 @@ over the smooth pieces.
 \end{essdef}
 
 \begin{essex}[3]{Powers on a circle}{contour-integrals:ex:powers}
-For $n\in\Z$, $\int_{C(c;r)}(z-c)^n\dd z=ir^{n+1}\int_0^{2\pi}
+For $n\in\Z$ and $r>0$, $\int_{C(c;r)}(z-c)^n\dd z=ir^{n+1}\int_0^{2\pi}
 e^{i(n+1)t}\dd t$, which is $2\pi i$ for $n=-1$ and $0$ for $n\ne-1$.
 \end{essex}
+
+\begin{essthm}[1]{The integral as a limit of sums}{contour-integrals:prop:sums}
+Let $\gamma\colon[a,b]\to\C$ be a contour and $f$ continuous on $\gamma^*$. Cut the
+path at the points $z_j=\gamma(t_j)$, $a=t_0<\dots<t_n=b$. The sums
+\[
+  \sum_{j=1}^nf(z_{j-1})(z_j-z_{j-1})
+\]
+tend to $\int_\gamma f$ when the largest of the lengths $t_j-t_{j-1}$ tends to $0$.
+
+For $f(z)=1/z$ and $n$ equal steps on the unit circle, every product is
+$e^{2\pi i/n}-1$, and the sum $n(e^{2\pi i/n}-1)$ tends to $2\pi i$
+(\bk{contour-integrals:ex:sums}).
+\end{essthm}
 
 \begin{essthm}[3]{Properties of the contour integral}{contour-integrals:prop:properties}
 Let $\gamma$, $\gamma_1$, $\gamma_2$ be contours, where $\gamma_2$ starts at
@@ -200,7 +213,7 @@ on each component of $\C\setminus\gamma^*$; the value is $0$ on the unbounded
 component, of which there is exactly one since $\gamma^*$ is bounded.
 Moreover $\wind{\gamma^-}c=-\wind\gamma c$, and $\wind{\gamma_1+
 \gamma_2}c=\wind{\gamma_1}c+\wind{\gamma_2}c$ for closed paths $\gamma_1$,
-$\gamma_2$ with a common end point and $c$ off both traces.
+$\gamma_2$ with a common endpoint and $c$ off both traces.
 \end{essthm}
 
 \begin{essex}[3]{Circles}{contour-integrals:ex:winding-circle}
@@ -256,10 +269,10 @@ unbounded component.
         \frac{e^{iz}}{z^2+4}\dd z\bigr\rvert\le\frac{\pi R}{R^2-4}$; and
         $\bigl\lvert\int_{[i,2+i]}\frac{\dd z}{z^4}\bigr\rvert\le2$
         (\stars{2}).
-  \item \exr{contour-integrals:exr:primitives}: $(z-c)^n$, $n\ne-1$, has
-        a primitive on $\C\setminus\{c\}$ and polynomials have primitives
-        on $\C$, so their integrals over closed contours (avoiding $c$
-        for the powers) vanish.
+  \item \exr{contour-integrals:exr:primitives}: the integral of a polynomial over a
+        closed contour is $0$; for $f(z)=\sum_{k=-m}^da_kz^k$ and a closed contour
+        $\gamma$ avoiding $0$, $\int_\gamma f=2\pi i\,a_{-1}\wind\gamma0$, and $f$ has a
+        primitive on $\C\setminus\{0\}$ if and only if $a_{-1}=0$ (\stars{2}).
   \item \exr{contour-integrals:exr:sqrt}: there is no continuous
         $g\colon\C\setminus\{0\}\to\C$ with $g(z)^2=z$ for all $z$
         (\stars{1}).

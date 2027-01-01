@@ -4,132 +4,240 @@ Contour Integrals and the Winding Number}
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:compute}
-For $\gamma(t)=re^{it}$, $t\in[0,2\pi]$: $\conj{\gamma(t)}\gamma'(t)
-=re^{-it}\,ire^{it}=ir^2$, so $\int_\gamma\conj z\dd z=2\pi ir^2$. (By the
-fundamental theorem this shows that $z\mapsto\conj z$ has no primitive on any
-open set containing the circle.)
+\emph{The function $\conj z$ on the circle.} For $\gamma(t)=re^{it}$,
+$t\in[0,2\pi]$, we have $\gamma'(t)=ire^{it}$ and
+\[
+  \int_\gamma\conj z\dd z=\int_0^{2\pi}re^{-it}\,ire^{it}\dd t
+  =\int_0^{2\pi}ir^2\dd t=2\pi ir^2 .
+\]
+This is not $0$; therefore, by Theorem~\ref*{book-contour-integrals:thm:ftc},
+$z\mapsto\conj z$ has no primitive on any open set containing the circle.
 
-Upper half circle, $\gamma(t)=e^{it}$, $t\in[0,\pi]$: $\abs{\gamma(t)}=1$, so
-$\int_\gamma\abs z\dd z=\int_0^\pi ie^{it}\dd t=e^{i\pi}-e^0=-2$. Segment
-$[1,-1]$, $\gamma(t)=1-2t$, $t\in[0,1]$, $\gamma'=-2$:
-$\int_0^1\abs{1-2t}(-2)\dd t=-2\cdot\frac12=-1$. The two values differ;
+\emph{The function $\abs z$ on the upper half circle.} Here $\gamma(t)=e^{it}$,
+$t\in[0,\pi]$, and $\abs{\gamma(t)}=1$, so
+\[
+  \int_\gamma\abs z\dd z=\int_0^\pi ie^{it}\dd t=\bigl[e^{it}\bigr]_0^\pi
+  =e^{i\pi}-e^0=-2 .
+\]
+
+\emph{The function $\abs z$ on the segment $[1,-1]$.} Here $\gamma(t)=1-2t$,
+$t\in[0,1]$, and $\gamma'(t)=-2$. The function $t\mapsto\abs{1-2t}$ is $1-2t$ on
+$[0,\frac12]$ and $2t-1$ on $[\frac12,1]$; its integral over each half is
+$\frac14$, so
+\[
+  \int_\gamma\abs z\dd z=\int_0^1\abs{1-2t}(-2)\dd t
+  =-2\Bigl(\frac14+\frac14\Bigr)=-1 .
+\]
+The two values differ;
 therefore, by Theorem~\ref*{book-contour-integrals:thm:ftc}, $z\mapsto\abs z$
 has no primitive on any open set that contains both paths.
 
-$z^2$ has the primitive $z^3/3$, so along both paths
-$\int z^2\dd z=\frac{(-1)^3-1^3}3=-\frac23$
-(Theorem~\ref*{book-contour-integrals:thm:ftc}).
+\emph{The function $z^2$.} It has the primitive $z^3/3$ on $\C$; therefore, by
+Theorem~\ref*{book-contour-integrals:thm:ftc}, along both paths
+\[
+  \int_\gamma z^2\dd z=\frac{(-1)^3}3-\frac{1^3}3=-\frac23 .
+\]
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:estimates}
-On $\gamma$, $z=x+iy$ with $y\ge0$, so $\abs{e^{iz}}=e^{-y}\le1$, and
-$\abs{z^2+4}\ge\abs z^2-4=R^2-4>0$. The length is $\pi R$. By the estimation
-of Proposition~\ref*{book-contour-integrals:prop:properties},
-$\bigl\lvert\int_\gamma\frac{e^{iz}}{z^2+4}\dd
-z\bigr\rvert\le\frac1{R^2-4}\cdot\pi R$.
+\emph{The half circle.} A point $z=x+iy$ of $\gamma^*$ has $y\ge0$. Since
+$iz=ix-y$,
+\[
+  \abs{e^{iz}}=e^{\Re(iz)}=e^{-y}\le1,
+  \qquad\text{and}\qquad
+  \abs{z^2+4}\ge\abs z^2-4=R^2-4>0 .
+\]
+The length of the half circle is $\pi R$. By the estimation
+(Proposition~\ref*{book-contour-integrals:prop:properties}~(iv)),
+\[
+  \Bigl\lvert\int_\gamma\frac{e^{iz}}{z^2+4}\dd z\Bigr\rvert
+  \le\frac1{R^2-4}\cdot\pi R .
+\]
 
-On $[i,2+i]$, $\Im z=1$, so $\abs z\ge1$ and $\abs{z^{-4}}\le1$; the length is
-$2$; the integral has modulus at most $2$. (The primitive $-\frac1{3z^3}$ gives
-the exact value, of modulus $\frac13\abs{(2+i)^{-3}-i^{-3}}<\frac23$.)
+\emph{The segment.} On $[i,2+i]$, $\Im z=1$; so $\abs z\ge1$ and
+$\abs{z^{-4}}\le1$. The length of the segment is
+$2$. By the estimation, the integral has modulus at most $1\cdot2=2$.
+
+The bound is not sharp. The function $z^{-4}$ has the primitive $-\frac1{3z^3}$ on
+$\C\setminus\{0\}$, so the integral is $\frac13\bigl(i^{-3}-(2+i)^{-3}\bigr)$. Its
+modulus is at most $\frac13\bigl(1+5^{-3/2}\bigr)<0.37$.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:primitives}
-For $n\ne-1$, $F(z)=\frac{(z-c)^{n+1}}{n+1}$ is holomorphic on
-$\C\setminus\{c\}$ (on $\C$ if $n\ge0$) with $F'(z)=(z-c)^n$, by the rules of
-differentiation. So $\int_\gamma(z-c)^n\dd z=0$ for closed contours avoiding
-$c$, by Theorem~\ref*{book-contour-integrals:thm:ftc}. A polynomial
-$p(z)=\sum_{k=0}^da_kz^k$ has the primitive $\sum_k\frac{a_k}{k+1}z^{k+1}$ on
-$\C$, so its integral along every closed contour vanishes.
+(a) A polynomial
+$p(z)=\sum_{k=0}^da_kz^k$ has the primitive
+$\sum_{k=0}^d\frac{a_k}{k+1}z^{k+1}$ on
+$\C$; therefore, by Theorem~\ref*{book-contour-integrals:thm:ftc}, its integral
+along every closed contour vanishes.
+
+(b) For $k\ne-1$, the function $z^k$ has the primitive $\frac{z^{k+1}}{k+1}$ on
+$\C\setminus\{0\}$, so its integral along $\gamma$ is $0$ by the same theorem. For
+$k=-1$, Theorem~\ref*{book-contour-integrals:thm:winding-integral} gives
+$\int_\gamma\frac{\dd z}z=2\pi i\,\wind\gamma0$. By linearity only the term $k=-1$
+remains:
+\[
+  \int_\gamma f=\sum_{k=-m}^da_k\int_\gamma z^k\dd z=2\pi i\,a_{-1}\,\wind\gamma0 .
+\]
+
+If $a_{-1}=0$, then
+$F(z)=\sum_{k\ne-1}\frac{a_k}{k+1}z^{k+1}$ is a primitive of $f$ on
+$\C\setminus\{0\}$. Conversely, if $f$ has a primitive there, then the integral of $f$
+along $C(0;1)$ is $0$ by Theorem~\ref*{book-contour-integrals:thm:ftc}. This
+integral is $2\pi i\,a_{-1}$, because $\wind{C(0;1)}0=1$; hence $a_{-1}=0$.
+
+(c) Expand the two functions:
+\[
+  \Bigl(z+\frac1z\Bigr)^2=z^2+2+\frac1{z^2},\qquad
+  \Bigl(z+\frac1z\Bigr)^3=z^3+3z+\frac3z+\frac1{z^3} .
+\]
+In the first, $a_{-1}=0$ and the integral along $C(0;1)$ is $0$. In the second,
+$a_{-1}=3$ and the integral is $2\pi i\cdot3=6\pi i$.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:sqrt}
 Suppose $g$ is continuous on $\C\setminus\{0\}$ with $g(z)^2=z$. The path
 $\delta(t)=g(e^{it})$, $t\in[0,2\pi]$, is closed (since $e^{2\pi i}=e^0$) and
 avoids $0$. Let $\theta$ be a continuous argument of $\delta$
-(Lemma~\ref*{book-contour-integrals:lem:lifting}). Since $\abs{g(z)}^2=\abs z$,
-$\abs{\delta(t)}=1$ and $e^{it}=\delta(t)^2=e^{2i\theta(t)}$. So $2\theta(t)-t$
-is a continuous function with values in $2\pi\Z$, hence constant, and
-$\theta(2\pi)-\theta(0)=\pi$. But $\delta$ is closed, so
-$\theta(2\pi)-\theta(0)\in2\pi\Z$. This contradiction shows that no such $g$
-exists.
+(Lemma~\ref*{book-contour-integrals:lem:lifting}).
+
+Since $\abs{g(z)}^2=\abs z$, we have
+$\abs{\delta(t)}=1$, hence $\delta(t)=e^{i\theta(t)}$ and
+\[
+  e^{it}=\delta(t)^2=e^{2i\theta(t)} .
+\]
+So $2\theta(t)-t\in2\pi\Z$ for every $t$. The function $t\mapsto2\theta(t)-t$ is
+continuous on an interval and takes its values in $2\pi\Z$, hence it is constant.
+Equal values at $0$ and at $2\pi$ give $2\theta(0)=2\theta(2\pi)-2\pi$, that is,
+\[
+  \theta(2\pi)-\theta(0)=\pi .
+\]
+
+But $\delta$ is closed, so
+$\theta(2\pi)-\theta(0)=2\pi\,\wind\delta0\in2\pi\Z$. This contradiction shows that no
+such $g$ exists.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:product}
-Let $\theta_1,\theta_2$ be continuous arguments of $\gamma_1,\gamma_2$. Then
-$\gamma_1\gamma_2=\abs{\gamma_1\gamma_2}e^{i(\theta_1+\theta_2)}$, so
+\emph{The first formula.} Let $\theta_1,\theta_2$ be continuous arguments of
+$\gamma_1,\gamma_2$. Then
+\[
+  \gamma_1\gamma_2=\abs{\gamma_1}e^{i\theta_1}\abs{\gamma_2}e^{i\theta_2}
+  =\abs{\gamma_1\gamma_2}e^{i(\theta_1+\theta_2)},
+\]
+so
 $\theta_1+\theta_2$ is a continuous argument
-of the closed path $\gamma_1\gamma_2$,
-and its total change is the sum of the two total changes. This is the first
-formula.
+of the closed path $\gamma_1\gamma_2$. Its total change is the sum of the total changes
+of $\theta_1$ and $\theta_2$; dividing by $2\pi$, we obtain
+$\wind{\gamma_1\gamma_2}0=\wind{\gamma_1}0+\wind{\gamma_2}0$.
 
-For the second, $\gamma_2=\gamma_1\beta$ with $\beta=\gamma_2/\gamma_1$, and
-$\abs{\beta(t)-1}=\abs{\gamma_2(t)-\gamma_1(t)}/\abs{\gamma_1(t)}<1$. So
-$\Re\beta>0$, $\Arg\beta$ is a continuous argument of $\beta$, and since $\beta$
-is closed it takes the same value at both ends: $\wind\beta0=0$. Hence
-$\wind{\gamma_2}0=\wind{\gamma_1}0+0$. (A dog on a leash shorter than its
-owner's distance to a tree goes around the tree as many times as its owner.)
+\emph{The second statement.} Let $\beta=\gamma_2/\gamma_1$, a closed path, so that
+$\gamma_2=\gamma_1\beta$. For every $t\in[a,b]$,
+\[
+  \abs{\beta(t)-1}=\frac{\abs{\gamma_2(t)-\gamma_1(t)}}{\abs{\gamma_1(t)}}<1 ,
+  \qquad\text{so}\qquad\Re\beta(t)>0 .
+\]
+Therefore $\Arg\beta$ is a continuous argument of $\beta$
+(Lemma~\ref*{book-power-series:lem:arg}). Since $\beta(a)=\beta(b)$, it takes the same
+value at both ends, and $\wind\beta0=0$. By the first formula,
+\[
+  \wind{\gamma_2}0=\wind{\gamma_1}0+\wind\beta0=\wind{\gamma_1}0 .
+\]
+
+The name comes from the following picture. The owner walks along $\gamma_1$, the dog
+along $\gamma_2$, and a tree stands at $0$. If the leash is always shorter than the
+distance from the owner to the tree, the dog goes around the tree as many times as the
+owner.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:explicit}
 \emph{Ellipse.} Compare $\gamma$ with $\gamma_1(t)=2e^{it}$:
-$\gamma(t)-\gamma_1(t)=\cos t+2i\sin t-2\cos t-2i\sin t=-\cos t$, so
-$\abs{\gamma(t)-\gamma_1(t)}\le1<2=\abs{\gamma_1(t)}$. By
+\[
+  \gamma(t)-\gamma_1(t)=\cos t+2i\sin t-2\cos t-2i\sin t=-\cos t,
+\]
+so
+$\abs{\gamma_1(t)-\gamma(t)}\le1<2=\abs{\gamma_1(t)}$; in particular
+$\gamma(t)\ne0$. By the second part of
 Exercise~\ref*{book-contour-integrals:exr:product},
 $\wind\gamma0=\wind{\gamma_1}0=1$
 (Example~\ref*{book-contour-integrals:ex:winding-circle}).
 
 \emph{Second path.} $\gamma(t)=e^{2it}\bigl(1+\frac12e^{-3it}\bigr)$. The path
 $e^{2it}$ has winding number $2$ around $0$ (a continuous argument is $2t$).
+
 The path $\beta(t)=1+\frac12e^{-3it}$ has $\Re\beta\ge\frac12>0$, so $\Arg\beta$
 is a continuous argument of $\beta$, with equal values at $0$ and $2\pi$: its
-winding number is $0$. By Exercise~\ref*{book-contour-integrals:exr:product},
+winding number is $0$. By the first part of
+Exercise~\ref*{book-contour-integrals:exr:product},
 $\wind\gamma0=2+0=2$.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:jump}
-For small $\eps$, $c_\pm$ are not on $\gamma^*$: they are at distance exactly
-$\eps\abs{q-p}$ from the midpoint $m$, off
-the line through $p,q$ (since $i(q-p)$
-is orthogonal to $q-p$); and $m$ lies at positive distance from the
-compact set $\gamma_1^*$ (the segment meets $\gamma_1^*$ only at its end
-points). By Theorem~\ref*{book-contour-integrals:thm:winding-integral},
+We write the difference of the winding numbers as an integral, and compute its limit as
+$\eps\to0$.
+
+\emph{The points $c_\pm$ are not on $\gamma^*$ for small $\eps$.} They are not on the
+line through $p$ and $q$, because $i(q-p)$ is orthogonal to $q-p$. Their distance from
+the midpoint $m$ is
+$\eps\abs{q-p}$. The segment meets $\gamma_1^*$ only at its endpoints, so $m$ is not on
+the compact set $\gamma_1^*$, and $d=\dist(m,\gamma_1^*)>0$. So $c_\pm\notin\gamma_1^*$
+when $\eps\abs{q-p}<d$.
+
+By Theorem~\ref*{book-contour-integrals:thm:winding-integral},
 \[
   \wind\gamma{c_+}-\wind\gamma{c_-}=\frac1{2\pi i}\int_\gamma
   \Bigl(\frac1{z-c_+}-\frac1{z-c_-}\Bigr)\dd z=I_1(\eps)+I_2(\eps),
 \]
-the integrals along $\gamma_1$ and along $[p,q]$.
+where $I_1(\eps)$ is the part along $\gamma_1$ and $I_2(\eps)$ the part along $[p,q]$.
 
-\emph{Along $\gamma_1$.} Let $d=\dist(m,\gamma_1^*)>0$. For $\eps\abs{q-p}<d/2$,
-$\abs{z-c_\pm}\ge d/2$ on $\gamma_1^*$, and
-$\bigl\lvert\frac1{z-c_+}-\frac1{z-c_-}\bigr\rvert=\frac{\abs{c_+-c_-}}{\abs{z
-  -c_+}\abs{z-c_-}}
-\le\frac{2\eps\abs{q-p}}{(d/2)^2}$, so $\abs{I_1(\eps)}\le
-\frac{8\eps\abs{q-p}L(\gamma_1)}{2\pi d^2}\to0$.
+\emph{Along $\gamma_1$.} Let $\eps\abs{q-p}<d/2$ and $z\in\gamma_1^*$. Then
+$\abs{z-c_\pm}\ge\abs{z-m}-\abs{m-c_\pm}\ge d-\frac d2=\frac d2$, and
+\[
+  \Bigl\lvert\frac1{z-c_+}-\frac1{z-c_-}\Bigr\rvert
+  =\frac{\abs{c_+-c_-}}{\abs{z-c_+}\abs{z-c_-}}
+  \le\frac{2\eps\abs{q-p}}{(d/2)^2}=\frac{8\eps\abs{q-p}}{d^2} .
+\]
+So, by the estimation,
+$\abs{I_1(\eps)}\le
+\frac1{2\pi}\cdot\frac{8\eps\abs{q-p}}{d^2}\cdot L(\gamma_1)\to0$ as $\eps\to0$.
 
 \emph{Along $[p,q]$.} Parametrise by $z=m+s(q-p)$, $s\in[-\frac12,\frac12]$, so
-$\dd z=(q-p)\dd s$ and $z-c_\pm=(q-p)(s\mp i\eps)$. Then
+$\dd z=(q-p)\dd s$ and $z-c_\pm=(q-p)(s\mp i\eps)$. The factors $q-p$ cancel, and
 \[
   2\pi iI_2(\eps)=\int_{-1/2}^{1/2}\Bigl(\frac1{s-i\eps}-\frac1{s
     +i\eps}\Bigr)\dd s
   =\int_{-1/2}^{1/2}\frac{2i\eps}{s^2+\eps^2}\dd s
-  =4i\arctan\frac1{2\eps}\longrightarrow2\pi i .
+  =4i\arctan\frac1{2\eps}\longrightarrow2\pi i ,
 \]
-So $\wind\gamma{c_+}-\wind\gamma{c_-}\to1$ as $\eps\to0$. The difference is an
+because $s\mapsto2i\arctan\frac s\eps$ has the derivative
+$\frac{2i\eps}{s^2+\eps^2}$. So $I_2(\eps)\to1$.
+
+\emph{Conclusion.} We have shown that
+$\wind\gamma{c_+}-\wind\gamma{c_-}\to1$ as $\eps\to0$. The difference is an
 integer, so it equals $1$ for all small $\eps$.
 
 % ---------------------------------------------------------------------
 \solution{contour-integrals:exr:continuity}
-Let $M=\max_{\gamma^*}\abs\varphi$ and
-$z_0\notin\gamma^*$, $d=\dist(z_0,\gamma^*)>0$.
-For $\abs{z-z_0}<d/2$ and $w\in\gamma^*$, $\abs{w-z}\ge d/2$, so
+Let $M=\max_{\gamma^*}\abs\varphi$.
+
+\emph{Continuity.} Let
+$z_0\notin\gamma^*$ and $d=\dist(z_0,\gamma^*)>0$.
+For $\abs{z-z_0}<d/2$ and $w\in\gamma^*$,
+$\abs{w-z}\ge\abs{w-z_0}-\abs{z_0-z}\ge d-\frac d2=\frac d2$, so
 \[
   \Bigl\lvert\frac{\varphi(w)}{w-z}-\frac{\varphi(w)}{w-z_0}\Bigr\rvert
   =\frac{\abs{\varphi(w)}\abs{z-z_0}}{\abs{w-z}\abs{w-z_0}}\le\frac{2M\abs{z
     -z_0}}{d^2},
 \]
 and by the estimation,
-$\abs{F(z)-F(z_0)}\le\frac{2ML(\gamma)}{d^2}\abs{z-z_0}\to0$.
-So $F$ is continuous at $z_0$. Finally, for $z\notin\gamma^*$,
-$\abs{F(z)}\le\frac{ML(\gamma)}{\dist(z,\gamma^*)}$, and
-$\dist(z,\gamma^*)\ge\abs z-\max_{\gamma^*}\abs w\to\infty$
-as $\abs z\to\infty$.
+$\abs{F(z)-F(z_0)}\le\frac{2ML(\gamma)}{d^2}\abs{z-z_0}\to0$
+as $z\to z_0$.
+So $F$ is continuous at $z_0$.
+
+\emph{The limit at infinity.} For $z\notin\gamma^*$ and $w\in\gamma^*$,
+$\abs{w-z}\ge\dist(z,\gamma^*)$; so, by the estimation,
+\[
+  \abs{F(z)}\le\frac{M\,L(\gamma)}{\dist(z,\gamma^*)} .
+\]
+Let $\rho=\max_{w\in\gamma^*}\abs w$. For $\abs z>\rho$,
+$\dist(z,\gamma^*)\ge\abs z-\rho$, which tends to $\infty$ as $\abs z\to\infty$. Hence
+$F(z)\to0$.
