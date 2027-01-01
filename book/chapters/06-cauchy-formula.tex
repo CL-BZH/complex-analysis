@@ -4,20 +4,27 @@
 \chaptersubtitle{The values inside are determined by the values on the boundary}
 
 \begin{chapterintro}
-Cauchy's theorem, applied to $f(w)/(w-z)$, gives a formula expressing the
-values of a holomorphic function inside a circle as a weighted average of its
-values on the circle. Almost every special property of holomorphic functions
-follows from this formula. A function with one complex derivative has
-derivatives of all orders and is the sum of its Taylor series on every disc
-in its domain; its derivatives at the centre of a circle are bounded by its
-size on the circle (Cauchy's estimates), so a bounded entire function is
-constant (Liouville) and every non-constant polynomial has a root. On a
-domain, the zeros of a holomorphic function that is not identically zero are
-isolated, so a holomorphic function is determined by its values on any set
-with a limit point in the domain (the identity theorem); and the modulus of a
-non-constant holomorphic function has no interior maximum. Limits of
-holomorphic functions that are uniform on compact sets are holomorphic. The
-chapter ends with the general (homology) form of Cauchy's theorem and formula.
+Cauchy's theorem, applied to the difference quotient
+$w\mapsto\frac{f(w)-f(z)}{w-z}$, gives a formula expressing the values of a
+holomorphic function $f$ inside a circle as a weighted average of its values on
+the circle. Almost every special property of holomorphic functions follows
+from this formula.
+
+A function with one complex derivative at every point of an open set has
+derivatives of all orders there, and is the sum of its Taylor series on every
+disc in the set. Its derivatives at the centre of a circle are bounded by its
+size on the circle (Cauchy's estimates); so a bounded function that is
+holomorphic on all of $\C$ is constant (Liouville), and every non-constant
+polynomial has a root. Limits of holomorphic functions that are uniform on
+compact sets are holomorphic.
+
+On a domain, the zeros of a holomorphic function that is not identically zero
+are isolated, so a holomorphic function is determined by its values on any set
+with a limit point in the domain (the identity theorem). The modulus of a
+non-constant holomorphic function on a domain has no local maximum.
+
+The chapter ends with logarithms of functions without zeros, and with the
+general (homology) form of Cauchy's theorem and formula.
 
 You will learn:
 \begin{itemize}
@@ -28,15 +35,35 @@ You will learn:
   \item Morera's theorem and the holomorphy of uniform limits;
   \item zeros, their orders, the identity theorem;
   \item the mean value property and the maximum modulus principle;
+  \item logarithms and roots of functions without zeros on a simply connected
+        domain;
   \item the homology version of Cauchy's theorem and formula.
 \end{itemize}
-\prerequisites{\cref{ch:power-series,ch:contour-integrals,ch:cauchy-theorem}.}
+\prerequisites{\cref{ch:complex-plane,ch:differentiability,%
+ch:power-series,ch:contour-integrals,ch:cauchy-theorem}.}
 \end{chapterintro}
 
 % =====================================================================
 \section{The Cauchy integral formula}
 \label{cauchy-formula:sec:formula}
 % =====================================================================
+
+Let $f$ be holomorphic on an open set $U$ that contains a closed disc
+$\cball cr$, and let $z$ be a point inside the circle $C(c;r)$. By Cauchy's theorem,
+$\int_{C(c;r)}f(w)\dd w=0$. Now divide $f(w)$ by $w-z$: the new integrand is
+not defined at the point $w=z$ inside the circle, and its integral
+\[
+  \int_{C(c;r)}\frac{f(w)}{w-z}\dd w
+\]
+need not be $0$. What is its value?
+
+For the constant function $f=1$ the value is $2\pi i$, since the circle winds
+once around $z$ (\cref{contour-integrals:thm:winding-integral}). For a general
+$f$, replace $C(c;r)$ by a small circle about $z$: the two circles are
+homotopic in $U\setminus\{z\}$, so the integral does not change
+(\cref{cauchy-theorem:thm:homotopy}). On the small circle $f(w)$ is close to
+$f(z)$, and we expect the value $2\pi i\,f(z)$. The theorem says that this
+value is exact.
 
 % the theorem and its figure are kept on one page
 \begin{center}
@@ -95,9 +122,11 @@ segment).}
 The closed disc $\cball cr$ is a compact subset of the open set $U$. By
 \cref{cauchy-theorem:lem:radius} there is $r_0>0$ with
 $\ball a{r_0}\subseteq U$ for every $a\in\cball cr$. Let $r_1=r+r_0$.
+
 We show that $\ball c{r_1}\subseteq U$. Let $w\in\ball c{r_1}$. If
-$\abs{w-c}\le r$, then $w\in\cball cr\subseteq U$. If $r<\abs{w-c}<r_1$,
-let $w_0=c+r\frac{w-c}{\abs{w-c}}$, the point of the circle on the ray
+$\abs{w-c}\le r$, then $w\in\cball cr\subseteq U$.
+
+If $r<\abs{w-c}<r_1$, let $w_0=c+r\frac{w-c}{\abs{w-c}}$, the point of the circle on the ray
 from $c$ through $w$. Then $\abs{w_0-c}=r$, so $w_0\in\cball cr$, and
 \[
   \abs{w-w_0}=\Bigl\lvert(w-c)\Bigl(1-\frac r{\abs{w-c}}\Bigr)\Bigr\rvert
@@ -113,7 +142,9 @@ Fix $z$ with $\abs{z-c}<r$ and define on $\ball c{r_1}$
 The function $g$ is holomorphic on $\ball c{r_1}\setminus\{z\}$, as a
 quotient of holomorphic functions whose denominator has no zero there. The
 function $g$ is continuous at $z$, because $g(w)\to f'(z)=g(z)$ as $w\to z$:
-this is the definition of $f'(z)$. The disc $\ball c{r_1}$ is convex, hence
+this is the definition of $f'(z)$.
+
+The disc $\ball c{r_1}$ is convex, hence
 star-shaped, and \cref{cauchy-theorem:thm:star} allows one point at which
 the function is only continuous; therefore, by that theorem,
 $\int_{C(c;r)}g=0$.
@@ -141,6 +172,7 @@ and $z=1$ (inside, since $\abs{1-0}=1<2$),
 \[
   \int_{C(0;2)}\frac{e^w}{w-1}\dd w=2\pi i\,e^1=2\pi e\,i\approx17.08\,i .
 \]
+
 With $f(w)=w^2$ and $z=i$ (inside, since $\abs i=1<2$),
 $\int_{C(0;2)}\frac{w^2}{w-i}\dd w=2\pi i\cdot i^2=-2\pi i$.
 
@@ -179,9 +211,16 @@ Take $z=c$ in \cref{cauchy-formula:thm:formula-disc} and parametrise
 $w=c+re^{it}$, $\dd w=ire^{it}\dd t$:
 \[
   f(c)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(c+re^{it})}{re^{it}}ire^{it}\dd t
-  =\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t .
+  =\frac1{2\pi}\int_0^{2\pi}f(c+re^{it})\dd t .\qedhere
 \]
 \end{proof}
+
+For example, let $f(z)=z^2$, $c=1$ and $r=1$. On the circle,
+\[
+  f(1+e^{it})=(1+e^{it})^2=1+2e^{it}+e^{2it}.
+\]
+The functions $e^{it}$ and $e^{2it}$ have the average $0$ over $[0,2\pi]$, so
+the average of $f$ on the circle is $1$; and $f(1)=1^2=1$.
 
 \begin{intuition}
 By \cref{cauchy-formula:cor:mean-value}, the value at the centre is the
@@ -280,6 +319,41 @@ function on \emph{any} contour produces, by this integral, a holomorphic
 function off the contour.
 \end{intuition}
 
+\begin{example}[Two integrals of Cauchy type]
+\label{cauchy-formula:ex:cauchy-type}
+Let $\gamma=C(0;1)$ be the unit circle, and $\abs z\ne1$.
+
+(a) For $\varphi=1$, \cref{contour-integrals:thm:winding-integral} gives
+\[
+  F_1(z)=\int_{C(0;1)}\frac{\dd w}{w-z}
+  =\begin{cases}2\pi i&\text{if }\abs z<1,\\0&\text{if }\abs z>1.\end{cases}
+\]
+
+(b) Let $\varphi(w)=\conj w$, a function that is not holomorphic. On the unit
+circle $w\conj w=1$, so $\conj w=\frac1w$. For $z\ne0$,
+$\frac1{w(w-z)}=\frac1z\bigl(\frac1{w-z}-\frac1w\bigr)$, hence
+\[
+  F_1(z)=\int_{C(0;1)}\frac{\dd w}{w(w-z)}
+  =\frac{2\pi i}z\bigl(\wind{C(0;1)}z-1\bigr)
+  =\begin{cases}0&\text{if }0<\abs z<1,\\[2pt]
+  -\dfrac{2\pi i}z&\text{if }\abs z>1.\end{cases}
+\]
+At $z=0$ also, $F_1(0)=\int_{C(0;1)}\frac{\dd w}{w^2}=0$
+(\cref{contour-integrals:ex:powers}).
+
+In both cases $F_1$ is holomorphic inside and outside the circle, as the
+lemma says. The two formulas are not parts of one holomorphic function: the
+circle separates them. In (b), $F_1=0$ inside the circle, so $F_1(z)$ does not
+tend to $2\pi i\,\varphi(w_0)$ when $z$ tends from inside to a point $w_0$ of
+the circle. Cauchy's formula concerns a function $\varphi$ that is the
+restriction to the circle of a function holomorphic on an open set containing
+the closed disc; it says nothing for a general continuous $\varphi$.
+\end{example}
+
+\bookroom{15\baselineskip}
+For $\gamma=C(c;r)$ and $\varphi=f$, with $f$ holomorphic, the lemma turns
+Cauchy's formula into a power series.
+
 \begin{theorem}[Holomorphic functions are analytic]
 \label{cauchy-formula:thm:taylor}
 Let $f\in\Hol(U)$ and $\ball cR\subseteq U$. Then
@@ -339,6 +413,30 @@ which $f$ has derivatives of all orders by Step~2. In particular $f'$ is
 complex differentiable at every point of $U$, that is, $f'\in\Hol(U)$.
 \end{proof}
 
+\begin{example}[The Taylor series of $\frac1{1-z}$ at two centres]
+\label{cauchy-formula:ex:taylor}
+Let $f(z)=\frac1{1-z}$, holomorphic on $U=\C\setminus\{1\}$.
+
+\emph{Centre $c=0$.} The largest open disc about $0$ in $U$ is $\ball01$, and
+$f(z)=\sum_{n\ge0}z^n$ there. So $a_n=1$ and $f^{(n)}(0)=n!\,a_n=n!$. The
+integral formula for $a_n$, with $r=\frac12$, now gives the values of
+integrals that we have not computed:
+\[
+  \int_{C(0;1/2)}\frac{\dd w}{(1-w)\,w^{n+1}}=2\pi i\,a_n=2\pi i
+  \qquad(n\ge0).
+\]
+
+\emph{Centre $c=-1$.} The largest open disc about $-1$ in $U$ is
+$\ball{-1}2$. For $z$ in this disc, $\abs{\frac{z+1}2}<1$ and
+\[
+  \frac1{1-z}=\frac1{2-(z+1)}=\frac12\cdot\frac1{1-\frac{z+1}2}
+  =\sum_{n\ge0}\frac{(z+1)^n}{2^{n+1}} .
+\]
+So $a_n=\frac1{2^{n+1}}$ and $f^{(n)}(-1)=\frac{n!}{2^{n+1}}$. For $n=1$ this
+is $\frac14$, and indeed $f'(z)=\frac1{(1-z)^2}$ has the value
+$\frac1{2^2}=\frac14$ at $-1$.
+\end{example}
+
 \begin{keyidea}[The form used to compute integrals]
 \label{cauchy-formula:derivative-form}
 Let $g$ be holomorphic on an open set containing the closed disc
@@ -364,19 +462,34 @@ differentiable on $\R$, with derivative $2\abs x$, which is not
 differentiable at $0$.
 
 \emph{Infinitely differentiable does not give ``sum of its Taylor
-series''.} Let $\varphi(x)=e^{-1/x^2}$ for $x\ne0$ and $\varphi(0)=0$. For
-$x\ne0$, an induction on $n$ shows that
-$\varphi^{(n)}(x)=P_n(1/x)e^{-1/x^2}$ with $P_n$ a polynomial: $P_0=1$, and
-by the product and chain rules $P_{n+1}(s)=2s^3P_n(s)-s^2P_n'(s)$. Since
-$t^ke^{-t^2}\to0$ as $t\to\pm\infty$ for every $k$, each
-$\varphi^{(n)}(x)$ and each quotient $\varphi^{(n)}(x)/x$ tends to $0$ as
-$x\to0$, and $\varphi^{(n)}(0)=0$ for all $n$ follows by induction. The
-Taylor series of $\varphi$ at $0$ is therefore the zero series, although
-$\varphi(x)>0$ for $x\ne0$. There is no contradiction with
-\cref{cauchy-formula:thm:taylor}: the complex function $e^{-1/z^2}$ is not
-even bounded near $0$ (on the imaginary axis, $e^{-1/(iy)^2}=e^{1/y^2}
-\to\infty$ as $y\to0$), so no value at $0$ makes it holomorphic on a disc
-around $0$.
+series''.} Let $\varphi(x)=e^{-1/x^2}$ for $x\ne0$ and $\varphi(0)=0$. We
+show that all derivatives of $\varphi$ at $0$ exist and are $0$.
+
+For $x\ne0$, $\varphi^{(n)}(x)=P_n(1/x)\,e^{-1/x^2}$ with a polynomial $P_n$.
+For $n=0$ this holds with $P_0=1$. If it holds for $n$, the product and chain
+rules give
+\[
+  \varphi^{(n+1)}(x)=\Bigl(\frac2{x^3}P_n(1/x)
+  -\frac1{x^2}P_n'(1/x)\Bigr)e^{-1/x^2},
+\]
+so it holds for $n+1$ with $P_{n+1}(s)=2s^3P_n(s)-s^2P_n'(s)$.
+
+Put $s=1/x$. Since $s^ke^{-s^2}\to0$ as $s\to\pm\infty$ for every $k\ge0$,
+\[
+  \varphi^{(n)}(x)=P_n(s)e^{-s^2}\to0\qquad\text{and}\qquad
+  \frac{\varphi^{(n)}(x)}x=s\,P_n(s)e^{-s^2}\to0\qquad(x\to0).
+\]
+Now $\varphi(0)=0$; and if $\varphi^{(n)}(0)=0$, then
+$\varphi^{(n+1)}(0)=\lim_{x\to0}\frac{\varphi^{(n)}(x)-0}x=0$. By induction,
+$\varphi^{(n)}(0)=0$ for all $n$.
+
+Therefore the Taylor series of $\varphi$ at $0$ is the zero series, although
+$\varphi(x)>0$ for $x\ne0$.
+
+There is no contradiction with \cref{cauchy-formula:thm:taylor}: the complex
+function $e^{-1/z^2}$ is not even bounded near $0$ (on the imaginary axis,
+$e^{-1/(iy)^2}=e^{1/y^2}\to\infty$ as $y\to0$), so no value at $0$ makes it
+holomorphic on a disc around $0$.
 \end{pitfall}
 
 \begin{corollary}[Radius of convergence of a Taylor series]
@@ -397,12 +510,20 @@ convergence on $\ball cR$ for every $R>0$, so the radius is $\infty$.
 The radius of convergence can be larger than $\dist(c,\C\setminus U)$. Let
 $f=\Log$ on the slit plane $U=\C\setminus(-\infty,0]$ and $c=-1+i$. The
 point of $(-\infty,0]$ nearest to $c$ is $-1$, so
-$\dist(c,\C\setminus U)=1$. But $\Log'(z)=\frac1z$ gives
+$\dist(c,\C\setminus U)=1$.
+
+But $\Log'(z)=\frac1z$ gives
 $\Log^{(n)}(z)=\frac{(-1)^{n-1}(n-1)!}{z^n}$ for $n\ge1$, so the Taylor
-coefficients at $c$ are $a_n=\frac{(-1)^{n-1}}{n\,c^n}$, and
-$\abs{a_n/a_{n+1}}=\frac{n+1}n\abs c\to\abs c$: by the ratio test
-(\cref{power-series:prop:ratio}) the radius is $\abs c=\sqrt2>1$
-(\cref{cauchy-formula:fig:log-radius}). The Taylor series knows nothing of
+coefficients at $c$ are
+\[
+  a_n=\frac{\Log^{(n)}(c)}{n!}=\frac{(-1)^{n-1}}{n\,c^n}\quad(n\ge1),
+  \qquad\Bigl\lvert\frac{a_n}{a_{n+1}}\Bigr\rvert=\frac{n+1}n\abs c
+  \longrightarrow\abs c .
+\]
+By the ratio test (\cref{power-series:prop:ratio}), the radius is
+$\abs c=\sqrt2>1$ (\cref{cauchy-formula:fig:log-radius}).
+
+The Taylor series knows nothing of
 the choice of the slit; it sees only the point $0$, where no branch of the
 logarithm can be defined. \Cref{ch:continuation} returns to this.
 \end{pitfall}
@@ -454,11 +575,14 @@ geometric series,
   g'(z)=\sum_{n\ge1}\frac{(-1)^{n-1}(z-c)^{n-1}}{c^n}
   =\frac1c\cdot\frac1{1+(z-c)/c}=\frac1z\qquad(\abs{z-c}<\sqrt2).
 \]
+
 So $g-\Log$ has derivative $0$ on the part of the disc above the axis and
 on the part below, two convex open sets; therefore, by
 \cref{differentiability:prop:zero-derivative}, $g-\Log$ is constant on each
 part. Above the axis the constant is $0$, since $g=\Log$ on $\ball c1$
-(\cref{cauchy-formula:thm:taylor}). The function $g$ is continuous across
+(\cref{cauchy-formula:thm:taylor}).
+
+The function $g$ is continuous across
 the axis, whereas $\Log$ jumps by $2\pi i$ there: for $x<0$,
 $\Log(x+iy)\to\log\abs x+i\pi$ as $y\to0^+$ and
 $\Log(x+iy)\to\log\abs x-i\pi$ as $y\to0^-$ (\cref{ch:power-series}). Hence
@@ -466,17 +590,22 @@ $g=\Log+2\pi i$ below the axis.
 
 \begin{example}[Why $\frac1{1+x^2}$ has radius $1$]
 \label{cauchy-formula:ex:radius}
-On the real line, $\frac1{1+x^2}$ is perfectly smooth, yet its Taylor series
-$\sum(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$ the reason is
-visible: $\frac1{1+z^2}$ is holomorphic on $\C\setminus\{i,-i\}$, and the series
-cannot converge on a disc containing $\pm i$, where the function is
-unbounded. By \cref{cauchy-formula:cor:radius}, the Taylor series at $c=1$ has
-radius at least $\abs{1-i}=\sqrt2$, and exactly $\sqrt2$. Indeed, if it
-converged on a disc $\ball1\rho$ with $\rho>\sqrt2$, its sum $g$ would be
-continuous there (\cref{power-series:thm:holomorphic}) and equal to
-$\frac1{1+z^2}$ on $\ball1{\sqrt2}$ (\cref{cauchy-formula:thm:taylor}).
-Then $g(z)\to g(i)$ as $z\to i$ inside $\ball1{\sqrt2}$, whereas
-$\abs{\frac1{1+z^2}}\to\infty$.
+On the real line, $\frac1{1+x^2}$ is infinitely differentiable, yet its Taylor
+series $\sum(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$ the reason
+is visible: $\frac1{1+z^2}$ is holomorphic on $\C\setminus\{i,-i\}$, and the
+series cannot converge on a disc containing $\pm i$, near which the function is
+unbounded.
+
+\emph{The radius at $c=1$.} The distance from $1$ to $\{i,-i\}$ is
+$\abs{1-i}=\sqrt2$; therefore, by \cref{cauchy-formula:cor:radius}, the radius
+of the Taylor series at $1$ is at least $\sqrt2$.
+
+It is exactly $\sqrt2$. Suppose that the series converged on a disc $\ball1\rho$
+with $\rho>\sqrt2$. Its sum $g$ would be continuous on $\ball1\rho$
+(\cref{power-series:thm:holomorphic}) and equal to $\frac1{1+z^2}$ on
+$\ball1{\sqrt2}$ (\cref{cauchy-formula:thm:taylor}). As $z\to i$ inside
+$\ball1{\sqrt2}$, we would have $g(z)\to g(i)$; but
+$\abs{g(z)}=\abs{\frac1{1+z^2}}\to\infty$, a contradiction.
 \end{example}
 
 \begin{center}
@@ -530,6 +659,10 @@ through the same two points.}
 \label{cauchy-formula:sec:liouville}
 % =====================================================================
 
+By Cauchy's formula for derivatives, the values of $f$ on a circle determine all
+derivatives of $f$ at the centre. So a bound for $f$ on the circle gives a bound
+for each derivative at the centre.
+
 \begin{theorem}[Cauchy's estimates]
 \label{cauchy-formula:thm:estimates}
 If $f\in\Hol(U)$, $\cball cr\subseteq U$ and $\abs f\le M$ on $C(c;r)^*$, then
@@ -547,15 +680,26 @@ most $\frac M{r^{n+1}}$ in modulus, and the circle has length $2\pi r$. By
 the estimation of \cref{contour-integrals:prop:properties}(iv),
 \[
   \abs{f^{(n)}(c)}\le\frac{n!}{2\pi}\cdot\frac M{r^{n+1}}\cdot2\pi r
-  =\frac{n!\,M}{r^n}.
+  =\frac{n!\,M}{r^n}.\qedhere
 \]
 \end{proof}
 
 The estimates cannot be improved: for $f(z)=z^n$ and $c=0$, the best bound
-on $C(0;r)$ is $M=r^n$, and $f^{(n)}(0)=n!=n!\,M/r^n$. They say that a
-holomorphic function which is small on a large circle has small
-derivatives at the centre; letting the circle grow gives Liouville's
-theorem.
+on $C(0;r)$ is $M=r^n$, and $f^{(n)}(0)=n!=n!\,M/r^n$.
+
+The radius may be chosen. For $f=\exp$ and $c=0$, all derivatives at $0$ are
+$1$, and $\abs{e^w}=e^{\Re w}\le e^r$ on the circle $\abs w=r$. So the
+estimates give $1\le\frac{n!\,e^r}{r^n}$, that is,
+\[
+  n!\ge r^ne^{-r}\qquad\text{for every }r>0 .
+\]
+For $n\ge1$ the right side is largest at $r=n$, where its derivative
+$r^{n-1}e^{-r}(n-r)$ changes sign; hence $n!\ge(n/e)^n$. For $n=10$ this reads
+$3\,628\,800\ge\frac{10^{10}}{e^{10}}\approx454\,000$.
+
+The estimates say that a holomorphic function which is bounded by the same
+number $M$ on larger and larger circles has smaller and smaller derivatives at
+the centre. Letting the circle grow gives Liouville's theorem.
 
 \begin{theorem}[Liouville]
 \label{cauchy-formula:thm:liouville}
@@ -617,11 +761,15 @@ is unbounded. Hence $p$ has a root.
 
 \emph{Step 3: the factorisation.}
 Let $p(z_1)=0$. Then
-$p(z)=p(z)-p(z_1)=\sum_{k=1}^na_k(z^k-z_1^k)$, and
-$z^k-z_1^k=(z-z_1)(z^{k-1}+z^{k-2}z_1+\dots+z_1^{k-1})$; so
-$p(z)=(z-z_1)q(z)$, where
+\[
+  p(z)=p(z)-p(z_1)=\sum_{k=1}^na_k(z^k-z_1^k),\qquad
+  z^k-z_1^k=(z-z_1)\bigl(z^{k-1}+z^{k-2}z_1+\dots+z_1^{k-1}\bigr).
+\]
+So $p(z)=(z-z_1)q(z)$, where
 $q(z)=\sum_{k=1}^na_k(z^{k-1}+z^{k-2}z_1+\dots+z_1^{k-1})$ is a polynomial
-of degree $n-1$ with leading coefficient $a_n$. If $n-1\ge1$, Step~2
+of degree $n-1$ with leading coefficient $a_n$.
+
+If $n-1\ge1$, Step~2
 applies to $q$ and gives a root $z_2$ of $q$ and a polynomial of degree
 $n-2$, and so on: after $n$ steps, $p(z)=a_n\prod_{k=1}^n(z-z_k)$. The
 product vanishes exactly at $z_1,\dots,z_n$, so these points are the roots
@@ -629,7 +777,10 @@ of $p$.
 \end{proof}
 
 The theorem is a statement about $\C$: the polynomial $x^2+1$ has no root
-in $\R$, and $z^2+1=(z-i)(z+i)$ in $\C$. The proof also explains why $\R$
+in $\R$, and $z^2+1=(z-i)(z+i)$ in $\C$. The roots need not be distinct:
+$z^3-3z+2=(z-1)^2(z+2)$ has $z_1=z_2=1$ and $z_3=-2$.
+
+The proof also explains why $\R$
 is not enough: Liouville's theorem has no real analogue, since
 $\frac1{1+x^2}$ is bounded, infinitely differentiable on $\R$ and not
 constant.
@@ -654,6 +805,10 @@ modulus of such an eigenvalue is $e^{-\alpha}<1$.
 \section{Morera's theorem and limits of holomorphic functions}
 \label{cauchy-formula:sec:morera}
 % =====================================================================
+
+By Goursat's lemma (\cref{cauchy-theorem:thm:goursat}), a holomorphic function
+has integral $0$ around every closed triangle in its open set. Is a continuous
+function with this property holomorphic?
 
 \begin{theorem}[Morera]
 \label{cauchy-formula:thm:morera}
@@ -689,13 +844,15 @@ derivative of a holomorphic function is holomorphic; therefore $f=F'$ is
 holomorphic on $\ball cr$.
 \end{proof}
 
-Morera's theorem is the converse of Goursat's lemma
-(\cref{cauchy-theorem:thm:goursat}): for a continuous function,
+Morera's theorem is the converse of Goursat's lemma: for a continuous function,
 ``holomorphic'' and ``integral $0$ around every triangle'' are the same.
+
 The second condition is the one to check for a function defined as a limit
 or as an integral with a parameter, because integrals pass to the limit
-easily and derivatives do not; the next theorem is the main example. A
-continuous function that is not holomorphic must fail the test on some
+easily and derivatives do not; \cref{cauchy-formula:thm:weierstrass} is the
+main example.
+
+A continuous function that is not holomorphic must fail the test on some
 triangle. For $f(z)=\conj z$ and the triangle with vertices $0$, $1$, $i$,
 the three sides $t\mapsto t$, $t\mapsto1+t(i-1)$, $t\mapsto i(1-t)$
 ($t\in[0,1]$) give
@@ -709,11 +866,14 @@ because $(i-1)(1-i)=-(1-i)^2=2i$.
 \paragraph{Uniform convergence on compact subsets.} The right notion of
 convergence for holomorphic functions on an open set $U$ is uniform
 convergence on every compact subset of $U$, which is weaker than uniform
-convergence on $U$. For example the partial sums $s_N(z)=\sum_{n=0}^Nz^n$
+convergence on $U$.
+
+For example the partial sums $s_N(z)=\sum_{n=0}^Nz^n$
 converge to $\frac1{1-z}$ uniformly on every non-empty compact
 $K\subseteq\D$: the continuous function $z\mapsto\abs z$ has a maximum $\rho<1$
-on $K$, so $\abs{z^n}\le\rho^n$ on $K$ and the $M$-test applies. They do not
-converge uniformly on $\D$: the difference of two consecutive partial sums,
+on $K$, so $\abs{z^n}\le\rho^n$ on $K$ and the $M$-test applies.
+
+They do not converge uniformly on $\D$: the difference of two consecutive partial sums,
 $s_N(z)-s_{N-1}(z)=z^N$, has $\sup_{\D}\abs{z^N}=1$ for every $N$, whereas it
 would tend to $0$ uniformly if $(s_N)$ converged uniformly.
 
@@ -745,12 +905,17 @@ $f\in\Hol(U)$.
 Let $K\subseteq U$ be compact and non-empty, and let $r_0>0$ with
 $\ball z{r_0}\subseteq U$ for all $z\in K$
 (\cref{cauchy-theorem:lem:radius}). Put $r=r_0/2$ and
-$K_r=\{w\in\C:\dist(w,K)\le r\}$. The set $K_r$ is closed, because
-$w\mapsto\dist(w,K)$ is continuous, and bounded, because $K$ is; hence $K_r$
-is compact. The set $K_r$ lies in $U$: for $w\in K_r$, the continuous
+$K_r=\{w\in\C:\dist(w,K)\le r\}$.
+
+The set $K_r$ is closed, because $w\mapsto\dist(w,K)$ is continuous, and
+bounded, because $K$ is; hence $K_r$ is compact.
+
+The set $K_r$ lies in $U$: for $w\in K_r$, the continuous
 function $z\mapsto\abs{w-z}$ attains its minimum $\dist(w,K)$ on the
 compact set $K$ at some $z\in K$, so $\abs{w-z}\le r<r_0$ and
-$w\in\ball z{r_0}\subseteq U$. Finally, for every $z\in K$, the closed
+$w\in\ball z{r_0}\subseteq U$.
+
+Finally, for every $z\in K$, the closed
 disc $\cball zr$ lies in $K_r$, since each of its points $w$ has
 $\dist(w,K)\le\abs{w-z}\le r$.
 
@@ -767,21 +932,44 @@ $n\to\infty$ because $f_n\to f$ uniformly on the compact set $K_r$. Hence
 $f_n^{(k)}\to f^{(k)}$ uniformly on $K$.
 \end{proof}
 
+For the partial sums $s_N(z)=\sum_{n=0}^Nz^n$ above, which converge to
+$\frac1{1-z}$ uniformly on the compact subsets of $\D$, the theorem with $k=1$
+gives
+\[
+  \sum_{n=1}^\infty nz^{n-1}=\Bigl(\frac1{1-z}\Bigr)'=\frac1{(1-z)^2}
+  \qquad(z\in\D).
+\]
+
+The derivatives converge uniformly on the compact subsets of $U$, but not
+always on $U$, even if the functions do. The functions $f_n(z)=\frac{z^n}n$
+converge to $0$ uniformly on $\D$, since $\abs{f_n}\le\frac1n$ there; but
+$f_n'(z)=z^{n-1}$ has $\sup_\D\abs{f_n'}=1$ for every $n$. On a smaller disc
+$\cball0\rho$, $\rho<1$, $\abs{f_n'}\le\rho^{n-1}\to0$, as the theorem says.
+
 \begin{example}[The zeta function]
 \label{cauchy-formula:ex:zeta}
-For $\Re z>1$, $\zeta(z)=\sum_{n\ge1}n^{-z}$, with $n^{-z}=e^{-z\log n}$. On
-$\{\Re z\ge\sigma\}$ with $\sigma>1$,
+For $\Re z>1$ let $\zeta(z)=\sum_{n\ge1}n^{-z}$, with $n^{-z}=e^{-z\log n}$.
+We show that the series converges there and that $\zeta$ is holomorphic.
+
+On $\{\Re z\ge\sigma\}$ with $\sigma>1$,
 $\abs{n^{-z}}=n^{-\Re z}\le n^{-\sigma}$ and
 $\sum n^{-\sigma}<\infty$; so the series converges uniformly there by the
-$M$-test. Every compact subset $K$ of $\{\Re z>1\}$ lies in such a
+$M$-test.
+
+Every compact subset $K$ of $\{\Re z>1\}$ lies in such a
 half-plane (for $K\ne\emptyset$, take for $\sigma$ the minimum of the
-continuous function $z\mapsto\Re z$ on $K$, which is $>1$). The partial sums
-are entire functions that converge uniformly on every compact subset of $\{\Re
-z>1\}$; therefore, by \cref{cauchy-formula:thm:weierstrass},
-$\zeta$ is holomorphic on $\{\Re z>1\}$, and its derivative is the sum of
-the derivatives $(e^{-z\log n})'=-\log n\cdot n^{-z}$ of the terms:
-$\zeta'(z)=-\sum_n\frac{\log n}{n^z}$.
-\Cref{ch:entire} extends it to $\C\setminus\{1\}$.
+continuous function $z\mapsto\Re z$ on $K$, which is $>1$). So the partial
+sums, which are entire functions, converge to $\zeta$ uniformly on every compact
+subset of $\{\Re z>1\}$; therefore, by \cref{cauchy-formula:thm:weierstrass},
+$\zeta$ is holomorphic on $\{\Re z>1\}$.
+
+By the same theorem, $\zeta'$ is the sum of the derivatives
+$(e^{-z\log n})'=-\log n\cdot n^{-z}$ of the terms:
+\[
+  \zeta'(z)=-\sum_{n\ge1}\frac{\log n}{n^z}\qquad(\Re z>1).
+\]
+\Cref{ch:entire} extends $\zeta$ to a holomorphic function on
+$\C\setminus\{1\}$.
 \end{example}
 
 \begin{pitfall}[Real analogues fail]
@@ -799,6 +987,13 @@ integrals of the function.
 \label{cauchy-formula:sec:zeros}
 % =====================================================================
 
+How can a holomorphic function vanish at a point? For a polynomial $p\ne0$
+with $p(c)=0$ the answer is algebraic: $p(z)=(z-c)^mq(z)$ with a polynomial $q$
+such that $q(c)\ne0$, and $m$ is the multiplicity of the root $c$. The Taylor
+series gives the same answer for a holomorphic function: $m$ is the exponent
+of the first non-zero term, and $(z-c)^m$ can be factored out of the series.
+The point to prove is that a non-zero term exists.
+
 \begin{proposition}[Order of a zero]
 \label{cauchy-formula:prop:order}
 Let $U$ be a domain, $f\in\Hol(U)$ not identically zero, and $f(c)=0$. There
@@ -811,15 +1006,21 @@ the zero, is the smallest $n$ with $f^{(n)}(c)\ne0$.
 \emph{Step 1: some derivative at $c$ is non-zero.}
 Let $A$ be the
 set of points $a\in U$ with $f^{(n)}(a)=0$ for all $n\ge0$ (with
-$f^{(0)}=f$). The set $A$ is closed in $U$: each derivative $f^{(n)}$ is
+$f^{(0)}=f$). We show that $A$ is empty.
+
+The set $A$ is closed in $U$: each derivative $f^{(n)}$ is
 continuous on $U$ (\cref{cauchy-formula:thm:taylor}), so each set
 $\{a\in U:f^{(n)}(a)=0\}$ is closed in $U$, and $A$ is their intersection.
-The set $A$ is open: if $a\in A$ and $\ball a\rho\subseteq U$, then by
-\cref{cauchy-formula:thm:taylor}
-$f(z)=\sum_{n\ge0}\frac{f^{(n)}(a)}{n!}(z-a)^n=0$ for all
-$z\in\ball a\rho$; so $f=0$ on the open disc $\ball a\rho$, all
-derivatives of $f$ vanish at every point of that disc, and
-$\ball a\rho\subseteq A$. Since $U$ is connected, a subset of $U$ that is
+
+The set $A$ is open. Let $a\in A$ and $\ball a\rho\subseteq U$. By
+\cref{cauchy-formula:thm:taylor},
+\[
+  f(z)=\sum_{n\ge0}\frac{f^{(n)}(a)}{n!}(z-a)^n=0\qquad(z\in\ball a\rho).
+\]
+So $f=0$ on the open disc $\ball a\rho$; all derivatives of $f$ vanish at
+every point of that disc, and $\ball a\rho\subseteq A$.
+
+Since $U$ is connected, a subset of $U$ that is
 both open and closed in $U$ is $\emptyset$ or $U$. If $A=U$, then $f=0$ on
 $U$, which is excluded. Hence $A=\emptyset$; in particular $c\notin A$:
 some derivative $f^{(n)}(c)$ is non-zero.
@@ -831,23 +1032,34 @@ disc $\ball c\rho\subseteq U$, by \cref{cauchy-formula:thm:taylor},
 \[
   f(z)=\sum_{n\ge m}a_n(z-c)^n=(z-c)^m\sum_{k\ge0}a_{m+k}(z-c)^k .
 \]
+
 Define $g(z)=f(z)/(z-c)^m$ for $z\in U\setminus\{c\}$ and
-$g(c)=a_m\ne0$. On $\ball c\rho$ (the point $c$ included), $g$ is the sum
+$g(c)=a_m\ne0$. We show that $g$ is holomorphic on $U$.
+
+On $\ball c\rho$ (the point $c$ included), $g$ is the sum
 of the power series $\sum_{k\ge0}a_{m+k}(z-c)^k$, so $g$
-is holomorphic there (\cref{power-series:thm:holomorphic}); on the open set
+is holomorphic there (\cref{power-series:thm:holomorphic}). On the open set
 $U\setminus\{c\}$, $g$ is a quotient of holomorphic
-functions whose denominator has no zero. Since
+functions whose denominator has no zero.
+
+Since
 $U=\ball c\rho\cup(U\setminus\{c\})$, $g\in\Hol(U)$; and
 $f(z)=(z-c)^mg(z)$ on $U$ (at $z=c$ both sides are $0$).
 
 \emph{Step 3: uniqueness.}
 Let also $f(z)=(z-c)^\ell\tilde g(z)$ on $U$ with an integer $\ell\ge1$,
-$\tilde g\in\Hol(U)$ and $\tilde g(c)\ne0$. If $m<\ell$, dividing
+$\tilde g\in\Hol(U)$ and $\tilde g(c)\ne0$.
+
+If $m<\ell$, dividing
 $(z-c)^mg(z)=(z-c)^\ell\tilde g(z)$ by $(z-c)^m$ gives
 $g(z)=(z-c)^{\ell-m}\tilde g(z)$ on $U\setminus\{c\}$; letting $z\to c$, the
 continuity of $g$ and $\tilde g$ at $c$ gives $g(c)=0\cdot\tilde g(c)=0$,
-which is false. If $\ell<m$, exchanging $(m,g)$ and $(\ell,\tilde g)$
-gives $\tilde g(c)=0$, which is false. Hence $\ell=m$; then $g=\tilde g$ on
+which is false.
+
+If $\ell<m$, exchanging $(m,g)$ and $(\ell,\tilde g)$
+gives $\tilde g(c)=0$, which is false.
+
+Hence $\ell=m$; then $g=\tilde g$ on
 $U\setminus\{c\}$, and at $c$ by continuity.
 \end{proof}
 
@@ -855,15 +1067,18 @@ A zero of order $1$ is called \emph{simple}, a zero of order $2$
 \emph{double}.
 
 \paragraph{Orders in practice.} The order is found by differentiating until
-a derivative does not vanish, or by factoring. For $\sin$ at $0$:
-$\sin0=0$ and $\sin'(0)=\cos0=1\ne0$, so the zero is simple, and
-$\sin z=z\,g(z)$ with $g(z)=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots$,
-$g(0)=1$. For $f(z)=1-\cos z$ at $0$: $f(0)=0$, $f'(0)=\sin0=0$,
-$f''(0)=\cos0=1\ne0$, so the order is $2$, and
-$1-\cos z=z^2\bigl(\frac1{2!}-\frac{z^2}{4!}+\cdots\bigr)$ with
-$g(0)=\frac12$. For $f(z)=(z^2+1)^2$ at $i$:
-$f(z)=(z-i)^2(z+i)^2$ and $g(z)=(z+i)^2$ has $g(i)=(2i)^2=-4\ne0$, so the
-order is $2$.
+a derivative does not vanish, or by factoring.
+\begin{itemize}
+  \item The function $\sin$ at $0$: $\sin0=0$ and $\sin'(0)=\cos0=1\ne0$, so
+        the zero is simple. Here $\sin z=z\,g(z)$ with
+        $g(z)=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots$ and $g(0)=1$.
+  \item The function $f(z)=1-\cos z$ at $0$: $f(0)=0$, $f'(0)=\sin0=0$ and
+        $f''(0)=\cos0=1\ne0$, so the order is $2$. Here
+        $1-\cos z=z^2\,g(z)$ with
+        $g(z)=\frac1{2!}-\frac{z^2}{4!}+\cdots$ and $g(0)=\frac12$.
+  \item The function $f(z)=(z^2+1)^2$ at $i$: $f(z)=(z-i)^2(z+i)^2$, and
+        $g(z)=(z+i)^2$ has $g(i)=(2i)^2=-4\ne0$, so the order is $2$.
+\end{itemize}
 
 \begin{pitfall}[Zeros of infinite order]
 \label{cauchy-formula:infinite-order}
@@ -885,6 +1100,12 @@ derivatives vanish at $c=0$, and no factorisation $f(z)=z^mg(z)$ with
 $g\in\Hol(U)$ and $g(0)\ne0$ exists: $g(z)=f(z)/z^m=0$ for $0<\abs z<1$,
 so $g(0)=0$ by continuity.
 \end{pitfall}
+
+By the proposition, $f(z)=(z-c)^mg(z)$ near a zero $c$ of $f$: the factor
+$(z-c)^m$ vanishes at $c$ only, and $g$ does not vanish near $c$. So $c$ has no
+other zero of $f$ near it. This local fact has a global consequence: a
+holomorphic function on a domain is determined by its values on rather small
+sets.
 
 \begin{theorem}[Isolated zeros and the identity theorem]
 \label{cauchy-formula:thm:identity}
@@ -924,9 +1145,11 @@ a limit point of $Z$, which has none in $U$. Hence $Z\cap K$ is finite.
 \emph{Countability.} For $j\ge1$ let
 $K_j=\{z\in\C:\abs z\le j,\ \dist(z,\C\setminus U)\ge1/j\}$
 (with $\dist(z,\emptyset)=\infty$). A point of $K_j$ is at positive
-distance from $\C\setminus U$, so $K_j\subseteq U$; the set $K_j$ is
-bounded, and closed because $\abs z$ and $\dist(z,\C\setminus U)$ are
-continuous functions of $z$; hence $K_j$ is compact. Every $z\in U$ lies in
+distance from $\C\setminus U$, so $K_j\subseteq U$. The set $K_j$ is
+bounded, and closed because $z\mapsto\abs z$ and
+$z\mapsto\dist(z,\C\setminus U)$ are continuous; hence $K_j$ is compact.
+
+Every $z\in U$ lies in
 $K_j$ for $j$ large, because $\dist(z,\C\setminus U)>0$ ($U$ is open). The
 set $Z\cap K_j$ is finite, because $K_j$ is a compact subset of $U$.
 Hence $Z=\bigcup_j(Z\cap K_j)$ is a countable union of finite sets.
@@ -978,25 +1201,32 @@ domain cannot.
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{example}[Using the identity theorem]
 \label{cauchy-formula:ex:identity}
-(a) $\sin^2z+\cos^2z=1$ on $\R$ implies it on $\C$; every identity between
-elementary functions that holds on an interval extends to every domain
-that contains the interval and on which both sides
-are holomorphic. (b) There is no $f\in\Hol(\D)$ with
-$f(\frac1n)=\frac{(-1)^n}n$ for $n\ge2$: $f(z)$ would be $z$ at the points
-$\frac1{2k}$ and $-z$ at the points $\frac1{2k+1}$, $k\ge1$, two sets with the
-limit point $0\in\D$; so $f(z)=z$ and $f(z)=-z$ for every $z\in\D$, which is
-false for $z\ne0$. (c) The hypothesis that the limit point
-lies in $U$ matters: $\sin(\pi/z)$ is
-holomorphic on $\C\setminus\{0\}$, vanishes at
-every $\frac1n$ ($\sin(n\pi)=0$), and is not identically zero
-($\sin(\pi/2)=1$ at $z=2$). The zeros accumulate at $0$ only, and $0$ is
-not in the domain $\C\setminus\{0\}$
-(\cref{cauchy-formula:fig:identity}).
+(a) \emph{From $\R$ to $\C$.} The functions $z\mapsto\sin^2z+\cos^2z$ and
+$z\mapsto1$ are holomorphic on the domain $\C$ and agree on $\R$, every point
+of which is a limit point of $\R$; hence $\sin^2z+\cos^2z=1$ for every
+$z\in\C$. In the same way, an identity between elementary functions that holds
+on an interval extends to every domain that contains the interval and on which
+both sides are holomorphic.
+
+(b) \emph{A function that does not exist.} There is no $f\in\Hol(\D)$ with
+$f(\frac1n)=\frac{(-1)^n}n$ for $n\ge2$.
+
+At the points $z=\frac1{2k}$, $k\ge1$, we would have $f(z)=z$; these points
+have the limit point $0\in\D$, so $f(z)=z$ for every $z\in\D$. At the points
+$z=\frac1{2k+1}$, $k\ge1$, we would have $f(z)=-z$; for the same reason
+$f(z)=-z$ for every $z\in\D$. The two conclusions contradict each other at
+$z=\frac12$.
+
+(c) \emph{The limit point must lie in $U$.} The function $\sin(\pi/z)$ is
+holomorphic on $\C\setminus\{0\}$, vanishes at every $\frac1n$, $n\ge1$
+($\sin(n\pi)=0$), and is not identically zero ($\sin(\pi/2)=1$ at $z=2$).
+The points $\frac1n$ have the only limit point $0$, which is not in the domain
+$\C\setminus\{0\}$ (\cref{cauchy-formula:fig:identity}).
 \end{example}
 
 \medskip
 \noindent
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=2]
   \fill[bookaccent!12] (0,0) circle (1);
   \draw[bookaccent, thick, dashed] (0,0) circle (1);
   \draw[-{Stealth}] (-1.25,0) -- (1.35,0) node[right, font=\small] {$\Re$};
@@ -1009,7 +1239,7 @@ not in the domain $\C\setminus\{0\}$
   \node[bookaccent, font=\small] at (-0.42,0.42) {$U=\D$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=2]
   \fill[bookaccent!12] (-1.25,-1.15) rectangle (1.35,1.2);
   \draw[-{Stealth}] (-1.25,0) -- (1.35,0) node[right, font=\small] {$\Re$};
   \draw[-{Stealth}] (0,-1.15) -- (0,1.2) node[above, font=\small] {$\Im$};
@@ -1039,6 +1269,11 @@ identity theorem does not apply, and $\sin(\pi/z)$ is not zero.}
 \label{cauchy-formula:sec:maximum}
 % =====================================================================
 
+By the mean value property, $f(c)$ is the average of the values of $f$ on a
+circle about $c$. The modulus of an average is at most the largest of the
+moduli, so $\abs{f(c)}$ cannot be larger than all the values of $\abs f$ on the
+circle. This is the reason for the next theorem.
+
 \begin{theorem}[Maximum modulus principle]
 \label{cauchy-formula:thm:maximum}
 Let $U$ be a domain and $f\in\Hol(U)$.
@@ -1066,6 +1301,7 @@ The integrand is continuous and non-negative (because $c+re^{it}\in\ball
 c\rho$), and a continuous non-negative function with integral $0$ is
 identically $0$. Hence $\abs{f(c+re^{it})}=\abs{f(c)}$ for all $t$ and all
 $r\in(0,\rho)$: the function $\abs f$ is constant on $\ball c\rho$.
+
 Therefore, by \cref{differentiability:prop:rigidity} applied on the domain
 $\ball c\rho$, $f$ is constant on $\ball c\rho$. The function $f$ and the
 constant function $f(c)$ are holomorphic on the domain $U$ and agree on a
@@ -1073,12 +1309,17 @@ disc; thus, by the identity theorem
 (\cref{cauchy-formula:thm:identity}(ii)), $f=f(c)$ on $U$.
 
 (ii) The set $\cl U$ is closed and bounded, hence compact, and so is
-$\partial U=\cl U\setminus U$. The boundary $\partial U$ is not empty:
+$\partial U=\cl U\setminus U$.
+
+The boundary $\partial U$ is not empty:
 otherwise $\cl U=U$ would be a non-empty subset of $\C$ that is open and
 closed, hence equal to $\C$ because $\C$ is connected; but $U$ is bounded.
+
 The continuous function $\abs f$ attains its maximum on the compact set
 $\cl U$ at some point $c$. If $c\in\partial U$, then
-$\max_{\cl U}\abs f=\abs{f(c)}=\max_{\partial U}\abs f$. If $c\in U$, then
+$\max_{\cl U}\abs f=\abs{f(c)}=\max_{\partial U}\abs f$.
+
+If $c\in U$, then
 $\abs f$ has a local maximum at $c$, so $f$ is constant on $U$ by (i), and
 on $\cl U$ by continuity; then $\abs f$ takes its maximum at every point of
 $\partial U$ as well.
@@ -1088,6 +1329,7 @@ $\partial U$ as well.
 The modulus of a non-constant holomorphic function has no summit inside a
 domain: arbitrarily close to every point there are points where $\abs f$ is
 larger.
+
 So, if $U$ is bounded and $f$ is continuous on $\cl U$, the largest value of
 $\abs f$ is to be looked for on the boundary, and a bound for $\abs f$ on the
 boundary is a bound everywhere. This is how the principle is used: to bound $f$
@@ -1126,12 +1368,14 @@ local maximum at a point where $\abs f$ has a local minimum. By
 \end{proof}
 
 The hypothesis that $f$ has no zero cannot be dropped: $f(z)=z$ on $\D$ is
-not constant, and $\abs f$ has a minimum at $0$. For a non-constant
-holomorphic function $f$ on a domain, the zeros of $f$ are the only points
-where $\abs f$ has a local minimum: near a point where $f$ is not $0$, $f$ has
-no zero on some disc; if $\abs f$ had a local minimum there, $f$ would be
-constant on the disc by \cref{cauchy-formula:cor:minimum}, and on the domain
-by the identity theorem.
+not constant, and $\abs f$ has a minimum at $0$.
+
+For a non-constant holomorphic function $f$ on a domain, the zeros of $f$ are
+the only points where $\abs f$ has a local minimum. To see this, let
+$f(c)\ne0$. By continuity $f$ has no zero on some disc about $c$. If $\abs f$
+had a local minimum at $c$, $f$ would be constant on this disc by
+\cref{cauchy-formula:cor:minimum}, and therefore constant on the domain by the
+identity theorem.
 
 % the example and its figure are kept on one page
 \begin{center}
@@ -1139,16 +1383,18 @@ by the identity theorem.
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{example}[A maximum on the boundary]
 \label{cauchy-formula:ex:max}
-On $\cball01$, $\abs{e^z}=e^{\Re z}$ is largest where $\Re z$ is: at $z=1$, with
-maximum $e\approx2.718$, on the boundary.
+(a) On $\cball01$, $\abs{e^z}=e^{\Re z}$ is largest where $\Re z$ is largest: at
+$z=1$, a point of the boundary. The maximum is $e\approx2.718$.
 
 \begin{minipage}[c]{0.43\linewidth}
-And $\abs{z^2-1}$ on $\cball01$: on the
-circle, $\abs{e^{2it}-1}=2\abs{\sin t}$,
-maximal ($=2$) at $z=\pm i$; inside it is
-smaller, for instance $\abs{0-1}=1$ at the centre
-(\cref{cauchy-formula:fig:max}). Here
-$\abs{e^{2it}-1}=\abs{e^{it}}\abs{e^{it}-e^{-it}}=\abs{2i\sin t}$.
+(b) Let $f(z)=z^2-1$ on $\cball01$. At the point $z=e^{it}$ of the circle,
+\begin{align*}
+  \abs{e^{2it}-1}&=\abs{e^{it}}\abs{e^{it}-e^{-it}}\\
+  &=\abs{2i\sin t}=2\abs{\sin t}.
+\end{align*}
+The largest value is $2$, at $z=\pm i$. Inside the circle
+$\abs{z^2-1}\le\abs z^2+1<2$; at the centre the value is $\abs{0-1}=1$
+(\cref{cauchy-formula:fig:max}).
 \end{minipage}\hfill
 \begin{minipage}[c]{0.55\linewidth}
 \centering
@@ -1207,6 +1453,11 @@ the disc is a local maximum.}
 \label{cauchy-formula:sec:log}
 % =====================================================================
 
+Let $g$ be a holomorphic function without zeros. Is there a holomorphic
+function $h$ with $e^h=g$? If there is, then $g'=h'e^h=h'g$, so
+$h'=\frac{g'}g$: we have to look for $h$ among the primitives of $\frac{g'}g$.
+On a simply connected domain these primitives exist.
+
 \begin{corollary}[Logarithms and roots]
 \label{cauchy-formula:cor:log-simply-connected}
 Let $U$ be a simply connected domain and $g\in\Hol(U)$ without zeros. There is
@@ -1215,9 +1466,10 @@ $k^n=g$. Moreover $h$ is unique up to adding a constant in $2\pi i\Z$.
 \end{corollary}
 
 \begin{proof}
-$g'$ is holomorphic (\cref{cauchy-formula:thm:taylor}),
-so $g'/g\in\Hol(U)$ has a
-primitive $\tilde h$ on $U$ (\cref{cauchy-theorem:thm:simply-connected}). Then
+\emph{The logarithm.} The derivative $g'$ is holomorphic
+(\cref{cauchy-formula:thm:taylor}), and $g$ has no zero, so $g'/g\in\Hol(U)$.
+Therefore, by \cref{cauchy-theorem:thm:simply-connected}, $g'/g$ has a
+primitive $\tilde h$ on $U$. Then
 \[
   \bigl(ge^{-\tilde h}\bigr)'=e^{-\tilde h}\Bigl(g'-g\frac{g'}g\Bigr)=0,
 \]
@@ -1227,10 +1479,11 @@ non-zero because neither $g$ nor the exponential has a zero. Every non-zero
 complex number is a value of the exponential
 (\cref{power-series:prop:exp-onto}); write the constant as $e^\kappa$ with
 $\kappa\in\C$. Then $h=\tilde h+\kappa$ satisfies
-$e^h=e^{\tilde h}e^\kappa=g$, and $k=e^{h/n}$ satisfies
-$k^n=e^h=g$.
+$e^h=e^{\tilde h}e^\kappa=g$.
 
-Uniqueness: if $h_1,h_2\in\Hol(U)$ and $e^{h_1}=e^{h_2}=g$, then
+\emph{The roots.} The function $k=e^{h/n}\in\Hol(U)$ satisfies $k^n=e^h=g$.
+
+\emph{Uniqueness.} If $h_1,h_2\in\Hol(U)$ and $e^{h_1}=e^{h_2}=g$, then
 $e^{h_1-h_2}=1$ on $U$, so $h_1(z)-h_2(z)\in2\pi i\Z$ for every $z\in U$
 (\cref{power-series:thm:periodic}). Hence $(h_1-h_2)/(2\pi i)$ is a
 continuous integer-valued function on the domain $U$; therefore, by
@@ -1239,37 +1492,53 @@ continuous integer-valued function on the domain $U$; therefore, by
 
 The hypothesis that $U$ is simply connected cannot be dropped: on the
 punctured plane $\C\setminus\{0\}$ the function $g(z)=z$ has no zero, and
-no holomorphic logarithm (\cref{contour-integrals:cor:no-log}). In the
-other direction, on the slit plane $\C\setminus(-\infty,0]$ (which is
+no holomorphic logarithm (\cref{contour-integrals:cor:no-log}).
+
+Two cases where the logarithm is explicit. On the slit plane $\C\setminus(-\infty,0]$ (which is
 star-shaped, hence simply connected by
 \cref{cauchy-theorem:prop:star-simply-connected}) the corollary applied to
 $g(z)=z$ gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm,
 and $k(z)=e^{\frac12\Log z}$ is a holomorphic square root of $z$.
+
+On the disc $\D$ (convex, hence simply connected) the function $g(z)=1-z^2$
+has no zero. Here $\Re(1-z^2)\ge1-\abs z^2>0$, so $1-z^2$ lies in the slit plane
+and $h(z)=\Log(1-z^2)$; the function $k(z)=e^{\frac12\Log(1-z^2)}$ is a
+holomorphic square root of $1-z^2$ on $\D$.
 
 % =====================================================================
 \section{The homology version of Cauchy's theorem}
 \label{cauchy-formula:sec:homology}
 % =====================================================================
 
-Cauchy's theorem on an annulus involves two circles at once. We therefore
+Let $f$ be holomorphic on an open set that contains the closed annulus
+between two circles with the same centre. The two circles are homotopic in this
+open set, so $f$ has the same integral over both (\cref{cauchy-theorem:thm:homotopy}):
+the difference of the two integrals is $0$. To treat such a difference as one
+integral, and to ask which combinations of contours always give $0$, we
 integrate over finite sums of closed contours.
 
 \begin{definition}[Cycles]
 \label{cauchy-formula:def:cycle}
-A \emph{cycle} is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of closed
-contours; its trace is $\Gamma^*=\bigcup\gamma_j^*$,
-$\int_\Gamma f=\sum_j\int_{\gamma_j}f$ and
-$\wind\Gamma c=\sum_j\wind{\gamma_j}c$ for
-$c\notin\Gamma^*$. We write $-\gamma$ for the reverse
-path, so that $\int_{-\gamma}f=-\int_\gamma f$
+A \emph{cycle} is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of
+closed contours, $k\ge1$: a finite list of closed contours, in which the same
+contour may occur several times. Its trace is $\Gamma^*=\bigcup_j\gamma_j^*$. The
+integral over $\Gamma$ and the winding number of $\Gamma$ are the sums
+\[
+  \int_\Gamma f=\sum_{j=1}^k\int_{\gamma_j}f,\qquad
+  \wind\Gamma c=\sum_{j=1}^k\wind{\gamma_j}c\quad(c\notin\Gamma^*).
+\]
+
+We write $-\gamma$ for the reverse path, and $\gamma_1-\gamma_2$ for the cycle
+$\gamma_1+(-\gamma_2)$. Then $\int_{-\gamma}f=-\int_\gamma f$
 and $\wind{-\gamma}c=-\wind\gamma c$
-(\cref{contour-integrals:prop:properties} and
-\cref{contour-integrals:thm:winding-properties}).
-A cycle
-$\Gamma$ in an open set $U$ (that is, with $\Gamma^*\subseteq U$) is
+(\cref{contour-integrals:prop:properties,%
+contour-integrals:thm:winding-properties}).
+
+A cycle $\Gamma$ in an open set $U$ (that is, with $\Gamma^*\subseteq U$) is
 \emph{homologous to zero} in $U$ if $\wind\Gamma a=0$ for every $a\notin U$.
 \end{definition}
 
+\bookroom{26\baselineskip}
 \label{cauchy-formula:par:annulus-cycle}%
 For example, let $\Gamma=C(0;R)-C(0;r)$ (the outer circle anticlockwise, the
 inner one clockwise) with $0<r<R$. By
@@ -1280,10 +1549,14 @@ $\wind\Gamma a=\wind{C(0;R)}a-\wind{C(0;r)}a$ is
   1-0=1\ \text{ for }r<\abs a<R,\qquad
   0-0=0\ \text{ for }\abs a>R
 \]
-(\cref{cauchy-formula:fig:annulus-cycle}). Let $U$ be an open set containing
+(\cref{cauchy-formula:fig:annulus-cycle}).
+
+Let $U$ be an open set containing
 the closed annulus $\{r\le\abs z\le R\}$. A point $a\notin U$ has
 $\abs a<r$ or $\abs a>R$, so $\wind\Gamma a=0$: the cycle $\Gamma$ is
-homologous to zero in $U$. If some point $a\notin U$ has $\abs a<r$, neither
+homologous to zero in $U$.
+
+If some point $a\notin U$ has $\abs a<r$, neither
 of the two circles alone is homologous to zero in $U$, since both have the
 winding number $1$ around $a$.
 
@@ -1317,6 +1590,18 @@ $a_1$ and $a_2$ (red), then $\Gamma$ is homologous to zero in $U$.}
 \label{cauchy-formula:fig:annulus-cycle}
 \end{minipage}
 \end{center}
+
+\paragraph{Why this condition.} Suppose that a cycle $\Gamma$ in $U$ has the
+property that $\int_\Gamma f=0$ for every $f\in\Hol(U)$. Let $a\notin U$. The
+function $f(w)=\frac1{w-a}$ is holomorphic on $U$; therefore, by
+\cref{contour-integrals:thm:winding-integral},
+\[
+  0=\int_\Gamma\frac{\dd w}{w-a}=2\pi i\,\wind\Gamma a ,
+\]
+so $\wind\Gamma a=0$. Thus $\Gamma$ is homologous to zero in $U$: the
+condition is necessary for Cauchy's theorem to hold for $\Gamma$ and all
+functions of $\Hol(U)$. \Cref{cauchy-formula:thm:homology} below says that the
+condition is also sufficient.
 
 \begin{pitfall}[Homologous to zero in which set?]
 \label{cauchy-formula:homologous-where}
@@ -1352,21 +1637,37 @@ $U$. Then
 \end{theorem}
 
 \begin{proof}
-(Dixon's proof.) Define $g\colon U\times U\to\C$ by
-$g(z,w)=\frac{f(w)-f(z)}{w-z}$ for $w\ne z$ and $g(z,z)=f'(z)$.
+(Dixon's proof.) As for the formula on a disc, we integrate the difference
+quotient of $f$. Define $g\colon U\times U\to\C$ by
+\[
+  g(z,w)=\frac{f(w)-f(z)}{w-z}\quad(w\ne z),\qquad g(z,z)=f'(z),
+\]
+and let $h(z)=\int_\Gamma g(z,w)\dd w$ for $z\in U$.
+
+The path of the proof is the following. Steps~1 and~2 show that $g$ is
+continuous and that $h$ is holomorphic on $U$. Step~3 extends $h$ to an entire
+function $H$; the hypothesis on $\Gamma$ is used there. Step~4 shows that
+$H(z)\to0$ as $\abs z\to\infty$; by Liouville's theorem $H=0$, so $h=0$, which
+is the formula. Steps~5 and~6 deduce $\int_\Gamma f=0$ from the formula.
 
 \emph{Step 1: $g$ is continuous.} At a point $(z_0,w_0)$ with
 $w_0\ne z_0$, the function $g$ is, near that point, a quotient of
-continuous functions with non-zero denominator. Let now $a\in U$ and
-$\ball a\rho\subseteq U$. For $z,w$ in this disc, the segment $[z,w]$ lies
-in the disc, and
+continuous functions with non-zero denominator.
+
+Consider now a point $(a,a)$ with $a\in U$, and let $\ball a\rho\subseteq U$.
+For $z,w$ in this disc, the segment $[z,w]$ lies in the disc, and
 \[
-  g(z,w)=\int_0^1f'\bigl(z+t(w-z)\bigr)\dd t :
+  g(z,w)=\int_0^1f'\bigl(z+t(w-z)\bigr)\dd t .
 \]
-for $w\ne z$ this is the fundamental theorem
-(\cref{contour-integrals:thm:ftc}) along $[z,w]$,
-$f(w)-f(z)=\int_{[z,w]}f'=(w-z)\int_0^1f'(z+t(w-z))\dd t$, and for $w=z$
-both sides are $f'(z)$. Let $\eps>0$. The derivative $f'$ is continuous at
+For $w=z$ both sides are $f'(z)$. For $w\ne z$, the fundamental theorem
+(\cref{contour-integrals:thm:ftc}) along $[z,w]$ gives
+\[
+  f(w)-f(z)=\int_{[z,w]}f'(\zeta)\dd\zeta
+  =(w-z)\int_0^1f'\bigl(z+t(w-z)\bigr)\dd t ,
+\]
+and we divide by $w-z$.
+
+Let $\eps>0$. The derivative $f'$ is continuous at
 $a$ (\cref{cauchy-formula:thm:taylor}), so there is $\delta\in(0,\rho)$
 with $\abs{f'(\zeta)-f'(a)}\le\eps$ for $\abs{\zeta-a}<\delta$. If $z$ and
 $w$ lie in $\ball a\delta$, so does every point $z+t(w-z)$, and
@@ -1377,43 +1678,66 @@ $w$ lie in $\ball a\delta$, so does every point $z+t(w-z)$, and
 \]
 Hence $g$ is continuous at $(a,a)$.
 
-\emph{Step 2: $h(z)=\int_\Gamma g(z,w)\dd w$ is holomorphic on $U$.} The
-function $h$ is continuous: if $z_n\to z$ in $U$, the set
-$K=\{z\}\cup\{z_n:n\ge1\}$ is compact, $g$ is uniformly continuous on the
-compact set $K\times\Gamma^*$, so $g(z_n,\cdot)\to g(z,\cdot)$ uniformly on
-$\Gamma^*$ and $h(z_n)\to h(z)$ (\cref{contour-integrals:prop:uniform}). For
-fixed $w\in U$, the function $z\mapsto g(z,w)$ is holomorphic on $U$: on
-$U\setminus\{w\}$ it is a
-quotient of holomorphic functions, and on a disc $\ball w\rho\subseteq U$
-it is the sum of the power series
-$\sum_{n\ge1}\frac{f^{(n)}(w)}{n!}(z-w)^{n-1}$, obtained by dividing the
-Taylor series of $f(z)-f(w)$ at $w$ by $z-w$ (at $z=w$ its value is
-$f'(w)$).
-For a closed triangle $T\subseteq U$, each of $\int_{\partial T}$ and
-$\int_\Gamma$ is a finite sum of integrals over the smooth pieces. On each
-pair of pieces the integrand $g$, times the derivatives of the
-parametrisations, is continuous on a product of compact intervals, so the
-order of the two (Riemann) integrals can be exchanged (Fubini for continuous
-functions on rectangles, \cref{background:sec:integration}). Hence
-$\int_{\partial T}h=\int_\Gamma\bigl(\int_{\partial T}g(z,w)\dd z\bigr)\dd w=0$
-by
-Goursat. Morera's theorem gives $h\in\Hol(U)$.
+\emph{Step 2: $h$ is holomorphic on $U$.} We verify the hypotheses of Morera's
+theorem for $h$.
+
+\emph{The function $h$ is continuous.} Let $z_n\to z$ in $U$. The set
+$K=\{z\}\cup\{z_n:n\ge1\}$ is compact, and $g$ is uniformly continuous on the
+compact set $K\times\Gamma^*$. So $g(z_n,\cdot)\to g(z,\cdot)$ uniformly on
+$\Gamma^*$; therefore, by \cref{contour-integrals:prop:uniform},
+$h(z_n)\to h(z)$.
+
+\emph{For fixed $w\in U$, the function $z\mapsto g(z,w)$ is holomorphic on
+$U$.} On $U\setminus\{w\}$ it is a quotient of holomorphic functions. On a disc
+$\ball w\rho\subseteq U$, divide the Taylor series of $f(z)-f(w)$ at $w$ by
+$z-w$:
+\[
+  g(z,w)=\sum_{n\ge1}\frac{f^{(n)}(w)}{n!}(z-w)^{n-1}\qquad(z\in\ball w\rho),
+\]
+where at $z=w$ both sides are $f'(w)$. The sum of a power series is
+holomorphic.
+
+\emph{The integral of $h$ over a triangle.} Let $T\subseteq U$ be a closed
+triangle. Each of $\int_{\partial T}$ and $\int_\Gamma$ is a finite sum of
+integrals over pieces $\alpha\colon[p,q]\to\partial T$ and
+$\beta\colon[p_1,q_1]\to\Gamma^*$ of class $C^1$. For two such pieces, the
+function $(s,t)\mapsto g(\alpha(s),\beta(t))\,\alpha'(s)\beta'(t)$ is continuous
+on the rectangle $[p,q]\times[p_1,q_1]$, so the two integrations can be
+exchanged (Fubini for continuous functions on rectangles,
+\cref{background:sec:integration}). Hence
+\[
+  \int_{\partial T}h(z)\dd z
+  =\int_\Gamma\Bigl(\int_{\partial T}g(z,w)\dd z\Bigr)\dd w=0 ,
+\]
+because the inner integral is $0$ for every $w$, by Goursat's lemma
+(\cref{cauchy-theorem:thm:goursat}) for the holomorphic function
+$z\mapsto g(z,w)$.
+
+Therefore, by Morera's theorem (\cref{cauchy-formula:thm:morera}),
+$h\in\Hol(U)$.
 
 \emph{Step 3: an entire extension.} Let $V=\{z\notin\Gamma^*:\wind\Gamma z=0\}$.
+
 The set $V$ is open, because $\C\setminus\Gamma^*$ is open and the winding
 number is constant near each of its points
 (\cref{contour-integrals:thm:winding-properties}(i)). The set $V$ contains
 $\C\setminus U$: a point $a\notin U$ is not on $\Gamma^*\subseteq U$, and
-$\wind\Gamma a=0$ by hypothesis. So $U\cup V=\C$. On $V$ let
+$\wind\Gamma a=0$ by hypothesis. So $U\cup V=\C$.
+
+On $V$ let
 $h_1(z)=\int_\Gamma\frac{f(w)}{w-z}\dd w$, which is holomorphic by
 \cref{cauchy-formula:lem:cauchy-type} (applied to each contour of
-$\Gamma$). For $z\in U\cap V$, the point $z$ is not on $\Gamma^*$, so
+$\Gamma$).
+
+For $z\in U\cap V$, the point $z$ is not on $\Gamma^*$, so
 $g(z,w)=\frac{f(w)}{w-z}-\frac{f(z)}{w-z}$ for every $w\in\Gamma^*$, and
 \[
   h(z)=\int_\Gamma\frac{f(w)}{w-z}\dd w-f(z)\int_\Gamma\frac{\dd w}{w-z}
   =h_1(z)-2\pi i\,\wind\Gamma z\,f(z)=h_1(z),
 \]
-because $\wind\Gamma z=0$ on $V$. So the function $H$ equal to $h$ on $U$
+because $\wind\Gamma z=0$ on $V$.
+
+So the function $H$ equal to $h$ on $U$
 and to $h_1$ on $V$ is well defined on $U\cup V=\C$, and holomorphic on
 each of the open sets $U$ and $V$: $H$ is entire.
 
@@ -1421,7 +1745,9 @@ each of the open sets $U$ and $V$: $H$ is entire.
 $\{\abs z>R_0\}$ lies in the unbounded component of the complement of each
 contour of $\Gamma$, where the winding number is $0$
 (\cref{contour-integrals:thm:winding-properties}(ii)); hence it lies in
-$V$. For $\abs z>R_0$ and $w\in\Gamma^*$,
+$V$.
+
+For $\abs z>R_0$ and $w\in\Gamma^*$,
 $\abs{w-z}\ge\abs z-\abs w\ge\abs z-R_0$, so by the estimation of
 \cref{contour-integrals:prop:properties}(iv)
 \[
@@ -1429,43 +1755,42 @@ $\abs{w-z}\ge\abs z-\abs w\ge\abs z-R_0$, so by the estimation of
   f\cdot L(\Gamma)}{\abs z-R_0}\longrightarrow0\qquad(\abs z\to\infty),
 \]
 where $L(\Gamma)$ is the sum of the lengths of the contours of $\Gamma$.
+
 So $\abs H\le1$ outside some disc $\cball0{R_1}$, and the continuous
 function $H$ is bounded on the compact disc $\cball0{R_1}$: $H$ is a
 bounded entire function. By Liouville's theorem
 (\cref{cauchy-formula:thm:liouville}), $H$ is constant, and the constant is
-$\lim_{\abs z\to\infty}H(z)=0$. In particular $h=0$ on $U$. For
+$\lim_{\abs z\to\infty}H(z)=0$. In particular $h=0$ on $U$.
+
+For
 $z\in U\setminus\Gamma^*$, splitting $g$ as in Step~3,
 \[
   0=h(z)=\int_\Gamma\frac{f(w)}{w-z}\dd w-2\pi i\,\wind\Gamma z\,f(z),
 \]
 which is the formula.
 
-\emph{Step 5: the theorem follows from the formula.} Fix
-$z\in U\setminus\Gamma^*$ and apply the formula to the function
+\emph{Step 5: the set $U\setminus\Gamma^*$ is not empty.} Otherwise
+$U\subseteq\Gamma^*$, and since $\Gamma^*\subseteq U$, $U=\Gamma^*$. Then $U$ is
+open and compact; being compact, $U$ is closed and bounded. A non-empty subset
+of the connected set $\C$ that is open and closed is equal to $\C$, which is not
+bounded: a contradiction.
+
+\emph{Step 6: the theorem follows from the formula.} By Step~5 there is a point
+$z\in U\setminus\Gamma^*$. Apply the formula to the function
 $f_1(w)=(w-z)f(w)$, which is holomorphic on $U$ and vanishes at $w=z$:
 \[
-  0=\wind\Gamma z\,f_1(z)=\frac1{2\pi i}\int_\Gamma\frac{(w-z)f(w)}{w-z}\dd w
-  =\frac1{2\pi i}\int_\Gamma f(w)\dd w .
+  \int_\Gamma f(w)\dd w=\int_\Gamma\frac{(w-z)f(w)}{w-z}\dd w
+  =\int_\Gamma\frac{f_1(w)}{w-z}\dd w=2\pi i\,\wind\Gamma z\,f_1(z)=0 .\qedhere
 \]
-This gives $\int_\Gamma f=0$, once we know that some
-$z\in U\setminus\Gamma^*$ exists.
-It does. If $L(\Gamma)=0$, every contour of $\Gamma$ is constant, $\Gamma^*$ is
-finite and the non-empty open set $U$ contains other points. If
-$L(\Gamma)>0$, cut the contours of $\Gamma$ into pieces of length at most
-$L(\Gamma)/N$, $N\ge1$. Each piece lies in a closed disc of that radius about
-its initial point. A contour $\gamma_j$ needs at most $\frac{N
-L(\gamma_j)}{L(\Gamma)}+1$ pieces, so there are at most $N+k$ pieces in all,
-$k$ the number of contours. The total area of these discs, $(N+k)\pi
-L(\Gamma)^2/N^2$, is smaller than the area of any given disc in $U$ once $N$ is
-large, so the discs do not cover it (area is subadditive; \measurebook{},
-Proposition~2.7).
 \end{proof}
 
 \begin{intuition}
 The cycle $\Gamma$ may wind several times, or not at all, around a point
 $z$ of $U$; the formula weights $f(z)$ by the winding number. What the
 hypothesis excludes is that $\Gamma$ winds around a hole of $U$, that is,
-around a point where $f$ need not be defined. For the cycle
+around a point where $f$ need not be defined.
+
+For the cycle
 $\Gamma=C(0;R)-C(0;r)$ of \cref{cauchy-formula:fig:annulus-cycle} and $f$
 holomorphic on an open set containing the closed annulus
 $\{r\le\abs z\le R\}$, the theorem reads
@@ -1479,6 +1804,20 @@ integral of $f$ over a circle does not change when the circle is moved
 across a region where $f$ is holomorphic; the second is the starting point
 of the Laurent series of \cref{ch:laurent}.
 \end{intuition}
+
+Let us check the second identity with $f(w)=\frac1w$, holomorphic on
+$\C\setminus\{0\}$, and $r<\abs z<R$. By the partial fractions
+$\frac1{w(w-z)}=\frac1z\bigl(\frac1{w-z}-\frac1w\bigr)$, for a circle of radius
+$\rho\ne\abs z$,
+\[
+  \frac1{2\pi i}\int_{C(0;\rho)}\frac{\dd w}{w(w-z)}
+  =\frac1z\bigl(\wind{C(0;\rho)}z-1\bigr)
+  =\begin{cases}0&\text{if }\rho=R,\\-\frac1z&\text{if }\rho=r.\end{cases}
+\]
+The difference of the two terms is $0-(-\frac1z)=\frac1z=f(z)$. Here the
+integral over the outer circle alone does not give $f(z)$, as in ``What the
+formula does not say'' (p.~\pageref{cauchy-formula:formula-limits}); the
+integral over the inner circle supplies the missing value.
 
 \begin{corollary}[Simply connected domains]
 \label{cauchy-formula:cor:simply-connected}
@@ -1495,20 +1834,39 @@ Cauchy's theorem holds for all closed contours by
 \cref{cauchy-formula:thm:homology}; the primitive comes from
 \cref{contour-integrals:thm:primitive}, and the logarithm and the roots
 as in the proof of \cref{cauchy-formula:cor:log-simply-connected}, which
-uses only the existence of primitives.
+uses only the existence of primitives on $U$.
 \end{proof}
 
 \begin{mlthread}[Coefficients from values on a circle]
 Cauchy's formula $a_n=\frac1{2\pi i}\int_{C(0;r)}\frac{f(w)}{w^{n+1}}\dd w$,
 discretised by the trapezoidal rule with $N$ equally spaced points
 $w_k=re^{2\pi ik/N}$, becomes
-$a_n\approx\frac1{Nr^n}\sum_{k=0}^{N-1}f(w_k)e^{-2\pi ikn/N}$ for $0\le n<N$:
-a discrete Fourier transform of the values on the circle. For a polynomial of
-degree $<N$ it is exact. For $f$ holomorphic on $\ball0R$ with $R>r$, the
-right side is $a_n+\sum_{j\ge1}a_{n+jN}r^{jN}$. Let $r<\rho<R$ and
+\[
+  a_n\approx\frac1{Nr^n}\sum_{k=0}^{N-1}f(w_k)e^{-2\pi ikn/N}
+  \qquad(0\le n<N):
+\]
+a discrete Fourier transform of the values on the circle.
+
+How large is the error? Let $f$ be holomorphic on $\ball0R$ with $R>r$, and
+insert $f(w_k)=\sum_{m\ge0}a_mr^me^{2\pi ikm/N}$ on the right side. The sum
+$\sum_{k=0}^{N-1}e^{2\pi ik(m-n)/N}$ is $N$ if $m-n$ is a multiple of $N$, and
+$0$ otherwise (a geometric sum with ratio $\ne1$ and $N$-th power $1$). Only the
+terms $m=n+jN$, $j\ge0$, remain, and the right side is
+$a_n+\sum_{j\ge1}a_{n+jN}r^{jN}$. For a polynomial of degree $<N$ it is
+exactly $a_n$.
+
+For general $f$ let $r<\rho<R$ and
 $M=\max_{\abs z=\rho}\abs f$; by Cauchy's estimates
 $\abs{a_{n+jN}}\le M\rho^{-n-jN}$, so the error is at most
 $M\rho^{-n}\sum_{j\ge1}(r/\rho)^{jN}$, which decays geometrically with $N$.
+
+For example let $f(z)=(\frac12+\frac z2)^2=\frac14+\frac z2+\frac{z^2}4$, $r=1$
+and $N=4$. The values at $1,i,-1,-i$ are $1,\frac i2,0,-\frac i2$, and for $n=1$
+the formula gives
+\[
+  \frac14\Bigl(1\cdot1+\frac i2\cdot(-i)+0\cdot(-1)-\frac i2\cdot i\Bigr)
+  =\frac14\Bigl(1+\frac12+0+\frac12\Bigr)=\frac12=a_1 .
+\]
 
 With $r=1$ this computes, with one FFT and no discretisation error, the
 distribution of a sum of fewer than $N$ independent Bernoulli variables with
@@ -1578,6 +1936,8 @@ Liouville's theorem are in Chapter~7 of the same book.
         holomorphic functions that agree on a set with a limit point in the
         domain are equal.
   \item $\abs f$ has no local maximum in a domain unless $f$ is constant.
+  \item On a simply connected domain, a holomorphic function without zeros has a
+        holomorphic logarithm and holomorphic $n$-th roots.
   \item Cauchy's theorem and formula hold for cycles with zero winding number
         around every point outside the domain.
 \end{itemize}
@@ -1588,9 +1948,14 @@ Liouville's theorem are in Chapter~7 of the same book.
 
 \begin{exercise}[Integrals by Cauchy's formula]
 \label{cauchy-formula:exr:compute}
-Compute $\int_{C(0;2)}\frac{e^z}{(z-1)^3}\dd z$,
-$\int_{C(0;1)}\frac{\cos z}{z(z-3)}\dd z$
-and $\int_{C(0;2)}\frac{\dd z}{z^2+1}$.
+Compute
+\[
+  \text{(a) }\int_{C(0;2)}\frac{e^z}{(z-1)^3}\dd z,\qquad
+  \text{(b) }\int_{C(0;1)}\frac{\cos z}{z(z-3)}\dd z,\qquad
+  \text{(c) }\int_{C(0;2)}\frac{\dd z}{z^2+1}.
+\]
+\hint{find which singular points lie inside the circle; see ``The form used to
+compute integrals'' (p.~\pageref{cauchy-formula:derivative-form}).}
 \end{exercise}
 
 \begin{exercise}[Polynomial growth]
@@ -1598,6 +1963,8 @@ and $\int_{C(0;2)}\frac{\dd z}{z^2+1}$.
 Let $f$ be entire with $\abs{f(z)}\le A+B\abs z^k$
 for all $z\in\C$, where $A,B\ge0$ and $k\ge0$ is an integer. Show that $f$ is a
 polynomial of degree at most $k$.
+\hint{follow the proof of Liouville's theorem, with the estimates of
+$f^{(n)}(0)$ for $n>k$.}
 \end{exercise}
 
 \begin{exercise}[One-sided bounds]
@@ -1610,13 +1977,22 @@ Let $f$ be entire with $\Re f\le M$ on $\C$. Show that $f$ is constant.
 \label{cauchy-formula:exr:periodic}
 Let $f$ be entire with $f(z+1)=f(z)$ and $f(z+i)=f(z)$ for all $z$. Show that
 $f$ is constant.
+\hint{every value of $f$ is a value of $f$ on the square
+$\{x+iy:0\le x,y\le1\}$.}
 \end{exercise}
 
+\bookroom{13\baselineskip}
 \begin{exercise}[Interpolation problems]
 \label{cauchy-formula:exr:interpolation}
-Does there exist $f\in\Hol(\D)$ with, for $n\ge2$, (a) $f(\frac1n)=\frac1{n^2}$;
-(b) $f(\frac1n)=\frac n{n+1}$; (c) $f(\frac1n)=\frac1{\sqrt n}$; (d)
-$\abs{f^{(n)}(0)}\ge n!\,2^n$ for all $n$?
+Does there exist $f\in\Hol(\D)$ with the following property?
+\begin{enumerate}[label=(\alph*)]
+  \item $f(\frac1n)=\frac1{n^2}$ for all $n\ge2$;
+  \item $f(\frac1n)=\frac n{n+1}$ for all $n\ge2$;
+  \item $f(\frac1n)=\frac1{\sqrt n}$ for all $n\ge2$;
+  \item $\abs{f^{(n)}(0)}\ge n!\,2^n$ for all $n\ge0$.
+\end{enumerate}
+\hint{in (a) and (b) guess a formula; in (c) consider $f^2$; in (d) consider a
+radius of convergence.}
 \end{exercise}
 
 \begin{exercise}[The maximum on an annulus]

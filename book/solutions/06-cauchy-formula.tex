@@ -47,7 +47,7 @@ the polynomial $\sum_{n\le k}\frac{f^{(n)}(0)}{n!}z^n$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:one-sided}
-$e^f$ is entire and $\abs{e^f}=e^{\Re f}\le e^M$.
+The function $e^f$ is entire and $\abs{e^f}=e^{\Re f}\le e^M$.
 By Liouville's theorem
 (Theorem~\ref*{book-cauchy-formula:thm:liouville}) $e^f$ is constant, so
 $0=(e^f)'=f'e^f$, and since $e^f\ne0$, $f'=0$ on $\C$: $f$ is constant
@@ -59,24 +59,33 @@ turns a bound on the real part into a bound on the modulus.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:periodic}
-$f$ is continuous on the compact square $Q=\{x+iy:0\le x,y\le1\}$, hence bounded
-there by some $M$. Every $z\in\C$ is $w+m+ni$ with $w\in Q$ and $m,n\in\Z$
-(take $m=\lfloor\Re z\rfloor$, $n=\lfloor\Im z\rfloor$), and periodicity gives
-$f(z)=f(w)$. So $\abs f\le M$ on $\C$, and $f$ is constant by Liouville.
+The function $f$ is continuous on the compact square
+$Q=\{x+iy:0\le x,y\le1\}$, so $\abs f$ has a maximum $M$ on $Q$.
+
+Let $z\in\C$, $m=\lfloor\Re z\rfloor$, $n=\lfloor\Im z\rfloor$ and
+$w=z-m-ni$. Then $\Re w$ and $\Im w$ lie in $[0,1)$, so $w\in Q$. Using the
+period $1$ $\abs m$ times and the period $i$ $\abs n$ times,
+$f(z)=f(w+m+ni)=f(w)$; hence $\abs{f(z)}\le M$.
+
+So $f$ is a bounded entire function; therefore, by Liouville's theorem
+(Theorem~\ref*{book-cauchy-formula:thm:liouville}), $f$ is constant.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:interpolation}
-(a) Yes: $f(z)=z^2$.
+(a) Yes: $f(z)=z^2$ has $f(\frac1n)=\frac1{n^2}$.
 
 (b) Yes: $\frac n{n+1}=\frac1{1+1/n}$, so
 $f(z)=\frac1{1+z}$, holomorphic on $\D$.
 
-(c) No. Suppose $f$ exists. Then $f(z)^2=z$ for $z=\frac1n$, a set accumulating
-at $0\in\D$, so $f(z)^2=z$ for every $z\in\D$ by the identity theorem
-(Theorem~\ref*{book-cauchy-formula:thm:identity}). Then $f(0)^2=0$, so
-$f(0)=0$, and $f$ is not identically zero. By
+(c) No. Suppose $f$ exists. Then $f(z)^2=z$ at the points $z=\frac1n$,
+$n\ge2$, which have the limit point $0\in\D$; so $f(z)^2=z$ for every $z\in\D$
+by the identity theorem (Theorem~\ref*{book-cauchy-formula:thm:identity}).
+
+Then $f(0)^2=0$, so $f(0)=0$, and $f$ is not identically zero. By
 Proposition~\ref*{book-cauchy-formula:prop:order}, $f(z)=z^mg(z)$ with
-$m\ge1$, $g\in\Hol(\D)$ and $g(0)\ne0$. Then $z=f(z)^2=z^{2m}g(z)^2$ with
+$m\ge1$, $g\in\Hol(\D)$ and $g(0)\ne0$.
+
+Then $z=f(z)^2=z^{2m}g(z)^2$ with
 $g(0)^2\ne0$: the function $z$ has a zero of order $2m\ge2$ at $0$. But $z$
 has a zero of order $1$ at $0$, and the order is unique. Contradiction.
 
@@ -89,14 +98,15 @@ $\dist(0,\C\setminus\D)=1$ (Corollary~\ref*{book-cauchy-formula:cor:radius}).
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:annulus}
-$g(z)=f(z)/z^2$ is holomorphic on a neighbourhood of the closed annulus
-$A=\{1\le\abs z\le2\}$ (which avoids $0$), and on its boundary
-$\abs g\le1/1=1$ on $\abs z=1$ and $\abs g\le4/4=1$
-on $\abs z=2$. The open annulus is a
-bounded domain, $g$ is continuous on its closure $A$, so by
-Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii),
-$\abs g\le1$ on $A$, that is,
-$\abs{f(z)}\le\abs z^2$.
+The closed annulus $A=\{1\le\abs z\le2\}$ does not contain $0$, so the function
+$g(z)=f(z)/z^2$ is holomorphic on a neighbourhood of $A$.
+
+On the boundary of $A$, $\abs{g(z)}=\frac{\abs{f(z)}}{\abs z^2}$ is at most
+$\frac11=1$ where $\abs z=1$, and at most $\frac44=1$ where $\abs z=2$.
+
+The open annulus is a bounded domain and $g$ is continuous on its closure $A$;
+therefore, by Theorem~\ref*{book-cauchy-formula:thm:maximum}~(ii),
+$\abs g\le1$ on $A$, that is, $\abs{f(z)}\le\abs z^2$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:schwarz-preview}
@@ -105,38 +115,58 @@ circle, so Cauchy's estimate
 (Theorem~\ref*{book-cauchy-formula:thm:estimates} with $n=1$, $M=1$) gives
 $\abs{f'(0)}\le1/r$. Letting $r\to1$ gives $\abs{f'(0)}\le1$.
 
-Write $f(z)=\sum_{n\ge1}a_nz^n$ on $\D$ ($a_0=f(0)=0$) and
-$g(z)=\sum_{n\ge1}a_nz^{n-1}$, a power
-series with the same radius, holomorphic on
-$\D$, with $f(z)=zg(z)$ and $g(0)=f'(0)$. For $0<r<1$, on the circle $\abs z=r$,
-$\abs{g(z)}=\abs{f(z)}/r\le1/r$; by the maximum
-principle on the bounded domain $\ball0r$
-(Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii); $g$ is continuous on
-$\cball0r$), $\abs g\le1/r$ on
-$\ball0r$. For fixed $z\in\D$ and every
+\emph{The function $f(z)/z$.} Write $f(z)=\sum_{n\ge1}a_nz^n$ on $\D$
+($a_0=f(0)=0$) and let $g(z)=\sum_{n\ge1}a_nz^{n-1}$. This power series
+converges at every point of $\D$: at $z=0$, and for $0<\abs z<1$ because its
+terms are those of the series of $f$ divided by $z$. So $g\in\Hol(\D)$
+and $f(z)=zg(z)$ on $\D$.
+
+\emph{A bound on a circle, then inside.} Let $0<r<1$. On the circle
+$\abs z=r$, $\abs{g(z)}=\abs{f(z)}/r\le1/r$. The function $g$ is continuous on
+$\cball0r$; therefore, by the maximum principle on the bounded domain
+$\ball0r$ (Theorem~\ref*{book-cauchy-formula:thm:maximum}~(ii)),
+$\abs g\le1/r$ on $\ball0r$.
+
+\emph{The limit $r\to1$.} Fix $z\in\D$. For every
 $r\in(\abs z,1)$, $\abs{g(z)}\le1/r$; letting
-$r\to1$, $\abs{g(z)}\le1$, so $\abs{f(z)}\le\abs z$. (This is the Schwarz lemma,
+$r\to1$, $\abs{g(z)}\le1$, so $\abs{f(z)}=\abs z\abs{g(z)}\le\abs z$. (This is the Schwarz lemma,
 Theorem~\ref*{book-conformal:thm:schwarz}.)
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:parameter}
 Let $U=\C\setminus(-\infty,-1]$. For $z\in U$
-and $t\in[0,1]$, $1+tz\ne0$: otherwise
-$z=-1/t\le-1$. The function $(t,z)\mapsto\frac1{1+tz}$ is continuous on
-$[0,1]\times U$, so $F$ is continuous on $U$ (uniform continuity on
-$[0,1]\times K$ for compact $K\subseteq U$).
-For each $t$, $z\mapsto\frac1{1+tz}$ is
-holomorphic on $U$, so for a closed triangle $T\subseteq U$, by Fubini for
-continuous functions and Goursat,
-$\int_{\partial T}F=\int_0^1\bigl(\int_{\partial
-T}\frac{\dd z}{1+tz}\bigr)\dd t=0$.
-By Morera, $F\in\Hol(U)$.
+and $t\in[0,1]$, $1+tz\ne0$: otherwise $t\ne0$ and
+$z=-1/t\le-1$. So the function $(t,z)\mapsto\frac1{1+tz}$ is continuous on
+$[0,1]\times U$.
 
-To identify it: for $z\in U$ and $t\in[0,1]$, $1+tz\notin(-\infty,0]$ (if
-$1+tz\le0$ then $tz\le-1$, so $z$ is real and $z\le-1/t\le-1$). So
+\emph{Continuity of $F$.} Let $z_0\in U$ and let $K\subseteq U$ be a closed disc
+about $z_0$. On the compact set $[0,1]\times K$ the function
+$\frac1{1+tz}$ is uniformly continuous. So for $\eps>0$ there is $\delta>0$ with
+$\bigl\lvert\frac1{1+tz}-\frac1{1+tz_0}\bigr\rvert\le\eps$ for all $t\in[0,1]$
+and all $z\in K$ with $\abs{z-z_0}<\delta$; integrating over $[0,1]$,
+$\abs{F(z)-F(z_0)}\le\eps$.
+
+\emph{Integrals over triangles.} For each $t$, $z\mapsto\frac1{1+tz}$ is
+holomorphic on $U$. So for a closed triangle $T\subseteq U$, by Fubini's theorem
+for continuous functions and Goursat's lemma
+(Theorem~\ref*{book-cauchy-theorem:thm:goursat}),
+\[
+  \int_{\partial T}F(z)\dd z
+  =\int_0^1\Bigl(\int_{\partial T}\frac{\dd z}{1+tz}\Bigr)\dd t=0 .
+\]
+Therefore, by Morera's theorem
+(Theorem~\ref*{book-cauchy-formula:thm:morera}), $F\in\Hol(U)$.
+
+\emph{The value of $F$.} For $z\in U$ and $t\in[0,1]$, $1+tz\notin(-\infty,0]$:
+if $1+tz$ were real and $\le0$, then $tz\le-1$, so $t\ne0$, $z$ would be real
+and $z\le-1/t\le-1$. So
 $t\mapsto\Log(1+tz)$ is differentiable with derivative $\frac z{1+tz}$, and for
-$z\ne0$, $F(z)=\frac1z\bigl[\Log(1+tz)\bigr]_0^1=\frac{\Log(1+z)}z$,
-while $F(0)=1$.
+$z\ne0$,
+\[
+  F(z)=\frac1z\int_0^1\frac z{1+tz}\dd t
+  =\frac1z\bigl[\Log(1+tz)\bigr]_{t=0}^{t=1}=\frac{\Log(1+z)}z,
+\]
+while $F(0)=\int_0^11\dd t=1$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-formula:exr:real-part}
@@ -145,7 +175,10 @@ The Taylor series $f(z)=\sum_ka_kz^k$ converges on $\ball0R$
 convergence is at least $R$, and it converges uniformly on the closed disc
 $\cball0r$ for $0<r<R$ (Theorem~\ref*{book-power-series:thm:radius}); in
 particular on the circle $\abs z=r$. The same holds for the series of
-conjugates, whose terms have the same moduli. We may therefore integrate
+conjugates: conjugation does not change the modulus of the difference between
+the sum and a partial sum.
+
+We may therefore integrate
 term by term, using $\int_0^{2\pi}e^{imt}\dd t=0$ for every integer $m\ne0$
 and $=2\pi$ for $m=0$:
 \[
@@ -158,8 +191,9 @@ and $=2\pi$ for $m=0$:
   =0\qquad(n\ge1),
 \]
 because $k+n\ge1$. Since $u=\frac12(f+\conj f)$, adding gives
-$\int_0^{2\pi}u(re^{it})e^{-int}\dd t=\pi a_nr^n$, which is the formula. So $u$
-determines $a_n$ for $n\ge1$, and $\Re a_0=u(0)$
+$\int_0^{2\pi}u(re^{it})e^{-int}\dd t=\pi a_nr^n$, which is the formula.
+
+So $u$ determines $a_n$ for $n\ge1$, and $\Re a_0=u(0)$
 (take $n=0$: the same computation
 gives $\int_0^{2\pi}u(re^{it})\dd t=2\pi\Re a_0$). Only $\Im a_0$ is free: two
 holomorphic functions on $\ball0R$ with the same real part differ by an
