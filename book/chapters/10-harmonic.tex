@@ -150,7 +150,7 @@ every point where $f'\ne0$: by the Cauchy--Riemann equations
 $v_x=-u_y$, $v_y=u_x$, the gradients $(u_x,u_y)$ and $(v_x,v_y)$ satisfy
 $u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$, and a level curve is perpendicular to
 the gradient. \Cref{harmonic:fig:conjugate} shows the two families for
-$f(z)=z^2$.\par\medskip
+$f(z)=z^2$.\par
 \centering
 \begin{tikzpicture}[scale=1.25]
   \begin{scope}
@@ -433,12 +433,11 @@ If $u$ is harmonic on a neighbourhood of $\cl\D$, then for $z\in\D$
 \end{theorem}
 
 For $z=0$ the kernel is $1$, and the formula is the mean value property.
-For other points $z$ of the disc it is a weighted mean of the boundary
-values, with a positive weight that is largest at the boundary points
-nearest to $z$ (\cref{harmonic:fig:weights}). The weight in Cauchy's
-formula,
-$\frac\zeta{\zeta-z}$ (p.~\pageref{cauchy-formula:cor:mean-value}), is not
-real; the proof corrects it by adding a term whose integral is $0$.
+
+\bookroom{18\baselineskip}
+\figureintro{For every other point $z$ of the disc the formula is a weighted
+mean of the boundary values, with a positive weight that is largest at the
+boundary point nearest to $z$ (\cref{harmonic:fig:weights}).}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -474,6 +473,10 @@ the opposite point $-1$; its mean over the circle is $1$.}
 \label{harmonic:fig:weights}
 \end{minipage}
 \end{center}
+
+The weight in Cauchy's formula, $\frac\zeta{\zeta-z}$
+(p.~\pageref{cauchy-formula:cor:mean-value}), is not real; the proof corrects
+it by adding a term whose integral is $0$.
 
 \begin{proof}
 \emph{Step 1: Cauchy's formula.}
@@ -561,7 +564,7 @@ the proof of the next theorem.
 \begin{axis}[width=10cm, height=5.6cm, axis lines=left, xmin=-pi, xmax=pi,
   ymin=0, ymax=20, xtick={-3.14159,-1.5708,0,1.5708,3.14159},
   xticklabels={$-\pi$,$-\frac\pi2$,$0$,$\frac\pi2$,$\pi$},
-  ytick={1,5,10,15,20}, xlabel={$\theta$}, samples=300, domain=-pi:pi,
+  ytick={1,5,10,15,20}, xlabel={$\theta$}, samples=301, domain=-pi:pi,
   legend style={draw=none, font=\small}, legend cell align=left]
   \addplot[thick, bookaccent!40] {(1-0.25)/(1-2*0.5*cos(deg(x))+0.25)};
   \addplot[thick, bookaccent!70] {(1-0.64)/(1-2*0.8*cos(deg(x))+0.64)};
