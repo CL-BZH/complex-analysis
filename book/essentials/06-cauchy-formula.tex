@@ -128,7 +128,9 @@ In particular $f'$ is holomorphic on $U$.
 
 \begin{essproof}[2]{A geometric series in Cauchy's
 formula}{cauchy-formula:thm:taylor}
-Let $f$ be holomorphic on an open set $U$, $\ball cR\subseteq U$ and $0<r<R$.
+Let $f$ be holomorphic on an open set $U$, $\ball cR\subseteq U$ and $0<r<R$. We
+show that $f$ is the sum of its Taylor series on $\ball cR$, and prove Cauchy's
+formula for the derivatives on $\ball cr$.
 
 \emph{Step 1: an integral of Cauchy type.} For $k\ge1$ and $z$ off the circle
 let $F_k(z)=\int_{C(c;r)}\frac{f(w)}{(w-z)^k}\dd w$. By Cauchy's formula,
@@ -185,7 +187,11 @@ Taylor series $\sum_{n\ge0}(-1)^nx^{2n}$ at $0$ diverges for $\abs x\ge1$.
 The reason is visible in $\C$: $\frac1{1+z^2}$ is holomorphic on
 $\C\setminus\{i,-i\}$ and unbounded near $\pm i$. A power series cannot converge
 to this function on a disc that contains one of these points, because its sum
-would be continuous there. So the radius at $0$ is $\abs{0-i}=1$.
+would be continuous there. On the other hand the Taylor series converges on
+every
+open disc with the same centre that contains neither $i$ nor $-i$.
+
+So the radius at $0$ is $\abs{0-i}=1$.
 
 At the centre $1$ the radius is, for the same reason, $\abs{1-i}=\sqrt2$.
 \end{essex}
@@ -253,7 +259,8 @@ constant.
 
 \begin{essproof}[2]{Cauchy's estimate on larger and larger
 circles}{cauchy-formula:thm:liouville}
-Let $f$ be entire with $\abs f\le M$ on $\C$, and let $c\in\C$.
+Let $f$ be entire with $\abs f\le M$ on $\C$, and let $c\in\C$. We show that
+$f'(c)=0$.
 
 For every $r>0$, Cauchy's estimate for the first derivative on the circle with
 centre $c$ and radius $r$ gives
@@ -278,7 +285,8 @@ which need not be distinct. For example $z^3-3z+2=(z-1)^2(z+2)$.
 
 \begin{essproof}[2]{Otherwise $1/p$ is bounded and
 entire}{cauchy-formula:thm:fta}
-Let $p(z)=\sum_{k=0}^na_kz^k$ with $n\ge1$ and $a_n\ne0$.
+Let $p(z)=\sum_{k=0}^na_kz^k$ with $n\ge1$ and $a_n\ne0$. We show that $p$ has a
+root, and then that $p$ is a product of $a_n$ and $n$ factors $z-z_k$.
 
 \emph{Step 1: $\abs p$ is large far away.} For large $\abs z$ the term $a_nz^n$
 dominates: there is $R>0$ with
@@ -328,7 +336,8 @@ every compact subset of $U$ may be differentiated term by term.
 \begin{essproof}[2]{Morera's theorem, then Cauchy's
 estimates}{cauchy-formula:thm:weierstrass}
 Let $f_n$ be holomorphic on an open set $U$, and $f_n\to f$ uniformly on every
-compact subset of $U$.
+compact subset of $U$. We show that $f$ is holomorphic and that
+$f_n^{(k)}\to f^{(k)}$ uniformly on every compact subset of $U$, for $k\ge1$.
 
 \emph{Step 1: $f$ is continuous}, as a uniform limit of continuous functions on
 each closed disc in $U$.
@@ -441,7 +450,9 @@ $f$, $g$ be holomorphic on $U$.
 \end{essthm}
 
 \begin{essproof}[2]{Factor out the zero}{cauchy-formula:thm:identity}
-Let $f$ be holomorphic on a domain $U$ and not identically zero.
+Let $f$ be holomorphic on a domain $U$ and not identically zero. We show that
+the zeros of $f$ are isolated and have no limit point in $U$, and deduce the
+identity theorem.
 
 \emph{Step 1: each zero is isolated.} Let $c$ be a zero of $f$, of order $m$.
 Then $f(z)=(z-c)^mh(z)$ with $h$ holomorphic on $U$ and $h(c)\ne0$. By
@@ -521,7 +532,8 @@ Let $f$ be holomorphic on a domain $U$.
 \begin{essproof}[2]{Equality in the mean value
 property}{cauchy-formula:thm:maximum}
 Let $f$ be holomorphic on a domain $U$ and $\abs{f(z)}\le\abs{f(c)}$ on a disc
-$\ball c\rho\subseteq U$.
+$\ball c\rho\subseteq U$. We show that $f$ is constant (Steps~1 and~2), and
+deduce the statement on bounded domains (Step~3).
 
 \emph{Step 1: $\abs f$ is constant on the disc.} For $0<r<\rho$, the mean value
 property gives

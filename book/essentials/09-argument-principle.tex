@@ -68,14 +68,17 @@ with only finitely many non-zero terms.
 $g\,f'/f$}{argument-principle:thm:argument}
 Let $f$ be meromorphic on a domain $U$, not identically zero, and $g$
 holomorphic on $U$. Let $\Gamma$ be a cycle in $U$ through no zero and no pole
-of $f$, with winding number $0$ around every point outside $U$.
+of $f$, with winding number $0$ around every point outside $U$. We compute
+$\frac1{2\pi i}\int_\Gamma g\,\frac{f'}f$; the case $g=1$ counts the zeros and
+the poles.
 
 \emph{Step 1: the singularities.} They are among the zeros and poles of $f$. The
 set $S$ of these points has no limit point in $U$: the poles have none by
 definition, the zeros are isolated, and $\abs f\to\infty$ at a pole, so that no
 zeros accumulate there.
 
-\emph{Step 2: the residues.} Near $a\in S$, $f(z)=(z-a)^mh(z)$ with $m$ the order
+\emph{Step 2: the residues.} Near $a\in S$, $f(z)=(z-a)^mh(z)$ with $m$ the
+order
 of the zero, or minus the order of the pole, and $h(a)\ne0$. So
 $\frac{f'(z)}{f(z)}=\frac m{z-a}+\frac{h'(z)}{h(z)}$, and the residue of
 $g\,\frac{f'}f$ at $a$ is $m\,g(a)$.
@@ -174,7 +177,9 @@ change the number of zeros inside.}
 $1$}{argument-principle:thm:rouche}
 Let $f$, $g$ be holomorphic on a domain $U$ and $\Gamma$ a cycle that bounds
 $D\subseteq U$, for instance a circle and its disc, with $\abs{f-g}<\abs f$ on
-$\Gamma^*$. Let $N_D$ be the number of zeros in $D$, counted with order.
+$\Gamma^*$. Let $N_D(f)$ be the number of zeros of $f$ in $D$, counted with
+order.
+We show that $N_D(f)=N_D(g)$.
 
 \emph{Step 1: no zero on $\Gamma^*$.} There $\abs f>0$; and $g(z)=0$ would give
 $\abs{f(z)}<\abs{f(z)}$.
@@ -192,12 +197,14 @@ the argument principle,
 $N_D(g)-N_D(f)=\frac1{2\pi i}\int_\Gamma\frac{h'}h=0$.
 \end{essproof}
 
-\begin{essmethod}[2]{count the zeros of $g$ in a disc with Rouch\'e's theorem}
+\begin{essmethod}[2]{count the zeros of $g$ in a disc with Rouch\'e's theorem
+(book p.~\pageref*{book-argument-principle:ex:locating})}
 Let $g$ be holomorphic on a domain that contains the closed disc $\cball cr$.
 \begin{steps}
   \item Choose a dominant term $f$ of $g$, whose zeros in $\ball cr$ are known;
         often it is one monomial. It may be another term on another circle.
-  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above by the triangle
+  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above by the
+        triangle
         inequality, and $\abs f$ from below.
   \item Check the strict inequality $\abs{g-f}<\abs f$ on the whole circle. Then
         $g$ has as many zeros in $\ball cr$ as $f$.
@@ -233,11 +240,13 @@ according to their algebraic multiplicity. Then
   \frac{p'(z)}{p(z)}=\sum_{j=1}^n\frac1{z-\lambda_j}
   =\operatorname{tr}\bigl((zI-A)^{-1}\bigr) .
 \]
-So, if no eigenvalue lies on a circle $\Gamma$, the integral
+So, if $\Gamma$ is a circle described once anticlockwise and no eigenvalue lies
+on it, the integral
 $\frac1{2\pi i}\int_\Gamma\operatorname{tr}((zI-A)^{-1})\dd z$ is the number of
 eigenvalues inside $\Gamma$, counted with multiplicity.
 
-For $A=\begin{bsmallmatrix}1/2&1\\0&2\end{bsmallmatrix}$ and the unit circle, the
+For $A=\begin{bsmallmatrix}1/2&1\\0&2\end{bsmallmatrix}$ and the unit circle,
+the
 trace is $\frac1{z-1/2}+\frac1{z-2}$, and the integral gives $1+0=1$.
 \end{essex}
 
@@ -246,7 +255,8 @@ trace is $\frac1{z-1/2}+\frac1{z-2}$, and the integral gives $1+0=1$.
 contour.} Let $f(z)=z$ on the unit circle; $f$ has one zero in $\D$.
 \begin{itemize}
   \item For $g(z)=z-2$, $\abs{f-g}=2>\abs f$, and $g$ has no zero in $\D$.
-  \item For $g(z)=\frac{z-1}2$, $\abs{f(z)-g(z)}=\frac{\abs{z+1}}2\le\abs{f(z)}$,
+  \item For $g(z)=\frac{z-1}2$,
+        $\abs{f(z)-g(z)}=\frac{\abs{z+1}}2\le\abs{f(z)}$,
         with equality only at $z=1$. But the zero of $g$ is $1$, on the circle:
         $g$ has no zero in $\D$.
 \end{itemize}
@@ -273,7 +283,8 @@ times each.}
 \begin{essproof}[2]{Rouch\'e's theorem on a small
 circle}{argument-principle:thm:local}
 Let $f$ be holomorphic and non-constant on a disc around $z_0$, $w_0=f(z_0)$,
-and $m$ the order of the zero of $f-w_0$ at $z_0$.
+and $m$ the order of the zero of $f-w_0$ at $z_0$. We show that near $z_0$ each
+value $w\ne w_0$ close to $w_0$ is taken exactly $m$ times.
 
 \emph{Step 1: the choice of $\rho$.} The zeros of $f-w_0$ and of $f'$ are
 isolated. So, for every small $\rho>0$, $f(z)\ne w_0$ and $f'(z)\ne0$ for
@@ -297,11 +308,13 @@ $z_0$, so $f'\ne0$ there.
 \begin{essex}[1]{The order depends on the point}{argument-principle:ex:cos}
 Let $f=\cos$.
 \begin{itemize}
-  \item At $0$, $\cos z-1=-\frac{z^2}2+\cdots$ has a zero of order $m=2$. So each
+  \item At $0$, $\cos z-1=-\frac{z^2}2+\cdots$ has a zero of order $m=2$. So
+        each
         value $w\ne1$ close to $1$ is taken exactly twice near $0$:
         $\cos z=0.99$ at $z\approx\pm0.1415$, and $\cos z=1.01$ at
         $z\approx\pm0.1413\,i$.
-  \item At $\frac\pi2$, $f'(\frac\pi2)=-1\ne0$, so $m=1$: each value close to $0$
+  \item At $\frac\pi2$, $f'(\frac\pi2)=-1\ne0$, so $m=1$: each value close to
+        $0$
         is taken exactly once near $\frac\pi2$.
 \end{itemize}
 \end{essex}
@@ -314,8 +327,12 @@ neighbourhood of $z_0$ if and only if
 \]
 \emph{Reason.} If $f'(z_0)\ne0$, the zero of $f-f(z_0)$ at $z_0$ is simple, and
 the local mapping theorem gives exactly one solution for each value close to
-$f(z_0)$. If $f'(z_0)=0$, $f$ is constant near $z_0$, or takes each value close
-to $f(z_0)$, and different from it, at $m\ge2$ points.
+$f(z_0)$.
+
+If $f'(z_0)=0$, either $f$ is constant near $z_0$; or, in every small disc
+around
+$z_0$, $f$ takes each value different from $f(z_0)$ and close enough to $f(z_0)$
+at $m\ge2$ points.
 \end{essthm}
 
 \begin{essthm}[2]{Normal form, and multiplication of
@@ -329,7 +346,8 @@ $w_0=f(z_0)$, and let $m$ be the order of the zero of $f-w_0$ at $z_0$.
           f(z)=w_0+\varphi(z)^m .
         \]
   \item If two smooth curves leave $z_0$ with non-zero derivatives, at the angle
-        $\alpha$, their images leave $w_0$ at the angle $m\alpha$, modulo $2\pi$.
+        $\alpha$, their images leave $w_0$ at the angle $m\alpha$, modulo
+        $2\pi$.
 \end{enumerate}
 \emph{Reason for (i).} Write $f(z)-w_0=(z-z_0)^mh(z)$ with $h(z_0)\ne0$. On a
 small disc $h$ has a holomorphic $m$-th root $k$; take
@@ -342,7 +360,8 @@ Let $f(z)=z^2+z^3=z^2(1+z)$ and $z_0=0$; here $m=2$. On a small disc around $0$,
 $f=\varphi^2$ with $\varphi(z)=z(1+z)^{1/2}$, where the power is the principal
 one.
 
-The segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$ leave $0$ at the angle
+The segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$ leave $0$ at the
+angle
 $\frac\pi4$. Their images
 \[
   f(\gamma_1(t))=t^2+t^3,\qquad f(\gamma_2(t))=it^2+e^{3i\pi/4}t^3
@@ -356,8 +375,9 @@ $f$ is an open map: for every open set $V\subseteq U$, the image $f(V)$ is open
 in $\C$.
 
 \emph{Reason.} Let $z_0\in V$ and $w_0=f(z_0)$. By the identity theorem $f$ is
-not constant near $z_0$. So, by the local mapping theorem, every $w$ in some disc $\ball{w_0}\delta$ is a value of $f$ on a small disc
-around $z_0$ contained in $V$. So $\ball{w_0}\delta\subseteq f(V)$.
+not constant near $z_0$. Therefore, by the local mapping theorem, every $w$ in
+some disc $\ball{w_0}\delta$ is a value of $f$ on a small disc around $z_0$
+contained in $V$. So $\ball{w_0}\delta\subseteq f(V)$.
 
 \emph{Consequence.} This proves the maximum modulus principle again: an open set
 that contains $w_0$ contains points of modulus larger than $\abs{w_0}$.
@@ -377,15 +397,19 @@ Let $f$ be holomorphic and injective on an open set $U\subseteq\C$. Then
           \frac{z\,f'(z)}{f(z)-w}\dd z .
         \]
 \end{itemize}
-\emph{Reasons.} Injectivity gives $f'\ne0$ (local injectivity) and, with the open
+\emph{Reasons.} Injectivity gives $f'\ne0$ (local injectivity) and, with the
+open
 mapping theorem, the continuity of $f^{-1}$; the inverse of a holomorphic
-function is holomorphic where it is continuous and $f'\ne0$. The integral is the argument principle for
-$f-w$ with the factor $g(z)=z$: it gives the only zero of $f-w$ in the disc.
+function is holomorphic where it is continuous and $f'\ne0$.
+
+The integral formula is the argument principle for $f-w$ with the factor
+$g(z)=z$: it gives the only zero of $f-w$ in the disc.
 \end{essthm}
 
 \begin{essex}[1]{Two inverses}{argument-principle:ex:inverse}
 \begin{itemize}
-  \item The function $f(z)=z^2$ is injective on the half-plane $\{\Re z>0\}$. Its
+  \item The function $f(z)=z^2$ is injective on the half-plane $\{\Re z>0\}$.
+        Its
         image is the slit plane $\C\setminus(-\infty,0]$, and $f^{-1}$ is the
         principal square root, with $(f^{-1})'(w)=\frac1{2\sqrt w}$.
   \item For $f(z)=2z+1$, the integrand
@@ -433,7 +457,10 @@ Consequently:
 \begin{essproof}[1]{Rouch\'e's theorem for large
 $n$}{argument-principle:thm:hurwitz}
 Let $f_n$ be holomorphic on a domain $U$, and $f_n\to f$ uniformly on every
-compact subset of $U$. By the theorem of Weierstrass, $f$ is holomorphic.
+compact subset of $U$. By the theorem of Weierstrass, $f$ is holomorphic. We
+compare the zeros of $f_n$ and of $f$, and then treat limits of functions
+without
+zeros and of injective functions.
 
 \emph{Step 1: the same number of zeros.} Let $f$ have no zero on the circle
 $\abs{z-c}=r$, where $\cball cr\subseteq U$, and let $\eps>0$ be the minimum of
@@ -452,7 +479,8 @@ is not identically zero. This contradicts Step~2.
 
 \begin{esspitfall}
 \begin{itemize}
-  \item \emph{The exceptional cases occur.} On $\D$ the functions $\frac{e^z}n$ have no
+  \item \emph{The exceptional cases occur.} On $\D$ the functions $\frac{e^z}n$
+        have no
         zero and converge to $0$; the functions $\frac zn$ are injective and
         converge to the constant $0$.
   \item \emph{Zeros can escape through the boundary.} On $\D$ the function
@@ -473,12 +501,15 @@ is not identically zero. This contradicts Step~2.
         has exactly one fixed point in $\D$: compare $f(z)-z$ with $-z$
         (\stars{2}).
   \item \exr{argument-principle:exr:open-max}: consequences of the open mapping
-        theorem: the maximum modulus principle; and a holomorphic function $f$ on
+        theorem: the maximum modulus principle; and a holomorphic function $f$
+        on
         a domain $U$ is constant if $\Re f$ has a local maximum, or if $f(U)$
         lies on a line or a circle (\stars{2}).
-  \item \exr{argument-principle:exr:ar}: if $\sum_k\abs{\phi_k}<1$, all the zeros
+  \item \exr{argument-principle:exr:ar}: if $\sum_k\abs{\phi_k}<1$, all the
+        zeros
         of $z^n-\phi_1z^{n-1}-\dots-\phi_n$ lie in $\ball01$; so the
-        autoregressive model with these coefficients is stationary. The condition
+        autoregressive model with these coefficients is stationary. The
+        condition
         is not necessary (\stars{1}).
 \end{itemize}
 \end{essexercises}
@@ -489,7 +520,8 @@ is not identically zero. This contradicts Step~2.
         sum $\sum_{k=0}^n\frac{z^k}{k!}$ of $e^z$ has no zero in $\ball0R$ for
         $n$ large enough, by Hurwitz's theorem; its $n$ zeros leave every disc
         (\stars{1}).
-  \item \exr{argument-principle:exr:lagrange} (Lagrange inversion): let $\varphi$
+  \item \exr{argument-principle:exr:lagrange} (Lagrange inversion): let
+        $\varphi$
         be holomorphic near $0$ with $\varphi(0)\ne0$. The inverse $z(w)$ of
         $z\mapsto\frac z{\varphi(z)}$ near $0$, with $z(0)=0$, satisfies for
         $n\ge1$

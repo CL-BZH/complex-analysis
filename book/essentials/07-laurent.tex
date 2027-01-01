@@ -39,7 +39,8 @@ closed sub-annulus $\{s\le\abs{z-c}\le S\}$ with $r<s\le S<R$, and its sum is
 holomorphic. The series converges at no point $z\ne c$ with $\abs{z-c}<r$ or
 $\abs{z-c}>R$.
 
-If $r>R$, the Laurent series converges nowhere.
+If $r>R$, the Laurent series converges nowhere; if $r=R$, at most at points of
+the circle $\abs{z-c}=R$.
 
 \inwords{a power series converges on a disc, a Laurent series on an annulus.}
 \end{essthm}
@@ -76,7 +77,8 @@ for any $\rho$ with $r<\rho<R$; the integral does not depend on $\rho$.
 \end{essthm}
 
 \begin{essproof}[1]{Cauchy's formula with two circles}{laurent:thm:laurent}
-Let $f$ be holomorphic on the annulus $A=\{r<\abs{z-c}<R\}$.
+Let $f$ be holomorphic on the annulus $A=\{r<\abs{z-c}<R\}$. We show that $f$ is
+the sum of exactly one Laurent series $\sum_{n\in\Z}a_n(z-c)^n$ on $A$.
 
 \emph{Step 1: independence of $\rho$.} Two circles $C(c;\rho)$ in $A$ are
 homotopic in $A$, so they give the same integral
@@ -101,8 +103,9 @@ $\abs{w-c}<\abs{z-c}$; expand
 $-\frac1{w-z}=\sum_{m\ge0}\frac{(w-c)^m}{(z-c)^{m+1}}$ and integrate term by
 term.
 
-\emph{Step 5: uniqueness.} If $f=\sum_kb_k(z-c)^k$ on $A$, multiply by
-$(z-c)^{-n-1}$ and integrate over $C(c;\rho)$, term by term. Since
+\emph{Step 5: uniqueness.} Let $f(w)=\sum_{k\in\Z}b_k(w-c)^k$ on $A$. This
+series converges uniformly on the circle $C(c;\rho)$; multiply by
+$(w-c)^{-n-1}$ and integrate over the circle, term by term. Since
 $\int_{C(c;\rho)}(w-c)^j\dd w$ is $2\pi i$ for $j=-1$ and $0$ for every other
 integer $j$, this gives $a_n=b_n$.
 \end{essproof}
@@ -192,7 +195,9 @@ following are equivalent:
 \begin{essproof}[2]{Negative coefficients on small
 circles}{laurent:thm:riemann}
 Let $f$ be holomorphic for $0<\abs{z-c}<R$, with the Laurent expansion
-$\sum_{n\in\Z}a_n(z-c)^n$.
+$\sum_{n\in\Z}a_n(z-c)^n$. We show that four properties are equivalent: $c$ is
+removable; $f$ extends holomorphically to $\ball cR$; $f$ is bounded near $c$;
+$(z-c)f(z)\to0$ as $z\to c$.
 
 \emph{Removable implies extendable.} If $a_n=0$ for all $n<0$, the series is a
 power series. Its sum is holomorphic on $\ball cR$ and extends $f$.
@@ -230,7 +235,8 @@ $z\to c$.
 p.~\pageref*{book-laurent:quotient})}
 Let $g$ and $h$ be holomorphic at $c$ and not identically zero near $c$.
 \begin{steps}
-  \item Find the order $k\ge0$ of the zero of $g$ at $c$ and the order $\ell\ge1$
+  \item Find the order $k\ge0$ of the zero of $g$ at $c$ and the order
+        $\ell\ge1$
         of the zero of $h$: the first derivative that is not $0$ at $c$. Order
         $0$ means $g(c)\ne0$.
   \item If $\ell>k$, $\frac gh$ has a pole of order $\ell-k$ at $c$. If
@@ -428,7 +434,7 @@ $P_\infty(z)=\sum_{n\ge1}a_nz^n$, a polynomial. Then
 \begin{essproof}[1]{Subtract the principal parts and use
 Liouville}{laurent:thm:rational}
 Let $f$ be meromorphic on $\C$, with a removable singularity or a pole at
-$\infty$.
+$\infty$. We show that $f$ is a constant plus the sum of its principal parts.
 
 \emph{Step 1: finitely many poles.} By hypothesis $f$ is holomorphic for
 $\abs z>R$, for some $R>0$. So the poles lie in a bounded set. An infinite
@@ -497,7 +503,8 @@ Hence
                 $2\pi ik$, $k\ne0$, and $\frac1{\sin z}$ has simple poles at
                 $k\pi$, $k\in\Z$; for both, $\infty$ is not an isolated
                 singularity;
-          \item $\frac1{z^2+z^4}$ has a pole of order $2$ at $0$ and simple poles
+          \item $\frac1{z^2+z^4}$ has a pole of order $2$ at $0$ and simple
+                poles
                 at $\pm i$, and is removable at $\infty$;
           \item $\sin\frac1z$ is essential at $0$ and removable at $\infty$
                 (\stars{3}).
@@ -524,7 +531,8 @@ Hence
         $m+1$, and $f+g$ one of order $m$ if $m>n$; for $m=n$ the order can
         drop. At $0$, $\frac1{z-\sin z}$ and $\frac{e^z-1-z}{z^5}$ both have a
         pole of order $3$ (\stars{2}).
-  \item \exr{laurent:exr:cot}: $\pi\cot\pi z$ is meromorphic on $\C$, with simple
+  \item \exr{laurent:exr:cot}: $\pi\cot\pi z$ is meromorphic on $\C$, with
+        simple
         poles at the integers and the principal part $\frac1{z-k}$ at $k$; its
         singularity at $\infty$ is not isolated (\stars{2}).
   \item \exr{laurent:exr:rational}: the only meromorphic function $f$ on $\C$

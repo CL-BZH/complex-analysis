@@ -57,7 +57,8 @@ the sum of the residues inside.
 \begin{essproof}[2]{Subtract the principal parts}{residues:thm:residue}
 Let $f$ be holomorphic on $U\setminus S$, where $U\subseteq\C$ is open and
 $S\subseteq U$ has no limit point in $U$. Let $\Gamma$ be a cycle in
-$U\setminus S$ with $\wind\Gamma a=0$ for every $a\notin U$.
+$U\setminus S$ with $\wind\Gamma a=0$ for every $a\notin U$. We show that
+$\int_\Gamma f=2\pi i\sum_{c\in S}\wind\Gamma c\,\Res(f,c)$.
 
 \emph{Step 1: finitely many singularities count.} The set
 $K=\Gamma^*\cup\{z\notin\Gamma^*:\wind\Gamma z\ne0\}$ is closed and bounded, and
@@ -103,7 +104,8 @@ $\Res(f,1)=1$. For every cycle $\Gamma$ that avoids $0$ and $1$,
 \begin{esspitfall}
 \begin{itemize}
   \item \emph{The residue is the coefficient of $\frac1{z-c}$, not the leading
-        one.} At $0$, $\frac{e^z}{z^3}=\frac1{z^3}+\frac1{z^2}+\frac1{2z}+\cdots$
+        one.} At $0$,
+        $\frac{e^z}{z^3}=\frac1{z^3}+\frac1{z^2}+\frac1{2z}+\cdots$
         has the residue $\frac12$, and $\frac1{z^2}$ has the residue $0$,
         although $0$ is a pole.
   \item \emph{A hole of $U$ around which the contour winds is not counted in the
@@ -172,7 +174,8 @@ p.~\pageref*{book-residues:method})}
 \esssection{Integrals over a period and over the real line}
 
 \begin{essmethod}[2]{compute
-$\int_0^{2\pi}R(\cos\theta,\sin\theta)\dd\theta$}
+$\int_0^{2\pi}R(\cos\theta,\sin\theta)\dd\theta$ (book
+p.~\pageref*{book-residues:par:trigonometric})}
 Let $R$ be a rational function of two variables such that
 $R(\cos\theta,\sin\theta)$ is defined for every real $\theta$.
 \begin{steps}
@@ -184,7 +187,8 @@ $R(\cos\theta,\sin\theta)$ is defined for every real $\theta$.
         \]
   \item The integral becomes the integral over $C(0;1)$ of a rational function
         of $z$ without pole on the circle.
-  \item It is $2\pi i$ times the sum of the residues of this rational function in
+  \item It is $2\pi i$ times the sum of the residues of this rational function
+        in
         the open unit disc $\D$.
 \end{steps}
 \end{essmethod}
@@ -220,6 +224,7 @@ the sum over the poles $c$ of $R$ in the upper half-plane.
 semicircle}{residues:prop:rational}
 Let $R=\frac pq$ be a rational function with $\deg q\ge\deg p+2$, where $q$ has
 no real root. Let $\sigma_r(t)=re^{it}$, $t\in[0,\pi]$, be the upper semicircle.
+We show that $\int_{-\infty}^\infty R(x)\dd x=2\pi i\sum_{\Im c>0}\Res(R,c)$.
 
 \emph{Step 1: the winding numbers.} For large $r$, the closed contour
 $[-r,r]+\sigma_r$ winds once around each root of $q$ in the upper half-plane,
@@ -379,7 +384,9 @@ the first sum over the poles $c$ of $R$ in the upper half-plane.
 
 \begin{essex}[1]{A principal value with one real
 pole}{residues:par:pv-cubic}
-We compute $\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}$. The poles of $R(z)=\frac1{z^3-1}$ are the cube roots of $1$: the real pole $1$,
+We compute $\mathrm{PV}\int_{-\infty}^\infty\frac{\dd x}{x^3-1}$.
+
+The poles of $R(z)=\frac1{z^3-1}$ are the cube roots of $1$: the real pole $1$,
 the pole $\omega=e^{2\pi i/3}=-\frac12+\frac{\sqrt3}2i$ in the upper half-plane,
 and $\conj\omega$. At each of them $c^3=1$, so
 \[
