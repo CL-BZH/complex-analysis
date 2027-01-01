@@ -1,203 +1,461 @@
 % Essentials of Chapter 12: Analytic Continuation and Riemann Surfaces
 \esschapter{ch:continuation}{Analytic Continuation and Riemann
-Surfaces}{A function element can be continued along a path by a chain of
-discs; when this is possible, the result is unique. Along a loop around
-$0$ the logarithm comes back increased by $2\pi i$, so continuation can
-depend on the path; but when continuation is possible along every path of a
-domain, homotopic paths give the same result (monodromy): on a simply
-connected domain, a function element that continues along every path
-extends to a holomorphic function. Some series cannot be continued at all
-across their circle of convergence. A function continuous up to a real
-segment, holomorphic above and real on it, extends by reflection. The
-Riemann surfaces of $\sqrt z$ and $\log z$ make them single-valued.}
+Surfaces}{A function element is continued along a path by a chain of discs; when a
+continuation exists, its final germ is unique. The result can depend on the path:
+along a loop around $0$ the logarithm gains $2\pi i$. Monodromy theorem: if
+continuation is possible along every path of a domain, homotopic paths give the same
+germ, and on a simply connected domain the element extends to a holomorphic
+function. Some power series cannot be continued across any point of their circle of
+convergence. Schwarz reflection: a function that is holomorphic above a real
+segment, continuous up to the segment and real on it, extends by
+$\overline{f(\bar z)}$. On their Riemann surfaces $\sqrt z$ and $\log z$ have one
+value at each point.}
 
 \esssection{Continuation along paths}
 
-\begin{essdef}[3]{Function elements and continuation}{continuation:def:element}
-A function element is a pair $(f,D)$ with $D$ an open disc and
-$f\in\Hol(D)$; it is an element at $c$ if $D$ is centred at $c$. Two function
-elements at the same point $c$ define the same
-germ at $c$ if they agree on a neighbourhood of $c$.
+\begin{essdef}[2]{Function element, germ}{continuation:def:germ}
+A \emph{function element} is a pair $(f,D)$, where $D$ is an open disc and
+$f\in\Hol(D)$ (\bk{continuation:def:element}). It is an element \emph{at} $c$ if
+$D$ is centred at $c$.
 
-Let $\gamma\colon[0,1]\to\C$ be a path. A continuation along $\gamma$ is a family
-$(f_t,D_t)_{t\in[0,1]}$ of function elements, with $D_t$ centred at
-$\gamma(t)$, such that every $t$ has a $\delta>0$ with $\gamma(s)\in D_t$
-and $f_s=f_t$ on $D_s\cap D_t$ whenever $\abs{s-t}<\delta$; then
-$(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
+Two function elements at the same point $c$ define the same \emph{germ} at $c$ if
+they agree on a neighbourhood of $c$. This holds if and only if they have the same
+Taylor series at $c$.
 
-An
-element $(f,D)$ at $\gamma(0)$ can be continued along $\gamma$ if some
-continuation $(f_t,D_t)$ along $\gamma$ has $f_0=f$ near $\gamma(0)$.
+For example, $(\frac1{1-z},\D)$ and $(\frac1{1-z},\ball0{\frac12})$ define the same
+germ at $0$.
 \end{essdef}
 
-\begin{essthm}[2]{Uniqueness of continuation}{continuation:thm:uniqueness}
-Let $\gamma\colon[0,1]\to\C$ be a path, and $(f_t,D_t)_{t\in[0,1]}$ and
-$(g_t,E_t)_{t\in[0,1]}$ continuations along $\gamma$ in the sense of
-\bk{continuation:def:element}, with $f_0=g_0$ near $\gamma(0)$. Then
-$f_1=g_1$ near $\gamma(1)$.
+\begin{essdef}[3]{Continuation along a path}{continuation:def:element}
+Let $\gamma\colon[0,1]\to\C$ be a path. A \emph{continuation along} $\gamma$ is a
+family $(f_t,D_t)_{t\in[0,1]}$ such that
+\begin{itemize}
+  \item for every $t$, $D_t$ is an open disc centred at $\gamma(t)$ and
+        $f_t\in\Hol(D_t)$;
+  \item for every $t$ there is a $\delta>0$ with
+        \[
+          \abs{s-t}<\delta\implies\gamma(s)\in D_t\ \text{and}\
+          f_s=f_t\ \text{on}\ D_s\cap D_t .
+        \]
+\end{itemize}
+One says that $(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
+
+Let $D$ be an open disc centred at $\gamma(0)$ and $f\in\Hol(D)$. The pair $(f,D)$
+\emph{can be continued along} $\gamma$ if some continuation $(f_t,D_t)$ along
+$\gamma$ has $f_0=f$ near $\gamma(0)$ (\bk{continuation:def:germ}).
+
+\inwords{for times close to each other the functions are pieces of one holomorphic
+function. Nothing is required of $f_s$ and $f_t$ when $s$ and $t$ are far apart,
+even if $D_s$ and $D_t$ overlap.}
+\end{essdef}
+
+\begin{essex}[1]{From disc to disc around the point
+$1$}{continuation:box:chain}
+The series $\sum_{n\ge0}z^n$ converges on $\D$ only, with the sum $\frac1{1-z}$. For
+$c\ne1$, the Taylor series of $\frac1{1-z}$ at $c$ is
+\[
+  \sum_{n\ge0}\frac{(z-c)^n}{(1-c)^{n+1}},\qquad\abs{z-c}<\abs{1-c} .
+\]
+At $c=\frac i2$ its radius is $\frac{\sqrt5}2>1$: the new disc contains
+$\frac{3i}2$, where $\sum z^n$ diverges.
+
+After a few such steps around the point $1$ one reaches the point $2$. The value
+there is $\frac1{1-2}=-1$. This is the value of the continued function, not the sum
+of the divergent series $\sum2^n$.
+\end{essex}
+
+\begin{essthm}[3]{Uniqueness of continuation}{continuation:thm:uniqueness}
+Let $(f_t,D_t)_{t\in[0,1]}$ and $(g_t,E_t)_{t\in[0,1]}$ be two continuations along
+the same path $\gamma\colon[0,1]\to\C$: for $s$ close to $t$, $f_s=f_t$ on the
+overlap of their discs, and likewise for $g_s$ and $g_t$
+(\bk{continuation:def:element}).
+
+If $f_0=g_0$ near $\gamma(0)$, then $f_1=g_1$ near $\gamma(1)$.
+
+\inwords{the germ at the end depends on the germ at the start and on the path, not
+on the discs.}
+
+\emph{Reason.} Let $T$ be the set of the $t\in[0,1]$ with $f_t=g_t$ near
+$\gamma(t)$. By the identity theorem, $T$ is open and closed in $[0,1]$; it contains
+$0$. As $[0,1]$ is connected, $T=[0,1]$.
 \end{essthm}
 
 \begin{essex}[3]{The logarithm around the origin}{continuation:ex:log}
-Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$ and $f_t(z)=2\pi it+
-\Log(z/\gamma(t))$ on $D_t$, a branch of the logarithm. For
-$\abs{s-t}<\frac16$, $f_s=f_t$ on $D_s\cap D_t$, so this is a
-continuation along the circle, from $\Log$ near $1$ to $\Log+2\pi i$.
-A branch of $z^\alpha$ comes back multiplied by
-$e^{2\pi i\alpha}$.
+Let $\gamma(t)=e^{2\pi it}$ for $t\in[0,1]$, the unit circle run through once. On
+the disc $D_t=\ball{\gamma(t)}1$ put
+\[
+  f_t(z)=2\pi it+\Log\frac z{\gamma(t)} .
+\]
+Each $f_t$ is a branch of the logarithm on $D_t$, and $f_s=f_t$ on $D_s\cap D_t$
+for $\abs{s-t}<\frac16$. So $(f_t,D_t)$ is a continuation along $\gamma$.
+
+It starts with $f_0=\Log$ on $\ball11$ and ends with
+\[
+  f_1=\Log+2\pi i\qquad\text{on the same disc }\ball11 .
+\]
+\emph{Powers.} For $\alpha\in\C$, the continuation of $z^\alpha=e^{\alpha\Log z}$
+along $\gamma$ ends with $e^{2\pi i\alpha}z^\alpha$. For $\alpha=\frac12$ the factor
+is $-1$: the square root changes its sign.
 \end{essex}
 
-\begin{essthm}[2]{Radius of convergence along a path}{continuation:lem:radius}
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{A loop need not lead back to the function one started with.} Along the
+        unit circle the logarithm gains $2\pi i$, although the last disc is the
+        first one.
+  \item \emph{A continuation need not exist.} The element $(\frac1{1-z},\D)$ cannot
+        be continued along a path from $0$ that passes through $1$. The function
+        attached to the point $1$ would be equal to $\frac1{1-z}$ on a punctured
+        disc around $1$, hence unbounded near $1$; but it would be holomorphic at
+        $1$.
+\end{itemize}
+\end{esspitfall}
+
+\begin{essthm}[1]{Radius of convergence along a path}{continuation:lem:radius}
 Let $(f_t,D_t)_{t\in[0,1]}$ be a continuation along a path
-$\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), and
-$R(t)\in(0,\infty]$ the radius of convergence of the Taylor series of $f_t$ at
-$\gamma(t)$. Either $R\equiv\infty$, or $R$ is finite everywhere and
-$\abs{R(s)-R(t)} \le\abs{\gamma(s)-\gamma(t)}$ for $s$ near $t$; in particular
-$R$ is continuous.
+$\gamma\colon[0,1]\to\C$: $f_t$ is holomorphic on the disc $D_t$ with centre
+$\gamma(t)$, and $f_s=f_t$ on $D_s\cap D_t$ for $s$ close to $t$. Let
+$R(t)\in(0,\infty]$ be the radius of convergence of the Taylor series of $f_t$ at
+$\gamma(t)$.
+
+Either $R(t)=\infty$ for every $t$, or $R$ is finite everywhere and
+\[
+  \abs{R(s)-R(t)}\le\abs{\gamma(s)-\gamma(t)}\qquad\text{for $s$ near $t$} .
+\]
+In particular $R$ is then continuous, and it has a minimum $>0$ on $[0,1]$.
+
+For example, for $f_t=\frac1{1-z}$ and a path that avoids $1$,
+$R(t)=\abs{1-\gamma(t)}$.
 \end{essthm}
 
-\begin{essdef}[1]{Singular point, natural boundary}{continuation:def:singular}
-Let $f(z)=\sum a_nz^n$ have radius of convergence $1$. A point
-$\zeta\in\partial\D$ is regular if $f$ agrees on $\D\cap\ball\zeta r$ with
-a function holomorphic on $\ball\zeta r$, for some $r>0$, and singular
-otherwise. The circle $\partial\D$ is a natural boundary if all its points are
-singular.
+\esssection{Natural boundaries}
 
-In that case the function element $(f,\D)$ cannot be continued along any path
-from $0$ that meets $\partial\D$ (\bk{continuation:prop:no-path}).
+\begin{essdef}[2]{Singular point, natural boundary}{continuation:def:singular}
+Let the power series $f(z)=\sum a_nz^n$ have radius of convergence $1$, and let
+$\zeta$ be a point of the unit circle $\partial\D$.
+\begin{itemize}
+  \item $\zeta$ is a \emph{regular point} of $f$ if there are $r>0$ and
+        $g\in\Hol(\ball\zeta r)$ with $g=f$ on $\D\cap\ball\zeta r$.
+  \item $\zeta$ is a \emph{singular point} of $f$ otherwise.
+  \item $\partial\D$ is a \emph{natural boundary} of $f$ if all its points are
+        singular.
+\end{itemize}
+For example, $\sum z^n=\frac1{1-z}$ has the only singular point $1$.
 \end{essdef}
 
 \begin{essex}[2]{A natural boundary}{continuation:ex:natural}
-$f(z)=\sum_{n\ge0}z^{2^n}$ is holomorphic on $\D$. If $\zeta^{2^k}=1$,
-then $f(r\zeta)=\sum_{n<k}(r\zeta)^{2^n}+\sum_{n\ge k}r^{2^n}\to\infty$ as
-$r\to1^-$. Such $\zeta$ are dense in the circle, and a holomorphic
-extension of $f$ near a point of the circle would be bounded near the
-nearby ones: every point is singular, and $\partial\D$ is a natural
-boundary.
+The unit circle is a natural boundary of
+\[
+  f(z)=\sum_{n\ge0}z^{2^n}=z+z^2+z^4+z^8+\cdots,\qquad\abs z<1 .
+\]
+\emph{Step 1: $f$ is unbounded near many points of the circle.} Let
+$\omega^{2^k}=1$ for some $k\ge0$. For $0<r<1$,
+\[
+  f(r\omega)=\sum_{n<k}(r\omega)^{2^n}+\sum_{n\ge k}r^{2^n} .
+\]
+The first sum has modulus at most $k$, and the second one tends to $+\infty$ as
+$r\to1$.
+
+\emph{Step 2: these points are dense in the circle.} For a fixed $k$ they cut the
+circle into $2^k$ equal arcs.
+
+\emph{Step 3: no point $\zeta$ of the circle is regular.} A holomorphic extension of
+$f$ to a disc around $\zeta$ would be bounded near $\zeta$, and this contradicts
+Step~1 at the points $\omega$ near $\zeta$.
 \end{essex}
+
+\begin{essthm}[1]{No way across a natural boundary}{continuation:prop:no-path}
+Let $f(z)=\sum a_nz^n$ have radius of convergence $1$, and let the unit circle
+$\partial\D$ be a natural boundary of $f$: near no point of $\partial\D$ does $f$
+extend holomorphically.
+
+Then the function element $(f,\D)$ cannot be continued along any path that starts at
+$0$ and meets $\partial\D$.
+\end{essthm}
+
+\begin{esspitfall}
+\emph{Convergence at a point of the circle does not make the point regular.}
+\begin{itemize}
+  \item The series $f(z)=\sum_{n\ge1}\frac{z^n}{n^2}$ converges absolutely at every
+        point of the unit circle, but $1$ is a singular point:
+        $f'(x)=\sum_{n\ge1}\frac{x^{n-1}}n\to\infty$ as $x\to1$ with $x<1$, so $f'$
+        has no holomorphic extension to a disc around $1$.
+  \item The series $\sum z^n$ diverges at every point of the unit circle, and all
+        these points except $1$ are regular.
+\end{itemize}
+\end{esspitfall}
 
 \esssection{The monodromy theorem}
 
 \begin{essthm}[1]{Continuation along nearby paths}{continuation:lem:nearby}
 Let $(f_t,D_t)_{t\in[0,1]}$ be a continuation along a path
-$\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), $R(t)$ the radius of
-convergence of the Taylor series of $f_t$ at $\gamma(t)$, and
-$\eps=\min_tR(t)$ ($\eps=1$ if $R\equiv\infty$). If $\sigma\colon[0,1]\to\C$
-is a path with the same endpoints as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<
-\eps/2$ for all $t$, then $(f_0,D_0)$ can be continued along $\sigma$, ending
-with the same germ as along $\gamma$.
+$\gamma\colon[0,1]\to\C$: $f_t$ is holomorphic on the disc $D_t$ with centre
+$\gamma(t)$, and $f_s=f_t$ on $D_s\cap D_t$ for $s$ close to $t$. Let $R(t)$ be the
+radius of convergence of the Taylor series of $f_t$ at $\gamma(t)$, and
+$\eps=\min_tR(t)>0$ (put $\eps=1$ if $R(t)=\infty$ for every $t$).
+
+Let $\sigma\colon[0,1]\to\C$ be a path with the same endpoints as $\gamma$ and
+\[
+  \abs{\sigma(t)-\gamma(t)}<\frac\eps2\qquad\text{for all }t\in[0,1] .
+\]
+Then $(f_0,D_0)$ can be continued along $\sigma$, and the continuation ends with the
+same germ as along $\gamma$.
 \end{essthm}
 
-\begin{essthm}[2]{Monodromy theorem}{continuation:thm:monodromy}
-Let $U$ be a domain, $z_0\in U$, and $(f,D)$ a function element at $z_0$ ($D$
-an open disc centred at $z_0$, $f\in\Hol(D)$) that can be continued along
-every path in $U$ starting at $z_0$ (\bk{continuation:def:element}). If
-$\gamma_0$, $\gamma_1$ are paths in $U$ from $z_0$ to $z_1$, homotopic in $U$
-with fixed endpoints, the continuations of $(f,D)$ along them give the same
-germ at $z_1$. If $U$ is simply connected, there is $F\in \Hol(U)$ with $F=f$
-near $z_0$.
+\begin{essthm}[3]{Monodromy theorem}{continuation:thm:monodromy}
+Let $U$ be a domain, $z_0\in U$, $D$ an open disc centred at $z_0$ and
+$f\in\Hol(D)$. Suppose that $(f,D)$ can be continued along \emph{every} path in $U$
+that starts at $z_0$.
+\begin{enumerate}
+  \item Let $\gamma_0$, $\gamma_1$ be two paths in $U$ from $z_0$ to $z_1$ that are
+        homotopic in $U$ with fixed endpoints. Then the continuations of $(f,D)$
+        along $\gamma_0$ and $\gamma_1$ end with the same germ at $z_1$.
+  \item If $U$ is simply connected, there is $F\in\Hol(U)$ with $F=f$ near $z_0$.
+\end{enumerate}
 \end{essthm}
+
+\begin{essproof}[1]{The final germ is locally constant along a
+homotopy}{continuation:thm:monodromy}
+Let $U$ be a domain and $z_0\in U$. Let $f$ be holomorphic on a disc $D$ with centre
+$z_0$, and suppose that $(f,D)$ can be continued along every path in $U$ that starts
+at $z_0$.
+
+\emph{(i) Homotopic paths.} Let $H$ be a homotopy in $U$, with fixed endpoints $z_0$
+and $z_1$, and $\gamma_s=H(s,\cdot)$ for $s\in[0,1]$. Let $e(s)$ be the germ at $z_1$
+obtained along $\gamma_s$. As $H$ is uniformly continuous, the path $\gamma_u$ is
+uniformly close to $\gamma_s$ when $u$ is close to $s$; and paths that are close
+enough give the same final germ (\bk{continuation:lem:nearby}). So $e$ is locally
+constant on the connected interval $[0,1]$; hence $e(0)=e(1)$.
+
+\emph{(ii) Simply connected domains.} Any two paths in $U$ with the same endpoints
+are then homotopic with fixed endpoints. So, for $z\in U$, the value at $z$ of the
+continuation along a path from $z_0$ to $z$ does not depend on the path. Call it
+$F(z)$. Near each point, $F$ is equal to the function at the end of one
+continuation; therefore $F\in\Hol(U)$.
+\end{essproof}
+
+\begin{esspitfall}
+\emph{Simple connectivity is needed in the monodromy theorem.} Let
+$U=\C\setminus\{0\}$. The element $(\Log,\ball11)$ can be continued along every path
+$\gamma$ in $U$ that starts at $1$. If $\theta$ is the continuous argument of
+$\gamma$ with $\theta(0)=0$, the value at the endpoint is
+$\log\abs{\gamma(1)}+i\theta(1)$.
+
+But no $F\in\Hol(U)$ is equal to $\Log$ near $1$: it would be a holomorphic logarithm
+on $\C\setminus\{0\}$, and there is none. From $1$ to $-1$, the upper half circle
+gives the value $i\pi$ and the lower one $-i\pi$; these two paths are not homotopic in
+$U$ with fixed endpoints.
+\end{esspitfall}
+
+\begin{essex}[2]{Logarithms on two slit planes}{continuation:box:two-slits}
+Let $V\subseteq\C\setminus\{0\}$ be a simply connected domain with $1\in V$. The
+element $(\Log,\ball11)$ can be continued along every path in $V$ that starts at
+$1$. Therefore, by the monodromy theorem, there is $F\in\Hol(V)$ with $F=\Log$ near
+$1$, and $F$ is a branch of the logarithm on $V$.
+
+The branch depends on $V$:
+\begin{itemize}
+  \item on the plane slit downwards, $V_1=\C\setminus\{iy:y\le0\}$,
+        $F_1(-1)=i\pi$;
+  \item on the plane slit upwards, $V_2=\C\setminus\{iy:y\ge0\}$,
+        $F_2(-1)=-i\pi$.
+\end{itemize}
+\end{essex}
 
 \esssection{Reflection}
 
 \begin{essthm}[2]{Holomorphic off a line}{continuation:lem:line}
-Let $U\subseteq\C$ be open and $F\colon U\to\C$ continuous on $U$ and
+Let $U\subseteq\C$ be open, and let $F\colon U\to\C$ be continuous on $U$ and
 holomorphic on $U\setminus\R$. Then $F$ is holomorphic on $U$.
+
+The same holds for any other line in place of $\R$, and for the unit circle
+(\bk{continuation:lem:circle}).
 \end{essthm}
 
 \begin{essthm}[3]{Schwarz reflection principle}{continuation:thm:reflection}
-Let $U\subseteq\C$ be an open set symmetric under conjugation, $U^+=\{z\in
-U:\Im z>0\}$ and $U^0=U\cap\R$. Let $f$ be continuous on $U^+\cup U^0$,
-holomorphic on $U^+$, and real on $U^0$. Then $F=f$ on $U^+\cup U^0$ and
-$F(z)=\overline{f(\bar z)}$ for $z\in U$ with $\Im z<0$ defines a holomorphic
-function on $U$.
+Let $U\subseteq\C$ be an open set that is symmetric under conjugation:
+$\bar z\in U$ for every $z\in U$. Let $U^+=\{z\in U:\Im z>0\}$ and $U^0=U\cap\R$.
+Suppose that
+\begin{itemize}
+  \item $f$ is continuous on $U^+\cup U^0$ and holomorphic on $U^+$;
+  \item $f$ is real on $U^0$.
+\end{itemize}
+Then the function
+\[
+  F(z)=\begin{cases}f(z),&z\in U^+\cup U^0,\\
+  \overline{f(\bar z)},&z\in U,\ \Im z<0,\end{cases}
+\]
+is holomorphic on $U$.
+
+For example, let $U=\C\setminus(-\infty,0]$ and let $f$ be the principal square root
+on $U^+$ and $U^0=(0,\infty)$. Then $F$ is the principal square root on $U$: for
+instance, $F(-i)=\overline{f(i)}=\overline{e^{i\pi/4}}=e^{-i\pi/4}$.
 \end{essthm}
 
-\begin{essproof}[3]{Holomorphic below, continuous across, then the lemma}{continuation:thm:reflection}
-Let $U\subseteq\C$ be open and symmetric under conjugation, $U^+=\{z\in U:\Im
-z>0\}$, $U^0=U\cap\R$, and $f$ continuous on $U^+\cup U^0$, holomorphic on
-$U^+$ and real on $U^0$; let $F=f$ on $U^+\cup U^0$ and $F(z)=\overline{f(\bar
-z)}$ for $z\in U$, $\Im z<0$. Below the axis, at $c\in U$ with $\Im c<0$,
-conjugating the coefficients of the expansion $f(w)=\sum a_n(w-\bar c)^n$ near
-$\bar c$ gives $\overline{f(\bar z)}= \sum\bar a_n(z-c)^n$ near $c$, so $F$ is
-holomorphic there. At $x\in U^0$, $\overline{f(\bar
-z)}\to\overline{f(x)}=f(x)$ as $z\to x$ from below, since $f$ is real on
-$U^0$; so $F$ is continuous on $U$, and \bk{continuation:lem:line} applies.
+\begin{esspitfall}
+\emph{The boundary values must be real.} Let $f(z)=iz$ on the closed upper
+half-plane. Then $\overline{f(\bar z)}=-iz$, and the two pieces do not fit together
+at the real points $x\ne0$: their limits are $ix$ and $-ix$.
+
+Here $f$ has the holomorphic extension $iz$, but the formula
+$\overline{f(\bar z)}$ does not give it. Reflect $-if$ instead, which is real on
+$\R$.
+\end{esspitfall}
+
+\begin{essproof}[2]{Two conjugations, then glue along the real
+line}{continuation:thm:reflection}
+Let $U\subseteq\C$ be open and symmetric under conjugation, $U^+=\{z\in U:\Im z>0\}$
+and $U^0=U\cap\R$. Let $f$ be continuous on $U^+\cup U^0$, holomorphic on $U^+$ and
+real on $U^0$. Put $F=f$ on $U^+\cup U^0$, and $F(z)=\overline{f(\bar z)}$ for
+$z\in U$ with $\Im z<0$.
+
+\emph{Step 1: $F$ is holomorphic below the axis.} Let $c\in U$ with $\Im c<0$. Near
+$\bar c$, $f(w)=\sum_na_n(w-\bar c)^n$. Conjugate this series at $w=\bar z$: near
+$c$,
+\[
+  \overline{f(\bar z)}=\sum_n\bar a_n(z-c)^n ,
+\]
+which is a convergent power series.
+
+\emph{Step 2: $F$ is continuous at every $x\in U^0$.} From above, $F(z)\to f(x)$.
+From below, $\overline{f(\bar z)}\to\overline{f(x)}$, and $\overline{f(x)}=f(x)$
+because $f(x)$ is real.
+
+\emph{Step 3: gluing.} $F$ is continuous on $U$ and holomorphic on $U\setminus\R$;
+therefore $F$ is holomorphic on $U$ (\bk{continuation:lem:line}; its proof uses
+Morera's theorem).
 \end{essproof}
 
-\begin{essthm}[1]{Reflection across a circle}{continuation:thm:circle}
-Let $U\subseteq\C\setminus\{0\}$ be open with $1/\bar z\in U$ for $z\in U$.
-If $f$ is continuous on $U\cap\cl\D$, holomorphic and without zero on
-$U\cap\D$, and $\abs f=1$ on $U\cap\partial\D$, then $f$ extended by
-$1/\overline{f(1/\bar z)}$ for $\abs z>1$ is holomorphic on $U$; likewise
-for any circle.
+\begin{essthm}[2]{Conjugate values at conjugate
+points}{continuation:par:conjugate}
+Let $U$ be a \emph{domain} that is symmetric under conjugation, and let $f\in\Hol(U)$
+be real on a non-empty open interval $I\subseteq U\cap\R$. Then
+\[
+  f(\bar z)=\overline{f(z)}\qquad\text{for all }z\in U .
+\]
+\emph{Reason.} The function $z\mapsto\overline{f(\bar z)}$ is holomorphic on $U$ and
+equal to $f$ on $I$; apply the identity theorem.
 
-If $f$ is holomorphic on $\D$, continuous on
-$\cl\D$ and $\abs f=1$ on $\partial\D$, then $1/\overline{f(1/\bar z)}$
-continues $f$ meromorphically to $\C$, with the poles $1/\bar a$ for the
-zeros $a\ne0$ of $f$ in $\D$ (\bk{continuation:cor:modulus-one}).
+For example, $\sin\bar z=\overline{\sin z}$ for $z\in\C$. The function
+$z\mapsto e^{iz}$ is not real on $\R$, and at $z=\frac\pi2$ the two sides are $i$ and
+$-i$.
+\end{essthm}
+
+\begin{essthm}[1]{Reflection across a circle}{continuation:thm:circle}
+Let $U\subseteq\C\setminus\{0\}$ be open with $1/\bar z\in U$ for every $z\in U$.
+Suppose that
+\begin{itemize}
+  \item $f$ is continuous on $U\cap\cl\D$, and holomorphic and without zeros on
+        $U\cap\D$;
+  \item $\abs f=1$ on $U\cap\partial\D$.
+\end{itemize}
+Then the function
+\[
+  F(z)=\begin{cases}f(z),&z\in U,\ \abs z\le1,\\
+  1/\overline{f(1/\bar z)},&z\in U,\ \abs z>1,\end{cases}
+\]
+is holomorphic on $U$.
+
+The point $1/\bar z$ is the mirror image of $z$ in the unit circle: it lies on the
+same ray from $0$, and its modulus is $\frac1{\abs z}$. For the circle with centre $c$
+and radius $r$, the mirror image of $z$ is $c+\frac{r^2}{\overline{z-c}}$.
+\end{essthm}
+
+\begin{essthm}[1]{Modulus $1$ on the unit
+circle}{continuation:cor:modulus-one}
+Let $f$ be continuous on $\cl\D$ and holomorphic on $\D$, with $\abs f=1$ on
+$\partial\D$. Then $f$ has finitely many zeros in $\D$, and the function
+\[
+  F(z)=\begin{cases}f(z),&\abs z\le1,\\
+  1/\overline{f(1/\bar z)},&\abs z>1,\end{cases}
+\]
+is meromorphic on $\C$. Its poles are the points $1/\bar a$, where $a$ runs through
+the zeros $a\ne0$ of $f$ in $\D$.
+
+For example, $f(z)=\frac{z-\frac12}{1-\frac12z}$ has the zero $\frac12$ in $\D$, and
+$F$ has the pole $2$.
 \end{essthm}
 
 \esssection{Riemann surfaces}
 
-\begin{essex}[3]{The square root and the logarithm}{continuation:ex:sqrt}
-$S=\{(z,w)\in\C^2:w^2=z\}$ is homeomorphic to $\C$ by $w\mapsto(w^2,w)$, and
-$w$ is a single-valued square root on $S$; the projection $(z,w)\mapsto z$ is
-two-to-one over $\C\setminus\{0\}$, with two sheets over a slit plane.
-In the same way $\{(z,w)\in\C^2:e^w=z\}$ is a copy of $\C$ on which $w$ is a
-single-valued logarithm. It has infinitely many sheets over a slit plane, one
-for each branch $\Log+2\pi ik$, $k\in\Z$ (\bk{continuation:ex:log-surface}).
+\begin{essex}[2]{The Riemann surface of the square root}{continuation:ex:sqrt}
+Let $S=\{(z,w)\in\C^2:w^2=z\}$. A point of $S$ is a number $z$ together with one of
+its square roots $w$.
+\begin{itemize}
+  \item \emph{One value at each point.} On $S$, the coordinate $w$ is a
+        single-valued square root of $z$. The map $w\mapsto(w^2,w)$ is a
+        homeomorphism of $\C$ onto $S$.
+  \item \emph{Two sheets.} Above each $z\ne0$ there are two points, $(z,w)$ and
+        $(z,-w)$. Above the slit plane $\C\setminus(-\infty,0]$ the surface is the
+        disjoint union of the graphs of $\sqrt z$ and $-\sqrt z$.
+  \item \emph{Gluing.} Along the slit, the upper edge of each sheet continues into
+        the lower edge of the other one.
+  \item \emph{Branch point.} Above $z=0$ there is only the point $(0,0)$. One turn
+        around $0$ leads from $(1,1)$ to $(1,-1)$; two turns lead back.
+\end{itemize}
 \end{essex}
 
-\begin{esspitfall}
-\begin{tight}
-  \item Continuation along a loop need not return to the starting
-        element: the logarithm gains $2\pi i$ around $0$. Monodromy needs
-        homotopic paths, or a simply connected domain, and continuation must
-        be possible along every path of the domain.
-  \item Continuation along a path need not exist: $(\frac1{1-z},\D)$
-        cannot be continued along a path from $0$ through $1$: the element
-        at $1$ would equal $\frac1{1-z}$ on a punctured disc around $1$, and
-        so be unbounded near $1$, where it is holomorphic.
-\end{tight}
-\end{esspitfall}
+\begin{essex}[2]{The Riemann surface of the
+logarithm}{continuation:ex:log-surface}
+Let $S=\{(z,w)\in\C^2:e^w=z\}$. A point of $S$ is a number $z\ne0$ together with one
+of its logarithms $w$.
+\begin{itemize}
+  \item On $S$, the coordinate $w$ is a single-valued logarithm of $z$. The map
+        $w\mapsto(e^w,w)$ is a homeomorphism of $\C$ onto $S$.
+  \item Above each $z\ne0$ there are infinitely many points; above $z=1$ they are
+        $(1,2\pi ik)$ with $k\in\Z$. Above $z=0$ there is none.
+  \item Above $\C\setminus(-\infty,0]$ the sheets are the graphs of
+        $\Log+2\pi ik$, $k\in\Z$. Along the slit, the upper edge of sheet $k$ is
+        glued to the lower edge of sheet $k+1$: one turn around $0$ leads one level
+        up, as on a spiral staircase.
+\end{itemize}
+\end{essex}
+
+\begin{essdef}[1]{Abstract Riemann surface}{continuation:par:surface}
+A \emph{Riemann surface} is a connected Hausdorff space with an atlas of charts to
+open subsets of $\C$ whose transition maps are holomorphic.
+
+For example, the sphere $\Chat$ is a compact Riemann surface. Its charts are $z$ on
+$\C$, and $\frac1z$ on $\Chat\setminus\{0\}$, with the value $0$ at $\infty$; on the
+overlap $\C\setminus\{0\}$ the transition map is $z\mapsto\frac1z$.
+\end{essdef}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{continuation:exr:log-series}: the principal branch of
-        $z^\alpha$, $\alpha\in\C$, returns to itself after continuation
-        around $C(0;1)$ if and only if $\alpha\in\Z$; the element
-        $\sum_{n\ge1}\frac{z^n}n$ on $\D$ can be continued along every
-        path in $\C\setminus\{1\}$ starting at $0$, and the possible
-        values at a point $z\in\C\setminus[1,\infty)$ are $-\Log(1-z)+2\pi ik$, $k\in\Z$
-        (\stars{2}).
-  \item \exr{continuation:exr:singular-point}: if $f(z)=\sum a_nz^n$ has
-        radius of convergence $1$, there is $\zeta\in\partial\D$ such that $f$
-        has no holomorphic extension to $\D\cup\ball\zeta\eps$ for any
-        $\eps>0$ (\stars{1}).
-  \item \exr{continuation:exr:natural}: $\partial\D$ is a natural boundary
-        for $\sum z^{n!}$ (\stars{1}).
-  \item \exr{continuation:exr:reflection}: an entire function $f$ that is
-        real on $\R$ has $f(\bar z)=\overline{f(z)}$; a function
-        holomorphic on the upper half-disc, continuous up to $(-1,1)$ and
-        real there, that vanishes on a subinterval of $(-1,1)$ is
-        identically zero (\stars{2}).
-  \item \exr{continuation:exr:branch}: there is a holomorphic $g$ with
-        $g(z)^2=z(z-1)$ on $\C\setminus[0,1]$, but none on
-        $\C\setminus\{0,1\}$ (\stars{2}).
-  \item \exr{continuation:exr:unwrap}: phase unwrapping along a polygon
-        $\gamma=[z_0,\dots,z_n]$ in $\C\setminus\{0\}$ with
-        $\abs{z_{k+1}-z_k}<\abs{z_k}$: with $\theta_0=\Arg z_0$ and
-        $\theta_{k+1}=\theta_k+\Arg(z_{k+1}/z_k)$, a closed polygon
-        ($z_n=z_0$) has $\theta_n-\theta_0=2\pi\wind\gamma0$.
-  \item \exr{continuation:exr:blaschke}: a function $f$ holomorphic on $\D$,
-        continuous on $\cl\D$, with $\abs f=1$ on $\partial\D$ is a finite
-        Blaschke product $e^{i\theta}\prod_{j=1}^m \varphi_{a_j}$, with
-        $a_j\in\D$ and $\varphi_a(z)=\frac{z-a}{1-\bar az}$ (\stars{1}).
-  \item \exr{continuation:exr:surface}: the Riemann surface
-        $\{(z,w)\in\C^2:w^2=z(z-1)\}$ projects two-to-one onto
-        $\C\setminus\{0,1\}$ by $(z,w)\mapsto z$; over
-        $\C\setminus[0,1]$ it is the union of the graphs of $\pm g$, with
-        $g$ a holomorphic square root of $z(z-1)$ there
-        (\exr{continuation:exr:branch}).
-\end{tight}
+\begin{itemize}
+  \item \exr{continuation:exr:log-series}: for $\alpha\in\C$, the principal branch of
+        $z^\alpha$ returns to itself after continuation along $C(0;1)$ if and only if
+        $\alpha\in\Z$. The element $\sum_{n\ge1}\frac{z^n}n$ on $\D$ can be continued
+        along every path in $\C\setminus\{1\}$ that starts at $0$; the possible
+        values at a point $z\in\C\setminus[1,\infty)$ are $-\Log(1-z)+2\pi ik$ with
+        $k\in\Z$ (\stars{2}).
+  \item \exr{continuation:exr:singular-point}: if $f(z)=\sum a_nz^n$ has radius of
+        convergence $1$, at least one point of the unit circle is a singular point of
+        $f$ (\stars{2}).
+  \item \exr{continuation:exr:natural}: the unit circle is a natural boundary of
+        $\sum_{n\ge0}z^{n!}$ (\stars{1}).
+  \item \exr{continuation:exr:reflection}: an entire function $f$ that is real on
+        $\R$ satisfies $f(\bar z)=\overline{f(z)}$. A function that is holomorphic on
+        the upper half-disc, continuous up to $(-1,1)$ and real there, and that is
+        $0$ on a subinterval of $(-1,1)$, is identically zero (\stars{2}).
+  \item \exr{continuation:exr:branch}: there is a $g\in\Hol(\C\setminus[0,1])$ with
+        $g(z)^2=z(z-1)$, namely $g(z)=z\sqrt{1-\frac1z}$ with the principal square
+        root; there is none on $\C\setminus\{0,1\}$ (\stars{2}).
+  \item \exr{continuation:exr:unwrap} (phase unwrapping): let
+        $z_0,\dots,z_n\in\C\setminus\{0\}$ with $\abs{z_{k+1}-z_k}<\abs{z_k}$ for all
+        $k$. Put $\theta_0=\Arg z_0$ and
+        $\theta_{k+1}=\theta_k+\Arg\frac{z_{k+1}}{z_k}$. These are the values, at the
+        points $z_k$, of a continuous argument along the polygon
+        $\gamma=[z_0,\dots,z_n]$. If $z_n=z_0$, then
+        $\theta_n-\theta_0=2\pi\wind\gamma0$ (\stars{1}).
+  \item \exr{continuation:exr:blaschke} (finite Blaschke products): let $f$ be
+        continuous on $\cl\D$ and holomorphic on $\D$, with $\abs f=1$ on
+        $\partial\D$. Then $f=e^{i\theta}\varphi_{a_1}\cdots\varphi_{a_m}$ with
+        $\theta\in\R$, $m\ge0$ and $a_j\in\D$, where
+        $\varphi_a(z)=\frac{z-a}{1-\bar az}$ (\stars{1}).
+  \item \exr{continuation:exr:surface}: on $S=\{(z,w)\in\C^2:w^2=z(z-1)\}$, two
+        points lie above each $z\in\C\setminus\{0,1\}$, and one above each of the
+        branch points $0$ and $1$. Above $\C\setminus[0,1]$, $S$ is the union of the
+        graphs of $g$ and $-g$, where $g$ is a holomorphic square root of $z(z-1)$
+        there. The two sheets are glued crosswise along $(0,1)$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
