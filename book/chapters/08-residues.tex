@@ -498,8 +498,9 @@ contour. But a long segment $[-r,r]$ becomes one when its endpoints are joined
 by a semicircle in the upper half-plane. The residue theorem gives the integral
 along this closed contour; if the semicircle contributes nothing in the limit
 $r\to\infty$, the integral over $\R$ is left. When is the contribution of the
-semicircle negligible? Its length $\pi r$ tends to $\infty$, so the integrand
-must be small compared with $\frac1r$ there.
+semicircle negligible? Its length is $\pi r$, so it is enough that the maximum
+of the modulus of the integrand on the semicircle is small compared with
+$\frac1r$.
 
 \begin{proposition}[Rational functions over $\R$]
 \label{residues:prop:rational}
@@ -852,6 +853,7 @@ derivative $2\omega$,
   \Res(f,i)=\frac{e^{ix\cdot i}}{\pi\cdot2i}=\frac{e^{-x}}{2\pi i},\qquad
   \Res(f,-i)=\frac{e^{ix\cdot(-i)}}{\pi\cdot(-2i)}=-\frac{e^x}{2\pi i}.
 \]
+
 \emph{Case $x>0$.} By \cref{residues:prop:fourier}, only the pole $i$ of the
 upper half-plane counts, and the integral is
 $2\pi i\cdot\frac{e^{-x}}{2\pi i}=e^{-x}$.
@@ -920,7 +922,10 @@ If $(-\eps,2\eps)$ is removed instead, with $0<\eps<\frac12$, then
   \int_{-1}^{-\eps}\frac{\dd x}x+\int_{2\eps}^1\frac{\dd x}x
   =\log\eps-\log2\eps=-\log2\approx-0.693
 \]
-for every such $\eps$: another limit (\cref{residues:fig:pv}).
+for every such $\eps$: another limit.
+
+\bookroom{0.3\textheight}
+\Cref{residues:fig:pv} shows the two cuts.
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -1150,6 +1155,7 @@ By Step~2 and \cref{residues:thm:residue},
   \int_{E_\eps\cap[-r,r]}R(x)\dd x-\sum_{j=1}^k\int_{\alpha_{j,\eps}}R
   +\int_{\sigma_r}R=2\pi i\sum_{\Im c>0}\Res(R,c).
 \]
+
 \emph{Step 4: the limits.} Let first $r\to\infty$ with $\eps$ fixed. By
 Steps~3 and~4 of the proof of
 \cref{residues:prop:rational}, $\int_{\sigma_r}R\to0$ and the first integral
@@ -1258,10 +1264,9 @@ $(0,1]$ and at most $x^{a-2}$ on $[1,\infty)$, and $a-1>-1$, $a-2<-1$.
 \[
   L(z)=\log\abs z+i\theta,\qquad\theta\in(0,2\pi)\text{ the argument of }z .
 \]
-The function $L$ is a branch of the logarithm on $\C\setminus[0,\infty)$, since
-$L(z)=\Log(-z)+i\pi$ there: the argument of $-z$ in $(-\pi,\pi)$ plus $\pi$ is
-the argument of $z$ in $(0,2\pi)$. So $z^{a-1}$ is not the principal power of
-\cref{power-series:def:powers}, whose cut $(-\infty,0]$ contains the pole $-1$.
+The function $L$ is the branch $z\mapsto\Log(-z)+i\pi$ of the logarithm on
+$\C\setminus[0,\infty)$ (\cref{power-series:ex:other-branch}). So $z^{a-1}$ is
+not the principal power of \cref{power-series:def:powers}, whose cut $(-\infty,0]$ contains the pole $-1$.
 
 \emph{Step 3: the contour.} For $0<\eps<1<r$ and small $\delta>0$, let $\Gamma$
 be the closed contour that goes along the ray of argument $\delta$ from radius
@@ -1326,6 +1331,7 @@ and~6, letting $\delta\to0$,
   x-2\pi ie^{(a-1)i\pi}\Bigr\rvert\le\frac{2\pi r^a}{r-1}+\frac{2\pi
   \eps^a}{1-\eps}.
 \]
+
 \emph{Step 8: the value.} Let $\eps\to0$ and $r\to\infty$: the right side tends
 to $0$, since $0<a<1$. Hence, with $I=\int_0^\infty\frac{x^{a-1}}{1+x}\dd x$,
 \[
@@ -1588,9 +1594,12 @@ give $1+\frac14+\frac19+\frac1{16}\approx1.424$.
   \draw[thick, bookaccent] (-1.5,-1.5) rectangle (1.5,1.5);
   \draw[thick, bookaccent] (-2.5,-2.5) rectangle (2.5,2.5);
   \draw[thick, bookaccent] (-3.5,-3.5) rectangle (3.5,3.5);
-  \node[font=\small, bookaccent, above right] at (1.5,1.5) {$Q_1$};
-  \node[font=\small, bookaccent, above right] at (2.5,2.5) {$Q_2$};
-  \node[font=\small, bookaccent, above right] at (3.5,3.5) {$Q_3$};
+  \node[font=\scriptsize, bookaccent, above right, inner sep=1.5pt]
+    at (1.5,1.5) {$Q_1$};
+  \node[font=\scriptsize, bookaccent, above right, inner sep=1.5pt]
+    at (2.5,2.5) {$Q_2$};
+  \node[font=\scriptsize, bookaccent, above right, inner sep=1.5pt]
+    at (3.5,3.5) {$Q_3$};
   \foreach \n in {1,2,3}{\node[below, font=\scriptsize] at (\n,-0.05) {$\n$};}
 \end{tikzpicture}
 \captionof{figure}{The squares $Q_N$ (blue) of
@@ -1666,6 +1675,7 @@ $\frac4{(2n+1)^2}$, $n\ge0$. So $8\sum_{n\ge0}\frac1{(2n+1)^2}=\pi^2$, that is,
 $1+\frac19+\frac1{25}+\cdots=\frac{\pi^2}8$.
 \end{example}
 
+\bookroom{13\baselineskip}
 \begin{keyidea}[Summing a series $\sum_ng(n)$]
 \label{residues:series-method}
 Multiply $g$ by $\pi\cot\pi z$, compute the residues at the poles of $g$, and
