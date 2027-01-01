@@ -227,7 +227,7 @@ circle there is no general rule (\cref{power-series:ex:boundary}).
   \draw[bookaccent, thick, dashed] (0,0) circle (2);
   \fill[bookexample!22] (0,0) circle (1.35);
   \draw[bookexample, thick] (0,0) circle (1.35);
-  \fill (0,0) circle (1.4pt) node[left, font=\small] {$a$};
+  \fill (0,0) circle (1.4pt) node[above, font=\small] {$a$};
   \draw[-{Stealth}] (0,0) -- (40:1.35)
     node[pos=0.55, above left, font=\small, inner sep=1pt] {$r$};
   \draw[-{Stealth}] (0,0) -- (160:2)
@@ -548,7 +548,7 @@ positive zero, which lies in $(0,2)$.
 \end{axis}
 \end{tikzpicture}
 \captionof{figure}{The proof of \cref{power-series:lem:cos-zero}: on $[0,2]$ the
-alternating series of $\cos x$ lies between consecutive partial sums, so
+value $\cos x$ lies between consecutive partial sums of its series, so
 $\cos2<1-2+\frac23=-\frac13$ (the marked point). The cosine therefore
 crosses $0$ before $x=2$; its first zero, near $1.571$, is $\pi/2$ by
 \cref{power-series:def:pi}. All curves are plotted from their formulas.}
@@ -893,13 +893,19 @@ domain $U$.
   \addplot[thick, bookaccent, domain=pi:3*pi, forget plot] {x-2*pi};
   \addplot[thick, bookaccent, domain=3*pi:4*pi, forget plot] {x-4*pi};
   \addplot[thick, bookexample, dashed, domain=0:4*pi] {x};
+  \addplot[only marks, mark=*, mark size=1.8pt, bookaccent, forget plot]
+    coordinates {(3.14159,3.14159) (9.42478,3.14159)};
+  \addplot[only marks, mark=*, mark size=1.8pt, bookaccent, forget plot,
+    mark options={fill=white}]
+    coordinates {(3.14159,-3.14159) (9.42478,-3.14159)};
   \legend{{$\Arg(e^{it})$},{$t$}}
 \end{axis}
 \end{tikzpicture}
 \captionof{figure}{The argument along the unit circle $t\mapsto e^{it}$: the
 principal value $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
-crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, while the continuous
-choice $t$ (dashed) keeps growing and does not return to its starting value
+crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, where $\Arg(e^{it})=\pi$
+(full dots) and not $-\pi$ (hollow dots), while the continuous
+choice $t$ (orange, dashed) keeps growing and does not return to its starting value
 after one turn. This is why $\Log$ needs the cut, and why no branch of the
 logarithm exists on $\C\setminus\{0\}$
 (\cref{contour-integrals:cor:no-log}).}
@@ -991,7 +997,8 @@ once a branch is chosen.
 \textbf{Sasane \& Sasane.} The exponential, the principal argument and the
 principal logarithm in Section~1.4 (Definitions~1.1--1.3,
 Proposition~1.3); they define $e^z$ as $e^x(\cos y+i\sin y)$ from real
-trigonometry instead of by its series. Series and power series in
+trigonometry instead of by its series, and $\Log$ on all of
+$\C\setminus\{0\}$, so that $\Log(-1)=i\pi$ for them. Series and power series in
 Sections~4.1--4.2 (Theorem~4.1 on the radius of convergence, the ratio test in
 Theorem~4.3, term-by-term differentiation in Theorem~4.4), and the holomorphy of $\Log$ in
 Example~2.9.
@@ -999,7 +1006,9 @@ Example~2.9.
 \textbf{Stewart \& Tall.} Their Chapter~3 (sequences, series, power series,
 products of series), Section~4.5 (differentiating power series), Chapter~5
 (the exponential, with an analytic definition of $\pi$ in Section~5.4) and
-Sections~7.1--7.3 (angles, the argument, the logarithm).
+Sections~7.1--7.3 (angles, the argument, the logarithm). They write
+$\arg$ for our $\Arg$, and their $\Log$ is defined on
+$\C\setminus\{0\}$ too.
 
 \textbf{Stein \& Shakarchi.} Chapter~1, Section~2.3 (power series), and
 Chapter~3, Section~6 (the complex logarithm).
