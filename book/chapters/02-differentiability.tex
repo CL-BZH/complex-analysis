@@ -12,8 +12,9 @@ linear approximation of $f$ near a point must be multiplication by a
 complex number, that is, a rotation followed by a dilation, or the zero map. In
 coordinates, a real differentiable function satisfies the condition exactly when
 its partial derivatives satisfy a pair of equations, the Cauchy--Riemann
-equations. This chapter defines holomorphic functions,
-derives the Cauchy--Riemann equations, and explains the geometric meaning
+equations.
+
+This chapter defines holomorphic functions, derives the Cauchy--Riemann equations, and explains the geometric meaning
 of the derivative: holomorphic maps preserve angles wherever their
 derivative does not vanish.
 
@@ -46,12 +47,31 @@ is \emph{complex differentiable} at $a$ if the limit
   f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\qquad(h\in\C\setminus\{0\},\
   a+h\in U)
 \]
-exists in $\C$. It is \emph{holomorphic} on $U$ if it is complex
+exists in $\C$; the number $f'(a)$ is the \emph{derivative} of $f$ at $a$.
+
+The function $f$ is \emph{holomorphic} on $U$ if it is complex
 differentiable at every point of $U$; $\Hol(U)$ denotes the set of
 holomorphic functions on $U$. A function holomorphic on all of $\C$ is
-\emph{entire}. A function is \emph{holomorphic at} a point $a$ if it is defined
+\emph{entire}.
+
+A function is \emph{holomorphic at} a point $a$ if it is defined
 and holomorphic on some open set that contains $a$.
 \end{definition}
+
+\paragraph{A first computation.} Let $f(z)=z^2$ and $a\in\C$. For $h\ne0$,
+\[
+  \frac{f(a+h)-f(a)}h=\frac{(a+h)^2-a^2}h=\frac{2ah+h^2}h=2a+h
+  \longrightarrow2a\qquad(h\to0),
+\]
+whatever the way in which the complex number $h$ tends to $0$. So $f$ is entire,
+with $f'(a)=2a$. At $a=1+i$, where $f(a)=1+2i+i^2=2i$, the derivative is the
+complex number $2+2i$, and the same computation gives
+\[
+  f(1+i+h)=2i+(2+2i)h+h^2 .
+\]
+For small $h$ the value of $f$ is thus $2i+(2+2i)h$, up to an error $h^2$ that is
+small compared with $h$. The next proposition says that this is the general form
+of complex differentiability.
 
 \begin{proposition}[Linear approximation, continuity]
 \label{differentiability:prop:linear}
@@ -68,29 +88,36 @@ $a$.
 
 \begin{proof}
 For $h=0$ the equation holds whatever $c$ is. For $h\ne0$ it says that
-$\eps(h)=\frac{f(a+h)-f(a)}h-c$; so $\eps(h)\to0$ as $h\to0$ if and only if the
-difference quotient tends to $c$. If this is the case, then
+\[
+  \eps(h)=\frac{f(a+h)-f(a)}h-c ;
+\]
+so $\eps(h)\to0$ as $h\to0$ if and only if the difference quotient tends to $c$.
+
+If this is the case, then
 $f(a+h)-f(a)=\bigl(c+\eps(h)\bigr)h\to0$ as $h\to0$; hence $f$ is continuous at
 $a$.
 \end{proof}
 
-The word
-\emph{analytic} is often used as a synonym of holomorphic;
+In the computation above, $c=2+2i$ and $\eps(h)=h$.
+
+The word \emph{analytic} is often used as a synonym of holomorphic;
 we reserve it for functions given locally by power series, and
 \cref{ch:cauchy-formula} shows that the two notions coincide.
 
 \begin{example}[Powers]
 \label{differentiability:ex:powers}
-For $n\ge1$, $f(z)=z^n$ is entire with $f'(z)=nz^{n-1}$. Indeed, by the
-binomial formula,
+For $n\ge1$, the function $f(z)=z^n$ is entire with $f'(z)=nz^{n-1}$. To see
+this, use the binomial formula: for $h\ne0$,
 \[
   \frac{(z+h)^n-z^n}h=\sum_{k=1}^n\binom nkz^{n-k}h^{k-1}
   =nz^{n-1}+h\sum_{k=2}^n\binom nkz^{n-k}h^{k-2},
 \]
 and for $\abs h\le1$ the modulus of the last sum is at most
 $M=\sum_{k=2}^n\binom nk\abs z^{n-k}$, a number that does not depend on $h$.
-Hence the quotient differs from $nz^{n-1}$ by at most $M\abs h$, and it
-tends to $nz^{n-1}$ as $h\to0$. For $z=1+i$, $n=3$:
+Hence the quotient differs from $nz^{n-1}$ by at most $M\abs h$; therefore the
+quotient tends to $nz^{n-1}$ as $h\to0$.
+
+For $n=3$ and $z=1+i$:
 $f'(1+i)=3(1+i)^2=3(1+2i+i^2)=3\cdot2i=6i$.
 \end{example}
 
@@ -98,14 +125,20 @@ $f'(1+i)=3(1+i)^2=3(1+2i+i^2)=3\cdot2i=6i$.
 \label{differentiability:ex:conjugate}
 Let $f(z)=\conj z$ and $a\in\C$. The quotient is
 $\frac{\conj{a+h}-\conj a}h=\frac{\conj h}h$. For real $h=t$ it equals $1$;
-for imaginary $h=it$ it equals $\frac{-it}{it}=-1$. More generally, for
-$h=te^{i\theta}$ with $t>0$, $\frac{\conj h}h=\frac{te^{-i\theta}}
-{te^{i\theta}}=e^{-2i\theta}$: the quotient depends on the direction
-$\theta$ along which $h$ tends to $0$, and not on $t$
-(\cref{differentiability:fig:directions}). So the limit does not
-exist at any point, although $f$, as a map of $\R^2$, is linear and as
+for imaginary $h=it$ it equals $\frac{-it}{it}=-1$. So the limit does not
+exist at any point $a$, although $f$, as a map of $\R^2$, is linear and as
 smooth as a map can be.
+
+More generally, for $h=te^{i\theta}$ with $t>0$,
+\[
+  \frac{\conj h}h=\frac{te^{-i\theta}}{te^{i\theta}}=e^{-2i\theta}:
+\]
+the quotient depends on the direction $\theta$ along which $h$ tends to $0$, and
+not on $t$.
 \end{example}
+
+\figureintro{\Cref{differentiability:fig:directions} shows the value of the
+quotient $\conj h/h$ along four directions.}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -143,14 +176,19 @@ directions, and along every other way of tending to $0$.}
 
 \begin{example}[Differentiable at one point only]
 \label{differentiability:ex:modulus-squared}
-Let $f(z)=\abs z^2=z\conj z$. At $a=0$, $\frac{f(h)-f(0)}h=\conj h\to0$,
-so $f'(0)=0$. At $a\ne0$,
+Let $f(z)=\abs z^2=z\conj z$.
+
+At $a=0$, $\frac{f(h)-f(0)}h=\conj h\to0$, so $f'(0)=0$.
+
+At $a\ne0$,
 \[
   \frac{\abs{a+h}^2-\abs a^2}h=\frac{a\conj h+\conj ah+h\conj h}h
   =\conj a+\conj h+a\frac{\conj h}h,
 \]
-and the last term has no limit (it is $a$ for real $h$ and $-a$ for
-imaginary $h$, and $a\ne0$). So $f$ is complex differentiable at $0$ only,
+where $\conj h\to0$, and the last term has no limit (it is $a$ for real $h$ and
+$-a$ for imaginary $h$, and $a\ne0$).
+
+So $f$ is complex differentiable at $0$ only,
 and holomorphic on no non-empty open set; in particular $f$ is not holomorphic
 at $0$, although $f'(0)$ exists.
 \end{example}
@@ -165,7 +203,8 @@ differentiable at $a$, with
   (f+g)'=f'+g',\quad(\lambda f)'=\lambda f',\quad(fg)'=f'g+fg',\quad
   \Bigl(\frac fg\Bigr)'=\frac{f'g-fg'}{g^2}\qquad\text{at }a.
 \]
-If $f\colon U\to\C$ is complex differentiable at $a$, and $g\colon V\to\C$,
+
+\emph{Chain rule.} If $f\colon U\to\C$ is complex differentiable at $a$, and $g\colon V\to\C$,
 with $V$ open and $f(U)\subseteq V$, is complex differentiable at $f(a)$,
 then $g\circ f$ is complex
 differentiable at $a$ and $(g\circ f)'(a)=g'(f(a))f'(a)$.
@@ -173,27 +212,34 @@ differentiable at $a$ and $(g\circ f)'(a)=g'(f(a))f'(a)$.
 
 \begin{proof}
 The proofs of real calculus apply word for word, since they only use the
-field operations and the limits of \cref{ch:complex-plane}. The difference
-quotient of $f+g$ (of $\lambda f$) is the sum (the $\lambda$-multiple) of
-the quotients, and a constant has derivative $0$. We give the other three
-proofs. For the product,
+field operations and the limits of \cref{ch:complex-plane}. We write them out.
+
+\emph{Sum and multiple.} The difference quotient of $f+g$ is the sum of those of
+$f$ and $g$, and the one of $\lambda f$ is $\lambda$ times the one of $f$.
+
+\emph{Product.} Subtract and add $f(a)g(a+h)$:
 \[
   \frac{f(a+h)g(a+h)-f(a)g(a)}h=\frac{f(a+h)-f(a)}h\,g(a+h)
   +f(a)\frac{g(a+h)-g(a)}h,
 \]
-which tends to $f'(a)g(a)+f(a)g'(a)$ because $g$ is continuous at $a$. For
-the chain rule, write $b=f(a)$ and, by \eqref{differentiability:eq:linear}
-for $g$ at $b$, $g(b+k)=g(b)+g'(b)k+\eta(k)k$ with $\eta(k)\to0=\eta(0)$.
-Put $k=f(a+h)-f(a)$, so that $f(a+h)=b+k$; then
-$g(f(a+h))-g(f(a))=g(b+k)-g(b)=\bigl(g'(b)+\eta(k)\bigr)k$ (also when
-$k=0$, where both sides vanish), and dividing by $h$,
+which tends to $f'(a)g(a)+f(a)g'(a)$, because $g(a+h)\to g(a)$ by the continuity
+of $g$ at $a$ (\cref{differentiability:prop:linear}).
+
+\emph{Chain rule.} Write $b=f(a)$. By \cref{differentiability:prop:linear}
+applied to $g$ at $b$,
 \[
-  \frac{g(f(a+h))-g(f(a))}h=\bigl(g'(b)+\eta(k)\bigr)\frac{f(a+h)-f(a)}h
-  \longrightarrow g'(b)f'(a)\qquad(h\to0):
+  g(b+k)=g(b)+g'(b)k+\eta(k)k\qquad\text{with }\eta(0)=0\text{ and }
+  \eta(k)\to0\text{ as }k\to0 .
 \]
-$k\to0$ as $h\to0$ because $f$ is continuous at $a$, so $\eta(k)\to0$,
-and the last fraction tends to $f'(a)$.
-For the quotient we first treat $1/g$: since
+For $h\ne0$ put $k=f(a+h)-f(a)$, so that $f(a+h)=b+k$ (here $k$ may be $0$). Then
+$g(f(a+h))-g(f(a))=g(b+k)-g(b)=\bigl(g'(b)+\eta(k)\bigr)k$. Divide by $h$:
+\[
+  \frac{g(f(a+h))-g(f(a))}h=\bigl(g'(b)+\eta(k)\bigr)\frac{f(a+h)-f(a)}h .
+\]
+Let $h\to0$. Then $k\to0$, because $f$ is continuous at $a$; so $\eta(k)\to0$.
+The last fraction tends to $f'(a)$. Hence the quotient tends to $g'(b)f'(a)$.
+
+\emph{Quotient.} We first treat $1/g$. Since
 $g$ is continuous at $a$ and $g(a)\ne0$, $g(a+h)\ne0$ for small $h$, and
 \[
   \frac1h\Bigl(\frac1{g(a+h)}-\frac1{g(a)}\Bigr)
@@ -205,13 +251,16 @@ $\bigl(\frac fg\bigr)'=f'\cdot\frac1g+f\cdot\bigl(-\frac{g'}{g^2}\bigr)
 =\frac{f'g-fg'}{g^2}$ at $a$.
 \end{proof}
 
-Consequently polynomials are entire and rational functions $p/q$ are
-holomorphic on $\{q\ne0\}$, with the usual derivatives; for instance
-$(1/z)'=-1/z^2$ on $\C\setminus\{0\}$, and
+Consequently polynomials are entire, and a rational function $p/q$ is
+holomorphic on the open set $\{z:q(z)\ne0\}$, with the usual derivative; for
+instance $(1/z)'=-1/z^2$ on $\C\setminus\{0\}$, and
 \[
   \Bigl(\frac{z^2}{z-i}\Bigr)'=\frac{2z(z-i)-z^2\cdot1}{(z-i)^2}
   =\frac{z^2-2iz}{(z-i)^2}\qquad\text{on }\C\setminus\{i\}.
 \]
+By the chain rule, $f(z)=(z^2+1)^3$ has the derivative $f'(z)=3(z^2+1)^2\cdot2z$.
+At $z=1+i$, $z^2+1=1+2i$ and $(1+2i)^2=-3+4i$; so
+$f'(1+i)=6(1+i)(-3+4i)=6(-7+i)=-42+6i$.
 
 \begin{proposition}[Derivative of an inverse function]
 \label{differentiability:prop:inverse}
@@ -222,15 +271,25 @@ $g'(b)=1/f'(g(b))$.
 \end{proposition}
 
 \begin{proof}
-For $k\ne0$ small, $b+k\in V$; put $h=g(b+k)-g(b)$, so that $h\ne0$ ($g$ is
-injective) and $h\to0$ as $k\to0$ ($g$ is continuous). Then
-$f(a+h)=b+k$, and
+For $k\ne0$ small, $b+k\in V$. Put $h=g(b+k)-g(b)$. Then $h\ne0$, because $g$ is
+injective, and $h\to0$ as $k\to0$, because $g$ is continuous. Moreover
+$a+h=g(b+k)$, so that $f(a+h)=b+k$ and $f(a+h)-f(a)=k$. Hence
 \[
   \frac{g(b+k)-g(b)}k=\frac h{f(a+h)-f(a)}
   =\Bigl(\frac{f(a+h)-f(a)}h\Bigr)^{-1}\longrightarrow\frac1{f'(a)}.
   \qedhere
 \]
 \end{proof}
+
+For $f(z)=z^2$ on the right half-plane $\{z:\Re z>0\}$, the inverse is a square
+root $g$, and the proposition gives $g'(w)=\frac1{2g(w)}$, as for the real square
+root; \cref{differentiability:exr:inverse} checks the hypotheses.
+
+The hypothesis $f'(a)\ne0$ is needed. The map $f(z)=z\abs z$ is a bijection of
+$\C$ onto $\C$ with the continuous inverse $g$ given by $g(0)=0$ and
+$g(w)=w/\sqrt{\abs w}$ for $w\ne0$. At $0$, $f'(0)=\lim_{h\to0}\abs h=0$, and $g$
+is not complex differentiable at $0$, because
+$\frac{g(k)-g(0)}k=\frac1{\sqrt{\abs k}}\to\infty$ as $k\to0$.
 
 % =====================================================================
 \section{The Cauchy--Riemann equations}
@@ -253,14 +312,18 @@ and $f'(a)=u_x+iv_x=v_y-iu_y$.
 \end{theorem}
 
 \begin{proof}
-Let $c=f'(a)$. Taking $h=t$ real and tending to $0$,
+Let $c=f'(a)$. We compute $c$ along two directions.
+
+Taking $h=t$ real and tending to $0$,
 \[
   c=\lim_{t\to0}\frac{f(a+t)-f(a)}t
   =\lim_{t\to0}\Bigl(\frac{u(\alpha+t,\beta)-u(\alpha,\beta)}t
   +i\,\frac{v(\alpha+t,\beta)-v(\alpha,\beta)}t\Bigr);
 \]
-a limit of complex numbers exists iff the limits of the real and imaginary
-parts exist, so $u_x$ and $v_x$ exist and $c=u_x+iv_x$. Taking $h=it$ with
+a limit of complex numbers exists if and only if the limits of the real and
+imaginary parts exist; hence $u_x$ and $v_x$ exist, and $c=u_x+iv_x$.
+
+Taking $h=it$ with
 $t$ real, the point $a+it$ has the coordinates $(\alpha,\beta+t)$, and
 \[
   c=\lim_{t\to0}\frac{f(a+it)-f(a)}{it}
@@ -276,22 +339,39 @@ Comparing real and imaginary parts of the two expressions of $c$ gives
 $u_x=v_y$ and $v_x=-u_y$.
 \end{proof}
 
-The converse fails: the partial derivatives only see two directions
-(\cref{differentiability:exr:cr-not-enough}). It holds if $f$ is
-differentiable as a map of the plane. Recall that $F\colon U\to\R^2$,
-$U\subseteq\R^2$ open, is \emph{(real) differentiable} at $a$ if there is a
-linear map $L\colon\R^2\to\R^2$ with $F(a+h)=F(a)+L(h)+r(h)$ and
-$r(h)/\abs h\to0$ as $h\to0$; such a remainder $r(h)$ is written
-$o(\abs h)$. The map $L$ is the \emph{differential} of $F$ at $a$; $L$
-has the Jacobian matrix of partial derivatives, and a map whose partial
-derivatives exist near $a$ and are continuous at $a$ is differentiable at $a$
-(quoted from real calculus: \acmlbook{}, Theorem~6.19).
+\paragraph{Check on two functions.} For $f(z)=z^2=(x+iy)^2$, $u=x^2-y^2$ and
+$v=2xy$. Then $u_x=2x=v_y$ and $u_y=-2y=-v_x$: the equations hold at every point,
+and $u_x+iv_x=2x+2iy=2z$ is the derivative found above.
+
+For $f(z)=\conj z=x-iy$, $u=x$ and $v=-y$. Then $u_x=1$ and $v_y=-1$: the first
+equation holds at no point. This proves again that $\conj z$ is nowhere complex
+differentiable.
+
+\paragraph{Real differentiability.} The converse of the theorem fails: the
+partial derivatives only see two directions
+(\cref{differentiability:exr:cr-not-enough}). The converse holds if $f$ is
+differentiable as a map of the plane.
+
+Recall that $F\colon U\to\R^2$, with $U\subseteq\R^2$ open, is \emph{(real)
+differentiable} at $a$ if there is a linear map $L\colon\R^2\to\R^2$ with
+\[
+  F(a+h)=F(a)+L(h)+r(h),\qquad\frac{r(h)}{\abs h}\to0\text{ as }h\to0 .
+\]
+Such a remainder $r(h)$ is written $o(\abs h)$. The map $L$ is the
+\emph{differential} of $F$ at $a$. Its matrix is the Jacobian matrix of the
+partial derivatives at $a$; for $F=(u,v)$ it is
+$\begin{bmatrix}u_x&u_y\\v_x&v_y\end{bmatrix}$.
+
+A map whose partial derivatives exist near $a$ and are continuous at $a$ is
+differentiable at $a$ (quoted from real calculus: \acmlbook{}, Theorem~6.19).
 
 \begin{theorem}[Cauchy--Riemann equations, sufficiency]
 \label{differentiability:thm:cr-sufficient}
 Let $U\subseteq\C$ be open and $a\in U$. Let $f=u+iv\colon U\to\C$ be real
-differentiable at $a$, as a map of $\R^2$, and let $u_x=v_y$, $u_y=-v_x$ at $a$. Then $f$ is complex differentiable at $a$ and
-$f'(a)=u_x+iv_x$. In particular, if $u$ and $v$ have continuous partial
+differentiable at $a$, as a map of $\R^2$, and let $u_x=v_y$, $u_y=-v_x$ at $a$.
+Then $f$ is complex differentiable at $a$ and $f'(a)=u_x+iv_x$.
+
+In particular, if $u$ and $v$ have continuous partial
 derivatives on an open set $U$ that satisfy the Cauchy--Riemann equations,
 then $f\in\Hol(U)$.
 \end{theorem}
@@ -302,31 +382,40 @@ Real differentiability says that, for $h=h_1+ih_2$,
   f(a+h)-f(a)=(u_xh_1+u_yh_2)+i(v_xh_1+v_yh_2)+r(h),\qquad
   \frac{r(h)}{\abs h}\to0,
 \]
-with the partial derivatives taken at $a$. With $c=u_x+iv_x$ and the
-Cauchy--Riemann equations,
-\[
-  ch=(u_x+iv_x)(h_1+ih_2)=(u_xh_1-v_xh_2)+i(v_xh_1+u_xh_2)
-  =(u_xh_1+u_yh_2)+i(v_xh_1+v_yh_2).
-\]
-So $f(a+h)-f(a)=ch+r(h)$, and
+with the partial derivatives taken at $a$. Put $c=u_x+iv_x$. Expand the product
+$ch$, then replace $-v_x$ by $u_y$ and $u_x$ by $v_y$ (the Cauchy--Riemann
+equations):
+\begin{align*}
+  ch=(u_x+iv_x)(h_1+ih_2)&=(u_xh_1-v_xh_2)+i(v_xh_1+u_xh_2)\\
+  &=(u_xh_1+u_yh_2)+i(v_xh_1+v_yh_2).
+\end{align*}
+So $f(a+h)-f(a)=ch+r(h)$, and for $h\ne0$
 \[
   \Bigl\lvert\frac{f(a+h)-f(a)}h-c\Bigr\rvert=\Bigl\lvert\frac{r(h)}h
   \Bigr\rvert=\frac{\abs{r(h)}}{\abs h}\longrightarrow0 .
 \]
+Therefore $f'(a)=c$.
+
 For the last statement: if $u$ and $v$ have continuous partial derivatives
 on $U$, then $f$ is real differentiable at every point of $U$ (the theorem
 of real calculus quoted above), and the first part applies at every point.
 \end{proof}
+
+The proof shows more: at a point where the equations hold, the differential of $f$
+is the map $h\mapsto ch$. We now say this without coordinates.
 
 \begin{proposition}[The differential is multiplication by a complex number]
 \label{differentiability:prop:similarity}
 \begin{enumerate}[label=(\roman*)]
   \item A real-linear map of $\R^2$ with matrix
         $\begin{bmatrix}p&q\\r&s\end{bmatrix}$ is multiplication by a
-        complex number $\alpha+i\beta$ iff $p=s=\alpha$ and $r=-q=\beta$.
+        complex number $\alpha+i\beta$ if and only if $p=s=\alpha$ and
+        $r=-q=\beta$.
   \item Let $U\subseteq\C$ be open, $f\colon U\to\C$ and $a\in U$. If $f$
         is complex differentiable at $a$, it is real differentiable at $a$
-        with differential $h\mapsto f'(a)h$. Conversely, if $f$ is real
+        with differential $h\mapsto f'(a)h$.
+
+        Conversely, if $f$ is real
         differentiable at $a$ and its differential is multiplication by a
         complex number $c$, then $f$ is complex differentiable at $a$ and
         $f'(a)=c$.
@@ -337,11 +426,12 @@ of real calculus quoted above), and the first part applies at every point.
 (i) Since $(\alpha+i\beta)(h_1+ih_2)=(\alpha h_1-\beta h_2)
 +i(\beta h_1+\alpha h_2)$, multiplication by $\alpha+i\beta$ is the linear
 map with matrix $\begin{bmatrix}\alpha&-\beta\\\beta&\alpha\end{bmatrix}$,
-and two linear maps are equal iff their matrices are.
+and two linear maps are equal if and only if their matrices are.
 
 (ii) By \eqref{differentiability:eq:linear},
 $f(a+h)=f(a)+f'(a)h+\eps(h)h$ with $\abs{\eps(h)h}/\abs h=\abs{\eps(h)}\to0$;
 so $f$ is real differentiable at $a$ with differential $h\mapsto f'(a)h$.
+
 Conversely, if $f(a+h)=f(a)+ch+r(h)$ with $r(h)/\abs h\to0$, then
 $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
 \end{proof}
@@ -349,10 +439,17 @@ $\frac{f(a+h)-f(a)}h-c=\frac{r(h)}h\to0$.
 \begin{keyidea}
 By (i), the Cauchy--Riemann equations say exactly that the Jacobian matrix
 of $f$ has the form $\begin{bmatrix}\alpha&-\beta\\\beta&\alpha
-\end{bmatrix}$. So a real differentiable $f$ is complex differentiable iff
-its differential is multiplication by a complex number: a rotation composed
-with a dilation, or zero (\cref{differentiability:fig:similarity}).
+\end{bmatrix}$. So a real differentiable $f$ is complex differentiable if and
+only if its differential is multiplication by a complex number: a rotation composed
+with a dilation, or zero.
+
+For $f(z)=z^2$ at $a=1+i$, $u_x=2$, $u_y=-2$, $v_x=2$, $v_y=2$: the Jacobian
+matrix is $\begin{bmatrix}2&-2\\2&2\end{bmatrix}$, and the differential is
+multiplication by $2+2i=f'(a)$.
 \end{keyidea}
+
+\figureintro{\Cref{differentiability:fig:similarity} compares such a map with two
+linear maps that are not multiplications by a complex number.}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -417,6 +514,7 @@ $\begin{bsmallmatrix}\alpha&-\beta\\\beta&\alpha\end{bsmallmatrix}$ of \cref{dif
 \end{minipage}
 \end{center}
 
+\bookroom{16\baselineskip}
 \begin{pitfall}[Each hypothesis of the sufficiency theorem is needed]
 \emph{Real differentiable is not enough.} $f(z)=\conj z$ is real
 differentiable everywhere (it is linear), with $u=x$, $v=-y$; but
@@ -425,9 +523,12 @@ $u_x=1\ne-1=v_y$, and $f$ is nowhere complex differentiable
 
 \emph{The Cauchy--Riemann equations at a point are not enough.}
 $f(x+iy)=\sqrt{\abs{xy}}$ vanishes on both axes, so
-$u_x=u_y=v_x=v_y=0$ at $0$ and the equations hold there; but along the
-diagonal $h=t(1+i)$, $t>0$, the quotient $\frac{f(h)-f(0)}h=
-\frac{\sqrt{t^2}}{t(1+i)}=\frac1{1+i}$ does not tend to $0$, the limit
+$u_x=u_y=v_x=v_y=0$ at $0$ and the equations hold there. But along the
+diagonal $h=t(1+i)$, $t>0$, the quotient is
+\[
+  \frac{f(h)-f(0)}h=\frac{\sqrt{t^2}}{t(1+i)}=\frac1{1+i},
+\]
+which does not tend to $0$, the limit
 along the real axis (\cref{differentiability:exr:cr-not-enough}). This
 function is not real differentiable at $0$.
 \end{pitfall}
@@ -437,8 +538,12 @@ function is not real differentiable at $0$.
 Let $f(x+iy)=e^x\cos y+ie^x\sin y$ (the exponential function of
 \cref{ch:power-series}). Then $u_x=e^x\cos y=v_y$ and
 $u_y=-e^x\sin y=-v_x$, and the partial derivatives are continuous on
-$\R^2$. So $f$ is entire by \cref{differentiability:thm:cr-sufficient}, and
-$f'=u_x+iv_x=e^x\cos y+ie^x\sin y=f$. At $z=i\pi/2$, that is, $x=0$ and
+$\R^2$. Therefore, by \cref{differentiability:thm:cr-sufficient}, $f$ is entire,
+and
+\[
+  f'=u_x+iv_x=e^x\cos y+ie^x\sin y=f .
+\]
+At $z=i\pi/2$, that is, $x=0$ and
 $y=\frac\pi2$: $f(i\pi/2)=e^0\cos\frac\pi2+ie^0\sin\frac\pi2=i$ and
 $f'(i\pi/2)=f(i\pi/2)=i$.
 \end{example}
@@ -451,7 +556,9 @@ Write $e^w$ for the value at $w$ of the entire function of
   f(0)=0,\qquad f(z)=e^{-1/z^4}\quad(z\ne0).
 \]
 \emph{The equations hold at every point.} On $\C\setminus\{0\}$, $f$ is
-holomorphic by the chain rule, so the equations hold there. For real $t\ne0$,
+holomorphic by the chain rule, so the equations hold there.
+
+At $0$ we compute the partial derivatives. For real $t\ne0$,
 $(it)^4=t^4$, hence $f(t)=f(it)=e^{-1/t^4}$, a real number, and with
 $s=1/\abs t$,
 \[
@@ -475,7 +582,13 @@ Cauchy--Riemann equations analytic?'', \emph{American Mathematical Monthly}~85,
 
 \paragraph{Wirtinger derivatives.} Since $x=\frac{z+\conj z}2$ and
 $y=\frac{z-\conj z}{2i}$, a function of $(x,y)$ can be thought of as a
-function of $z$ and $\conj z$. This suggests the following definitions.
+function of $z$ and $\conj z$; for instance $x^2+y^2=z\conj z$ and
+$x^2=\frac{(z+\conj z)^2}4$. If one could differentiate in $z$ and in $\conj z$ as
+in two independent variables, the chain rule would give
+$\frac{\partial f}{\partial z}=f_x\frac{\partial x}{\partial z}
++f_y\frac{\partial y}{\partial z}=\frac12f_x+\frac1{2i}f_y$, and likewise
+$\frac{\partial f}{\partial\conj z}=\frac12f_x-\frac1{2i}f_y$. Since
+$\frac1i=-i$, this suggests the following definitions.
 
 \begin{definition}[Wirtinger derivatives]
 \label{differentiability:def:wirtinger}
@@ -492,21 +605,36 @@ where the partial derivatives $f_x=u_x+iv_x$ and $f_y=u_y+iv_y$ exist,
 \begin{proposition}[Holomorphy as $\partial f/\partial\conj z=0$]
 \label{differentiability:prop:wirtinger}
 Let $f$ be real differentiable at $a$. Then $f$ is complex differentiable
-at $a$ iff $\frac{\partial f}{\partial\conj z}(a)=0$, and then
-$f'(a)=\frac{\partial f}{\partial z}(a)$. In general,
-$f(a+h)=f(a)+\frac{\partial f}{\partial z}(a)h+\frac{\partial
-f}{\partial\conj z}(a)\conj h+o(\abs h)$.
+at $a$ if and only if $\frac{\partial f}{\partial\conj z}(a)=0$, and then
+$f'(a)=\frac{\partial f}{\partial z}(a)$.
+
+In general,
+\[
+  f(a+h)=f(a)+\frac{\partial f}{\partial z}(a)\,h
+  +\frac{\partial f}{\partial\conj z}(a)\,\conj h+o(\abs h).
+\]
 \end{proposition}
 
 \begin{proof}
-$2\frac{\partial f}{\partial\conj
-z}=(u_x+iv_x)+i(u_y+iv_y)=(u_x-v_y)+i(v_x+u_y)$,
-which vanishes iff both Cauchy--Riemann equations hold; then apply
-\cref{differentiability:thm:cr-sufficient,differentiability:thm:cr-necessary}.
-When it vanishes, $\frac{\partial f}{\partial z}=\frac12(f_x-if_y)
-=\frac12\bigl((u_x+v_y)+i(v_x-u_y)\bigr)=u_x+iv_x=f'(a)$. For the expansion,
-$f_xh_1+f_yh_2$ is the differential applied to $h$, and with
-$h_1=\frac{h+\conj h}2$, $h_2=\frac{h-\conj h}{2i}$,
+All the partial derivatives are taken at $a$.
+
+\emph{The criterion.} By the definition,
+\[
+  2\,\frac{\partial f}{\partial\conj z}=(u_x+iv_x)+i(u_y+iv_y)
+  =(u_x-v_y)+i(v_x+u_y).
+\]
+This number vanishes if and only if both Cauchy--Riemann equations hold at $a$.
+Therefore, by
+\cref{differentiability:thm:cr-sufficient,differentiability:thm:cr-necessary},
+it vanishes if and only if $f$ is complex differentiable at $a$. In this case
+\[
+  \frac{\partial f}{\partial z}=\frac12(f_x-if_y)
+  =\frac12\bigl((u_x+v_y)+i(v_x-u_y)\bigr)=u_x+iv_x=f'(a).
+\]
+
+\emph{The expansion.} The differential of $f$ at $a$, applied to $h=h_1+ih_2$, is
+$f_xh_1+f_yh_2$. With $h_1=\frac{h+\conj h}2$ and
+$h_2=\frac{h-\conj h}{2i}=-\frac i2(h-\conj h)$,
 \[
   f_xh_1+f_yh_2=\frac{f_x-if_y}2h+\frac{f_x+if_y}2\conj h.\qedhere
 \]
@@ -514,36 +642,55 @@ $h_1=\frac{h+\conj h}2$, $h_2=\frac{h-\conj h}{2i}$,
 
 \begin{example}[Wirtinger derivatives of simple functions]
 \label{differentiability:ex:wirtinger}
-The rules $\frac{\partial}{\partial z}z=1$,
-$\frac{\partial}{\partial\conj z}z=0$,
-$\frac{\partial}{\partial z}\conj z=0$,
-$\frac{\partial}{\partial\conj z}\conj z=1$
-follow from the definitions ($z=x+iy$ has $f_x=1$, $f_y=i$; $\conj z$ has
-$f_x=1$, $f_y=-i$). The Wirtinger derivatives satisfy the product rule,
-since $(fg)_x=f_xg+fg_x$ and $(fg)_y=f_yg+fg_y$ (the real product rule
-applied to real and imaginary parts), so for $f(z)=\abs z^2=z\conj z$:
-$\frac{\partial f}{\partial z}=\conj z$ and
-$\frac{\partial f}{\partial\conj z}=z$.
-The second vanishes only at $z=0$, as found in
-\cref{differentiability:ex:modulus-squared}. The Wirtinger derivatives are
-also linear in $f$, since $f_x$ and $f_y$ are. By linearity, the product
-rule and induction on $j+k$, $\frac\partial{\partial z}(z^j\conj z^k)=
-jz^{j-1}\conj z^k$ and $\frac\partial{\partial\conj z}(z^j\conj z^k)=
-kz^j\conj z^{k-1}$ for integers $j,k\ge0$ (the right side is $0$ when $j=0$,
-respectively $k=0$). So a polynomial in $z$ and $\conj z$ is differentiated
-as if $z$ and $\conj z$ were independent variables.
+\emph{The functions $z$ and $\conj z$.} The function $z=x+iy$ has the partial
+derivatives $1$ and $i$; the function $\conj z=x-iy$ has the partial derivatives
+$1$ and $-i$. Hence, by the definitions,
+\begin{align*}
+  \frac{\partial z}{\partial z}&=\frac12(1-i\cdot i)=1, &
+  \frac{\partial z}{\partial\conj z}&=\frac12(1+i\cdot i)=0,\\
+  \frac{\partial\conj z}{\partial z}&=\frac12\bigl(1-i\cdot(-i)\bigr)=0, &
+  \frac{\partial\conj z}{\partial\conj z}&=\frac12\bigl(1+i\cdot(-i)\bigr)=1 .
+\end{align*}
+
+\emph{Rules.} The Wirtinger derivatives are linear in $f$, since $f_x$ and $f_y$
+are. They satisfy the product rule, since $(fg)_x=f_xg+fg_x$ and
+$(fg)_y=f_yg+fg_y$ (the real product rule applied to real and imaginary parts).
+
+\emph{The function $\abs z^2=z\conj z$.} By the product rule,
+$\frac{\partial}{\partial z}(z\conj z)=\conj z$ and
+$\frac{\partial}{\partial\conj z}(z\conj z)=z$. The second one vanishes only at
+$z=0$; this is where $\abs z^2$ is complex differentiable, as found in
+\cref{differentiability:ex:modulus-squared}.
+
+\emph{Polynomials in $z$ and $\conj z$.} By the product rule and induction on
+$j+k$, for integers $j,k\ge0$,
+\[
+  \frac\partial{\partial z}(z^j\conj z^k)=jz^{j-1}\conj z^k,\qquad
+  \frac\partial{\partial\conj z}(z^j\conj z^k)=kz^j\conj z^{k-1}
+\]
+(the right side is $0$ when $j=0$, respectively $k=0$). So a polynomial in $z$ and
+$\conj z$ is differentiated as if $z$ and $\conj z$ were independent variables.
 \end{example}
+
+For instance $x^2=\frac14(z^2+2z\conj z+\conj z^2)$ gives
+$\frac{\partial}{\partial\conj z}x^2=\frac14(2z+2\conj z)=x$; and directly, for
+$f=x^2$, $\frac12(f_x+if_y)=\frac12(2x+0)=x$.
 
 \begin{mlthread}[Optimising real losses of complex parameters]
 Complex-valued networks (for radar, MRI reconstruction or audio spectra)
 and the complex weights of some sequence models are trained by minimising a
 real loss $L$; on a domain, a real-valued function is holomorphic only if it is
 constant (\cref{differentiability:prop:rigidity}). The Wirtinger calculus is then
-the right tool. For real-valued $L$, real differentiable at $z$, $\frac{\partial L}{\partial z}$ and
-$\frac{\partial L}{\partial\conj z}$ are conjugate, and by
-\cref{differentiability:prop:wirtinger},
-$L(z+h)=L(z)+2\Re\bigl(\frac{\partial
-L}{\partial\conj z}\conj h\bigr)+o(\abs h)$.
+the right tool.
+
+Let $L$ be real-valued and real differentiable at $z$. Then
+$\frac{\partial L}{\partial z}=\frac12(L_x-iL_y)$ and
+$\frac{\partial L}{\partial\conj z}=\frac12(L_x+iL_y)$ are conjugate to each
+other, and by \cref{differentiability:prop:wirtinger},
+\[
+  L(z+h)=L(z)+2\Re\Bigl(\frac{\partial L}{\partial\conj z}\,\conj h\Bigr)
+  +o(\abs h).
+\]
 The number $\Re(w\conj h)$ is the dot product of $w$ and $h$ in $\C=\R^2$. So,
 by the Cauchy--Schwarz inequality, where
 $\frac{\partial L}{\partial\conj z}\ne0$ the direction of steepest ascent is that
@@ -556,8 +703,8 @@ $z\leftarrow z-2\eta\frac{\partial L}{\partial\conj z}$.
 
 Automatic differentiation libraries differ: for a real loss PyTorch returns
 $L_x+iL_y=2\frac{\partial L}{\partial\conj z}$, and JAX the conjugate
-$L_x-iL_y=2\frac{\partial L}{\partial z}$. For $L(z)=\abs z^2$ at $z=1+2i$ these
-are $2+4i$ and $2-4i$: with the second convention, the step must use the
+$L_x-iL_y=2\frac{\partial L}{\partial z}$. For $L(z)=\abs z^2=x^2+y^2$ at $z=1+2i$,
+$L_x=2$ and $L_y=4$, and the two results are $2+4i$ and $2-4i$: with the second convention, the step must use the
 conjugate of the result.
 \end{mlthread}
 
@@ -576,18 +723,31 @@ If $U$ is a domain, $f\in\Hol(U)$ and $f'=0$ on $U$, then $f$ is constant.
 \end{proposition}
 
 \begin{proof}
-By \cref{differentiability:thm:cr-necessary}, $0=f'=u_x+iv_x$, so
+We show that the four partial derivatives vanish, that $f$ is constant on each
+disc, and then that $f$ is constant on $U$.
+
+\emph{Step 1: partial derivatives.} By
+\cref{differentiability:thm:cr-necessary}, $0=f'=u_x+iv_x$, so
 $u_x=v_x=0$ on $U$; then the Cauchy--Riemann equations give
-$u_y=-v_x=0$ and $v_y=u_x=0$ on $U$. Let $\ball ar\subseteq U$ and
+$u_y=-v_x=0$ and $v_y=u_x=0$ on $U$.
+
+\emph{Step 2: constant on each disc.} Let $\ball ar\subseteq U$ and
 $z\in\ball ar$. The horizontal segment from $a$ to the corner
 $c=\Re z+i\Im a$ and the vertical segment from $c$ to $z$ lie in the disc
 (proof of \cref{complex-plane:thm:polygonal} and
-\cref{complex-plane:fig:staircase}). On the horizontal segment, the
+\cref{complex-plane:fig:staircase}).
+
+On the horizontal segment, the
 function $t\mapsto u(t,\Im a)$ of a real variable has derivative $u_x=0$,
 so it is constant by the mean value theorem of real calculus:
 $u(c)=u(a)$. On the vertical segment, $t\mapsto u(\Re z,t)$ has derivative
-$u_y=0$, so $u(z)=u(c)$. Hence $u(z)=u(a)$. For $v$: since $v_x=0$,
-$v(c)=v(a)$, and since $v_y=0$, $v(z)=v(c)$; hence $v(z)=v(a)$. Thus $f$ is constant on each disc contained
+$u_y=0$, so $u(z)=u(c)$. Hence $u(z)=u(a)$.
+
+For $v$: since $v_x=0$,
+$v(c)=v(a)$, and since $v_y=0$, $v(z)=v(c)$; hence $v(z)=v(a)$. Thus
+$f(z)=f(a)$ for every $z\in\ball ar$.
+
+\emph{Step 3: constant on $U$.} By Step~2, $f$ is constant on each disc contained
 in $U$; therefore, by \cref{complex-plane:prop:locally-constant}, $f$ is
 constant on $U$.
 \end{proof}
@@ -608,30 +768,43 @@ constant.
 \end{proposition}
 
 \begin{proof}
-If $u$ is constant, $u_x=u_y=0$, so $f'=u_x-iu_y=0$ by
-\cref{differentiability:thm:cr-necessary} ($f'=v_y-iu_y$ and $v_y=u_x$), and
-$f$ is constant by \cref{differentiability:prop:zero-derivative}. If $v$ is
-constant, apply this to $-if=v-iu$, whose real part is $v$. If $f$ is
+In each case we show that $f'=0$ on $U$; the conclusion is then
+\cref{differentiability:prop:zero-derivative}.
+
+\emph{$u$ constant.} Then $u_x=u_y=0$. By
+\cref{differentiability:thm:cr-necessary}, $f'=v_y-iu_y$ and $v_y=u_x$; so
+$f'=u_x-iu_y=0$.
+
+\emph{$v$ constant, or $f$ real-valued.} If $v$ is constant, apply the first case
+to $-if=v-iu$, whose real part is $v$: $-if$ is constant, and so is $f$. If $f$ is
 real-valued, $v=0$ is constant.
 
-Suppose $\abs f=c$ is constant. If $c=0$, $f=0$. Otherwise $u^2+v^2=c^2$, and
-differentiating, $uu_x+vv_x=0$ and $uu_y+vv_y=0$. With the Cauchy--Riemann
-equations the second reads $-uv_x+vu_x=0$. So the vector $(u_x,v_x)$ is
-orthogonal to both $(u,v)$ and $(v,-u)$:
+\emph{$\abs f=c$ constant.} If $c=0$, $f=0$. Let $c>0$. Then $u^2+v^2=c^2$;
+differentiating this equation in $x$ and in $y$ and dividing by $2$,
 \[
-  \begin{bmatrix}u&v\\v&-u\end{bmatrix}\begin{bmatrix}u_x\\v_x\end{bmatrix}=0,
+  uu_x+vv_x=0,\qquad uu_y+vv_y=0 .
 \]
-and the determinant $-u^2-v^2=-c^2$ is non-zero. Hence $u_x=v_x=0$, so
-$f'=u_x+iv_x=0$ and $f$ is constant.
+With $u_y=-v_x$ and $v_y=u_x$, the second equation reads $vu_x-uv_x=0$. So, at
+each point of $U$, the numbers $u_x$ and $v_x$ solve the linear system
+\[
+  \begin{bmatrix}u&v\\v&-u\end{bmatrix}\begin{bmatrix}u_x\\v_x\end{bmatrix}
+  =\begin{bmatrix}0\\0\end{bmatrix},
+\]
+whose determinant $-u^2-v^2=-c^2$ is non-zero. Hence $u_x=v_x=0$ and
+$f'=u_x+iv_x=0$.
 \end{proof}
 
-The proposition gives quick proofs that a function is \emph{not}
-holomorphic. The functions $z\mapsto\Re z$, $z\mapsto\Im z$ and
-$z\mapsto\abs z$ take only real values and are not constant on any domain $U$ (a disc $\ball ar\subseteq U$
-contains $a$ and $a+\frac r2$, whose real parts differ; $a$ and
-$a+\frac{ir}2$, whose imaginary parts differ; and two points of different
-moduli, since the set $\{z:\abs z=\abs a\}$ contains no disc); hence
-none of them is holomorphic on any domain.
+\paragraph{Functions that are not holomorphic.} The proposition gives quick proofs
+that a function is \emph{not} holomorphic. The functions $z\mapsto\Re z$,
+$z\mapsto\Im z$ and $z\mapsto\abs z$ take only real values. They are not constant
+on any domain $U$, because a disc $\ball ar\subseteq U$ contains
+\begin{itemize}
+  \item the points $a$ and $a+\frac r2$, whose real parts differ;
+  \item the points $a$ and $a+\frac{ir}2$, whose imaginary parts differ;
+  \item two points of different moduli, since the set $\{z:\abs z=\abs a\}$, a
+        circle or the point $0$, contains no disc.
+\end{itemize}
+Hence none of these three functions is holomorphic on any domain.
 
 A non-constant holomorphic function $f$ on a domain cannot take all its values
 on a line (\cref{differentiability:exr:constraints}), nor on a circle: if
@@ -644,8 +817,12 @@ $u_x=v_y$ in $x$ and $u_y=-v_x$ in $y$, and using $v_{yx}=v_{xy}$,
 \[
   \Delta u=u_{xx}+u_{yy}=v_{yx}-v_{xy}=0 .
 \]
+For $f(z)=z^2$, $u=x^2-y^2$ and $\Delta u=2-2=0$.
+
 Differentiating $v_x=-u_y$ in $x$ and $v_y=u_x$ in $y$ gives
-$\Delta v=v_{xx}+v_{yy}=-u_{yx}+u_{xy}=0$. So the real and
+$\Delta v=v_{xx}+v_{yy}=-u_{yx}+u_{xy}=0$.
+
+So the real and
 imaginary parts of $f$ are \emph{harmonic}.
 \Cref{ch:cauchy-formula} shows that holomorphic functions are always
 $C^\infty$, so the assumption is automatically satisfied;
@@ -661,43 +838,70 @@ Near a point $a$ where $f'(a)=re^{i\varphi}\ne0$,
 \eqref{differentiability:eq:linear} says that $f$ is approximately the
 similarity $z\mapsto f(a)+f'(a)(z-a)$: to first order, a small disc around $a$ is
 turned by the angle $\varphi$, scaled by $r$ and moved to $f(a)$, and a tiny
-square with corner $a$ becomes a square. Needham calls this local behaviour an \emph{amplitwist}.
-A consequence is that angles between curves are preserved.
+square with corner $a$ becomes a square. Needham calls this local behaviour an
+\emph{amplitwist}.
+
+\paragraph{With numbers.} Let $f(z)=z^2$ and $a=1+i$, with $f(a)=2i$ and
+$f'(a)=2+2i$. Take the square with the corner $a$ and the side $0.1$. Two of its
+other corners are $a+0.1$ and $a+0.1i$, and
+\begin{align*}
+  f(a+0.1)&=(1.1+i)^2=0.21+2.2i, & f(a)+f'(a)\cdot0.1&=0.2+2.2i,\\
+  f(a+0.1i)&=(1+1.1i)^2=-0.21+2.2i, & f(a)+f'(a)\cdot0.1i&=-0.2+2.2i .
+\end{align*}
+The sides $0.1$ and $0.1i$ of the square have become, up to an error of modulus
+$0.01$, the numbers $0.2+0.2i$ and $-0.2+0.2i$: two perpendicular sides of length
+$0.2\sqrt2\approx0.28$, turned by $45^\circ$.
+
+A consequence of this local behaviour is that angles between curves are
+preserved. We first say what these angles are.
 
 \begin{definition}[Smooth curves and angles]
 \label{differentiability:def:angle}
-Let $U\subseteq\C$ be open. A \emph{smooth curve} through $a$ is a map $\gamma\colon(-\delta,\delta)\to U$
-with $\gamma(0)=a$, differentiable at $0$ (as a map of a real variable into
-$\R^2$) and with $\gamma'(0)\ne0$; $\gamma'(0)$ is its tangent vector at
-$a$. The \emph{angle} from a curve $\gamma_1$ to a curve $\gamma_2$ at $a$
+Let $U\subseteq\C$ be open and $a\in U$. A \emph{smooth curve} through $a$ is a
+map $\gamma\colon(-\delta,\delta)\to U$, $\delta>0$, with $\gamma(0)=a$, such that
+the derivative
+\[
+  \gamma'(0)=\lim_{t\to0,\ t\in\R}\frac{\gamma(t)-\gamma(0)}t\in\C
+\]
+exists and is not $0$; $\gamma'(0)$ is the \emph{tangent vector} of $\gamma$ at
+$a$, seen as a vector of $\R^2=\C$.
+
+The \emph{angle} from a curve $\gamma_1$ to a curve $\gamma_2$ at $a$
 is an argument of $\gamma_2'(0)/\gamma_1'(0)$, the oriented angle from the
 first tangent vector to the second; it is determined up to a multiple of
 $2\pi$.
 \end{definition}
 
+For example, the lines $\gamma_1(t)=a+t$ and $\gamma_2(t)=a+te^{i\pi/3}$ have the
+tangent vectors $1$ and $e^{i\pi/3}$; the angle from $\gamma_1$ to $\gamma_2$ is
+$\frac\pi3$, and the angle from $\gamma_2$ to $\gamma_1$ is $-\frac\pi3$.
+
 \begin{lemma}[Chain rule along a curve]
 \label{differentiability:lem:curve}
 Let $U\subseteq\C$ be open and $f\colon U\to\C$. If
-$\gamma\colon(-\delta,\delta)\to U$ is differentiable at $0$ and $f$ is complex differentiable at $a=\gamma(0)$, then $f\circ\gamma$ is
+$\gamma\colon(-\delta,\delta)\to U$ is differentiable at $0$ and $f$ is complex
+differentiable at $a=\gamma(0)$, then $f\circ\gamma$ is
 differentiable at $0$ and $(f\circ\gamma)'(0)=f'(a)\gamma'(0)$.
 \end{lemma}
 
 \begin{proof}
-By \eqref{differentiability:eq:linear}, with $h(t)=\gamma(t)-a$,
+By \eqref{differentiability:eq:linear}, with $h(t)=\gamma(t)-a$ and $t\ne0$,
 \[
-  \frac{f(\gamma(t))-f(a)}t=\bigl(f'(a)+\eps(h(t))\bigr)\frac{h(t)}t,
+  \frac{f(\gamma(t))-f(a)}t=\bigl(f'(a)+\eps(h(t))\bigr)\frac{h(t)}t .
 \]
-and as $t\to0$, $h(t)\to0$ (so $\eps(h(t))\to0$) and
-$h(t)/t\to\gamma'(0)$.
+As $t\to0$, $\frac{h(t)}t\to\gamma'(0)$; hence $h(t)=t\,\frac{h(t)}t\to0$ and
+$\eps(h(t))\to0$. Therefore the right side tends to $f'(a)\gamma'(0)$.
 \end{proof}
 
 \begin{theorem}[Conformality]
 \label{differentiability:thm:conformal}
 Let $U\subseteq\C$ be open and $f\colon U\to\C$ complex differentiable at
-$a\in U$ with $f'(a)\ne0$. Then $f$ preserves oriented angles at $a$: for smooth curves $\gamma_1,\gamma_2$
-through $a$, the curves $f\circ\gamma_1$, $f\circ\gamma_2$ are smooth
-through $f(a)$ and the angle between them equals the angle between
-$\gamma_1$ and $\gamma_2$. Moreover all tangent vectors are scaled by the
+$a\in U$ with $f'(a)\ne0$. Then $f$ preserves oriented angles at $a$: for smooth
+curves $\gamma_1,\gamma_2$ through $a$, the curves $f\circ\gamma_1$,
+$f\circ\gamma_2$ are smooth through $f(a)$, and the angle from $f\circ\gamma_1$ to
+$f\circ\gamma_2$ equals the angle from $\gamma_1$ to $\gamma_2$.
+
+Moreover all tangent vectors are scaled by the
 same factor $\abs{f'(a)}$.
 \end{theorem}
 
@@ -712,14 +916,18 @@ which is non-zero, so the image curves are smooth, and
 So an argument of $\gamma_2'(0)/\gamma_1'(0)$ is an argument of the
 quotient of the image tangent vectors, and conversely: the two angles are
 the same.
+
 The moduli satisfy $\abs{(f\circ\gamma_k)'(0)}=\abs{f'(a)}\abs{\gamma_k'(0)}$.
 \end{proof}
 
 A map that preserves oriented angles at $a$ in the sense of the theorem is called
-\emph{conformal at $a$} (\cref{differentiability:fig:conformal}). This is a
+\emph{conformal at $a$}. This is a
 property of $f$ near one point. A \emph{conformal equivalence}, in
 \cref{ch:conformal}, is a holomorphic bijection between two open sets, which is
 more.
+
+\figureintro{\Cref{differentiability:fig:conformal} shows two curves that meet at
+$60^\circ$ and their images under $z\mapsto z^2$.}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -776,14 +984,19 @@ differ: a unit is drawn about half as long on the right as on the left.)}
 
 \begin{example}[Squaring doubles angles at the origin]
 \label{differentiability:ex:square}
-$f(z)=z^2$ has $f'(z)=2z$, so it is conformal at every $z\ne0$. At $z=0$,
-$f'(0)=0$, and angles are not preserved: the rays $t\mapsto t$ and
+$f(z)=z^2$ has $f'(z)=2z$, so it is conformal at every $z\ne0$.
+
+At $z=0$, $f'(0)=0$, and angles are not preserved: the rays $t\mapsto t$ and
 $t\mapsto te^{i\theta}$ ($t\ge0$), at angle $\theta$, are mapped to the rays
-$t\mapsto t^2$ and $t\mapsto t^2e^{2i\theta}$, at angle $2\theta$
-(\cref{differentiability:fig:square}). At $z=1+i$, $f'(1+i)=2+2i
+$t\mapsto t^2$ and $t\mapsto t^2e^{2i\theta}$, at angle $2\theta$.
+
+At $z=1+i$, $f'(1+i)=2+2i
 =2\sqrt2\,e^{i\pi/4}$: near $1+i$, $f$ rotates by $45^\circ$ and scales by
 $2\sqrt2\approx2.83$.
 \end{example}
+
+\bookroom{21\baselineskip}
+\figureintro{\Cref{differentiability:fig:square} shows the image of a grid.}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -828,11 +1041,12 @@ not preserved (\cref{differentiability:ex:square}, at the origin).
 
 \emph{Conjugation preserves the size of angles but reverses their sense.}
 For $f(z)=\conj z$ and a curve $\gamma$, $(f\circ\gamma)'(0)=
-\conj{\gamma'(0)}$; so the quotient of the image tangent vectors is
+\conj{\gamma'(0)}$. So the quotient of the image tangent vectors is
 $\conj{\gamma_2'(0)}/\conj{\gamma_1'(0)}=\conj{\gamma_2'(0)/\gamma_1'(0)}$,
 whose arguments are the opposites of the arguments of
 $\gamma_2'(0)/\gamma_1'(0)$. An angle of $60^\circ$ becomes an angle of
 $-60^\circ$ (last picture of \cref{differentiability:fig:similarity}).
+
 Preserving \emph{oriented} angles is what characterises complex
 differentiability among the maps that are real differentiable at $a$ with
 invertible differential (\cref{differentiability:exr:converse}).
@@ -842,8 +1056,12 @@ invertible differential (\cref{differentiability:exr:converse}).
 \label{differentiability:prop:jacobian}
 Let $U\subseteq\C$ be open and $f=u+iv\colon U\to\C$. If $f$ is complex
 differentiable at $a\in U$, the Jacobian determinant of
-$(u,v)$ at $a$ is $u_xv_y-u_yv_x=\abs{f'(a)}^2\ge0$. In particular a
-holomorphic map preserves orientation wherever $f'\ne0$.
+$(u,v)$ at $a$ is
+\[
+  u_xv_y-u_yv_x=\abs{f'(a)}^2\ge0 .
+\]
+In particular a holomorphic map preserves orientation (its Jacobian determinant is
+positive) wherever $f'\ne0$.
 \end{proposition}
 
 \begin{proof}
@@ -851,16 +1069,57 @@ With the Cauchy--Riemann equations,
 $u_xv_y-u_yv_x=u_x^2+v_x^2=\abs{u_x+iv_x}^2=\abs{f'(a)}^2$.
 \end{proof}
 
+The Jacobian determinant is the factor by which the differential multiplies areas.
+For $f(z)=z^2$ at $1+i$ it is $\abs{2+2i}^2=8$, and the sides of the small square
+above, multiplied by $2\sqrt2$, give indeed the area $8\cdot0.1^2$.
+
+\bookroom{30\baselineskip}
 \begin{intuition}
-Level curves of $u$ and $v$ cross at right angles where $f'\ne0$: their
+Level curves of $u$ and $v$ cross at right angles where $f'\ne0$. Their
 normals are $\nabla u=(u_x,u_y)$ and $\nabla v=(v_x,v_y)=(-u_y,u_x)$, and
-$\nabla u\cdot\nabla v=-u_xu_y+u_yu_x=0$. For $f(z)=z^2=(x^2-y^2)+i\,2xy$,
+$\nabla u\cdot\nabla v=-u_xu_y+u_yu_x=0$.
+
+For $f(z)=z^2=(x^2-y^2)+i\,2xy$,
 the level curves are the two families of hyperbolas $x^2-y^2=c$ and $2xy=c$
-(pairs of lines when $c=0$), which meet orthogonally away from $0$. The images
-under $f$ of the horizontal and vertical lines other than the axes are parabolas,
-and a parabola of one family meets a parabola of the other at right angles
+(pairs of lines when $c=0$), which meet orthogonally away from $0$
+(\cref{differentiability:fig:levels}).
+
+Do not confuse them with the images under $f$ of the horizontal and vertical
+lines in \cref{differentiability:fig:square}: these lie in the $w$-plane. The
+images of the lines other than the axes are parabolas, and a parabola of one
+family meets a parabola of the other at right angles
 (\cref{differentiability:exr:parabolas}).
 \end{intuition}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm, height=7.4cm, axis lines=middle, xmin=-2.3, xmax=2.3,
+  ymin=-2.3, ymax=2.3, xtick={-2,-1,1,2}, ytick={-2,-1,1,2},
+  xlabel={$x$}, ylabel={$y$}, axis equal image, ticklabel style={font=\small}]
+  \foreach \c in {1,3}{
+    \foreach \s in {-1,1}{
+      \addplot[thick, bookaccent, domain=-2.1:2.1, samples=61]
+        ({\s*sqrt(\c+x*x)},{x});
+      \addplot[thick, bookaccent, domain=-2.1:2.1, samples=61]
+        ({x},{\s*sqrt(\c+x*x)});}}
+  \foreach \c in {2,4}{
+    \foreach \s in {-1,1}{
+      \addplot[thick, bookexample, domain=0.4:2.1, samples=61]
+        ({\s*x},{\s*\c/(2*x)});
+      \addplot[thick, bookexample, domain=0.4:2.1, samples=61]
+        ({\s*x},{-\s*\c/(2*x)});}}
+  \addplot[only marks, mark=*, mark size=1.6pt] coordinates {(2,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{Level curves of the real and imaginary parts of $f(z)=z^2$ in the
+$z$-plane: $x^2-y^2=c$ for $c=\pm1,\pm3$ (blue) and $2xy=c$ for $c=\pm2,\pm4$
+(orange). They cross at right angles. At the point $2+i$ (black dot), where
+$f(2+i)=3+4i$, the curves $x^2-y^2=3$ and $2xy=4$ meet; their normals there are
+$\nabla u=(2x,-2y)=(4,-2)$ and $\nabla v=(2y,2x)=(2,4)$, with the dot product
+$8-8=0$.}
+\label{differentiability:fig:levels}
+\end{figure}
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} Their Chapter~2: complex differentiability
@@ -889,7 +1148,7 @@ Cauchy--Riemann equations mean (Sections~4.8 and~5.1).
 
 \begin{chaptersummary}
 \begin{itemize}
-  \item $f$ is complex differentiable at $a$ iff
+  \item $f$ is complex differentiable at $a$ if and only if
         $f(a+h)=f(a)+ch+o(\abs h)$ for a complex number $c=f'(a)$; the rules
         of real calculus hold, including the chain rule and the derivative
         of an inverse.
@@ -930,6 +1189,9 @@ containing $0$, and write $U(r,\theta)=u(r\cos\theta,r\sin\theta)$,
 $V(r,\theta)=v(r\cos\theta,r\sin\theta)$. Show that the Cauchy--Riemann
 equations are equivalent to $U_r=\frac1rV_\theta$, $V_r=-\frac1rU_\theta$.
 Check them for $f(z)=z^n$, $U=r^n\cos n\theta$, $V=r^n\sin n\theta$.
+\hint{express $U_r,U_\theta,V_r,V_\theta$ by the chain rule, and then
+$U_r-\frac1rV_\theta$ and $V_r+\frac1rU_\theta$ with the two numbers $u_x-v_y$ and
+$u_y+v_x$.}
 \end{exercise}
 
 \begin{exercise}[Real constraints]
@@ -937,6 +1199,8 @@ Check them for $f(z)=z^n$, $U=r^n\cos n\theta$, $V=r^n\sin n\theta$.
 Let $U$ be a domain and $f=u+iv\in\Hol(U)$. Show that $f$ is constant if
 (a) $v=u^2$ on $U$; (b) $f$ takes its values in a line; (c) $\conj f$ is
 also holomorphic on $U$.
+\hint{for (a), differentiate $v=u^2$ and use the Cauchy--Riemann equations; for (b)
+and (c), find a holomorphic function with constant real part or with real values.}
 \end{exercise}
 
 \begin{exercise}[Wirtinger calculus]
@@ -974,4 +1238,5 @@ Let $f(z)=z^2$ on $U=\{z:\Re z>0\}$. Show that $f$ is a bijection of $U$
 onto $V=\C\setminus(-\infty,0]$, with continuous inverse
 $g(w)=\sqrt{\abs w}\,e^{i\Arg(w)/2}$, and compute $g'(w)$ by
 \cref{differentiability:prop:inverse}.
+\hint{write $z\in U$ in polar form, with $\Arg z\in(-\frac\pi2,\frac\pi2)$.}
 \end{exercise}
