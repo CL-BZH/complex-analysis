@@ -131,7 +131,7 @@ $\abs z=\sqrt{x^2+y^2}$.
   \coordinate (w) at (5,3);
   \draw[dashed, gray] (0,2) -- (z) -- (zb) -- (0,-2);
   \draw[thick, bookaccent] (0,0) -- (z)
-    node[pos=0.5, below, sloped, font=\small] {$\abs z=\sqrt{13}$};
+    node[pos=0.45, above, sloped, font=\small] {$\abs z=\sqrt{13}$};
   \draw[thick, bookexample] (z) -- (w)
     node[pos=0.5, above, sloped, font=\small] {$\abs{z-w}=\sqrt5$};
   \fill[bookaccent] (z) circle (1.6pt)
@@ -338,7 +338,7 @@ formula).
 \begin{center}
 \begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[scale=1.6]
+\begin{tikzpicture}[scale=2]
   \pgfmathsetmacro{\r}{1.5}\pgfmathsetmacro{\t}{20}
   \pgfmathsetmacro{\s}{1.2}\pgfmathsetmacro{\p}{50}
   \pgfmathsetmacro{\rs}{\r*\s}\pgfmathsetmacro{\tp}{\t+\p}
@@ -351,15 +351,16 @@ formula).
   \draw[thick, bookpitfall, -{Stealth}] (0,0) -- (\tp:\rs)
     node[right] {$zw=rs\,e^{i(\theta+\varphi)}$};
   \draw[bookaccent] (0:0.45) arc (0:\t:0.45);
-  \node[bookaccent, font=\small] at (\t/2:0.62) {$\theta$};
-  \draw[bookexample] (\t:0.8) arc (\t:\tp:0.8);
-  \node[bookexample, font=\small] at (\t+\p/2:0.95) {$\varphi$};
+  \node[bookaccent, font=\small] at (\t/2:0.6) {$\theta$};
+  \draw[bookexample] (\t:0.75) arc (\t:\tp:0.75);
+  \node[bookexample, font=\small] at (0.5*\t+0.5*\p:0.88) {$\varphi$};
 \end{tikzpicture}
 \captionof{figure}{Multiplication in polar form
 (\cref{complex-plane:prop:polar-product}), drawn for $r=1.5$,
 $\theta=20^\circ$, $s=1.2$, $\varphi=50^\circ$: the product has modulus
 $rs=1.8$ and argument $\theta+\varphi=70^\circ$. Multiplying by $w$ turns
-$z$ by the angle $\varphi$ and stretches it by the factor $s$.}
+$z$ by the angle $\varphi$ (the orange arc, from $z$ to $zw$) and stretches
+$z$ by the factor $s$.}
 \label{complex-plane:fig:product}
 \end{minipage}
 \end{center}
@@ -436,10 +437,12 @@ drawn in \cref{complex-plane:fig:cube-roots}.
   \draw[-{Stealth}] (0,-2.5) -- (0,2.6) node[above] {$\Im$};
   \draw[gray] (0,0) circle (2);
   \draw[bookaccent, thick] (60:2) -- (180:2) -- (300:2) -- cycle;
+  \draw[bookexample, dashed] (0,0) -- (60:2);
   \foreach \k in {0,1,2}{
-    \pgfmathsetmacro{\a}{60+120*\k}
-    \fill[bookaccent] (\a:2) circle (1.6pt);
-    \node[font=\small] at (\a+14:2.4) {$z_{\k}$};}
+    \fill[bookaccent] (60+120*\k:2) circle (1.6pt);}
+  \node[font=\small, above right] at (60:2) {$z_0$};
+  \node[font=\small, below left] at (180:2) {$z_1$};
+  \node[font=\small, below right] at (300:2) {$z_2$};
   \draw[bookexample] (0:0.5) arc (0:60:0.5);
   \node[bookexample, font=\small] at (30:0.75) {$\frac\pi3$};
   \node[font=\small, below right] at (2,0) {$2$};
@@ -447,8 +450,8 @@ drawn in \cref{complex-plane:fig:cube-roots}.
 \caption{The cube roots of $-8$ (\cref{complex-plane:ex:cube-roots}): the
 three points $z_k=2e^{i(\pi+2k\pi)/3}$ on the circle of radius
 $8^{1/3}=2$, at the vertices of an equilateral triangle. The first has
-argument $\pi/3$, one third of the argument $\pi$ of $-8$, and the others
-follow by turns of $2\pi/3$.}
+argument $\pi/3$ (orange), one third of the argument $\pi$ of $-8$, and the
+others follow by turns of $2\pi/3$.}
 \label{complex-plane:fig:cube-roots}
 \end{figure}
 
@@ -697,14 +700,14 @@ $z$ would be in $A$. Hence $w\notin A$. So $\ball zr\subseteq U\setminus A$.
 \begin{tikzpicture}[scale=0.95]
   \draw[gray, thick, dashed] (0,0) circle (1.7);
   \fill[gray!8] (0,0) circle (1.7);
-  \node[gray, font=\small] at (-0.95,1.05) {$\ball zr$};
+  \node[gray, font=\small] at (-0.55,0.95) {$\ball zr$};
   \draw[bookaccent, thick] (-5,-1) -- (-3.4,-1) -- (-3.4,0.6) -- (-2.2,0.6)
     -- (-2.2,0) -- (0,0);
   \draw[bookexample, very thick] (0,0) -- (1.1,0) -- (1.1,-0.9);
   \fill (-5,-1) circle (1.5pt) node[below] {$a$};
   \fill (0,0) circle (1.5pt) node[above] {$z$};
   \fill[bookexample] (1.1,0) circle (1.5pt) node[above right] {$c$};
-  \fill (1.1,-0.9) circle (1.5pt) node[below] {$w$};
+  \fill (1.1,-0.9) circle (1.5pt) node[left] {$w$};
 \end{tikzpicture}
 \caption{The step (i)$\Rightarrow$(iii) in the proof of
 \cref{complex-plane:thm:polygonal}. The grey disc is $\ball zr\subseteq U$.
@@ -892,31 +895,31 @@ $\{P\in S:x_3>\frac{R^2-1}{R^2+1}\}$ around $N$.
 \centering
 \begin{tikzpicture}[scale=1.5]
   \draw[-{Stealth}] (-1.6,0) -- (3.3,0) node[right] {$x_1$ (real axis)};
-  \draw[-{Stealth}] (0,-1.3) -- (0,1.5) node[above] {$x_3$};
+  \draw[-{Stealth}] (0,-1.15) -- (0,1.35) node[above] {$x_3$};
   \draw[gray, thick] (0,0) circle (1);
   \fill (0,1) circle (1.2pt) node[above left] {$N$};
   \foreach \z/\c in {2.5/bookaccent, 0.5/bookexample}{
     \pgfmathsetmacro{\px}{2*\z/(\z*\z+1)}
     \pgfmathsetmacro{\py}{(\z*\z-1)/(\z*\z+1)}
-    \draw[\c] (0,1) -- (\z,0);
+    \draw[\c] (0,1) -- (\z,0) -- (\px,\py);
     \fill[\c] (\px,\py) circle (1.3pt);
     \fill[\c] (\z,0) circle (1.3pt);}
-  \node[bookaccent, below, font=\small] at (2.5,0) {$z=2.5$};
-  \node[bookexample, below, font=\small] at (0.5,-0.05) {$z=0.5$};
+  \node[bookaccent, below, font=\small] at (2.5,0) {$2.5$};
+  \node[bookexample, below left, font=\small] at (0.55,0) {$0.5$};
   \node[bookaccent, above right, font=\small] at (0.69,0.72)
     {$\pi^{-1}(2.5)$};
   \node[bookexample, right, font=\small] at (0.8,-0.6) {$\pi^{-1}(0.5)$};
 \end{tikzpicture}
 \caption{Stereographic projection (\cref{complex-plane:prop:stereographic}),
 in the plane $x_2=0$: the line through the north pole $N$ and a point $P$ of
-the sphere meets the plane $x_3=0$ at $\pi(P)$. The points of the sphere
+the sphere meets the plane $x_3=0$ at $\pi(P)$, between $N$ and $P$ when $P$
+is in the lower hemisphere, beyond $P$ when $P$ is in the upper one. The points of the sphere
 are computed from the formula for $\pi^{-1}$: for $z=2.5$,
 $\abs z^2+1=7.25$ and $\pi^{-1}(2.5)=\bigl(\frac5{7.25},0,
 \frac{5.25}{7.25}\bigr)\approx(0.69,0,0.72)$ (blue); for $z=0.5$,
 $\abs z^2+1=1.25$ and $\pi^{-1}(0.5)=\bigl(\frac1{1.25},0,
 \frac{-0.75}{1.25}\bigr)=(0.8,0,-0.6)$ (orange). Points outside the unit
-circle
-go to the upper hemisphere, points inside to the lower one, and
+circle go to the upper hemisphere, points inside to the lower one, and
 $\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
 \label{complex-plane:fig:stereographic}
 \end{figure}
@@ -1079,7 +1082,9 @@ study such maps in \cref{ch:conformal}.
 \begin{sources}
 \textbf{Sasane \& Sasane.} Their Chapter~1: the field $\C$ (Section~1.1,
 Propositions~1.1--1.2), the geometric representation and polar form
-(1.2), the topology of $\C$ (1.3), and the exponential, the principal
+(1.2), the topology of $\C$ (1.3; they require stepwise paths, our staircase
+paths, in the definition of a domain), the stereographic projection
+(Exercise~1.36), and the exponential, the principal
 argument and the principal logarithm (1.4, Definitions~1.1--1.3), which we
 postpone to \cref{ch:power-series}. They write $D(z_0,r)$ for our
 $\ball{z_0}r$.
@@ -1087,15 +1092,21 @@ $\ball{z_0}r$.
 \textbf{Stewart \& Tall.} Their Chapter~1 (construction of $\C$ as $\R^2$,
 polar coordinates, the impossibility of an order), Chapter~2,
 Sections~2.1--2.3 and~2.8 (open sets, limits, continuity, connectedness),
-and Section~11.4 for the Riemann sphere.
+and Section~11.4 for the Riemann sphere. Their domains are the non-empty open
+path-connected sets, which are ours by \cref{complex-plane:thm:polygonal}.
 
-\textbf{Stein \& Shakarchi.} Chapter~1, Sections~1--2.
+\textbf{Stein \& Shakarchi.} Chapter~1, Sections~1 and~2.1, and the end of
+Chapter~3, Section~3, for the Riemann sphere. Their sphere has radius
+$\frac12$ and touches the plane at $0$, so their formulas differ from
+ours.
 
 \textbf{Needham.} Chapter~1 gives the geometry of complex arithmetic,
-including similarities and the polar form, with many pictures.
+including similarities and the polar form, with many pictures; Section~3.4
+is about the Riemann sphere.
 
 \textbf{Eiderman.} Chapters~1 and~2 (arithmetic, the plane, limits and
-continuity, the extended plane).
+continuity, the extended plane, with a sphere of radius $\frac12$ that touches
+the plane at $0$).
 \end{sources}
 
 \begin{chaptersummary}
