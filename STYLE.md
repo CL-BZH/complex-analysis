@@ -156,6 +156,9 @@ and the page "The companion books" says what is used from each book.
 | $\operatorname{Log}$, $\operatorname{Arg}$ | `\Log`, `\Arg` | principal branches; $\log x$ for $x>0$ is the natural logarithm, $L$ another branch |
 | $\operatorname{Res}(f, a)$ | `\Res` | residue |
 | $n(\gamma; a)$ | `\wind{\gamma}{a}` | winding number of $\gamma$ around $a$ |
+| $\operatorname{ord}_a(f)$, $N_D(f)$ | `\ord` | order of $f$ at $a$; number of zeros of $f$ in $D$, with multiplicities |
+| $\kappa$, $\varphi_a$ | | Cayley map $z\mapsto(z-i)/(z+i)$; automorphism $z\mapsto(z-a)/(1-\bar az)$ of the disc |
+| $E_p$, $\psi$ | | elementary factor of Weierstrass; digamma function $\Gamma'/\Gamma$ |
 | $\mathcal F$, $\mathcal L$ | `\Four`, `\Lap` | Fourier and Laplace transforms |
 
 Where the textbooks use other symbols, the chapter that introduces a notion
