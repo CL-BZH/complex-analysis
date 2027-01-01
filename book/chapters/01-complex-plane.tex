@@ -725,7 +725,7 @@ around $i$ lies in the complement of $E$.
   \fill[bookexample] (1.25,0) circle (1.4pt)
     node[right, font=\small] {$1$};
   \draw[bookpitfall, fill=white] (0,1.25) circle (1.4pt);
-  \node[bookpitfall, font=\small, right] at (0,1.25) {$i$};
+  \node[bookpitfall, font=\small, above] at (0,1.25) {$i$};
   \node[bookaccent, font=\small] at (-0.05,-0.4) {$E=\D\cup\{1\}$};
 \end{tikzpicture}
 \end{minipage}
@@ -1008,18 +1008,25 @@ $z$ would be in $A$. Hence $w\notin A$. So $\ball zr\subseteq U\setminus A$.
 
 \begin{example}[Domains]
 \label{complex-plane:ex:domains}
-(a) \emph{Discs and half-planes.} The disc $\ball ar$ and the upper half-plane
-$\Hp=\{z:\Im z>0\}$ are open and convex: two points $z,w$ of the set are joined
-by the segment $[z,w]$, which stays in the set. By
-\cref{complex-plane:thm:polygonal}, both sets are domains.
+(a) \emph{Discs and half-planes.} The disc $\ball ar$ is open, and it is convex
+(shown in the proof of \cref{complex-plane:thm:polygonal}): two points $z,w$ of the
+disc are joined by the segment $[z,w]$, which stays in the disc.
+
+The upper half-plane $\Hp=\{z:\Im z>0\}$ has the same two properties. It is open,
+because $\ball z{\Im z}\subseteq\Hp$ for $z\in\Hp$: if $\abs{w-z}<\Im z$, then
+$\Im w\ge\Im z-\abs{w-z}>0$. It is convex, because
+$\Im\bigl((1-t)z+tw\bigr)=(1-t)\Im z+t\Im w>0$ for $z,w\in\Hp$ and $t\in[0,1]$.
+
+Therefore, by \cref{complex-plane:thm:polygonal}, both sets are domains.
 
 (b) \emph{The slit plane} $\C\setminus(-\infty,0]$. Each of its points $z$ is
 joined to $1$ by the segment $[1,z]$, whose points are $p(t)=(1-t)+tz$ with
 $t\in[0,1]$. If $\Im z\ne0$, then $\Im p(t)=t\Im z\ne0$ for $t>0$, and $p(0)=1$;
 if $z$ is real, then $z>0$ and $p(t)>0$. So the segment avoids $(-\infty,0]$.
 
-Two points $z$, $w$ of the slit plane are then joined by $[z,1]\cup[1,w]$; hence
-the slit plane, which is open, is a domain.
+Two points $z$, $w$ of the slit plane are then joined by $[z,1]\cup[1,w]$. The slit
+plane is open, because its complement $(-\infty,0]$ is closed; hence the slit plane
+is a domain.
 \end{example}
 
 \bookroom{32\baselineskip}
@@ -1174,9 +1181,14 @@ is open and, when $\infty\in V$, $V$ contains a basic neighbourhood of $\infty$.
 \end{definition}
 
 For example, the sequences $z_n=n$, $z_n=-n$ and $z_n=ni^n$ all tend to
-$\infty$. The set $\{z\in\C:\abs{z-i}>3\}\cup\{\infty\}$ is open: if $\abs z>4$,
-then $\abs{z-i}\ge\abs z-1>3$, so that this set contains the basic neighbourhood
-with $R=4$. The set $\Hp\cup\{\infty\}$ is not open: it contains no basic
+$\infty$.
+
+The set $V=\{z\in\C:\abs{z-i}>3\}\cup\{\infty\}$ is open. First, $V\cap\C$ is open,
+because it is the complement of the closed disc $\cball i3$. Secondly, if $\abs z>4$,
+then $\abs{z-i}\ge\abs z-1>3$; so $V$ contains the basic neighbourhood of $\infty$
+with $R=4$.
+
+The set $\Hp\cup\{\infty\}$ is not open: it contains no basic
 neighbourhood of $\infty$, because $-iy\notin\Hp$ for $y>0$.
 
 \paragraph{Limits that involve $\infty$.} Let $E\subseteq\C$ and
@@ -1248,6 +1260,7 @@ $\abs z\to\infty$ pushes $\pi^{-1}(z)$ towards $N$.}
 \label{complex-plane:fig:stereographic}
 \end{figure}
 
+\bookroom{18\baselineskip}
 \begin{proposition}[Stereographic projection]
 \label{complex-plane:prop:stereographic}
 For $(x_1,x_2,x_3)\in S\setminus\{N\}$,
@@ -1452,6 +1465,7 @@ the $\chi$-ball of radius $2/\sqrt{1+R^2}$ about $\infty$ by Step~3. So
 $V$ is $\chi$-open.
 \end{proof}
 
+\bookroom{17\baselineskip}
 \begin{pitfall}[Same topology on $\C$, different metric properties]
 On $\C$ the chordal metric $\chi$ and the usual metric $\abs{z-w}$ have
 the same open sets, but they are very different metrics. For $\chi$ the
@@ -1471,6 +1485,7 @@ $\infty$. Boundedness and completeness belong to the metric, not to the
 topology.
 \end{pitfall}
 
+\bookroom{12\baselineskip}
 \begin{example}[Distances on the sphere]
 \label{complex-plane:ex:chordal}
 \begin{itemize}
