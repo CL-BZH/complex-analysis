@@ -447,8 +447,9 @@ $\Log+2\pi i$, not $\Log$.}
 \end{center}
 
 On the part of the disc $\ball c{\sqrt2}$ that lies below the negative real
-axis (shaded orange in \cref{cauchy-formula:fig:log-radius}), the sum $g$ of this Taylor series is \emph{not} $\Log$.
-Differentiating term by term gives a geometric series,
+axis (shaded orange in \cref{cauchy-formula:fig:log-radius}), the sum $g$ of
+this Taylor series is \emph{not} $\Log$. Differentiating term by term gives a
+geometric series,
 \[
   g'(z)=\sum_{n\ge1}\frac{(-1)^{n-1}(z-c)^{n-1}}{c^n}
   =\frac1c\cdot\frac1{1+(z-c)/c}=\frac1z\qquad(\abs{z-c}<\sqrt2).
@@ -1229,20 +1230,18 @@ $k^n=e^h=g$.
 Uniqueness: if $h_1,h_2\in\Hol(U)$ and $e^{h_1}=e^{h_2}=g$, then
 $e^{h_1-h_2}=1$ on $U$, so $h_1(z)-h_2(z)\in2\pi i\Z$ for every $z\in U$
 (\cref{power-series:thm:periodic}). Hence $(h_1-h_2)/(2\pi i)$ is a
-continuous integer-valued function on the connected set $U$; such a
-function is locally constant (near a point its values differ from the
-value at the point by less than $1$, and two integers at distance less
-than $1$ are equal), hence constant
-(\cref{complex-plane:prop:locally-constant}).
+continuous integer-valued function on the domain $U$; therefore, by
+\cref{complex-plane:cor:integer-valued}, $(h_1-h_2)/(2\pi i)$ is constant.
 \end{proof}
 
 The hypothesis that $U$ is simply connected cannot be dropped: on the
 punctured plane $\C\setminus\{0\}$ the function $g(z)=z$ has no zero, and
 no holomorphic logarithm (\cref{contour-integrals:cor:no-log}). In the
 other direction, on the slit plane $\C\setminus(-\infty,0]$ (which is
-star-shaped, hence simply connected) the corollary applied to $g(z)=z$
-gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm, and
-$k(z)=e^{\frac12\Log z}$ is a holomorphic square root of $z$.
+star-shaped, hence simply connected by
+\cref{cauchy-theorem:prop:star-simply-connected}) the corollary applied to
+$g(z)=z$ gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm,
+and $k(z)=e^{\frac12\Log z}$ is a holomorphic square root of $z$.
 
 % =====================================================================
 \section{The homology version of Cauchy's theorem}
