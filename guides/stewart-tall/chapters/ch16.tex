@@ -76,7 +76,7 @@ The remedy is to add to the generators of $B$ the three kinds of chains of Propo
 \[
   \gamma\oplus(-\gamma),\qquad(\gamma\oplus\delta)\ominus(\gamma+\delta),\qquad\gamma\ominus\gamma_\rho .
 \]
-The integral of every function over these chains is $0$, so Proposition~16.12 and all that follows remain true. This is the group $B$ that we use below.
+The integral of every differentiable function over these chains is $0$, so Proposition~16.12 and all that follows remain true. This is the group $B$ that we use below.
 \end{pitfall}
 
 \begin{pitfall}[The winding number of a chain that is not closed]
@@ -97,13 +97,13 @@ We must also choose $\eps$ less than all the distances $\abs{z_j-z_l}$, $j\ne l$
 
 \begin{pitfall}[Exercises with a wrong statement]
 \begin{itemize}
-  \item Exercise~16.4: if $K$ is only discrete, $\C\setminus K$ need not be open. For $K=\{1/k:k\ge1\}$ the point $0$ belongs to $\C\setminus K$, but no disc round $0$ lies in $\C\setminus K$. We need that $K$ has no limit point in
+  \item Page~370, Exercise~16.4: if $K$ is only discrete, $\C\setminus K$ need not be open. For $K=\{1/k:k\ge1\}$ the point $0$ belongs to $\C\setminus K$, but no disc round $0$ lies in $\C\setminus K$. We need that $K$ has no limit point in
   $\C$, that is, $\abs{z_k}\to\infty$.
-  \item Exercise~16.6: with the printed definition (formal sums of \emph{pairs} of points) the result is false. The pairs of points in one component are all $0$ in the quotient. So the quotient is the free abelian group on the
+  \item Page~371, Exercise~16.6: with the printed definition (formal sums of \emph{pairs} of points) the result is false. The pairs of points in one component are all $0$ in the quotient. So the quotient is the free abelian group on the
   pairs whose points lie in different components. It is $0$ if $D$ is connected, and it has infinite rank if $D$ has two components.
 
   The standard definition, which we use, starts from formal sums of points.
-  \item Exercise~16.15: the sketch says that there are two nested loops with opposite orientations. This can fail. For $D=\C$ condition (iii) is always true, and the cycle can consist of two squares side by side, or of two
+  \item Page~373, Exercise~16.15: the sketch says that there are two nested loops with opposite orientations. This can fail. For $D=\C$ condition (iii) is always true, and the cycle can consist of two squares side by side, or of two
   nested squares with the same orientation.
 \end{itemize}
 \end{pitfall}
@@ -271,6 +271,7 @@ If $\gamma$ is a step path in $D$ from $z_1$ to $z_2$, its boundary is the $0$-c
 \]
 is a homomorphism $Z_0\to\Z$. It is $0$ on $B_0$, because the two ends of a path in $D$ lie in the same component.
 
+\bookroom{5\baselineskip}
 \emph{When is $z_2-z_1$ in $B_0$?}
 \begin{itemize}
   \item If $z_1,z_2$ lie in the same component, this is an open connected set, so there is a step path in it from $z_1$ to $z_2$. Hence $z_2-z_1\in B_0$.
@@ -451,8 +452,8 @@ An edge becomes shorter or longer by at most $2\eta$, so it keeps its direction.
   \draw[bookaccent, thick] (\h,\h) -- (4-\h,\h) -- (4-\h,1.7-\h) -- (2-\h,1.7-\h) -- (2-\h,3-\h) -- (\h,3-\h) -- cycle;
   \draw[bookexample, thick] (-\h,-\h) -- (4+\h,-\h) -- (4+\h,1.7+\h) -- (2+\h,1.7+\h) -- (2+\h,3+\h) -- (-\h,3+\h) -- cycle;
   \draw[bookpitfall, thick] (1,3) -- (1,3+\h);
-  \fill[bookpitfall] (1,3) circle (1.3pt) node[below, font=\small, yshift=1pt] {$p$};
-  \fill[bookpitfall] (1,3+\h) circle (1.3pt) node[above, font=\small] {$\tilde p$};
+  \fill[bookpitfall] (1,3) circle (1.3pt) node[below=1pt, font=\scriptsize] {$p$};
+  \fill[bookpitfall] (1,3+\h) circle (1.3pt) node[above, font=\scriptsize] {$\tilde p$};
   \node[font=\small, right] at (4.4,0.5) {$\sigma_O$ (orange)};
   \node[font=\small] at (1.2,0.8) {$\sigma_I$ (blue)};
 \end{tikzpicture}
@@ -539,7 +540,7 @@ Let $\beta$ have the parameter $t\in[a,b]$, and let $c=\beta(a)=\beta(b)$. The m
 is continuous, and its values lie in $R_0$, because $R_0$ is convex. On the lower side of the rectangle it is $\beta$, on the three other sides it is the constant $c$. So $\partial\varphi$ is $\beta$ followed by a constant path $\kappa$, and
 $\beta\oplus\kappa\sim\partial\varphi\sim0$.
 
-A constant path is homologous to zero: $\kappa\oplus\kappa\sim\kappa+\kappa$, which is again the constant path, so $\kappa\sim0$. Hence $\beta\sim0$.
+The constant path $\kappa$ is itself the boundary of a constant map of a rectangle, so $\kappa\sim0$. Hence $\beta\sim0$.
 
 \emph{Step 1. Preparation.} Let $\Gamma=\sum_jn_j\omega_j$. If a part of a loop runs forwards and backwards on the same segment, we cancel this part (Lemma~16.15). A loop that becomes constant is homologous to zero, and we omit it. Now in each loop
 horizontal and vertical edges alternate, and consecutive edges are perpendicular.
@@ -577,26 +578,29 @@ So the cycle is homologous to a sum $\sum_l\tau_l$ in general position, in which
 \emph{Step 2. Crossings.} In general position two edges that are not consecutive in a loop can meet only if one is horizontal and the other vertical, and then they cross in a point $X$ inside both. There are finitely many crossings, and no third edge
 passes through $X$.
 
+\bookroom{8cm}
 Take a closed square $Q\subseteq D$ with centre $X$ that meets no other edge. In $Q$ two half-edges arrive at $X$ and two leave it. We join each arriving half-edge to the leaving half-edge of the \emph{other} edge, by a path that avoids $X$
 (\cref{st16:fig:crossing}). The two new paths lie in opposite quarters of $Q$, so they do not meet.
 
 \begin{figure}[H]
-\centering
+\noindent\hspace*{1cm}%
 \begin{tikzpicture}[scale=1.15]
   \draw[dashed] (-1.2,-1.2) rectangle (1.2,1.2);
   \draw[bookaccent, very thick, -{Stealth}] (-1.9,0) -- (1.9,0);
   \draw[bookexample, very thick, -{Stealth}] (0,-1.9) -- (0,1.9);
   \fill (0,0) circle (1.6pt) node[below right, font=\small] {$X$};
   \node[font=\small] at (-0.95,-0.95) {$Q$};
-  \begin{scope}[xshift=6cm]
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15]
   \draw[dashed] (-1.2,-1.2) rectangle (1.2,1.2);
   \draw[bookaccent, very thick] (-1.9,0) -- (-0.6,0) -- (-0.6,0.6) -- (0,0.6);
   \draw[bookexample, very thick, -{Stealth}] (0,0.6) -- (0,1.9);
   \draw[bookexample, very thick] (0,-1.9) -- (0,-0.6) -- (0.6,-0.6) -- (0.6,0);
   \draw[bookaccent, very thick, -{Stealth}] (0.6,0) -- (1.9,0);
   \node[font=\small] at (-0.95,-0.95) {$Q$};
-  \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}%
+\hspace*{1cm}
 \caption{A crossing before (left) and after the change (right).}
 \label{st16:fig:crossing}
 \end{figure}

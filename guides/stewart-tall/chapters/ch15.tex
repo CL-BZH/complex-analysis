@@ -100,6 +100,8 @@ gives no value. The statement needs a proof.
   \item Pages~324, 325 and~348 (Exercise~15.10): the quotient of $\sum_{r\ge m}a_r\eps^r$ by $\sum_{r\ge n}b_r\eps^r$ starts with $\eps^{m-n}$ (printed: $m+n$).
   \item Page~325, Examples~15.6~(ii): the words ``are finite'' do not belong there; $-\frac1\eps$ is infinite.
   \item Page~328, Definition~15.13: the microscope is pointed at $c$ (printed: at $d$); only $d\ne0$ is needed.
+  \item Page~331, Definition~15.20: $x+iy$ is infinitesimal if it is not $0$ and $x,y\in I$. As printed, with both $x$ and $y$
+        infinitesimal, $\eps+0i$ would not be infinitesimal.
   \item Page~332: the $\delta$-lens scales by $\frac1\delta$. In Example~15.24 the exponent is $i(\theta+\eps)$, and the conclusion is
         $\mu(z_0+h)=\mu(z_0+z_0i\eps)$.
   \item Page~334, Definition~15.25: the extended function goes from ${}^*D$ to ${}^*\R$.
@@ -127,10 +129,8 @@ Since $\cos(it)=\cosh t$ and $\sin(it)=i\sinh t$,
 
 The cosine is even, so $f\gamma(-t)=f\gamma(t)$. For $-\pi\le t\le0$ the point moves from $-\cosh\pi\approx-11.6$ to $1$, below the real axis, because $\sin t\sinh t\ge0$.
 
+\bookroom{8cm}
 At $t=0$ its velocity is $(f\gamma)'(0)=0$. Then it turns back, and for $0\le t\le\pi$ it runs through the same curve in the other direction (\cref{st15:fig:paths}).
-
-\emph{The reason.} The point $0$ is a critical point of $\cos$: near $0$, $\cos z\approx1-\frac{z^2}2$. So angles at $0$ are doubled. The two halves of the diagonal make the angle $\pi$, and their
-images the angle $2\pi$: they leave $1$ in the same direction.
 
 \begin{figure}[H]
 \centering
@@ -145,6 +145,9 @@ images the angle $2\pi$: they leave $1$ in the same direction.
 \caption{The trace of $\cos(t+it)$, $-\pi\le t\le\pi$. The point arrives at $1$ for $t=0$ and goes back along the same curve.}
 \label{st15:fig:paths}
 \end{figure}
+
+\emph{The reason.} The point $0$ is a critical point of $\cos$: near $0$, $\cos z\approx1-\frac{z^2}2$. So angles at $0$ are doubled. The two halves of the diagonal make the angle $\pi$, and their
+images the angle $2\pi$: they leave $1$ in the same direction.
 
 \begin{stexercise}{15.2}{A cusp under the microscope}
 Draw $\gamma(t)=t^3+it^2$, $-1\le t\le1$, and magnify it near $t=0$ and near points $t\ne0$. What do highly magnified portions look like? Calculate $\gamma(t)$ for
@@ -174,6 +177,7 @@ why?
   \item $f\gamma_3(t)=-t^2$ goes from $-1$ to $0$, stops there, and comes back to $-1$.
 \end{itemize}
 
+\bookroom{9.5cm}
 The path $\gamma_3$ is different, because it passes through $0$, the only critical point of $z^2$. Angles at $0$ are doubled, and the straight path is folded. Along $\gamma_1$ and $\gamma_2$, $f'\ne0$, so the images have a
 tangent at each point and do not turn back (\cref{st15:fig:square}).
 
