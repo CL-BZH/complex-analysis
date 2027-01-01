@@ -563,9 +563,9 @@ that every $\rho\in(0,\rho_0)$ has such a $\delta$.
 \end{theorem}
 
 The model is $f(z)=z^m$ at $z_0=0$, $w_0=0$: every $w\ne0$ has exactly $m$
-$m$-th roots (\cref{complex-plane:thm:roots}), all different, at the
-vertices of a regular polygon (\cref{argument-principle:fig:local}). Here every
-$\rho>0$ will do, with $\delta=\rho^m$: the $m$ roots of $w$ have modulus
+$m$-th roots (\cref{complex-plane:thm:roots}), all different; for $m\ge3$ they
+are the vertices of a regular polygon (\cref{argument-principle:fig:local}). Here
+every $\rho>0$ will do, with $\delta=\rho^m$: the $m$ roots of $w$ have modulus
 $\abs w^{1/m}$, which is less than $\rho$ when $\abs w<\rho^m$.
 
 The theorem says that every non-constant holomorphic function on a domain
@@ -762,8 +762,13 @@ axis, which leave $0$ at a right angle, to the positive and the negative real
 axis, which leave $0$ at the angle $\pi$.
 
 For a function that is not itself a power, take $f(z)=z^2+z^3=z^2(1+z)$ at
-$z_0=0$: $m=2$, $h(z)=1+z$, and $\varphi(z)=z\,(1+z)^{1/2}$ on $\D$, with the
-principal power. The two segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$
+$z_0=0$: $m=2$, $h(z)=1+z$, and $\varphi(z)=z\,(1+z)^{1/2}$, with the principal
+power, on a small disc around $0$. (On the whole of $\D$ we still have
+$f=\varphi^2$, but $\varphi$ is not injective there: the derivative
+$f'(z)=2z+3z^2=2\varphi(z)\varphi'(z)$ is $0$ at $-\frac23$, where
+$\varphi\ne0$, so $\varphi'(-\frac23)=0$.)
+
+The two segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$
 leave $0$ at the angle $\frac\pi4$. Their images
 \[
   f(\gamma_1(t))=t^2+t^3,\qquad f(\gamma_2(t))=it^2+e^{3i\pi/4}t^3
