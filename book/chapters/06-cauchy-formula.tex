@@ -855,7 +855,8 @@ with vertices $0$, $1$, $1+i$ is $i\ne0$ (``Without holomorphy the integral
 around a triangle need not vanish'',
 p.~\pageref{cauchy-theorem:conjugate-triangle}).
 
-\paragraph{Uniform convergence on compact subsets.} The right notion of
+\paragraph{Uniform convergence on compact subsets.}
+\pagelabel{cauchy-formula:par:compact-convergence}The right notion of
 convergence for holomorphic functions on an open set $U$ is uniform
 convergence on every compact subset of $U$, which is weaker than uniform
 convergence on $U$.
@@ -1058,7 +1059,8 @@ $U\setminus\{c\}$, and at $c$ by continuity.
 A zero of order $1$ is called \emph{simple}, a zero of order $2$
 \emph{double}.
 
-\paragraph{Orders in practice.} The order is found by differentiating until
+\paragraph{Orders in practice.}
+\pagelabel{cauchy-formula:par:orders}The order is found by differentiating until
 a derivative does not vanish, or by factoring.
 \begin{itemize}
   \item The function $\sin$ at $0$: $\sin0=0$ and $\sin'(0)=\cos0=1\ne0$, so
@@ -1154,7 +1156,8 @@ $f-g\equiv0$.
 \end{proof}
 
 \begin{keyidea}[The forms of the identity theorem used later]
-\label{cauchy-formula:identity-forms}
+\label{cauchy-formula:identity-forms}%
+\label{cauchy-formula:box:identity-forms}
 Let $U$ be a domain and $f,g\in\Hol(U)$. Then $f=g$ on $U$ as soon as
 $f=g$ on one of the following sets, each of which has a limit point in
 $U$:
@@ -1485,7 +1488,8 @@ The hypothesis that $U$ is simply connected cannot be dropped: on the
 punctured plane $\C\setminus\{0\}$ the function $g(z)=z$ has no zero, and
 no holomorphic logarithm (\cref{contour-integrals:cor:no-log}).
 
-In two cases the logarithm is explicit. On the slit plane
+\pagelabel{cauchy-formula:par:explicit-log}In two cases the logarithm is
+explicit. On the slit plane
 $\C\setminus(-\infty,0]$ (which is star-shaped, hence simply connected by
 \cref{cauchy-theorem:prop:star-simply-connected}) the corollary applied to
 $g(z)=z$ gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm,
@@ -1583,8 +1587,9 @@ $a_1$ and $a_2$ (red), then $\Gamma$ is homologous to zero in $U$.}
 \end{minipage}
 \end{center}
 
-\paragraph{Why this condition.} Suppose that a cycle $\Gamma$ in $U$ has the
-property that $\int_\Gamma f=0$ for every $f\in\Hol(U)$. Let $a\notin U$. The
+\paragraph{Why this condition.}
+\pagelabel{cauchy-formula:par:necessary}Suppose that a cycle $\Gamma$ in $U$
+has the property that $\int_\Gamma f=0$ for every $f\in\Hol(U)$. Let $a\notin U$. The
 function $f(w)=\frac1{w-a}$ is holomorphic on $U$; therefore, by
 \cref{contour-integrals:thm:winding-integral},
 \[
@@ -1830,6 +1835,7 @@ uses only the existence of primitives on $U$.
 \end{proof}
 
 \begin{mlthread}[Coefficients from values on a circle]
+\label{cauchy-formula:par:coefficients}%
 Cauchy's formula $a_n=\frac1{2\pi i}\int_{C(0;r)}\frac{f(w)}{w^{n+1}}\dd w$,
 discretised by the trapezoidal rule with $N$ equally spaced points
 $w_k=re^{2\pi ik/N}$, becomes
