@@ -117,13 +117,17 @@ outside, namely $0$.
         $z_0+\eps e^{it}$).
   \item Page~209, last line: the sum is $\sum_{n=0}^ma_nh^n+A_m$ (printed: $a_nh^m$).
   \item Page~212, Definition~10.4: the sum starts at $n=0$ (printed: $N=0$).
+  \item Page~213, Lemma~10.7: $f$ is differentiable for $\abs{z-z_0}<R$ (printed: $z-z_0<R$).
   \item Page~214, fundamental theorem of algebra: the circle $C_R$ is for a point $z_0$ with
         $\abs{z_0}\le k$, and Cauchy's estimate (with $n=0$) bounds
         $\abs{1/P(z_0)}$.
   \item Page~215: read $f(z)=(z-z_0)^mg(z)$ twice (printed: $f(z_0)$).
   \item Page~216: in the proof of Proposition~10.15 the interval $[s,s+\kappa]$ needs $\kappa>0$
-        (printed: $\kappa>s$).
+        (printed: $\kappa>s$). In the definition of $s$, read $f(\gamma(t))=0$ for $a\le t<x$
+        (printed: $f(\gamma(x))=0$).
   \item Page~217, Example~10.20: the general term is $(-1)^{n-1}\frac{z^n}n$ (printed: $(-1)^n$).
+  \item Page~219, proof of Proposition~10.24: in the third formula for $f(z_0)$ the factor is
+        $\frac1{2\pi}$ (printed: $\frac1{2\pi i}$).
   \item Page~222, Exercise~10.9~(iv): the identity is
         $\alpha^3+\beta^3+\gamma^3-3\alpha\beta\gamma=1$. Without the last term it is false: near $0$,
         $\alpha^3+\beta^3+\gamma^3=1+\frac32z^3+\cdots$.
@@ -314,7 +318,7 @@ Let $\lambda$, $\mu$ be the roots of $t^2-at-b$, so that $\lambda+\mu=a$ and $\l
 $\frac1{(1-\lambda z)^2}=\sum_{n\ge0}(n+1)\lambda^nz^n$. So $u_n=(n+1)\bigl(\frac a2\bigr)^n$.
 
 \emph{The radius.} The function is holomorphic where $1-\lambda z\ne0$ and $1-\mu z\ne0$, and it is not
-bounded near the points $\frac1\lambda$, $\frac1\mu$. So the radius is
+bounded near $\frac1\lambda$ if $\lambda\ne0$, nor near $\frac1\mu$ if $\mu\ne0$. So the radius is
 $\frac1{\max(\abs\lambda,\abs\mu)}$, and it is $\infty$ if $a=b=0$.
 
 \begin{stexercise}{10.7}{A composite exponential}

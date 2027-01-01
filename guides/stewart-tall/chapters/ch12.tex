@@ -70,7 +70,7 @@ the convergence of the integral. The book uses a half circle and Jordan's lemma;
 Exercise~12.15.
 
 \paragraph{The gaussian integral.} Example~12.10 computes $\int_{-\infty}^\infty e^{-x^2}\dd x$ by
-residues. The book takes this value from real analysis.
+residues. The book quotes this value (\measurebook{}, Example~8.18).
 
 \paragraph{Zeros.} The argument principle and Rouché's theorem end this chapter. In the book they
 have their own chapter, \bookch{ch:argument-principle}.
@@ -85,8 +85,10 @@ $\Sigma$ is the sum over the non-real poles only. This is not right. Each indent
 contribution $\pi i$ times the residue:
 \[
   \mathrm P\int_{-\infty}^\infty f(x)\dd x
-  =2\pi i\sum_{\Im c>0}\operatorname{res}(f,c)+\pi i\sum_{c\in\R}\operatorname{res}(f,c) .
+  =2\pi i\sum_{\Im c>0}\operatorname{res}(f,c)+\pi i\sum_{c\in\R}\operatorname{res}(f,c) ,
 \]
+with $f(z)e^{iz}$ in place of $f(z)$ in the case of Proposition~12.9.
+
 Their own example shows it: $\frac{e^{iz}}z$ has no pole in the upper half-plane, and the principal
 value of its integral is $i\pi$, not $0$.
 
@@ -106,20 +108,20 @@ $\abs{e^{i\lambda x}}=1$.
 
 \begin{pitfall}[Exercises with a wrong statement]
 \begin{itemize}
-  \item Exercise~12.5: in (ii) the condition $b>-1$ has no meaning; in (iii) the upper limit is
+  \item Page~264, Exercise~12.5: in (ii) the condition $b>-1$ has no meaning; in (iii) the upper limit is
         $\infty$ (with the printed $\pi$ the integral is about $-0.668$); in (v) the lower limit is $0$.
-  \item Exercise~12.6: the integral is $\frac\pi{15}$ (printed: $\pi$).
-  \item Exercises~12.12 and 12.13: $-\pi<c<\pi$ and $0<a<1$. At the ends of these intervals the
+  \item Page~264, Exercise~12.6: the integral is $\frac\pi{15}$ (printed: $\pi$).
+  \item Page~265, Exercises~12.12 and 12.13: $-\pi<c<\pi$ and $0<a<1$. At the ends of these intervals the
         integrals diverge.
-  \item Exercise~12.14: the bound $\abs{F(z)}<M/\abs z^c$ is for $\abs z>b$ (printed: $\abs z<b$), and
+  \item Page~265, Exercise~12.14: the bound $\abs{F(z)}<M/\abs z^c$ is for $\abs z>b$ (printed: $\abs z<b$), and
         \[
           f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z
           =\sum_r\operatorname{res}(e^{zt}F(z),z_r)\qquad(t>0).
         \]
         The factor $2\pi i$ is missing on the left side, and it is printed on the right side.
-  \item Exercise~12.15: $C_\eps(t)=\eps e^{i(\pi-t)}$ (printed without $\eps$).
-  \item Exercise~12.17~(ii): the condition is that $ia$ is not an integer.
-  \item Exercise~12.26: the formula is for even $p$. For odd $p$ the residue is $0$.
+  \item Page~266, Exercise~12.15: $C_\eps(t)=\eps e^{i(\pi-t)}$ (printed without $\eps$).
+  \item Page~266, Exercise~12.17~(ii): the condition is that $ia$ is not an integer.
+  \item Page~267, Exercise~12.26: the formula is for even $p$. For odd $p$ the residue is $0$.
 \end{itemize}
 The solutions below give the corrected results.
 \end{pitfall}
@@ -133,15 +135,17 @@ The solutions below give the corrected results.
   \item Page~247: $\frac{\cos\pi z}{z^{976}}$ has no singularity at $1$. The computation is the one for
         $\frac{\cos\pi z}{z^{976}-1}$, and its residue at $1$ is $\frac{\cos\pi}{976}=-\frac1{976}$.
   \item Pages~247 and~248: $\frac1{z^2\sin z}=\frac1{z^3}\bigl(1+\frac{z^2}6+\cdots\bigr)$ (printed: $z^6$).
-  \item Page~249: the integral of $e^{\cos t+i\sin t}$, not divided by $e^{it}$, is multiplied by $i$ in the
-        first line.
+  \item Page~249: the first integral over $[0,2\pi]$ is that of $ie^{\cos t+i\sin t}$ (printed:
+        $e^{\cos t+i\sin t}/e^{it}$), because $\dd z=ie^{it}\dd t$.
   \item Page~250: the principal value is over $(-\infty,\infty)$ (printed: from $-R$ to $R$), and the half
         circle $S_R$ is for $t\in[0,\pi]$ (printed: $[0,2\pi]$).
   \item Page~254: $R,X_1,X_2,Y\to\infty$ (printed: $\to0$). Page~260: $N\to\infty$, twice (printed: $N\to0$).
   \item Page~255: the limit of the integral along $C_\eps$ is $-i\pi$ (printed: $i\pi$); the next line is right.
   \item Page~256: $(1-e^{2\pi ai})\int=2\pi i\,\Sigma$ (printed: $2\pi\Sigma$), and on page~257 the residues are
         those of $e^{az}/\varphi(e^z)$.
-  \item Page~262: $\int_a^b\frac{\Gamma'(t)}{\Gamma(t)}\dd t$ (printed without the prime). Page~263:
+  \item Page~262: $\int_a^b\frac{F'(\gamma(t))\gamma'(t)}{F(\gamma(t))}\dd t
+        =\int_a^b\frac{\Gamma'(t)}{\Gamma(t)}\dd t$ (printed without $\gamma'(t)$ and without the prime
+        of $\Gamma'$). Page~263:
         $\abs{f(z)-g(z)}<\abs{z^m}=\abs{f(z)}$.
 \end{itemize}
 \end{pitfall}
@@ -751,6 +755,7 @@ Lemma~\bookref{residues:lem:cot-square} of the book), $\abs z\ge N$ and $\abs{z-
   \Bigl\lvert\int_{Q_N}h(z)\dd z\Bigr\rvert\le\frac{\pi B\,(8N+4)}{N(N-\abs\xi)}\longrightarrow0 .
 \]
 
+\bookroom{6\baselineskip}
 \emph{The residues.}
 \begin{itemize}
   \item At $\xi$: $\frac{\pi\cot\pi\xi}\xi$.

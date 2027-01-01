@@ -63,6 +63,9 @@ The book calls this property conformality too, and a \emph{conformal equivalence
 bijection between two open sets. In the exercises ``map the region $A$ to the region $B$'' means a
 conformal equivalence.
 
+\paragraph{The sign of an angle.} Their angle between $\gamma_1$ and $\gamma_2$ is the argument of $\gamma_1'$ minus the one of $\gamma_2'$
+(Definition~13.2). The book measures the angle from $\gamma_1$ to $\gamma_2$, with the opposite sign.
+
 \paragraph{Explicit maps.} The chapter builds explicit maps from powers, roots, exponentials and Möbius maps.
 The Riemann mapping theorem, which the book proves (Theorem~\bookref{conformal:thm:riemann}), is not in the
 textbook.
@@ -95,21 +98,21 @@ $45^\circ$.
 \end{pitfall}
 
 \begin{pitfall}[A case left out in the proof that circles go to circles]
-In (13.9) the centres $P=\frac{b+pa}{d+pc}$ and $Q=\frac{b+qa}{d+qc}$ do not exist if $p$ or $q$ is the pole $-\frac dc$. Then the
+In (13.9) the points $P=\frac{b+pa}{d+pc}$ and $Q=\frac{b+qa}{d+qc}$ do not exist if $p$ or $q$ is the pole $-\frac dc$. Then the
 equation becomes $\abs{w-Q}=\text{constant}$ or $\abs{w-P}=\text{constant}$: again a circle. Theorem~13.12 gives a second proof without this
 difficulty.
 \end{pitfall}
 
 \begin{pitfall}[Exercises with a wrong statement]
 \begin{itemize}
-  \item Exercise~13.2: the factor $z$ is printed inside the exponential; it multiplies the exponential.
-  \item Exercise~13.4: the map sends the exterior of the parabola onto the \emph{upper} half-plane. Multiply it by $-i$ for the right
+  \item Page~284, Exercise~13.2: the factor $z$ is printed inside the exponential; it multiplies the exponential.
+  \item Page~284, Exercise~13.4: the map sends the exterior of the parabola onto the \emph{upper} half-plane. Multiply it by $-i$ for the right
         half-plane. (Figure~13.9 shows the interior, where the square root of $z-p$ has no continuous branch.)
-  \item Exercise~13.7: the denominator contains $\sqrt{b^2+c^2}$ (printed: $\sqrt{bz^2+c^2}$).
-  \item Exercise~13.8: the formula is not right for the eight slits of Figure~13.13; it is right for the six slits to $\pm1$ and
+  \item Page~285, Exercise~13.7: the denominator contains $\sqrt{b^2+c^2}$ (printed: $\sqrt{bz^2+c^2}$).
+  \item Page~286, Exercise~13.8: the formula is not right for the eight slits of Figure~13.13; it is right for the six slits to $\pm1$ and
         $\pm1\pm i$. The solution gives a formula for the eight slits.
-  \item Exercise~13.10: the formula does not fit Figure~13.15. The solution gives one that does.
-  \item Exercise~13.16: the definitions are those of Exercise~13.15, and if $a+d$ is real with $\abs{a+d}=2$, the map is
+  \item Page~286, Exercise~13.10: the formula does not fit Figure~13.15. The solution gives one that does.
+  \item Page~288, Exercise~13.16: the definitions are those of Exercise~13.15, and if $a+d$ is real with $\abs{a+d}=2$, the map is
         \emph{parabolic} (or the identity), not loxodromic.
 \end{itemize}
 \end{pitfall}
@@ -118,6 +121,7 @@ difficulty.
 \begin{itemize}
   \item Page~270: ``using (12.1)'' is (13.1).
   \item Page~273: the ratio tends to $\abs{f'(z_0)}$ (printed: $f'(z_0)$).
+  \item Page~276, Examples~13.11~(iii): $\cos z-1=-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots$ (printed with the opposite signs).
   \item Page~277: in the display for $f(z_0+re^{i\theta})-f(z_0)$ a factor $e^{i\alpha}$ is missing, since $k$ is there the modulus of
         $f^{(n)}(z_0)/n!$. Figure~13.7 shows by mistake the drawing of Figure~13.9, not a sector.
   \item Page~278: the second Möbius map is $g$ (printed: $f$).
@@ -669,8 +673,15 @@ Hence, for $z\in C\cup E$ with $z\ne-1$, the point $\frac1z$ is inside $C$.
 At $-1$, $J''(-1)=-2\ne0$, so $J$ doubles the angles there (Proposition~\bookref{argument-principle:prop:normal-form} of the book). The two halves of $C$ leave $-1$ at the angle $\pi$; their
 images leave $-2$ at the angle $2\pi$, that is, in the same direction. This is a cusp: the sharp trailing edge of the aerofoil (\cref{st13:fig:aerofoil}).
 
-\emph{The outside.} $J$ maps $E$ onto the outside of the aerofoil, conformally. So a flow around the disc gives a flow around the aerofoil
-(Proposition~\bookref{harmonic:prop:invariance}). If the centre of $C$ is real, the aerofoil is symmetric; otherwise it is curved.
+\emph{The outside.} $J$ maps $E$ conformally onto the outside $O$ of the curve $J(C)$.
+\begin{itemize}
+  \item The set $J(E)$ is open and connected. It does not meet $J(C)$, because $J$ is injective on $C\cup E$, and it is unbounded. So $J(E)\subseteq O$.
+  \item $J(E)$ is closed in $O$. Let $z_n\in E$ with $J(z_n)\to w\in O$. The sequence $(z_n)$ is bounded, because $J(z)\to\infty$ as $z\to\infty$. So a
+        subsequence has a limit $z\in C\cup E$, and $J(z)=w\notin J(C)$; hence $z\in E$.
+\end{itemize}
+Since $O$ is connected, $J(E)=O$. So a flow around the disc gives a flow around the aerofoil
+(Proposition~\bookref{harmonic:prop:invariance} of the book).
+ If the centre of $C$ is real, the aerofoil is symmetric; otherwise it is curved.
 
 \begin{figure}[H]
 \noindent
@@ -680,7 +691,7 @@ images leave $-2$ at the angle $2\pi$, that is, in the same direction. This is a
   \draw[bookaccent, very thick] (0.15,0.2) circle ({sqrt(1.15*1.15+0.2*0.2)});
   \draw[gray, dashed] (0,0) circle (1);
   \fill (-1,0) circle (1.4pt) node[below left, font=\small] {$-1$};
-  \fill (1,0) circle (1.4pt) node[below, font=\small] {$1$};
+  \fill (1,0) circle (1.4pt) node[below left=1pt, font=\small] {$1$};
   \node[bookaccent, font=\small] at (1.25,1.15) {$C$};
 \end{tikzpicture}
 \hfill
