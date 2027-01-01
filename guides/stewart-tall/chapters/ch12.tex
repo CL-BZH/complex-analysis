@@ -7,26 +7,53 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-12.1 & the residue theorem (winding-number form) &
+12.1 & residue (Definition~12.1), as an integral &
   Definition~\bookref{residues:def:residue},
+  Proposition~\bookref{residues:prop:integral} \\
+ & residue theorem (Theorem~12.3) &
   Theorem~\bookref{residues:thm:residue} \\
-12.2 & calculating residues &
-  Proposition~\bookref{residues:prop:computing} \\
-12.3 & definite integrals: trigonometric, rational, indented and rectangular
-  contours &
-  Section~\bookref{residues:sec:integrals},
-  Lemmas~\bookref{residues:lem:jordan}, \bookref{residues:lem:small-arc} \\
-12.4 & summation of series &
-  Section~\bookref{residues:sec:series},
+12.2 & residues at poles (Lemmas~12.4, 12.5) &
+  Proposition~\bookref{residues:prop:computing},
+  Example~\bookref{residues:ex:residues} \\
+12.3, I & trigonometric integrals &
+  Example~\bookref{residues:ex:trig} \\
+12.3, II & rational functions (Proposition~12.6) &
+  Proposition~\bookref{residues:prop:rational} \\
+12.3, III & Fourier integrals (Proposition~12.9) &
+  Lemma~\bookref{residues:lem:jordan},
+  Proposition~\bookref{residues:prop:fourier} \\
+12.3, IV & poles on the real axis &
+  Lemma~\bookref{residues:lem:small-arc},
+  Proposition~\bookref{residues:prop:pv} \\
+ & the integral of $\frac{\sin x}x$ &
+  Example~\bookref{cauchy-theorem:ex:sinc} \\
+12.3, V & integrals with $e^x$ (Exercise~12.13) &
+  Example~\bookref{residues:ex:keyhole}, by another contour \\
+12.3, VI & the Gaussian with $e^{i\lambda x}$ (Example~12.11) &
+  Example~\bookref{cauchy-theorem:ex:gaussian} \\
+12.4 & $\cot\pi z$ on squares; sums of series &
   Lemma~\bookref{residues:lem:cot-square},
-  Theorem~\bookref{entire:thm:cot-sin} \\
-12.5 & counting zeros: argument principle, Rouché &
-  Theorems~\bookref{argument-principle:thm:argument},
-  \bookref{argument-principle:thm:rouche} \\
+  Proposition~\bookref{residues:prop:series} \\
+ & $\sum\frac1{n^2}$ and $\sum\frac{(-1)^{n+1}}{n^2}$ &
+  Example~\bookref{residues:ex:basel},
+  Exercise~\bookref{residues:exr:series} \\
+12.5 & number of zeros minus number of poles (Theorem~12.12) &
+  Theorem~\bookref{argument-principle:thm:argument} \\
+ & Rouché's theorem (Theorem~12.14) &
+  Theorem~\bookref{argument-principle:thm:rouche} \\
+12.6 & residue at $\infty$ (Exercise~12.2) &
+  Exercise~\bookref{residues:exr:infinity} \\
+ & Laplace inversion (Exercise~12.14) &
+  Theorem~\bookref{transforms:thm:bromwich} \\
+ & cotangent and sine (Exercises~12.16, 12.19, 12.20) &
+  Theorem~\bookref{entire:thm:cot-sin},
+  Exercise~\bookref{entire:exr:sin-squared} \\
+ & partial sums of $e^{1/z}$ (Exercise~12.24) &
+  Exercise~\bookref{argument-principle:exr:partial-sums} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -35,53 +62,87 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{One chapter for three uses.} Residues, integrals, series and the
-counting of zeros all sit in this chapter; the book splits them between
-\bookch{ch:residues} and \bookch{ch:argument-principle}. Their residue theorem
-(Theorem~12.3) is for a simple loop, with
-winding number $1$ round the poles inside; the
-book's has general winding numbers.
+\paragraph{Simple loops.} Their residue theorem is for a simple loop: a closed path that winds round every
+point $0$ times or once. The book's theorem is for cycles, with any winding numbers.
 
-\paragraph{Residue at infinity.} Exercise~12.2
-asks for it without a definition in
-the text. We use the usual one (book Exercise~\bookref{residues:exr:infinity}):
-$\operatorname{res}(f,\infty)=-a_{-1}$, where $a_{-1}$ is
-the coefficient of $z^{-1}$ in the Laurent expansion on
-$\{\abs z>R\}$. With this sign, a function
-with finitely many singularities has residues
-summing to $0$, including the one at $\infty$. Indeed, for $\rho$ larger than
-the moduli of all the singularities in $\C$, the residue theorem (book
-Theorem~\bookref{residues:thm:residue}) gives
-$\frac1{2\pi i}\int_{C(0;\rho)}f=\sum_c\operatorname{res}(f,c)$, and the
-left side is $a_{-1}=-\operatorname{res}(f,\infty)$ (integrate the Laurent
-series term by term).
+\paragraph{The Fourier integrals.} They close the contour with a rectangle, and obtain at the same time
+the convergence of the integral. The book uses a half circle and Jordan's lemma; Jordan's lemma is their
+Exercise~12.15.
+
+\paragraph{The gaussian integral.} Example~12.10 computes $\int_{-\infty}^\infty e^{-x^2}\dd x$ by
+residues. The book takes this value from real analysis.
+
+\paragraph{Zeros.} The argument principle and Rouché's theorem end this chapter. In the book they
+have their own chapter, \bookch{ch:argument-principle}.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Misprints]
+\begin{pitfall}[Poles on the real axis count for one half]
+On page~254 they say that Propositions~12.6 and 12.9 remain valid with simple poles on the real axis, if
+$\Sigma$ is the sum over the non-real poles only. This is not right. Each indentation leaves a
+contribution $\pi i$ times the residue:
+\[
+  \mathrm P\int_{-\infty}^\infty f(x)\dd x
+  =2\pi i\sum_{\Im c>0}\operatorname{res}(f,c)+\pi i\sum_{c\in\R}\operatorname{res}(f,c) .
+\]
+Their own example shows it: $\frac{e^{iz}}z$ has no pole in the upper half-plane, and the principal
+value of its integral is $i\pi$, not $0$.
+
+The poles on the axis must be simple, or the limit need not exist. See
+Proposition~\bookref{residues:prop:pv} of the book.
+\end{pitfall}
+
+\begin{pitfall}[The sign in Example 12.11]
+On page~258 the last two formulas must have $e^{-\lambda^2/4}$:
+\[
+  \int_{-\infty}^\infty e^{i\lambda x}e^{-x^2}\dd x=e^{-\lambda^2/4}\sqrt\pi .
+\]
+The line before says $\int e^{-x^2}\dd x=e^{\lambda^2/4}\int e^{i\lambda x}e^{-x^2}\dd x$, and one divides by
+$e^{\lambda^2/4}$. With the printed sign the integral would grow with $\lambda$, although
+$\abs{e^{i\lambda x}}=1$.
+\end{pitfall}
+
+\begin{pitfall}[Exercises with a wrong statement]
 \begin{itemize}
-  \item Ex.~12.5: in (ii) the condition
-  $b>-1$ is a stray; in (iii) the upper limit
-  should be $\infty$ (with $\pi$ the integral
-  is about $-0.668$); in (v) the lower limit
-  should be $0$.
-  \item Ex.~12.6: the integral is $\frac\pi{15}$, not $\pi$.
-  \item Ex.~12.12: $c\in(-\pi,\pi)$ (open).
-  Ex.~12.13: $a\in(0,1)$ (open); at the end points
-  the integrals diverge.
-  \item Ex.~12.14: the hypothesis is
-  $\abs{F(z)}<M/\abs z^c$ for $\abs z>b$, and the formula is
-  $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd
-  z=\sum_r\operatorname{res}(e^{zt}F,z_r)$, for $t>0$ (the factor
-  $\frac1{2\pi i}$ is printed on the wrong side).
-  \item Ex.~12.15: $C_\varepsilon(t)=\varepsilon e^{i(\pi-t)}$.
-  \item Ex.~12.19: the hint's $\frac1{z-\xi}+\frac1z$
-  works only with symmetric sums; see the solution.
-  \item Ex.~12.17(ii): the condition is $ia\notin\Z$.
-  \item Ex.~12.26: the formula holds for
-  even $p$; for odd $p$ the residue is $0$.
+  \item Exercise~12.5: in (ii) the condition $b>-1$ has no meaning; in (iii) the upper limit is
+        $\infty$ (with the printed $\pi$ the integral is about $-0.668$); in (v) the lower limit is $0$.
+  \item Exercise~12.6: the integral is $\frac\pi{15}$ (printed: $\pi$).
+  \item Exercises~12.12 and 12.13: $-\pi<c<\pi$ and $0<a<1$. At the ends of these intervals the
+        integrals diverge.
+  \item Exercise~12.14: the bound $\abs{F(z)}<M/\abs z^c$ is for $\abs z>b$ (printed: $\abs z<b$), and
+        \[
+          f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z
+          =\sum_r\operatorname{res}(e^{zt}F(z),z_r)\qquad(t>0).
+        \]
+        The factor $2\pi i$ is missing on the left side, and it is printed on the right side.
+  \item Exercise~12.15: $C_\eps(t)=\eps e^{i(\pi-t)}$ (printed without $\eps$).
+  \item Exercise~12.17~(ii): the condition is that $ia$ is not an integer.
+  \item Exercise~12.26: the formula is for even $p$. For odd $p$ the residue is $0$.
+\end{itemize}
+The solutions below give the corrected results.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~243: $C_r(t)=z_0+re^{it}$ (printed without $r$).
+  \item Page~245, alternative proof: infinitely many $b_n$ can be different from $0$, if $z_r$ is an
+        essential singularity. The series $Q_r$ converges for every $z\ne z_r$ all the same, and the
+        proof holds.
+  \item Page~247: $\frac{\cos\pi z}{z^{976}}$ has no singularity at $1$. The computation is the one for
+        $\frac{\cos\pi z}{z^{976}-1}$, and its residue at $1$ is $\frac{\cos\pi}{976}=-\frac1{976}$.
+  \item Pages~247 and~248: $\frac1{z^2\sin z}=\frac1{z^3}\bigl(1+\frac{z^2}6+\cdots\bigr)$ (printed: $z^6$).
+  \item Page~249: the integral of $e^{\cos t+i\sin t}$, not divided by $e^{it}$, is multiplied by $i$ in the
+        first line.
+  \item Page~250: the principal value is over $(-\infty,\infty)$ (printed: from $-R$ to $R$), and the half
+        circle $S_R$ is for $t\in[0,\pi]$ (printed: $[0,2\pi]$).
+  \item Page~254: $R,X_1,X_2,Y\to\infty$ (printed: $\to0$). Page~260: $N\to\infty$, twice (printed: $N\to0$).
+  \item Page~255: the limit of the integral along $C_\eps$ is $-i\pi$ (printed: $i\pi$); the next line is right.
+  \item Page~256: $(1-e^{2\pi ai})\int=2\pi i\,\Sigma$ (printed: $2\pi\Sigma$), and on page~257 the residues are
+        those of $e^{az}/\varphi(e^z)$.
+  \item Page~262: $\int_a^b\frac{\Gamma'(t)}{\Gamma(t)}\dd t$ (printed without the prime). Page~263:
+        $\abs{f(z)-g(z)}<\abs{z^m}=\abs{f(z)}$.
 \end{itemize}
 \end{pitfall}
 
@@ -90,606 +151,826 @@ series term by term).
 % =====================================================================
 
 \begin{stexercise}{12.1}{Residues}
-(i) $z^{-3}\sin z$ at $0$; (ii) $e^zz^{-n-1}$ at $0$; (iii)
-$\exp\frac1z$ at $0$; (iv) $z^2(z^2+a^2)^{-3}$ at $\pm ia$;
-(v) $(1+z^2+z^4)^{-1}$ at $e^{\pi i/3}$.
+Find the residue of (i) $z^{-3}\sin z$ at $0$; (ii) $e^zz^{-n-1}$ at $0$; (iii) $\exp\frac1z$ at $0$;
+(iv) $z^2(z^2+a^2)^{-3}$ at $ia$ and $-ia$, where $a\in\R$; (v) $(1+z^2+z^4)^{-1}$ at $e^{\pi i/3}$.
 \end{stexercise}
 \solutionhead
-(i) $z^{-3}\sin z=z^{-2}-\frac16+\cdots$: residue $0$.
-(ii) The coefficient of $z^n$ in $e^z$: $\frac1{n!}$
-($n\ge0$). (iii) $\sum_k\frac{z^{-k}}{k!}$: residue $1$.
-(iv) For $a\ne0$, a triple pole; with $g(z)=\frac{z^2}{(z+ia)^3}$,
-the residue at $ia$ is $\frac12g''(ia)=-\frac i{16a^3}$,
-and at $-ia$ it is $\frac i{16a^3}$ ($f$ is even, so $\operatorname{res}(f,-c)=
-  -\operatorname{res}(f,c)$). (For $a=0$, $f=z^{-4}$ and the
-residue is $0$.)
-(v) A simple zero of the denominator:
-$\operatorname{res}=\frac1{2z_0+4z_0^3}$ with $z_0^3=-1$, so
-$\operatorname{res}=\frac1{2(z_0-2)}=\frac1{-3+i\sqrt3}=-\frac14
-  -\frac{\sqrt3}{12}i$.
+(i) $z^{-3}\bigl(z-\frac{z^3}6+\cdots\bigr)=z^{-2}-\frac16+\cdots$: there is no term in $z^{-1}$, and the
+residue is $0$.
 
-\begin{stexercise}{12.2}{All residues, including $\infty$}
-(i) $\frac1{z^3-z^5}$; (ii) $\frac{e^z}{z^2(z^2+5)}$; (iii)
-$\cot^3z$; (iv) $(\sin z^{-1})^{-1}$; (v) $(z\cos z^{-2})^{-1}$.
+(ii) The residue is the coefficient of $z^n$ in $e^z$: $\frac1{n!}$ for $n\ge0$ (and $0$ for $n<0$).
+
+(iii) $\exp\frac1z=\sum_k\frac{z^{-k}}{k!}$: the residue is $1$.
+
+(iv) Let $a\ne0$. At $ia$ there is a triple pole. With $g(z)=\frac{z^2}{(z+ia)^3}$, Lemma~12.5 gives the
+residue $\frac12g''(ia)$. We have
+\[
+  g'(z)=\frac{2z(z+ia)-3z^2}{(z+ia)^4}=\frac{2iaz-z^2}{(z+ia)^4},\qquad
+  g''(z)=\frac{(2ia-2z)(z+ia)-4(2iaz-z^2)}{(z+ia)^5} .
+\]
+At $z=ia$: $2ia-2z=0$, $2iaz-z^2=-2a^2+a^2=-a^2$ and $(2ia)^5=32ia^5$. So
+\[
+  \tfrac12g''(ia)=\frac12\cdot\frac{4a^2}{32ia^5}=\frac1{16ia^3}=-\frac i{16a^3} .
+\]
+The function $f$ is even. If $b_1$ is its residue at $ia$, then the substitution $z\mapsto-z$ gives the
+residue $-b_1=\frac i{16a^3}$ at $-ia$. (For $a=0$, $f(z)=z^{-4}$ has the residue $0$ at $0$.)
+
+(v) Let $z_0=e^{\pi i/3}=\frac{1+i\sqrt3}2$; then $z_0^3=-1$. By Lemma~12.4~(ii), the residue is
+\[
+  \frac1{2z_0+4z_0^3}=\frac1{2z_0-4}=\frac1{-3+i\sqrt3}=\frac{-3-i\sqrt3}{12}
+  =-\frac14-\frac{\sqrt3}{12}i .
+\]
+
+\begin{stexercise}{12.2}{All residues, with the point at infinity}
+Find the residue at each isolated singularity, $\infty$ included if it is isolated, of
+(i) $\frac1{z^3-z^5}$; (ii) $\frac{e^z}{z^2(z^2+5)}$; (iii) $\cot^3z$; (iv) $(\sin z^{-1})^{-1}$;
+(v) $(z\cos z^{-2})^{-1}$.
 \end{stexercise}
 \solutionhead
-\begin{enumerate}[label=(\roman*)]
-  \item $f=\frac1{z^3(1-z)(1+z)}$. At $0$:
-  $z^{-3}(1+z^2+\cdots)$, residue $1$. At $\pm1$: $-\frac12$ each
-  (e.g.\ at $1$: $\frac1{z^3(1+z)}\cdot\frac1{1-z}$ gives
-  $-\frac12$). At $\infty$: $f=-z^{-5}(1+z^{-2}+\cdots)$, residue $0$.
-  (Sum: $0$.)
-  \item At $0$, a double pole: $\frac d{dz}\frac{e^z}{z^2+5}\big|_0=\frac5{25}
-    =\frac15$. At $\pm i\sqrt5$, simple: $\frac{e^z}{2z^3}$, that is
-  $\frac{ie^{i\sqrt5}}{10\sqrt5}$ and $-\frac{ie^{-i\sqrt5}}{10\sqrt5}$,
-  with sum $-\frac{\sin\sqrt5}{5\sqrt5}$. At $\infty$ (an isolated essential
-  singularity): minus the sum of the others,
-  $-\frac15+\frac{\sin\sqrt5}{5\sqrt5}$.
-  \item Triple poles at $n\pi$; by periodicity
-  all residues equal the one at $0$. From
-  $\cot z=\frac1z-\frac z3-\frac{z^3}{45}-\cdots$, $\cot^3z=z^{-3}\bigl(1-z^2
-    +\frac4{15}z^4-\cdots\bigr)$: residue $-1$. $\infty$ is not
-  isolated.
-  \item Simple poles at $z_n=\frac1{n\pi}$, $n\ne0$:
-  $\operatorname{res}=\frac1{(\sin z^{-1})'}=\frac{-z^2}{\cos
-  z^{-1}}\big|_{z_n}=\frac{(-1)^{n+1}}{n^2\pi^2}$. $0$ is
-  not isolated. At $\infty$, $\frac1{\sin w}=\frac1w+\frac w6+\cdots$
-  with $w=\frac1z$ gives $f=z+\frac1{6z}+\cdots$: residue $-\frac16$.
-  \item Simple poles where $\cos z^{-2}=0$:
-  $z^{-2}=(k+\frac12)\pi$, $k\in\Z$, two points $\pm z_k$ for each
-  $k$. As $(z\cos z^{-2})'=\cos z^{-2}+2z^{-2}\sin z^{-2}$,
-  the residue at each is
-  $\frac{z_k^2}{2\sin z_k^{-2}}=\frac{(-1)^k}{(2k+1)\pi}$. $0$ is not isolated.
-  At $\infty$: $f=\frac1z\bigl(1+\frac1{2z^4}+\cdots\bigr)$, residue $-1$.
-\end{enumerate}
+The textbook does not define the residue at $\infty$. We use the definition of
+Exercise~\bookref{residues:exr:infinity} of the book: if $f(z)=\sum a_nz^n$ on $\{\abs z>R\}$, then
+$\operatorname{res}(f,\infty)=-a_{-1}$.
+
+With this sign, if $f$ has finitely many singularities, the sum of all residues is $0$: for a large circle
+$C$, $a_{-1}=\frac1{2\pi i}\int_Cf$ is the sum of the residues in $\C$.
+
+(i) $f(z)=\frac1{z^3(1-z)(1+z)}$.
+\begin{itemize}
+  \item At $0$: $f(z)=z^{-3}(1+z^2+\cdots)$, residue $1$.
+  \item At $1$: $\lim(z-1)f(z)=\frac{-1}{1\cdot2}=-\frac12$. At $-1$: $\lim(z+1)f(z)=\frac1{(-1)\cdot2}=-\frac12$.
+  \item At $\infty$: $f(z)=-z^{-5}(1+z^{-2}+\cdots)$, residue $0$. The sum is $0$.
+\end{itemize}
+
+(ii)
+\begin{itemize}
+  \item At $0$, a double pole: the derivative of $\frac{e^z}{z^2+5}$ at $0$ is
+        $\frac{e^z(z^2+5)-2ze^z}{(z^2+5)^2}\Big|_{z=0}=\frac15$.
+  \item At $i\sqrt5$, a simple pole: $\frac{e^z}{z^2\cdot2z}=\frac{e^{i\sqrt5}}{2(i\sqrt5)^3}
+        =\frac{ie^{i\sqrt5}}{10\sqrt5}$. At $-i\sqrt5$: $-\frac{ie^{-i\sqrt5}}{10\sqrt5}$. Their sum is
+        $\frac i{10\sqrt5}\cdot2i\sin\sqrt5=-\frac{\sin\sqrt5}{5\sqrt5}$.
+  \item At $\infty$: the opposite of the sum of the others, $-\frac15+\frac{\sin\sqrt5}{5\sqrt5}$.
+\end{itemize}
+
+(iii) The poles $n\pi$ are triple. Since $\cot$ has the period $\pi$, all residues are equal to the one at
+$0$. From $\cot z=\frac1z\bigl(1-\frac{z^2}3-\cdots\bigr)$,
+$\cot^3z=z^{-3}(1-z^2-\cdots)$: the residue is $-1$. The singularity at $\infty$ is not isolated.
+
+(iv) Simple poles at $z_n=\frac1{n\pi}$, $n=\pm1,\pm2,\dots$ The derivative of $\sin z^{-1}$ is
+$-z^{-2}\cos z^{-1}$, so the residue is
+\[
+  \frac{-z_n^2}{\cos n\pi}=\frac{(-1)^{n+1}}{n^2\pi^2} .
+\]
+The singularity at $0$ is not isolated. At $\infty$, with $w=\frac1z$,
+$\frac1{\sin w}=\frac1w+\frac w6+\cdots=z+\frac1{6z}+\cdots$, so the residue is $-\frac16$.
+
+(v) Simple poles where $\cos z^{-2}=0$, that is $z^{-2}=\bigl(k+\frac12\bigr)\pi$ with $k\in\Z$: two opposite
+points for each $k$. The derivative of $z\cos z^{-2}$ is $\cos z^{-2}+2z^{-2}\sin z^{-2}$. At these points the
+first term is $0$, and $\sin z^{-2}=(-1)^k$. So the residue at each of the two points is
+\[
+  \frac1{2\bigl(k+\frac12\bigr)\pi(-1)^k}=\frac{(-1)^k}{(2k+1)\pi} .
+\]
+The singularity at $0$ is not isolated. At $\infty$,
+$f(z)=\frac1z\bigl(1-\frac1{2z^4}+\cdots\bigr)^{-1}=\frac1z+\cdots$: the residue is $-1$.
 
 \begin{stexercise}{12.3}{Double poles}
-If $f$ has a double pole at $z_0$ and $h=(z-z_0)^2f$,
-show $\operatorname{res}(f,z_0)=h'(z_0)$.
+Let $f$ have a pole of order $2$ at $z_0$, and $h(z)=(z-z_0)^2f(z)$. Show that
+$\operatorname{res}(f,z_0)=h'(z_0)$.
 \end{stexercise}
 \solutionhead
-$f=\frac{b_2}{(z-z_0)^2}+\frac{b_1}{z-z_0}+\sum_{n\ge0}a_n(z-z_0)^n$,
-so $h=b_2+b_1(z-z_0)+\sum a_n(z-z_0)^{n+2}$ and $h'(z_0)=b_1$.
+Near $z_0$, $f(z)=\frac{b_2}{(z-z_0)^2}+\frac{b_1}{z-z_0}+\sum_{n\ge0}a_n(z-z_0)^n$. Hence
+\[
+  h(z)=b_2+b_1(z-z_0)+\sum_{n\ge0}a_n(z-z_0)^{n+2} ,
+\]
+a power series. The coefficient of $z-z_0$ is $h'(z_0)=b_1$.
 
 \begin{stexercise}{12.4}{A trigonometric integral}
-For $a>1$ find $\int_\gamma\frac{\dd z}{z^2-2az+1}$ over the unit
-circle, then $\int_0^{2\pi}\frac{\dd t}{a-\cos t}$. What if $a<-1$, or
-$-1\le a\le1$?
+Let $\gamma(t)=e^{it}$, $0\le t\le2\pi$, and $a>1$. Find $\int_\gamma\frac{\dd z}{z^2-2az+1}$ by residues, and then
+$\int_0^{2\pi}\frac{\dd t}{a-\cos t}$. What happens if $a<-1$? If $-1\le a\le1$?
 \end{stexercise}
 \solutionhead
-The roots $a\pm\sqrt{a^2-1}$ have product $1$; only
-$\alpha=a-\sqrt{a^2-1}$ lies inside, with residue
-$\frac1{\alpha-(a+\sqrt{a^2-1})}=-\frac1{2\sqrt{a^2-1}}$.
-So $\int_\gamma=-\frac{\pi i}{\sqrt{a^2-1}}$. With $z=e^{it}$,
-$\dd t=\frac{\dd z}{iz}$, $\cos t=\frac12(z+z^{-1})$:
+\emph{The contour integral.} The roots $a\pm\sqrt{a^2-1}$ have the product $1$, and the larger one is greater than
+$1$. So only $\alpha=a-\sqrt{a^2-1}$ is inside $\gamma$. Its residue is
+$\frac1{\alpha-(a+\sqrt{a^2-1})}=-\frac1{2\sqrt{a^2-1}}$, and
 \[
-  \frac{\dd t}{a-\cos t}=\frac{\dd
-  z}{iz}\cdot\frac{-2z}{z^2-2az+1}=\frac{2i\dd z}{z^2-2az+1},\qquad
-  \int_0^{2\pi}\frac{\dd t}{a-\cos t}=\frac{2\pi}{\sqrt{a^2-1}}.
+  \int_\gamma\frac{\dd z}{z^2-2az+1}=-\frac{\pi i}{\sqrt{a^2-1}} .
 \]
-For $a<-1$ the root inside is $a+\sqrt{a^2-1}$,
-$\int_\gamma=\frac{\pi i}{\sqrt{a^2-1}}$ and the real integral is
-$-\frac{2\pi}{\sqrt{a^2-1}}$ (also by $t\mapsto t+\pi$).
-For $-1\le a\le1$ the roots lie on the unit circle, so
-$\int_\gamma$ is undefined, and $a-\cos t$ vanishes
-on $[0,2\pi]$ to first or second order, so the
-real integral diverges: near a zero $t_0$, $\abs{a-\cos t}\le
-\abs{t-t_0}$ (the mean value theorem, $\abs{\sin}\le1$), and
-$\int\frac{\dd t}{\abs{t-t_0}}$ diverges at $t_0$.
+
+\emph{The real integral.} With $z=e^{it}$, $\cos t=\frac12\bigl(z+\frac1z\bigr)$ and
+$\dd t=\frac{\dd z}{iz}$:
+\[
+  \frac{\dd t}{a-\cos t}=\frac{2z}{2az-z^2-1}\cdot\frac{\dd z}{iz}=\frac{2i}{z^2-2az+1}\dd z ,
+  \qquad
+  \int_0^{2\pi}\frac{\dd t}{a-\cos t}=2i\cdot\frac{-\pi i}{\sqrt{a^2-1}}=\frac{2\pi}{\sqrt{a^2-1}} .
+\]
+
+\emph{Case $a<-1$.} Now $a+\sqrt{a^2-1}$ is the root inside $\gamma$. The contour integral is
+$\frac{\pi i}{\sqrt{a^2-1}}$ and the real integral is $-\frac{2\pi}{\sqrt{a^2-1}}$.
+
+\emph{Case $-1\le a\le1$.} The roots $a\pm i\sqrt{1-a^2}$ are on the unit circle, and the contour integral is not
+defined. The real integral diverges. Indeed $a=\cos t_0$ for some $t_0$, and, by the mean value theorem,
+$\abs{a-\cos t}=\abs{\cos t_0-\cos t}\le\abs{t-t_0}$; so $\frac1{\abs{a-\cos t}}\ge\frac1{\abs{t-t_0}}$,
+which has no finite integral near $t_0$.
 
 \begin{stexercise}{12.5}{Five integrals}
-(i) $\int_0^\pi\frac{\dd t}{1+b\cos^2t}=\frac\pi{\sqrt{b+1}}$
-($b>-1$); (ii) $\int_0^\infty\frac{\dd x}{1+x^4}=\frac\pi{2\sqrt2}$;
-(iii) $\int_0^\infty\frac{\log x}{1+x^2}\dd x=0$;
-(iv) $\int_{-\infty}^\infty\frac{x\sin\pi x}{1-x^2}\dd x=\pi$;
-(v) $\int_0^\infty\frac{(\log x)^2}{1+x^2}\dd x=\frac{\pi^3}8$.
+Verify (with the limits corrected, see ``Points to watch''):
+
+(i) $\displaystyle\int_0^\pi\frac{\dd t}{1+b\cos^2t}=\frac\pi{\sqrt{b+1}}$ for $b>-1$;\quad
+(ii) $\displaystyle\int_0^\infty\frac{\dd x}{1+x^4}=\frac\pi{2\sqrt2}$;
+
+(iii) $\displaystyle\int_0^\infty\frac{\log x}{1+x^2}\dd x=0$;\quad
+(iv) $\displaystyle\int_{-\infty}^\infty\frac{x\sin\pi x}{1-x^2}\dd x=\pi$;\quad
+(v) $\displaystyle\int_0^\infty\frac{(\log x)^2}{1+x^2}\dd x=\frac{\pi^3}8$.
 \end{stexercise}
 \solutionhead
-(i) By Exercise~12.4 and $t\mapsto t+\pi$, $\int_0^{2\pi}\frac{\dd
-t}{A+B\cos t}=\frac{2\pi}{\sqrt{A^2-B^2}}$ for $A>\abs B$. With
-$\cos^2t=\frac12(1+\cos2t)$ and $s=2t$:
-$\int_0^\pi\frac{\dd t}{1+b\cos^2t}=\int_0^{2\pi}\frac{\dd
-s}{(2+b)+b\cos s}=\frac{2\pi}{\sqrt{4+4b}}=\frac\pi{\sqrt{1+b}}$,
-valid as $2+b>\abs b$ iff $b>-1$.
+(i) Let $A>\abs B$. Dividing by $\abs B$ and, if $B>0$, replacing $t$ by $t+\pi$, we get from Exercise~12.4
+\[
+  \int_0^{2\pi}\frac{\dd t}{A+B\cos t}=\frac{2\pi}{\sqrt{A^2-B^2}} ,
+\]
+and for $B=0$ this is clear. Now $\cos^2t=\frac12(1+\cos2t)$; with $s=2t$,
+\[
+  \int_0^\pi\frac{\dd t}{1+b\cos^2t}=\int_0^\pi\frac{2\dd t}{2+b+b\cos2t}
+  =\int_0^{2\pi}\frac{\dd s}{(2+b)+b\cos s}=\frac{2\pi}{\sqrt{(2+b)^2-b^2}}=\frac\pi{\sqrt{1+b}} .
+\]
+The condition $2+b>\abs b$ means $b>-1$.
 
-(ii) Upper semicircle; $\frac1{1+z^4}$ has simple poles
-$e^{i\pi/4}$, $e^{3i\pi/4}$ in the upper half-plane,
-with residues $\frac1{4z^3}=-\frac z4$. Their sum
-is $-\frac{i\sqrt2}4$; the arc contributes at most
-$\frac{\pi R}{R^4-1}\to0$. So $\int_{-\infty}^\infty=\frac\pi{\sqrt2}$
-and the answer follows by evenness.
+(ii) The function $\frac1{1+z^4}$ satisfies the conditions of Proposition~12.6. Its poles in the upper half-plane
+are $e^{i\pi/4}$ and $e^{3i\pi/4}$. At a pole $z^4=-1$, so the residue is $\frac1{4z^3}=\frac z{4z^4}=-\frac z4$.
+The sum of the two residues is $-\frac14\bigl(e^{i\pi/4}+e^{3i\pi/4}\bigr)=-\frac{i\sqrt2}4$. Hence
+\[
+  \int_{-\infty}^\infty\frac{\dd x}{1+x^4}=2\pi i\cdot\Bigl(-\frac{i\sqrt2}4\Bigr)=\frac\pi{\sqrt2} .
+\]
+The function is even, so the integral over $(0,\infty)$ is half of this.
 
-(iii) and (v) Take the branch $L(z)=\log\abs z+i\arg z$
-with $\arg z\in(-\frac\pi2,\frac{3\pi}2)$, holomorphic off
-the negative imaginary axis, and the contour:
-$[\varepsilon,R]$, the arc $Re^{it}$ ($0\le t\le\pi$),
-$[-R,-\varepsilon]$, and the small arc $\varepsilon e^{i(\pi-t)}$
-($0\le t\le\pi$). Inside: the simple pole $i$, with
-$L(i)=\frac{i\pi}2$. On $[-R,-\varepsilon]$,
-$L(-x)=\log x+i\pi$. For $k=1,2$ the arcs contribute at most
-$\pi R\frac{(\log R+\pi)^k}{R^2
-  -1}\to0$ and $\pi\varepsilon\frac{(\abs{\log\varepsilon}+\pi)^k}{1-\varepsilon^2}\to0$. With $I=\int_0^\infty\frac{\log x}{1+x^2}$, $J=\int_0^\infty\frac{(\log x)^2}{1+x^2}$:
+\bookroom{7cm}
+\figureintro{For (iii) to (v) the contour avoids points of the real axis by small half circles
+(\cref{st12:fig:contours}).}
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.95]
+  \draw[bookpitfall, decorate, decoration={zigzag, segment length=3pt, amplitude=1pt}] (0,0) -- (0,-1);
+  \draw[-{Stealth}] (-3.3,0) -- (3.5,0);
+  \draw[-{Stealth}] (0,0) -- (0,3.4);
+  \draw[bookaccent, very thick] (0.5,0) -- (3,0) arc (0:180:3) -- (-0.5,0) arc (180:0:0.5);
+  \draw[bookaccent, very thick, -{Stealth}] (1.7,0) -- (1.9,0);
+  \draw[bookaccent, very thick, -{Stealth}] (-1.9,0) -- (-1.7,0);
+  \draw[bookaccent, very thick, -{Stealth}] (48:3) arc (48:52:3);
+  \fill[bookpitfall] (0,0) circle (1.5pt);
+  \fill (0,1.1) circle (1.6pt) node[right, font=\small] {$i$};
+  \node[font=\small, below] at (0.5,0) {$\eps$};
+  \node[font=\small, below] at (3,0) {$R$};
+  \node[font=\small, below] at (-0.55,0) {$-\eps$};
+  \node[font=\small, below] at (-3,0) {$-R$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.95]
+  \draw[-{Stealth}] (-3.3,0) -- (3.5,0);
+  \draw[-{Stealth}] (0,-1) -- (0,3.4);
+  \draw[bookaccent, very thick] (-3,0) -- (-1.65,0) arc (180:0:0.35) -- (0.95,0) arc (180:0:0.35)
+    -- (3,0) arc (0:180:3);
+  \draw[bookaccent, very thick, -{Stealth}] (-0.3,0) -- (-0.1,0);
+  \draw[bookaccent, very thick, -{Stealth}] (48:3) arc (48:52:3);
+  \fill[bookpitfall] (1.3,0) circle (1.6pt) node[below, font=\small] {$1$};
+  \fill[bookpitfall] (-1.3,0) circle (1.6pt) node[below, font=\small] {$-1$};
+  \node[font=\small, below] at (3,0) {$R$};
+  \node[font=\small, below] at (-3,0) {$-R$};
+\end{tikzpicture}
+\caption{Left: the contour for (iii) and (v); the logarithm is not defined on the negative imaginary axis (red), and
+$i$ is the only pole inside. Right: the contour for (iv), which avoids the poles $1$ and $-1$ (red).}
+\label{st12:fig:contours}
+\end{figure}
+
+(iii) and (v) Let $L(z)=\log\abs z+i\theta(z)$, where $\theta(z)$ is the argument of $z$ in
+$\bigl(-\frac\pi2,\frac{3\pi}2\bigr)$. This branch of the logarithm is holomorphic outside the negative imaginary
+axis. Let $g_k(z)=\frac{L(z)^k}{1+z^2}$, $k=1,2$.
+
+\emph{Inside the contour} there is the simple pole $i$, with $L(i)=\frac{i\pi}2$ and the residue
+$\frac{L(i)^k}{2i}$.
+
+\emph{The two half circles.} On $\abs z=R$, $\abs{L(z)}\le\log R+\pi$. So the integrals over the two half circles have at
+most the moduli
+\[
+  \pi R\,\frac{(\log R+\pi)^k}{R^2-1}\to0\quad(R\to\infty),\qquad
+  \pi\eps\,\frac{(\abs{\log\eps}+\pi)^k}{1-\eps^2}\to0\quad(\eps\to0).
+\]
+
+\emph{The segments.} On the negative axis $L(-x)=\log x+i\pi$ for $x>0$. Let
+$I=\int_0^\infty\frac{\log x}{1+x^2}\dd x$ and $J=\int_0^\infty\frac{(\log x)^2}{1+x^2}\dd x$; both converge
+absolutely. We also use $\int_0^\infty\frac{\dd x}{1+x^2}=\frac\pi2$.
+
+For $k=1$:
+\[
+  I+\int_0^\infty\frac{\log x+i\pi}{1+x^2}\dd x=2I+\frac{i\pi^2}2
+  =2\pi i\cdot\frac1{2i}\cdot\frac{i\pi}2=\frac{i\pi^2}2 ,
+  \qquad\text{so } I=0 .
+\]
+For $k=2$, $(\log x+i\pi)^2=(\log x)^2+2i\pi\log x-\pi^2$, and
+\[
+  2J+2i\pi I-\frac{\pi^3}2=2\pi i\cdot\frac1{2i}\Bigl(\frac{i\pi}2\Bigr)^2=-\frac{\pi^3}4 ,
+  \qquad\text{so } J=\frac{\pi^3}8 .
+\]
+
+(iv) Let $g(z)=\frac{ze^{i\pi z}}{1-z^2}$. It has simple poles at $1$ and $-1$:
 \begin{align*}
-  k=1:&\quad 2I+i\pi\cdot\tfrac\pi2=2\pi
-  i\cdot\tfrac{i\pi/2}{2i}=\tfrac{i\pi^2}2, &&\text{so } I=0;\\
-  k=2:&\quad 2J+2\pi iI-\pi^2\cdot\tfrac\pi2=2\pi
-  i\cdot\tfrac{(i\pi/2)^2}{2i}=-\tfrac{\pi^3}4, &&\text{so } J=\tfrac{\pi^3}8.
+  \operatorname{res}(g,1)&=\lim_{z\to1}(z-1)\frac{ze^{i\pi z}}{(1-z)(1+z)}=-\frac{e^{i\pi}}2=\frac12,\\
+  \operatorname{res}(g,-1)&=\lim_{z\to-1}(z+1)\frac{ze^{i\pi z}}{(1-z)(1+z)}=\frac{-e^{-i\pi}}2=\frac12 .
 \end{align*}
+There is no pole inside the contour, so the integral of $g$ over the contour is $0$.
+\begin{itemize}
+  \item The small half circles are run through clockwise. Each one contributes, in the limit, $-\pi i$ times the
+        residue, that is $-\frac{\pi i}2$ (Lemma~\bookref{residues:lem:small-arc} of the book).
+  \item The large half circle contributes $0$ in the limit, by Jordan's lemma
+        (Lemma~\bookref{residues:lem:jordan}), because $\frac z{1-z^2}\to0$ as $\abs z\to\infty$.
+\end{itemize}
+Therefore the principal value of $\int_{-\infty}^\infty g(x)\dd x$ is $\pi i$.
 
-(iv) Let $g(z)=\frac{ze^{i\pi z}}{1-z^2}$, with simple
-poles at $\pm1$ on the axis, both of residue $\frac12$
-(e.g.\ at $1$: $\frac{ze^{i\pi z}}{-(z+1)}\big|_1=\frac12$).
-Indent the real axis by small upper semicircles round $\pm1$,
-and close by the arc $\sigma_R$. No poles inside;
-by Lemma~\bookref{residues:lem:small-arc} (for the reversed arc, with a
-change of sign) each
-small clockwise semicircle contributes $-\pi i\cdot\frac12$,
-and the arc contributes $\to0$ by Jordan's
-lemma (\bookref{residues:lem:jordan}), as $\frac z{1-z^2}\to0$. So
-$\mathrm{PV}\int_{-\infty}^\infty g=\pi i$. The imaginary part of
-$g$ on $\R$ is $\frac{x\sin\pi x}{1-x^2}$, which is
-continuous (removable at $\pm1$), and the integral
-converges, so
-$\int_{-\infty}^\infty\frac{x\sin\pi x}{1-x^2}\dd x=\Im(\pi i)=\pi$.
+Take imaginary parts. The function $\frac{x\sin\pi x}{1-x^2}$ has removable singularities at $\pm1$, so near these
+points no principal value is needed. At infinity it behaves like $-\frac{\sin\pi x}x$, and its integral converges. So
+the integral is $\Im(\pi i)=\pi$.
 
 \begin{stexercise}{12.6}{A rational integral}
-Evaluate $\int_{-\infty}^\infty\frac{(10x)^2}{(x^2+4)^2(x^2+9)^2}\dd x$.
+Find $\displaystyle\int_{-\infty}^\infty\frac{(10x)^2}{(x^2+4)^2(x^2+9)^2}\dd x$.
 \end{stexercise}
 \solutionhead
-$g(z)=\frac{100z^2}{(z^2+4)^2(z^2+9)^2}$ has degree
-$-6$, so the arc contributes $\to0$. Double poles in the
-upper half-plane at $2i$ and $3i$; by Exercise~12.3 the residues are
-\[
-  \frac d{dz}\frac{100z^2}{(z+2i)^2(z^2+9)^2}\Big|_{2i}=-\frac{21i}{10},\qquad
-  \frac d{dz}\frac{100z^2}{(z^2+4)^2(z+3i)^2}\Big|_{3i}=\frac{31i}{15}.
-\]
-Their sum is $-\frac i{30}$, and the integral is
-$2\pi i\cdot(-\frac i{30})=\frac\pi{15}$ (not $\pi$ as printed).
+The function $g(z)=\frac{100z^2}{(z^2+4)^2(z^2+9)^2}$ satisfies Proposition~12.6. In the upper half-plane it has the
+double poles $2i$ and $3i$. We use Exercise~12.3, and we differentiate with the logarithmic derivative:
+$h'=h\cdot\frac{h'}h$.
 
-\begin{stexercise}{12.7}{A Fourier integral}
-Show $\int_0^\infty\frac{\cos5x}{x^4+a^4}\dd x
-  =\frac\pi{2a^3}e^{-5a/\sqrt2}\sin\bigl(\frac{5a}{\sqrt2}+\frac\pi4\bigr)$,
-  $a>0$.
+\emph{At $2i$:} $h(z)=\frac{100z^2}{(z+2i)^2(z^2+9)^2}$, and
+\[
+  h(2i)=\frac{-400}{(-16)\cdot25}=1,\qquad
+  \frac{h'}h=\frac2z-\frac2{z+2i}-\frac{4z}{z^2+9}\ \Big|_{2i}
+  =-i+\frac i2-\frac{8i}5=-\frac{21i}{10} .
+\]
+The residue is $-\frac{21i}{10}$.
+
+\emph{At $3i$:} $h(z)=\frac{100z^2}{(z+3i)^2(z^2+4)^2}$, and
+\[
+  h(3i)=\frac{-900}{(-36)\cdot25}=1,\qquad
+  \frac{h'}h=\frac2z-\frac2{z+3i}-\frac{4z}{z^2+4}\ \Big|_{3i}
+  =-\frac{2i}3+\frac i3+\frac{12i}5=\frac{31i}{15} .
+\]
+The residue is $\frac{31i}{15}$.
+
+The sum is $\frac{-63i+62i}{30}=-\frac i{30}$, and the integral is $2\pi i\cdot\bigl(-\frac i{30}\bigr)=\frac\pi{15}$.
+
+\begin{stexercise}{12.7}{A cosine integral}
+For $a>0$ show that
+\[
+  \int_0^\infty\frac{\cos5x}{x^4+a^4}\dd x
+  =\frac\pi{2a^3}\,e^{-5a/\sqrt2}\sin\Bigl(\frac{5a}{\sqrt2}+\frac\pi4\Bigr) .
+\]
 \end{stexercise}
 \solutionhead
-Integrate $g(z)=\frac{e^{5iz}}{z^4+a^4}$ over the upper
-semicircle ($\abs{e^{5iz}}\le1$ there, so the arc gives
-$\le\frac{\pi R}{R^4-a^4}\to0$). The poles $z_{1,2}=\frac a{\sqrt2}(\pm1+i)$
-have residues $\frac{e^{5iz_k}}{4z_k^3}=-\frac{z_ke^{5iz_k}}{4a^4}$. With
-$\theta=\frac{5a}{\sqrt2}$,
+Let $g(z)=\frac{e^{5iz}}{z^4+a^4}$. For $\Im z\ge0$, $\abs{e^{5iz}}\le1$, so $g$ satisfies Proposition~12.6. Its poles in
+the upper half-plane are
+\[
+  z_1=\frac a{\sqrt2}(1+i),\qquad z_2=\frac a{\sqrt2}(-1+i) .
+\]
+Since $z_k^4=-a^4$, the residue is $\frac{e^{5iz_k}}{4z_k^3}=-\frac{z_ke^{5iz_k}}{4a^4}$.
+
+Let $\theta=\frac{5a}{\sqrt2}$. Then $5iz_1=-\theta+i\theta$ and $5iz_2=-\theta-i\theta$, so
 \begin{align*}
-  z_1e^{5iz_1}+z_2e^{5iz_2}&=\tfrac
-  a{\sqrt2}e^{-\theta}\bigl((1+i)e^{i\theta}+(-1+i)e^{-i\theta}\bigr)\\
-  &=\sqrt2\,iae^{-\theta}(\sin\theta+\cos\theta)=2iae^{-\theta}\sin\bigl(\theta
-    +\tfrac\pi4\bigr).
+  z_1e^{5iz_1}+z_2e^{5iz_2}
+  &=\frac a{\sqrt2}e^{-\theta}\bigl((1+i)e^{i\theta}+(-1+i)e^{-i\theta}\bigr)\\
+  &=\frac a{\sqrt2}e^{-\theta}\bigl(2i\sin\theta+2i\cos\theta\bigr)
+  =2iae^{-\theta}\sin\Bigl(\theta+\frac\pi4\Bigr) .
 \end{align*}
-So
+Therefore
 \[
-  \int_{-\infty}^\infty g=2\pi i\cdot\Bigl(-\frac{2iae^{-\theta}\sin(\theta
-    +\pi/4)}{4a^4}\Bigr)=\frac\pi{a^3}e^{-\theta}\sin\bigl(\theta
-    +\tfrac\pi4\bigr),
+  \int_{-\infty}^\infty g(x)\dd x=2\pi i\cdot\frac{-2iae^{-\theta}\sin(\theta+\frac\pi4)}{4a^4}
+  =\frac\pi{a^3}e^{-\theta}\sin\Bigl(\theta+\frac\pi4\Bigr) .
 \]
-whose real part is $2\int_0^\infty\frac{\cos5x}{x^4+a^4}\dd x$.
+This number is real; the real part of the left side is $2\int_0^\infty\frac{\cos5x}{x^4+a^4}\dd x$. Divide by $2$.
 
-\begin{stexercise}{12.8}{Trigonometric integrals}
-Integrate over $[0,2\pi]$: (i) $\cos^4t+\sin^4t$;
-(ii) $\sin^3t\cos t+\cos^3t\sin t$;
+\begin{stexercise}{12.8}{Trigonometric polynomials}
+Integrate over $[0,2\pi]$: (i) $\cos^4t+\sin^4t$; (ii) $\sin^3t\cos t+\cos^3t\sin t$;
 (iii) $2\cos^3t+3\cos^2t$.
 \end{stexercise}
 \solutionhead
-With $z=e^{it}$, a trigonometric polynomial
-becomes a Laurent polynomial $\sum c_kz^k$, and
-$\int_0^{2\pi}=\int_{\abs z=1}\sum c_kz^k\frac{\dd z}{iz}=2\pi c_0$
-(the residue at $0$).
-(i) $\cos^4t=\frac1{16}(z+z^{-1})^4$ and
-$\sin^4t=\frac1{16}(z-z^{-1})^4$ have constant terms $\frac6{16}$
-each: $2\pi\cdot\frac34=\frac{3\pi}2$. (ii) The integrand is
-$\sin t\cos t=\frac12\sin2t$, with constant term
-$0$: the integral is $0$. (iii) $\cos^3t$ has
-constant term $0$ and $\cos^2t=\frac14(z^2+2+z^{-2})$
-has $\frac12$: $2\pi\cdot\frac32=3\pi$.
-
-\begin{stexercise}{12.9}{Two integrals with $\exp(\cos t)$}
-For $n\in\N$: $\int_0^{2\pi}e^{\cos t}\cos(nt-\sin t)\dd t=\frac{2\pi}{n!}$
-and $\int_0^{2\pi}e^{\cos t}\sin(nt-\sin t)\dd t=0$.
-\end{stexercise}
-\solutionhead
-The two integrals are the real and imaginary parts of
+With $z=e^{it}$, each function becomes a finite sum $\sum_kc_kz^k$. Then
 \[
-  \int_0^{2\pi}e^{\cos t-i\sin t}e^{int}\dd
-  t=\int_0^{2\pi}\exp(e^{-it})e^{int}\dd t.
+  \int_0^{2\pi}\sum_kc_kz^k\dd t=\int_{\abs z=1}\sum_kc_kz^k\,\frac{\dd z}{iz}=2\pi c_0 .
 \]
-With $z=e^{it}$ this is
-$\frac1i\int_{\abs z=1}e^{1/z}z^{n-1}\dd z=2\pi\operatorname{res}(e^{1/z}z^{n
-  -1},0)$, and the residue is the coefficient of
-$z^{-n}$ in $e^{1/z}$, namely $\frac1{n!}$. So
-the integral is $\frac{2\pi}{n!}$, which is real.
 
-\begin{stexercise}{12.10}{Semicircles}
-(i) $\int_0^\infty\frac{\dd x}{1+x^2+x^4}$; (ii)
-$\int_0^\infty\frac{\cos mx}{x^2+a^2}\dd x$ ($a,m>0$).
+(i) $\cos^4t=\frac1{16}(z+z^{-1})^4$ and $\sin^4t=\frac1{16}(z-z^{-1})^4$. Each has the constant term
+$\frac1{16}\binom42=\frac38$. So $c_0=\frac34$, and the integral is $\frac{3\pi}2$.
+
+(ii) The function is $\sin t\cos t(\sin^2t+\cos^2t)=\frac12\sin2t=\frac1{4i}(z^2-z^{-2})$: $c_0=0$, and the
+integral is $0$.
+
+(iii) $\cos^3t=\frac18(z+z^{-1})^3$ has the constant term $0$, and $\cos^2t=\frac14(z^2+2+z^{-2})$ has
+$\frac12$. So $c_0=\frac32$, and the integral is $3\pi$.
+
+\begin{stexercise}{12.9}{Two integrals with $e^{\cos t}$}
+For an integer $n>0$ show that
+$\int_0^{2\pi}e^{\cos t}\cos(nt-\sin t)\dd t=\frac{2\pi}{n!}$ and
+$\int_0^{2\pi}e^{\cos t}\sin(nt-\sin t)\dd t=0$.
 \end{stexercise}
 \solutionhead
-(i) $1+z^2+z^4=0$ iff $z^2=e^{\pm2\pi i/3}$; the
-poles in the upper half-plane are $e^{i\pi/3}$ and
-$e^{2i\pi/3}$, with residues $-\frac14-\frac{\sqrt3}{12}i$
-(Exercise~12.1(v)) and, similarly ($z^3=1$ there),
-$\frac1{2z+4}=\frac14-\frac{\sqrt3}{12}i$. The sum is
-$-\frac{\sqrt3}6i$, so $\int_{-\infty}^\infty=\frac{\pi}{\sqrt3}$
-and the answer is $\frac\pi{2\sqrt3}$.
-(ii) $\int_{-\infty}^\infty\frac{e^{imx}}{x^2+a^2}\dd
-x=2\pi i\cdot\frac{e^{-ma}}{2ia}=\frac{\pi e^{-ma}}a$
-(the arc gives $\le\frac{\pi R}{R^2-a^2}\to0$). So the
-answer is $\frac{\pi e^{-ma}}{2a}$.
+The two integrals are the real and the imaginary part of
+\[
+  \int_0^{2\pi}e^{\cos t}e^{i(nt-\sin t)}\dd t=\int_0^{2\pi}\exp(e^{-it})\,e^{int}\dd t
+  =\int_{\abs z=1}e^{1/z}z^n\,\frac{\dd z}{iz} .
+\]
+This is $2\pi$ times the residue of $e^{1/z}z^{n-1}$ at $0$, which is the coefficient of $z^{-n}$ in $e^{1/z}$, that is
+$\frac1{n!}$. So the integral is the real number $\frac{2\pi}{n!}$.
+
+\begin{stexercise}{12.10}{Half circles}
+Evaluate (i) $\int_0^\infty\frac{\dd x}{1+x^2+x^4}$; (ii) $\int_0^\infty\frac{\cos mx}{x^2+a^2}\dd x$ for $a,m>0$.
+\end{stexercise}
+\solutionhead
+(i) $(z^2-1)(z^4+z^2+1)=z^6-1$, so the poles are the sixth roots of $1$ except $\pm1$. In the upper half-plane there are
+$e^{i\pi/3}$ and $e^{2i\pi/3}$.
+
+The residue at $e^{i\pi/3}$ is $-\frac14-\frac{\sqrt3}{12}i$ (Exercise~12.1~(v)). At $z_0=e^{2i\pi/3}$,
+$z_0^3=1$, and the residue is
+\[
+  \frac1{2z_0+4z_0^3}=\frac1{2z_0+4}=\frac1{3+i\sqrt3}=\frac14-\frac{\sqrt3}{12}i .
+\]
+The sum is $-\frac{\sqrt3}6i$. Hence
+$\int_{-\infty}^\infty\frac{\dd x}{1+x^2+x^4}=2\pi i\cdot\bigl(-\frac{\sqrt3}6i\bigr)=\frac\pi{\sqrt3}$, and half of this is
+$\frac\pi{2\sqrt3}$.
+
+(ii) In the upper half-plane $\frac{e^{imz}}{z^2+a^2}$ has the simple pole $ia$, with the residue $\frac{e^{-ma}}{2ia}$,
+and $\abs{e^{imz}}\le1$. By Proposition~12.6,
+\[
+  \int_{-\infty}^\infty\frac{e^{imx}}{x^2+a^2}\dd x=2\pi i\cdot\frac{e^{-ma}}{2ia}=\frac{\pi e^{-ma}}a .
+\]
+Take the real part, and half of it: the answer is $\frac{\pi e^{-ma}}{2a}$.
 
 \begin{stexercise}{12.11}{Another rational integral}
-Show $\int_0^\infty\frac{x^2}{(x^2+a^2)^3}\dd x=\frac\pi{16a^3}$, $a>0$.
+For $a>0$ show that $\int_0^\infty\frac{x^2}{(x^2+a^2)^3}\dd x=\frac\pi{16a^3}$.
 \end{stexercise}
 \solutionhead
-By Exercise~12.1(iv), the residue at $ia$ is $-\frac i{16a^3}$, so
-$\int_{-\infty}^\infty=2\pi i\cdot(-\frac i{16a^3})=\frac\pi{8a^3}$ (the arc
-gives $O(R^{-3})$). Halve it.
+The only pole in the upper half-plane is $ia$, with the residue $-\frac i{16a^3}$ (Exercise~12.1~(iv)). By
+Proposition~12.6, the integral over $\R$ is $2\pi i\cdot\bigl(-\frac i{16a^3}\bigr)=\frac\pi{8a^3}$. The function is even;
+half of this is $\frac\pi{16a^3}$.
 
 \begin{stexercise}{12.12}{A rectangle}
-Show $\int_{-\infty}^\infty\frac{\cosh cx}{\cosh\pi x}\dd x=\sec\frac c2$
-for $\abs c<\pi$.
+Integrating round the rectangle with the vertices $R$, $R+i$, $-R+i$, $-R$, show that
+$\int_{-\infty}^\infty\frac{\cosh cx}{\cosh\pi x}\dd x=\sec\frac c2$ for $-\pi<c<\pi$.
 \end{stexercise}
 \solutionhead
-Let $g(z)=\frac{e^{cz}}{\cosh\pi z}$ and $I
-  =\int_{-\infty}^\infty\frac{e^{cx}}{\cosh\pi x}\dd x$,
-  which equals the required integral (the odd part
-$\frac{\sinh cx}{\cosh\pi x}$ integrates to $0$). Since
-$\cosh\pi(x+i)=-\cosh\pi x$, the top side of the rectangle,
-traversed from $R+i$ to $-R+i$, gives
-$e^{ic}\int_{-R}^R\frac{e^{cx}}{\cosh\pi x}\dd x$. On the vertical sides
-$\abs g\le\frac{e^{\abs c R}}{\sinh\pi R}\to0$. The only pole inside
-is $\frac i2$, where $(\cosh\pi z)'=\pi\sinh\frac{\pi i}2=\pi i$; the
-residue is $\frac{e^{ic/2}}{\pi i}$. So $(1+e^{ic})I=2e^{ic/2}$,
-and $I=\frac2{e^{-ic/2}+e^{ic/2}}=\sec\frac c2$.
+Let $g(z)=\frac{e^{cz}}{\cosh\pi z}$ and $I=\int_{-\infty}^\infty g(x)\dd x$. This integral converges because
+$\abs c<\pi$. It is equal to the integral we want, because $e^{cx}=\cosh cx+\sinh cx$, and the integral of the odd function
+$\frac{\sinh cx}{\cosh\pi x}$ is $0$.
 
-\begin{stexercise}{12.13}{A beta-type integral}
-Show $\int_0^\infty\frac{t^{a-1}}{t+1}\dd t=\frac\pi{\sin\pi a}$ for
-$0<a<1$, with $t=e^x$ and the rectangle $\pm R$, $\pm R+2\pi i$.
-\end{stexercise}
-\solutionhead
-With $t=e^x$, the integral is $I=\int_{-\infty}^\infty\frac{e^{ax}}{e^x+1}\dd x$
-(convergent since $0<a<1$). Let
-$g(z)=\frac{e^{az}}{e^z+1}$. Then
-$g(x+2\pi i)=e^{2\pi ia}g(x)$, so the two horizontal sides give
-$(1-e^{2\pi ia})\int_{-R}^R$. On the side $\Re z=R$, $\abs g\le\frac{e^{aR}}{e^R
-  -1}\to0$; on $\Re z=-R$, $\abs g\le\frac{e^{-aR}}{1-e^{-R}}\to0$. The pole
-inside is $i\pi$, with residue $\frac{e^{ia\pi}}{e^{i\pi}}=-e^{i\pi a}$. Hence
+\emph{The horizontal sides.} $\cosh\pi(x+i)=\cosh\pi x\cos\pi=-\cosh\pi x$, so $g(x+i)=-e^{ic}g(x)$. The upper side is run
+through from $R+i$ to $-R+i$, and contributes $+e^{ic}\int_{-R}^Rg(x)\dd x$.
+
+\emph{The vertical sides.} For $z=\pm R+iy$, $\abs{\cosh\pi z}\ge\sinh\pi R$, so
+$\abs{g(z)}\le\frac{e^{\abs cR}}{\sinh\pi R}\to0$.
+
+\emph{The residue.} Inside, $\cosh\pi z=0$ only at $\frac i2$, where the derivative is
+$\pi\sinh\frac{i\pi}2=i\pi$. The residue is $\frac{e^{ic/2}}{i\pi}$.
+
+Therefore $(1+e^{ic})I=2\pi i\cdot\frac{e^{ic/2}}{i\pi}=2e^{ic/2}$, and
 \[
-  I=\frac{-2\pi ie^{i\pi a}}{1-e^{2\pi ia}}=\frac{-2\pi
-  i}{e^{-i\pi a}-e^{i\pi a}}=\frac\pi{\sin\pi a}.
+  I=\frac{2e^{ic/2}}{1+e^{ic}}=\frac2{e^{-ic/2}+e^{ic/2}}=\frac1{\cos\frac c2} .
 \]
 
-\begin{stexercise}{12.14}{Laplace inversion}
-Let $F$ be holomorphic except for finitely
-many poles, none on $\Re z=a$, those with
-$\Re z<a$ being $z_1,\dots,z_n$, and let $\abs{F(z)}<M/\abs z^c$ ($c>0$) for
-$\abs z>b$. Show, for $t>0$, $f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a
-  +iR}e^{zt}F(z)\dd z=\sum_r\operatorname{res}(e^{zt}F,z_r)$; find $f$ for
-$F(z)=\frac\alpha{z^2+\alpha^2}$.
+\begin{stexercise}{12.13}{Another rectangle}
+For $0<a<1$ show that $\int_0^\infty\frac{t^{a-1}}{t+1}\dd t=\frac\pi{\sin\pi a}$. Put $t=e^x$, and integrate
+$\frac{e^{az}}{e^z+1}$ round the rectangle with the vertices $\pm R$, $\pm R+2\pi i$.
 \end{stexercise}
 \solutionhead
-Fix $t>0$. Close the segment by the left half-circle
-$\kappa_R(\theta)=a+Re^{i\theta}$,
-$\theta\in[\frac\pi2,\frac{3\pi}2]$. For $R$
-large the closed contour winds once round each
-$z_r$ ($\Re z_r<a$), and round no pole with
-real part $>a$; so $\int_{a-iR}^{a+iR}+\int_{\kappa_R}=2\pi
-i\sum_r\operatorname{res}(e^{zt}F,z_r)$.
-On $\kappa_R$, $\abs z\ge R-\abs a>b$,
-$\abs F\le M(R-\abs a)^{-c}$, and $\abs{e^{zt}}=e^{at}e^{tR\cos\theta}$;
-with $\theta=\frac\pi2+\varphi$ and Jordan's inequality,
-\[
-  \Bigl\lvert\int_{\kappa_R}e^{zt}F\Bigr\rvert\le\frac{Me^{at}R}{(R-\abs
-  a)^c}\int_0^\pi e^{-tR\sin\varphi}\dd\varphi\le\frac{Me^{at}R}{(R-\abs
-  a)^c}\cdot\frac\pi{tR}\to0.
-\]
-For $F=\frac\alpha{z^2+\alpha^2}$ ($c=2$, any $a>0$): the residues of
-$e^{zt}F$ at $\pm i\alpha$ are $\frac{e^{\pm i\alpha t}}{\pm2i}$, with
-sum $\sin\alpha t$.
+With $t=e^x$, $\dd t=e^x\dd x$, the integral is $I=\int_{-\infty}^\infty\frac{e^{ax}}{e^x+1}\dd x$. It converges: the function is
+at most $e^{(a-1)x}$ for $x\ge0$ and at most $e^{ax}$ for $x\le0$.
 
-\begin{stexercise}{12.15}{Jordan's inequality; Dirichlet's integral}
-Prove $\frac{\sin t}t\ge\frac2\pi$ on $(0,\frac\pi2]$,
-deduce $\int_{S_R}\frac{e^{imz}}z\dd z\to0$ ($m>0$),
-and evaluate $\int_0^\infty\frac{\sin mx}x\dd x$.
+Let $g(z)=\frac{e^{az}}{e^z+1}$.
+
+\emph{The horizontal sides.} $g(x+2\pi i)=e^{2\pi ia}g(x)$. Together the two sides give
+$(1-e^{2\pi ia})\int_{-R}^Rg(x)\dd x$.
+
+\emph{The vertical sides.} For $\Re z=R$, $\abs g\le\frac{e^{aR}}{e^R-1}\to0$; for $\Re z=-R$,
+$\abs g\le\frac{e^{-aR}}{1-e^{-R}}\to0$.
+
+\emph{The residue.} The only pole inside is $i\pi$, with the residue $\frac{e^{i\pi a}}{e^{i\pi}}=-e^{i\pi a}$.
+
+Hence
+\[
+  I=\frac{-2\pi ie^{i\pi a}}{1-e^{2\pi ia}}=\frac{-2\pi i}{e^{-i\pi a}-e^{i\pi a}}
+  =\frac{-2\pi i}{-2i\sin\pi a}=\frac\pi{\sin\pi a} .
+\]
+(Example~\bookref{residues:ex:keyhole} of the book finds the same value with a contour around the positive axis.)
+
+\begin{stexercise}{12.14}{Inversion of the Laplace transform}
+Let $F$ be holomorphic on $\C$ except for finitely many poles, none on the line $\Re z=a$, and let $z_1,\dots,z_n$ be the
+poles with $\Re z<a$. Suppose that $\abs{F(z)}<M/\abs z^c$ for $\abs z>b$, with $M,b,c>0$. Show that for $t>0$
+(corrected, see ``Points to watch'')
+\[
+  f(t)=\frac1{2\pi i}\lim_{R\to\infty}\int_{a-iR}^{a+iR}e^{zt}F(z)\dd z
+  =\sum_{r=1}^n\operatorname{res}\bigl(e^{zt}F(z),z_r\bigr) .
+\]
+Show that $f(t)=\sin\alpha t$ for $F(z)=\frac\alpha{z^2+\alpha^2}$, $\alpha>0$.
 \end{stexercise}
 \solutionhead
-$\sin$ is concave on $[0,\frac\pi2]$ ($\sin''=-\sin\le0$),
-so its graph lies above the chord from $(0,0)$
-to $(\frac\pi2,1)$: $\sin t\ge\frac{2t}\pi$. On $S_R$,
-$\abs{e^{imz}}=e^{-mR\sin t}$ and $\abs{\dd z/z}=\dd t$, so
+Fix $t>0$. We close the segment from $a-iR$ to $a+iR$ by the half circle on its left,
+$\kappa_R(\theta)=a+Re^{i\theta}$, $\frac\pi2\le\theta\le\frac{3\pi}2$. For large $R$ the contour contains
+$z_1,\dots,z_n$, and no other pole. By the residue theorem
 \[
-  \Bigl\lvert\int_{S_R}\frac{e^{imz}}z\dd z\Bigr\rvert\le\int_0^\pi
-  e^{-mR\sin t}\dd t=2\int_0^{\pi/2}e^{-mR\sin t}\dd
-  t\le2\int_0^{\pi/2}e^{-2mRt/\pi}\dd t<\frac\pi{mR}.
+  \int_{a-iR}^{a+iR}e^{zt}F(z)\dd z+\int_{\kappa_R}e^{zt}F(z)\dd z
+  =2\pi i\sum_{r=1}^n\operatorname{res}\bigl(e^{zt}F(z),z_r\bigr) .
 \]
-The function $\frac{e^{imz}}z$ is holomorphic inside $\Gamma_1+C_\varepsilon
-  +\Gamma_2+S_R$ (with $C_\varepsilon(t)=\varepsilon e^{i(\pi-t)}$), so the
-integral is $0$. Now $\int_{\Gamma_1}+\int_{\Gamma_2}
-  =\int_\varepsilon^R\frac{e^{imx}-e^{-imx}}x\dd x=2i\int_\varepsilon^R\frac{\sin mx}x\dd x$, and $\int_{C_\varepsilon}\to-\pi i$ (a
-clockwise half-turn round a simple pole of residue $1$,
-Lemma~\bookref{residues:lem:small-arc} for the reversed arc, with a change
-of sign). Letting $\varepsilon\to0$,
-$R\to\infty$: $\int_0^\infty\frac{\sin mx}x\dd x=\frac\pi2$ for $m>0$.
-The integrand is odd in $m$ and $0$ for $m=0$, which gives the other two cases.
+It remains to show that the integral along $\kappa_R$ tends to $0$.
 
-\begin{stexercise}{12.16}{Partial fractions}
-Show: (i) $\frac z{e^z-1}=1-\frac z2+\sum_{n\ge1}\frac{2z^2}{z^2+4n^2\pi^2}$;
-(ii) $\operatorname{cosec}
-z=\frac1z+\sum_{n\ge1}\frac{(-1)^n2z}{z^2-n^2\pi^2}$;
-(iii) $\operatorname{cosec}^2z=\sum_{n\in\Z}\frac1{(z-n\pi)^2}$.
+On $\kappa_R$, $\abs z\ge R-\abs a$; so $\abs{F(z)}\le\frac M{(R-\abs a)^c}$ for large $R$. Moreover
+$\abs{e^{zt}}=e^{at}e^{tR\cos\theta}$. With $\theta=\varphi+\frac\pi2$, $\cos\theta=-\sin\varphi$, and by Jordan's inequality
+(Exercise~12.15, or Lemma~\bookref{residues:lem:jordan} of the book)
+\[
+  \Bigl\lvert\int_{\kappa_R}e^{zt}F(z)\dd z\Bigr\rvert
+  \le\frac{Me^{at}R}{(R-\abs a)^c}\int_0^\pi e^{-tR\sin\varphi}\dd\varphi
+  \le\frac{Me^{at}R}{(R-\abs a)^c}\cdot\frac\pi{tR}
+  =\frac{\pi Me^{at}}{t(R-\abs a)^c}\longrightarrow0 .
+\]
+
+\emph{Example.} For $F(z)=\frac\alpha{z^2+\alpha^2}$ the hypothesis holds with $c=2$. Take any $a>0$. The poles $i\alpha$ and
+$-i\alpha$ are on the left of the line, and
+\[
+  f(t)=\frac{\alpha e^{i\alpha t}}{2i\alpha}+\frac{\alpha e^{-i\alpha t}}{-2i\alpha}
+  =\frac{e^{i\alpha t}-e^{-i\alpha t}}{2i}=\sin\alpha t .
+\]
+
+\begin{stexercise}{12.15}{Jordan's inequality and Dirichlet's integral}
+Show that $\frac{\sin t}t\ge\frac2\pi$ for $0<t\le\frac\pi2$. Deduce that
+$\int_{S_R}\frac{e^{imz}}z\dd z\to0$ as $R\to\infty$, for $m>0$ and $S_R(t)=Re^{it}$, $0\le t\le\pi$. Then evaluate
+$\int_0^\infty\frac{\sin mx}x\dd x$ for every real $m$.
 \end{stexercise}
 \solutionhead
-All three follow from the cotangent expansion of Exercise~12.19 (book
-Theorem~\bookref{entire:thm:cot-sin}); with $\xi=u/\pi$ it reads
+\emph{The inequality.} On $[0,\frac\pi2]$, $\sin''=-\sin\le0$: the sine is concave, and its graph is above the chord from
+$(0,0)$ to $(\frac\pi2,1)$. This says $\sin t\ge\frac{2t}\pi$.
+
+\emph{The large half circle.} On $S_R$, $\abs{e^{imz}}=e^{-mR\sin t}$ and $\frac{\dd z}z=i\dd t$. Since
+$\sin(\pi-t)=\sin t$,
 \[
-  \cot u=\frac1u+\sum_{n\ge1}\frac{2u}{u^2-n^2\pi^2}=\frac1u+\sum_{n
-    \ge1}\Bigl(\frac1{u-n\pi}+\frac1{u+n\pi}\Bigr)\qquad(u\notin\pi\Z),
+  \Bigl\lvert\int_{S_R}\frac{e^{imz}}z\dd z\Bigr\rvert\le\int_0^\pi e^{-mR\sin t}\dd t
+  =2\int_0^{\pi/2}e^{-mR\sin t}\dd t\le2\int_0^{\pi/2}e^{-2mRt/\pi}\dd t<\frac\pi{mR}\longrightarrow0 .
 \]
-uniformly on compact subsets of $\C\setminus\pi\Z$
-(the terms are $O(n^{-2})$ there).
 
-(i) Put $u=\frac{iz}2$: $\cot\frac{iz}2=-i\coth\frac z2$, $\frac1u=-\frac{2i}z$,
-$\frac{2u}{u^2-n^2\pi^2}=-\frac{4iz}{z^2+4n^2\pi^2}$. Hence
-$\coth\frac z2=\frac2z+\sum\frac{4z}{z^2+4n^2\pi^2}$, and
-$\frac z{e^z-1}=\frac z2\coth\frac z2-\frac z2$ gives (i).
+\emph{The contour.} Let $m>0$. The function $\frac{e^{imz}}z$ is holomorphic on a neighbourhood of the contour
+$\Gamma_1+C_\eps+\Gamma_2+S_R$ and of its inside, so the integral is $0$. The two segments give
+\[
+  \int_{\Gamma_1}+\int_{\Gamma_2}=\int_\eps^R\frac{e^{imx}-e^{-imx}}x\dd x=2i\int_\eps^R\frac{\sin mx}x\dd x .
+\]
+Along $C_\eps$, which is run through clockwise, the limit is $-\pi i$ times the residue $1$
+(Lemma~\bookref{residues:lem:small-arc} of the book). Let $\eps\to0$ and $R\to\infty$:
+\[
+  2i\int_0^\infty\frac{\sin mx}x\dd x-\pi i=0,\qquad
+  \int_0^\infty\frac{\sin mx}x\dd x=\frac\pi2\quad(m>0).
+\]
+For $m=0$ the integral is $0$. For $m<0$, $\sin mx=-\sin\abs mx$, and the integral is $-\frac\pi2$.
 
-(ii) $\operatorname{cosec} z=\cot\frac z2-\cot z$ (as
-$\cot\frac z2=\frac{1+\cos z}{\sin z}$). The expansion with $u=\frac z2$ is
-$\cot\frac z2=\frac2z+\sum_n2\cdot\frac{2z}{z^2-(2n)^2\pi^2}$.
-Subtracting the one for $\cot z$ leaves $\frac1z$, plus the terms
-$\frac{2z}{z^2-m^2\pi^2}$ with $m$ even,
-minus those with $m$ odd, which is (ii).
+\begin{stexercise}{12.16}{Three expansions}
+Show that, where both sides are defined,
 
-(iii) Differentiate the second form termwise
-(Theorem~\bookref{cauchy-formula:thm:weierstrass}):
-$-\operatorname{cosec}^2z=-\frac1{z^2}-\sum_{n\ge1}\bigl(\frac1{(z-n\pi)^2}
-  +\frac1{(z+n\pi)^2}\bigr)$.
+(i) $\displaystyle\frac z{e^z-1}=1-\frac z2+\sum_{n=1}^\infty\frac{2z^2}{z^2+4n^2\pi^2}$;\quad
+(ii) $\displaystyle\operatorname{cosec}z=\frac1z+\sum_{n=1}^\infty\frac{(-1)^n2z}{z^2-n^2\pi^2}$;
 
-\begin{stexercise}{12.17}{Sums}
-For $a\notin\Z$: (i) $\sum_{n\in\Z}(n+a)^{-2}$; (ii) $\sum_{n\ge0}(n^2
-  +a^2)^{-1}$; (iii) $\sum_{n\ge0}(2n+1)^{-2}$;
-  (iv) $\sum_{n\ge0}(-1)^n(2n+1)^{-3}$.
+(iii) $\displaystyle\operatorname{cosec}^2z=\sum_{n=-\infty}^\infty\frac1{(z-n\pi)^2}$.
 \end{stexercise}
 \solutionhead
-(i) Exercise~12.16(iii) at $z=-\pi a$: $\operatorname{cosec}^2\pi
-a=\frac1{\pi^2}\sum_n(n+a)^{-2}$, so the sum is $\frac{\pi^2}{\sin^2\pi a}$.
-
-(ii) ($a\ne0$, $ia\notin\Z$.) Exercise~12.19 at $\xi=ia$: $\pi\cot\pi
-ia=-i\pi\coth\pi a$ and $\frac{2\xi}{\xi^2-n^2}=-\frac{2ia}{n^2+a^2}$,
-so $\pi\coth\pi a=\frac1a+2a\sum_{n\ge1}\frac1{n^2+a^2}$, and
+The three follow from the expansion of the cotangent, proved in Exercise~12.19 (the proof there does not use this exercise;
+see also Theorem~\bookref{entire:thm:cot-sin} of the book). With $\xi=\frac u\pi$ it reads
 \[
-  \sum_{n\ge0}\frac1{n^2+a^2}=\frac1{a^2}+\frac{\pi
-  a\coth\pi a-1}{2a^2}=\frac{\pi\coth\pi a}{2a}+\frac1{2a^2}.
+  \cot u=\frac1u+\sum_{n=1}^\infty\frac{2u}{u^2-n^2\pi^2}\qquad(u\notin\pi\Z).
 \]
 
-(iii) (i) with $a=\frac12$: $\sum_{n\in\Z}\frac4{(2n+1)^2}=\pi^2$;
-the terms for $n$ and $-n-1$ are equal, so
-$\sum_{n\ge0}(2n+1)^{-2}=\frac{\pi^2}8$.
+(i) We have
+\[
+  \frac1{e^z-1}=\frac12\cdot\frac{e^z+1}{e^z-1}-\frac12 ,\qquad
+  \frac{e^z+1}{e^z-1}=\frac{e^{z/2}+e^{-z/2}}{e^{z/2}-e^{-z/2}}=i\cot\frac{iz}2 .
+\]
+For $u=\frac{iz}2$, $\frac iu=\frac2z$ and
+$i\cdot\frac{2u}{u^2-n^2\pi^2}=\frac{-z}{-\frac{z^2}4-n^2\pi^2}=\frac{4z}{z^2+4n^2\pi^2}$. Therefore
+\[
+  \frac z{e^z-1}=-\frac z2+\frac z2\Bigl(\frac2z+\sum_{n=1}^\infty\frac{4z}{z^2+4n^2\pi^2}\Bigr)
+  =1-\frac z2+\sum_{n=1}^\infty\frac{2z^2}{z^2+4n^2\pi^2} .
+\]
 
-(iv) Let $g(z)=\frac\pi{z^3\cos\pi z}$. Its poles: $0$, with residue the
-coefficient of $z^2$ in $\pi\sec\pi z=\pi(1+\frac{\pi^2z^2}2+\cdots)$,
-i.e.\ $\frac{\pi^3}2$; and $n+\frac12$, with residue $\frac\pi{(n+\frac12)^3(
-  -\pi\sin\pi(n+\frac12))}=-\frac{(-1)^n}{(n+\frac12)^3}$. On the square with
-vertices $N(\pm1\pm i)$, $\abs{\cos\pi z}\ge1$: on the
-vertical sides $\abs{\cos\pi(\pm N+iy)}=\cosh\pi y$, on the
-horizontal ones $\abs{\cos\pi z}\ge\sinh\pi N$.
-So the integral is $O(N\cdot N^{-3})\to0$, and
-$\frac{\pi^3}2=\sum_{n\in\Z}\frac{(-1)^n}{(n+\frac12)^3}$.
-The terms for $n$ and $-n-1$ are equal, so this is
-$2\cdot8\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^3}$, and the sum is $\frac{\pi^3}{32}$.
+(ii) $\cot\frac z2-\cot z=\frac{1+\cos z}{\sin z}-\frac{\cos z}{\sin z}=\operatorname{cosec}z$. The expansion at $u=\frac z2$
+is
+\[
+  \cot\frac z2=\frac2z+\sum_{n=1}^\infty\frac z{\frac{z^2}4-n^2\pi^2}
+  =\frac2z+2\sum_{n=1}^\infty\frac{2z}{z^2-(2n)^2\pi^2} .
+\]
+Subtract the expansion of $\cot z$. The first terms give $\frac2z-\frac1z=\frac1z$. The term
+$\frac{2z}{z^2-m^2\pi^2}$ appears with the factor $2-1=1$ for even $m$, and with the factor $-1$ for odd $m$. This is (ii).
+
+(iii) $\frac{2u}{u^2-n^2\pi^2}=\frac1{u-n\pi}+\frac1{u+n\pi}$. The series converges uniformly on compact subsets of
+$\C\setminus\pi\Z$, so we may differentiate term by term
+(Theorem~\bookref{cauchy-formula:thm:weierstrass} of the book). With $z$ for $u$,
+\[
+  -\operatorname{cosec}^2z=-\frac1{z^2}-\sum_{n=1}^\infty\Bigl(\frac1{(z-n\pi)^2}+\frac1{(z+n\pi)^2}\Bigr) .
+\]
+The series over all $n\in\Z$ converges absolutely, so we can write it as one sum.
+
+\begin{stexercise}{12.17}{Four sums}
+Find the sums (i) $\sum_{n=-\infty}^\infty(n+a)^{-2}$ for $a\notin\Z$; (ii) $\sum_{n=0}^\infty(n^2+a^2)^{-1}$ for
+$ia\notin\Z$; (iii) $\sum_{n=0}^\infty(2n+1)^{-2}$; (iv) $\sum_{n=0}^\infty(-1)^n(2n+1)^{-3}$.
+\end{stexercise}
+\solutionhead
+(i) Exercise~12.16~(iii) with $z=-\pi a$ gives
+$\frac1{\sin^2\pi a}=\sum_n\frac1{\pi^2(a+n)^2}$. So the sum is $\frac{\pi^2}{\sin^2\pi a}$.
+
+(ii) Exercise~12.19 with $\xi=ia$: $\cot(i\pi a)=-i\coth\pi a$ and $\frac{2\xi}{\xi^2-n^2}=-\frac{2ia}{n^2+a^2}$, so
+\[
+  -i\pi\coth\pi a=-\frac ia-2ia\sum_{n=1}^\infty\frac1{n^2+a^2},\qquad
+  \sum_{n=1}^\infty\frac1{n^2+a^2}=\frac{\pi\coth\pi a}{2a}-\frac1{2a^2} .
+\]
+Adding the term $\frac1{a^2}$ for $n=0$, the sum is $\frac{\pi\coth\pi a}{2a}+\frac1{2a^2}$.
+
+(iii) In (i) let $a=\frac12$: $\sum_{n\in\Z}\frac4{(2n+1)^2}=\pi^2$. The terms for $n$ and for $-n-1$ are equal, so
+$8\sum_{n\ge0}\frac1{(2n+1)^2}=\pi^2$: the sum is $\frac{\pi^2}8$.
+
+(iv) Let $g(z)=\frac\pi{z^3\cos\pi z}$, and let $Q_N$ be the square with the vertices $\pm N\pm iN$, $N=1,2,\dots$
+
+\emph{The integral over $Q_N$ tends to $0$.} On the vertical sides $z=\pm N+iy$, $\abs{\cos\pi z}=\cosh\pi y\ge1$. On the
+horizontal sides, $\abs{\cos\pi z}\ge\sinh\pi N\ge1$. So $\abs g\le\frac\pi{N^3}$ on $Q_N$, whose length is $8N$; the
+integral is at most $\frac{8\pi}{N^2}$.
+
+\emph{The residues.} At $0$ the residue is the coefficient of $z^2$ in
+$\frac\pi{\cos\pi z}=\pi\bigl(1+\frac{\pi^2z^2}2+\cdots\bigr)$, that is $\frac{\pi^3}2$. At $n+\frac12$, where the derivative
+of $\cos\pi z$ is $-\pi\sin\pi\bigl(n+\frac12\bigr)=-\pi(-1)^n$, the residue is
+$-\frac{(-1)^n}{(n+\frac12)^3}=-\frac{8(-1)^n}{(2n+1)^3}$.
+
+The sum of the residues inside $Q_N$ tends to $0$; therefore
+$\frac{\pi^3}2=8\sum_{n\in\Z}\frac{(-1)^n}{(2n+1)^3}$. The terms for $n$ and for $-n-1$ are equal, so the right side is
+$16\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^3}$, and the sum is $\frac{\pi^3}{32}$.
 
 \begin{stexercise}{12.18}{A trigonometric series}
-Integrating $\frac{ze^{ibz}}{(a^2-z^2)\sin\pi z}$, show
-$\sum_{n\ge1}(-1)^n\frac{n\sin bn}{a^2-n^2}=\frac\pi2\frac{\sin ba}{\sin\pi a}$
-for $\abs b<\pi$, $a\notin\Z$.
+Integrating $g(z)=\dfrac{ze^{ibz}}{(a^2-z^2)\sin\pi z}$ round a suitable contour, show that for $a\notin\Z$ and real $b$ with
+$\abs b<\pi$
+\[
+  \sum_{n=1}^\infty(-1)^n\frac{n\sin bn}{a^2-n^2}=\frac\pi2\,\frac{\sin ba}{\sin\pi a} .
+\]
 \end{stexercise}
 \solutionhead
-Let $g$ be the function and $Q_N$ the square with
-vertices $(N+\frac12)(\pm1\pm i)$. The point $0$ is
-removable ($\frac z{\sin\pi z}\to\frac1\pi$). At $n\ne0$:
-$\operatorname{res}=\frac{ne^{ibn}}{(a^2-n^2)\pi\cos\pi
-n}=\frac{(-1)^nne^{ibn}}{\pi(a^2-n^2)}$. At $\pm a$, using
-$(a^2-z^2)'=-2z$: residues $-\frac{e^{iba}}{2\sin\pi a}$ and
-$\frac{e^{-iba}}{2\sin\pi a}$, with sum $-\frac{i\sin ba}{\sin\pi a}$.
+Let $Q_N$ be the square with the vertices $\bigl(N+\frac12\bigr)(\pm1\pm i)$, for large integers $N$.
 
-On $Q_N$, $\bigl\lvert\frac z{a^2-z^2}\bigr\rvert=O(N^{-1})$. On the
-vertical sides, $\abs{\sin\pi z}=\cosh\pi y$ and $\abs{e^{ibz}}=e^{-by}$, so
-$\bigl\lvert\frac{e^{ibz}}{\sin\pi z}\bigr\rvert\le2e^{-(\pi-\abs b)\abs y}$,
-whose integral over $y\in\R$ is bounded. On the horizontal sides,
-$\bigl\lvert\frac{e^{ibz}}{\sin\pi z}\bigr\rvert\le\frac{e^{\abs
-b(N+1/2)}}{\sinh\pi(N+\frac12)}$, exponentially small,
-on sides of length $2N+1$. So $\int_{Q_N}g\to0$, and
-the residues sum to $0$ (symmetric partial sums). Pairing $n$ with $-n$:
-$\frac{(-1)^nn(e^{ibn}-e^{-ibn})}{\pi(a^2-n^2)}=\frac{2i}\pi\cdot\frac{(
-  -1)^nn\sin bn}{a^2-n^2}$. So $\frac{2i}\pi\sum_{n\ge1}(-1)^n\frac{n\sin
-  bn}{a^2-n^2}=\frac{i\sin ba}{\sin\pi a}$.
+\emph{The residues.} At $0$ the singularity is removable, because $\frac z{\sin\pi z}\to\frac1\pi$. At an integer
+$n\ne0$, the derivative of $\sin\pi z$ is $\pi(-1)^n$, and the residue is $\frac{(-1)^nne^{ibn}}{\pi(a^2-n^2)}$. At $a$ and $-a$, where
+$(a^2-z^2)'=-2z$,
+\[
+  \operatorname{res}(g,a)=-\frac{e^{iba}}{2\sin\pi a},\qquad
+  \operatorname{res}(g,-a)=\frac{e^{-iba}}{2\sin\pi a} ,
+\]
+and the sum of the last two is $-\frac{i\sin ba}{\sin\pi a}$.
+
+\emph{The integral over $Q_N$ tends to $0$.} On $Q_N$, $\bigl\lvert\frac z{a^2-z^2}\bigr\rvert\le\frac CN$ with a constant $C$.
+\begin{itemize}
+  \item On the vertical sides, $z=\pm\bigl(N+\frac12\bigr)+iy$, $\abs{\sin\pi z}=\cosh\pi y\ge\frac12e^{\pi\abs y}$ and
+        $\abs{e^{ibz}}\le e^{\abs b\abs y}$. So $\bigl\lvert\frac{e^{ibz}}{\sin\pi z}\bigr\rvert\le2e^{-(\pi-\abs b)\abs y}$,
+        whose integral over $\R$ is finite. The contribution is at most a constant divided by $N$.
+  \item On the horizontal sides, $\abs{\sin\pi z}\ge\sinh\pi\bigl(N+\frac12\bigr)$ and
+        $\abs{e^{ibz}}\le e^{\abs b(N+\frac12)}$. Since $\abs b<\pi$, the quotient tends to $0$ exponentially, and the sides
+        have the length $2N+1$.
+\end{itemize}
+
+\emph{Conclusion.} The sum of the residues inside $Q_N$ tends to $0$. The residues at $n$ and $-n$ have the sum
+$\frac{(-1)^nn}{\pi(a^2-n^2)}\bigl(e^{ibn}-e^{-ibn}\bigr)=\frac{2i}\pi(-1)^n\frac{n\sin bn}{a^2-n^2}$. Therefore the series converges, and
+\[
+  \frac{2i}\pi\sum_{n=1}^\infty(-1)^n\frac{n\sin bn}{a^2-n^2}-\frac{i\sin ba}{\sin\pi a}=0 .
+\]
+Multiply by $\frac\pi{2i}$.
 
 \begin{stexercise}{12.19}{The cotangent}
-For $\xi\notin\Z$, show
-$\pi\cot\pi\xi=\frac1\xi+\sum_{n\ge1}\frac{2\xi}{\xi^2-n^2}$.
+For $\xi\notin\Z$ show that $\displaystyle\pi\cot\pi\xi=\frac1\xi+\sum_{n=1}^\infty\frac{2\xi}{\xi^2-n^2}$, with the help of
+the function $\frac1{z-\xi}+\frac1z$.
 \end{stexercise}
 \solutionhead
-We integrate $\pi\cot\pi z\cdot f(z)$ with $f(z)=\frac1{z-\xi}-\frac1z
-  =\frac\xi{z(z-\xi)}$, which is $O(\abs z^{-2})$. (With the printed
-$+\frac1z$ the same computation works, because $\int_{Q_N}\frac{\pi\cot\pi
-z}z\dd z=0$: the residues of $\frac{\pi\cot\pi z}z$ are $0$ at $0$
-and $\pm\frac1n$ at $\pm n$.) On $Q_N$ (vertices
-$(N+\frac12)(\pm1\pm i)$, $N>\abs\xi$), $\abs{\cot\pi z}\le B$
-(Lemma~\bookref{residues:lem:cot-square}), so
-$\bigl\lvert\int_{Q_N}\frac{\pi\cot\pi z}{z(z-\xi)}\dd z\bigr\rvert\le\frac{\pi
-B\cdot8(N+\frac12)}{(N+\frac12)(N+\frac12-\abs\xi)}\to0$.
-Residues of $h(z)=\frac{\pi\cot\pi z}{z(z
-  -\xi)}$: at $\xi$, $\frac{\pi\cot\pi\xi}\xi$; at $n\ne0$,
-  $\frac1{n(n-\xi)}$ ($\pi\cot\pi z$ has residue $1$ at
-integers); at $0$, from $\pi\cot\pi z=\frac1z-\frac{\pi^2z}3+\cdots$ and
-$\frac1{z-\xi}=-\frac1\xi-\frac z{\xi^2}-\cdots$,
-the coefficient of $z^{-1}$ in
-$\bigl(\frac1{z^2}-\frac{\pi^2}3+\cdots\bigr)\bigl(-\frac1\xi-\frac
-z{\xi^2}-\cdots\bigr)$, which is $-\frac1{\xi^2}$. Pairing
-$\pm n$: $\frac1{n(n-\xi)}+\frac1{n(n+\xi)}=\frac2{n^2-\xi^2}$. So
+We take $\frac1{z-\xi}-\frac1z=\frac\xi{z(z-\xi)}$ instead, because this function is at most $\frac{\text{const}}{\abs z^2}$ for
+large $\abs z$. (The printed sum gives the same result: on the squares below, $\int_{Q_N}\frac{\pi\cot\pi z}z\dd z=0$, because the
+function is even and the square is symmetric about $0$.)
+
+Let $h(z)=\frac{\pi\cot\pi z}{z(z-\xi)}$, and let $Q_N$ be the square with the vertices
+$\bigl(N+\frac12\bigr)(\pm1\pm i)$, $N>\abs\xi$.
+
+\emph{The integral tends to $0$.} On $Q_N$, $\abs{\cot\pi z}\le B$ with a constant $B$ that does not depend on $N$ (Section~12.4;
+Lemma~\bookref{residues:lem:cot-square} of the book), $\abs z\ge N$ and $\abs{z-\xi}\ge N-\abs\xi$. So
 \[
-  0=\frac{\pi\cot\pi\xi}\xi-\frac1{\xi^2}+\sum_{n\ge1}\frac2{n^2
-    -\xi^2},\qquad\text{that is}\qquad
-  \pi\cot\pi\xi=\frac1\xi+\sum_{n\ge1}\frac{2\xi}{\xi^2-n^2}.
+  \Bigl\lvert\int_{Q_N}h(z)\dd z\Bigr\rvert\le\frac{\pi B\,(8N+4)}{N(N-\abs\xi)}\longrightarrow0 .
 \]
 
-\begin{stexercise}{12.20}{The sine product}
-Deduce $\log\sin\pi z=\log\pi z+\sum\log(1-\frac{z^2}{n^2})$
-and $\sin\pi z=\pi z\prod_{n\ge1}(1-\frac{z^2}{n^2})$.
-\end{stexercise}
-\solutionhead
-Let $D=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$, a domain
-star-shaped about $0$. On $D$, $s(z)=\frac{\sin\pi z}{\pi z}$
-(with $s(0)=1$) is holomorphic and non-zero, so
-it has a logarithm $\ell$ with $\ell(0)=0$, and
-$\ell'=\frac{s'}s=\pi\cot\pi z-\frac1z$. Likewise $1-\frac{z^2}{n^2}\ne0$
-on $D$; let $L_n$ be its logarithm with $L_n(0)=0$, so
-$L_n'(z)=\frac{2z}{z^2-n^2}$. By Exercise~12.19,
-$\ell'=\sum_nL_n'$, uniformly on compact subsets of $D$;
-integrating along the segment $[0,z]\subseteq D$
-gives $\ell(z)=\sum_nL_n(z)$, the logarithmic formula
-(with the branches normalised by $\log1=0$). Exponentiating,
-$s(z)=\lim_N\prod_{n\le N}(1-\frac{z^2}{n^2})$ on
-$D$. The product converges for every $z\in\C$,
-uniformly on compact sets, to an entire
-function (book Theorem~\bookref{entire:thm:holomorphic-product},
-as $\sum\frac{\abs z^2}{n^2}<\infty$); both
-sides of $\sin\pi z=\pi z\prod(1-\frac{z^2}{n^2})$
-are entire and agree on $D$, so they agree on $\C$.
+\emph{The residues.}
+\begin{itemize}
+  \item At $\xi$: $\frac{\pi\cot\pi\xi}\xi$.
+  \item At an integer $n\ne0$, where $\pi\cot\pi z$ has the residue $1$: $\frac1{n(n-\xi)}$. For $n$ and $-n$ together:
+        $\frac1{n(n-\xi)}+\frac1{n(n+\xi)}=\frac2{n^2-\xi^2}$.
+  \item At $0$, a double pole: $z\,\pi\cot\pi z=1-\frac{\pi^2z^2}3-\cdots$ and
+        $\frac1{z-\xi}=-\frac1\xi-\frac z{\xi^2}-\cdots$. The residue is the coefficient of $z$ in the product:
+        $-\frac1{\xi^2}$.
+\end{itemize}
+The sum of the residues inside $Q_N$ tends to $0$:
+\[
+  \frac{\pi\cot\pi\xi}\xi-\frac1{\xi^2}+\sum_{n=1}^\infty\frac2{n^2-\xi^2}=0 .
+\]
+Multiply by $\xi$.
 
-\begin{stexercise}{12.21}{$e^z=az^n$}
-If $\abs a>e$, show $e^z=az^n$ has $n$ roots in $\abs z<1$.
+\begin{stexercise}{12.20}{The product of the sine}
+Integrate the formula of Exercise~12.19 to show that
+$\log\sin\pi z=\log\pi z+\sum_{n=1}^\infty\log\bigl(1-\frac{z^2}{n^2}\bigr)$, with $\log1=0$ in each term of the sum, and deduce
+$\sin\pi z=\pi z\prod_{n=1}^\infty\bigl(1-\frac{z^2}{n^2}\bigr)$.
 \end{stexercise}
 \solutionhead
-On $\abs z=1$, $\abs{e^z}=e^{\Re z}\le e<\abs a=\abs{az^n}$.
-By Rouché, $az^n-e^z$ has as many zeros in $\abs z<1$ as
-$az^n$, namely $n$.
+\emph{The domain.} Let $D=\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$. It is star-shaped with respect to $0$. On $D$ the
+functions
+\[
+  s(z)=\frac{\sin\pi z}{\pi z}\quad(s(0)=1)\qquad\text{and}\qquad 1-\frac{z^2}{n^2}
+\]
+are holomorphic without zeros. So they have holomorphic logarithms on $D$; let $\ell$ and $L_n$ be those with the value $0$ at
+$0$.
+
+\emph{The derivatives} are
+\[
+  \ell'(z)=\frac{s'(z)}{s(z)}=\pi\cot\pi z-\frac1z,\qquad L_n'(z)=\frac{2z}{z^2-n^2} .
+\]
+By Exercise~12.19, $\ell'=\sum_nL_n'$. The convergence is uniform on compact subsets of $D$, because for $\abs z\le\rho$ and
+$n\ge2\rho$ the term is at most $\frac{2\rho}{n^2-\rho^2}\le\frac{8\rho}{3n^2}$.
+
+\emph{Integration.} Integrating along the segment $[0,z]\subseteq D$ term by term, we get $\ell(z)=\sum_{n\ge1}L_n(z)$. This is the
+formula with the logarithms, where $\log\sin\pi z-\log\pi z$ stands for $\ell(z)$.
+
+\emph{The product.} Take exponentials: for $z\in D$,
+\[
+  s(z)=\lim_{N\to\infty}\prod_{n=1}^N\Bigl(1-\frac{z^2}{n^2}\Bigr) .
+\]
+The product converges on all of $\C$ to an entire function, because $\sum\frac{\abs z^2}{n^2}$ converges uniformly on compact
+sets (Theorem~\bookref{entire:thm:holomorphic-product} of the book). So both sides of
+$\sin\pi z=\pi z\prod\bigl(1-\frac{z^2}{n^2}\bigr)$ are entire, and they are equal on $D$; by the identity theorem they are equal on $\C$.
+
+\begin{stexercise}{12.21}{The equation $e^z=az^n$}
+If $\abs a>e$, show that $e^z=az^n$ has $n$ roots with $\abs z<1$.
+\end{stexercise}
+\solutionhead
+Let $f(z)=az^n$ and $g(z)=az^n-e^z$. On $\abs z=1$,
+\[
+  \abs{f(z)-g(z)}=\abs{e^z}=e^{\Re z}\le e<\abs a=\abs{f(z)} .
+\]
+By Rouché's theorem, $g$ has as many zeros in $\abs z<1$ as $f$, that is $n$, counted with multiplicity.
 
 \begin{stexercise}{12.22}{Zeros in the unit disc}
-(i) $z^9-2z^6+z^2-8z-2$; (ii) $2z^5-z^3+3z^2-z+8$; (iii) $z^4-5z+1$.
+Find the number of zeros inside the unit circle of (i) $z^9-2z^6+z^2-8z-2$; (ii) $2z^5-z^3+3z^2-z+8$; (iii) $z^4-5z+1$.
 \end{stexercise}
 \solutionhead
-Rouché on $\abs z=1$ against the dominant term. (i)
-$\abs{z^9-2z^6+z^2-2}\le6<8=\abs{8z}$: one zero.
-(ii) $\abs{2z^5-z^3+3z^2-z}\le7<8$: no zeros.
-(iii) $\abs{z^4+1}\le2<5=\abs{5z}$: one zero.
+In each case one term is larger on $\abs z=1$ than the sum of the others, and we apply Rouché's theorem with this term as $f$.
+
+(i) $\abs{z^9-2z^6+z^2-2}\le1+2+1+2=6<8=\abs{-8z}$: one zero, like $-8z$.
+
+(ii) $\abs{2z^5-z^3+3z^2-z}\le2+1+3+1=7<8$: no zero, like the constant $8$.
+
+(iii) $\abs{z^4+1}\le2<5=\abs{-5z}$: one zero, like $-5z$.
 
 \begin{stexercise}{12.23}{Zeros in another disc}
-How many zeros of $z^4+4z^3+6z^2-4z+3$ lie in $\abs{z-1}<1$?
+How many zeros of $z^4+4z^3+6z^2-4z+3$ are in the disc $\abs{z-1}<1$?
 \end{stexercise}
 \solutionhead
-Two. With $w=z-1$ the polynomial is $q(w)=w^4+8w^3+24w^2+24w+10$. Compare
-$g(w)=24w^2+24w+10$ with $q-g=w^3(w+8)$ on
-$\abs w=1$. Writing $w=e^{i\theta}$, $c=\cos\theta$:
-\begin{align*}
-  \abs{g}^2&=\abs{24w+24+10\bar w}^2=(34c+24)^2+14^2(1-c^2)=960c^2+1632c+772,\\
-  \abs{q-g}^2&=\abs{w+8}^2=65+16c,
-\end{align*}
-and $\abs g^2-\abs{q-g}^2=960c^2+1616c+707>0$ for all $c$ (its discriminant
-$1616^2-4\cdot960\cdot707<0$). By Rouché, $q$ has as
-many zeros in $\abs w<1$ as $g$. The roots of $g$
-are $-\frac12\pm i\frac{\sqrt6}6$, of modulus
-$\sqrt{5/12}<1$. So there are two zeros.
-
-\begin{stexercise}{12.24}{Zeros of truncated $e^{1/z}$}
-Show that for each $\varepsilon>0$ and all large $n$, the zeros
-of $\sum_{k=0}^n\frac1{k!z^k}$ lie in $\abs z<\varepsilon$.
-\end{stexercise}
-\solutionhead
-With $w=\frac1z$ the function is $e_n(w)=\sum_{k\le n}\frac{w^k}{k!}$,
-and $z$ is a zero iff $w$ is a zero of $e_n$. On
-$K=\{\abs w\le\frac1\varepsilon\}$, $\abs{e^w}\ge e^{-1/\varepsilon}$,
-and $e_n\to e^w$ uniformly on $K$. So for $n$ large,
-$\abs{e_n(w)-e^w}<e^{-1/\varepsilon}\le\abs{e^w}$
-on $K$, and $e_n$ has no zero in $K$. Every zero $w$ has
-$\abs w>\frac1\varepsilon$, that is $\abs z<\varepsilon$.
-
-\begin{stexercise}{12.25}{The Grace--Heawood theorem}
-If $p$ has degree $n\ge2$ and $p(z_1)=p(z_2)=0$,
-$z_1\ne z_2$, show $p'$ has a zero in the disc with
-centre $\frac12(z_1+z_2)$ and radius $\frac12\abs{z_1-z_2}\cot\frac\pi n$.
-\end{stexercise}
-\solutionhead
-This is a known hard theorem (Grace 1902,
-Heawood 1907), well beyond the chapter; the
-proof below uses one result from the geometry
-of polynomials. By an affine change of
-variable, take $z_1=-1$, $z_2=1$; we show $p'$ has
-a zero with $\abs\zeta\le R=\cot\frac\pi n$. Write
-$p'(z)=c\prod_{k=1}^{n-1}(z-\zeta_k)$.
-Since $p(1)-p(-1)=\int_{-1}^1p'(t)\dd t=0$,
+Two. Let $w=z-1$. Expanding the powers of $w+1$, the polynomial becomes
 \[
-  \Phi(\zeta_1,\dots,\zeta_{n-1})=0,\qquad\text{where}\quad
-  \Phi(w_1,\dots,w_{n-1})=\int_{-1}^1\prod_k(t-w_k)\dd t .
+  q(w)=w^4+8w^3+24w^2+24w+10 .
 \]
-$\Phi$ is symmetric, of degree $1$ in each
-variable, and of total degree $n-1$ (the
-coefficient of $w_1\cdots w_{n-1}$ is $2(-1)^{n-1}\ne0$).
-The \emph{Grace--Walsh--Szeg\H o coincidence theorem}
-(see Marden, \emph{Geometry of Polynomials},
-or Rahman and Schmeisser, \emph{Analytic
-Theory of Polynomials}) says: for such a
-$\Phi$ and any circular region $C$ (open or
-closed disc, half-plane, or exterior of a disc)
-containing all the $w_k$, there is $w\in C$
-with $\Phi(w_1,\dots,w_{n-1})=\Phi(w,\dots,w)$.
+We compare it on $\abs w=1$ with $f(w)=24w^2+24w+10$.
 
-Suppose all $\abs{\zeta_k}>R$, and take $C=\{\abs w>R\}$. Then
-$0=\Phi(\zeta,\dots,\zeta)=\frac{(1-\zeta)^n-(-1-\zeta)^n}n$ for some
-$\zeta\in C$. So $\bigl(\frac{\zeta-1}{\zeta+1}\bigr)^n=1$,
-$\frac{\zeta-1}{\zeta+1}=\omega=e^{2\pi ik/n}$ with $1\le k\le n-1$, and
-$\zeta=\frac{1+\omega}{1-\omega}=i\cot\frac{\pi k}n$, of modulus
-$\le\cot\frac\pi n=R$: a contradiction. So some $\abs{\zeta_k}\le R$.
+Let $w=c+is$ with $c^2+s^2=1$. Since $\conj w=\frac1w$, $\abs{f(w)}=\abs{24w+24+10\conj w}$, and
+\begin{align*}
+  \abs{f(w)}^2&=(34c+24)^2+(14s)^2=(34c+24)^2+196(1-c^2)=960c^2+1632c+772,\\
+  \abs{q(w)-f(w)}^2&=\abs{w^3(w+8)}^2=\abs{w+8}^2=65+16c .
+\end{align*}
+The difference is $960c^2+1616c+707$. Its discriminant $1616^2-4\cdot960\cdot707=-103\,424$ is negative, so the difference is
+positive for all $c$. Hence $\abs{q-f}<\abs f$ on the circle.
 
-The radius is the best possible: for $\zeta=i\cot\frac\pi n$,
-$p(z)=(z-\zeta)^n-(-1-\zeta)^n$ vanishes at $\pm1$
-(as $(1-\zeta)^n=(-1-\zeta)^n$ by the
-computation above) and $p'=n(z-\zeta)^{n-1}$.
+By Rouché's theorem, $q$ has as many zeros in $\abs w<1$ as $f$. The zeros of $f$ are
+$-\frac12\pm\frac{\sqrt6}6i$, with the modulus $\sqrt{\frac14+\frac16}=\sqrt{\frac5{12}}<1$. So there are two.
+
+\begin{stexercise}{12.24}{Zeros close to $0$}
+Show that for every $\eps>0$ and all sufficiently large $n$, the function $\sum_{k=0}^n\frac1{k!\,z^k}$ has all its zeros in the disc
+$\abs z<\eps$.
+\end{stexercise}
+\solutionhead
+Let $w=\frac1z$ and $e_n(w)=\sum_{k=0}^n\frac{w^k}{k!}$. We must show that, for large $n$, $e_n$ has no zero in the closed disc
+$K=\{\abs w\le\frac1\eps\}$.
+
+On $K$, $\abs{e^w}=e^{\Re w}\ge e^{-1/\eps}$, and $e_n(w)\to e^w$ uniformly. So for all large $n$
+\[
+  \abs{e_n(w)-e^w}<e^{-1/\eps}\le\abs{e^w}\qquad(w\in K),
+\]
+and therefore $e_n(w)\ne0$ on $K$. Every zero $w$ of $e_n$ has $\abs w>\frac1\eps$, that is $\abs z<\eps$.
+
+\begin{stexercise}{12.25}{A zero of the derivative}
+Let $p$ be a polynomial of degree $n\ge2$ with $p(z_1)=p(z_2)=0$, $z_1\ne z_2$. Show that $p'$ has a zero in the closed disc with the
+centre $\frac12(z_1+z_2)$ and the radius $\frac12\abs{z_1-z_2}\cot\frac\pi n$.
+\end{stexercise}
+\solutionhead
+This theorem of Grace (1902) and Heawood (1907) is much harder than the other exercises, and the residue theorem does not help. We
+give a complete proof. Its main tool is a lemma of Laguerre on the zeros of polynomials.
+
+\emph{Step 1: a normal form.} Put $z=\frac{z_1+z_2}2+\frac{z_2-z_1}2u$. In the variable $u$ the two zeros are $-1$ and $1$, and the
+disc is $K=\{\abs u\le\rho\}$ with $\rho=\cot\frac\pi n$. So we may assume $z_1=-1$, $z_2=1$.
+
+Let $m=n-1$ and $p'(t)=c\prod_{k=1}^m(t-\zeta_k)$. We have to show that some $\zeta_k$ is in $K$. We start from
+\[
+  0=p(1)-p(-1)=\int_{-1}^1p'(t)\dd t .
+\]
+
+\emph{Step 2: a function of $m$ variables.} Let
+\[
+  \Phi(w_1,\dots,w_m)=\int_{-1}^1(t-w_1)\cdots(t-w_m)\dd t .
+\]
+This is a polynomial that is symmetric in the $m$ variables, and of the form $A+Bw_k$ in each variable $w_k$. By Step~1,
+$\Phi(\zeta_1,\dots,\zeta_m)=0$.
+
+With equal variables,
+\[
+  F(w)=\Phi(w,\dots,w)=\int_{-1}^1(t-w)^{n-1}\dd t=\frac{(1-w)^n-(-1-w)^n}n .
+\]
+
+\emph{Step 3: all zeros of $F$ are in $K$.} Let $F(w)=0$. Then $w\ne1$, since $F(1)=-\frac{(-2)^n}n$. So
+$\omega=\frac{w+1}{w-1}$ satisfies $\omega^n=1$. Moreover $\omega\ne1$, hence $\omega=e^{2\pi ik/n}$ with
+$1\le k\le n-1$, and
+\[
+  w=\frac{\omega+1}{\omega-1}=-i\cot\frac{\pi k}n,\qquad \abs w\le\cot\frac\pi n=\rho .
+\]
+The degree of $F$ is $m$: the coefficient of $w^{n-1}$ is $2(-1)^{n-1}$.
+
+\emph{Step 4: Laguerre's lemma. Let $f$ be a polynomial of degree $m\ge1$ with all its zeros in the closed disc $K$, and let $\zeta\notin K$.
+Then $f_1(z)=mf(z)+(\zeta-z)f'(z)$ has the degree $m-1$, and all its zeros are in $K$.}
+
+\emph{The degree.} Let $f(z)=Cz^m+C_1z^{m-1}+\cdots$, with the zeros $a_1,\dots,a_m$; so $C_1=-C\sum a_j$. In $f_1$ the coefficient of
+$z^m$ is $mC-mC=0$. The coefficient of $z^{m-1}$ is
+\[
+  mC_1+m\zeta C-(m-1)C_1=C_1+m\zeta C=mC\Bigl(\zeta-\frac1m\sum_ja_j\Bigr) .
+\]
+The mean of the $a_j$ is in the convex set $K$, and $\zeta$ is not, so this coefficient is not $0$.
+
+\emph{The zeros.} Suppose $f_1(z)=0$ with $z\notin K$. Then $f(z)\ne0$, and $z\ne\zeta$, since $f_1(\zeta)=mf(\zeta)\ne0$. Dividing by
+$f(z)$,
+\[
+  \frac1{z-\zeta}=\frac1m\cdot\frac{f'(z)}{f(z)}=\frac1m\sum_{j=1}^m\frac1{z-a_j} .
+\]
+The Möbius map $T(u)=\frac1{z-u}$ has its pole $z$ outside $K$; therefore it maps the disc $K$ onto a closed disc $T(K)$. (If $K$ is one
+point, so is $T(K)$.) The right side is the mean of the points $T(a_j)$ of the convex set $T(K)$. So $T(\zeta)\in T(K)$, and $\zeta\in K$,
+because $T$ is one-to-one. This is a contradiction.
+
+\emph{Step 5: conclusion.} Suppose that no $\zeta_k$ is in $K$. Let $F_1(w)=\Phi(\zeta_1,w,\dots,w)$.
+
+Since $\Phi$ has the form $A+Bw_1$ in the first variable,
+$F_1(w)=F(w)+(\zeta_1-w)\frac{\partial\Phi}{\partial w_1}(w,\dots,w)$. Since $\Phi$ is symmetric, the chain rule gives
+$F'(w)=m\,\frac{\partial\Phi}{\partial w_1}(w,\dots,w)$. Hence
+\[
+  mF_1(w)=mF(w)+(\zeta_1-w)F'(w) .
+\]
+By Steps~3 and~4, $F_1$ has the degree $m-1$, and all its zeros are in $K$.
+
+The function $\Phi(\zeta_1,w_2,\dots,w_m)$ is again symmetric, and of degree at most $1$ in each variable. We repeat the argument with
+$\zeta_2$, then with $\zeta_3$, and so on. After $m$ steps we find that $\Phi(\zeta_1,\dots,\zeta_m)$ has the degree $0$: it is a constant
+different from $0$. This contradicts Step~2. Therefore some $\zeta_k$ is in $K$.
+
+\emph{The radius cannot be smaller.} Let $\zeta=i\cot\frac\pi n$, a zero of $F$. Then $(1-\zeta)^n=(-1-\zeta)^n$, so the polynomial
+$p(z)=(z-\zeta)^n-(1-\zeta)^n$ has the zeros $1$ and $-1$. The only zero of $p'(z)=n(z-\zeta)^{n-1}$ is $\zeta$, on the boundary of the
+disc.
 
 \begin{stexercise}{12.26}{Residues in reverse}
-Show that the residue of $\tan^{p-1}\pi z$ at $\frac12$ is
-$(-1)^{p/2}\pi^{-1}$, using the rectangle $-iR$, $1-iR$,
-$1+iR$, $iR$.
+Let $p\ge2$ be an even integer. Show that the residue of $\tan^{p-1}\pi z$ at $\frac12$ is $\frac{(-1)^{p/2}}\pi$: integrate round the rectangle
+with the vertices $-iR$, $1-iR$, $1+iR$, $iR$, and let $R\to\infty$.
 \end{stexercise}
 \solutionhead
-$g(z)=\tan^{p-1}\pi z$ has period $1$, so the
-integrals over the two vertical sides (traversed
-in opposite directions) cancel. Inside, the
-only pole is $\frac12$. As $\Im z\to+\infty$,
-$\tan\pi z=-i\frac{e^{2\pi iz}-1}{e^{2\pi iz}+1}\to i$, and as
-$\Im z\to-\infty$, $\tan\pi z\to-i$, uniformly in $\Re z$. So the
-bottom side (from $-iR$ to $1-iR$) tends to
-$(-i)^{p-1}$ and the top side (from $1+iR$ to $iR$)
-to $-i^{p-1}$:
-\[
-  \operatorname{res}\bigl(\tan^{p-1}\pi
-  z,\tfrac12\bigr)=\frac{(-i)^{p-1}-i^{p-1}}{2\pi i}.
-\]
-For $p$ odd this is $0$ (as it must be: near $\frac12$,
-$\tan^{p-1}\pi z=\cot^{p-1}\pi(z-\frac12)$ is even in $z-\frac12$).
-For $p=2m+2$ it is
-$\frac{-2i\cdot i^{2m}}{2\pi i}=\frac{(-1)^{m+1}}\pi=\frac{(-1)^{p/2}}\pi$.
+Let $g(z)=\tan^{p-1}\pi z$. Inside the rectangle the only pole is $\frac12$.
 
-\begin{stexercise}{12.27}{Logarithmic integrals}
-Show (i) $\int_0^\infty\frac{\log x}{1+x^2}\dd x=0$; (ii)
-$\int_0^\infty\frac{\log x}{(1+x^2)^2}\dd x=-\frac\pi4$.
+\emph{The vertical sides} cancel, because $g(z+1)=g(z)$ and the two sides are run through in opposite directions.
+
+\emph{The horizontal sides.} We have
+\[
+  \tan\pi z=\frac1i\cdot\frac{e^{2\pi iz}-1}{e^{2\pi iz}+1} .
+\]
+As $\Im z\to\infty$, $e^{2\pi iz}\to0$ and $\tan\pi z\to-\frac1i=i$. As $\Im z\to-\infty$, $\abs{e^{2\pi iz}}\to\infty$ and
+$\tan\pi z\to\frac1i=-i$. Both limits are uniform in $\Re z$.
+
+The lower side goes from $-iR$ to $1-iR$, and its integral tends to $(-i)^{p-1}$. The upper side goes from $1+iR$ to $iR$, and its integral tends
+to $-i^{p-1}$. So
+\[
+  2\pi i\operatorname{res}\bigl(g,\tfrac12\bigr)=(-i)^{p-1}-i^{p-1} .
+\]
+For even $p$, $p-1$ is odd and the right side is $-2i^{p-1}$. Hence the residue is
+$-\frac{2i^{p-1}}{2\pi i}=-\frac{i^{p-2}}\pi=\frac{i^p}\pi=\frac{(-1)^{p/2}}\pi$.
+
+(For odd $p$ the right side is $0$, and the residue is $0$.)
+
+\begin{stexercise}{12.27}{Two integrals with a logarithm}
+Show that (i) $\int_0^\infty\frac{\log x}{1+x^2}\dd x=0$; (ii) $\int_0^\infty\frac{\log x}{(1+x^2)^2}\dd x=-\frac\pi4$.
 \end{stexercise}
 \solutionhead
-(i) is Exercise~12.5(iii). (ii) The same contour
-and branch $L$, with $g(z)=\frac{L(z)}{(1+z^2)^2}$,
-give $2I+i\pi\int_0^\infty\frac{\dd x}{(1+x^2)^2}=2\pi
-i\operatorname{res}(g,i)$, where $\int_0^\infty\frac{\dd
-x}{(1+x^2)^2}=\frac\pi4$ (residue $-\frac i4$ of $\frac1{(1+z^2)^2}$ at
-$i$). By Exercise~12.3,
+(i) This is Exercise~12.5~(iii).
+
+(ii) We use the same contour (\cref{st12:fig:contours}, left) and the same branch $L$, with $g(z)=\frac{L(z)}{(1+z^2)^2}$. The two half circles
+contribute $0$ in the limit, as before.
+
+\emph{The residue at $i$,} a double pole. By Exercise~12.3 it is the derivative of $\frac{L(z)}{(z+i)^2}$ at $i$:
 \[
-  \operatorname{res}(g,i)=\frac
-  d{dz}\frac{L(z)}{(z+i)^2}\Big|_i=\frac1{z(z+i)^2}-\frac{2L(z)}{(z+i)^3}\Big|_i
-    =\frac1{-4i}-\frac{i\pi}{-8i}=\frac i4+\frac\pi8.
+  \frac1{z(z+i)^2}-\frac{2L(z)}{(z+i)^3}\ \Big|_{z=i}
+  =\frac1{i\cdot(-4)}-\frac{2\cdot\frac{i\pi}2}{-8i}=\frac i4+\frac\pi8 .
 \]
-So $2I+\frac{i\pi^2}4=2\pi i(\frac i4+\frac\pi8)=-\frac\pi2+\frac{i\pi^2}4$,
-and $I=-\frac\pi4$.
+
+\emph{The segments.} Let $I$ be the integral (ii) and $J_0=\int_0^\infty\frac{\dd x}{(1+x^2)^2}$. On the negative axis $L(-x)=\log x+i\pi$, so
+\[
+  2I+i\pi J_0=2\pi i\Bigl(\frac i4+\frac\pi8\Bigr)=-\frac\pi2+\frac{i\pi^2}4 .
+\]
+The numbers $I$ and $J_0$ are real. The real parts give $I=-\frac\pi4$. (The imaginary parts give $J_0=\frac\pi4$.)
