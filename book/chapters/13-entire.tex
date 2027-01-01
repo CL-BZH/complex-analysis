@@ -224,7 +224,8 @@ The bracket is at most of order $m^{-3/2}$:
   =\frac1{\sqrt{2m}\sqrt{2m+1}\,(\sqrt{2m+1}+\sqrt{2m})}
   \le\frac1{2(2m)^{3/2}} .
 \]
-The last fraction is larger: $\frac1{\sqrt{2m(2m+1)}}\ge\frac1{2m+1}$.
+These bounds have a finite sum over $m$. The last term of the product is larger:
+$\frac1{\sqrt{2m(2m+1)}}\ge\frac1{2m+1}$, and $\sum\frac1{2m+1}=\infty$.
 
 All the factors $1+a_n$ are positive; so, by $1+x\le e^x$,
 \[
@@ -1290,9 +1291,12 @@ on the right.}
 \end{center}
 
 Where is $1/\Gamma$ in the Weierstrass theorem? It is entire, with simple zeros at
-$0,-1,-2,\dots$; so $\frac1{\Gamma(z)}=ze^{g(z)}\prod_{k\ge1}E_1(-z/k)$ for some
-entire function $g$ (\cref{entire:rem:genus} with $p=1$ and $a_k=-k$). The next
-theorem finds $g$: it is a multiple of $z$.
+$0,-1,-2,\dots$. By \cref{entire:rem:genus} with $p=1$ and $a_k=-k$, the product
+$z\prod_{k\ge1}E_1(-z/k)$ is entire with the same zeros. As in the proof of
+\cref{entire:thm:weierstrass}~(ii), the quotient of the two functions extends to an
+entire function without zeros; so
+$\frac1{\Gamma(z)}=ze^{g(z)}\prod_{k\ge1}E_1(-z/k)$ for some entire function $g$.
+The next theorem finds $g$: it is a multiple of $z$.
 
 \begin{theorem}[Gauss's formula and the Weierstrass product]
 \label{entire:thm:gauss}
@@ -1450,9 +1454,11 @@ simplex $\{\theta_i>0,\ \sum\theta_i=1\}$ the density
   Z(\alpha)=\frac{\prod_i\Gamma(\alpha_i)}{\Gamma(\alpha_0)},\quad
   \alpha_0=\sum_i\alpha_i .
 \]
-The derivative of $\theta_i^{\alpha_i-1}$ with respect to $\alpha_i$ is
-$\theta_i^{\alpha_i-1}\log\theta_i$. Differentiating $\log Z(\alpha)$ therefore
-gives the expected log-probabilities
+The density has the integral $1$; so $Z(\alpha)$ is the integral of
+$\prod_i\theta_i^{\alpha_i-1}$ over the simplex. The derivative of
+$\theta_i^{\alpha_i-1}$ with respect to $\alpha_i$ is
+$\theta_i^{\alpha_i-1}\log\theta_i$. Differentiating $\log Z(\alpha)$ under the
+integral sign therefore gives the expected log-probabilities
 \[
   \mathbb E[\log\theta_i]=\frac{\partial\log Z}{\partial\alpha_i}(\alpha)
   =\psi(\alpha_i)-\psi(\alpha_0).
@@ -1633,7 +1639,8 @@ $k\ge0$. This extension is the only one, by the identity theorem, as for
 $\Gamma$ in \cref{entire:thm:gamma}.
 
 \emph{Step 5: the points $1-k=-m$ with $k\ge1$, $m=k-1\ge0$.} At these points the
-zero of $\frac1\Gamma$ cancels the pole of $H$. Near $-m$,
+zero of $\frac1\Gamma$ cancels the pole of $H$ (if $B_k=0$ there is no pole to
+cancel). Near $-m$,
 $H(s)=\frac{B_k}{k!}\cdot\frac1{s+m}+H_0(s)$ with $H_0$ holomorphic at
 $-m$, and $\frac1\Gamma$ has a simple zero at $-m$. So
 \[
@@ -1868,7 +1875,7 @@ differentiated term by term.}
 Show that $\Gamma(z)\Gamma(z+\frac12)=2^{1-2z}\sqrt\pi\,\Gamma(2z)$ for every
 $z\in\C$ such that $2z\notin\{0,-1,-2,\dots\}$.
 \hint{apply Gauss's formula to $\Gamma(z)$ and
-$\Gamma(z+\frac12)$ with $n$ factors, and to $\Gamma(2z)$
+$\Gamma(z+\frac12)$ with the same $n$, and to $\Gamma(2z)$
 with $2n+1$ in place of $n$; find the constant at $z=\frac12$.}
 \end{exercise}
 
