@@ -1,7 +1,7 @@
 % Essentials of Chapter 1: The Complex Plane
 \esschapter{ch:complex-plane}{The Complex Plane}{$\C$ is the plane $\R^2$
-made into a field. Moduli multiply and arguments add, so the $n$-th roots
-of a non-zero number are the vertices of a regular $n$-gon. Open connected
+made into a field. Moduli multiply and arguments add, so for $n\ge3$ the
+$n$-th roots of a non-zero number are the vertices of a regular $n$-gon. Open connected
 sets are exactly those in which any two points are joined by a staircase
 path, and locally constant functions on them are constant. Adding one
 point $\infty$ gives the Riemann sphere $\Chat$, a compact metric space on
@@ -55,7 +55,7 @@ $e^{i\theta}=\cos\theta+i\sin\theta$.
 
 \begin{essthm}[2]{Multiplication in polar form}{complex-plane:prop:polar-product}
 For real $\theta$, $\varphi$, $e^{i\theta}e^{i\varphi}=e^{i(\theta+
-\varphi)}$. Hence if $z=re^{i\theta}$ and $w=se^{i\varphi}$ with $r,s\ge0$,
+\varphi)}$. Hence if $z=re^{i\theta}$ and $w=se^{i\varphi}$ with $r,s>0$,
 then $zw=rs\,e^{i(\theta+\varphi)}$: moduli multiply and arguments add. In
 particular $(e^{i\theta})^n=e^{in\theta}$ for every $n\in\Z$ (de Moivre).
 \end{essthm}
@@ -65,7 +65,8 @@ Let $n\ge1$ and $w=se^{i\varphi}\ne0$ with $s>0$. The equation $z^n=w$ has
 exactly $n$ solutions, $z_k=s^{1/n}e^{i(\varphi+2k\pi)/n}$ for
 $k=0,\dots,n-1$, where $s^{1/n}$ is the positive real $n$-th root. The
 $n$-th roots of unity are $\omega^k$, $k=0,\dots,n-1$, with $\omega=e^{2\pi
-i/n}$: the vertices of a regular $n$-gon inscribed in the unit circle.
+i/n}$; for $n\ge3$ they are the vertices of a regular $n$-gon inscribed in the
+unit circle.
 \end{essthm}
 
 \begin{essex}[1]{Cube roots of $-8$}{complex-plane:ex:cube-roots}
@@ -99,10 +100,16 @@ bounded sequence in $\C$ has a convergent subsequence
 (Bolzano--Weierstrass).
 \end{essthm}
 
+\begin{essthm}[1]{Absolutely convergent series converge}{complex-plane:prop:absolute}
+Let $(z_n)_{n\ge0}$ be a sequence in $\C$ with $\sum_n\abs{z_n}<\infty$. Then
+the series $\sum_nz_n$ converges, and $\bigl\lvert\sum_{n\ge0}z_n\bigr\rvert
+\le\sum_{n\ge0}\abs{z_n}$.
+\end{essthm}
+
 \begin{essdef}[3]{Domain, polygonal path}{complex-plane:def:domain}
 A domain (or region) is a non-empty open connected subset of $\C$. A
-polygonal path is a finite chain of segments $[z_0,z_1]\cup\dots\cup
-[z_{n-1},z_n]$, where $[a,b]=\{(1-t)a+tb:t\in[0,1]\}$; a staircase path is a
+polygonal path from $z_0$ to $z_n$ is a finite chain of segments
+$[z_0,z_1]\cup\dots\cup[z_{n-1},z_n]$, where $[a,b]=\{(1-t)a+tb:t\in[0,1]\}$; a staircase path is a
 polygonal path whose segments are horizontal or vertical.
 \end{essdef}
 
@@ -129,6 +136,9 @@ $U\setminus A$ are open, and $A=U$ because $U$ is connected.
 Let $U$ be a domain and $f\colon U\to X$ a map into any set. If every
 point of $U$ has a disc around it on which $f$ is constant, then $f$ is
 constant on $U$.
+
+In particular, a continuous function $f\colon U\to\C$ with values in $\Z$ is
+constant on the domain $U$ (\bk{complex-plane:cor:integer-valued}).
 \end{essthm}
 
 \begin{essproof}[3]{The level set of $f(a)$ is open and closed}{complex-plane:prop:locally-constant}
@@ -223,7 +233,7 @@ particular it is a homeomorphism of $\Chat$.
         solution sets of $\alpha\abs z^2+\conj\beta z+\beta\conj
         z+\gamma=0$ with $\alpha,\gamma\in\R$, $\beta\in\C$ and
         $\abs\beta^2>\alpha\gamma$, so $z\mapsto1/z$ maps the family of
-        circles and lines of $\C\setminus\{0\}$ onto itself.
+        circles and lines, each without the point $0$, onto itself.
   \item \exr{complex-plane:exr:inversion}: on the sphere $S$, the inversion
         $J(z)=1/z$ of $\Chat$ (\bk{complex-plane:prop:inversion}) is a
         rotation.

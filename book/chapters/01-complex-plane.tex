@@ -53,8 +53,8 @@ the point $(0,1)$ will be a square root of $-1$.
 \label{complex-plane:thm:field}
 With these operations $\C$ is a field: addition and multiplication are
 associative and commutative, multiplication distributes over addition,
-$(0,0)$ and $(1,0)$ are neutral for addition and multiplication, every
-$(a,b)$ has the additive inverse $(-a,-b)$, and every $(a,b)\ne(0,0)$ has
+the two different elements $(0,0)$ and $(1,0)$ are neutral for addition and
+multiplication, every $(a,b)$ has the additive inverse $(-a,-b)$, and every $(a,b)\ne(0,0)$ has
 the multiplicative inverse
 \[
   (a,b)^{-1}=\Bigl(\frac a{a^2+b^2},\ \frac{-b}{a^2+b^2}\Bigr).
@@ -73,7 +73,7 @@ $(c,d)$. For associativity, expand both sides:
 \end{align*}
 and the two results agree term by term. Distributivity:
 $(a,b)\bigl((c,d)+(e,f)\bigr)=(a(c+e)-b(d+f),\ a(d+f)+b(c+e))$, which is
-$(ac-bd,ad+bc)+(ae-bf,af+be)$. Next $(1,0)(c,d)=(c,d)$. Finally, if
+$(ac-bd,ad+bc)+(ae-bf,af+be)=(a,b)(c,d)+(a,b)(e,f)$. Next $(1,0)(c,d)=(c,d)$. Finally, if
 $(a,b)\ne(0,0)$ then $a^2+b^2>0$ and
 \[
   (a,b)\Bigl(\frac a{a^2+b^2},\frac{-b}{a^2+b^2}\Bigr)
@@ -175,13 +175,19 @@ For $z,w\in\C$:
 \begin{proof}
 (i) With $z=x+iy$, $w=u+iv$: $zw=(xu-yv)+i(xv+yu)$, so
 $\conj{zw}=(xu-yv)-i(xv+yu)$, while
-$\conj z\,\conj w=(x-iy)(u-iv)=(xu-yv)-i(xv+yu)$. The other two identities
-are immediate. (ii) $z+\conj z=2x$ and $z-\conj z=2iy$; so $z=\conj z$ iff
-$y=0$. (iii)
-$(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2$; if $z\ne0$, $z\cdot\conj z/\abs z^2=1$.
+$\conj z\,\conj w=(x-iy)(u-iv)=(xu-yv)-i(xv+yu)$. For the sum,
+$\conj{z+w}=(x+u)-i(y+v)=(x-iy)+(u-iv)=\conj z+\conj w$; and
+$\conj{\conj z}=x-i(-y)=x+iy=z$.
+
+(ii) $z+\conj z=2x$ and $z-\conj z=2iy$; so $z=\conj z$ iff
+$y=0$.
+
+(iii) $(x+iy)(x-iy)=x^2-i^2y^2=x^2+y^2$; if $z\ne0$, $z\cdot\conj z/\abs z^2=1$.
+
 (iv) By (iii) and (i), $\abs{zw}^2=zw\,\conj{zw}=z\conj z\,w\conj w
 =\abs z^2\abs w^2$; take square roots of these non-negative numbers. And
 $\abs{\conj z}^2=x^2+(-y)^2=\abs z^2$.
+
 (v) $x^2\le x^2+y^2$ and $y^2\le x^2+y^2$.
 \end{proof}
 
@@ -222,7 +228,7 @@ $5\le3.16+2.24=5.40$.}
 \end{minipage}
 \end{center}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{complex-plane:thm:triangle}]
 By \cref{complex-plane:prop:rules},
 \[
   \abs{z+w}^2=(z+w)(\conj z+\conj w)=\abs z^2+z\conj w+\conj zw+\abs w^2
@@ -234,9 +240,13 @@ we get $\abs{z+w}^2\le(\abs z+\abs w)^2$, which is the first inequality.
 Equality holds iff $\Re(z\conj w)=\abs{z\conj w}$, that is, iff $z\conj w$ is
 a non-negative real number (for $u=z\conj w$, $\abs u^2=(\Re u)^2+(\Im u)^2$,
 so $\Re u=\abs u$ iff $\Im u=0$ and $\Re u\ge0$).
-If $w=0$ this always holds and $w=0\cdot z$. If
-$w\ne0$, then $z\conj w=t\ge0$ gives $z=tw/\abs w^2$, a non-negative multiple
-of $w$; conversely $z=sw$ with $s\ge0$ gives $z\conj w=s\abs w^2\ge0$.
+
+It remains to see that $z\conj w$ is a non-negative real number iff one of
+$z,w$ is a non-negative multiple of the other. If $z\conj w=t\ge0$ and
+$w\ne0$, then multiplying by $w$ gives $z\abs w^2=tw$, so
+$z=\frac t{\abs w^2}w$; and if $w=0$, then $w=0\cdot z$. Conversely, $z=sw$
+with $s\ge0$ gives $z\conj w=s\abs w^2\ge0$, and $w=sz$ with $s\ge0$ gives
+$z\conj w=s\,z\conj z=s\abs z^2\ge0$.
 
 For the second inequality, $\abs z=\abs{(z-w)+w}\le\abs{z-w}+\abs w$ gives
 $\abs z-\abs w\le\abs{z-w}$, and exchanging $z$ and $w$ gives
@@ -264,7 +274,7 @@ Let $z,w,a\in\C$ and $r\ge0$.
         When $r<\abs a$, the left inequality says that $z\ne0$ and
         $\frac1{\abs z}\le\frac1{\abs a-r}$: this is how a denominator is
         bounded from below.
-  \item \emph{Several terms.} For $z_1,\dots,z_n\in\C$,
+  \item \emph{Several terms.} For $n\ge1$ and $z_1,\dots,z_n\in\C$,
         $\abs{z_1+\dots+z_n}\le\abs{z_1}+\dots+\abs{z_n}$, by induction
         on $n$: $\abs{(z_1+\dots+z_{n-1})+z_n}\le
         \abs{z_1+\dots+z_{n-1}}+\abs{z_n}$.
@@ -300,11 +310,15 @@ $\Arg z$ is the unique argument in $(-\pi,\pi]$ (existence and uniqueness:
 That an argument exists, and that exactly one lies in $(-\pi,\pi]$, is a fact
 of real trigonometry: $z/\abs z=a+ib$ satisfies $a^2+b^2=1$, the map
 $\theta\mapsto(\cos\theta,\sin\theta)$ maps $(-\pi,\pi]$ bijectively onto
-the unit circle, and two arguments of $z$ differ by a multiple of $2\pi$
-because $\cos$ and $\sin$ have period exactly $2\pi$. (In
+the unit circle. Two arguments $\theta$ and $\varphi$ of $z$ differ by a
+multiple of $2\pi$: since $\cos$ and $\sin$ have the period $2\pi$, adding
+suitable multiples of $2\pi$ to $\theta$ and to $\varphi$ gives two arguments
+of $z$ in $(-\pi,\pi]$, which are equal. Conversely, $\theta+2k\pi$ with
+$k\in\Z$ is an argument of $z$ whenever $\theta$ is one. (In
 \cref{ch:power-series} the functions $\cos$, $\sin$ and the number $\pi$ are
-defined from power series and these facts are proved.) We use the
-abbreviation
+defined from power series and these facts are proved.)
+
+We use the abbreviation
 \[
   e^{i\theta}=\cos\theta+i\sin\theta\qquad(\theta\in\R),
 \]
@@ -314,8 +328,9 @@ So $z=\abs z e^{i\theta}$ for any argument $\theta$ of $z$.
 \begin{proposition}[Multiplication in polar form]
 \label{complex-plane:prop:polar-product}
 For real $\theta,\varphi$, $e^{i\theta}e^{i\varphi}=e^{i(\theta+\varphi)}$.
-Hence, if $z=re^{i\theta}$ and $w=se^{i\varphi}$, then
-$zw=rs\,e^{i(\theta+\varphi)}$: moduli multiply and arguments add. In
+Hence, if $z=re^{i\theta}$ and $w=se^{i\varphi}$ with $r,s>0$, then
+$zw=rs\,e^{i(\theta+\varphi)}$: moduli multiply and arguments add, that is,
+the sum of an argument of $z$ and an argument of $w$ is an argument of $zw$. In
 particular $(e^{i\theta})^n=e^{in\theta}$ for every $n\in\Z$ (de Moivre's
 formula).
 \end{proposition}
@@ -349,7 +364,7 @@ $z$ by the angle $\varphi$ and stretches it by the factor $s$.}
 \end{minipage}
 \end{center}
 
-\begin{proof}
+\begin{proof}[Proof of \cref{complex-plane:prop:polar-product}]
 By the addition formulas of real trigonometry,
 \begin{align*}
   e^{i\theta}e^{i\varphi}
@@ -357,7 +372,8 @@ By the addition formulas of real trigonometry,
     +i(\cos\theta\sin\varphi+\sin\theta\cos\varphi)\\
   &=\cos(\theta+\varphi)+i\sin(\theta+\varphi).
 \end{align*}
-The formula for $zw$ follows by commutativity. De Moivre's formula follows
+Hence $zw=re^{i\theta}\,se^{i\varphi}=rs\,e^{i\theta}e^{i\varphi}
+=rs\,e^{i(\theta+\varphi)}$. De Moivre's formula follows
 for $n\ge0$ by induction, and for $n=-m<0$ from
 $e^{i\theta}e^{-i\theta}=e^{0}=1$: $(e^{i\theta})^{-m}=(e^{-i\theta})^m=
 e^{-im\theta}$ by the case $m\ge0$ applied to $-\theta$.
@@ -366,22 +382,23 @@ e^{-im\theta}$ by the case $m\ge0$ applied to $-\theta$.
 \begin{intuition}
 Multiplication by a fixed $w=se^{i\varphi}\ne0$ is the composition of a
 rotation by the angle $\varphi$ and a dilation by the factor $s$: a
-\emph{similarity} of the plane fixing $0$. Multiplication by $i=e^{i\pi/2}$
+\emph{similarity} of the plane fixing $0$
+(\cref{complex-plane:fig:product}). Multiplication by $i=e^{i\pi/2}$
 is the rotation by a right angle; doing it twice gives the half-turn
 $z\mapsto-z$, which is why $i^2=-1$.
 \end{intuition}
 
 \begin{theorem}[$n$-th roots]
 \label{complex-plane:thm:roots}
-Let $n\ge1$ and $w=se^{i\varphi}\ne0$. The equation $z^n=w$ has exactly $n$
+Let $n\ge1$ and $w=se^{i\varphi}$ with $s>0$ and $\varphi\in\R$. The equation $z^n=w$ has exactly $n$
 solutions,
 \[
   z_k=s^{1/n}e^{i(\varphi+2k\pi)/n},\qquad k=0,1,\dots,n-1,
 \]
 where $s^{1/n}$ is the positive real $n$-th root of $s$. In particular the
 $n$-th roots of unity are $\omega^k$, $k=0,\dots,n-1$, with
-$\omega=e^{2\pi i/n}$, the vertices of a regular $n$-gon inscribed in the
-unit circle.
+$\omega=e^{2\pi i/n}$; for $n\ge3$ they are the vertices of a regular
+$n$-gon inscribed in the unit circle.
 \end{theorem}
 
 \begin{proof}
@@ -408,10 +425,11 @@ $z_k=2e^{i(\pi+2k\pi)/3}$. With the numbers:
 $z_0=2e^{i\pi/3}=2(\frac12+i\frac{\sqrt3}2)=1+i\sqrt3$,
 $z_1=2e^{i\pi}=-2$, and $z_2=2e^{5i\pi/3}=1-i\sqrt3$. Check:
 $(1+i\sqrt3)^2=1+2i\sqrt3-3=-2+2i\sqrt3$, and
-$(-2+2i\sqrt3)(1+i\sqrt3)=-2-2i\sqrt3+2i\sqrt3-6=-8$.
+$(-2+2i\sqrt3)(1+i\sqrt3)=-2-2i\sqrt3+2i\sqrt3-6=-8$. The three roots are
+drawn in \cref{complex-plane:fig:cube-roots}.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[scale=1.1]
   \draw[-{Stealth}] (-2.8,0) -- (2.8,0) node[right] {$\Re$};
@@ -436,8 +454,8 @@ follow by turns of $2\pi/3$.}
 
 \begin{pitfall}[$\Arg(zw)$ is not always $\Arg z+\Arg w$]
 \label{complex-plane:pit:arg-product}
-By \cref{complex-plane:prop:polar-product}, $\Arg z+\Arg w$ is \emph{an}
-argument of $zw$, but it need not be the principal one, because the sum of
+Let $z,w\ne0$. By \cref{complex-plane:prop:polar-product}, $\Arg z+\Arg w$
+is \emph{an} argument of $zw$, but it need not be the principal one, because the sum of
 two numbers of $(-\pi,\pi]$ can leave this interval. For
 $z=w=e^{2\pi i/3}$, $\Arg z+\Arg w=\frac{4\pi}3>\pi$, while
 $zw=e^{4\pi i/3}=e^{-2\pi i/3}$ has $\Arg(zw)=-\frac{2\pi}3$. In general
@@ -450,17 +468,27 @@ and $k=0$ exactly when $\Arg z+\Arg w\in(-\pi,\pi]$.
 \end{pitfall}
 
 \begin{mlthread}[Rotations as complex multiplication]
-Signal processing represents a sinusoid of amplitude $A$, frequency $\nu$
-and phase $\phi$ by the complex number $Ae^{i\phi}$ (a \emph{phasor}):
-delaying the signal multiplies the phasor by $e^{-2\pi i\nu\tau}$. The same
-idea appears in transformer models. \emph{Rotary position embeddings} group
-the coordinates of a query or key vector in pairs, read each pair as a
-complex number $q_j$, and multiply it by $e^{im\theta_j}$ at position $m$.
-Since $e^{im\theta}\conj{e^{in\theta}}=e^{i(m-n)\theta}$, the real part
-$\Re\bigl(q_je^{im\theta_j}\,\conj{k_je^{in\theta_j}}\bigr)$ of the
-inner product between a query at position $m$ and a key at position $n$
-depends on the positions only through $m-n$: the model sees relative
-positions, as a consequence of \cref{complex-plane:prop:polar-product}.
+Signal processing represents the sinusoid
+$t\mapsto A\cos(2\pi\nu t+\phi)=\Re\bigl(Ae^{i\phi}e^{2\pi i\nu t}\bigr)$, of
+amplitude $A>0$, frequency $\nu$ and phase $\phi$, by the complex number
+$Ae^{i\phi}$ (a \emph{phasor}). Delaying the signal by a time $\tau$ replaces
+$t$ by $t-\tau$, which multiplies the phasor by $e^{-2\pi i\nu\tau}$.
+
+The same idea appears in transformer models. \emph{Rotary position embeddings}
+(Su et al., \emph{RoFormer}, 2021) group the coordinates of a query vector and
+of a key vector in pairs, read the pairs of index $j$ as complex numbers $q_j$
+and $k_j$, and multiply $q_j$ by $e^{im\theta_j}$ when the query is at position
+$m$, and $k_j$ by $e^{in\theta_j}$ when the key is at position $n$.
+
+The dot product of two pairs $(a,b)$ and $(c,d)$ of real numbers is
+$ac+bd=\Re\bigl((a+ib)\conj{(c+id)}\bigr)$. So the dot product of the rotated
+query and the rotated key is
+\[
+  \sum_j\Re\bigl(q_je^{im\theta_j}\,\conj{k_je^{in\theta_j}}\bigr)
+  =\sum_j\Re\bigl(q_j\conj{k_j}\,e^{i(m-n)\theta_j}\bigr),
+\]
+by \cref{complex-plane:prop:polar-product}. For given $q_j$ and $k_j$ it
+depends on the positions only through the difference $m-n$.
 \end{mlthread}
 
 % =====================================================================
@@ -491,12 +519,15 @@ complement is $\{z:\abs{z-a}>r\}$, and for $z$ in the complement put
 $\rho=\abs{z-a}-r>0$; if $\abs{w-z}<\rho$, then
 $\abs{w-a}\ge\abs{z-a}-\abs{w-z}>\abs{z-a}-\rho=r$ (the two-sided bound,
 p.~\pageref{complex-plane:triangle-forms}); thus $\ball z\rho$ lies in
-the complement. Most sets are neither open nor closed. The set
-$E=\D\cup\{1\}$ is not open, because every disc $\ball1\rho$ contains the
+the complement.
+
+A set can be neither open nor closed. The set $E=\D\cup\{1\}$ is not open, because every disc $\ball1\rho$ contains the
 point $1+\frac\rho2\notin E$; and $E$ is not closed, because $i\notin E$
 while every disc $\ball i\rho$ with $\rho<2$ contains the point
 $(1-\frac\rho2)i\in\D\subseteq E$, so that no disc around $i$ lies in the
-complement of $E$. A set $E\subseteq\C$ is \emph{bounded} if
+complement of $E$.
+
+A set $E\subseteq\C$ is \emph{bounded} if
 $E\subseteq\ball0R$ for some $R>0$.
 
 \paragraph{Sequences.}
@@ -524,21 +555,47 @@ sequence has a convergent subsequence (Bolzano--Weierstrass).
 If $(z_n)$ is Cauchy, $(\Re z_n)$ and $(\Im z_n)$ are Cauchy sequences of
 real numbers, which converge to some $x$ and $y$ by completeness of $\R$;
 then $z_n\to x+iy$. The other two statements are those of $\R^2$
-(\topobook{}, Chapter~11).
+(\topobook{}, Theorems~11.7 and~5.25).
 \end{proof}
 
-A series $\sum_nz_n$ of complex numbers converges if its partial sums do. If
-$\sum_n\abs{z_n}<\infty$ the series is \emph{absolutely convergent}; it then
-converges, because its partial sums form a Cauchy sequence:
-$\abs{\sum_{k=m+1}^nz_k}\le\sum_{k=m+1}^n\abs{z_k}$ (the triangle inequality
-for $n-m$ terms, by induction), and the right side is small for large $m$
-because the partial sums of $\sum\abs{z_k}$ form a Cauchy sequence.
+A series $\sum_nz_n$ of complex numbers \emph{converges} if the sequence of its
+partial sums does; the limit is the \emph{sum} of the series. The series is
+\emph{absolutely convergent} if $\sum_n\abs{z_n}<\infty$.
+
+\bookroom{8\baselineskip}
+\begin{proposition}[Absolutely convergent series converge]
+\label{complex-plane:prop:absolute}
+Let $(z_n)_{n\ge0}$ be a sequence of complex numbers with
+$\sum_n\abs{z_n}<\infty$. Then the series $\sum_nz_n$ converges, and
+\[
+  \Bigl\lvert\sum_{n=0}^\infty z_n\Bigr\rvert\le\sum_{n=0}^\infty\abs{z_n}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $s_n=\sum_{k=0}^nz_k$ and $t_n=\sum_{k=0}^n\abs{z_k}$. For $m<n$, the
+triangle inequality for $n-m$ terms
+(p.~\pageref{complex-plane:triangle-forms}) gives
+\[
+  \abs{s_n-s_m}=\Bigl\lvert\sum_{k=m+1}^nz_k\Bigr\rvert
+  \le\sum_{k=m+1}^n\abs{z_k}=\abs{t_n-t_m}.
+\]
+The convergent sequence $(t_n)$ is a Cauchy sequence; hence $(s_n)$ is one.
+Therefore, by \cref{complex-plane:prop:complete}, $(s_n)$ converges to a number
+$s$. Finally $\abs{s_n}\le t_n\le\sum_{k=0}^\infty\abs{z_k}$ for every $n$, and
+$\abs{s_n}\to\abs s$, because $\bigl\lvert\abs{s_n}-\abs s\bigr\rvert
+\le\abs{s_n-s}$; so $\abs s\le\sum_{k=0}^\infty\abs{z_k}$.
+\end{proof}
+
+The converse is false: $\sum_{n\ge1}\frac{(-1)^{n+1}}n$ converges (alternating
+series) while $\sum_{n\ge1}\frac1n=\infty$.
 
 \paragraph{Limits and continuity.} Let $S\subseteq\C$, $f\colon S\to\C$ and
-$a$ a limit point of $S$. We write $\lim_{z\to a}f(z)=L$ if for every
+$a\in\C$ a limit point of $S$ (every disc around $a$ contains a point of $S$
+other than $a$). We write $\lim_{z\to a}f(z)=L$ if for every
 $\eps>0$ there is $\delta>0$ with $\abs{f(z)-L}<\eps$ whenever $z\in S$ and
 $0<\abs{z-a}<\delta$; $f$ is \emph{continuous} at $a\in S$ if
-$\lim_{z\to a}f(z)=f(a)$ (or $a$ is isolated in $S$). Writing
+$\lim_{z\to a}f(z)=f(a)$, or if $a$ is not a limit point of $S$. Writing
 $f=u+iv$ with $u=\Re f$ and $v=\Im f$ real-valued, $f$ is continuous iff
 $u$ and $v$ are, by the inequalities above. Sums, products, quotients
 (where the denominator does not vanish) and compositions of continuous
@@ -563,15 +620,25 @@ origin of \emph{branch cuts}.
 \end{pitfall}
 
 \paragraph{Connectedness.} Most theorems of complex analysis are stated on
-open sets that are in one piece.
+open sets that are in one piece. An open set $U\subseteq\C$ is
+\emph{connected} if it is not the union of two disjoint non-empty open sets
+(\topobook{}, Chapter~19).
 
 \begin{definition}[Domain]
 \label{complex-plane:def:domain}
 A \emph{domain} (or region) is a non-empty open connected subset of $\C$.
-A \emph{polygonal path} is a finite chain of segments
-$[z_0,z_1]\cup[z_1,z_2]\cup\dots\cup[z_{n-1},z_n]$, where
-$[a,b]=\{(1-t)a+tb:t\in[0,1]\}$.
+For $a,b\in\C$ the \emph{segment} from $a$ to $b$ is
+$[a,b]=\{(1-t)a+tb:t\in[0,1]\}$. A \emph{polygonal path} from $z_0$ to $z_n$ is
+a finite chain of segments
+$[z_0,z_1]\cup[z_1,z_2]\cup\dots\cup[z_{n-1},z_n]$, $n\ge1$; it \emph{joins}
+$z_0$ to $z_n$.
 \end{definition}
+
+A polygonal path from $z_0$ to $z_n$ is the image of a continuous map
+$\gamma\colon[0,1]\to\C$ with $\gamma(0)=z_0$ and $\gamma(1)=z_n$, which runs
+through the segments one after the other:
+$\gamma(t)=(k-nt)z_{k-1}+(nt-k+1)z_k$ for $\frac{k-1}n\le t\le\frac kn$,
+$k=1,\dots,n$.
 
 \begin{theorem}[Open connected sets are polygonally connected]
 \label{complex-plane:thm:polygonal}
@@ -585,25 +652,35 @@ Let $U$ be a non-empty open subset of $\C$. The following are equivalent:
 \end{theorem}
 
 \begin{proof}
-(iii)$\Rightarrow$(ii) is clear, and (ii)$\Rightarrow$(i) holds because a
-polygonal path is a path, and a path-connected space is connected
-(\topobook{}, Chapter~19).
+(iii)$\Rightarrow$(ii): a polygonal path whose segments are horizontal or
+vertical is a polygonal path.
 
-(i)$\Rightarrow$(iii). Fix $a\in U$ and let $A$ be the set of points of $U$
+(ii)$\Rightarrow$(i): by (ii), any two points of $U$ are joined by the
+continuous map $\gamma\colon[0,1]\to U$ written above, so $U$ is
+path-connected; therefore, by \topobook{}, Theorem~19.31, $U$ is connected.
+
+(i)$\Rightarrow$(iii). Let $a\in U$ be any point and let $A$ be the set of points of $U$
 that can be joined to $a$ by a polygonal path in $U$ with horizontal and
 vertical segments (a \emph{staircase path}); $a\in A$. We show that $A$ and
 $U\setminus A$ are open; since $U$ is connected and $A\ne\emptyset$, it
-follows that $A=U$. Let $z\in U$ and $\ball zr\subseteq U$. Every
+follows that $A=U$: every point of $U$ is joined to $a$. As $a$ is any point of
+$U$, this is (iii).
+
+\emph{Two segments in a disc.} Let $z\in U$ and $\ball zr\subseteq U$. Every
 $w\in\ball zr$ is joined to $z$ inside the disc by a staircase path of two
 segments, $[z,c]$ and $[c,w]$, with the corner $c=\Re w+i\Im z$
 (\cref{complex-plane:fig:staircase}). The segment $[z,c]$ is horizontal,
 because $\Im c=\Im z$, and the segment $[c,w]$ is vertical, because
 $\Re c=\Re w$. The corner lies in the disc:
-$\abs{c-z}=\abs{\Re w-\Re z}=\abs{\Re(w-z)}\le\abs{w-z}<r$. The disc
-$\ball zr$ is convex (if $\abs{p-z}<r$ and $\abs{q-z}<r$, then
-$\abs{(1-t)p+tq-z}=\abs{(1-t)(p-z)+t(q-z)}\le(1-t)\abs{p-z}+t\abs{q-z}<r$
-for $t\in[0,1]$) and contains $z$, $c$ and $w$; therefore both segments lie
-in $\ball zr\subseteq U$.
+$\abs{c-z}=\abs{\Re w-\Re z}=\abs{\Re(w-z)}\le\abs{w-z}<r$.
+
+The disc $\ball zr$ is convex: if $\abs{p-z}<r$, $\abs{q-z}<r$ and
+$t\in[0,1]$, then
+\[
+  \abs{(1-t)p+tq-z}=\abs{(1-t)(p-z)+t(q-z)}\le(1-t)\abs{p-z}+t\abs{q-z}<r .
+\]
+The disc contains $z$, $c$ and $w$; therefore both segments lie in
+$\ball zr\subseteq U$.
 
 \emph{$A$ is open.} Let $z\in A$ and $w\in\ball zr$. A staircase path in
 $U$ from $a$ to $z$, followed by $[z,c]$ and $[c,w]$, is a staircase path in
@@ -652,7 +729,7 @@ $T$ are joined by a polygonal path in $T$.
 \emph{An open set that is not connected.} Let
 $U=\ball{-2}1\cup\ball21$. A polygonal path from $-2$ to $2$ is the image
 of a continuous map $\gamma\colon[0,1]\to\C$ with $\gamma(0)=-2$ and
-$\gamma(1)=2$; the real continuous function $\Re\gamma$ takes the value
+$\gamma(1)=2$; the continuous real function $\Re\gamma$ takes the value
 $0$ at some $t$ (intermediate value theorem), and $\gamma(t)\notin U$
 because the points of $U$ have real part $<-1$ or $>1$. So (ii) fails,
 and $U$ is not connected.
@@ -679,16 +756,24 @@ in $U\setminus A$. So $A$ and $U\setminus A$ are open,
 $A$ contains $a$, and $U$ is connected; so $A=U$.
 \end{proof}
 
-The proposition is used in this form: \emph{a continuous function
-$f\colon U\to\C$ on a domain $U$ that takes only integer values is
-constant.} Let $z\in U$. By continuity there is a disc
-$\ball z\delta\subseteq U$ on which $\abs{f(w)-f(z)}<1$; two integers at
-distance $<1$ are equal, so $f(w)=f(z)$ on $\ball z\delta$. Thus $f$ is
-constant on a disc around each point; therefore, by
-\cref{complex-plane:prop:locally-constant}, $f$ is constant on $U$. On the
-open set $\ball{-2}1\cup\ball21$, which is not connected, the function
-equal to $0$ on the first disc and to $1$ on the second is continuous,
-integer-valued and not constant: connectedness cannot be dropped.
+The proposition is mostly used in the following form.
+
+\begin{corollary}[Continuous functions with integer values]
+\label{complex-plane:cor:integer-valued}
+Let $U$ be a domain and $f\colon U\to\C$ a continuous function with
+$f(z)\in\Z$ for every $z\in U$. Then $f$ is constant.
+\end{corollary}
+
+\begin{proof}
+Let $z\in U$. By continuity there is a disc $\ball z\delta\subseteq U$ on which
+$\abs{f(w)-f(z)}<1$; two integers at distance $<1$ are equal, so $f(w)=f(z)$ on
+$\ball z\delta$. Thus $f$ is constant on a disc around each point; therefore, by
+\cref{complex-plane:prop:locally-constant}, $f$ is constant on $U$.
+\end{proof}
+
+Connectedness cannot be dropped: on the open set $\ball{-2}1\cup\ball21$, which
+is not connected, the function equal to $0$ on the first disc and to $1$ on the
+second is continuous, integer-valued and not constant.
 
 % =====================================================================
 \section{The point at infinity and the Riemann sphere}
@@ -711,12 +796,32 @@ when $\infty\in V$, $V$ contains some $\{\abs z>R\}\cup\{\infty\}$.
 \cref{complex-plane:prop:chordal}.)
 \end{definition}
 
+\paragraph{Limits that involve $\infty$.} Let $E\subseteq\C$ and
+$f\colon E\to\C$.
+\begin{itemize}
+  \item Let $a\in\C$ be a limit point of $E$. Then $f(z)\to\infty$ as $z\to a$
+        means that $\abs{f(z)}\to\infty$: for every $M>0$ there is $\delta>0$
+        with $\abs{f(z)}>M$ whenever $z\in E$ and $0<\abs{z-a}<\delta$.
+  \item Let $E$ be unbounded and $L\in\C$. Then $f(z)\to L$ as $z\to\infty$
+        means that for every $\eps>0$ there is $R>0$ with $\abs{f(z)-L}<\eps$
+        whenever $z\in E$ and $\abs z>R$.
+  \item Let $E$ be unbounded. Then $f(z)\to\infty$ as $z\to\infty$ means that
+        for every $M>0$ there is $R>0$ with $\abs{f(z)}>M$ whenever $z\in E$
+        and $\abs z>R$.
+\end{itemize}
+For instance $\frac1z\to\infty$ as $z\to0$ and $\frac1z\to0$ as $z\to\infty$.
+But $e^x$, for real $x$, tends to $\infty$ as $x\to+\infty$ and to $0$ as
+$x\to-\infty$: on $E=\R$ this function has no limit as $z\to\infty$, because
+in $\Chat$ there is one point at infinity for all the directions.
+
 This topology has a concrete model. Let
 $S=\{(x_1,x_2,x_3)\in\R^3:x_1^2+x_2^2+x_3^2=1\}$ be the unit sphere and
 $N=(0,0,1)$ its north pole. Identify $\C$ with the plane $x_3=0$. The line
 through $N$ and a point $P\in S\setminus\{N\}$ meets the plane in exactly
 one point $z$; this defines the \emph{stereographic projection}
-$\pi\colon S\setminus\{N\}\to\C$.
+$\pi\colon S\setminus\{N\}\to\C$
+(\cref{complex-plane:fig:stereographic}). In this section $\pi$ is this map, not
+the number.
 
 \begin{proposition}[Stereographic projection]
 \label{complex-plane:prop:stereographic}
@@ -822,13 +927,14 @@ defines a metric on $\Chat$.
 
 \begin{proposition}[Chordal metric]
 \label{complex-plane:prop:chordal}
-The chordal distance $\chi(z,w)=\norm{\pi^{-1}(z)-\pi^{-1}(w)}_{\R^3}$ is
-given by
+For $z,w\in\Chat$ let $\chi(z,w)=\norm{\pi^{-1}(z)-\pi^{-1}(w)}_{\R^3}$ be the
+\emph{chordal distance}, with $\pi^{-1}(\infty)=N$. For $z,w\in\C$,
 \[
   \chi(z,w)=\frac{2\abs{z-w}}{\sqrt{1+\abs z^2}\sqrt{1+\abs w^2}},\qquad
   \chi(z,\infty)=\frac2{\sqrt{1+\abs z^2}}.
 \]
-It is a metric on $\Chat$ that makes $\Chat$ compact; on $\C$ it induces
+The function $\chi$ is a metric on $\Chat$ that makes $\Chat$ compact; on $\C$
+it induces
 the usual topology, and $z_n\to\infty$ iff $\chi(z_n,\infty)\to0$. The
 open sets of $(\Chat,\chi)$ are exactly the open sets of
 \cref{complex-plane:def:extended}; in particular, these form a topology.
@@ -961,8 +1067,8 @@ homeomorphism.
 
 \begin{intuition}
 On the Riemann sphere, $\infty$ is a point like any other. A statement such
-as ``$f(z)\to\infty$ as $z\to a$'' becomes ``$f$ is continuous at $a$ as a
-map into $\Chat$ with $f(a)=\infty$''. The map $z\mapsto1/z$, with
+as ``$f(z)\to\infty$ as $z\to a$'' becomes ``$f$, extended by
+$f(a)=\infty$, is continuous at $a$ as a map into $\Chat$''. The map $z\mapsto1/z$, with
 $0\mapsto\infty$ and $\infty\mapsto0$, is a homeomorphism of $\Chat$
 (\cref{complex-plane:prop:inversion}): it is the half-turn of the sphere
 about the $x_1$-axis, exchanging the two hemispheres
@@ -998,10 +1104,11 @@ continuity, the extended plane).
         $i^2=-1$; $\abs{zw}=\abs z\abs w$, $z\conj z=\abs z^2$ and
         $\abs{z+w}\le\abs z+\abs w$.
   \item In polar form $z=re^{i\theta}$, multiplication multiplies moduli
-        and adds arguments; $z^n=w\ne0$ has exactly $n$ solutions.
+        and adds arguments; for $w\ne0$ and $n\ge1$, $z^n=w$ has exactly $n$
+        solutions.
   \item The topology of $\C$ is that of $\R^2$: $\C$ is complete, compact
-        sets are the closed bounded ones, and an open set is connected iff
-        any two of its points are joined by a polygonal path in it.
+        sets are the closed bounded ones, and a non-empty open set is connected
+        iff any two of its points are joined by a polygonal path in the set.
   \item Adding $\infty$ gives the Riemann sphere $\Chat$, a compact metric
         space under the chordal metric, on which $z\mapsto1/z$ is a
         homeomorphism.
@@ -1048,8 +1155,8 @@ Show that every circle or line in $\C$ is the set of solutions of an
 equation $\alpha\abs z^2+\conj\beta z+\beta\conj z+\gamma=0$ with
 $\alpha,\gamma\in\R$, $\beta\in\C$ and $\abs\beta^2>\alpha\gamma$, and that
 conversely every such equation describes a circle ($\alpha\ne0$) or a line
-($\alpha=0$). Deduce that $z\mapsto1/z$ maps the family of circles and lines
-of $\C\setminus\{0\}$ onto itself.
+($\alpha=0$). Deduce that $z\mapsto1/z$ maps the family of the sets
+$K\setminus\{0\}$, where $K$ is a circle or a line of $\C$, onto itself.
 \end{exercise}
 
 \begin{exercise}[Inversion on the sphere]

@@ -80,12 +80,13 @@ $\Re(\conj\beta z)=-\gamma/2$, a line.
 \emph{Inversion.} Let $z\ne0$ and $w=1/z$. Substituting $z=1/w$ and
 multiplying by $\abs w^2=w\conj w$:
 $\alpha+\conj\beta\conj w+\beta w+\gamma\abs w^2=0$, that is,
-$\gamma\abs w^2+\conj{\beta'}w+\beta'\conj w+\alpha=0$ with $\beta'=\conj\beta$.
-The new coefficients satisfy
-$\abs{\beta'}^2-\gamma\alpha=\abs\beta^2-\alpha\gamma>0$.
-So the image of (the part in $\C\setminus\{0\}$ of) a circle or line is (the
-part in $\C\setminus\{0\}$ of) a circle or line; it is a line exactly when
-$\gamma=0$, that is, when the original curve passes through $0$. Since
+$\gamma\abs w^2+\conj\delta w+\delta\conj w+\alpha=0$ with $\delta=\conj\beta$.
+Since $\abs w^2\ne0$, this equation for $w$ holds if and only if the equation
+for $z$ does. The new coefficients satisfy
+$\abs\delta^2-\gamma\alpha=\abs\beta^2-\alpha\gamma>0$.
+So, if $K$ is a circle or a line, the image of $K\setminus\{0\}$ is
+$K_1\setminus\{0\}$, where $K_1$ is a circle or a line; $K_1$ is a line exactly when
+$\gamma=0$, that is, when $K$ passes through $0$. Since
 $z\mapsto1/z$ is its own inverse, every member of the family is the image
 of a member: the family is mapped onto itself.
 
@@ -99,7 +100,7 @@ $\pi^{-1}$ gives, using $\Re(1/z)=\Re z/\abs z^2$, $\Im(1/z)=-\Im z/\abs z^2$:
 \]
 The same holds at $z=0$ and $z=\infty$, whose images are the poles
 $(0,0,\mp1)$ exchanged by $(x_1,x_2,x_3)\mapsto(x_1,-x_2,-x_3)$. So $J$ is
-the rotation of the sphere by the angle $\pi$ about the $x_1$-axis; it
+the half-turn of the sphere about the $x_1$-axis, a rotation; $J$
 exchanges the poles and maps the equator to itself.
 
 % ---------------------------------------------------------------------
@@ -115,9 +116,11 @@ point $p$ of the path is joined to $z$ by the initial part of the path up
 to $p$, so $p$ lies in the class of $z$, and the path stays in the class.
 Hence each class is connected; so each class is a domain. Distinct classes
 are disjoint, and $U$ is their union. Each class, being open and non-empty,
-contains a point with rational real and imaginary parts, and distinct
-classes contain distinct such points; since $\Q^2$ is countable, there are
-at most countably many classes.
+contains a point with rational real and imaginary parts. The set of these
+points of $\C$ is countable; fix an enumeration of it, and assign to each class
+the first point of the enumeration that lies in the class. Distinct classes
+are disjoint, so distinct classes get distinct points; therefore there are at
+most countably many classes.
 
 % ---------------------------------------------------------------------
 \solution{complex-plane:exr:arg}
