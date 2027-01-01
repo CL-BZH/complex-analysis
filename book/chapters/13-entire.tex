@@ -289,6 +289,7 @@ precise on the whole closed disc.}
 \begin{tikzpicture}
 \begin{axis}[width=10cm, height=5.6cm, axis lines=middle, xmin=-1.1,
   xmax=1.25, ymin=0, ymax=2.15, xtick={-1,-0.5,0.5,1}, ytick={1,2},
+  yticklabels={,$2$},
   xlabel={$x$}, samples=120, domain=-1:1, ticklabel style={font=\small},
   legend style={draw=none, font=\small, at={(1.02,0.95)}, anchor=north
   west}, legend cell align=left, clip=false]
@@ -297,6 +298,7 @@ precise on the whole closed disc.}
   \addplot[thick, bookpitfall] {(1-x)*exp(x+x^2/2)};
   \addplot[thick, bookdef] {(1-x)*exp(x+x^2/2+x^3/3)};
   \addplot[gray, dashed, domain=-1.1:1.1, samples=2] {1};
+  \node[font=\small, above right, inner sep=2pt] at (axis cs:0.01,1.02) {$1$};
   \legend{{$E_0$},{$E_1$},{$E_2$},{$E_3$}}
 \end{axis}
 \end{tikzpicture}
@@ -651,8 +653,8 @@ the sine.}
   xmax=3.7, ymin=-1.9, ymax=1.9, xtick={-3,-2,-1,0,1,2,3},
   ytick={-1,0,1}, extra y ticks={0}, extra y tick labels={},
   extra y tick style={grid=major},
-  xlabel={$x$}, samples=200, domain=-3.6:3.6, restrict y to
-  domain=-1.9:1.9, ticklabel style={font=\small},
+  xlabel={$x$}, samples=361, domain=-3.6:3.6,
+  ticklabel style={font=\small},
   legend style={draw=none, font=\small, at={(1.02,1.0)}, anchor=north
   west}, legend cell align=left, clip=true]
   \addplot[very thick, black] {sin(deg(pi*x))};
@@ -1288,12 +1290,16 @@ even a constant ($e^g=\pi$). See Stein \& Shakarchi, Chapter~5, Theorem~5.1.
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} The zeta function appears in Exercise~4.6
-(holomorphy on $\Re s>1$ and the Euler product); infinite products and the
-Gamma function are not covered.
+(convergence of the series for $\Re s>1$); the text that follows records,
+without proof, the Euler product, the extension to $\C\setminus\{1\}$ and the
+Riemann hypothesis. Infinite products and the Gamma function are not
+covered.
 
 \textbf{Stewart \& Tall.} Section~6.11 (the Gamma function, defined by its
 integral, with the functional equation; further properties recorded without
-proof) and Section~17.1 (the Riemann hypothesis).
+proof), Exercises~19 and~20 of Section~12.6 (the cotangent series, then the
+product of the sine) and Section~17.1 (the zeta function, the Euler product and the
+Riemann hypothesis).
 
 \textbf{Stein \& Shakarchi.} Chapter~5 (Jensen's formula, functions of finite
 order, infinite products, Weierstrass products and Hadamard's theorem) and
