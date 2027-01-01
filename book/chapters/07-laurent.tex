@@ -339,15 +339,16 @@ and indeed $f(\frac12)=\frac1{\frac12\cdot(-\frac12)}=-4$.
       \fill[bookpitfall] (0,0) circle (2.5pt);
       \fill[bookpitfall] (1,0) circle (2.5pt);
       \node[below right, font=\small] at (1,0) {$1$};
+      \node[below left, font=\small] at (0,0) {$0$};
       \node[font=\small] at (0.2,-2.5) {\t};
     \end{scope}}
 \end{tikzpicture}
 \captionof{figure}{The three annuli of \cref{laurent:ex:three} for
 $f(z)=\frac1{z(z-1)}$, whose singularities $0$ and $1$ are marked in red.
 On each
-shaded region $f$ has its own Laurent series; the annuli are bounded by
-circles through the singularities, centred at the chosen centre ($0$ for
-the first two, $1$ for the third).}
+shaded region $f$ has its own Laurent series. The circle that bounds the
+region has its centre at one singularity ($0$ for the first two, $1$ for the
+third) and passes through the other one.}
 \label{laurent:fig:three}
 \end{minipage}
 \end{center}
@@ -651,6 +652,7 @@ axis.
 \begin{axis}[width=5.4cm, height=4.6cm, axis lines=middle,
   xmin=-7, xmax=7, ymin=-0.5, ymax=1.5, xtick={-6,6}, ytick={1},
   tick label style={font=\scriptsize}, samples=121,
+  xticklabel style={anchor=south, yshift=3pt},
   title={\small $\frac{\sin x}x$: removable},
   title style={at={(axis description cs:0.5,1.03)}, anchor=south}]
   \addplot[very thick, bookaccent, domain=-6.8:-0.01] {sin(deg(x))/x};
@@ -661,12 +663,15 @@ axis.
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}
-\begin{axis}[width=5.4cm, height=4.6cm, axis lines=middle,
+\begin{axis}[width=5.4cm, height=4.6cm, axis x line=middle,
+  axis y line=left,
   xmin=-1.6, xmax=1.6, ymin=-2, ymax=22, xtick={-1,1}, ytick={10,20},
+  extra x ticks={0}, extra x tick labels={$0$},
   tick label style={font=\scriptsize}, samples=121,
   restrict y to domain=-5:22,
   title={\small $\frac{e^x}{x^2}$: pole of order $2$},
   title style={at={(axis description cs:0.5,1.03)}, anchor=south}]
+  \draw[gray, dashed] (axis cs:0,0) -- (axis cs:0,22);
   \addplot[very thick, bookexample, domain=-1.5:-0.2] {exp(x)/x^2};
   \addplot[very thick, bookexample, domain=0.25:1.5] {exp(x)/x^2};
 \end{axis}
@@ -686,7 +691,8 @@ axis.
 \captionof{figure}{The three functions of \cref{laurent:ex:singularities}
 on the real axis near $0$. Left (blue): $\frac{\sin x}x$ tends to $1$ (the
 hollow point), the value that removes the singularity. Middle (orange):
-$\frac{e^x}{x^2}\to+\infty$ from both sides, as at a pole. Right (red):
+$\frac{e^x}{x^2}\to+\infty$ from both sides of $x=0$ (dashed line), as at a
+pole. Right (red):
 $e^{1/x}\to+\infty$ as $x\to0^+$ but $e^{1/x}\to0$ as $x\to0^-$; two
 different limits along two directions, so the singularity is neither
 removable nor a pole.}
@@ -990,9 +996,13 @@ $\infty$, $\frac{z^3}{z^2-1}=z+\frac z{z^2-1}=z+O(1/z)$.
 \end{remark}
 
 \begin{sources}
-\textbf{Sasane \& Sasane.} Laurent series in Section~4.7 and the classification
-of singularities in Section~4.8 (Riemann's theorem on removable singularities,
-poles, essential singularities and the Casorati--Weierstrass theorem).
+\textbf{Sasane \& Sasane.} Laurent series in Section~4.7 (Theorem~4.15) and the
+classification of singularities in Section~4.8. There the three types are
+defined by the extension of $f$ and by $\abs f\to\infty$, and described by the
+Laurent coefficients in Theorem~4.18; here the coefficients define them, and
+\cref{laurent:thm:riemann,laurent:thm:poles} give the other description. The
+condition $(z-c)f(z)\to0$ is in Theorem~4.16, and the Casorati--Weierstrass
+theorem is Theorem~4.19.
 
 \textbf{Stewart \& Tall.} Chapter~11: series involving negative powers (11.1),
 isolated singularities and their behaviour (11.2--11.3), the Riemann sphere and
@@ -1001,8 +1011,11 @@ behaviour at infinity (11.4--11.5), and meromorphic functions (11.6).
 \textbf{Stein \& Shakarchi.} Chapter~3, Sections~1 and~3 (zeros and poles,
 singularities and meromorphic functions, the Riemann sphere).
 
+\textbf{Needham.} Chapter~9 (Laurent series at a pole and on an annulus) and
+Chapter~7 (poles and essential singularities).
+
 \textbf{Eiderman.} Section~6.7 (Laurent series) and Section~7.1 (isolated
-singularities).
+singularities, Theorem~7.8 for Casorati--Weierstrass).
 \end{sources}
 
 \begin{chaptersummary}
