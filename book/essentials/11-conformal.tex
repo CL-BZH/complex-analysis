@@ -3,7 +3,8 @@
 Theorem}{Möbius maps $\frac{az+b}{cz+d}$ are the compositions of
 translations, dilations and $1/z$; they map generalised circles to
 generalised circles, and three points determine one. The Schwarz lemma
-bounds a self-map of $\D$ fixing $0$ by $\abs{f(z)}\le\abs z$, and gives
+bounds a holomorphic map $f\colon\D\to\D$ with $f(0)=0$ by
+$\abs{f(z)}\le\abs z$, and gives
 $\operatorname{Aut}(\D)=\{e^{i\theta}\varphi_a\}$. Montel's theorem makes
 locally bounded families normal. The Riemann mapping theorem: every simply
 connected domain other than $\C$ is conformally equivalent to $\D$, by a
@@ -93,21 +94,20 @@ that contains the image of any one of its points.
 \end{essthm}
 
 \begin{essex}[3]{The Cayley map}{conformal:ex:cayley}
-$C(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\Hp=\{\Im z>0\}$ onto
-$\D$, since $\abs{C(z)}<1$ if and only if $z$ is closer to $i$ than to
-$-i$, and $C$ is a bijection of $\Chat$ with $C(\infty)=1$,
-$C(-i)=\infty$. It sends $\R$ onto the unit circle minus $\{1\}$, and $\infty$
-to
+$\kappa(z)=\frac{z-i}{z+i}$ maps the upper half-plane $\Hp=\{\Im z>0\}$ onto
+$\D$, since $\abs{\kappa(z)}<1$ if and only if $z$ is closer to $i$ than to
+$-i$, and $\kappa$ is a bijection of $\Chat$ with $\kappa(\infty)=1$,
+$\kappa(-i)=\infty$. It sends $\R$ onto the unit circle minus $\{1\}$, and
+$\infty$ to
 $1$; its inverse is $w\mapsto i\frac{1+w}{1-w}$.
 \end{essex}
 
-\begin{essmethod}[3]{find a Möbius map between two regions}
+\begin{essmethod}[3]{find a Möbius map between two discs or half-planes}
 \begin{steps}
-  \item For two regions that are discs or half-planes, pick three points
-        on the boundary circle (or line) of the first region and three
-        on the second.
+  \item Pick three points on the boundary circle (or line) of the first disc or
+        half-plane and three on the second.
   \item Write the map that sends them to each other through $0,1,\infty$.
-  \item Check one interior point: the image of the region is the side of
+  \item Check one interior point: the image of the first set is the side of
         the image circle that contains the image of that point
         (\bk{conformal:cor:sides}). If the wrong side is reached, compose
         with a map exchanging the two sides (for a half-plane bounded by
@@ -124,10 +124,11 @@ some $z\ne0$, or $\abs{f'(0)}=1$, then $f(z)=e^{i\theta}z$ for some real
 $\theta$.
 \end{essthm}
 
-\begin{essproof}[3]{Maximum principle for $f(z)/z$}{conformal:thm:schwarz}
+\begin{essproof}[3]{Maximum modulus principle for $f(z)/z$}{conformal:thm:schwarz}
 Let $f\colon\D\to\D$ be holomorphic with $f(0)=0$. Then $g(z)=f(z)/z$ has a
 removable singularity at $0$, with $g(0)=f'(0)$. On $C(0;r)$, $0<r<1$, $\abs
-g\le1/r$, so $\abs g\le1/r$ on $\ball0r$ by the maximum principle; letting
+g\le1/r$, so $\abs g\le1/r$ on $\ball0r$ by the maximum modulus principle;
+letting
 $r\to1$, $\abs g\le1$ on $\D$, which is both inequalities. In the equality
 cases $\abs g$ attains its maximum $1$ inside $\D$, so $g$ is a constant of
 modulus $1$.
@@ -323,10 +324,10 @@ For a domain $U\subseteq\C$ the following are equivalent:
         $\D\setminus\{0\}$ conformally onto $\C\setminus[-1,1]$
         (\stars{1}).
   \item \exr{conformal:exr:explicit}: with the Cayley map
-        $C(w)=\frac{w-i}{w+i}$ and $g(z)=\frac{1+z}{1-z}$, conformal
-        equivalences onto $\D$ are $z\mapsto C(g(z)^2)$ for the half-disc
-        $\{\abs z<1,\ \Im z>0\}$, $z\mapsto C(z^2)$ for the quadrant
-        $\{\Re z>0,\ \Im z>0\}$, and $z\mapsto C(g(e^z)^2)$ for the
+        $\kappa(w)=\frac{w-i}{w+i}$ and $g(z)=\frac{1+z}{1-z}$, conformal
+        equivalences onto $\D$ are $z\mapsto \kappa(g(z)^2)$ for the half-disc
+        $\{\abs z<1,\ \Im z>0\}$, $z\mapsto \kappa(z^2)$ for the quadrant
+        $\{\Re z>0,\ \Im z>0\}$, and $z\mapsto \kappa(g(e^z)^2)$ for the
         half-strip $\{\Re z<0,\ 0<\Im z<\pi\}$ (\stars{3}).
   \item \exr{conformal:exr:inequivalent}: the punctured disc
         $\D\setminus\{0\}$ is not conformally equivalent to $\D$

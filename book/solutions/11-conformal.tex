@@ -14,7 +14,7 @@ Check: $S(1)=0$, $S(-1)=\infty$, $S(i)=-i\frac{i-1}{i+1}=-i\cdot i=1$.
 \emph{The image of $\D$.} The unit circle passes through $1,i,-1$, so it is
 mapped onto the generalised circle through $0,1,\infty$, that is,
 $\R\cup\{\infty\}$ (Theorem~\ref*{book-conformal:thm:circles} and
-Proposition~\ref*{book-conformal:prop:cross-ratio}(ii)). By
+Proposition~\ref*{book-conformal:prop:cross-ratio}~(ii)). By
 Corollary~\ref*{book-conformal:cor:sides}, $\D$, a side of the unit circle, goes
 onto a side of $\R\cup\{\infty\}$, that is, a half-plane, and one point decides
 which one: $S(0)=-i\cdot\frac{-1}1=i$. Hence $S(\D)=\Hp$.
@@ -35,8 +35,9 @@ with $T(0)=1$, as the composition of a rotation of $\D$ with $g$.
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:cross-ratio}
-By Proposition~\ref*{book-conformal:prop:cross-ratio}(iii), four distinct points
-lie on one generalised circle if and only if their cross-ratio is real. Here
+By Proposition~\ref*{book-conformal:prop:cross-ratio}~(iii), four distinct
+points lie on one generalised circle if and only if their cross-ratio is real.
+Here
 \[
   (z,0,1,i)=\frac{(z-0)(1-i)}{(z-i)(1-0)}=\frac{z(1-i)}{z-i}.
 \]
@@ -59,7 +60,8 @@ applies.
 $g=\varphi_{f(w)}\circ f\circ\varphi_{-w}$. The maps
 $\varphi_a(z)=\frac{z-a}{1-\bar az}$, $a\in\D$, are automorphisms of $\D$ with
 $\varphi_a(a)=0$ and $\varphi_a^{-1}=\varphi_{-a}$
-(Lemma~\ref*{book-conformal:lem:phi}); so $g$ is a holomorphic map $\D\to\D$, and
+(Lemma~\ref*{book-conformal:lem:phi}); so $g$ is a holomorphic map $\D\to\D$,
+and
 \[
   g(0)=\varphi_{f(w)}(f(\varphi_{-w}(0)))=\varphi_{f(w)}(f(w))=0.
 \]
@@ -94,7 +96,7 @@ map; so, by Proposition~\ref*{book-conformal:prop:group}, a matrix gives the
 identity map if and only if it is $\lambda I$ with $\lambda\ne0$. Real entries
 and $\det(\lambda I)=\lambda^2=1$ force $\lambda=\pm1$.
 
-Together with Proposition~\ref*{book-conformal:prop:aut-plane}(ii) this says
+Together with Proposition~\ref*{book-conformal:prop:aut-plane}~(ii) this says
 that an automorphism of $\Hp$ has exactly two real matrices of determinant $1$,
 $M$ and $-M$. In the language of groups,
 $\operatorname{Aut}(\Hp)\cong\mathrm{SL}_2(\R)/\{\pm I\}$, where
@@ -168,14 +170,14 @@ airfoil-shaped curves, the Joukowski profiles.)
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:explicit}
-Let $C(z)=\frac{z-i}{z+i}$ be the Cayley map
+Let $\kappa(z)=\frac{z-i}{z+i}$ be the Cayley map
 of $\Hp$ onto $\D$ and $g(z)=\frac{1+z}{1-z}$. The quadrant is the simplest of
 the three domains, so we start with (b) and bring (a) and (c) back to it.
 
 (b) The map $z\mapsto z^2$ is a conformal equivalence of the open first quadrant
-onto $\Hp$, and $C$ is one of $\Hp$ onto $\D$. So
+onto $\Hp$, and $\kappa$ is one of $\Hp$ onto $\D$. So
 \[
-  z\mapsto C(z^2)=\frac{z^2-i}{z^2+i}
+  z\mapsto \kappa(z^2)=\frac{z^2-i}{z^2+i}
 \]
 is a conformal equivalence of the quadrant onto $\D$.
 
@@ -194,7 +196,7 @@ onto $\Hp$. Hence
 \]
 With (b), the map
 \[
-  z\mapsto C\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}
+  z\mapsto \kappa\bigl(g(z)^2\bigr)=\frac{g(z)^2-i}{g(z)^2+i}
 \]
 is a conformal equivalence of the half-disc onto $\D$.
 
@@ -203,7 +205,7 @@ argument $y\in(0,\pi)$, and every point of the half-disc arises from exactly one
 such $x+iy$. So $\exp$ maps the half-strip conformally onto the half-disc, and
 by (a) the map
 \[
-  z\mapsto C\bigl(g(e^z)^2\bigr)
+  z\mapsto \kappa\bigl(g(e^z)^2\bigr)
 \]
 is a conformal equivalence of the half-strip onto $\D$.
 
@@ -233,14 +235,14 @@ $\D\setminus\{0\}$ with the same image, a contradiction.
 The punctured disc is not simply connected:
 $C(0;\frac12)$ has winding number $1$
 around $0$, which is outside the domain
-(Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}(iii)).
+(Theorem~\ref*{book-cauchy-theorem:thm:simply-connected}~(iii)).
 
 % ---------------------------------------------------------------------
 \solution{conformal:exr:fixed}
 (a) \emph{Fixed points of a Möbius map.} Let $T(z)=\frac{az+b}{cz+d}$.
 
-If $c\ne0$, then $T(\infty)=a/c\ne\infty$. The point $-d/c$, sent to $\infty$, is
-not fixed either. For $z\in\C$ with $z\ne-d/c$, $T(z)=z$ means
+If $c\ne0$, then $T(\infty)=a/c\ne\infty$. The point $-d/c$, sent to $\infty$,
+is not fixed either. For $z\in\C$ with $z\ne-d/c$, $T(z)=z$ means
 \[
   cz^2+(d-a)z-b=0.
 \]
@@ -277,5 +279,5 @@ the fundamental theorem of algebra
 polynomial.
 
 \emph{$g$ has degree $1$.} An injective polynomial has degree $1$
-(Proposition~\ref*{book-conformal:prop:aut-plane}(i)). So $g(z)=az+b$ with
+(Proposition~\ref*{book-conformal:prop:aut-plane}~(i)). So $g(z)=az+b$ with
 $a\ne0$, and $f=T^{-1}\circ g$ is a Möbius map.

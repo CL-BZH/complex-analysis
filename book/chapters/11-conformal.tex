@@ -32,8 +32,10 @@ You will learn:
         maps;
   \item Montel's theorem and the Riemann mapping theorem.
 \end{itemize}
-\prerequisites{\cref{ch:argument-principle}; \cref{harmonic:prop:invariance}
-for harmonic functions; Arzelà--Ascoli (\topobook{}, Chapter~22).}
+\prerequisites{\cref{ch:argument-principle}; the Riemann sphere and the
+inversion (\cref{complex-plane:def:extended,complex-plane:prop:inversion});
+\cref{harmonic:prop:invariance} for harmonic functions; the Arzelà--Ascoli
+theorem (\topobook{}, Chapter~22).}
 \end{chapterintro}
 
 % =====================================================================
@@ -53,6 +55,9 @@ $V$ is a holomorphic bijection $f\colon U\to V$. If one exists, $U$ and $V$ are
 \emph{conformally equivalent}. A conformal equivalence of $U$ onto itself is an
 \emph{automorphism} of $U$; their set is written $\operatorname{Aut}(U)$.
 \end{definition}
+
+Instead of ``$f$ is a conformal equivalence of $U$ onto $V$'' we also say that
+$f$ maps $U$ \emph{conformally onto} $V$.
 
 \begin{example*}[Four conformal equivalences]
 \pagelabel{conformal:box:first-examples}%
@@ -117,7 +122,7 @@ $U$, then $u=(u\circ f)\circ f^{-1}$ is harmonic on $V$, by the same
 proposition applied to the holomorphic map $f^{-1}$.
 \end{proof}
 
-\begin{pitfall}[A non-vanishing derivative does not make a bijection]
+\begin{pitfall}[A derivative without zeros does not make a bijection]
 \label{conformal:pit:local}
 The condition $f'\ne0$ everywhere is necessary for a conformal equivalence,
 not sufficient. The exponential has $\exp'(z)=e^z\ne0$ for every
@@ -267,8 +272,8 @@ $\frac ac$.
 \emph{Step 2: $T$ is continuous on $\Chat$.} The affine maps
 $z\mapsto az+b$, $a\ne0$, with $\infty\mapsto\infty$, are continuous on
 $\C$. They are continuous at $\infty$ too, because
-$\abs{az+b}\ge\abs a\abs z-\abs b\to\infty$ as $\abs z\to\infty$, and the
-exteriors of discs together with $\infty$ are the basic neighbourhoods of
+$\abs{az+b}\ge\abs a\abs z-\abs b\to\infty$ as $\abs z\to\infty$, and the sets
+$\{\abs z>R\}\cup\{\infty\}$ are the basic neighbourhoods of
 $\infty$ (\cref{complex-plane:def:extended}).
 
 The inversion $J$ is an isometry of the chordal metric, hence continuous
@@ -399,12 +404,12 @@ half-plane through the four steps of this example.}
   \end{scope}
 \end{tikzpicture}
 \captionof{figure}{The Cayley map $T(z)=1-\frac{2i}{z+i}$ in four steps
-(example ``Decomposing a Möbius map'', p.~\pageref{conformal:box:decomposition}):
-the half-plane $\Hp$ and its successive images (shaded), with their boundaries
-(blue), all at the same scale. The marked point with a label in each shaded set
-is the image of $i$: $i$, $2i$, $\frac1{2i}=-\frac i2$, $-1$, $0$. The
-inversion $J$ turns the half-plane $\{\Im w>1\}$ into a disc whose boundary
-passes through $0=J(\infty)$.}
+(example ``Decomposing a Möbius map'',
+p.~\pageref{conformal:box:decomposition}): the half-plane $\Hp$ and its
+successive images (shaded), with their boundaries (blue), all at the same scale.
+The marked point with a label in each shaded set is the image of $i$: $i$, $2i$,
+$\frac1{2i}=-\frac i2$, $-1$, $0$. The inversion $J$ turns the half-plane $\{\Im
+w>1\}$ into a disc whose boundary passes through $0=J(\infty)$.}
 \label{conformal:fig:steps}
 \end{minipage}
 \end{center}
@@ -517,7 +522,8 @@ through $0$ if and only if $\gamma=0$.
 \end{lemma}
 
 \begin{proof}
-(This is also \cref{complex-plane:exr:circles}.)
+(The equation is also the subject of \cref{complex-plane:exr:circles}. Its proof
+is written out here, because this section rests on it.)
 
 \emph{The equation describes a circle or a line.} If $\alpha\ne0$, divide by
 $\alpha$ and complete the square with
@@ -549,8 +555,8 @@ $p,q,t$ and $(p,q)\ne(0,0)$. With $\beta=p+iq$ this is $\Re(\bar\beta z)=t$:
 \eqref{conformal:eq:circle} with $\alpha=0$, this $\beta$ and $\gamma=-2t$,
 and $\abs\beta^2>0=\alpha\gamma$.
 
-\emph{The point $0$.} At $z=0$ the left side of \eqref{conformal:eq:circle} is $\gamma$; hence $0$
-is a solution if and only if $\gamma=0$.
+\emph{The point $0$.} At $z=0$ the left side of \eqref{conformal:eq:circle} is
+$\gamma$; hence $0$ is a solution if and only if $\gamma=0$.
 \end{proof}
 
 For a line, $\infty$ is added to the set of solutions to get the generalised
@@ -575,7 +581,8 @@ $\bar\beta z+\beta\bar z=2\Re(\bar\beta z)$,
 \[
   2(\Re\beta)x_1+2(\Im\beta)x_2+(\alpha-\gamma)x_3=-(\alpha+\gamma),
 \]
-the equation of a plane. The distance of this plane from the centre of the sphere is
+the equation of a plane. The distance of this plane from the centre of the
+sphere is
 \[
   \frac{\abs{\alpha+\gamma}}{\sqrt{4\abs\beta^2+(\alpha-\gamma)^2}}<1,
   \qquad\text{because }
@@ -742,10 +749,10 @@ images at $\frac{1-i}2$.}
 
 \begin{pitfall}[A Möbius map does not send centres to centres]
 In the example ``Three images under $J(z)=1/z$''
-(p.~\pageref{conformal:box:inversion}), $J$ maps $C(2;1)$ onto $C(\frac23;\frac13)$, but
-$J(2)=\frac12\ne\frac23$. A Möbius map preserves generalised circles as
-sets; it does not preserve centres or radii, and it may turn the inside
-of a circle into the outside of the image circle
+(p.~\pageref{conformal:box:inversion}), $J$ maps $C(2;1)$ onto
+$C(\frac23;\frac13)$, but $J(2)=\frac12\ne\frac23$. A Möbius map preserves
+generalised circles as sets; it does not preserve centres or radii, and it may
+turn the inside of a circle into the outside of the image circle
 (\cref{conformal:cor:sides} says how to decide).
 
 The affine maps $z\mapsto az+b$ do send the centre $c$ of every circle to the
@@ -940,7 +947,7 @@ namely the side that contains $T(z)$ for any $z$ in the first side.
 $\Chat$, disjoint, and their union is $\Chat\setminus\Gamma$.
 
 Each is connected. A disc and a half-plane are convex. The set
-$\{\abs{z-c}>r\}$ is path-connected: an arc of a circle about $c$ followed by
+$\{\abs{z-c}>r\}$ is path-connected: an arc of a circle around $c$ followed by
 a radial segment joins two of its points. Adding $\infty$, a point of its
 closure in $\Chat$, keeps it connected (\topobook{},
 Proposition~19.18(ii)).
@@ -983,7 +990,7 @@ $\Chat$. The map sending $0,1+i,2$ to $0,1,\infty$ is the cross-ratio
   =\frac{-1+i}{1+i}\cdot\frac z{z-2}=\frac{iz}{z-2},
 \]
 because $\frac{-1+i}{1+i}=\frac{(-1+i)(1-i)}{2}=\frac{-1+i+i+1}2=i$. By
-\cref{conformal:prop:cross-ratio}(ii) and \cref{conformal:thm:circles},
+\cref{conformal:prop:cross-ratio}~(ii) and \cref{conformal:thm:circles},
 $S$ maps $C(1;1)$ onto $\R\cup\{\infty\}$.
 
 \emph{One interior point.} The centre goes to $S(1)=\frac i{-1}=-i$, which
@@ -1043,36 +1050,37 @@ onto the upper half-plane.}
 
 \begin{example}[The Cayley map]
 \label{conformal:ex:cayley}
-The \emph{Cayley map} $C(z)=\frac{z-i}{z+i}$ is a conformal equivalence of the
-upper half-plane $\Hp=\{\Im z>0\}$ onto $\D$.
+The \emph{Cayley map} $\kappa(z)=\frac{z-i}{z+i}$ is a conformal equivalence of
+the upper half-plane $\Hp=\{\Im z>0\}$ onto $\D$.
 
 \emph{Which points go into $\D$.} For $z=x+iy\in\C\setminus\{-i\}$,
 \[
   \abs{z-i}^2-\abs{z+i}^2=\bigl(x^2+(y-1)^2\bigr)-\bigl(x^2+(y+1)^2\bigr)
   =-4y=-4\Im z.
 \]
-So $\abs{C(z)}<1$ if and only if $\abs{z-i}<\abs{z+i}$ ($z$ is closer to $i$
-than to $-i$), that is, if and only if $\Im z>0$.
+So $\abs{\kappa(z)}<1$ if and only if $\abs{z-i}<\abs{z+i}$ ($z$ is closer to
+$i$ than to $-i$), that is, if and only if $\Im z>0$.
 
-\emph{All of $\D$ is reached.} The map $C$ is a bijection of $\Chat$ with
-$C(\infty)=1$ and $C(-i)=\infty$, both outside $\D$. So every point of $\D$ is
-$C(z)$ for exactly one $z\in\Chat$; this $z$ is neither $\infty$ nor $-i$, and
-by the equivalence just shown $z$ lies in $\Hp$. Hence $C(\Hp)=\D$.
+\emph{All of $\D$ is reached.} The map $\kappa$ is a bijection of $\Chat$ with
+$\kappa(\infty)=1$ and $\kappa(-i)=\infty$, both outside $\D$. So every point of
+$\D$ is $\kappa(z)$ for exactly one $z\in\Chat$; this $z$ is neither $\infty$
+nor $-i$, and by the equivalence just shown $z$ lies in $\Hp$. Hence
+$\kappa(\Hp)=\D$.
 
-\emph{Conformal equivalence.} The map $C$ is holomorphic on $\Hp$, because its
-pole $-i$ is not in $\Hp$, and injective. So $C$ is a conformal equivalence of
-$\Hp$ onto $\D$.
+\emph{Conformal equivalence.} The map $\kappa$ is holomorphic on $\Hp$, because
+its pole $-i$ is not in $\Hp$, and injective. So $\kappa$ is a conformal
+equivalence of $\Hp$ onto $\D$.
 
-\emph{The boundary.} The display shows also that $\abs{C(z)}=1$ if and only if
-$\Im z=0$; so $C$ sends the real line onto the unit circle minus $\{1\}$, and
-$\infty$ to $1$.
+\emph{The boundary.} The display shows also that $\abs{\kappa(z)}=1$ if and only
+if $\Im z=0$; so $\kappa$ sends the real line onto the unit circle minus
+$\{1\}$, and $\infty$ to $1$.
 
 \emph{The inverse} is $w\mapsto i\frac{1+w}{1-w}$: solve $w(z+i)=z-i$ for $z$,
 which gives $z(w-1)=-i(1+w)$.
 
-The same conclusion follows from \cref{conformal:cor:sides}: $C$ sends
+The same conclusion follows from \cref{conformal:cor:sides}: $\kappa$ sends
 $0,1,\infty$ to $-1,-i,1$, hence $\R\cup\{\infty\}$ onto the unit circle, and
-$C(i)=0$ is inside.
+$\kappa(i)=0$ is inside.
 \end{example}
 
 \bookroom{8cm}
@@ -1098,7 +1106,8 @@ vertical lines under the Cayley map.}
 \hfill
 \begin{tikzpicture}[baseline=(current bounding box.center)]
 \begin{axis}[width=5.3cm, height=5.3cm, axis lines=left,
-  xmin=-1.15, xmax=1.15, ymin=-1.15, ymax=1.15, xtick={-1,0,1}, ytick={-1,0,1}, extra x ticks={0},
+  xmin=-1.15, xmax=1.15, ymin=-1.15, ymax=1.15, xtick={-1,0,1},
+  ytick={-1,0,1}, extra x ticks={0},
   extra x tick labels={}, extra y ticks={0}, extra y tick labels={},
   extra tick style={grid=major}, title={$\D$}, axis equal image]
   \addplot[gray, domain=0:360, samples=100] ({cos(x)},{sin(x)});
@@ -1113,11 +1122,11 @@ vertical lines under the Cayley map.}
   \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,0)};
 \end{axis}
 \end{tikzpicture}
-\caption{The Cayley map $C(z)=\frac{z-i}{z+i}$ of
+\caption{The Cayley map $\kappa(z)=\frac{z-i}{z+i}$ of
 \cref{conformal:ex:cayley}, plotted from the formula. The horizontal lines
 $\Im z=\frac12,1,2$ (blue) and the vertical half-lines $\Re z=-1,0,1$
 (orange) of $\Hp$, drawn on the left, go to the curves of the same colour on
-the right: to circles through $1=C(\infty)$, minus that point, and
+the right: to circles through $1=\kappa(\infty)$, minus that point, and
 to arcs from the unit circle to $1$ (for $\Re z=0$, the diameter from $-1$
 to $1$). They cross at right angles, as
 conformality requires; $i$ goes to $0$ (black dots).}
@@ -1158,8 +1167,8 @@ at $0$ is removable. Setting $g(0)=f'(0)$ makes $g$ holomorphic on $\D$.
 \emph{Step 2: the bound.} Fix $z\in\D$ and let $r$ satisfy $\abs z<r<1$. On the
 circle $C(0;r)$, $\abs{g(\zeta)}=\frac{\abs{f(\zeta)}}r<\frac1r$, because
 $\abs{f(\zeta)}<1$. The function $g$ is holomorphic on $\ball0r$ and
-continuous on $\cball0r$; therefore, by the maximum principle
-(\cref{cauchy-formula:thm:maximum}(ii)),
+continuous on $\cball0r$; therefore, by the maximum modulus principle
+(\cref{cauchy-formula:thm:maximum}~(ii)),
 \[
   \abs{g(z)}\le\max_{\zeta\in C(0;r)}\abs{g(\zeta)}\le\frac1r.
 \]
@@ -1173,7 +1182,7 @@ $z_1\ne0$, then $\abs{g(z_1)}=1$; if $\abs{f'(0)}=1$, then $\abs{g(0)}=1$. In
 both cases $\abs g$, which is at most $1$ on $\D$, attains its maximum at a
 point of the domain $\D$.
 
-Therefore, by \cref{cauchy-formula:thm:maximum}(i), $g$ is constant, and the
+Therefore, by \cref{cauchy-formula:thm:maximum}~(i), $g$ is constant, and the
 constant has modulus $1$: $g=e^{i\theta}$ for some real $\theta$, that is,
 $f(z)=e^{i\theta}z$ on $\D$.
 \end{proof}
@@ -1187,7 +1196,7 @@ $\abs{f(z)}=\abs z$ at some point $z\ne0$, are the rotations.
 
 The proof uses one trick, dividing by $z$: the hypothesis $\abs f<1$ gives a
 bound for $f(z)/z$ on circles close to the unit circle, and the maximum
-principle carries the bound inside.
+modulus principle carries the bound inside.
 \end{intuition}
 
 \begin{example*}[A self-map of the disc that fixes $0$]
@@ -1278,8 +1287,8 @@ with a map $\varphi_a$ defined below.
 
 \emph{Holomorphy.} The continuous map $f(z)=\sqrt{\abs z}$ sends $\D$ into
 $\D$ and fixes $0$, but $\abs{f(z)}=\sqrt{\abs z}>\abs z$ for
-$0<\abs z<1$. The proof breaks at the maximum principle, which holds for
-holomorphic functions.
+$0<\abs z<1$. The proof breaks at the maximum modulus principle, which holds
+for holomorphic functions.
 
 \emph{The inequalities can be strict everywhere.} For $f(z)=z^2$,
 $\abs{f(z)}=\abs z^2<\abs z$ for $0<\abs z<1$ and $f'(0)=0$. The lemma
@@ -1526,10 +1535,10 @@ $T(\Hp)\subseteq\Hp$. The inverse $w\mapsto\frac{dw-b}{-cw+a}$ is of the same
 kind, so it also maps $\Hp$ into $\Hp$; therefore $T$ is a bijection of $\Hp$.
 
 \emph{There are no others: $f$ is a Möbius map.} Let
-$f\in\operatorname{Aut}(\Hp)$, and let $C$ be the Cayley map. Then
-$C\circ f\circ C^{-1}\in\operatorname{Aut}(\D)$ is the restriction of a Möbius
-map (\cref{conformal:thm:aut-disc}); so $f$ is the restriction of a Möbius map,
-which we also write $f$.
+$f\in\operatorname{Aut}(\Hp)$, and let $\kappa$ be the Cayley map. Then
+$\kappa\circ f\circ \kappa^{-1}\in\operatorname{Aut}(\D)$ is the restriction of
+a Möbius map (\cref{conformal:thm:aut-disc}); so $f$ is the restriction of a
+Möbius map, which we also write $f$.
 
 \emph{It maps the boundary onto itself.} This map $f$ is a homeomorphism of
 $\Chat$ mapping $\Hp$ onto $\Hp$. A homeomorphism maps closures onto closures
@@ -1620,7 +1629,7 @@ of $z^\beta$ is a conformal equivalence of $S_\alpha$ onto $S_{\beta\alpha}$:
         $\theta\mapsto\beta\theta$ one of $(0,\alpha)$ onto
         $(0,\beta\alpha)$, and $t\mapsto e^{it}$ is injective on $(0,2\pi)$,
         which contains $(0,\beta\alpha)$
-        (\cref{power-series:thm:periodic}(ii)).
+        (\cref{power-series:thm:periodic}~(ii)).
 \end{itemize}
 For example, $z^2$ maps the first quadrant $S_{\pi/2}$ onto $S_\pi=\Hp$, and
 $z^{1/2}$ maps $\Hp$ back onto the quadrant.
@@ -1633,9 +1642,9 @@ there, for $\beta\ne1$, angles are multiplied by $\beta$, not preserved.
 \paragraph{Exponential.} The map $\exp$ is a conformal equivalence of the strip
 $\{0<\Im z<\pi\}$ onto $\Hp$, with inverse $\Log$: in $e^{x+iy}=e^xe^{iy}$ the
 modulus $e^x$ runs over $(0,\infty)$ and the argument $y$ over $(0,\pi)$
-(\cref{power-series:thm:periodic}(iii)). A horizontal line $\Im z=y$ goes to
+(\cref{power-series:thm:periodic}~(iii)). A horizontal line $\Im z=y$ goes to
 the ray from $0$ with argument $y$, and a vertical segment $\Re z=x$ to the
-half-circle of radius $e^x$.
+half circle of radius $e^x$.
 
 \paragraph{Möbius maps.} They move generalised circles. Besides the Cayley map
 one uses the map $z\mapsto\frac{1+z}{1-z}$ of $\D$ onto the right half-plane
@@ -1690,9 +1699,9 @@ $T$ at $p$ requires ($T'(p)=\frac1{p-q}\ne0$).
 \emph{From the sector to the disc.} The rotation $w\mapsto e^{-2i\pi/3}w$
 brings this sector to $\{0<\theta<\frac{2\pi}3\}$. The power $z^{3/2}$ opens it
 to $\{0<\theta<\pi\}=\Hp$, because $\frac32\cdot\frac{2\pi}3=\pi$, and the
-Cayley map $C$ finishes: the lens is mapped conformally onto $\D$ by
+Cayley map $\kappa$ finishes: the lens is mapped conformally onto $\D$ by
 \[
-  z\mapsto C\bigl((e^{-2i\pi/3}T(z))^{3/2}\bigr).
+  z\mapsto \kappa\bigl((e^{-2i\pi/3}T(z))^{3/2}\bigr).
 \]
 \end{example*}
 
@@ -1756,19 +1765,20 @@ lines through $0=T(p)$ (same colours); $q$ goes to $\infty$.}
 \label{conformal:ex:strip}
 The map $z\mapsto\frac{e^z-i}{e^z+i}$, the exponential followed by the Cayley
 map, is a conformal equivalence of $\{0<\Im z<\pi\}$ onto $\D$: $\exp$ is a
-conformal equivalence of the strip onto $\Hp$, the Cayley map $C$ is one of
+conformal equivalence of the strip onto $\Hp$, the Cayley map $\kappa$ is one of
 $\Hp$ onto $\D$ (\cref{conformal:ex:cayley}), and a composition of conformal
-equivalences is one (\cref{conformal:prop:first}(iii)).
+equivalences is one (\cref{conformal:prop:first}~(iii)).
 
 \emph{The two ends of the strip} go to $\mp1$: as $\Re z\to-\infty$, $e^z\to0$
-and $C(e^z)\to C(0)=-1$; as $\Re z\to+\infty$, $\abs{e^z}\to\infty$ and
-$C(e^z)\to C(\infty)=1$.
+and $\kappa(e^z)\to \kappa(0)=-1$; as $\Re z\to+\infty$, $\abs{e^z}\to\infty$
+and $\kappa(e^z)\to \kappa(\infty)=1$.
 
 \emph{The two boundary lines} go, by the same formula, onto the two open
-half-circles between $-1$ and $1$: the line $\Im z=0$ onto the lower one, since
-$C(1)=\frac{1-i}{1+i}=-i$, and the line $\Im z=\pi$ onto the upper one, since
-$C(-1)=\frac{-1-i}{-1+i}=i$. So the map transports to the strip the Dirichlet
-problem for the disc with boundary values given on the circle outside $\pm1$.
+half circles between $-1$ and $1$: the line $\Im z=0$ onto the lower one, since
+$\kappa(1)=\frac{1-i}{1+i}=-i$, and the line $\Im z=\pi$ onto the upper one,
+since $\kappa(-1)=\frac{-1-i}{-1+i}=i$. So the map transports to the strip the
+Dirichlet problem for the disc with boundary values given on the circle outside
+$\pm1$.
 \end{example}
 
 \bookroom{8cm}
@@ -1826,7 +1836,7 @@ two maps.}
 plotted from the formulas. Left: the strip $0<\Im z<\pi$ with the lines
 $\Im z=\frac\pi4,\frac\pi2,\frac{3\pi}4$ (blue) and the segments
 $\Re z=-1,0,1$ (orange). Middle: their images under $\exp$ in the half-plane
-$\Hp$, rays from $0$ and half-circles of radius $e^{-1},1,e$. Right: the images
+$\Hp$, rays from $0$ and half circles of radius $e^{-1},1,e$. Right: the images
 of these curves under the Cayley map; the blue curves run from $-1$ to $1$, the
 images of the two ends of the strip.}
 \label{conformal:fig:strip}
@@ -1844,7 +1854,7 @@ Let $U=\C\setminus(-\infty,0]$.
 It is holomorphic on $U$, and it is a bijection of $U$ onto
 $\{w\ne0:\abs{\Arg w}<\frac\pi2\}$, because $r\mapsto r^{1/2}$ is a bijection
 of $(0,\infty)$ onto itself and $\theta\mapsto\theta/2$ one of $(-\pi,\pi)$
-onto $(-\frac\pi2,\frac\pi2)$ (\cref{power-series:thm:periodic}(iii)). A
+onto $(-\frac\pi2,\frac\pi2)$ (\cref{power-series:thm:periodic}~(iii)). A
 non-zero $w$ has $\Re w>0$ if and only if $\abs{\Arg w}<\frac\pi2$ (the pitfall
 ``The logarithm does not turn products into sums'',
 p.~\pageref{power-series:log-product}); so the image is the right half-plane.
@@ -1967,8 +1977,9 @@ $n=1$ and $r=\delta$) gives
   \text{for all }\zeta\in K_\delta\text{ and all }f\in\mathcal F.
 \]
 
-\emph{Equicontinuity.} Let $z,w\in K$ with $\abs{z-w}<\delta$. Every point of the segment
-$[w,z]$ is at distance less than $\delta$ from $w\in K$, so the segment
+\emph{Equicontinuity.} Let $z,w\in K$ with $\abs{z-w}<\delta$. Every point of
+the segment $[w,z]$ is at distance less than $\delta$ from $w\in K$, so the
+segment
 lies in $K_\delta$. By the fundamental theorem for contour integrals
 (\cref{contour-integrals:thm:ftc}) and the estimation of
 \cref{contour-integrals:prop:properties},
@@ -2182,19 +2193,19 @@ and the derivative of an injective holomorphic map does not vanish
 
 Take $f_n\in\mathcal F$ with $\abs{f_n'(z_0)}\to s$. The family $\mathcal F$
 is uniformly bounded by $1$ on $U$; therefore, by Montel's theorem
-(\cref{conformal:thm:montel}), a subsequence $(f_{n_k})$ converges
+(\cref{conformal:thm:montel}), a subsequence $(f_{n_j})$ converges
 uniformly on compact subsets of $U$ to a holomorphic function $f$. We
 check that $f\in\mathcal F$ and $\abs{f'(z_0)}=s$.
 \begin{itemize}
-  \item $f(z_0)=\lim_kf_{n_k}(z_0)=0$.
+  \item $f(z_0)=\lim_jf_{n_j}(z_0)=0$.
   \item The derivatives converge too
-        (\cref{cauchy-formula:thm:weierstrass}): $f'(z_0)=\lim_k
-        f_{n_k}'(z_0)$, so $\abs{f'(z_0)}=s>0$. In particular $f$ is not
+        (\cref{cauchy-formula:thm:weierstrass}): $f'(z_0)=\lim_j
+        f_{n_j}'(z_0)$, so $\abs{f'(z_0)}=s>0$. In particular $f$ is not
         constant.
-  \item Each $f_{n_k}$ is injective and $f$ is not constant; therefore,
-        by Hurwitz's theorem (\cref{argument-principle:thm:hurwitz}(ii)),
+  \item Each $f_{n_j}$ is injective and $f$ is not constant; therefore,
+        by Hurwitz's theorem (\cref{argument-principle:thm:hurwitz}~(ii)),
         $f$ is injective.
-  \item $\abs{f(z)}=\lim_k\abs{f_{n_k}(z)}\le1$ for all $z\in U$. As in
+  \item $\abs{f(z)}=\lim_j\abs{f_{n_j}(z)}\le1$ for all $z\in U$. As in
         Step~1, $f(U)$ is open (\cref{argument-principle:thm:open}) and
         contained in $\cball01$, so $f(U)\subseteq\D$.
 \end{itemize}
@@ -2340,7 +2351,8 @@ this example.}
 $U=\C\setminus(-\infty,0]$, $z_0=1$, $a=0$. Left, the $w$-plane: the
 square root $h$ maps $U$ onto the right half-plane $h(U)$ (blue), which
 does not meet $-h(U)$ (orange); the two half-planes are separated by
-the imaginary axis (black line, with the point $0$ marked); the disc $\ball{w_0}r$ with $w_0=1$,
+the imaginary axis (black line, with the point $0$ marked); the disc
+$\ball{w_0}r$ with $w_0=1$,
 $r=1$ (dashed blue) lies in $h(U)$, so the disc $\ball{-w_0}r$ (dashed
 orange) lies in $-h(U)$ and $h$ stays at distance at least $r$ from
 $-w_0$. Right: $g=\frac r{h+w_0}$ maps $U$ onto the disc
@@ -2399,7 +2411,8 @@ $\abs{f_1'(1)}=\frac16$ and $\abs{F'(1)}=\frac{\sqrt2}8\approx0.177$.}
 \end{minipage}
 \end{center}
 
-The proof also shows what the normalised map maximises.
+The map $f$ of the theorem is called the \emph{Riemann map} of $U$ normalised at
+$z_0$. The proof also shows what this map maximises.
 
 \begin{corollary}[The Riemann map stretches the most]
 \label{conformal:cor:maximal}
@@ -2451,15 +2464,14 @@ For a domain $U\subseteq\C$ the following are equivalent:
 \end{proposition}
 
 \begin{proof}
-(i) $\Rightarrow$ (ii) is \cref{cauchy-theorem:thm:simply-connected}(iii),
+(i) $\Rightarrow$ (ii) is \cref{cauchy-theorem:thm:simply-connected}~(iii),
 and (ii) $\Rightarrow$ (iii) is part of
 \cref{cauchy-formula:cor:simply-connected}.
 
-(iii) $\Rightarrow$ (iv). Let $G$ be a primitive of $g'/g$ on $U$. Then
-$(ge^{-G})'=(g'-gG')e^{-G}=0$ on the domain $U$; therefore, by
-\cref{differentiability:prop:zero-derivative}, $ge^{-G}$ is a constant
-$\kappa$, and $\kappa\ne0$. Choose $w\in\C$ with $e^w=\kappa$
-(\cref{power-series:prop:exp-onto}) and let $h=G+w$: then $e^h=\kappa e^G=g$.
+(iii) $\Rightarrow$ (iv). The logarithm of $g$ is constructed in the proof of
+\cref{cauchy-formula:cor:log-simply-connected} from a primitive of $g'/g$;
+simple connectedness is used there only to get this primitive, and (iii)
+provides it.
 
 (iv) $\Rightarrow$ (v). Take $k=e^{h/2}$: then $k^2=e^h=g$.
 
@@ -2468,14 +2480,15 @@ $\kappa$, and $\kappa\ne0$. Choose $w\in\C$ with $e^w=\kappa$
 square roots, in Steps~1 and~3, and (v) provides them. So $U$ is conformally
 equivalent to $\D$.
 
-(vi) $\Rightarrow$ (i). There is a homeomorphism $\phi$ of $U$ onto a convex
-set $K$, which is $\C$ or $\D$. Let $\gamma\colon[a,b]\to U$ be a closed path.
+(vi) $\Rightarrow$ (i). There is a homeomorphism $\phi$ of $U$ onto $V$, where
+$V$ is $\C$ or $\D$, a convex set. Let $\gamma\colon[a,b]\to U$ be a closed
+path.
 The map
 \[
   H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma(t))+s\phi(\gamma(a))\bigr),
   \qquad0\le s\le1,\ a\le t\le b,
 \]
-is well defined, because $K$ is convex, and continuous; $H(0,\cdot)=\gamma$,
+is well defined, because $V$ is convex, and continuous; $H(0,\cdot)=\gamma$,
 $H(1,\cdot)$ is constant, and every path $H(s,\cdot)$ is closed because
 $\gamma(a)=\gamma(b)$. Hence $\gamma$ is null-homotopic in $U$
 (\cref{cauchy-theorem:def:homotopy}), and $U$ is simply connected.
@@ -2490,8 +2503,8 @@ simply connected, and there:
         around $C(0;\frac32)$ is $2\pi i\ne0$; and $z\mapsto z$, which has no
         zero there, has no logarithm, against (iv), because a logarithm would
         be a primitive of $z\mapsto\frac1z$;
-  \item $z\mapsto z$ has no square root on the annulus, against (v): a holomorphic
-        $k$ with $k(z)^2=z$ would give $2k'(z)k(z)=1$, so
+  \item $z\mapsto z$ has no square root on the annulus, against (v): a
+        holomorphic $k$ with $k(z)^2=z$ would give $2k'(z)k(z)=1$, so
         $\frac{k'(z)}{k(z)}=\frac1{2z}$. The integral of this function around
         $C(0;\frac32)$ is $\pi i$; but the integral of $\frac{k'}k$ around
         this circle is $2\pi i$ times the winding number around $0$ of the
@@ -2507,8 +2520,9 @@ simply connected domain is homeomorphic to the disc.
 The Riemann mapping theorem says nothing about the boundary; Carathéodory's
 theorem
 (not proved here; see Pommerenke, \emph{Boundary Behaviour of Conformal
-Maps}, Chapter~2) says that if $\partial U$ is a Jordan curve, $f$ extends to a
-homeomorphism $\cl U\to\cl\D$.
+Maps}, Chapter~2) says that if $U$ is bounded and $\partial U$ is a Jordan
+curve, that is, the trace of a closed path without self-intersection, then $f$
+extends to a homeomorphism $\cl U\to\cl\D$.
 \end{remark}
 
 \begin{sources}
@@ -2518,7 +2532,8 @@ of Section~5.3, as the tool that transplants harmonic functions between
 domains.
 
 \textbf{Stewart \& Tall.} Chapter~13: measurement of angles (13.1), conformal
-transformations (13.2), critical points (13.3) and Möbius maps (13.4).
+transformations (13.2), critical points, the zeros of the derivative (13.3), and
+Möbius maps (13.4).
 Section~14.7: the power maps $z\mapsto z^\alpha$, $0<\alpha<2$, from a
 half-plane onto a sector.
 
@@ -2545,11 +2560,11 @@ mapping theorem) and 8.1 (Schwarz--Christoffel).
         conformal equivalence is finer than homeomorphism: $\C$ and $\D$
         are homeomorphic, not conformally equivalent.
   \item Möbius maps are homeomorphisms of $\Chat$ generated by translations,
-        rotations, dilations and $1/z$; they map generalised circles to generalised
-        circles, are determined by three points, and preserve the
+        rotations, dilations and $1/z$; they map generalised circles to
+        generalised circles, are determined by three points, and preserve the
         cross-ratio.
-  \item Schwarz lemma: a self-map of $\D$
-  fixing $0$ satisfies $\abs{f(z)}\le\abs z$.
+  \item Schwarz lemma: a holomorphic map $f\colon\D\to\D$ with $f(0)=0$
+        satisfies $\abs{f(z)}\le\abs z$.
         Hence $\operatorname{Aut}(\D)
         =\{e^{i\theta}\varphi_a:\theta\in\R,\ a\in\D\}$.
   \item Montel: a family of holomorphic functions is normal if and only if it
@@ -2607,7 +2622,7 @@ ellipse with foci $\pm1$. What is the image of $\D\setminus\{0\}$?
 \hint{factor $\Phi(z)-\Phi(w)$; the equation $\Phi(z)=w$ is quadratic in $z$.}
 \end{exercise}
 
-\begin{exercise}[Explicit Riemann maps]
+\begin{exercise}[Explicit conformal equivalences onto the disc]
 \label{conformal:exr:explicit}
 Find conformal equivalences onto $\D$ of: (a) the half-disc
 $\{\abs z<1,\ \Im z>0\}$; (b) the quadrant
