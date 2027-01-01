@@ -140,7 +140,7 @@ $\zeta$ be a point of the unit circle $\partial\D$.
   \item $\partial\D$ is a \emph{natural boundary} of $f$ if all its points are
         singular.
 \end{itemize}
-For example, $\sum z^n=\frac1{1-z}$ has the only singular point $1$.
+For example, the only singular point of $\sum z^n=\frac1{1-z}$ is $1$.
 \end{essdef}
 
 \begin{essex}[2]{A natural boundary}{continuation:ex:natural}
@@ -227,11 +227,14 @@ uniformly close to $\gamma_s$ when $u$ is close to $s$; and paths that are close
 enough give the same final germ (\bk{continuation:lem:nearby}). So $e$ is locally
 constant on the connected interval $[0,1]$; hence $e(0)=e(1)$.
 
-\emph{(ii) Simply connected domains.} Any two paths in $U$ with the same endpoints
-are then homotopic with fixed endpoints. So, for $z\in U$, the value at $z$ of the
-continuation along a path from $z_0$ to $z$ does not depend on the path. Call it
-$F(z)$. Near each point, $F$ is equal to the function at the end of one
-continuation; therefore $F\in\Hol(U)$.
+\emph{(ii) Simply connected domains.} If $U$ is simply connected, $U$ is homeomorphic
+to $\C$ or to $\D$, by the Riemann mapping theorem. These two sets are convex; so any
+two paths in $U$ with the same endpoints are homotopic in $U$ with fixed endpoints.
+
+Hence, for $z\in U$, the value at $z$ of the continuation along a path from $z_0$ to
+$z$ does not depend on the path, by (i). Call it $F(z)$. Near each point, $F$ is equal
+to the function at the end of one continuation; therefore $F\in\Hol(U)$. Near $z_0$
+the constant path gives $F=f$.
 \end{essproof}
 
 \begin{esspitfall}

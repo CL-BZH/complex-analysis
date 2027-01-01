@@ -144,7 +144,7 @@ exponential type $M$. (The inversion theorem for these functions is quoted in th
 book.)
 
 \emph{Consequence.} If $f$ is not identically zero, it cannot be $0$ on an interval of
-positive length, by the identity theorem. So a band-limited signal is never
+positive length, by the identity theorem. So a non-zero band-limited signal is never
 time-limited.
 
 For example, $f(x)=\bigl(\frac{\sin x}x\bigr)^2$, with $f(0)=1$, is band-limited with
@@ -388,16 +388,17 @@ $Y(z)=\sum_{n\ge0}y_nz^{-n}$ for $\abs z>R$.
 \begin{essmethod}[2]{solve a linear recurrence with constant coefficients}
 The unknown is a sequence $(x_n)_{n\ge0}$ with given first terms.
 \begin{steps}
-  \item \emph{Transform.} With $X(z)=\sum_{n\ge0}x_nz^{-n}$, replace $x_{n+1}$ by
+  \item \emph{Transform.} Show by induction that $\abs{x_n}\le MR^n$ for some
+        $M,R>0$; so $X(z)=\sum_{n\ge0}x_nz^{-n}$ exists for $\abs z>R$. Replace $x_{n+1}$ by
         $zX-zx_0$ and $x_{n+2}$ by $z^2X-z^2x_0-zx_1$; a term $a^n$ of the right side
         becomes $\frac z{z-a}$.
   \item \emph{Solve} the algebraic equation for $X$, a rational function.
   \item \emph{Invert by residues:} $x_n$ is the sum of the residues of $X(z)z^{n-1}$ at
         its poles. Check whether $0$ is a pole for $n=0$.
 \end{steps}
-A simple pole $a\ne0$ of $X$ with residue $r$ gives the term $ra^{n-1}$: it tends to $0$
-if and only if $\abs a<1$. So the unit circle plays here the part of the imaginary axis
-for differential equations.
+A simple pole $a\ne0$ of $X$ with residue $r$ gives the term $ra^{n-1}$, which tends to
+$0$ if and only if $\abs a<1$. So the unit circle plays here the role that the
+imaginary axis plays for differential equations.
 \end{essmethod}
 
 \begin{essex}[2]{Fibonacci numbers}{transforms:ex:fibonacci}
@@ -415,13 +416,14 @@ formula
 \[
   x_n=\frac{\phi^n-(1-\phi)^n}{\sqrt5} .
 \]
-As $\abs{1-\phi}<1$, the second term tends to $0$, and $x_n$ is the integer nearest to
+As $\abs{1-\phi}<1$, the term with $(1-\phi)^n$ tends to $0$, and its modulus is at most
+$\frac1{\sqrt5}<\frac12$ for every $n\ge0$. So $x_n$ is the integer nearest to
 $\frac{\phi^n}{\sqrt5}$: for $n=10$, $\frac{\phi^{10}}{\sqrt5}\approx55.004$ and
 $x_{10}=55$.
 \end{essex}
 
 \begin{essex}[1]{Laplace and $z$-transform side by
-side}{transforms:par:links}
+side}{transforms:sec:z}
 Let $F$ be the Laplace transform of a continuous $f$ with $\abs{f(t)}\le Me^{ct}$, and
 $X$ the $z$-transform of a sequence with $\abs{x_n}\le MR^n$.
 \[
@@ -432,14 +434,23 @@ $X$ the $z$-transform of a sequence with $\abs{x_n}\le MR^n$.
     \text{definition}&\int_0^\infty f(t)e^{-st}\dd t&\sum_{n\ge0}x_nz^{-n}\\
     \text{defined on}&\Re s>c&\abs z>R\\
     \text{rule}&f'\mapsto sF(s)-f(0)&(x_{n+1})\mapsto zX(z)-zx_0\\
-    \text{decay, for rational $F$, $X$}&\text{poles in }\Re s<0&\text{poles in }\abs z<1
+    \text{limit $0$ (rational $F$, $X$)}&\text{if all poles lie in }\Re s<0
+      &\text{if all poles lie in }\abs z<1
   \end{array}
 \]
-\emph{Sampling.} For $T>0$ and $x_n=f(nT)$,
+\end{essex}
+
+\begin{essex}[1]{Sampling: from Laplace to the
+$z$-transform}{transforms:par:links}
+Let $F$ be the Laplace transform of a continuous $f\colon[0,\infty)\to\C$ with
+$\abs{f(t)}\le Me^{ct}$. Let $T>0$, and let $X$ be the $z$-transform of the samples
+$x_n=f(nT)$, that is, $X(z)=\sum_{n\ge0}f(nT)z^{-n}$. For $\Re s>c$,
 \[
   T\,X(e^{sT})=\sum_{n\ge0}f(nT)e^{-snT}\,T ,
 \]
-a Riemann sum of $F(s)$. The map $z=e^{sT}$ sends $\{\Re s<0\}$ onto
+a Riemann sum for the integral $F(s)=\int_0^\infty f(t)e^{-st}\dd t$.
+
+The map $z=e^{sT}$ sends $\{\Re s<0\}$ onto
 $\{0<\abs z<1\}$, and the imaginary axis onto the unit circle; it is not injective,
 because $s$ and $s+\frac{2\pi i}T$ have the same image.
 \end{essex}

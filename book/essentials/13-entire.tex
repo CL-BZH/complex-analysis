@@ -162,9 +162,10 @@ all large $n$, $\abs{a_n}\ge2R$; then, for $\abs z\le R$,
   \Bigl\lvert1-E_{n-1}\Bigl(\frac z{a_n}\Bigr)\Bigr\rvert
   \le\Bigl\lvert\frac z{a_n}\Bigr\rvert^n\le2^{-n} .
 \]
-As $\sum2^{-n}<\infty$, the theorem on products of holomorphic functions
-(\bk{entire:thm:holomorphic-product}) gives an entire function $P$ with the zeros
-$a_n$.
+The finitely many other factors are bounded for $\abs z\le R$. As
+$\sum2^{-n}<\infty$, the theorem on products of holomorphic functions
+(\bk{entire:thm:holomorphic-product}) gives an entire function $P$ whose zeros
+are the $a_n$, with the orders prescribed by the list.
 
 \emph{(ii) Factorisation.} Let $f\not\equiv0$ be entire. Build $P$ from its non-zero
 zeros, and let $m$ be the order of its zero at $0$. The quotient $f/(z^mP)$ extends
@@ -202,9 +203,12 @@ $\abs{a_n}\to\infty$.
   \item If there is one, take $z^m\prod_nE_p(z/a_n)$, where $E_0(z)=1-z$ and
         $E_p(z)=(1-z)\exp\bigl(z+\frac{z^2}2+\dots+\frac{z^p}p\bigr)$.
   \item If there is none, take $z^m\prod_nE_{n-1}(z/a_n)$, which always converges.
-  \item To identify a given function $f$ with the same zeros, compare the logarithmic
-        derivative of $f$ with that of the product, and find the remaining constant
-        from the value at one point, as for $\sin\pi z$.
+  \item To factorise a given entire function $f$ with these zeros, let $P$ be the
+        product. Then $f=e^gP$ with an entire function $g$, and
+        $g'=\frac{f'}f-\frac{P'}P$ gives $g$ up to a constant; the value of
+        $\frac fP$ at one point gives the constant. For $\sin\pi z$ and
+        $P(z)=\pi z\prod_{n\ge1}\bigl(1-\frac{z^2}{n^2}\bigr)$, $g'=0$, and the limit
+        $1$ of the quotient at $0$ gives $e^g=1$.
 \end{steps}
 \end{essmethod}
 
@@ -214,9 +218,9 @@ $\abs{a_n}\to\infty$.
         product $\prod\bigl(1+\frac zn\bigr)$ diverges at $z=1$: its partial products
         are $N+1$. The product
         $\prod\bigl(1+\frac zn\bigr)e^{-z/n}$ converges for every $z$.
-  \item \emph{The zeros do not determine an entire function.} A polynomial is
-        determined by its zeros up to a constant factor; an entire function only up
-        to a factor $e^g$ with $g$ entire. The functions $1$, $e^z$ and $e^{e^z}$ have
+  \item \emph{The zeros do not determine an entire function.} A non-zero polynomial
+        is determined by its zeros, with their orders, up to a constant factor; an
+        entire function $f\not\equiv0$ only up to a factor $e^g$ with $g$ entire. The functions $1$, $e^z$ and $e^{e^z}$ have
         the same zeros: none.
 \end{itemize}
 \end{esspitfall}
@@ -231,7 +235,8 @@ function on $\C$ whose poles are exactly the $b_n$, with the principal part
 Two such functions differ by an entire function.
 
 \emph{Idea.} The sum of the principal parts need not converge. Subtract from each one
-a Taylor polynomial at $0$: this changes neither the poles nor the principal parts.
+with $b_n\ne0$ one of its Taylor polynomials at $0$: this changes neither the poles
+nor the principal parts.
 For simple poles with residue $1$ at all integers,
 \[
   \frac1z+\sum_{n\ne0}\Bigl(\frac1{z-n}+\frac1n\Bigr)
@@ -488,8 +493,9 @@ Let $\zeta(s)=\sum_{n\ge1}n^{-s}$ for $\Re s>1$.
         \[
           \zeta(1-k)=(-1)^{k-1}\frac{B_k}k ,
         \]
-        where the Bernoulli numbers $B_k$ are defined by
-        $\frac t{e^t-1}=\sum_{k\ge0}\frac{B_k}{k!}t^k$. In particular
+        where the Bernoulli numbers $B_j$, $j\ge0$, are defined by
+        $\frac t{e^t-1}=\sum_{j\ge0}\frac{B_j}{j!}t^j$ for $\abs t<2\pi$. In
+        particular
         $\zeta(0)=-\frac12$, $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for
         $m\ge1$ (the \emph{trivial zeros}).
 \end{itemize}
