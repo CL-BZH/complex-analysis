@@ -7,26 +7,40 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-11.1 & series with negative powers; Laurent's theorem &
-  Definition~\bookref{laurent:def:laurent},
+11.1 & series with negative powers; where they converge &
+  Definition~\bookref{laurent:def:laurent} and the text after it
+  (p.~\pageref*{book-laurent:par:convergence}) \\
+ & Laurent's theorem, uniqueness (Theorems~11.1, 11.4) &
   Theorem~\bookref{laurent:thm:laurent} \\
-11.2 & isolated singularities: removable, poles, essential &
-  Definition~\bookref{laurent:def:singularity} \\
-11.3 & behaviour near an isolated singularity; Casorati--Weierstrass, Picard &
-  Theorems~\bookref{laurent:thm:riemann}, \bookref{laurent:thm:poles},
-  \bookref{laurent:thm:casorati} \\
+ & examples of expansions (Examples~11.5 to~11.7) &
+  Examples~\bookref{laurent:ex:convergence}, \bookref{laurent:ex:three} \\
+11.2 & the three types of isolated singularities &
+  Definition~\bookref{laurent:def:singularity},
+  Example~\bookref{laurent:ex:singularities} \\
+11.3 & removable singularities (Lemma~11.8) &
+  Theorem~\bookref{laurent:thm:riemann} \\
+ & poles (Proposition~11.10 to Corollary~11.12) &
+  Theorem~\bookref{laurent:thm:poles} \\
+ & Casorati--Weierstrass (Theorem~11.13) &
+  Theorem~\bookref{laurent:thm:casorati} \\
+ & Picard's theorem, quoted &
+  the remark after Theorem~\bookref{laurent:thm:casorati} \\
 11.4 & the Riemann sphere &
+  Section~\bookref{complex-plane:sec:sphere},
   Proposition~\bookref{complex-plane:prop:stereographic} \\
-11.5 & behaviour at infinity &
+11.5 & behaviour at $\infty$ (Definition~11.14) &
   Definition~\bookref{laurent:def:infinity},
-  Proposition~\bookref{laurent:prop:entire-pole} \\
-11.6 & meromorphic functions; meromorphic on $\C\cup\{\infty\}$ means rational &
-  Definition~\bookref{laurent:def:meromorphic},
+  Proposition~\bookref{laurent:prop:infinity} \\
+11.6 & meromorphic functions (Definition~11.19) &
+  Definition~\bookref{laurent:def:meromorphic} \\
+ & meromorphic on $\C\cup\{\infty\}$ means rational (Proposition~11.20) &
   Theorem~\bookref{laurent:thm:rational} \\
+11.7 & principal parts, partial fractions (Exercises~11.19, 11.21) &
+  Remark~\bookref{laurent:rem:partial-fractions} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -35,555 +49,671 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Same material, same order.} The chapter matches
-\bookch{ch:laurent}. Stewart and Tall prove
-Laurent's theorem with Cauchy's formula
-for the boundary of an annulus (from their
-Chapter~8), as the book does. The Riemann
-sphere, which the book places in
-\bookch{ch:complex-plane}, appears here, where it is
-first needed.
+\paragraph{Laurent's theorem.} The proof has the same plan as in the book: Cauchy's formula for the
+two circles of an annulus, then two geometric series. They obtain the formula with a third, very small
+circle around the point.
 
-\paragraph{Picard.} Both state Picard's great theorem without proof
-(\bookch{ch:laurent} has it as a remark after Casorati--Weierstrass).
+\paragraph{The Riemann sphere.} They introduce the sphere here, where it is first needed. The book has
+it in \bookch{ch:complex-plane}, with the distance on the sphere.
+
+\paragraph{Poles.} They define a pole by the Laurent series, and then prove the criterion
+$(z-z_0)^mf(z)\to l\ne0$. In the book the equivalent conditions are together in
+Theorem~\bookref{laurent:thm:poles}.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Misprints]
-In Exercise~11.2(v) the annulus $0<\abs{z-1}<1$
-contains a pole of $(1-z-z^2)^{-1}$, at
-$z=\frac{\sqrt5-1}2$; the solution below
-gives the expansions on the true annuli. In
-Exercise~11.4 both sums need a minus sign. In
-Exercise~11.21(ii), if $\infty$ is a pole,
-$f-\sum_rp_r$ is a polynomial; it is constant
-once the principal part at $\infty$ is
-included in the sum. In Exercise~11.22 the
-hypotheses $f\ne0$ and $\lim f\ne0$ are not
-needed.
+\begin{pitfall}[The two circles are exchanged in the proof of Theorem 11.1]
+On page~226, $r_1<\abs h<r_2$, so $C_{r_2}$ is the outer circle. The formula that is proved on
+page~227 is
+\[
+  f(z_0+h)=\frac1{2\pi i}\int_{C_{r_2}}\frac{f(z)}{z-(z_0+h)}\dd z
+  -\frac1{2\pi i}\int_{C_{r_1}}\frac{f(z)}{z-(z_0+h)}\dd z .
+\]
+In their formula (11.1) the two circles are exchanged, and again on pages~228 and~229. So the integrals for $a_n$
+are along $C_{r_2}$, and the integrals for $b_m$ and $B_n$ along $C_{r_1}$.
+
+The estimate of $B_n$ is made on $C_{r_1}$, as it should; it uses condition (ii), not (i).
+\end{pitfall}
+
+\begin{pitfall}[Uniqueness is for a given annulus]
+Theorem~11.4 says that the Laurent expansion about $z_0$ is unique. This holds once the annulus is
+chosen. One function can have several expansions about the same point, in different annuli: see
+Exercise~11.1, and Example~\bookref{laurent:ex:three} of the book.
+\end{pitfall}
+
+\begin{pitfall}[Open annuli]
+In Section~11.1 the annulus is $R_1\le\abs{z-z_0}\le R_2$, with $0\le R_1<R_2\le\infty$. Read
+$R_1<\abs{z-z_0}<R_2$. With $\le$ and $R_1=0$, the function would have to be differentiable at $z_0$,
+and the theorem would not apply to $e^{1/z}$.
+\end{pitfall}
+
+\begin{pitfall}[Essential, but not isolated]
+On page~237 a function with isolated singularities $z_n\to\infty$ is said to have an ``essential (but
+not isolated)'' singularity at $\infty$. The book uses the word essential for isolated singularities
+only.
+
+Laurent series, and the theorems of Casorati--Weierstrass and Picard, do not apply at such a point.
+For instance $\frac1{\sin z}$ has a pole at every $n\pi$, so no Laurent series represents it on a set
+$\{\abs z>R\}$.
+\end{pitfall}
+
+\begin{pitfall}[Exercises with a wrong statement]
+\begin{itemize}
+  \item Page~239, Exercise~11.2~(v): $\frac1{1-z-z^2}$ has a pole in the annulus $0<\abs{z-1}<1$, at
+        $z=\frac{\sqrt5-1}2\approx0.618$. So there is no single expansion on this annulus.
+  \item Page~240, Exercise~11.4: both sums need a minus sign.
+  \item Page~242, Exercise~11.21~(ii): if $\infty$ is a pole, $f-\sum_rp_r$ is constant only when the
+        principal part at $\infty$ is one of the $p_r$. For $f(z)=z$ there is no pole in $\C$, and
+        $f$ is not constant.
+\end{itemize}
+The solutions below give the corrected results.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~226: the small circle around $z_0+h$ is $S_\eps(t)=z_0+h+\eps e^{it}$ (printed:
+        $z_0+\eps e^{it}$).
+  \item Page~229, proof of Theorem~11.4: the coefficients of $F_1$ and $F_2$ are $\frac{d_n}{n-m}$
+        (printed: $\frac1{m-n}d_n$).
+  \item Page~230, Example~11.5: the sum starts at $m=-\infty$ (printed: $m=\infty$).
+        Example~11.7: $c_m=1$ for $m\le-1$ (printed: $m<-1$).
+  \item Page~231: the third case is numbered (2); it is (3).
+  \item Page~233: in Proposition~11.10 and its proof, $z\to z_0$ (printed: $z\to0$).
+  \item Page~234, Theorem~11.13: read $0<\abs{z_1-z_0}<r$ (printed: $R$), and in the proof
+        $\abs{1/\varphi(z_1)}>1/\eps$ (printed without the modulus).
+  \item Page~242, Exercise~11.22: the hypotheses $f\ne0$ and $\lim f\ne0$ are not needed.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-\begin{stexercise}{11.1}{Laurent expansions about $0$}
-Expand about $0$, with the largest annuli:
-(i) $(z-3)^{-1}$; (ii) $(z-a)^{-k}$, $k\ge1$;
-(iii) $\frac1{z(1-z)}$; (iv) $\frac1{(z-a)(z-b)}$; (v) $z^3e^{1/z}$;
+Two expansions are used again and again. For $c\ne0$,
+\begin{equation}
+\label{st11:eq:two}
+  \frac1{z-c}=-\sum_{n=0}^\infty\frac{z^n}{c^{n+1}}\quad(\abs z<\abs c),\qquad
+  \frac1{z-c}=\sum_{n=0}^\infty\frac{c^n}{z^{n+1}}\quad(\abs z>\abs c).
+\end{equation}
+They are geometric series in $\frac zc$ and in $\frac cz$.
+
+\begin{stexercise}{11.1}{Expansions about $0$}
+Find the Laurent expansions about $0$, with the largest annuli: (i) $(z-3)^{-1}$; (ii) $(z-a)^{-k}$,
+$k=1,2,\dots$; (iii) $\frac1{z(1-z)}$; (iv) $\frac1{(z-a)(z-b)}$; (v) $z^3e^{1/z}$;
 (vi) $\exp(z+\frac1z)$; (vii) $\cos\frac1z$; (viii) $\exp(z^{-5})$.
 \end{stexercise}
 \solutionhead
-Throughout, $\frac1{z-c}=-\sum_{n\ge0}\frac{z^n}{c^{n+1}}$ for $\abs z<\abs c$
-and $\frac1{z-c}=\sum_{n\ge0}\frac{c^n}{z^{n+1}}$ for $\abs z>\abs c$.
-\begin{enumerate}[label=(\roman*)]
-  \item $-\sum_{n\ge0}3^{-n-1}z^n$ on $\abs z<3$;
-  $\sum_{n\ge0}3^nz^{-n-1}$ on $\abs z>3$.
-  \item If $a=0$ the function is its own
-  expansion, on $\abs z>0$. If $a\ne0$, the binomial
-  series $(1-u)^{-k}=\sum_n\binom{n+k-1}nu^n$ ($\abs u<1$) gives
-  \begin{align*}
-    (z-a)^{-k}&=(-a)^{-k}\sum_{n\ge0}\binom{n+k-1}n\frac{z^n}{a^n}
-    && (\abs z<\abs a),\\
-    (z-a)^{-k}&=\sum_{n\ge0}\binom{n+k-1}na^nz^{-n-k} && (\abs z>\abs a).
-  \end{align*}
-  \item $\frac1{z(1-z)}=\frac1z+\frac1{1-z}=\frac1z+\sum_{n\ge0}z^n$
-  on $0<\abs z<1$, and $=\frac1z-\sum_{n\ge1}z^{-n}=-\sum_{n\ge2}z^{-n}$
-  on $\abs z>1$.
-  \item If $a=b$, this is (ii) with $k=2$. Otherwise say $\abs a\le\abs b$; then
-  $\frac1{(z-a)(z-b)}=\frac1{a-b}\bigl(\frac1{z-a}-\frac1{z-b}\bigr)$, and
-  \begin{align*}
-    &\tfrac1{a-b}\textstyle\sum_{n\ge0}\bigl(b^{-n-1}-a^{-n-1}\bigr)z^n
-    && (\abs z<\abs a),\\
-    &\tfrac1{a-b}\textstyle\Bigl(\sum_{n\ge0}a^nz^{-n-1}+\sum_{n\ge0}b^{-n
-      -1}z^n\Bigr) && (\abs a<\abs z<\abs b),\\
-    &\tfrac1{a-b}\textstyle\sum_{n\ge0}\bigl(a^n-b^n\bigr)z^{-n-1}
-    && (\abs z>\abs b).
-  \end{align*}
-  (The first annulus is empty if $a=0$, the second if $\abs a=\abs b$.)
-  \item $\sum_{n\ge0}\frac{z^{3-n}}{n!}$ on $\abs z>0$.
-  \item Multiplying $e^z=\sum\frac{z^j}{j!}$ and
-  $e^{1/z}=\sum\frac{z^{-k}}{k!}$ (both absolutely convergent on
-  $\abs z>0$): $\exp(z+\frac1z)=\sum_{n\in\Z}c_nz^n$ on
-  $\abs z>0$, with $c_n=c_{-n}=\sum_{k\ge0}\frac1{k!(k+n)!}$ for
-  $n\ge0$.
-  \item $\sum_{n\ge0}\frac{(-1)^n}{(2n)!}z^{-2n}$ on $\abs z>0$.
-  \item $\sum_{n\ge0}\frac1{n!}z^{-5n}$ on $\abs z>0$.
-\end{enumerate}
+(i) By \eqref{st11:eq:two}, $-\sum_{n\ge0}3^{-n-1}z^n$ on $\abs z<3$, and $\sum_{n\ge0}3^nz^{-n-1}$ on
+$\abs z>3$.
 
-\begin{stexercise}{11.2}{Laurent expansions on given annuli}
-Expand (i)--(iii) $(z-1)^{-2}(z-2)^{-1}$ on $\abs z<1$,
-$1<\abs z<2$, $2<\abs z<3$; (iv) $\exp(-z^{-2})$ on $\abs z>0$;
-(v) $(1-z-z^2)^{-1}$ in powers of $z-1$; (vi) $\frac{e^z}{1+z^2}$ on $\abs z>1$.
+(ii) If $a=0$, the function $z^{-k}$ is its own expansion, on $\abs z>0$. Let $a\ne0$. The binomial
+series $(1-u)^{-k}=\sum_{n\ge0}\binom{n+k-1}nu^n$, $\abs u<1$, gives
+\begin{align*}
+  (z-a)^{-k}&=(-a)^{-k}\Bigl(1-\frac za\Bigr)^{-k}
+    =(-1)^k\sum_{n\ge0}\binom{n+k-1}n\frac{z^n}{a^{n+k}} && (\abs z<\abs a),\\
+  (z-a)^{-k}&=z^{-k}\Bigl(1-\frac az\Bigr)^{-k}
+    =\sum_{n\ge0}\binom{n+k-1}n\frac{a^n}{z^{n+k}} && (\abs z>\abs a).
+\end{align*}
+
+(iii) $\frac1{z(1-z)}=\frac1z+\frac1{1-z}$. On $0<\abs z<1$ this is $\frac1z+\sum_{n\ge0}z^n$. On
+$\abs z>1$, $\frac1{1-z}=-\sum_{n\ge1}z^{-n}$, and the function is $-\sum_{n\ge2}z^{-n}$.
+
+(iv) If $a=b$, this is (ii) with $k=2$. Otherwise let $\abs a\le\abs b$. Since
+\[
+  \frac1{(z-a)(z-b)}=\frac1{a-b}\Bigl(\frac1{z-a}-\frac1{z-b}\Bigr),
+\]
+\eqref{st11:eq:two} gives
+\begin{align*}
+  &\frac1{a-b}\sum_{n\ge0}\Bigl(\frac1{b^{n+1}}-\frac1{a^{n+1}}\Bigr)z^n && (\abs z<\abs a),\\
+  &\frac1{a-b}\Bigl(\sum_{n\ge0}\frac{a^n}{z^{n+1}}+\sum_{n\ge0}\frac{z^n}{b^{n+1}}\Bigr)
+    && (\abs a<\abs z<\abs b),\\
+  &\frac1{a-b}\sum_{n\ge1}\frac{a^n-b^n}{z^{n+1}} && (\abs z>\abs b).
+\end{align*}
+The first set is empty if $a=0$, and the second one if $\abs a=\abs b$.
+
+(v) $z^3e^{1/z}=\sum_{n\ge0}\frac{z^{3-n}}{n!}$ on $\abs z>0$.
+
+(vi) Multiply $e^z=\sum\frac{z^j}{j!}$ and $e^{1/z}=\sum\frac{z^{-k}}{k!}$. Both converge absolutely for
+$z\ne0$, so we may collect the terms with $j-k=n$:
+\[
+  \exp\Bigl(z+\frac1z\Bigr)=\sum_{n\in\Z}c_nz^n\quad(\abs z>0),\qquad
+  c_n=c_{-n}=\sum_{k=0}^\infty\frac1{k!\,(k+n)!}\quad(n\ge0).
+\]
+
+(vii) $\cos\frac1z=\sum_{n\ge0}\frac{(-1)^n}{(2n)!}z^{-2n}$ on $\abs z>0$.
+
+(viii) $\exp(z^{-5})=\sum_{n\ge0}\frac1{n!}z^{-5n}$ on $\abs z>0$.
+
+\begin{stexercise}{11.2}{Expansions on given annuli}
+Expand $\frac1{(z-1)^2(z-2)}$ on (i) $0<\abs z<1$, (ii) $1<\abs z<2$, (iii) $2<\abs z<3$.
+Expand (iv) $\exp(-z^{-2})$ on $\abs z>0$; (v) $\frac1{1-z-z^2}$ in powers of $z-1$ (corrected, see
+``Points to watch''); (vi) $\frac{e^z}{1+z^2}$ on $\abs z>1$.
 \end{stexercise}
 \solutionhead
-Partial fractions:
-$\frac1{(z-1)^2(z-2)}=\frac1{z-2}-\frac1{z-1}-\frac1{(z-1)^2}$. With
-$\frac1{(z-1)^2}=\sum_{n\ge0}(n+1)z^n$ ($\abs z<1$)
-and $=\sum_{n\ge2}(n-1)z^{-n}$ ($\abs z>1$):
+\emph{(i), (ii), (iii).} Partial fractions:
+\[
+  \frac1{(z-1)^2(z-2)}=\frac1{z-2}-\frac1{z-1}-\frac1{(z-1)^2} .
+\]
+By Exercise~11.1~(ii) with $a=1$, $k=2$, $\frac1{(z-1)^2}$ is $\sum_{n\ge0}(n+1)z^n$ for $\abs z<1$, and
+$\sum_{n\ge2}(n-1)z^{-n}$ for $\abs z>1$. With \eqref{st11:eq:two} we obtain
 \begin{align*}
-  &\text{(i)} && -\textstyle\sum_{n\ge0}\bigl(n+2^{-n-1}\bigr)z^n
-  && (\abs z<1),\\
-  &\text{(ii)} && -\textstyle\sum_{n\ge0}2^{-n-1}z^n-\sum_{n\ge1}nz^{-n}
-  && (1<\abs z<2),\\
-  &\text{(iii)} &&
-  \textstyle\sum_{n\ge3}\bigl(2^{n-1}-n\bigr)z^{-n} && (\abs z>2).
+  \text{(i)}\quad&-\sum_{n\ge0}\bigl(n+2^{-n-1}\bigr)z^n && (\abs z<1),\\
+  \text{(ii)}\quad&-\sum_{n\ge0}2^{-n-1}z^n-\sum_{n\ge1}nz^{-n} && (1<\abs z<2),\\
+  \text{(iii)}\quad&\sum_{n\ge3}\bigl(2^{n-1}-n\bigr)z^{-n} && (\abs z>2).
 \end{align*}
-(Checks: the value at $0$ is $-\frac12$; at
-$\infty$ the function behaves like $z^{-3}$.)
-(iv) $\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-2n}$.
-(v) With $w=z-1$, $1-z-z^2=-(w^2+3w+1)=-(w-w_1)(w-w_2)$, where
-$w_{1,2}=\frac{-3\pm\sqrt5}2$, $\abs{w_1}=\frac{3-\sqrt5}2\approx0.38$,
-$\abs{w_2}=\frac{3+\sqrt5}2$, $w_1w_2=1$, $w_1-w_2=\sqrt5$. So
-$f=-\frac1{\sqrt5}\bigl(\frac1{w-w_1}-\frac1{w-w_2}\bigr)$,
-and using $w_1^{-1}=w_2$:
-\begin{align*}
-  f&=-\tfrac1{\sqrt5}\textstyle\sum_{n\ge0}\bigl(w_1^{n+1}-w_2^{n+1}\bigr)w^n
-    =\sum_{n\ge0}(-1)^{n+1}F_{2n+1}w^n && (\abs w<\abs{w_1}),\\
-  f&=-\tfrac1{\sqrt5}\textstyle\Bigl(\sum_{n\ge0}w_1^nw^{-n-1}+\sum_{n
-    \ge0}w_1^{n+1}w^n\Bigr) && (\abs{w_1}<\abs w<\abs{w_2}),\\
-  f&=-\tfrac1{\sqrt5}\textstyle\sum_{n\ge0}\bigl(w_1^n-w_2^n\bigr)w^{-n-1}
-  && (\abs w>\abs{w_2}),
-\end{align*}
-with $F_n$ the Fibonacci numbers of Exercise~10.5
-(as $w_1=-\psi^2$, $w_2=-\phi^2$). The middle
-annulus is the one containing the circle $\abs{z-1}=1$.
-(vi) On $\abs z>1$, $\frac1{1+z^2}=\sum_{k\ge0}(-1)^kz^{-2k-2}$.
-Multiplying by $e^z=\sum\frac{z^m}{m!}$ (absolute
-convergence), $\frac{e^z}{1+z^2}=\sum_{n\in\Z}c_nz^n$ with
-$c_n=\sum(-1)^k\frac1{(n+2k+2)!}$ over the $k\ge0$ with $n+2k+2\ge0$.
+Two checks: for $z=0$ the function and the sum (i) are $-\frac12$; for large $\abs z$ the
+function is close to $z^{-3}$, and the first term of (iii) is $z^{-3}$.
 
-\begin{stexercise}{11.3}{Which have Laurent expansions?}
-Decide for: (i) $\sqrt z$ at $1$; (ii) $\sqrt z$ at
-$0$; (iii) $\Log z$ at $0$; (iv) $\Log z$ at $3$;
-(v) $\sqrt{1+\sqrt z}$ at $0$; (vi)
-$\tan^{-1}(1+z)$ at $0$; (vii) $\sin^{-1}z$ at $0$;
-(viii) $\sqrt{\frac\pi2
-  -\sin^{-1}z}$ at $1$; (ix) $z^2\operatorname{cosec}\frac1z$
-  at $0$; (x) $\sqrt{\frac\pi4-\sin^{-1}z}$ at $\frac1{\sqrt2}$.
+(iv) $\exp(-z^{-2})=\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-2n}$.
+
+(v) Let $w=z-1$. Then $1-z-z^2=-(w^2+3w+1)=-(w-w_1)(w-w_2)$ with
+\[
+  w_1=\frac{-3+\sqrt5}2\approx-0.38,\qquad w_2=\frac{-3-\sqrt5}2\approx-2.62,\qquad
+  w_1w_2=1,\quad w_1-w_2=\sqrt5 .
+\]
+So
+\[
+  \frac1{1-z-z^2}=-\frac1{\sqrt5}\Bigl(\frac1{w-w_1}-\frac1{w-w_2}\Bigr) ,
+\]
+and there are three sets on which to expand (\cref{st11:fig:annuli}). We use \eqref{st11:eq:two} with $w$
+in place of $z$, and $\frac1{w_1}=w_2$, $\frac1{w_2}=w_1$:
+\begin{align*}
+  &-\frac1{\sqrt5}\sum_{n\ge0}\bigl(w_1^{n+1}-w_2^{n+1}\bigr)w^n && (\abs w<\abs{w_1}),\\
+  &-\frac1{\sqrt5}\Bigl(\sum_{n\ge0}\frac{w_1^n}{w^{n+1}}+\sum_{n\ge0}w_1^{n+1}w^n\Bigr)
+    && (\abs{w_1}<\abs w<\abs{w_2}),\\
+  &-\frac1{\sqrt5}\sum_{n\ge1}\frac{w_1^n-w_2^n}{w^{n+1}} && (\abs w>\abs{w_2}).
+\end{align*}
+The first one is $-1+3w-8w^2+21w^3-\cdots$; its coefficients are, up to the sign, every second
+Fibonacci number.
+
+\bookroom{6.5cm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[bookaccent!12] (1,0) circle (2.618);
+  \fill[bookexample!25] (1,0) circle (0.382);
+  \draw[-{Stealth}] (-2.4,0) -- (4.4,0) node[right, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-2.7) -- (0,2.9) node[above, font=\small] {$\Im$};
+  \draw[bookaccent, thick] (1,0) circle (2.618);
+  \draw[bookexample, thick] (1,0) circle (0.382);
+  \draw[dashed] (1,0) circle (1);
+  \fill (1,0) circle (1.5pt) node[below=8pt, font=\small] {$1$};
+  \fill[bookpitfall] (0.618,0) circle (2.2pt);
+  \fill[bookpitfall] (-1.618,0) circle (2.2pt);
+  \draw[bookpitfall, very thin] (0.618,0.05) -- (0.45,1.3) node[above, font=\small, fill=bookaccent!12,
+    inner sep=1pt] {$0.618$};
+  \node[bookpitfall, font=\small] at (-2.3,0.3) {$-1.618$};
+\end{tikzpicture}
+\caption{The function $\frac1{1-z-z^2}$ around $z_0=1$: its poles $0.618$ and $-1.618$ (red), the small
+disc (orange) and the annulus (blue) of the first two expansions. The third one holds outside
+the large circle. The punctured disc of the textbook, inside the dashed circle $\abs{z-1}=1$, contains
+a pole.}
+\label{st11:fig:annuli}
+\end{figure}
+
+(vi) For $\abs z>1$, $\frac1{1+z^2}=\frac1{z^2}\cdot\frac1{1+z^{-2}}=\sum_{k\ge0}(-1)^kz^{-2k-2}$. Multiply by
+$e^z=\sum\frac{z^m}{m!}$ and collect the terms with $m-2k-2=n$:
+\[
+  \frac{e^z}{1+z^2}=\sum_{n\in\Z}c_nz^n,\qquad
+  c_n=\sum_{k\ge0,\ n+2k+2\ge0}\frac{(-1)^k}{(n+2k+2)!} .
+\]
+
+\begin{stexercise}{11.3}{Which functions have a Laurent expansion?}
+Decide it at the given point (for a multivalued function, choose a definition on a domain that makes
+it single-valued):
+(i) $\sqrt z$ at $1$; (ii) $\sqrt z$ at $0$; (iii) $\Log z$ at $0$; (iv) $\Log z$ at $3$;
+(v) $\sqrt{1+\sqrt z}$ at $0$; (vi) $\tan^{-1}(1+z)$ at $0$; (vii) $\sin^{-1}z$ at $0$;
+(viii) $\sqrt{\frac\pi2-\sin^{-1}z}$ at $1$; (ix) $z^2\operatorname{cosec}\frac1z$ at $0$;
+(x) $\sqrt{\frac\pi4-\sin^{-1}z}$ at $\frac1{\sqrt2}$.
 \end{stexercise}
 \solutionhead
-A Laurent expansion about $z_0$ exists iff
-the function is (or has a branch that is)
-holomorphic on some punctured disc
-$0<\abs{z-z_0}<r$. Two facts do most of the work.
-(a) \emph{No holomorphic $g$ on a punctured disc
-$0<\abs{z-z_0}<r$ satisfies $g^2=z-z_0$}: then
-$g'/g=\frac1{2(z
-  -z_0)}$, and on a small circle $\gamma$ round $z_0$, $\int_\gamma\frac{g'}g=\pi i$; but $\int_\gamma\frac{g'}g=2\pi iw(g\circ\gamma,0)$, an
-integer multiple of $2\pi i$. The same holds
-with $z-z_0$ replaced by $(z-z_0)h(z)$, $h$
-holomorphic and non-zero at $z_0$ (then
-$g'/g-\frac1{2(z-z_0)}=\frac{h'}{2h}$ is holomorphic near $z_0$).
-(b) \emph{No branch of $\log z$ exists on
-$0<\abs z<r$}: its derivative would be $\frac1z$, whose
-integral round a circle is $2\pi i\ne0$.
-\begin{enumerate}[label=(\roman*)]
-  \item Yes: the principal branch is holomorphic near $1$ (a Taylor series).
-  \item No, by (a).
-  \item No, by (b).
-  \item Yes: $\Log z=\Log3+\sum_{n\ge1}\frac{(-1)^{n+1}}{n3^n}(z-3)^n$
-  for $\abs{z-3}<3$.
-  \item No: if $g^2=1+\sqrt z$ for some branches,
-  then $g^2-1$ is a holomorphic square root
-  of $z$ on a punctured disc, against (a).
-  \item Yes: $\tan^{-1}w=\frac1{2i}\Log\frac{1+iw}{1-iw}$
-  is holomorphic near $w=1$ (its singular points are
-  $\pm i$).
-  \item Yes: a branch of $\sin^{-1}$ is holomorphic
-  near $0$ (its singular points are $\pm1$).
-  \item No. If $g$ were holomorphic on $0<\abs{z-1}<r$
-  with $g^2=\frac\pi2-s$, $s$ a branch of $\sin^{-1}$,
-  then $s=\frac\pi2-g^2$ would be a holomorphic
-  branch of $\sin^{-1}$ there. That is
-  impossible: the values $w$ with $\sin w$
-  near $1$ lie in small disjoint discs round
-  the points $\frac\pi2+2\pi k$, so by connectedness
-  $v=s-\frac\pi2-2\pi k\to0$ for one $k$, and
-  $1-z=1-\cos v=v^2m(v)$ with $m(v)=\bigl(\frac{\sin(v/2)}{v/2}\bigr)^2\big/2$,
-  $m(0)=\frac12$. A holomorphic square root $\mu$ of $m$
-  near $0$ makes $v\mu(v)$ a holomorphic square
-  root of $1-z$ on a punctured disc, against
-  (a).
-  \item No: the poles $\frac1{n\pi}$ of $\operatorname{cosec}\frac1z$
-  accumulate at $0$, so the function is not
-  holomorphic on any punctured disc round $0$.
-  \item With the principal branch, $\sin^{-1}\frac1{\sqrt2}=\frac\pi4$
-  and $u=\frac\pi4-\sin^{-1}z$ has a simple zero at
-  $\frac1{\sqrt2}$ ($u'=-\sqrt2$ there), so $u=(z-\frac1{\sqrt2})h(z)$
-  with $h(\frac1{\sqrt2})\ne0$, and (a) says no: $\sqrt u$ has
-  no Laurent expansion. (With a branch for which
-  $\sin^{-1}\frac1{\sqrt2}\ne\frac\pi4$, $u$ is non-zero near
-  $\frac1{\sqrt2}$ and $\sqrt u$ has a Taylor series.)
-\end{enumerate}
+We ask for an expansion near $z_0$, so the function must be holomorphic on some punctured disc
+$0<\abs{z-z_0}<r$. Conversely this is enough, by Laurent's theorem.
+
+\emph{Fact A. Let $h$ be holomorphic near $z_0$ with $h(z_0)\ne0$. No holomorphic $g$ on a punctured
+disc around $z_0$ satisfies $g(z)^2=(z-z_0)h(z)$.}
+
+Suppose that there is such a $g$. Near $z_0$ it has no zero in the punctured disc, and
+\[
+  2\,\frac{g'}g=\frac{(g^2)'}{g^2}=\frac1{z-z_0}+\frac{h'}h .
+\]
+Integrate along a small circle $\gamma$ around $z_0$. The right side gives $2\pi i+0$. The left side
+gives $2\cdot2\pi i\,w(g\circ\gamma,0)$. So the integer $w(g\circ\gamma,0)$ would be $\frac12$.
+
+\emph{Fact B. There is no holomorphic branch of the logarithm on a punctured disc around $0$.} Its
+derivative would be $\frac1z$, and the integral of $\frac1z$ round a circle would be $0$, not $2\pi i$.
+
+(i) Yes. The principal branch is holomorphic near $1$.
+
+(ii) No, by Fact~A with $z_0=0$ and $h=1$.
+
+(iii) No, by Fact~B.
+
+(iv) Yes. Since $\Log z=\Log3+\Log\bigl(1+\frac{z-3}3\bigr)$ near $3$,
+\[
+  \Log z=\Log3+\sum_{n\ge1}\frac{(-1)^{n-1}}{n\,3^n}(z-3)^n\qquad(\abs{z-3}<3).
+\]
+
+(v) No. If $g^2=1+s$, where $s$ is a branch of $\sqrt z$, then $s=g^2-1$ would be a holomorphic square
+root of $z$ on a punctured disc around $0$, against~(ii).
+
+(vi) Yes. A branch of $\tan^{-1}$ is $\frac1{2i}\Log\frac{1+iw}{1-iw}$. At $w=1$ the quotient is
+$\frac{1+i}{1-i}=i$, which is not on the cut of $\Log$; so this branch is holomorphic near $w=1$.
+
+(vii) Yes. Since $\sin0=0$ and $\sin'0=1\ne0$, $\sin$ has a holomorphic inverse near $0$.
+
+(viii) No. Let $g^2=\frac\pi2-s$, where $s$ is a branch of $\sin^{-1}$. Then $s=\frac\pi2-g^2$ would be
+holomorphic on a punctured disc around $1$, and so would $c=\cos s$. But
+\[
+  c^2=1-\sin^2s=1-z^2=(z-1)\cdot\bigl(-(1+z)\bigr) ,
+\]
+and this contradicts Fact~A with $z_0=1$ and $h(z)=-(1+z)$.
+
+(ix) No. The function has the poles $\frac1{n\pi}$, $n=\pm1,\pm2,\dots$, which accumulate at $0$. So it is
+holomorphic on no punctured disc around $0$.
+
+It is holomorphic, and has a Laurent expansion, on annuli around $0$ that contain none of these poles.
+For $\abs z>\frac1\pi$ the expansion starts with $z^3+\frac z6+\frac7{360z}+\cdots$.
+
+(x) No, for the branch with $\sin^{-1}\frac1{\sqrt2}=\frac\pi4$. Let $u(z)=\frac\pi4-\sin^{-1}z$ and
+$z_0=\frac1{\sqrt2}$. Then $u(z_0)=0$ and $u'(z_0)=-\frac1{\sqrt{1-z_0^2}}=-\sqrt2\ne0$, so
+$u(z)=(z-z_0)h(z)$ with $h(z_0)\ne0$. By Fact~A, $u$ has no holomorphic square root on a punctured disc
+around $z_0$.
+
+(For another branch of $\sin^{-1}$, $u(z_0)\ne0$, and $\sqrt u$ has a Taylor series at $z_0$.)
 
 \begin{stexercise}{11.4}{A Laurent series}
-Check the expansion $\frac1{(z-1)(z-2)}=\sum_{n\ge0}2^{-(n+1)}z^n+\sum_{n
-  \ge1}z^{-n}$ and say where it holds.
+Prove the expansion $\dfrac1{(z-1)(z-2)}=-\sum_{n\ge0}2^{-(n+1)}z^n-\sum_{n\ge1}z^{-n}$ (corrected, see
+``Points to watch'') on a suitable annulus, and say which.
 \end{stexercise}
 \solutionhead
-$\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$. On $1<\abs z<2$,
-$\frac1{z-2}=-\sum_{n\ge0}2^{-(n+1)}z^n$ and $\frac1{z-1}=\sum_{n\ge1}z^{-n}$,
-so
+$\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}$. By \eqref{st11:eq:two},
 \[
-  \frac1{(z-1)(z-2)}=-\sum_{n\ge0}2^{-(n+1)}z^n-\sum_{n\ge1}z^{-n}\qquad(1<\abs
-  z<2).
+  \frac1{z-2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}\quad(\abs z<2),\qquad
+  \frac1{z-1}=\sum_{n\ge1}z^{-n}\quad(\abs z>1).
 \]
-(At $z=\frac32$ the left side is $-4$ and each sum is $2$.)
+Both hold on the annulus $1<\abs z<2$, and the difference is the formula. For $z=\frac32$ the left side is
+$-4$; each of the two sums $\sum2^{-(n+1)}z^n$ and $\sum z^{-n}$ is $2$.
 
-\begin{stexercise}{11.5}{Expansions about $\pm i$}
-Expand $(z^2-1)^{-1}$ and $(z^2+1)^{-1}$ in powers of $z+i$ and of $z-i$.
+\begin{stexercise}{11.5}{Expansions about $i$ and $-i$}
+Expand $\frac1{z^2-1}$ and $\frac1{z^2+1}$ in powers of $z+i$ and of $z-i$, and give the annuli.
 \end{stexercise}
 \solutionhead
-Let $z_0=\pm i$, $w=z-z_0$, and for a point $a$ let
-$d=a-z_0$; then $\frac1{z-a}=\frac1{w-d}$ equals
-$-\sum_{n\ge0}d^{-n-1}w^n$ for $\abs w<\abs d$ and
-$\sum_{n\ge0}d^nw^{-n-1}$ for $\abs w>\abs d$.
+Let $z_0$ be $i$ or $-i$, and $w=z-z_0$.
 
-$(z^2+1)^{-1}=\frac1{w(w+2z_0)}$. On $0<\abs w<2$: $\frac1{2z_0w}\bigl(1+\frac
-w{2z_0}\bigr)^{-1}=\sum_{n\ge0}(-1)^n(2z_0)^{-n-1}w^{n-1}$.
-On $\abs w>2$:
-$\frac1{w^2}\bigl(1+\frac{2z_0}w\bigr)^{-1}=\sum_{n\ge0}(-2z_0)^nw^{-n-2}$.
-
-$(z^2-1)^{-1}=\frac12\bigl(\frac1{z-1}-\frac1{z+1}\bigr)$,
-with $d_1=1-z_0$, $d_2=-1-z_0$, $\abs{d_1}=\abs{d_2}=\sqrt2$:
+\emph{The function $\frac1{z^2+1}$.} Here $z^2+1=(z-z_0)(z+z_0)=w(w+2z_0)$, and $\abs{2z_0}=2$. So
 \begin{align*}
-  \frac1{z^2-1}&=\frac12\sum_{n\ge0}\bigl(d_2^{-n-1}-d_1^{-n-1}\bigr)w^n
-  && (\abs w<\sqrt2),\\
-  \frac1{z^2-1}&=\frac12\sum_{n\ge0}\bigl(d_1^n-d_2^n\bigr)w^{-n-1}
-  && (\abs w>\sqrt2).
+  \frac1{z^2+1}&=\frac1w\cdot\frac1{w+2z_0}
+    =\sum_{n\ge0}\frac{(-1)^n}{(2z_0)^{n+1}}w^{n-1} && (0<\abs w<2),\\
+  \frac1{z^2+1}&=\sum_{n\ge0}\frac{(-2z_0)^n}{w^{n+2}} && (\abs w>2).
 \end{align*}
-For $z_0=i$: $d_1=1-i$, $d_2=-1-i$; for $z_0=-i$: $d_1=1+i$, $d_2=-1+i$.
 
-\begin{stexercise}{11.6}{$\exp(az+b/z)$}
-Show $\exp(az+bz^{-1})=\sum_{n\in\Z}a_nz^n$ with $a_n
-  =\frac1{2\pi}\int_0^{2\pi}e^{(a+b)\cos\theta}\cos\bigl((a-b)\sin\theta-n\theta\bigr)\dd\theta$.
+\emph{The function $\frac1{z^2-1}$.} Let $d_1=1-z_0$ and $d_2=-1-z_0$; these are the values of $w$ at the
+poles $1$ and $-1$, and $\abs{d_1}=\abs{d_2}=\sqrt2$. Then
+\[
+  \frac1{z^2-1}=\frac12\Bigl(\frac1{z-1}-\frac1{z+1}\Bigr)
+  =\frac12\Bigl(\frac1{w-d_1}-\frac1{w-d_2}\Bigr) ,
+\]
+and, by \eqref{st11:eq:two},
+\begin{align*}
+  \frac1{z^2-1}&=\frac12\sum_{n\ge0}\Bigl(\frac1{d_2^{n+1}}-\frac1{d_1^{n+1}}\Bigr)w^n
+    && (\abs w<\sqrt2),\\
+  \frac1{z^2-1}&=\frac12\sum_{n\ge1}\frac{d_1^n-d_2^n}{w^{n+1}} && (\abs w>\sqrt2).
+\end{align*}
+For powers of $z-i$: $z_0=i$, $d_1=1-i$, $d_2=-1-i$. For powers of $z+i$: $z_0=-i$, $d_1=1+i$,
+$d_2=-1+i$.
+
+\begin{stexercise}{11.6}{An integral for the coefficients}
+Let $a,b\in\C$. Show that $\exp(az+bz^{-1})=\sum_{n\in\Z}a_nz^n$ with
+\[
+  a_n=\frac1{2\pi}\int_0^{2\pi}e^{(a+b)\cos\theta}\cos\bigl((a-b)\sin\theta-n\theta\bigr)\dd\theta .
+\]
 \end{stexercise}
 \solutionhead
-The function is holomorphic on $\C\setminus\{0\}$,
-so it has a Laurent expansion there, with
-$a_n=\frac1{2\pi i}\int_{\abs z=1}f(z)z^{-n-1}\dd
-z=\frac1{2\pi}\int_0^{2\pi}f(e^{i\theta})e^{-in\theta}\dd\theta$. Now
-$ae^{i\theta}+be^{-i\theta}=(a+b)\cos\theta+i(a-b)\sin\theta$, so
+The function $f(z)=\exp(az+bz^{-1})$ is holomorphic on $\C\setminus\{0\}$, so it has a Laurent expansion
+there. On the unit circle, $z=e^{i\theta}$ and $\dd z=ie^{i\theta}\dd\theta$:
 \[
-  a_n=\frac1{2\pi}\int_0^{2\pi}e^{(a+b)\cos\theta}\bigl(\cos\phi(\theta)
-    +i\sin\phi(\theta)\bigr)\dd\theta,\qquad
-  \phi(\theta)=(a-b)\sin\theta-n\theta.
+  a_n=\frac1{2\pi i}\int_{\abs z=1}\frac{f(z)}{z^{n+1}}\dd z
+  =\frac1{2\pi}\int_0^{2\pi}f(e^{i\theta})e^{-in\theta}\dd\theta .
 \]
-Under $\theta\mapsto2\pi-\theta$, $\cos\theta$ is unchanged
-and $\phi(\theta)$ becomes $-\phi(\theta)-2\pi n$, so
-$e^{(a+b)\cos\theta}\sin\phi(\theta)$ changes sign and its
-integral over $[0,2\pi]$ is $0$. (This works for complex
-$a,b$ too.)
+Since $ae^{i\theta}+be^{-i\theta}=(a+b)\cos\theta+i(a-b)\sin\theta$,
+\[
+  f(e^{i\theta})e^{-in\theta}=e^{(a+b)\cos\theta}e^{i\phi(\theta)},\qquad
+  \phi(\theta)=(a-b)\sin\theta-n\theta ,
+\]
+and $e^{i\phi}=\cos\phi+i\sin\phi$, also for complex $\phi$. It remains to show that the part with
+$\sin\phi$ has the integral $0$.
 
-\begin{stexercise}{11.7}{$\sin(a(z+1/z))$}
-Show $\sin\bigl(a(z+z^{-1})\bigr)=\sum a_nz^n$ with
+Replace $\theta$ by $2\pi-\theta$. Then $\cos\theta$ does not change, and
+$\phi(2\pi-\theta)=-\phi(\theta)-2\pi n$, so $\sin\phi$ changes its sign. Hence
+$\int_0^{2\pi}e^{(a+b)\cos\theta}\sin\phi(\theta)\dd\theta$ is equal to its opposite, and it is $0$.
+
+\begin{stexercise}{11.7}{Another one}
+Let $a\in\C$. Show that $\sin\bigl(a(z+z^{-1})\bigr)=\sum_{n\in\Z}a_nz^n$ with
 $a_n=\frac1{2\pi}\int_0^{2\pi}\sin(2a\cos\theta)\cos n\theta\dd\theta$.
 \end{stexercise}
 \solutionhead
-As in Exercise~11.6, with $e^{i\theta}+e^{-i\theta}=2\cos\theta$:
-$a_n=\frac1{2\pi}\int_0^{2\pi}\sin(2a\cos\theta)(\cos n\theta-i\sin
-n\theta)\dd\theta$, and the $\sin n\theta$ part vanishes under
-$\theta\mapsto2\pi-\theta$. (Under $\theta\mapsto\pi-\theta$
-one also sees $a_n=0$ for even $n$.)
+On the unit circle $z+z^{-1}=2\cos\theta$. As in Exercise~11.6,
+\[
+  a_n=\frac1{2\pi}\int_0^{2\pi}\sin(2a\cos\theta)\,(\cos n\theta-i\sin n\theta)\dd\theta .
+\]
+The substitution $\theta\mapsto2\pi-\theta$ keeps $\cos\theta$ and changes the sign of $\sin n\theta$; so
+the integral of $\sin(2a\cos\theta)\sin n\theta$ is $0$.
+
+(For even $n$ the substitution $\theta\mapsto\theta+\pi$ shows that $a_n=0$: the function is odd.)
 
 \begin{stexercise}{11.8}{Poles}
-Find the poles of (i) $\frac1{z^2+1}$; (ii) $\frac1{z^4+16}$;
-(iii) $\frac1{z^4+2z^2+1}$; (iv) $\frac1{z^2+z-1}$.
+Find the poles of (i) $\frac1{z^2+1}$; (ii) $\frac1{z^4+16}$; (iii) $\frac1{z^4+2z^2+1}$;
+(iv) $\frac1{z^2+z-1}$.
 \end{stexercise}
 \solutionhead
-(i) Simple poles at $\pm i$. (ii) Simple poles at the four roots of $z^4=-16$,
-$2e^{i\pi(2k+1)/4}=\sqrt2(\pm1\pm i)$. (iii)
-$z^4+2z^2+1=(z^2+1)^2$: double poles at $\pm i$. (iv) Simple
-poles at $\frac{-1\pm\sqrt5}2$.
+A zero of order $m$ of the denominator is a pole of order $m$ (Corollary~11.11).
 
-\begin{stexercise}{11.9}{Types of singularity at $0$}
-(i) $\sin\frac1z$; (ii) $z^{-3}\sin^2z$; (iii) $z\cot z$; (iv)
-$\operatorname{cosec}^2z-z^{-2}$; (v) $\frac{\cos z-1}{z^2}$;
-(vi) $\frac{\sin z-z+z^3/6}{z^7}$.
-\end{stexercise}
-\solutionhead
-(i) Essential: $\sum\frac{(-1)^n}{(2n+1)!}z^{-2n-1}$
-has infinitely many negative powers.
-(ii) $\sin^2z=z^2-\frac{z^4}3+\cdots$, so
-$z^{-3}\sin^2z=\frac1z-\frac z3+\cdots$: a simple pole.
-(iii) $z\cot z=\frac z{\sin z}\cos z\to1$: removable (value $1$).
-(iv) $\sin^2z=z^2(1-\frac{z^2}3+\cdots)$, so $\operatorname{cosec}^2z=z^{-2}(1
-  +\frac{z^2}3+\cdots)$ and $\operatorname{cosec}^2z-z^{-2}\to\frac13$:
-removable.
-(v) $\frac{\cos z-1}{z^2}=-\frac12+\frac{z^2}{24}-\cdots$: removable.
-(vi) The numerator is $\frac{z^5}{120}-\frac{z^7}{5040}+\cdots$, so
-the function is $\frac1{120z^2}-\frac1{5040}+\cdots$: a double pole.
+(i) $z^2+1=(z-i)(z+i)$: simple poles at $i$ and $-i$.
 
-\begin{stexercise}{11.10}{Bounded means removable}
-If $f$ is holomorphic on a punctured disc
-round $z_0$ and bounded there, show $z_0$ is
-removable.
+(ii) $z^4=-16=2^4e^{i\pi}$: four simple poles $2e^{i\pi(2k+1)/4}$, $k=0,1,2,3$, that is
+$\sqrt2\,(\pm1\pm i)$.
+
+(iii) $z^4+2z^2+1=(z^2+1)^2$: double poles at $i$ and $-i$.
+
+(iv) Simple poles at $\frac{-1+\sqrt5}2$ and $\frac{-1-\sqrt5}2$.
+
+\begin{stexercise}{11.9}{The type of the singularity at $0$}
+(i) $\sin\frac1z$; (ii) $z^{-3}\sin^2z$; (iii) $z\cot z$; (iv) $\operatorname{cosec}^2z-z^{-2}$;
+(v) $\frac{\cos z-1}{z^2}$; (vi) $\frac{\sin z-z+z^3/6}{z^7}$.
 \end{stexercise}
 \solutionhead
-Say $\abs f\le M$ on $0<\abs{z-z_0}<R$. For
-$0<r<R$ and $n\ge1$, the Laurent coefficient
-$a_{-n}=\frac1{2\pi i}\int_{\abs{z-z_0}=r}f(z)(z-z_0)^{n-1}\dd z$
-satisfies $\abs{a_{-n}}\le Mr^n$, which tends to $0$ as $r\to0$. So all
-negative terms vanish, $f=\sum_{n\ge0}a_n(z-z_0)^n$,
-and setting $f(z_0)=a_0$ makes $f$ holomorphic
-at $z_0$. (This is Theorem~\bookref{laurent:thm:riemann} of the book.)
+(i) $\sin\frac1z=\sum_{n\ge0}\frac{(-1)^n}{(2n+1)!}z^{-2n-1}$ has infinitely many negative powers: an
+essential singularity.
+
+(ii) $\sin^2z=z^2-\frac{z^4}3+\cdots$, so the function is $\frac1z-\frac z3+\cdots$: a simple pole.
+
+(iii) $z\cot z=\frac z{\sin z}\cos z\to1$: removable, with the value $1$.
+
+(iv) $\sin^2z=z^2\bigl(1-\frac{z^2}3+\cdots\bigr)$, so
+$\operatorname{cosec}^2z=\frac1{z^2}\bigl(1+\frac{z^2}3+\cdots\bigr)$. Hence
+$\operatorname{cosec}^2z-z^{-2}\to\frac13$: removable.
+
+(v) $\cos z-1=-\frac{z^2}2+\frac{z^4}{24}-\cdots$: removable, with the value $-\frac12$.
+
+(vi) The numerator is $\frac{z^5}{120}-\frac{z^7}{5040}+\cdots$, so the function is
+$\frac1{120z^2}-\frac1{5040}+\cdots$: a pole of order $2$.
+
+\begin{stexercise}{11.10}{Bounded functions}
+Let $f$ be holomorphic and bounded on $D\setminus\{z_0\}$, where $D$ is a disc of centre $z_0$. Show that
+$z_0$ is a removable singularity.
+\end{stexercise}
+\solutionhead
+Let $\abs f\le M$, and let $R$ be the radius of $D$. For $0<r<R$ and $n\ge1$,
+\[
+  \abs{b_n}=\Bigl\lvert\frac1{2\pi i}\int_{C_r}f(z)(z-z_0)^{n-1}\dd z\Bigr\rvert
+  \le\frac1{2\pi}\cdot Mr^{n-1}\cdot2\pi r=Mr^n .
+\]
+The left side does not depend on $r$. Let $r\to0$: $b_n=0$ for every $n\ge1$.
+
+So $f(z)=\sum_{n\ge0}a_n(z-z_0)^n$ on $D\setminus\{z_0\}$, and $f$ becomes holomorphic on $D$ with
+$f(z_0)=a_0$. This is Theorem~\bookref{laurent:thm:riemann} of the book.
 
 \begin{stexercise}{11.11}{Singularities and poles}
-(i) $(z+z^{-1})^{-1}$; (ii) $\frac{\cos\pi z}{1-4z^2}$; (iii) $\exp(z+z^{-1})$.
+Find all singularities, and say which are poles: (i) $(z+z^{-1})^{-1}$; (ii)
+$\frac{\cos\pi z}{1-4z^2}$; (iii) $\exp(z+z^{-1})$.
 \end{stexercise}
 \solutionhead
-(i) $(z+z^{-1})^{-1}=\frac z{z^2+1}$: removable at
-$0$ (value $0$), simple poles at $\pm i$, a simple
-zero at $\infty$.
-(ii) The denominator vanishes at $\pm\frac12$,
-where $\cos\pi z$ has simple zeros too: both are
-removable (values $\frac\pi4$, by l'Hôpital
-or Taylor). So the function extends to an
-entire function, with no poles. At $\infty$
-it has an essential singularity: it tends
-to $0$ along $\R$, but is unbounded along $i\R$.
-(iii) Essential singularities at $0$ and at
-$\infty$ (Exercise~11.1(vi): infinitely many
-non-zero coefficients in both directions). No poles.
+(i) For $z\ne0$ the function is $\frac z{z^2+1}$. So $0$ is removable, with the value $0$, and $i$, $-i$ are
+simple poles. At $\infty$ the function tends to $0$: removable.
 
-\begin{stexercise}{11.12}{Prescribed singularities}
-Find functions on $\C\cup\{\infty\}$ whose only
-singularities are: (i) a double pole at $\infty$;
-(ii) simple poles at the $p$-th roots of unity ($p$ odd; the answer
-works for every $p$); (iii) a simple pole at $2$ and a pole of
-order $5$ at $\sqrt2$.
+(ii) The denominator is $0$ at $\pm\frac12$, and there $\cos\pi z$ is $0$ too. At $\frac12$ and at
+$-\frac12$ the quotient of the derivatives is
+\[
+  \frac{-\pi\sin\frac\pi2}{-4}=\frac\pi4,\qquad \frac{-\pi\sin(-\frac\pi2)}{4}=\frac\pi4 .
+\]
+So both points are removable, with the value $\frac\pi4$, and there is no pole.
+
+At $\infty$ the singularity is essential: the function tends to $0$ along the real axis, and at $iy$ it
+is $\frac{\cosh\pi y}{1+4y^2}$, which is unbounded.
+
+(iii) Essential singularities at $0$ and at $\infty$: by Exercise~11.1~(vi) all coefficients $c_n$ and
+$c_{-n}$ are positive. No pole.
+
+\begin{stexercise}{11.12}{Given singularities}
+Find a function on $\C\cup\{\infty\}$ whose only singularities are: (i) a pole of order $2$ at $\infty$;
+(ii) a simple pole at each point $e^{2\pi ik/p}$, $k=0,\dots,p-1$, with $p\ge2$ odd;
+(iii) a simple pole at $2$ and a pole of order $5$ at $\sqrt2$.
 \end{stexercise}
 \solutionhead
-(i) $z^2$. (ii) $\frac1{z^p-1}$: simple poles at
-the roots of unity ($z^p-1$ has simple zeros,
-its derivative $pz^{p-1}$ being non-zero
-there), and a zero of order $p$ at $\infty$.
-(iii) $\frac1{(z-2)(z-\sqrt2)^5}$, which has a zero of order $6$ at $\infty$.
+(i) $z^2$.
+
+(ii) $\frac1{z^p-1}$. The zeros of $z^p-1$ are the $p$ points; they are simple, because the derivative
+$pz^{p-1}$ is not $0$ there. At $\infty$ the function has a zero of order $p$. (Here $p$ need not be odd.)
+
+(iii) $\frac1{(z-2)(z-\sqrt2)^5}$. At $\infty$ it has a zero of order $6$.
 
 \begin{stexercise}{11.13}{Polynomials at infinity}
-For polynomials $p,q$ of degrees $m,n$, describe $p+q$, $pq$, $p/q$ at $\infty$.
+Let $p$, $q$ be polynomials of degrees $m$, $n$. Describe $p+q$, $pq$ and $p/q$ at $\infty$.
 \end{stexercise}
 \solutionhead
-A polynomial of degree $d\ge1$ has a pole of
-order $d$ at $\infty$; a constant is regular
-there.
-(i) If $m\ne n$, $p+q$ has degree $\max(m,n)$:
-a pole of that order (if $\max(m,n)\ge1$). If
-$m=n$, the leading terms may cancel: $p+q$
-has degree $\le m$, and a pole of order equal
-to its degree, or is regular if that degree is $\le0$.
-(ii) $pq$ has degree $m+n$: a pole of order $m+n$ if $m+n\ge1$.
-(iii) Write $p/q=\frac{z^m(a_m+a_{m-1}z^{-1}+\cdots)}{z^n(b_n+b_{n-1}z^{-1}+
-  \cdots)}$. If $m>n$: a pole of order $m-n$. If $m=n$:
-removable, with value $a_m/b_n$. If $m<n$:
-removable, with a zero of order $n-m$.
+A polynomial of degree $d\ge1$ has a pole of order $d$ at $\infty$. A constant is regular there.
 
-\begin{stexercise}{11.14}{Singularities, and behaviour at $\infty$}
-(i) $(z-z^3)^{-1}$; (ii) $\frac{z^5}{(2-z^2)^2}$; (iii)
-$(e^z-1)^{-1}-z^{-1}$; (iv) $\cot\frac1z$; (v) $\frac{\cos z}{z^2}$;
-(vi) $\frac{\cos z-1}{z^2}$; (vii)
-$\cot\frac1z-\frac1z$; (viii) $\sin\frac1{\cos(1/z)}$.
-\end{stexercise}
-\solutionhead
-\begin{enumerate}[label=(\roman*)]
-  \item $\frac1{z(1-z)(1+z)}$: simple poles
-  at $0,\pm1$; a zero of order $3$ at $\infty$.
-  \item Double poles at $\pm\sqrt2$; at $\infty$ it
-  is $z\bigl(1-\frac2{z^2}\bigr)^{-2}$, a simple pole.
-  \item $\frac1{e^z-1}=\frac1z-\frac12+\frac z{12}-\cdots$,
-  so $0$ is removable (value $-\frac12$). Simple poles at
-  $2\pi ik$, $k\ne0$ ($e^z-1$ has simple zeros
-  there). These accumulate at $\infty$, which is
-  therefore not an isolated singularity.
-  \item Simple poles at $\frac1{n\pi}$, $n\in\Z\setminus\{0\}$
-  (where $\sin\frac1z$ has simple zeros). They
-  accumulate at $0$, a non-isolated singularity.
-  At $\infty$: $\cot w$ has a simple pole at
-  $w=0$, so $\cot\frac1z$ has a simple pole at $\infty$.
-  \item A double pole at $0$. At $\infty$, essential:
-  if $w^2\cos\frac1w$ had a pole or a removable
-  singularity at $w=0$, so would $\cos\frac1w$.
-  \item Removable at $0$ (value $-\frac12$); essential at $\infty$, as in (v).
-  \item Simple poles at $\frac1{n\pi}$, $n\ne0$; $0$ is
-  non-isolated. At $\infty$, with $w=\frac1z$ the function is
-  $\cot w-w=\frac1w-\frac{4w}3-\cdots$: a simple
-  pole at $\infty$ ($f(z)=z-\frac4{3z}-\cdots$).
-  \item Singular where $\cos\frac1z=0$, that is at
-  $z_n=\bigl(\frac\pi2+n\pi\bigr)^{-1}$, $n\in\Z$. There
-  $w=\cos\frac1z$ has a simple zero, hence
-  is a local holomorphic bijection onto a disc
-  round $0$, and $\sin\frac1w$ has an essential
-  singularity at $w=0$: each $z_n$ is an
-  essential singularity (the function takes,
-  near $z_n$, the values $\sin\frac1w$ takes near
-  $0$). The $z_n$ accumulate at $0$, which is
-  non-isolated. At $\infty$, $\cos\frac1z\to1$ and the
-  function tends to $\sin1$: removable.
-\end{enumerate}
+(i) If $m\ne n$, $p+q$ has the degree $\max(m,n)\ge1$: a pole of this order. If $m=n$, the leading terms can
+cancel. Then $p+q$ has a degree $d\le m$: a pole of order $d$ if $d\ge1$, a regular point if $p+q$
+is constant.
 
-\begin{stexercise}{11.15}{Circles on the sphere}
-Is the image on the Riemann sphere of a circle or a line in $\C$ a circle?
-\end{stexercise}
-\solutionhead
-Yes. Use the unit sphere and the projection $\sigma$ of
-Proposition~\bookref{complex-plane:prop:stereographic}.
-A circle or line is a set
-$\alpha\abs z^2+\bar\beta z+\beta\bar z+\gamma=0$ with $\alpha,\gamma\in\R$,
-$\abs\beta^2>\alpha\gamma$, $\alpha=0$ exactly for lines (book
-Exercise~\bookref{complex-plane:exr:circles}). For $z=\sigma(x_1,x_2,x_3)$:
-$\abs z^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1+x_3}{1-x_3}$,
-and with $\beta=b_1+ib_2$,
-$\bar\beta z+\beta\bar z=2\Re(\bar\beta z)=\frac{2(b_1x_1+b_2x_2)}{1-x_3}$.
-Multiplying by $1-x_3$, the equation becomes
+(ii) $pq$ has the degree $m+n$: a pole of order $m+n$, or a regular point if $m=n=0$.
+
+(iii) Let $a$, $b$ be the leading coefficients of $p$ and $q$. As $z\to\infty$,
+$\frac{p(z)}{az^m}\to1$ and $\frac{q(z)}{bz^n}\to1$, so
 \[
-  2b_1x_1+2b_2x_2+(\alpha-\gamma)x_3+(\alpha+\gamma)=0,
+  z^{n-m}\,\frac{p(z)}{q(z)}\longrightarrow\frac ab\ne0 .
 \]
-a plane: its normal $(2b_1,2b_2,\alpha-\gamma)$ is non-zero, since $\beta=0$
-and $\alpha=\gamma$ would give $0>\alpha^2$. So the image is the
-intersection
-of $S$ with a plane, a circle (it has more
-than one point), less the point $N$ when
-the plane passes through $N$, that is when
-$2\alpha=0$: lines become circles through $N$
-(adding $\infty$ closes them up). Reading the
-computation backwards, every circle on $S$ comes from a circle or a line:
-a plane $2b_1x_1+2b_2x_2+(\alpha-\gamma)x_3+(\alpha+\gamma)=0$ meets $S$ in
-more than one point iff its distance to the origin is less than $1$, that
-is, $(\alpha+\gamma)^2<4\abs\beta^2+(\alpha-\gamma)^2$, which is
-$\abs\beta^2>\alpha\gamma$.
+\begin{itemize}
+  \item $m>n$: a pole of order $m-n$.
+  \item $m=n$: a removable singularity, with the value $\frac ab$.
+  \item $m<n$: a removable singularity, and a zero of order $n-m$.
+\end{itemize}
 
-\begin{stexercise}{11.16}{$\tan z$}
-Find the zeros and poles of $\tan z$; show
-it is meromorphic on $\C$ but not rational.
+\begin{stexercise}{11.14}{Singularities and behaviour at infinity}
+Find all singularities, and the behaviour at $\infty$, of (i) $(z-z^3)^{-1}$; (ii)
+$\frac{z^5}{(2-z^2)^2}$; (iii) $(e^z-1)^{-1}-\frac1z$; (iv) $\cot\frac1z$; (v) $\frac{\cos z}{z^2}$;
+(vi) $\frac{\cos z-1}{z^2}$; (vii) $\cot\frac1z-\frac1z$; (viii) $\sin\frac1{\cos(1/z)}$.
 \end{stexercise}
 \solutionhead
-$\tan z=\frac{\sin z}{\cos z}$. Zeros: simple, at $n\pi$.
-Poles: simple, at $\frac\pi2+n\pi$ ($\cos$ has simple
-zeros there, where $\sin=\pm1\ne0$). It is
-holomorphic off these poles, so meromorphic on
-$\C$. A rational function has finitely many poles; $\tan$ has infinitely many.
+(i) $z-z^3=z(1-z)(1+z)$: simple poles at $0$, $1$, $-1$. At $\infty$, a zero of order $3$.
+
+(ii) Double poles at $\sqrt2$ and $-\sqrt2$. For $z\to\infty$ the function divided by $z$ tends to $1$: a
+simple pole at $\infty$.
+
+(iii) Near $0$, $\frac1{e^z-1}=\frac1z-\frac12+\frac z{12}+\cdots$, so $0$ is removable, with the value
+$-\frac12$. The other zeros of $e^z-1$ are $2\pi ik$, $k\ne0$. They are simple, because the derivative
+$e^z$ is $1$ there; so they are simple poles of the function. These poles tend to $\infty$: the
+singularity at $\infty$ is not isolated.
+
+(iv) Simple poles where $\sin\frac1z=0$: at $\frac1{n\pi}$, $n=\pm1,\pm2,\dots$. They accumulate at $0$,
+which is a singularity that is not isolated. At $\infty$: $\cot w$ has a simple pole at $w=0$, so
+$\cot\frac1z$ has a simple pole.
+
+(v) A double pole at $0$. At $\infty$, with $w=\frac1z$, the function is
+$w^2\cos\frac1w=w^2-\frac1{2!}+\frac1{4!\,w^2}-\cdots$: infinitely many negative powers of $w$, an essential
+singularity.
+
+(vi) $0$ is removable (value $-\frac12$, Exercise~11.9). At $\infty$, essential, as in (v): the two functions
+differ by $z^{-2}$.
+
+(vii) The same poles $\frac1{n\pi}$ as in (iv), and $0$ is not isolated. At $\infty$, with $w=\frac1z$,
+$\cot w-w=\frac1w-\frac{4w}3-\cdots$: a simple pole.
+
+(viii) The function is singular at $0$ and where $\cos\frac1z=0$, that is at
+$z_n=\frac1{\frac\pi2+n\pi}$, $n\in\Z$.
+
+\emph{At $z_n$: an essential singularity.} The function $u=\cos\frac1z$ has a simple zero at $z_n$, so it
+is a holomorphic bijection of a neighbourhood of $z_n$ onto a neighbourhood of $0$. The function is
+$\sin\frac1u$, which has no limit, finite or infinite, as $u\to0$; so it has neither a removable
+singularity nor a pole at $z_n$.
+
+\emph{At $0$:} the points $z_n$ accumulate there, so the singularity is not isolated.
+
+\emph{At $\infty$:} $\cos\frac1z\to1$, and the function tends to $\sin1$: removable.
+
+\begin{stexercise}{11.15}{Circles on the Riemann sphere}
+Let $\Gamma$ be a circle or a straight line in the plane. Is its image on the Riemann sphere a circle?
+\end{stexercise}
+\solutionhead
+Yes, if we add the north pole $N$ to the image of a line.
+
+\emph{The equation of $\Gamma$.} Circles and lines are the sets
+\[
+  \alpha\abs z^2+2\Re(\conj\beta z)+\gamma=0,\qquad \alpha,\gamma\in\R,\ \beta\in\C,\
+  \abs\beta^2>\alpha\gamma ,
+\]
+with $\alpha=0$ exactly for the lines (Exercise~\bookref{complex-plane:exr:circles} of the book).
+
+\emph{On the sphere.} Let $z=\frac{x_1+ix_2}{1-x_3}$ with $x_1^2+x_2^2+x_3^2=1$
+(Proposition~\bookref{complex-plane:prop:stereographic}). Then
+\[
+  \abs z^2=\frac{x_1^2+x_2^2}{(1-x_3)^2}=\frac{1-x_3^2}{(1-x_3)^2}=\frac{1+x_3}{1-x_3},
+  \qquad 2\Re(\conj\beta z)=\frac{2(b_1x_1+b_2x_2)}{1-x_3}\quad(\beta=b_1+ib_2).
+\]
+Multiply the equation by $1-x_3\ne0$:
+\[
+  2b_1x_1+2b_2x_2+(\alpha-\gamma)x_3+(\alpha+\gamma)=0 .
+\]
+This is the equation of a plane: its coefficients $2b_1$, $2b_2$, $\alpha-\gamma$ are not all $0$,
+because $\beta=0$ and $\alpha=\gamma$ would give $0>\alpha^2$.
+
+\emph{Conclusion.} The image of $\Gamma$ is the intersection of the sphere with this plane, without $N$ if
+$N$ is on the plane. The intersection contains infinitely many points, so it is a circle.
+
+The point $N=(0,0,1)$ is on the plane if and only if $2\alpha=0$, that is, if $\Gamma$ is a line. So
+circles of the plane become circles that do not pass through $N$, and lines become circles through $N$,
+without the point $N$.
+
+\begin{stexercise}{11.16}{The tangent}
+Find the poles and zeros of $\tan z$. Show that $\tan$ is meromorphic on $\C$ and not rational.
+\end{stexercise}
+\solutionhead
+$\tan z=\frac{\sin z}{\cos z}$, and $\sin$ and $\cos$ have no common zero, since $\sin^2+\cos^2=1$.
+
+The zeros are those of $\sin$: $n\pi$, $n\in\Z$, all simple. The poles are at the zeros of $\cos$:
+$\frac\pi2+n\pi$, all simple. Elsewhere $\tan$ is holomorphic. Hence it is meromorphic on $\C$.
+
+A rational function has finitely many poles, and $\tan$ has infinitely many; therefore it is not
+rational.
 
 \begin{stexercise}{11.17}{A removable singularity}
-Show $(z+1+z^{-1})^{-1}$ has a removable
-singularity at $0$; find the Taylor series and its
-radius.
+Show that $(z+1+z^{-1})^{-1}$ has a removable singularity at $0$. Find its Taylor series, and the radius.
 \end{stexercise}
 \solutionhead
-$(z+1+z^{-1})^{-1}=\frac z{z^2+z+1}\to0$:
-removable. Since $z^2+z+1=\frac{1-z^3}{1-z}$,
+For $z\ne0$ the function is $\frac z{z^2+z+1}$, which tends to $0$ as $z\to0$: removable, with the value
+$0$.
+
+Since $(1-z)(1+z+z^2)=1-z^3$, for $\abs z<1$
 \[
-  \frac z{z^2+z+1}=\frac{z(1-z)}{1-z^3}=\sum_{k\ge0}\bigl(z^{3k+1}-z^{3k
-    +2}\bigr),
+  \frac z{z^2+z+1}=\frac{z(1-z)}{1-z^3}=\sum_{k\ge0}\bigl(z^{3k+1}-z^{3k+2}\bigr)
+  =z-z^2+z^4-z^5+\cdots .
 \]
-with radius $1$: the poles are $e^{\pm2\pi i/3}$, on the unit circle.
+The coefficients do not tend to $0$, so the radius is $1$. The poles $e^{2\pi i/3}$ and $e^{-2\pi i/3}$ are
+on the unit circle.
 
 \begin{stexercise}{11.18}{Picard's theorem by hand}
-Verify Picard's theorem for (i) $e^z$; (ii) $\tan^2z$;
-(iii) $z^2$; (iv) $\sin z$; (v) $e^{1/z}$; (vi) $\cos z$;
-(vii) $\tan z$; (viii) a function of your own.
+Verify Picard's theorem directly for (i) $e^z$; (ii) $\tan^2z$; (iii) $z^2$; (iv) $\sin z$;
+(v) $e^{1/z}$; (vi) $\cos z$; (vii) $\tan z$; (viii) a function of your choice.
 \end{stexercise}
 \solutionhead
-Picard: near an isolated essential singularity,
-$f$ takes every value, with at most
-one exception, (in fact infinitely often).
-For entire functions the singularity is
-$\infty$, and the neighbourhoods are $\{\abs z>R\}$.
-\begin{enumerate}[label=(\roman*)]
-  \item $e^z=w\ne0$ for $z=\Log w+2\pi ik$,
-  $k\in\Z$, of arbitrarily large modulus. Only $0$ is
-  omitted.
-  \item $\infty$ is not an isolated singularity (the
-  poles $\frac\pi2+n\pi$ accumulate there), so Picard
-  does not apply; still, by (vii), $\tan^2z=w$ iff
-  $\tan z=\pm\sqrt w$, solvable iff $w\ne-1$, with
-  solutions repeating with period $\pi$. Only $-1$ is omitted.
-  \item $\infty$ is a pole, not an essential
-  singularity, and indeed $z^2$ misses every $w$
-  with $\abs w<R^2$ on $\abs z>R$: the hypothesis matters.
-  \item $\sin z=w$ iff $\zeta=e^{iz}$ solves
-  $\zeta^2-2iw\zeta-1=0$. This always has roots, non-zero (their
-  product is $-1$), and each gives solutions
-  $z$ differing by $2\pi\Z$. No value is omitted.
-  \item $e^{1/z}=w\ne0$ for $z=(\Log w+2\pi ik)^{-1}$,
-  which tends to $0$ as $\abs k\to\infty$. Only $0$ is
-  omitted, in every punctured disc round $0$.
-  \item $\cos z=\sin(z+\frac\pi2)$: as (iv), nothing omitted.
-  \item $\tan z=w$ iff $e^{2iz}=\frac{1+iw}{1-iw}$,
-  solvable iff $w\ne\pm i$, with period $\pi$. Two values
-  are omitted; this does not contradict
-  Picard, since $\infty$ is not an isolated
-  singularity. (As a map into the sphere, $\tan$ takes the value $\infty$ too.)
-  \item $\exp(z^2)$: $=w\ne0$ for $z=\pm\sqrt{\Log w+2\pi ik}$,
-  arbitrarily large; only $0$ is omitted.
-\end{enumerate}
+Near an isolated essential singularity, $f$ takes every complex value with at most one exception. For
+functions on $\C$ the singularity to look at is $\infty$, and the neighbourhoods are the sets
+$\{\abs z>R\}$.
+
+(i) $0$ is not a value. If $w\ne0$, then $e^z=w$ for $z=\Log w+2\pi ik$, $k\in\Z$, and these solutions have
+arbitrarily large moduli.
+
+(iv) Let $\zeta=e^{iz}$. Then $\sin z=w$ means $\zeta-\zeta^{-1}=2iw$, that is $\zeta^2-2iw\zeta-1=0$. This
+equation has a root, and the root is not $0$, because the product of the roots is $-1$. So there is
+a solution $z$, and then $z+2\pi k$ for all $k\in\Z$. Every value is taken.
+
+(vi) $\cos z=\sin\bigl(z+\frac\pi2\bigr)$: every value is taken, by (iv).
+
+(v) At $0$: $e^{1/z}=w\ne0$ for $z=\frac1{\Log w+2\pi ik}$ (without the value $k=0$ if $w=1$), and these
+points tend to $0$. Only the value $0$ is not taken.
+
+(iii) At $\infty$, $z^2$ has a pole, not an essential singularity. Picard's theorem does not apply, and
+its conclusion is false: on $\{\abs z>R\}$, no $w$ with $\abs w\le R^2$ is taken.
+
+(vii) $\tan z=w$ means $e^{2iz}-1=iw(e^{2iz}+1)$, that is $(1-iw)e^{2iz}=1+iw$. If $w\ne\pm i$, then
+$e^{2iz}=\frac{1+iw}{1-iw}$, a number different from $0$, and there are solutions, with period $\pi$. If
+$w=\pm i$ there is none.
+
+Two values are not taken. This does not contradict Picard's theorem: $\infty$ is not an isolated
+singularity of $\tan$, because the poles $\frac\pi2+n\pi$ tend to $\infty$.
+
+(ii) $\infty$ is again not isolated. By (vii), $\tan^2z=w$ has a solution if and only if one of the two
+square roots of $w$ is different from $\pm i$, that is, if $w\ne-1$. Only the value $-1$ is not taken.
+
+(viii) For example $\exp(z^2)$: if $w\ne0$, then $\exp(z^2)=w$ for the square roots $z$ of
+$\Log w+2\pi ik$, which have arbitrarily large moduli. Only $0$ is not taken.
 
 \begin{stexercise}{11.19}{Principal parts}
-If $f$ has a pole of order $n$ at $a$ with principal
-part $\varphi$, show $f-\varphi$ is holomorphic
-at $a$.
+Let $f$ have a pole of order $n$ at $a$, and let the principal part $\varphi$ be the sum of the terms with
+negative powers of $z-a$. Show that $f-\varphi$ is holomorphic at $a$.
 \end{stexercise}
 \solutionhead
-On a punctured disc round $a$, $f(z)=\sum_{k=1}^nb_k(z-a)^{-k}+\sum_{k\ge0}a_k(z
-  -a)^k$ and $\varphi$ is the first sum.
-So $f-\varphi$ is the power series $\sum_{k\ge0}a_k(z-a)^k$
-there; defined as $a_0$ at $a$, it is
-holomorphic at $a$.
+On a punctured disc around $a$,
+\[
+  f(z)=\sum_{k=1}^n\frac{b_k}{(z-a)^k}+\sum_{k=0}^\infty a_k(z-a)^k ,
+\]
+and $\varphi$ is the first sum. So $f-\varphi$ is the sum of the power series $\sum a_k(z-a)^k$ on the
+punctured disc. With the value $a_0$ at $a$, it is holomorphic on the whole disc.
 
 \begin{stexercise}{11.20}{Near a pole}
-Show that near a pole a function is the sum of a rational function and a
+Show that in a neighbourhood of a pole a function is the sum of a rational function and a
 holomorphic one.
 \end{stexercise}
 \solutionhead
-$f=\varphi+(f-\varphi)$: the principal part $\varphi$
-is a rational function, and $f-\varphi$ is holomorphic
-at the pole (Exercise~11.19).
+$f=\varphi+(f-\varphi)$. The principal part $\varphi$ is a finite sum of terms $b_k(z-a)^{-k}$: a rational
+function. By Exercise~11.19, $f-\varphi$ is holomorphic near the pole.
 
 \begin{stexercise}{11.21}{Meromorphic on the sphere}
-If $f$ is holomorphic on $\C$ except at poles
-and $\infty$ is a pole or removable, show:
-(i) $f$ has finitely many poles; (ii) $f-\sum_rp_r$
-is constant; (iii) $f$ is rational, and $\sum_rp_r$
-is its partial fraction decomposition.
+Let $f$ be holomorphic on $\C$ except at poles, with a pole or a removable singularity at $\infty$. Let $p_r$ be
+the principal parts of $f$ at its poles $a_r$, where $\infty$ is counted if it is a pole. Show that
+(i) $f$ has finitely many poles; (ii) $f-\sum_rp_r$ is constant; (iii) $f$ is rational, and
+$\sum_rp_r$ is its decomposition into partial fractions, up to this constant.
 \end{stexercise}
 \solutionhead
-(i) $f$ is holomorphic on some $\{\abs z>R\}$.
-If infinitely many poles lay in $\cball0R$,
-they would accumulate at some $c$
-(Bolzano--Weierstrass). But $c$ is a regular point or
-a pole, and either way has a punctured neighbourhood free of poles.
-(ii) Let $p_r$ be the principal part at $a_r$
-(finitely many), and $p_\infty$ the principal part
-at $\infty$: the sum of the positive powers
-in the Laurent expansion on $\{\abs z>R\}$, a
-polynomial with no constant term ($0$ if $\infty$ is removable). Let
-$g=f-\sum_rp_r-p_\infty$. Near $a_r$, $f-p_r$ is
-holomorphic (Exercise~11.19) and the other terms are
-too, so $g$ extends to an entire function. Each
-$p_r\to0$ at $\infty$, and $f-p_\infty$ is bounded
-near $\infty$; so $g$ is bounded, hence constant
-(Liouville). Without $p_\infty$: $f-\sum_rp_r=c+p_\infty$, a
-polynomial, constant iff $\infty$ is removable.
-(iii) $f=c+p_\infty+\sum_rp_r$, a finite sum of
-rational functions, is rational; and this is the
-partial fraction decomposition of $f$ (polynomial
-part $c+p_\infty$, then for each pole the
-terms $b_k(z-a_r)^{-k}$), which is unique
-since principal parts are determined by $f$.
-Compare Theorem~\bookref{laurent:thm:rational} of the book.
+(i) Since $\infty$ is an isolated singularity, $f$ is holomorphic on $\{\abs z>R\}$ for some $R$. Suppose that
+infinitely many poles lie in the compact disc $\cball0R$. Then they have a limit point $c$. Either $f$ is
+holomorphic at $c$, or $c$ is a pole; in both cases some punctured disc around $c$ contains no pole. This is
+a contradiction.
+
+(ii) Let $a_1,\dots,a_k$ be the poles in $\C$, with the principal parts $p_1,\dots,p_k$. If $\infty$ is a pole, the
+principal part $p_\infty$ is the sum of the terms with positive powers of $z$ in the Laurent series of $f$ on
+$\{\abs z>R\}$: a polynomial without constant term. If $\infty$ is removable, put $p_\infty=0$. Let
+\[
+  g=f-p_1-\dots-p_k-p_\infty .
+\]
+
+\emph{$g$ is entire.} Near $a_r$, $f-p_r$ is holomorphic (Exercise~11.19), and the other terms are
+holomorphic there.
+
+\emph{$g$ is bounded.} As $z\to\infty$, each $p_r(z)\to0$, and $f-p_\infty$ has a finite limit. So $g$ is
+bounded for $\abs z>R_1$, for some $R_1$; it is continuous, hence bounded, on the compact disc
+$\cball0{R_1}$.
+
+By Liouville's theorem, $g$ is a constant $c$.
+
+(iii) Therefore $f=c+p_\infty+p_1+\dots+p_k$, a finite sum of rational functions: $f$ is rational. This is its
+decomposition into partial fractions: the polynomial $c+p_\infty$, and for each pole $a_r$ the terms
+$b_k(z-a_r)^{-k}$. (Compare Theorem~\bookref{laurent:thm:rational} and
+Remark~\bookref{laurent:rem:partial-fractions} of the book.)
 
 \begin{stexercise}{11.22}{A limit at infinity}
-If $f$ is entire, never $0$, and $\lim_{z\to\infty}f(z)$
-exists and is non-zero, show $f$ is constant.
+Let $f$ be entire, without zeros, such that $\lim_{z\to\infty}f(z)$ exists and is not $0$. Show that $f$ is
+constant.
 \end{stexercise}
 \solutionhead
-Let $L$ be the limit. There is $R$ with $\abs{f(z)-L}<1$
-for $\abs z>R$, and $f$ is bounded on the
-compact disc $\cball0R$. So $f$ is bounded
-on $\C$, and constant by Liouville. Neither
-$f\ne0$ nor $L\ne0$ was used. The hypothesis
-$f\ne0$ becomes relevant if we allow $L=\infty$:
-then $f$ has a pole at $\infty$, so it is a non-constant polynomial
-(Proposition~\bookref{laurent:prop:entire-pole}), which has a zero.
+Let $l\in\C$ be the limit. There is $R$ with $\abs{f(z)}<\abs l+1$ for $\abs z>R$. On the compact disc
+$\cball0R$ the continuous function $f$ is bounded too. So $f$ is a bounded entire function; therefore, by
+Liouville's theorem, $f$ is constant.
+
+We used neither $f\ne0$ nor $l\ne0$. The first hypothesis is useful if the limit $\infty$ is allowed. Then
+$f$ has a pole at $\infty$, so it is a polynomial that is not constant
+(Proposition~\bookref{laurent:prop:entire-pole} of the book), and such a polynomial has a zero.
