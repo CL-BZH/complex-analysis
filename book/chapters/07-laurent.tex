@@ -104,7 +104,7 @@ points of the circle $\abs{z-c}=R$. If $r<R$:
         regular part converges uniformly on $\cball cS$, and the series of
         $h$ converges uniformly on $\{\abs w\le1/s\}$, a set that contains
         $w=\frac1{z-c}$ whenever $\abs{z-c}\ge s$
-        (\cref{power-series:thm:radius}(i));
+        (\cref{power-series:thm:radius}~(i));
   \item the sum of the Laurent series is holomorphic on $A(c;r,R)$: the
         regular part is holomorphic on $\ball cR$ and $h$ is holomorphic on
         $\{\abs w<R_1\}$ (\cref{power-series:thm:holomorphic}); therefore,
@@ -114,12 +114,10 @@ points of the circle $\abs{z-c}=R$. If $r<R$:
 In short, a power series converges on a disc, and a Laurent series on an
 annulus; the sum is holomorphic there.
 
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \Cref{laurent:fig:convergence} shows the annulus between the two circles, and on
 each side of it the part of the series that still converges.
 
-\medskip
 \centering
 \begin{tikzpicture}[scale=0.85]
   \fill[bookexample!14] (-3.4,-2.75) rectangle (3.4,2.75);
@@ -151,8 +149,7 @@ on the annulus $A(c;r,R)$ between the two circles (darker blue). In the
 inner disc (pale blue) only the regular part converges, and outside the
 outer circle (pale orange) only the principal part converges.}
 \label{laurent:fig:convergence}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 \begin{example}[Two Laurent series]
 \label{laurent:ex:convergence}
@@ -315,7 +312,7 @@ $\infty$ if $r=0$).
 
 A power series converges absolutely inside its disc of convergence, and
 uniformly on every smaller closed disc with the same centre
-(\cref{power-series:thm:radius}(i)). Hence the Laurent series converges
+(\cref{power-series:thm:radius}~(i)). Hence the Laurent series converges
 absolutely on $A$, and uniformly on the closed sub-annuli, as in ``Where a
 Laurent series converges'' (p.~\pageref{laurent:par:convergence}).
 
@@ -369,8 +366,7 @@ converges to $f$ on the annulus is the Laurent expansion. In practice:
 \end{keyidea}
 
 % the example and its figure are kept on one page
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{example}[One function, three expansions]
 \label{laurent:ex:three}
@@ -402,7 +398,6 @@ $-2-1-\frac12-\frac14-\cdots=-2-2=-4$, and indeed
 $f(\frac12)=\frac1{\frac12\cdot(-\frac12)}=-4$.
 \end{example}
 
-\medskip
 \centering
 \begin{tikzpicture}[scale=0.85]
   \foreach \k/\t in {0/{$0<\abs z<1$},1/{$\abs z>1$},2/{$0<\abs{z-1}<1$}}{
@@ -429,8 +424,7 @@ shaded region $f$ has its own Laurent series. The circle that bounds the
 region has its centre at one singularity ($0$ for the first two, $1$ for the
 third) and passes through the other one.}
 \label{laurent:fig:three}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 \begin{mlthread}[Two-sided sequences and the $z$-transform]
 A linear time-invariant filter in signal processing, or a convolution along
@@ -560,7 +554,7 @@ $\abs{(z-c)f(z)}\le\eps$ for $0<\abs{z-c}<\rho_\eps$. Let
 $0<\rho<\rho_\eps$. On the circle $\abs{w-c}=\rho$,
 $\abs{f(w)}\le\frac\eps{\abs{w-c}}=\frac\eps\rho$ and
 $\abs{(w-c)^{-n-1}}=\rho^{-n-1}$; the circle has length $2\pi\rho$. By the
-estimation of \cref{contour-integrals:prop:properties}(iv),
+estimation of \cref{contour-integrals:prop:properties}~(iv),
 \[
   \abs{a_n}=\Bigl\lvert\frac1{2\pi
   i}\int_{C(c;\rho)}f(w)(w-c)^{-n-1}\dd w\Bigr\rvert
@@ -662,7 +656,7 @@ $g_1(c)\ne0$ and $h_1(c)\ne0$ (\cref{cauchy-formula:prop:order}). Near $c$,
   \frac gh=(z-c)^{k-\ell}\,\frac{g_1}{h_1},\qquad
   \frac{g_1}{h_1}\ \text{holomorphic and non-zero at }c .
 \]
-Hence, by \cref{laurent:thm:poles}(ii), $\frac gh$ has a pole of order
+Hence, by \cref{laurent:thm:poles}~(ii), $\frac gh$ has a pole of order
 $\ell-k$ at $c$ if $\ell>k$, and a removable singularity if $\ell\le k$.
 The order of a zero of $h$ at $c$ is found by differentiating: it is the
 first $n$ with $h^{(n)}(c)\ne0$.
@@ -707,7 +701,7 @@ $w_0+\frac1g$ is holomorphic on $\ball c\rho$ and equals $f$ off $c$: the
 singularity of $f$ at $c$ is removable.
 
 \emph{Case $g(c)=0$.} The function $g$ is not identically zero, so its
-zero at $c$ has an order $m\ge1$. By \cref{laurent:thm:poles}(iii) applied
+zero at $c$ has an order $m\ge1$. By \cref{laurent:thm:poles}~(iii) applied
 to $f-w_0$ (whose inverse $g$ extends with a zero of order $m$), $f-w_0$
 has a pole of order $m$ at $c$; adding the constant $w_0$ changes only the
 coefficient $a_0$ of the Laurent expansion, so $f$ has a pole of order $m$
@@ -741,8 +735,7 @@ of which may be $\infty$).
 \end{keyidea}
 
 % the example and its figure are kept on one page
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{example}[Three singularities at $0$]
 \label{laurent:ex:singularities}
@@ -771,7 +764,6 @@ $z_k=\frac1{\ell+2\pi ik}$ for the integers $k$ with $\ell+2\pi ik\ne0$. Then
 For $w=-1$ and $\ell=i\pi$ these are the points $z_k=\frac1{(2k+1)\pi i}$.
 \end{example}
 
-\medskip
 \noindent
 \begin{tikzpicture}
 \begin{axis}[width=5.4cm, height=4.6cm, axis lines=middle,
@@ -822,8 +814,7 @@ $e^{1/x}\to+\infty$ as $x\to0^+$ but $e^{1/x}\to0$ as $x\to0^-$; two
 different limits along two directions, so the singularity is neither
 removable nor a pole.}
 \label{laurent:fig:singularities}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 \begin{remark}[Picard's great theorem]
 Much more is true than Casorati--Weierstrass: near an essential singularity a
@@ -904,15 +895,15 @@ $\cos z=\sum_k(-1)^kz^{2k}/(2k)!$ and $\sin z=\sum_k(-1)^kz^{2k+1}/
 (2k+1)!$ (\cref{power-series:lem:trig-series}) have infinitely many
 non-zero coefficients of positive index.
 
-(iii) Let $p(z)=\sum_{j\le k}p_jz^j$ and $q(z)=\sum_{j\le l}q_jz^j$ with
-$p_k,q_l\ne0$, and $d=k-l$. For $w\ne0$ small,
+(iii) Let $p(z)=\sum_{j\le k}p_jz^j$ and $q(z)=\sum_{j\le\ell}q_jz^j$ with
+$p_k,q_\ell\ne0$, and $d=k-\ell$. For $w\ne0$ small,
 \[
   g(w)=\frac{p(1/w)}{q(1/w)}=w^{-d}\,\frac{\tilde p(w)}{\tilde q(w)},
   \qquad\tilde p(w)=w^kp(1/w)=\sum_{j\le k}p_jw^{k-j},\quad
-  \tilde q(w)=w^lq(1/w),
+  \tilde q(w)=w^\ell q(1/w),
 \]
 where $\tilde p$, $\tilde q$ are polynomials with $\tilde p(0)=p_k\ne0$
-and $\tilde q(0)=q_l\ne0$. So $h=\tilde p/\tilde q$ is holomorphic near $0$
+and $\tilde q(0)=q_\ell\ne0$. So $h=\tilde p/\tilde q$ is holomorphic near $0$
 with $h(0)\ne0$.
 
 If $d\le0$, $g=w^{-d}h$ with $-d\ge0$ is holomorphic at $0$, and
@@ -947,9 +938,9 @@ Let $f$ be entire, with Taylor series $f(z)=\sum_{n\ge0}a_nz^n$ on $\C$
 $\{\abs z>0\}$, so by uniqueness it is the Laurent expansion of $f$ there, and
 on $\{\abs z>R\}$ for every $R>0$.
 
-By \cref{laurent:prop:infinity}(i), $\infty$ is removable if and only if $a_n=0$
-for all $n>0$, that is, $f=a_0$ is constant. And $\infty$ is a pole of order
-$m\ge1$ if and only if $a_m\ne0$ and $a_n=0$ for $n>m$, that is,
+By \cref{laurent:prop:infinity}~(i), $\infty$ is removable if and only if
+$a_n=0$ for all $n>0$, that is, $f=a_0$ is constant. And $\infty$ is a pole of
+order $m\ge1$ if and only if $a_m\ne0$ and $a_n=0$ for $n>m$, that is,
 $f(z)=a_0+a_1z+\dots+a_mz^m$ is a polynomial of degree $m$.
 \end{proof}
 
@@ -1092,17 +1083,18 @@ Otherwise $h_1(z)=(z-a)^jh_2(z)$ near $a$, with $j\ge0$ and $h_2$ holomorphic,
 $h_2(a)\ne0$: if $h_1(a)=0$, by \cref{cauchy-formula:prop:order}; if
 $h_1(a)\ne0$, with $j=0$ and $h_2=h_1$. So $h(z)=(z-a)^{k+j}h_2(z)$. The
 singularity is removable if $k+j\ge0$, and a pole of order $-(k+j)$ if $k+j<0$
-(\cref{laurent:thm:poles}(ii)).
+(\cref{laurent:thm:poles}~(ii)).
 
 \emph{Step 2: the form of $f$ and $g$.} Let $a\in U$. We show that near $a$
 \[
-  f(z)=(z-a)^kf_1(z),\qquad g(z)=(z-a)^lg_1(z),\qquad k,l\in\Z,
+  f(z)=(z-a)^kf_1(z),\qquad g(z)=(z-a)^\ell g_1(z),\qquad k,\ell\in\Z,
 \]
 with $f_1,g_1$ holomorphic at $a$.
 
 If $a\in P_f$ is a pole of order $m$, this holds for $f$ with $k=-m$
-(\cref{laurent:thm:poles}(ii)). If $a\notin P_f$, $f$ is holomorphic at $a$, and
-we take $k=0$ and $f_1=f$ (here $f_1(a)$ may be $0$). The same applies to $g$.
+(\cref{laurent:thm:poles}~(ii)). If $a\notin P_f$, $f$ is holomorphic at $a$,
+and we take $k=0$ and $f_1=f$ (here $f_1(a)$ may be $0$). The same applies to
+$g$.
 
 \emph{Step 3: part (ii) for $f+g$ and $fg$.} Take $E=P_f\cup P_g$.
 
@@ -1111,13 +1103,13 @@ that meets $P_f$ at most in $a$, and one that meets $P_g$ at most in $a$; the
 smaller of the two meets $E$ at most in $a$.
 
 On $U\setminus E$ both functions are holomorphic, and so are $f+g$ and $fg$. At
-a point $a\in E$, let $n=\min(k,l)$ with the exponents of Step~2. Near $a$,
+a point $a\in E$, let $n=\min(k,\ell)$ with the exponents of Step~2. Near $a$,
 \[
-  f+g=(z-a)^n\bigl((z-a)^{k-n}f_1+(z-a)^{l-n}g_1\bigr),\qquad
-  fg=(z-a)^{k+l}f_1g_1 .
+  f+g=(z-a)^n\bigl((z-a)^{k-n}f_1+(z-a)^{\ell-n}g_1\bigr),\qquad
+  fg=(z-a)^{k+\ell}f_1g_1 .
 \]
-Since $k-n\ge0$ and $l-n\ge0$, the factors after the powers $(z-a)^n$ and
-$(z-a)^{k+l}$ are holomorphic at $a$; thus Step~1 applies to both functions.
+Since $k-n\ge0$ and $\ell-n\ge0$, the factors after the powers $(z-a)^n$ and
+$(z-a)^{k+\ell}$ are holomorphic at $a$; thus Step~1 applies to both functions.
 
 \emph{Step 4: part (ii) for $f/g$.} The set $U\setminus P_g$ is a domain
 (\cref{laurent:lem:discrete}), on which $g$ is holomorphic and not identically
@@ -1129,13 +1121,13 @@ point of $Z$ either, because $\abs{g(z)}\to\infty$ there
 Take $E=P_f\cup P_g\cup Z$, which has no limit point in $U$, as in Step~3. On
 $U\setminus E$, $f/g$ is holomorphic.
 
-At $a\in E$, write $g(z)=(z-a)^lg_1(z)$ as in Step~2. The function $g_1$ is not
-identically zero near $a$; otherwise $g$ would be zero on some disc in the
+At $a\in E$, write $g(z)=(z-a)^\ell g_1(z)$ as in Step~2. The function $g_1$ is
+not identically zero near $a$; otherwise $g$ would be zero on some disc in the
 domain $U\setminus P_g$, and identically zero on $U\setminus P_g$ by the
 identity theorem. So, as in Step~1, $g_1(z)=(z-a)^jg_2(z)$ near $a$ with
 $j\ge0$ and $g_2(a)\ne0$. By continuity $g_2$ has no zero near $a$. Hence
 \[
-  \frac fg=(z-a)^{k-l-j}\,\frac{f_1}{g_2}\qquad\text{near }a ,
+  \frac fg=(z-a)^{k-\ell-j}\,\frac{f_1}{g_2}\qquad\text{near }a ,
 \]
 with $\frac{f_1}{g_2}$ holomorphic at $a$, and Step~1 applies.
 
@@ -1145,7 +1137,7 @@ $p(c)\ne0$,
 \[
   \frac{p(z)}{q(z)}=\frac{p(z)/q_1(z)}{(z-c)^k}
 \]
-has a pole of order $k$ at $c$ (\cref{laurent:thm:poles}(ii)). The roots of $q$
+has a pole of order $k$ at $c$ (\cref{laurent:thm:poles}~(ii)). The roots of $q$
 are finitely many, so they have no limit point.
 
 For $\tan=\sin/\cos$ and $1/\sin$, apply (ii) on
@@ -1156,7 +1148,7 @@ there, and these points are poles (\cref{laurent:thm:poles}).
 \end{proof}
 
 A rational function is meromorphic on $\C$, and has a removable singularity or a
-pole at $\infty$ (\cref{laurent:prop:infinity}(iii)). There are no other
+pole at $\infty$ (\cref{laurent:prop:infinity}~(iii)). There are no other
 functions with these two properties.
 
 \begin{theorem}[Meromorphic functions on the sphere]
@@ -1186,7 +1178,7 @@ $\C\setminus\{c_j\}$, with $P_j(z)\to0$ as $\abs z\to\infty$.
 
 \emph{Step 2: the part at infinity.} Let $f(z)=\sum_{n\in\Z}a_nz^n$ be the
 Laurent expansion of $f$ on $\{\abs z>R\}$. By
-\cref{laurent:prop:infinity}(i), $a_n=0$ for $n>m$, where $m$ is the order
+\cref{laurent:prop:infinity}~(i), $a_n=0$ for $n>m$, where $m$ is the order
 of the pole at $\infty$ ($m=0$ if $\infty$ is removable).
 
 Let
@@ -1221,8 +1213,8 @@ $\infty$, which is not an isolated singularity.
 \begin{remark}[Partial fractions]
 \label{laurent:rem:partial-fractions}
 A rational function is meromorphic on $\C$
-(\cref{laurent:prop:meromorphic}(i)) with a removable singularity or a
-pole at $\infty$ (\cref{laurent:prop:infinity}(iii)), so the proof applies
+(\cref{laurent:prop:meromorphic}~(i)) with a removable singularity or a
+pole at $\infty$ (\cref{laurent:prop:infinity}~(iii)), so the proof applies
 and gives its partial fraction decomposition
 \[
   f=a_0+P_\infty+\sum_{j=1}^kP_j :
@@ -1355,7 +1347,7 @@ where $f+g$ has a pole of order smaller than $m$.
 (p.~\pageref{laurent:quotient}), find the order of the pole at $0$ of
 $\frac1{z-\sin z}$ and of $\frac{e^z-1-z}{z^5}$.
 \hint{for (a) and (b), write $f=\frac F{(z-c)^m}$ and
-$g=\frac G{(z-c)^n}$ as in \cref{laurent:thm:poles}(ii).}
+$g=\frac G{(z-c)^n}$ as in \cref{laurent:thm:poles}~(ii).}
 \end{exercise}
 
 \begin{exercise}[Meromorphic and periodic]

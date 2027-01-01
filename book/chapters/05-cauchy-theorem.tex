@@ -28,7 +28,7 @@ You will learn:
   \item homotopies of paths, and the invariance of integrals of holomorphic
         functions under homotopy;
   \item simply connected domains, where every holomorphic function has a
-        primitive (and, in \cref{ch:cauchy-formula}, every non-vanishing one
+        primitive (and, in \cref{ch:cauchy-formula}, every one without zeros
         has a logarithm);
   \item the evaluation of real integrals by shifting contours.
 \end{itemize}
@@ -185,6 +185,7 @@ matters because the continuity of $f'$ is a \emph{consequence} of the theory
 
 \begin{pitfall}[Without holomorphy the integral around a triangle need not
 vanish]
+\label{cauchy-theorem:conjugate-triangle}
 Take $f(z)=\conj z$ and the triangle $T$ with vertices $0$, $1$, $1+i$. By
 \cref{contour-integrals:ex:path-dependence}, the integral of $\conj z$
 along $[0,1]+[1,1+i]$ is $1+i$ and the integral along $[0,1+i]$ is $1$;
@@ -346,10 +347,9 @@ half-planes, are star-shaped with respect
 to each of their points.
 
 The slit plane $U=\C\setminus(-\infty,0]$ is
-star-shaped with respect to $1$. Let $z\in U$ and $w=(1-t)+tz$,
-$t\in[0,1]$, a point of $[1,z]$. If $z$ is real, then $z>0$ and $w>0$. If
-$z$ is not real, then $\Im w=t\Im z\ne0$ for $t>0$, and $w=1$ for $t=0$.
-In both cases $w\notin(-\infty,0]$.
+star-shaped with respect to $1$: we have seen in
+\cref{complex-plane:ex:domains}~(b) that the segment $[1,z]$ lies in $U$ for
+every $z\in U$.
 
 The same set is \emph{not} star-shaped
 with respect to $-1+i$: the segment from $-1+i$ to $-1-i$ passes through
@@ -533,10 +533,11 @@ $\frac2{1+(2t-1)^2}=\frac1{2t^2-2t+1}$. So the result is
 \label{cauchy-theorem:sec:continuous}
 % =====================================================================
 
-In the next section we deform a path continuously, as an elastic thread. The paths that
-appear in such a deformation need not be piecewise smooth, so
-\cref{contour-integrals:def:integral}, which contains $\gamma'(t)$, cannot be used for
-them.
+In the next section we deform a path continuously, as an elastic thread. A path
+is continuous by definition, but the paths that appear in such a deformation
+need not be piecewise smooth; we then say \emph{continuous path}, to recall that
+nothing more is assumed. So \cref{contour-integrals:def:integral}, which
+contains $\gamma'(t)$, cannot be used for them.
 
 For holomorphic integrands there is a way out. If $f$ has a primitive $F$, the integral
 along a contour from $z$ to $w$ is $F(w)-F(z)$, and no derivative of the path appears in
@@ -1238,13 +1239,14 @@ $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}=0$.
 For example, $0$ does not belong to the domain $U$ of \cref{cauchy-theorem:ex:horseshoe}.
 So $1/z$ has a primitive on $U$, although $U$ is not contained in the slit plane
 $\C\setminus(-\infty,0]$. With the function $\vartheta$ of that
-example, a primitive is $L(z)=\log\abs z+i\vartheta(z)=i\pi+\Log(-z)$, a branch of the
-logarithm. At $z=\frac32e^{5\pi i/4}$ its value is $\log\frac32+\frac{5\pi i}4$, whereas
-$\Log z=\log\frac32-\frac{3\pi i}4$.
+example, a primitive is $L(z)=\log\abs z+i\vartheta(z)=i\pi+\Log(-z)$, the
+branch of the logarithm of \cref{power-series:ex:other-branch}. At
+$z=\frac32e^{5\pi i/4}$ its value is $\log\frac32+\frac{5\pi i}4$, whereas $\Log
+z=\log\frac32-\frac{3\pi i}4$.
 
 \begin{remark}
-\Cref{ch:cauchy-formula} adds two consequences: every non-vanishing
-holomorphic function on a simply connected domain has a holomorphic
+\Cref{ch:cauchy-formula} adds two consequences: every holomorphic function
+without zeros on a simply connected domain has a holomorphic
 logarithm and holomorphic $n$-th roots
 (\cref{cauchy-formula:cor:log-simply-connected}), and Cauchy's theorem holds
 for every closed contour, or sum of closed contours, whose winding numbers
@@ -1497,7 +1499,7 @@ lemma, is in their Section~3.10. Section~3.5 gives primitives on simply
 connected domains (Theorem~3.12). In their homotopies $H(t,\tau)$ the parameter
 of the deformation is the second variable; in ours, $H(s,t)$, it is the first.
 
-\textbf{Stewart \& Tall.} Chapter~8 (the triangle, antiderivatives in star
+\textbf{Stewart \& Tall.} Chapter~8 (the triangle, primitives in star
 domains, the logarithm, Cauchy's theorem and its applications, simply
 connected domains) and Chapter~9 (homotopy versions, integration along
 arbitrary paths, the converse to Cauchy's theorem). Chapter~16 gives the
@@ -1564,13 +1566,14 @@ $\ball03$.
 \hint{try powers of $z$.}
 \end{exercise}
 
-\begin{exercise}[Logarithms of non-vanishing functions]
+\begin{exercise}[Logarithms of functions without zeros]
 \label{cauchy-theorem:exr:log}
 Let $U$ be a simply connected domain and $g\in\Hol(U)$ without zeros, and
 assume that $g'$ is holomorphic (\cref{ch:cauchy-formula} shows that this is
 always the case). Show that there is $h\in\Hol(U)$ with $e^h=g$, by
-considering a primitive of $g'/g$. Deduce that $\sqrt{1-z^2}$ has a
-holomorphic branch on $\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$.
+considering a primitive of $g'/g$. Deduce that there is a holomorphic branch
+of $\sqrt{1-z^2}$, that is, a holomorphic $k$ with $k(z)^2=1-z^2$, on
+$\C\setminus\bigl((-\infty,-1]\cup[1,\infty)\bigr)$.
 \end{exercise}
 
 \begin{exercise}[Two homotopies]

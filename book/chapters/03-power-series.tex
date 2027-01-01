@@ -733,14 +733,14 @@ $t_2=\frac{16}{24}=\frac23$. Group the terms after $t_2$ in pairs:
 This bound is the marked point of \cref{power-series:fig:cos-zero}.
 
 \emph{Step 2: $\sin x>0$ for $0<x\le2$.} Now
-$\sin x=s_0-s_1+s_2-s_3+\cdots$ with $s_k=\frac{x^{2k+1}}{(2k+1)!}>0$, and for
+$\sin x=u_0-u_1+u_2-u_3+\cdots$ with $u_k=\frac{x^{2k+1}}{(2k+1)!}>0$, and for
 $k\ge0$
 \[
-  \frac{s_{k+1}}{s_k}=\frac{x^2}{(2k+2)(2k+3)}\le\frac46<1 .
+  \frac{u_{k+1}}{u_k}=\frac{x^2}{(2k+2)(2k+3)}\le\frac46<1 .
 \]
-So $s_k$ is strictly decreasing for $k\ge0$, and
+So $u_k$ is strictly decreasing for $k\ge0$, and
 \[
-  \sin x=\Bigl(x-\frac{x^3}6\Bigr)+(s_2-s_3)+(s_4-s_5)+\cdots
+  \sin x=\Bigl(x-\frac{x^3}6\Bigr)+(u_2-u_3)+(u_4-u_5)+\cdots
   >x-\frac{x^3}6=x\Bigl(1-\frac{x^2}6\Bigr)\ge x\cdot\frac13>0 .
 \]
 
@@ -903,20 +903,20 @@ $z_0$ is not a negative real number, $t_0\ne\pi$ and $t_0\in(-\pi,\pi)$. Choose
 $\eps>0$ with $\abs{t_0}<\pi-\eps$, and put $I=[-\pi+\eps,\pi-\eps]$. We first
 study $\Arg$ on the unit circle.
 
-\emph{Step 1: near $w_0$, unit vectors have their argument in $I$.} The set
-$L=\{e^{it}:t\in[-\pi,-\pi+\eps]\cup[\pi-\eps,\pi]\}$ is compact (a
+\emph{Step 1: near $w_0$, the points of the circle have their argument in $I$.}
+The set $K=\{e^{it}:t\in[-\pi,-\pi+\eps]\cup[\pi-\eps,\pi]\}$ is compact (a
 continuous image of compact intervals). It does not contain $w_0$: if
 $e^{it}=e^{it_0}$ with $t$ in one of these intervals, then $t-t_0\in2\pi\Z$ by
 \cref{power-series:thm:periodic}~(ii), and $\abs{t-t_0}<2\pi$ forces $t=t_0$; but
 $t_0$ is in neither interval.
 
-So $\delta=\dist(w_0,L)>0$, and every unit vector $w$
-with $\abs{w-w_0}<\delta$ has $\Arg w\in I$.
+So $\delta=\dist(w_0,K)>0$, and every $w$ with $\abs w=1$ and
+$\abs{w-w_0}<\delta$ has $\Arg w\in I$.
 
-\emph{Step 2: convergence of the arguments.} Let $w_n\to w$ be unit vectors with
-$\Arg w_n\in I$ for all $n$. Every subsequence of $(\Arg w_n)$ has a further
-subsequence converging to some $s\in I$ (Bolzano--Weierstrass), and $e^{is}=w$ by
-the continuity of $t\mapsto e^{it}$; so $s=\Arg w$ by
+\emph{Step 2: convergence of the arguments.} Let $w_n\to w$, all of modulus $1$,
+with $\Arg w_n\in I$ for all $n$. Every subsequence of $(\Arg w_n)$ has a
+further subsequence converging to some $s\in I$ (Bolzano--Weierstrass), and
+$e^{is}=w$ by the continuity of $t\mapsto e^{it}$; so $s=\Arg w$ by
 \cref{power-series:thm:periodic}~(iii). The limit $s$ is the same for all these
 subsequences; hence $\Arg w_n\to\Arg w$.
 
@@ -925,6 +925,9 @@ $w_n=z_n/\abs{z_n}$. Then $w_n\to w_0$, because $z\mapsto z/\abs z$ is continuou
 so $\abs{w_n-w_0}<\delta$ for $n$ large, and $\Arg w_n\in I$ by Step~1. Therefore,
 by Step~2, $\Arg z_n=\Arg w_n\to\Arg w_0=\Arg z_0$.
 \end{proof}
+
+\Cref{complex-plane:exr:arg} gives a second proof, by the formula $\Arg
+z=2\arctan\frac y{\abs z+x}$ for $z=x+iy\notin(-\infty,0]$.
 
 \begin{pitfall}[Complex sine and cosine are unbounded]
 For real $y$, $\cos(iy)=\frac{e^{-y}+e^y}2=\cosh y$, which tends to $\infty$
@@ -1035,7 +1038,7 @@ contains exactly one solution of $e^z=w$ for each $w\ne0$.}
   \node[bookaccent, font=\small, anchor=east] at (-1.4,-1.55)
     {$\abs w=e^{0.6}$};
   \node[bookexample, font=\small, anchor=west] at (2.1,2.05)
-    {$\arg w=\frac\pi4$};
+    {$\Arg w=\frac\pi4$};
 \end{tikzpicture}
 \captionof{figure}{The exponential as a map ($e^{x+iy}=e^xe^{iy}$,
 \cref{power-series:prop:euler}). Left: the strip $-\pi<\Im z\le\pi$ (grey;
@@ -1161,7 +1164,7 @@ unit circle.}
 \end{axis}
 \end{tikzpicture}
 \captionof{figure}{The argument along the unit circle $t\mapsto e^{it}$: the
-principal value $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
+principal argument $\Arg(e^{it})$ (blue) jumps by $-2\pi$ each time the circle
 crosses the cut $(-\infty,0]$, at $t=\pi,3\pi$, where $\Arg(e^{it})=\pi$
 (full dots) and not $-\pi$ (hollow dots), while the continuous
 choice $t$ (orange, dashed) keeps growing and does not return to its starting value

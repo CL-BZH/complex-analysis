@@ -6,12 +6,12 @@ $\frac1{w-z}$ in a geometric series shows that holomorphic functions are
 analytic: they equal their Taylor series on every disc in their domain,
 and have derivatives of all orders. Cauchy's estimates give Liouville's
 theorem and the fundamental theorem of algebra; Morera gives holomorphy
-of locally uniform limits. On a domain, the zeros of a holomorphic function
-that is not identically zero are isolated, so two holomorphic functions that
-agree on a set with a limit point in the domain are equal, and $\abs f$ has no
-interior maximum unless $f$ is constant. The homology version: for a cycle with
-winding number zero around every point outside $U$, Cauchy's theorem and
-formula hold.}
+of limits that are uniform on every compact subset. On a domain, the zeros of a
+holomorphic function that is not identically zero are isolated, so two
+holomorphic functions that agree on a set with a limit point in the domain are
+equal, and $\abs f$ has no interior maximum unless $f$ is constant. The homology
+version: for a cycle with winding number zero around every point outside $U$,
+Cauchy's theorem and formula hold.}
 
 \esssection{The formula and analyticity}
 
@@ -69,9 +69,9 @@ $\ball cR$.
 \end{essproof}
 
 \begin{essex}[2]{Why $\frac1{1+x^2}$ has radius $1$}{cauchy-formula:ex:radius}
-On $\R$, $\frac1{1+x^2}$ is smooth, yet its Taylor series $\sum(-1)^n
-x^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$, $\frac1{1+z^2}$ is
-holomorphic off $\pm i$ and unbounded near them, and its Taylor series
+On $\R$, $\frac1{1+x^2}$ is infinitely differentiable, yet its Taylor series
+$\sum(-1)^n x^{2n}$ at $0$ diverges for $\abs x\ge1$. In $\C$, $\frac1{1+z^2}$
+is holomorphic off $\pm i$ and unbounded near them, and its Taylor series
 has radius $1$ at $0$ and exactly $\sqrt2=\abs{1-i}$ at $1$.
 \end{essex}
 
@@ -223,7 +223,7 @@ $\int_\Gamma f=0$, and $\wind\Gamma z\,f(z)=\frac1{2\pi
 i}\int_\Gamma\frac{f(w)}{w-z}\dd w$ for $z\in U\setminus\Gamma^*$.
 Consequently, on a domain in which every closed contour has winding number $0$
 around every point outside it, every holomorphic function has a primitive and
-every non-vanishing one a logarithm
+every one without zeros has a logarithm
 (\bk{cauchy-formula:cor:simply-connected}).
 \end{essthm}
 
@@ -240,8 +240,8 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
         disc bounded by $\gamma=C(c;r)$, and that $\abs{a-c}<r$; here
         $n\ge0$ is an integer.
   \item The integral is $\frac{2\pi i}{n!}g^{(n)}(a)$.
-  \item If the integrand has several singular points inside, split it by
-        partial fractions or use the residue theorem
+  \item If the denominator vanishes at several points inside, split the
+        integrand by partial fractions or use the residue theorem
         (Chapter~\bk{ch:residues}).
 \end{steps}
 \end{essmethod}
@@ -249,11 +249,12 @@ containing the closed annulus $\{r\le\abs z\le R\}$.
 \begin{esspitfall}
 \begin{tight}
   \item Real analogues fail: every continuous function on $[0,1]$,
-        differentiable or not, is a uniform limit of polynomials; in $\C$
-        locally uniform limits of holomorphic functions are holomorphic.
-  \item Smooth on $\R$ does not give a large radius: $\frac1{1+x^2}$ has
-        Taylor radius $1$ at $0$, because $\frac1{1+z^2}$ is unbounded near
-        $\pm i$ (\bk{cauchy-formula:ex:radius}).
+        differentiable or not, is a uniform limit of polynomials; in $\C$,
+        limits of holomorphic functions, uniform on every compact subset, are
+        holomorphic.
+  \item Infinitely differentiable on $\R$ does not give a large radius:
+        $\frac1{1+x^2}$ has Taylor radius $1$ at $0$, because $\frac1{1+z^2}$ is
+        unbounded near $\pm i$ (\bk{cauchy-formula:ex:radius}).
   \item In the identity theorem (\bk{cauchy-formula:thm:identity}) the
         limit point must lie in $U$: $\sin(\pi/z)$ is holomorphic on
         $\C\setminus\{0\}$, vanishes at every $\frac1n$, and is not zero.

@@ -141,14 +141,48 @@ and the page "The companion books" says what is used from each book.
 | $\operatorname{Re} z$, $\operatorname{Im} z$, $\bar z$ | `\Re`, `\Im`, `\conj` | real and imaginary parts, conjugate |
 | $\mathbb D$, $\mathbb H$, $\widehat{\mathbb C}$ | `\D`, `\Hp`, `\Chat` | unit disc, upper half-plane, Riemann sphere |
 | $B(a; r)$, $B[a; r]$ | `\ball{a}{r}`, `\cball{a}{r}` | open and closed discs |
+| $A(c; r, R)$ | `A(c;r,R)` | open annulus $r<\lvert z-c\rvert<R$; $A(c;0,R)$ is the punctured disc |
+| $\{\lvert z\rvert>R\}$ | | short for $\{z\in\mathbb C:\lvert z\rvert>R\}$ |
+| $[z,w]$, $[z_0,\dots,z_n]$ | | segment (the path, and its trace), polygon |
+| $C(c; r)$ | `C(c;r)` | circle run through once anticlockwise (a path) |
+| $\gamma^*$, $\gamma^-$, $L(\gamma)$ | `\gamma^*`, `\gamma^-` | trace, reverse and length of a path |
+| $\Gamma$, $C(0;R)-C(0;r)$ | | a cycle: formal sum of closed contours |
+| $\partial T$ | | closed polygon that runs around a closed triangle $T$ |
+| $\sigma$, $\chi$, $J$ | | stereographic projection, chordal metric, inversion $z\mapsto1/z$ of the sphere |
+| $f^{(n)}$, $\partial f/\partial z$, $\partial f/\partial\bar z$ | | derivatives, Wirtinger derivatives |
+| $\mathbb N$, $\mathbb N_0$ | `\N`, `\N_0` | $\{1,2,\dots\}$, $\{0,1,\dots\}$ |
+| $A\subseteq B$, $\emptyset$ | `\subseteq`, `\emptyset` | inclusion, equality allowed; empty set (no `\subset`, no `\varnothing`) |
 | $\mathcal O(U)$ | `\Hol(U)` | holomorphic functions on an open set $U$ |
-| $\operatorname{Log}$, $\operatorname{Arg}$ | `\Log`, `\Arg` | principal branches |
+| $\operatorname{Log}$, $\operatorname{Arg}$ | `\Log`, `\Arg` | principal branches; $\log x$ for $x>0$ is the natural logarithm, $L$ another branch |
 | $\operatorname{Res}(f, a)$ | `\Res` | residue |
-| $n(\gamma; a)$ | `\wind{\gamma}{a}` | winding number |
+| $n(\gamma; a)$ | `\wind{\gamma}{a}` | winding number of $\gamma$ around $a$ |
 | $\mathcal F$, $\mathcal L$ | `\Four`, `\Lap` | Fourier and Laplace transforms |
 
 Where the textbooks use other symbols, the chapter that introduces a notion
 gives the translation once.
+
+## Words
+
+One word for each notion, in the book, its solutions and its Essentials.
+
+- A *domain* is a non-empty connected open set. *Region* is not a technical
+  word here.
+- A *path* is continuous; a *contour* is a piecewise smooth path, *smooth*
+  meaning continuously differentiable. For functions we say *infinitely
+  differentiable*.
+- *Primitive*, not antiderivative. *Holomorphic*; *analytic* only for
+  functions that are sums of power series and in *analytic continuation*.
+- A function *without zeros* (not zero-free). The *zeros* of a function; the
+  *roots* of a polynomial or of a number. *Limit point*, not accumulation
+  point.
+- *Uniform on every compact subset*, for limits of holomorphic functions.
+- *Conformal at a point*: preserves oriented angles there. A *conformal
+  equivalence* is a holomorphic bijection between open sets.
+- *Maximum modulus principle* for the modulus of a holomorphic function,
+  *maximum principle* for harmonic functions.
+- *Slit plane*, *punctured plane*, *punctured disc*; *anticlockwise*.
+- *Positive* is > 0, *non-negative* >= 0; *increasing* allows equality,
+  *strictly increasing* does not.
 
 ## Writing
 

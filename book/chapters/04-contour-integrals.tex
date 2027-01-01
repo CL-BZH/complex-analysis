@@ -86,7 +86,9 @@ $t=\pi$, and comes back to $3$ at $t=2\pi$.
 \end{example}
 
 The symbol $[z,w]$ also stands for the trace of the segment, a set of points,
-as in $[z,w]\subseteq U$.
+as in $[z,w]\subseteq U$. The trace of a polygon is a polygonal path in the
+sense of \cref{complex-plane:def:domain}, and every polygonal path is the trace
+of a polygon.
 
 \figureintro{The closed polygon $\gamma=[0,1,1+i,i,0]$ runs once around a square,
 with speed $1$ if each side takes one unit of time. It is a
@@ -252,6 +254,7 @@ neither the integrals nor the length
 (\cref{contour-integrals:prop:properties}~(iii)).
 \end{pitfall}
 
+\bookroom{9\baselineskip}
 The distance covered by a moving point is the integral of its speed. This is the
 length of the path.
 
@@ -632,7 +635,8 @@ together give $1+i$.
 
 The third side $[1+i,i]$ is the reverse of $[i,1+i]$, on which $z=t+i$,
 $\conj z=t-i$ and $\dd z=\dd t$. The fourth side $[i,0]$ is the reverse of $[0,i]$, on
-which $z=it$, $\conj z=-it$ and $\dd z=i\dd t$. So, by (ii) of the proposition,
+which $z=it$, $\conj z=-it$ and $\dd z=i\dd t$. So, by
+\cref{contour-integrals:prop:properties}~(ii),
 \[
   \int_{[1+i,i]}\conj z\dd z=-\int_0^1(t-i)\dd t=-\frac12+i,
   \qquad
@@ -643,7 +647,8 @@ Altogether,
   \int_\gamma\conj z\dd z=(1+i)+\Bigl(-\frac12+i\Bigr)-\frac12=2i .
 \]
 
-The estimation (iv) gives a bound for this integral: $\max_{\gamma^*}\abs{\conj z}
+The estimation (\cref{contour-integrals:prop:properties}~(iv)) gives a bound for
+this integral: $\max_{\gamma^*}\abs{\conj z}
 =\abs{1+i}=\sqrt2$ and $L(\gamma)=4$, so the modulus is at most
 $4\sqrt2\approx5.66$. The true modulus is $2$.
 \end{example}
@@ -819,7 +824,7 @@ contour avoiding $0$ vanishes.
 
 And on the smaller domain
 $\C\setminus(-\infty,0]$, the function $1/z$ has the primitive $\Log$
-(\cref{power-series:thm:log}): a closed contour in the cut plane cannot go
+(\cref{power-series:thm:log}): a closed contour in the slit plane cannot go
 around $0$.
 
 So whether $f$ has a primitive on $U$ depends on both $f$ and
@@ -1193,8 +1198,8 @@ side. So
 $\int_\gamma\frac{\dd z}z=4\cdot\frac{i\pi}2=2\pi i$, and $\wind\gamma0=1$, as before.
 
 How does $\wind\gamma c$ depend on the point $c$? The trace of a path cuts the plane
-into regions, and we shall show that the winding number is the same at all points
-of a region. To say what a region is, we need the components of an open set.
+into pieces, and we shall show that the winding number is the same at all points
+of a piece. To say what a piece is, we need the components of an open set.
 
 \begin{definition}[Components]
 \label{contour-integrals:def:component}
@@ -1252,7 +1257,7 @@ can only be $C$.
 \label{contour-integrals:thm:winding-properties}
 Let $\gamma$ be a closed path.
 \begin{enumerate}[label=(\roman*)]
-  \item $c\mapsto\wind\gamma c$ is constant on each connected component of
+  \item $c\mapsto\wind\gamma c$ is constant on each component of
         $\C\setminus\gamma^*$.
   \item $\wind\gamma c=0$ for every $c$ in the unbounded component of
         $\C\setminus\gamma^*$ (there is exactly one, since $\gamma^*$ is
@@ -1354,8 +1359,8 @@ $\C\setminus\gamma^*$, and the value $1$ holds on the whole disc by
 \cref{contour-integrals:thm:winding-properties}~(i).
 
 \emph{Outside.} The set
-$\{a:\abs{a-c}>r\}$ is connected (by arcs and radial segments, as in the proof of (ii))
-and unbounded, so
+$\{a:\abs{a-c}>r\}$ is connected (by arcs and radial segments, as in the proof
+of \cref{contour-integrals:thm:winding-properties}~(ii)) and unbounded, so
 it lies in the unbounded component, where the winding number
 is $0$.
 
@@ -1529,10 +1534,10 @@ beginning of Chapter~8.
         domain, a continuous $f$ has a primitive if and only if its integrals
         along closed polygons vanish.
   \item $\int_{C(c;r)}(z-c)^n\dd z$ is $2\pi i$ for $n=-1$ and $0$ otherwise;
-        hence $1/z$ has no primitive and there is no logarithm on
-        $\C\setminus\{0\}$.
+        hence $1/z$ has no primitive, and there is no branch of the
+        logarithm, on $\C\setminus\{0\}$.
   \item The winding number
-  $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$
+        $\wind\gamma c=\frac1{2\pi i}\int_\gamma\frac{\dd z}{z-c}$
         is the total change of a continuous argument of $\gamma-c$ divided by
         $2\pi$; it is an integer, constant on the components of
         $\C\setminus\gamma^*$, and zero on the unbounded one.

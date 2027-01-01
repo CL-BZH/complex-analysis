@@ -66,8 +66,7 @@ $f(z)$, and we expect the value $2\pi i\,f(z)$. The theorem says that this
 value is exact.
 
 % the theorem and its figure are kept on one page
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{theorem}[Cauchy integral formula on a disc]
 \label{cauchy-formula:thm:formula-disc}
@@ -81,7 +80,6 @@ $\abs{z-c}<r$,
 \noindent\Cref{cauchy-formula:fig:formula} shows the objects of the theorem and
 of its proof.
 
-\medskip
 \centering
 \begin{tikzpicture}[scale=1]
   \fill[gray!12] plot[smooth cycle, tension=0.8] coordinates
@@ -114,8 +112,7 @@ red point $z$ inside the circle is computed from the values $f(w)$ at the
 points $w$ (orange) of the circle only, each divided by $w-z$ (the orange
 segment).}
 \label{cauchy-formula:fig:formula}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 \begin{proof}
 \emph{Step 1: a slightly larger disc lies in $U$.}
@@ -452,8 +449,9 @@ $\sin''=-\sin$, $\sin'''=-\cos$, so $g'''(0)=-\cos0=-1$ and
   \int_{C(0;1)}\frac{\sin w}{w^4}\dd w=\frac{2\pi i}{3!}\cdot(-1)
   =-\frac{\pi i}3 .
 \]
-If the integrand has several singular points inside the circle, split it by
-partial fractions first, or use the residue theorem (\cref{ch:residues}).
+If the denominator vanishes at several points inside the circle, split the
+integrand by partial fractions first, or use the residue theorem
+(\cref{ch:residues}).
 \end{keyidea}
 
 \begin{pitfall}[None of this holds for real differentiable functions]
@@ -609,12 +607,10 @@ $\ball1{\sqrt2}$, we would have $g(z)\to g(i)$; but
 $\abs{g(z)}=\abs{\frac1{1+z^2}}\to\infty$, a contradiction.
 \end{example}
 
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \Cref{cauchy-formula:fig:radius} shows the function on the real line, where
 nothing explains the radius, and the two discs of convergence in $\C$.
 
-\medskip
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=L, width=7cm, height=5.4cm, axis lines=left,
@@ -652,8 +648,7 @@ $\pm i$ (red), near which $\frac1{1+z^2}$ is unbounded; the series at $1$
 converges inside the dashed orange circle, of radius $\sqrt2$, which passes
 through the same two points.}
 \label{cauchy-formula:fig:radius}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 % =====================================================================
 \section{Cauchy's estimates and Liouville's theorem}
@@ -678,7 +673,7 @@ derivatives),
 $f^{(n)}(c)=\frac{n!}{2\pi i}\int_{C(c;r)}\frac{f(w)}{(w-c)^{n+1}}\dd w$.
 On the circle, $\abs{w-c}=r$ and $\abs{f(w)}\le M$, so the integrand is at
 most $\frac M{r^{n+1}}$ in modulus, and the circle has length $2\pi r$. By
-the estimation of \cref{contour-integrals:prop:properties}(iv),
+the estimation of \cref{contour-integrals:prop:properties}~(iv),
 \[
   \abs{f^{(n)}(c)}\le\frac{n!}{2\pi}\cdot\frac M{r^{n+1}}\cdot2\pi r
   =\frac{n!\,M}{r^n}.\qedhere
@@ -832,7 +827,7 @@ $\ball cr\subseteq U$, and the hypothesis gives $\int_{\partial T}f=0$:
 This is the identity from which the proofs of
 \cref{contour-integrals:thm:primitive,cauchy-theorem:thm:star} conclude:
 since $\int_{[z,z+h]}\dd w=h$, the estimation of
-\cref{contour-integrals:prop:properties}(iv) gives
+\cref{contour-integrals:prop:properties}~(iv) gives
 \[
   \Bigl\lvert\frac{F(z+h)-F(z)}h-f(z)\Bigr\rvert
   =\Bigl\lvert\frac1h\int_{[z,z+h]}\bigl(f(w)-f(z)\bigr)\dd w\Bigr\rvert
@@ -854,15 +849,10 @@ easily and derivatives do not; \cref{cauchy-formula:thm:weierstrass} is the
 main example.
 
 A continuous function that is not holomorphic must fail the test on some
-triangle. For $f(z)=\conj z$ and the triangle with vertices $0$, $1$, $i$,
-the three sides $t\mapsto t$, $t\mapsto1+t(i-1)$, $t\mapsto i(1-t)$
-($t\in[0,1]$) give
-\[
-  \int_0^1t\dd t+\int_0^1\bigl((1-t)-it\bigr)(i-1)\dd t
-  +\int_0^1\bigl(-i(1-t)\bigr)(-i)\dd t
-  =\frac12+(i-1)\frac{1-i}2-\frac12=i\ne0 ,
-\]
-because $(i-1)(1-i)=-(1-i)^2=2i$.
+triangle. For $f(z)=\conj z$ we have met one: the integral around the triangle
+with vertices $0$, $1$, $1+i$ is $i\ne0$ (``Without holomorphy the integral
+around a triangle need not vanish'',
+p.~\pageref{cauchy-theorem:conjugate-triangle}).
 
 \paragraph{Uniform convergence on compact subsets.} The right notion of
 convergence for holomorphic functions on an open set $U$ is uniform
@@ -969,8 +959,8 @@ $(e^{-z\log n})'=-\log n\cdot n^{-z}$ of the terms:
 \[
   \zeta'(z)=-\sum_{n\ge1}\frac{\log n}{n^z}\qquad(\Re z>1).
 \]
-\Cref{ch:entire} extends $\zeta$ to a holomorphic function on
-$\C\setminus\{1\}$.
+\Cref{ch:entire}, where the variable is called $s$ as is usual, extends $\zeta$
+to a holomorphic function on $\C\setminus\{1\}$.
 \end{example}
 
 \begin{pitfall}[Real analogues fail]
@@ -1197,8 +1187,7 @@ domain cannot.
 \end{pitfall}
 
 % the example and its figure are kept on one page
-\begin{center}
-\begin{minipage}{\linewidth}
+\begin{keeptogether}
 \tcbset{bookthm/.append style={unbreakable}}%
 \begin{example}[Using the identity theorem]
 \label{cauchy-formula:ex:identity}
@@ -1225,7 +1214,6 @@ The points $\frac1n$ have the only limit point $0$, which is not in the domain
 $\C\setminus\{0\}$ (\cref{cauchy-formula:fig:identity}).
 \end{example}
 
-\medskip
 \noindent
 \begin{tikzpicture}[scale=2]
   \fill[bookaccent!12] (0,0) circle (1);
@@ -1262,8 +1250,7 @@ $\sin(\pi/z)$ accumulate only at $0$, which is \emph{not} in the domain
 $\C\setminus\{0\}$ (shaded; removed point: hollow red circle): the
 identity theorem does not apply, and $\sin(\pi/z)$ is not zero.}
 \label{cauchy-formula:fig:identity}
-\end{minipage}
-\end{center}
+\end{keeptogether}
 
 % =====================================================================
 \section{The maximum modulus principle}
@@ -1307,7 +1294,7 @@ Therefore, by \cref{differentiability:prop:rigidity} applied on the domain
 $\ball c\rho$, $f$ is constant on $\ball c\rho$. The function $f$ and the
 constant function $f(c)$ are holomorphic on the domain $U$ and agree on a
 disc; thus, by the identity theorem
-(\cref{cauchy-formula:thm:identity}(ii)), $f=f(c)$ on $U$.
+(\cref{cauchy-formula:thm:identity}~(ii)), $f=f(c)$ on $U$.
 
 (ii) The set $\cl U$ is closed and bounded, hence compact, and so is
 $\partial U=\cl U\setminus U$.
@@ -1366,7 +1353,7 @@ in $U$, then $f$ is constant.
 \begin{proof}
 Since $f$ has no zero, $1/f\in\Hol(U)$, and $\abs{1/f}=1/\abs f$ has a
 local maximum at a point where $\abs f$ has a local minimum. By
-\cref{cauchy-formula:thm:maximum}(i), $1/f$ is constant; hence so is $f$.
+\cref{cauchy-formula:thm:maximum}~(i), $1/f$ is constant; hence so is $f$.
 \end{proof}
 
 The hypothesis that $f$ has no zero cannot be dropped: $f(z)=z$ on $\D$ is
@@ -1437,7 +1424,6 @@ $\abs{z^2-1}\le\abs z^2+1<2$; at the centre the value is $\abs{0-1}=1$
 \end{tikzpicture}
 \end{minipage}
 
-\smallskip
 \captionof{figure}{\Cref{cauchy-formula:ex:max}: the level curves
 $\abs{z^2-1}=k$ in the closed unit disc, for $k=\frac12$ (orange, the
 parts in the disc of two ovals around the zeros $\pm1$), $k=1$ (blue,
@@ -1459,6 +1445,8 @@ Let $g$ be a holomorphic function without zeros. Is there a holomorphic
 function $h$ with $e^h=g$? If there is, then $g'=h'e^h=h'g$, so
 $h'=\frac{g'}g$: we have to look for $h$ among the primitives of $\frac{g'}g$.
 On a simply connected domain these primitives exist.
+\Cref{cauchy-theorem:exr:log} used them under the assumption that $g'$ is
+holomorphic, which we now know.
 
 \begin{corollary}[Logarithms and roots]
 \label{cauchy-formula:cor:log-simply-connected}
@@ -1542,7 +1530,7 @@ A cycle $\Gamma$ in an open set $U$ (that is, with $\Gamma^*\subseteq U$) is
 \end{definition}
 
 \bookroom{26\baselineskip}
-\label{cauchy-formula:par:annulus-cycle}%
+\pagelabel{cauchy-formula:par:annulus-cycle}%
 For example, let $\Gamma=C(0;R)-C(0;r)$ (the outer circle anticlockwise, the
 inner one clockwise) with $0<r<R$. By
 \cref{contour-integrals:ex:winding-circle},
@@ -1622,8 +1610,8 @@ The sum in a cycle is formal: its contours need not share endpoints. When
 two closed contours do share an endpoint, their concatenation
 $\gamma_1+\gamma_2$ of \cref{contour-integrals:def:operations} has the same
 integrals and winding numbers as the cycle $\gamma_1+\gamma_2$
-(\cref{contour-integrals:prop:properties}(ii),
-\cref{contour-integrals:thm:winding-properties}(iii)), so the two readings of
+(\cref{contour-integrals:prop:properties}~(ii),
+\cref{contour-integrals:thm:winding-properties}~(iii)), so the two readings of
 the sign never conflict.
 \end{remark}
 
@@ -1702,8 +1690,8 @@ holomorphic.
 
 \emph{The integral of $h$ over a triangle.} Let $T\subseteq U$ be a closed
 triangle. Each of $\int_{\partial T}$ and $\int_\Gamma$ is a finite sum of
-integrals over pieces $\alpha\colon[p,q]\to\partial T$ and
-$\beta\colon[p_1,q_1]\to\Gamma^*$ of class $C^1$. For two such pieces, the
+integrals over smooth pieces $\alpha\colon[p,q]\to\partial T$ and
+$\beta\colon[p_1,q_1]\to\Gamma^*$. For two such pieces, the
 function $(s,t)\mapsto g(\alpha(s),\beta(t))\,\alpha'(s)\beta'(t)$ is continuous
 on the rectangle $[p,q]\times[p_1,q_1]$, so the two integrations can be
 exchanged (Fubini for continuous functions on rectangles,
@@ -1723,7 +1711,7 @@ $h\in\Hol(U)$.
 
 The set $V$ is open, because $\C\setminus\Gamma^*$ is open and the winding
 number is constant near each of its points
-(\cref{contour-integrals:thm:winding-properties}(i)). The set $V$ contains
+(\cref{contour-integrals:thm:winding-properties}~(i)). The set $V$ contains
 $\C\setminus U$: a point $a\notin U$ is not on $\Gamma^*\subseteq U$, and
 $\wind\Gamma a=0$ by hypothesis. So $U\cup V=\C$.
 
@@ -1747,12 +1735,12 @@ each of the open sets $U$ and $V$: $H$ is entire.
 \emph{Step 4: Liouville.} Let $R_0=\max_{w\in\Gamma^*}\abs w$. The set
 $\{\abs z>R_0\}$ lies in the unbounded component of the complement of each
 contour of $\Gamma$, where the winding number is $0$
-(\cref{contour-integrals:thm:winding-properties}(ii)); hence it lies in
+(\cref{contour-integrals:thm:winding-properties}~(ii)); hence it lies in
 $V$.
 
 For $\abs z>R_0$ and $w\in\Gamma^*$,
 $\abs{w-z}\ge\abs z-\abs w\ge\abs z-R_0$, so by the estimation of
-\cref{contour-integrals:prop:properties}(iv)
+\cref{contour-integrals:prop:properties}~(iv)
 \[
   \abs{H(z)}=\abs{h_1(z)}\le\frac{\max_{\Gamma^*}\abs
   f\cdot L(\Gamma)}{\abs z-R_0}\longrightarrow0\qquad(\abs z\to\infty),
@@ -1828,7 +1816,7 @@ A domain $U$ in which every closed contour has winding number $0$ around
 every point outside $U$ has conclusions (i) and (ii) of
 \cref{cauchy-theorem:thm:simply-connected} and the conclusions of
 \cref{cauchy-formula:cor:log-simply-connected}: Cauchy's theorem holds,
-every holomorphic function has a primitive, and every non-vanishing one has
+every holomorphic function has a primitive, and every one without zeros has
 a logarithm and $n$-th roots.
 \end{corollary}
 
@@ -1921,6 +1909,7 @@ Liouville's theorem are in Chapter~7 of the same book.
 (power series expansion, uniqueness, the maximum modulus principle).
 \end{sources}
 
+\bookroom{12\baselineskip}
 \begin{chaptersummary}
 \begin{itemize}
   \item $f(z)=\frac1{2\pi i}\int_{C(c;r)}\frac{f(w)}{w-z}\dd w$
@@ -1934,8 +1923,8 @@ Liouville's theorem are in Chapter~7 of the same book.
         bounded entire functions are constant;
         every non-constant polynomial has a root.
   \item Morera: continuity and vanishing integrals over triangles imply
-        holomorphy; locally uniform limits of holomorphic functions are
-        holomorphic, with derivatives converging too.
+        holomorphy; a limit of holomorphic functions, uniform on every compact
+        subset, is holomorphic, and the derivatives converge too.
   \item On a domain, the zeros of a holomorphic function that is not
         identically zero are isolated and have finite orders, and two
         holomorphic functions that agree on a set with a limit point in the
@@ -1943,8 +1932,8 @@ Liouville's theorem are in Chapter~7 of the same book.
   \item $\abs f$ has no local maximum in a domain unless $f$ is constant.
   \item On a simply connected domain, a holomorphic function without zeros has a
         holomorphic logarithm and holomorphic $n$-th roots.
-  \item Cauchy's theorem and formula hold for cycles with zero winding number
-        around every point outside the domain.
+  \item Cauchy's theorem and formula hold for cycles in an open set $U$ with
+        winding number $0$ around every point outside $U$.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1959,8 +1948,8 @@ Compute
   \text{(b) }\int_{C(0;1)}\frac{\cos z}{z(z-3)}\dd z,\qquad
   \text{(c) }\int_{C(0;2)}\frac{\dd z}{z^2+1}.
 \]
-\hint{find which singular points lie inside the circle; see ``The form used to
-compute integrals'' (p.~\pageref{cauchy-formula:derivative-form}).}
+\hint{find the zeros of the denominator that lie inside the circle; see ``The
+form used to compute integrals'' (p.~\pageref{cauchy-formula:derivative-form}).}
 \end{exercise}
 
 \begin{exercise}[Polynomial growth]
@@ -2006,7 +1995,7 @@ Let $f$ be holomorphic on a neighbourhood of the closed annulus
 $\{1\le\abs z\le2\}$ with $\abs f\le1$ on
 $\abs z=1$ and $\abs f\le4$ on $\abs z=2$. Show
 that $\abs{f(z)}\le\abs z^2$ on the annulus.
-\hint{apply the maximum principle to $f(z)/z^2$.}
+\hint{apply the maximum modulus principle to $f(z)/z^2$.}
 \end{exercise}
 
 \begin{exercise}[Cauchy's estimate at the origin]
@@ -2014,8 +2003,8 @@ that $\abs{f(z)}\le\abs z^2$ on the annulus.
 Let $f\in\Hol(\D)$ with $\abs f\le1$ and
 $f(0)=0$. Show that $\abs{f'(0)}\le1$ and
 that $\abs{f(z)}\le\abs z$ on $\D$.
-\hint{for the second, apply the maximum principle to $f(z)/z$ on
-$\ball0r$, $r<1$.}
+\hint{for the second, apply the maximum modulus principle to $f(z)/z$
+on $\ball0r$, $r<1$.}
 \end{exercise}
 
 \begin{exercise}[A holomorphic integral with a parameter]

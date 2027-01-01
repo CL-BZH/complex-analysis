@@ -28,7 +28,7 @@ of the series.
   chapter of its textbook it says where the material is in the book, what
   the authors do differently and what to watch for, and it deals with the
   textbook's exercises. Sasane & Sasane solve all their exercises, so that
-  guide points to their solutions; Stewart & Tall give few solutions, so
+  guide points to their solutions; Stewart & Tall give no solutions, so
   that guide solves their exercises in full.
 - **The Essentials** (`book/essentials.tex`), a revision volume: for each
   chapter of the book, the definitions, statements, methods, proofs worth
@@ -43,9 +43,15 @@ their results instead of proving them again:
   completeness, compactness, connectedness, uniform convergence and
   Arzelà–Ascoli;
 - [*Measure Theory*](https://github.com/CL-BZH/measure-theory): the
-  Lebesgue integral (in the last chapter);
+  Lebesgue integral (in the last two chapters, and in a few places before
+  them);
 - [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis),
-  for a few remarks.
+  for a few remarks and solutions.
+
+Real calculus in one and two variables is assumed
+([*Real Analysis*](https://github.com/CL-BZH/real-analysis),
+[*Advanced Calculus for Machine Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml)).
+Appendix A of the book lists the results that are used.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -65,7 +71,7 @@ A dash means that the textbook does not treat the topic.
 |---|---|---|---|---|---|---|
 | | **Part I — Holomorphic Functions** | | | | | |
 | 1 | The Complex Plane | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2, 3.3 | 1, 3.4 | 1, 2 |
-| 2 | Complex Differentiability | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
+| 2 | Complex Differentiability | 2.1–2.3 | 4, 13.2 | 1.2 | 4, 5 | 3 |
 | 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.2 | 3, 4.5, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
 | | **Part II — Cauchy's Theory** | | | | | |
 | 4 | Paths, Contour Integrals and the Winding Number | 3.1–3.3, Ex. 3.29 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
@@ -73,12 +79,12 @@ A dash means that the textbook does not treat the topic.
 | 6 | The Cauchy Integral Formula and Its Consequences | 3.6–3.9, 4.3–4.6 | 10, 16 | 2.4–2.5, 3.4, 3.6 | 7, 9 | 5.4, 6.2, 6.4–6.5 |
 | | **Part III — Singularities and Residues** | | | | | |
 | 7 | Laurent Series and Isolated Singularities | 4.7–4.8 | 11 | 3.1, 3.3 | 7, 9 | 6.7, 7.1 |
-| 8 | The Residue Theorem | 4.9 | 12.1–12.4 | 2.3, 3.2 | 8.6.5, 9.3, 11 | 7.2–7.3 |
-| 9 | The Argument Principle | Ex. 4.46 | 12.5 | 3.4 | 7 | 7.4 |
+| 8 | The Residue Theorem | 4.9 | 12.1–12.4, 16.6 | 2.3, 3.2 | 8.6.5, 9.3, 11 | 7.2–7.3 |
+| 9 | The Argument Principle | 4.6, Ex. 4.46 | 10.7–10.8, 12.5, 13.3 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | |
 | 10 | Harmonic Functions | 5.1–5.3 | 13.5 | 3.7, 8.1.3 | 12 | 3.2, 8.2–8.4 |
 | 11 | Conformal Maps and the Riemann Mapping Theorem | 2.3, 5.3 | 13.1–13.4, 14.7 | 8 | 3, 6, 7.7 | 4.1–4.5, 8.1 |
-| 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.4, 2.5.4, 3.6 | 2, 5.11 | 4.2, 4.3, 6.6 |
+| 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.4, 2.5.4, 3.6 | 2.6–2.7, 5.11 | 4.2, 4.3, 6.6 |
 | | **Part V — Further Topics** | | | | | |
 | 13 | Entire and Meromorphic Functions | Ex. 4.6 | 6.11, Ex. 12.6.19–20, 17.1 | 5, 6 | — | — |
 | 14 | Fourier, Laplace and z-Transforms | — | 6.11, 12.3, Ex. 12.6.12, 12.6.14 | 4 | — | 9 |
@@ -90,8 +96,10 @@ A dash means that the textbook does not treat the topic.
 ```
 book/
   main.tex            the book
+  frontmatter/        the preface and the page "The companion books"
   chapters.tex        one \include per chapter
   chapters/           one file per chapter
+  figures/            data of figures computed by tools/
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
   essentials.tex      the Essentials volume (reads numbers from main.aux)

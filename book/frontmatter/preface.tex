@@ -37,12 +37,13 @@ matching sections, so that other accounts are always one step away.
 and cites their results instead of proving them again: \topobook{}
 (metric spaces, completeness, compactness, connectedness, uniform
 convergence, the Arzel\`a--Ascoli theorem), \measurebook{} (the
-Lebesgue integral, used in the last two chapters) and, for a few remarks,
-\funcanbook{}. Real calculus in one and two variables
-(partial derivatives, the Riemann integral, uniform convergence of series)
-is assumed. Appendix~\ref{ch:background} lists what is used. A citation
-such as \topobook{}, Chapter~19, refers to the book of the series of
-that name.
+Lebesgue integral, used in the last two chapters and, before them, in an
+example and a few solutions) and, for a few remarks and solutions,
+\funcanbook{}. Real calculus in one and two variables (partial derivatives,
+the Riemann integral, uniform convergence of series) is assumed; it is the
+subject of \realanbook{} and \acmlbook{}. Appendix~\ref{ch:background} lists
+what is used. A citation such as \topobook{}, Chapter~19, refers to the book of
+the series of that name.
 
 \paragraph{Conventions.} Each chapter opens with its goals and
 prerequisites, and closes with a summary and exercises. Every result that
@@ -56,7 +57,10 @@ commas. Teal boxes, each
 titled by its topic, show where the mathematics is used in machine
 learning and in the signal processing and control theory around it.
 Complete solutions to the exercises are in a separate volume,
-\emph{Complex Analysis: Solutions to the Exercises}.
+\emph{Complex Analysis: Solutions to the Exercises}. A revision volume,
+\emph{Complex Analysis: Essentials}, restates what is worth retaining from each
+chapter, and two reading guides, one for each of the two textbooks above, deal
+with their exercises.
 
 \paragraph{Notation.} The following signs are used everywhere.
 \begin{itemize}
@@ -64,10 +68,16 @@ Complete solutions to the exercises are in a separate volume,
   \item $\ball ar$ and $\cball ar$ are the open and the closed disc with centre
         $a$ and radius $r$; $\D=\ball01$ is the open unit disc and
         $\Hp=\{z:\Im z>0\}$ the upper half-plane.
+  \item $\{\abs z>R\}$ is short for $\{z\in\C:\abs z>R\}$, and likewise with
+        other conditions on $z$. For $0\le r<R\le\infty$,
+        $A(c;r,R)=\{z:r<\abs{z-c}<R\}$ is an open annulus.
   \item $\Chat=\C\cup\{\infty\}$ is the Riemann sphere.
   \item A \emph{domain} is a non-empty connected open subset of $\C$, and
         $\Hol(U)$ is the set of holomorphic functions on an open set $U$.
-  \item $\wind\gamma a$ is the winding number of a closed path $\gamma$ about a
+  \item $\gamma^*$ is the trace of a path $\gamma$, the set of its points, and
+        $C(c;r)$ is the circle with centre $c$ and radius $r$, run through once
+        anticlockwise.
+  \item $\wind\gamma a$ is the winding number of a closed path $\gamma$ around a
         point $a$, and $\Res(f,a)$ the residue of a function $f$ at $a$.
 \end{itemize}
 
