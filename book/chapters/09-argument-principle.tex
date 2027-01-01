@@ -15,8 +15,8 @@ perturbation that is small on the contour does not change the number of zeros
 inside. From it follow the local structure of holomorphic maps (near
 a zero of order $m$ of $f-w_0$, $f$ takes each value $w\ne w_0$ close to $w_0$
 exactly $m$ times), the open mapping theorem, the holomorphy of
-inverse functions, and Hurwitz's theorem on limits of non-vanishing or
-injective functions.
+inverse functions, and Hurwitz's theorem on limits of functions without zeros
+and of injective functions.
 
 You will learn:
 \begin{itemize}
@@ -362,7 +362,7 @@ primitive of $\frac{h'}h$ on $W$; therefore, by
 
 \emph{Step 4: counting.} On $V$, $g=fh$, so by the product rule
 $\frac{g'}g=\frac{f'}f+\frac{h'}h$. Integrating over $\Gamma$ and using
-\cref{argument-principle:prop:counting}(ii) for $g$ and for $f$,
+\cref{argument-principle:prop:counting}~(ii) for $g$ and for $f$,
 \[
   N_D(g)-N_D(f)=\frac1{2\pi i}\int_\Gamma\frac{g'}g
   -\frac1{2\pi i}\int_\Gamma\frac{f'}f
@@ -425,7 +425,7 @@ the unit circle (the polynomial of \cref{argument-principle:ex:locating} below).
     coordinates {(0,0)};
 \end{axis}
 \end{tikzpicture}
-\captionof{figure}{\Cref{argument-principle:ex:locating}(a) seen through the
+\captionof{figure}{\Cref{argument-principle:ex:locating}~(a) seen through the
 argument principle: the images (blue) of the circles $\abs z=1$ (left) and
 $\abs z=2$ (right) under
 $p(z)=z^5+3z+1$, plotted from the formula. The first image winds once
@@ -564,8 +564,8 @@ that every $\rho\in(0,\rho_0)$ has such a $\delta$.
 
 The model is $f(z)=z^m$ at $z_0=0$, $w_0=0$: every $w\ne0$ has exactly $m$
 $m$-th roots (\cref{complex-plane:thm:roots}), all different; for $m\ge3$ they
-are the vertices of a regular polygon (\cref{argument-principle:fig:local}). Here
-every $\rho>0$ will do, with $\delta=\rho^m$: the $m$ roots of $w$ have modulus
+are the vertices of a regular polygon (\cref{argument-principle:fig:local}).
+Here every $\rho>0$ will do, with $\delta=\rho^m$: the $m$ roots of $w$ have modulus
 $\abs w^{1/m}$, which is less than $\rho$ when $\abs w<\rho^m$.
 
 The theorem says that every non-constant holomorphic function on a domain
@@ -592,7 +592,7 @@ $\delta=\min_{\abs{z-z_0}=\rho}\abs{f(z)-w_0}$ is positive.
 
 \emph{Step 3: Rouch\'e.} Let $\abs{w-w_0}<\delta$. On the circle
 $C(z_0;\rho)$, which bounds $\ball{z_0}\rho$ in $\ball{z_0}{r_0}$
-(\cref{argument-principle:prop:counting}(i)),
+(\cref{argument-principle:prop:counting}~(i)),
 \[
   \abs{(f(z)-w)-(f(z)-w_0)}=\abs{w-w_0}<\delta\le\abs{f(z)-w_0}.
 \]
@@ -690,12 +690,12 @@ taken exactly once in $\ball{z_0}\rho$ (the value $w_0$ at $z_0$ only). So $f$
 is injective on the open neighbourhood $\ball{z_0}\rho\cap
 f^{-1}(\ball{w_0}\delta)$ of $z_0$.
 
-Let $f'(z_0)=0$, and let $N$ be a neighbourhood of $z_0$. If $f$ is constant
-near $z_0$, then $f$ is not injective on $N$. Otherwise the order of the zero
+Let $f'(z_0)=0$, and let $W$ be a neighbourhood of $z_0$. If $f$ is constant
+near $z_0$, then $f$ is not injective on $W$. Otherwise the order of the zero
 $z_0$ of $f-w_0$ is some $m\ge2$. Choose $\rho$ in
-\cref{argument-principle:thm:local} so small that $\ball{z_0}\rho\subseteq N$:
+\cref{argument-principle:thm:local} so small that $\ball{z_0}\rho\subseteq W$:
 each $w\ne w_0$ in $\ball{w_0}\delta$ is taken at $m\ge2$ different points of
-$N$. Hence $f$ is not injective on $N$.
+$W$. Hence $f$ is not injective on $W$.
 \end{proof}
 
 \bookroom{13\baselineskip}
@@ -803,7 +803,8 @@ leave $0$ in the directions of $1$ and $i$: at the angle $\frac\pi2$
   \node[font=\small] at (0.5,0.5) {$\frac\pi2$};
   \fill (0,0) circle (1pt) node[below left, font=\small, inner sep=2pt] {$0$};
 \end{tikzpicture}
-\captionof{figure}{Angles are multiplied by $m=2$ at the critical point $0$ of
+\captionof{figure}{Angles are multiplied by $m=2$ at $0$, a zero of the
+derivative of
 $f(z)=z^2+z^3$ (\cref{argument-principle:prop:normal-form}). Left: two segments
 $\gamma_1$ (blue) and $\gamma_2$ (orange) of length $1$ that leave $0$ at the
 angle $\frac\pi4$. Right: their images leave $0$ at the angle $\frac\pi2$; the
@@ -908,7 +909,7 @@ Apply
 \cref{argument-principle:thm:argument} to the function $f-w$, whose
 logarithmic derivative is $\frac{f'}{f-w}$, with $g(z)=z$ and
 $\Gamma=C(z_0;\rho)$, which is homologous to zero in this domain
-(\cref{argument-principle:prop:counting}(i)) and winds once around $a$:
+(\cref{argument-principle:prop:counting}~(i)) and winds once around $a$:
 \[
   \frac1{2\pi i}\int_{C(z_0;\rho)}z\,\frac{f'(z)}{f(z)-w}\dd z
     =1\cdot\ord_a(f-w)\cdot g(a)=a=f^{-1}(w). \qedhere
@@ -929,12 +930,12 @@ and $f^{-1}$ is the principal square root. The theorem gives again
 (b) The integral formula can be followed by hand for $f(z)=2z+1$, whose inverse
 is $f^{-1}(w)=\frac{w-1}2$. Here $\frac{zf'(z)}{f(z)-w}=\frac{2z}{2z+1-w}$ has
 the only pole $a=\frac{w-1}2$, simple, with residue $\frac{2a}2=a$
-(\cref{residues:prop:computing}(ii)); so the integral along a circle that
+(\cref{residues:prop:computing}~(ii)); so the integral along a circle that
 contains $a$ in its interior, divided by $2\pi i$, is $a=f^{-1}(w)$.
 \end{example}
 
 \bookroom{0.17\textheight}
-\begin{pitfall}[A non-vanishing derivative gives only local injectivity]
+\begin{pitfall}[A derivative without zeros gives only local injectivity]
 \label{argument-principle:local-global}
 The theorem says: injective $\Rightarrow$ $f'\ne0$ everywhere. The converse
 is false: $f(z)=e^z$ has $f'(z)=e^z\ne0$ at every point, but
@@ -977,7 +978,7 @@ with
   \text{for }\abs{z-c}=r\text{ and }n\ge n_0 .
 \]
 The circle $C(c;r)$ bounds $\ball cr$ in $U$
-(\cref{argument-principle:prop:counting}(i)); therefore, by Rouch\'e's
+(\cref{argument-principle:prop:counting}~(i)); therefore, by Rouch\'e's
 theorem (\cref{argument-principle:thm:rouche}),
 $N_{\ball cr}(f_n)=N_{\ball cr}(f)$ for $n\ge n_0$.
 
@@ -1039,8 +1040,8 @@ text. The maximum modulus theorem is Section~4.6.
 
 \textbf{Stewart \& Tall.} Section~12.5 (counting zeros and poles, Rouch\'e,
 the fundamental theorem of algebra again); local maxima and minima in
-Sections~10.7--10.8, and the local behaviour at critical points in
-Section~13.3.
+Sections~10.7--10.8, and the local behaviour at critical points (the zeros of
+$f'$) in Section~13.3.
 
 \textbf{Stein \& Shakarchi.} Chapter~3, Section~4: the argument principle,
 Rouch\'e's theorem, the open mapping theorem and the maximum modulus
@@ -1068,11 +1069,12 @@ theorem).
         $w\ne w_0$ close to $w_0$ exactly $m$ times; $f$ is injective near
         $z_0$ if and only if $f'(z_0)\ne0$.
   \item Non-constant holomorphic functions on a domain are open maps;
-        injective holomorphic functions have a non-vanishing derivative and a
+        injective holomorphic functions have a derivative without zeros and a
         holomorphic inverse.
-  \item Hurwitz: on a domain, a locally uniform limit of holomorphic functions
-        without zeros has no zero or is identically zero; a locally uniform
-        limit of injective holomorphic functions is injective or constant.
+  \item Hurwitz: let holomorphic functions $f_n$ on a domain $U$ converge to $f$
+        uniformly on every compact subset of $U$. If no $f_n$ has a zero, then
+        $f$ has no zero or is identically zero; if every $f_n$ is injective,
+        then $f$ is injective or constant.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1103,8 +1105,7 @@ $-z$ on the unit circle.}
   \item Show that if $f$ is holomorphic on a domain $U$ and $\Re f$ has a local
         maximum, then $f$ is constant.
   \item Show that if $f$ is holomorphic on a domain $U$ and $f(U)$ lies on a
-  line
-        or a circle, then $f$ is constant.
+        line or a circle, then $f$ is constant.
 \end{enumerate}
 \hint{if $f$ is not constant, $f(U)$ contains a small disc around each of its
 points.}
