@@ -66,10 +66,10 @@ A dash means that the textbook does not treat the topic.
 | | **Part I — Holomorphic Functions** | | | | | |
 | 1 | The Complex Plane | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
 | 2 | Complex Differentiability | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
-| 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.3 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
+| 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.2 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
 | | **Part II — Cauchy's Theory** | | | | | |
-| 4 | Paths, Contour Integrals and the Winding Number | 3.1–3.3 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
-| 5 | Cauchy's Theorem | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.2, 3.5 | 8 | 5.2–5.3 |
+| 4 | Paths, Contour Integrals and the Winding Number | 3.1–3.3, Ex. 3.29 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
+| 5 | Cauchy's Theorem | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.3, 3.5 | 8 | 5.2–5.3 |
 | 6 | The Cauchy Integral Formula and Its Consequences | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
 | | **Part III — Singularities and Residues** | | | | | |
 | 7 | Laurent Series and Isolated Singularities | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
