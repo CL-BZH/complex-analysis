@@ -202,8 +202,8 @@ $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:gamma-values}
-\emph{$\Gamma(\frac12)$.} We recall the value found in the book. The reflection formula
-(Theorem~\ref*{book-entire:thm:gamma}(iii)) at $z=\frac12$ gives
+\emph{$\Gamma(\frac12)$.} We recall the value found in the book. The reflection
+formula (Theorem~\ref*{book-entire:thm:gamma}~(iii)) at $z=\frac12$ gives
 $\Gamma(\frac12)^2=\frac\pi{\sin(\pi/2)}=\pi$. And
 $\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t>0$, the integral of a
 positive function. Hence $\Gamma(\frac12)=\sqrt\pi$.
@@ -249,13 +249,13 @@ $G(z)=\conj{\Gamma(\bar z)}$ is holomorphic on $V$: for $z\in V$,
 
 The holomorphic functions $G$ and $\Gamma$ agree on the open set
 $\{\Re z>0\}$; therefore, by the identity theorem
-(Theorem~\ref*{book-cauchy-formula:thm:identity}(ii)), $G=\Gamma$ on $V$,
+(Theorem~\ref*{book-cauchy-formula:thm:identity}~(ii)), $G=\Gamma$ on $V$,
 that is, $\Gamma(\bar z)=\conj{\Gamma(z)}$ for all $z\in V$.
 
 \emph{$\abs{\Gamma(iy)}^2$.} Let $y\ne0$ be real. By the previous step,
 $\Gamma(-iy)=\conj{\Gamma(iy)}$, so
 $\abs{\Gamma(iy)}^2=\Gamma(iy)\Gamma(-iy)$. The functional equation at
-$z=-iy\in V$ (Theorem~\ref*{book-entire:thm:gamma}(ii)) gives
+$z=-iy\in V$ (Theorem~\ref*{book-entire:thm:gamma}~(ii)) gives
 $\Gamma(1-iy)=-iy\,\Gamma(-iy)$, and the reflection formula at
 $z=iy\notin\Z$ gives $\Gamma(iy)\Gamma(1-iy)=\frac\pi{\sin(i\pi y)}$, where
 \[
@@ -279,7 +279,7 @@ $V=\C\setminus\{0,-1,-2,\dots\}$:
 \]
 \emph{$\psi(1)$.} At $z=1$ the series is
 $\sum_{k\ge1}\bigl(\frac1k-\frac1{k+1}\bigr)$, whose partial sums
-telescope: $\sum_{k=1}^K\bigl(\frac1k-\frac1{k+1}\bigr)=1-\frac1{K+1}\to1$.
+telescope: $\sum_{k=1}^N\bigl(\frac1k-\frac1{k+1}\bigr)=1-\frac1{N+1}\to1$.
 So $\psi(1)=-\gamma-1+1=-\gamma$.
 
 \emph{The recurrence.} For $z\in V$ (then $z+1\in V$), subtracting the
@@ -289,8 +289,8 @@ two series term by term (the terms $\frac1k$ cancel),
   +\sum_{k\ge1}\Bigl(\frac1{z+k}-\frac1{z+k+1}\Bigr).
 \]
 The partial sums telescope again:
-$\sum_{k=1}^K\bigl(\frac1{z+k}-\frac1{z+k+1}\bigr)
-=\frac1{z+1}-\frac1{z+K+1}\to\frac1{z+1}$. Hence
+$\sum_{k=1}^N\bigl(\frac1{z+k}-\frac1{z+k+1}\bigr)
+=\frac1{z+1}-\frac1{z+N+1}\to\frac1{z+1}$. Hence
 $\psi(z+1)-\psi(z)=-\frac1{z+1}+\frac1z+\frac1{z+1}=\frac1z$.
 
 (The same
@@ -402,7 +402,7 @@ so $(1-2^{1-s})\zeta(s)=\eta(s)$ for $\Re s>1$.
 the absolutely convergent series $\eta(s)$ in pairs:
 $\eta(s)=\sum_{m\ge1}g_m(s)$ with
 $g_m(s)=(2m-1)^{-s}-(2m)^{-s}$, an entire function. Since
-$\frac{\dd}{\dd t}t^{-s}=-st^{-s-1}$,
+$\frac d{dt}t^{-s}=-st^{-s-1}$,
 \[
   g_m(s)=s\int_{2m-1}^{2m}t^{-s-1}\dd t,\qquad
   \abs{g_m(s)}\le\abs s\int_{2m-1}^{2m}t^{-\Re s-1}\dd t
@@ -421,7 +421,7 @@ $W=\{\Re s>0\}\setminus\{1\}$ (Theorem~\ref*{book-entire:thm:zeta};
 $W$ is a domain by Lemma~\ref*{book-laurent:lem:discrete}), and they
 agree on the open subset $\{\Re s>1\}$ by Steps~1 and~2. Therefore, by
 the identity theorem
-(Theorem~\ref*{book-cauchy-formula:thm:identity}(ii)),
+(Theorem~\ref*{book-cauchy-formula:thm:identity}~(ii)),
 $(1-2^{1-s})\zeta(s)=H(s)$ on $W$.
 
 \emph{Step 4: the sign.} Let $0<s<1$ be real. Every
