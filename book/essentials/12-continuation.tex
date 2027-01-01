@@ -15,7 +15,8 @@ Riemann surfaces of $\sqrt z$ and $\log z$ make them single-valued.}
 
 \begin{essdef}[3]{Function elements and continuation}{continuation:def:element}
 A function element is a pair $(f,D)$ with $D$ an open disc and
-$f\in\Hol(D)$. Two function elements at the same point $c$ define the same
+$f\in\Hol(D)$; it is an element at $c$ if $D$ is centred at $c$. Two function
+elements at the same point $c$ define the same
 germ at $c$ if they agree on a neighbourhood of $c$.
 
 Let $\gamma\colon[0,1]\to\C$ be a path. A continuation along $\gamma$ is a family
@@ -41,7 +42,7 @@ Let $\gamma(t)=e^{2\pi it}$, $D_t=\ball{\gamma(t)}1$ and $f_t(z)=2\pi it+
 \Log(z/\gamma(t))$ on $D_t$, a branch of the logarithm. For
 $\abs{s-t}<\frac16$, $f_s=f_t$ on $D_s\cap D_t$, so this is a
 continuation along the circle, from $\Log$ near $1$ to $\Log+2\pi i$.
-Similarly a branch of $z^\alpha$ comes back multiplied by
+A branch of $z^\alpha$ comes back multiplied by
 $e^{2\pi i\alpha}$.
 \end{essex}
 
@@ -142,9 +143,9 @@ zeros $a\ne0$ of $f$ in $\D$ (\bk{continuation:cor:modulus-one}).
 $S=\{(z,w)\in\C^2:w^2=z\}$ is homeomorphic to $\C$ by $w\mapsto(w^2,w)$, and
 $w$ is a single-valued square root on $S$; the projection $(z,w)\mapsto z$ is
 two-to-one over $\C\setminus\{0\}$, with two sheets over a slit plane.
-Likewise $\{(z,w):e^w=z\}$ is a copy of $\C$ on which $w$ is a single-valued
-logarithm, and the projection is a covering of $\C\setminus\{0\}$ with
-infinitely many sheets (\bk{continuation:ex:log-surface}).
+In the same way $\{(z,w)\in\C^2:e^w=z\}$ is a copy of $\C$ on which $w$ is a
+single-valued logarithm. It has infinitely many sheets over a slit plane, one
+for each branch $\Log+2\pi ik$, $k\in\Z$ (\bk{continuation:ex:log-surface}).
 \end{essex}
 
 \begin{esspitfall}

@@ -73,7 +73,7 @@ On $D_s\cap D_t$, $e^{-(f_s-f_t)}=\frac{1-z}{1-z}=1$, so the continuous function
 $f_s-f_t$ takes its values in $2\pi i\Z$
 (Theorem~\ref*{book-power-series:thm:periodic}); on the connected set
 $D_s\cap D_t$ it is therefore constant
-(Proposition~\ref*{book-complex-plane:prop:locally-constant}).
+(Corollary~\ref*{book-complex-plane:cor:integer-valued}).
 
 We evaluate the constant at $z=\gamma(s)$. With
 $q=\frac{1-\gamma(s)}{1-\gamma(t)}$,
@@ -156,7 +156,7 @@ $j=1,\dots,N$, with distinct centres $\zeta_j$, cover it. Write
 $F_j=F_{\zeta_j}$.
 
 \emph{Step 2: two discs that meet, meet inside $\D$.} Let $j\ne k$ with
-$B_j\cap B_k\ne\varnothing$, and $d=\abs{\zeta_j-\zeta_k}>0$. Then
+$B_j\cap B_k\ne\emptyset$, and $d=\abs{\zeta_j-\zeta_k}>0$. Then
 $d<\eps_j+\eps_k$ (a common point $w$ gives
 $d\le\abs{\zeta_j-w}+\abs{w-\zeta_k}<\eps_j+\eps_k$). Choose $\lambda$
 with $\max(0,d-\eps_k)<\lambda<\min(\eps_j,d)$; this is possible because
@@ -260,7 +260,7 @@ This power series converges on $\C$, so $g$ is entire
 \emph{$g=f$.} For real $x$, $g(x)=\conj{f(x)}=f(x)$, because $f(x)$ is
 real. So the entire functions $f$ and $g$ agree on $\R$, a set with limit
 points in the domain $\C$; therefore, by the identity theorem
-(Theorem~\ref*{book-cauchy-formula:thm:identity}(ii)), $f=g$ on $\C$:
+(Theorem~\ref*{book-cauchy-formula:thm:identity}~(ii)), $f=g$ on $\C$:
 $f(z)=\conj{f(\bar z)}$ for all $z$. Conjugating both sides gives
 $f(\bar z)=\conj{f(z)}$.
 
@@ -272,7 +272,7 @@ holomorphic on $U^+$ and real on $U^0$, so it extends to a function $F$
 holomorphic on $\D$, with $F=f$ on $U^+\cup U^0$. By hypothesis $F=f=0$
 on a subinterval of $(-1,1)$ (of positive length), a set with a limit
 point in the domain $\D$. Therefore, by the identity theorem
-(Theorem~\ref*{book-cauchy-formula:thm:identity}(ii)), $F=0$ on $\D$,
+(Theorem~\ref*{book-cauchy-formula:thm:identity}~(ii)), $F=0$ on $\D$,
 and $f=0$ on the upper half-disc.
 
 % ---------------------------------------------------------------------
@@ -357,8 +357,8 @@ In the same way, for $t\in[k,k+1]$,
   =\frac{\gamma(t)}{\abs{\gamma(t)}} .
 \]
 
-(c) \emph{The closed case.} By (b), $\theta$ is a continuous argument of the path
-$\gamma\colon[0,n]\to\C\setminus\{0\}$. If $z_n=z_0$, the path is closed,
+(c) \emph{The closed case.} By (b), $\theta$ is a continuous argument of the
+path $\gamma\colon[0,n]\to\C\setminus\{0\}$. If $z_n=z_0$, the path is closed,
 and by Definition~\ref*{book-contour-integrals:def:winding}
 \[
   \wind\gamma0=\frac{\theta(n)-\theta(0)}{2\pi}
@@ -386,23 +386,12 @@ $\cl\D$, its only zero is
 a simple zero at $a$, and $\abs{\varphi_a}=1$ on $\partial\D$
 (Lemma~\ref*{book-conformal:lem:phi}).
 
-\emph{Step 1: $f$ has finitely many zeros in $\D$.} The function
-$\abs f$ is continuous on the compact set $\cl\D$, hence uniformly
-continuous: there is $\delta\in(0,1)$ such that
-$\bigl\lvert\abs{f(z)}-\abs{f(w)}\bigr\rvert<\frac12$ whenever
-$z,w\in\cl\D$ and $\abs{z-w}<\delta$. For $1-\delta<\abs z\le1$, take
-$w=\frac z{\abs z}\in\partial\D$: $\abs{z-w}=1-\abs z<\delta$ and
-$\abs{f(w)}=1$, so $\abs{f(z)}>\frac12$. Hence the zeros of $f$ lie in
-the compact disc $K=\cball0{1-\delta}\subseteq\D$, and $f$ is not
-identically zero on $\D$.
+\emph{Step 1: $f$ has finitely many zeros in $\D$.} This is part of
+Corollary~\ref*{book-continuation:cor:modulus-one}. In particular $f$ is not
+identically zero on $\D$; so each of its zeros has a finite order
+(Proposition~\ref*{book-cauchy-formula:prop:order}).
 
-If $f$ had infinitely many zeros, a sequence
-of distinct zeros would have a subsequence converging to a point of the
-compact set $K$
-(Proposition~\ref*{book-complex-plane:prop:complete}); this point would
-be a limit point of the zero set in $\D$, which contradicts Theorem~\ref*{book-cauchy-formula:thm:identity}(i). So
-$f$ has finitely many zeros in $\D$, each of finite order
-(Proposition~\ref*{book-cauchy-formula:prop:order}). List them as
+List the zeros as
 $a_1,\dots,a_m$, each zero repeated as many times as its order ($m=0$ if
 there is none).
 
@@ -425,7 +414,7 @@ continuous functions near the circle, where $B\ne0$); and
 $\abs g=\frac{\abs f}{\abs B}=1$ on $\partial\D$.
 
 \emph{Step 3: $g$ is constant.} By the maximum modulus principle
-(Theorem~\ref*{book-cauchy-formula:thm:maximum}(ii)) on the bounded
+(Theorem~\ref*{book-cauchy-formula:thm:maximum}~(ii)) on the bounded
 domain $\D$, $\abs g\le\max_{\partial\D}\abs g=1$ on $\D$. The function
 $\frac1g$ is also holomorphic on $\D$ and continuous on $\cl\D$ ($g$ has
 no zero in $\D$, and none on the circle, where $\abs g=1$), with
@@ -450,8 +439,8 @@ $(0,0)$ and $(1,0)$, because $w^2=0$ forces $w=0$.
 
 \emph{Two sheets over $\C\setminus[0,1]$.} Let $g$ be the function of
 Exercise~\ref*{book-continuation:exr:branch}: $g\in\Hol(\C\setminus[0,1])$,
-$g(z)^2=z(z-1)$. For $z\notin[0,1]$, the point $(z,w)$ belongs to $S$ if and only
-if $w^2=g(z)^2$, that is, $w=g(z)$ or $w=-g(z)$. So the part of $S$ above
+$g(z)^2=z(z-1)$. For $z\notin[0,1]$, the point $(z,w)$ belongs to $S$ if and
+only if $w^2=g(z)^2$, that is, $w=g(z)$ or $w=-g(z)$. So the part of $S$ above
 $\C\setminus[0,1]$ is the union of the graphs
 $\{(z,g(z))\}$ and $\{(z,-g(z))\}$, which are disjoint because
 $g(z)\ne0$. The projection $p$ maps each graph bijectively onto
