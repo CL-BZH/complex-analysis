@@ -327,7 +327,8 @@ radius $3$, so both curves make the same number of turns around $0$.}
 The inequality is used as $\abs{f-g}<\abs f$ with $g=f+(\text{small})$: a
 dominant term $f$, whose zeros are known, controls the zeros of $g$. The
 dominant term depends on the contour: for $z^5+3z+1$ it is $3z$ on the unit
-circle and $z^5$ on $\abs z=2$ (\cref{argument-principle:ex:locating}).
+circle and $z^5$ on $\abs z=2$
+(\cref{argument-principle:ex:locating,argument-principle:fig:locating}).
 
 \begin{pitfall}[The inequality must hold on the whole contour]
 \label{argument-principle:rouche-strict}
@@ -460,6 +461,9 @@ $z_1$ is $f'(z_1)\ne0$, so the zero $z_1$ is simple
 are $m$ different points.
 \end{proof}
 
+\figureintro{\Cref{argument-principle:fig:local} shows the theorem for the
+model $f(z)=z^3$, where $m=3$.}
+
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -474,8 +478,8 @@ are $m$ different points.
     \draw[gray, thin] (0,0) -- ({20+120*\k}:1.0);}
   \node[bookpitfall, font=\small, above right] at (20:1.0) {$z_1$};
   \node[bookpitfall, font=\small, above left] at (140:1.0) {$z_2$};
-  \node[bookpitfall, font=\small, right, xshift=3pt] at (260:1.0) {$z_3$};
-  \node[bookaccent, font=\small] at (-42:2.05) {$\ball{z_0}\rho$};
+  \node[bookpitfall, font=\small, left, xshift=-2pt] at (260:1.0) {$z_3$};
+  \node[bookaccent, font=\small] at (-42:2.25) {$\ball{z_0}\rho$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.25]
@@ -485,9 +489,9 @@ are $m$ different points.
   \draw[-{Stealth}] (0,-1.9) -- (0,2.0) node[above, font=\small] {$\Im$};
   \fill (0,0) circle (1.3pt) node[below left, font=\small] {$w_0$};
   \fill[bookpitfall] (60:1.0) circle (1.6pt)
-    node[above right, font=\small, inner sep=2pt] {$w$};
+    node[left, font=\small, inner sep=5pt] {$w$};
   \draw[gray, thin] (0,0) -- (60:1.0);
-  \node[bookexample, font=\small] at (-42:1.8) {$\ball{w_0}\delta$};
+  \node[bookexample, font=\small] at (-42:1.98) {$\ball{w_0}\delta$};
 \end{tikzpicture}
 \captionof{figure}{The local mapping theorem
 (\cref{argument-principle:thm:local}) for $m=3$, drawn for the model
@@ -598,7 +602,7 @@ $f$ on $V$, and so is $w_0=f(z_0)$. Hence
 $\ball{w_0}\delta\subseteq f(V)$; therefore $f(V)$ is open.
 \end{proof}
 
-The maximum modulus principle (\cref{cauchy-formula:thm:maximum}) is an
+The maximum modulus principle (\cref{cauchy-formula:thm:maximum}) is a
 consequence: if $\abs f$ had a local maximum at $z_0$ for a non-constant $f$,
 the image of a small disc would be an open set containing $w_0=f(z_0)$ and
 contained in $\cball0{\abs{w_0}}$. This is impossible: an open set containing
