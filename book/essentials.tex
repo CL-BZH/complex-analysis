@@ -10,6 +10,8 @@
 \input{../tex/style}
 \input{../tex/essentials}
 \externaldocument[book-]{main}
+% a box is never cut by a page break; a box longer than a page is split by hand
+\tcbset{essbox/.append style={unbreakable}}
 \hypersetup{pdftitle={Complex Analysis: Essentials}}
 \pagestyle{fancy}
 

@@ -42,15 +42,10 @@ their results instead of proving them again:
 - [*Topology*](https://github.com/CL-BZH/topology): metric spaces,
   completeness, compactness, connectedness, uniform convergence and
   Arzelà–Ascoli;
-- [*Measure theory*](https://github.com/CL-BZH/measure-theory): the
+- [*Measure Theory*](https://github.com/CL-BZH/measure-theory): the
   Lebesgue integral (in the last chapter);
-- [*Functional analysis*](https://github.com/CL-BZH/functional-analysis),
+- [*Functional Analysis*](https://github.com/CL-BZH/functional-analysis),
   for a few remarks.
-
-**Status.** All chapters of the book, the solutions and both reading
-guides are complete (*drafted* in the table below). The text may still be
-revised. The guides are listed
-in [`guides/README.md`](guides/README.md).
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -66,43 +61,44 @@ Sections of Sasane & Sasane, sections of Stewart & Tall, chapters and
 sections of Stein & Shakarchi, and chapters of Needham and of Eiderman.
 A dash means that the textbook does not treat the topic.
 
-| | Chapter | Status | Sasane & Sasane | Stewart & Tall | Stein & Shakarchi | Needham | Eiderman |
-|---|---|---|---|---|---|---|---|
-| | **Part I — Holomorphic Functions** | | | | | | |
-| 1 | The Complex Plane | drafted | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
-| 2 | Complex Differentiability | drafted | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
-| 3 | Power Series and the Elementary Functions | drafted | 1.4, 4.1–4.3 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
-| | **Part II — Cauchy's Theory** | | | | | | |
-| 4 | Paths, Contour Integrals and the Winding Number | drafted | 3.1–3.3 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
-| 5 | Cauchy's Theorem | drafted | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.2, 3.5 | 8 | 5.2–5.3 |
-| 6 | The Cauchy Integral Formula and Its Consequences | drafted | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
-| | **Part III — Singularities and Residues** | | | | | | |
-| 7 | Laurent Series and Isolated Singularities | drafted | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
-| 8 | The Residue Theorem | drafted | 4.9 | 12.1–12.4 | 2.3, 3.2 | 8.6.5, 9.3, 11 | 7.2–7.3 |
-| 9 | The Argument Principle | drafted | Ex. 4.46 | 12.5 | 3.4 | 7 | 7.4 |
-| | **Part IV — Geometric Theory** | | | | | | |
-| 10 | Harmonic Functions | drafted | 5.1–5.3 | 13.5 | 3.7, 8.1.3 | 12 | 3.2, 8.2–8.4 |
-| 11 | Conformal Maps and the Riemann Mapping Theorem | drafted | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
-| 12 | Analytic Continuation and Riemann Surfaces | drafted | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
-| | **Part V — Further Topics** | | | | | | |
-| 13 | Entire and Meromorphic Functions | drafted | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
-| 14 | Fourier, Laplace and z-Transforms | drafted | — | 6.11, 12.3 | 4 | — | 9 |
-| | **Appendix** | | | | | | |
-| A | Results Used from the Other Books | drafted | — | — | — | — | — |
+| | Chapter | Sasane & Sasane | Stewart & Tall | Stein & Shakarchi | Needham | Eiderman |
+|---|---|---|---|---|---|---|
+| | **Part I — Holomorphic Functions** | | | | | |
+| 1 | The Complex Plane | 1.1–1.3 | 1, 2.1–2.3, 2.8, 11.4 | 1.1–1.2 | 1 | 1, 2 |
+| 2 | Complex Differentiability | 2.1–2.3 | 4 | 1.2 | 4, 5 | 3 |
+| 3 | Power Series and the Elementary Functions | 1.4, 4.1–4.3 | 3, 5, 7.1–7.3 | 1.2, 3.6 | 2 | 4.2–4.4, 6.1–6.4 |
+| | **Part II — Cauchy's Theory** | | | | | |
+| 4 | Paths, Contour Integrals and the Winding Number | 3.1–3.3 | 2.4–2.7, 6, 7.4–7.8 | 1.3 | 7, 8 | 5.1 |
+| 5 | Cauchy's Theorem | 3.4–3.5, 3.10 | 8, 9, 16 | 2.1–2.2, 3.5 | 8 | 5.2–5.3 |
+| 6 | The Cauchy Integral Formula and Its Consequences | 3.6–3.9, 4.3–4.6 | 10 | 2.4–2.5 | 9 | 5.4, 6.4–6.5 |
+| | **Part III — Singularities and Residues** | | | | | |
+| 7 | Laurent Series and Isolated Singularities | 4.7–4.8 | 11 | 3.1, 3.3 | 9 | 6.7, 7.1 |
+| 8 | The Residue Theorem | 4.9 | 12.1–12.4 | 2.3, 3.2 | 8.6.5, 9.3, 11 | 7.2–7.3 |
+| 9 | The Argument Principle | Ex. 4.46 | 12.5 | 3.4 | 7 | 7.4 |
+| | **Part IV — Geometric Theory** | | | | | |
+| 10 | Harmonic Functions | 5.1–5.3 | 13.5 | 3.7, 8.1.3 | 12 | 3.2, 8.2–8.4 |
+| 11 | Conformal Maps and the Riemann Mapping Theorem | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
+| 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
+| | **Part V — Further Topics** | | | | | |
+| 13 | Entire and Meromorphic Functions | Ex. 4.6 | 6.11, 17.1 | 5, 6 | — | — |
+| 14 | Fourier, Laplace and z-Transforms | — | 6.11, 12.3 | 4 | — | 9 |
+| | **Appendix** | | | | | |
+| A | Results Used from the Other Books | — | — | — | — | — |
 
 ## Layout
 
 ```
 book/
   main.tex            the book
-  chapters.tex        one \include per chapter (generated)
+  chapters.tex        one \include per chapter
   chapters/           one file per chapter
   solutions.tex       the solutions volume
   solutions/          one file of solutions per chapter
   essentials.tex      the Essentials volume (reads numbers from main.aux)
   essentials/         one file of Essentials per chapter
-guides/               the reading guides
+guides/               the reading guides (see guides/README.md)
 tex/                  packages and macros shared by all documents
+tools/                the scripts that compute the data of figures
 STYLE.md              conventions
 ```
 

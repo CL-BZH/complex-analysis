@@ -53,8 +53,11 @@ take the stars and the label of the book result they restate:
   prerequisite.
 - A pitfall gives the counterexample itself; an exercise line says what
   the exercise shows.
+- A box is not packed: one idea per paragraph, each step of a proof in a
+  paragraph of its own, conditions as a list, the main formula displayed.
 - Stars: 3 core (statement by heart, and the proof idea if a box gives
-  it), 2 working knowledge, 1 recognise, 0 reference. They are proposed
+  it; at most about a quarter of the boxes), 2 working knowledge,
+  1 recognise, 0 reference. They are proposed
   from how often a result is cited later in the book and the solutions,
   then adjusted by hand and against the weight the result has in standard
   textbooks of the same level.
@@ -84,27 +87,51 @@ Analysis: A Self-Study Guide*, were used as cross-checks only.
 
 ## Cross-references to the other books of the series
 
-Results of *Topology* and *Measure Theory* are cited by name and chapter,
-in the form "Baire's theorem (*Topology*, Chapter 10)", never re-proved.
-Appendix A lists these results once, with their exact numbers in the other
-book ("*Topology*, Theorem 9.6").
+Results of the other books are cited by the title of the book and, in
+general, the number of the result or of its chapter, in the form "Cantor's
+intersection theorem (*Topology*, Theorem 9.6)", never re-proved. The titles
+have macros (`\topobook{}`, `\measurebook{}`, ...), which link to the latest
+version of the book. Appendix A lists once the results that are used most,
+and the page "The companion books" says what is used from each book.
 
 ## Environments
 
 | Environment | Use | Look |
 |---|---|---|
-| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
+| `theorem`, `proposition`, `lemma`, `corollary` | results that are proved; a theorem only quoted has "(quoted)" in its title and its reference next to it | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
-| `example*` | unnumbered worked example or counterexample, with a title; cited by title and page | orange left bar |
+| `example*` | unnumbered worked example or counterexample, with a title and a `\pagelabel`; cited by title and page | orange left bar |
 | `remark` | side comments | unboxed |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
 | `pitfall` | common mistakes; misprints in a textbook | red box |
 | `mlthread` | where the mathematics shows up in machine learning | teal box |
 | `sources` | matching sections of the textbooks | brown box |
-| `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
+| `chapterintro`, `chaptersummary` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
+
+## Unnumbered items, figures and page layout
+
+- Results keep their numbers: a worked example, counterexample, contrast
+  or warning added later goes in an unnumbered box (`example*` with a
+  title, `pitfall`, `intuition`) or in a run-in `\paragraph{Title.}`.
+- An unnumbered item that is cited gets `\pagelabel{slug:ex:name}`
+  (`slug:box:name` for a box, `slug:par:name` for a paragraph) and is
+  cited by its title and page, "the example ``Title''
+  (p.~\pageref{slug:ex:name})"; in the solutions and the Essentials,
+  `p.~\pageref*{book-slug:ex:name}`. Never by position ("the box
+  after Lemma 2.3").
+- Every figure is cited in the text (`\cref`), on the page where the
+  figure is. Figures are placed where they are used: an in-place
+  `minipage` with `\captionof{figure}`, or a float with `[H]` (package
+  `float`). When the sentence that cites the figure could be separated
+  from it by a page break, write it as `\figureintro{sentence}` right
+  before the figure: the sentence and the figure then stay together.
+- `\bookroom{length}` starts a new page unless that much room is left
+  (the hard `\Needspace` of the package `needspace`); it keeps a
+  statement and the figure that follows it together. No chapter-local
+  layout macros, no raw `\penalty`/`\vskip`/`\newpage` in chapters.
 
 ## Notation
 
@@ -125,7 +152,7 @@ gives the translation once.
 
 ## Writing
 
-- Explain before formalizing: motivation, then definition, then result
+- Explain before formalising: motivation, then definition, then result
   and proof, then a worked example with numbers.
 - Clarity before elegance, in the book and its solutions: every step of a
   proof or computation is written out, including the ones a specialist
@@ -149,6 +176,21 @@ gives the translation once.
   `tools/`, not sketched by hand.
 - Results used by the other books of the series keep stable labels, so
   that those books can cite them instead of proving them again.
+- The page is not packed: short paragraphs, one idea each; a new step, a new
+  case or a new line of argument starts a new paragraph; a formula that
+  carries the argument is displayed. The space between paragraphs is set in
+  `tex/style.tex`; no `\medskip` by hand. A longer page count is no reason to
+  shorten a text.
+- A prime denotes a derivative only; a second object gets another letter, an
+  index or a tilde.
+- "if and only if" is written out; "endpoint" is one word; British spelling
+  with -ise.
+- The parts of a statement are numbered (i), (ii), (iii) by default, those of
+  an example or an exercise (a), (b), (c), as they are cited. Inside a box or
+  a list, where `\bookroom` has no effect, a figure and its text go into the
+  environment `keeptogether`.
+- A proof separated from its theorem by an example or a figure says whose
+  proof it is: `\begin{proof}[Proof of \cref{...}]`.
 - Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the textbooks: statements, proofs and exercises

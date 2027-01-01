@@ -12,10 +12,10 @@ does not explain the theory again (that is the job of the book in
 4. **Exercises** — each exercise restated in our own words and referred to
    by its number in the textbook.
 
-| Guide | Textbook | Exercises | Status |
-| --- | --- | --- | --- |
-| `sasane-sasane/` | Sasane & Sasane, *A Friendly Approach to Complex Analysis*, 2nd edition, World Scientific, 2024 | Sasane and Sasane solve all their exercises at the end of their book; the guide lists every exercise, says what it asks and where the material is in the book, and points to their solutions | Chapters 1–5, drafted |
-| `stewart-tall/` | Stewart & Tall, *Complex Analysis*, 2nd edition, Cambridge University Press, 2018 | Stewart and Tall give no solutions; the guide solves every exercise in full | Chapters 1–17, drafted |
+| Guide | Textbook | Exercises |
+| --- | --- | --- |
+| `sasane-sasane/` | Sasane & Sasane, *A Friendly Approach to Complex Analysis*, 2nd edition, World Scientific, 2024 | Sasane and Sasane solve all their exercises at the end of their book; the guide lists every exercise, says what it asks and where the material is in the book, and points to their solutions |
+| `stewart-tall/` | Stewart & Tall, *Complex Analysis*, 2nd edition, Cambridge University Press, 2018 | Stewart and Tall give no solutions; the guide solves every exercise in full |
 
 A guide reads the chapter and result numbers of the book from
 `book/main.aux`; its Makefile builds the book first.
