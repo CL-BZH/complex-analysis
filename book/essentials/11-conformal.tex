@@ -16,7 +16,8 @@ A conformal equivalence (or biholomorphism) between open sets $U$ and $V$ of
 $\C$ is a holomorphic bijection $f\colon U\to V$; if one exists, $U$ and $V$
 are conformally equivalent. A conformal equivalence of $U$ onto itself is an
 automorphism of $U$; their set is $\operatorname{Aut}(U)$. The inverse of a
-conformal equivalence is holomorphic (\bk{argument-principle:thm:inverse}).
+conformal equivalence $f$ is a conformal equivalence, and $f'$ has no zero in
+$U$ (\bk{conformal:prop:first}).
 \end{essdef}
 
 \begin{essdef}[3]{Möbius transformation}{conformal:def:mobius}
@@ -240,7 +241,7 @@ estimate gives $\abs{f'(z_0)}\le1/\rho$ on $\mathcal F$; let
 $s=\sup\abs{f'(z_0)}>0$ and $f_n\in\mathcal F$ with
 $\abs{f_n'(z_0)}\to s$. By Montel a subsequence converges to $f$ with
 $\abs{f'(z_0)}=s$; $f$ is not constant, so it is injective by Hurwitz,
-and maps into $\D$ because it is open. So $f\in\mathcal F$.
+and $f(U)\subseteq\D$, because $f(U)$ is open and contained in $\cl\D$. So $f\in\mathcal F$.
 
 \emph{Step 3: $f$ is onto.} If $w\in\D\setminus f(U)$, let $g$ be a
 holomorphic square root of $\varphi_w\circ f$ and $F=\varphi_b\circ g\in
@@ -251,6 +252,22 @@ $0$ that is not injective; by Schwarz $\abs{\psi'(0)}<1$, so $\abs{f'(z_0)}
 
 \emph{Step 4: normalisation.} Multiply $f$ by $e^{-i\arg f'(z_0)}$.
 \end{essproof}
+
+\begin{essthm}[2]{Characterisations of simply connected domains}{conformal:prop:characterisations}
+For a domain $U\subseteq\C$ the following are equivalent:
+\begin{tight}
+  \item $U$ is simply connected: every closed path in $U$ is null-homotopic
+        in $U$;
+  \item $\wind\gamma c=0$ for every closed path $\gamma$ in $U$ and every
+        $c\in\C\setminus U$;
+  \item every $f\in\Hol(U)$ has a primitive on $U$;
+  \item every $g\in\Hol(U)$ without zeros has a holomorphic logarithm on
+        $U$;
+  \item every $g\in\Hol(U)$ without zeros has a holomorphic square root on
+        $U$;
+  \item $U=\C$, or $U$ is conformally equivalent to $\D$.
+\end{tight}
+\end{essthm}
 
 \begin{esspitfall}
 \begin{tight}

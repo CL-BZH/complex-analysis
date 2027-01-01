@@ -6,10 +6,10 @@ and the classification of simply connected domains}
 
 \begin{chapterintro}
 A holomorphic bijection between two domains is automatically a
-diffeomorphism that preserves angles. Two domains related by such a map are
-indistinguishable for complex analysis: holomorphic and harmonic functions,
-and the Dirichlet problem, can be transported back and forth. This chapter
-asks which domains are equivalent in this sense. The Möbius maps
+diffeomorphism that preserves angles. It transports holomorphic and harmonic
+functions from one domain to the other, in both directions; when it extends
+to a homeomorphism of the closures, it transports the Dirichlet problem too.
+This chapter asks which domains are equivalent in this sense. The Möbius maps
 $z\mapsto\frac{az+b}{cz+d}$ provide the basic
 examples. They are exactly the conformal
 bijections of the Riemann sphere, they map circles to circles, and they
@@ -28,8 +28,8 @@ You will learn:
         maps;
   \item Montel's theorem and the Riemann mapping theorem.
 \end{itemize}
-\prerequisites{\cref{ch:argument-principle}; Arzelà--Ascoli
-(\topobook{}, Chapter~22).}
+\prerequisites{\cref{ch:argument-principle}; \cref{harmonic:prop:invariance}
+for harmonic functions; Arzelà--Ascoli (\topobook{}, Chapter~22).}
 \end{chapterintro}
 
 % =====================================================================
@@ -45,27 +45,45 @@ $V$ is a holomorphic bijection $f\colon U\to V$. If one exists, $U$ and $V$ are
 \emph{automorphism} of $U$; their set is written $\operatorname{Aut}(U)$.
 \end{definition}
 
-Let $f\colon U\to V$ be a conformal equivalence. Three facts follow from
-the inverse function theorem (\cref{argument-principle:thm:inverse}),
-applied to the injective holomorphic function $f$ on $U$.
-\begin{itemize}
-  \item $f'(z)\ne0$ for every $z\in U$. Therefore, by
-        \cref{differentiability:thm:conformal}, $f$ is conformal at every
-        point of $U$: it preserves the angles between curves, and their
-        orientation. This is where the name comes from.
-  \item The inverse $f^{-1}\colon V\to U$ is holomorphic. It is also a
-        bijection; hence $f^{-1}$ is a conformal equivalence of $V$ onto
-        $U$, and the definition is symmetric in $U$ and $V$.
-  \item A composition $g\circ f$ of conformal equivalences $f\colon U\to V$
-        and $g\colon V\to W$ is a holomorphic bijection $U\to W$ (chain
-        rule, \cref{differentiability:prop:rules}). So conformal
-        equivalence is an equivalence relation between open sets, and
-        $\operatorname{Aut}(U)$ is a group under composition, with
+\bookroom{7\baselineskip}
+\begin{proposition}[First properties of conformal equivalences]
+\label{conformal:prop:first}
+Let $U,V,W\subseteq\C$ be open, and let $f\colon U\to V$ and
+$g\colon V\to W$ be conformal equivalences.
+\begin{enumerate}
+  \item $f'(z)\ne0$ for every $z\in U$, and $f$ is conformal at every point
+        of $U$: it preserves the angles between curves, and their
+        orientation.
+  \item $f^{-1}\colon V\to U$ is a conformal equivalence.
+  \item $g\circ f\colon U\to W$ is a conformal equivalence. Hence
+        conformal equivalence is an equivalence relation between open sets,
+        and $\operatorname{Aut}(U)$ is a group under composition, with
         neutral element the identity map.
-\end{itemize}
-Harmonic functions on $V$ pull back to harmonic functions
-on $U$: if $u$ is harmonic on $V$, then $u\circ f$ is harmonic on $U$
-(\cref{harmonic:prop:invariance}).
+  \item A function $u\colon V\to\R$ is harmonic on $V$ if and only if
+        $u\circ f$ is harmonic on $U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The function $f$ is holomorphic and injective on $U$; therefore, by
+\cref{argument-principle:thm:inverse}, $f'$ has no zero in $U$. Thus, by
+\cref{differentiability:thm:conformal}, $f$ preserves oriented angles at
+every point of $U$: this is where the name comes from.
+
+(ii) By \cref{argument-principle:thm:inverse}, $f^{-1}$ is holomorphic on
+$f(U)=V$, and it is a bijection of $V$ onto $U$.
+
+(iii) The map $g\circ f$ is a bijection of $U$ onto $W$, and it is
+holomorphic by the chain rule (\cref{differentiability:prop:rules}). The
+identity map of $U$ is a conformal equivalence. With (ii), this gives the
+three properties of an equivalence relation and, for $U=V=W$, the axioms of
+a group.
+
+(iv) If $u$ is harmonic on $V$, then $u\circ f$ is harmonic on $U$, by
+\cref{harmonic:prop:invariance}. Conversely, if $u\circ f$ is harmonic on
+$U$, then $u=(u\circ f)\circ f^{-1}$ is harmonic on $V$, by the same
+proposition applied to the holomorphic map $f^{-1}$.
+\end{proof}
 
 \begin{pitfall}[A non-vanishing derivative does not make a bijection]
 \label{conformal:pit:local}
@@ -76,23 +94,35 @@ $e^{z+2\pi i}=e^z$, so $\exp$ is not injective on $\C$, and it is not a
 conformal equivalence of $\C$ onto its image $\C\setminus\{0\}$. Restricted
 to the strip $\{\abs{\Im z}<\pi\}$ the exponential is injective, and it is
 a conformal equivalence of that strip onto $\C\setminus(-\infty,0]$, with
-inverse $\Log$ (\cref{power-series:thm:log}). In the other direction, a
-holomorphic surjection need not be injective either: $z\mapsto z^2$ maps
+inverse $\Log$ (\cref{power-series:thm:log}).
+
+Surjectivity does not give injectivity either: $z\mapsto z^2$ maps
 $\D$ onto $\D$, but $(-z)^2=z^2$, and its derivative $2z$ vanishes at $0$,
 where angles are doubled instead of preserved.
 \end{pitfall}
 
-Conformal equivalence is much finer than homeomorphism. The plane $\C$ and the
-disc $\D$ are homeomorphic: the map $h(z)=\frac z{1+\abs z}$ is
-continuous, $\abs{h(z)}=\frac{\abs z}{1+\abs z}<1$, and $h$ has the
-continuous inverse $w\mapsto\frac w{1-\abs w}$ from $\D$ to $\C$ (if
-$w=\frac z{1+\abs z}$ then $\abs w=\frac{\abs z}{1+\abs z}$, so
-$1-\abs w=\frac1{1+\abs z}$ and $\frac w{1-\abs w}=z$). But $\C$ and $\D$
-are not conformally equivalent: a
-holomorphic $f\colon\C\to\D$ is a bounded entire function; therefore, by
-Liouville's theorem (\cref{cauchy-formula:thm:liouville}), $f$ is
-constant, and a constant map is not a bijection of $\C$ onto $\D$. The map
-$h$ above is not holomorphic, because it involves $\abs z$.
+Conformal equivalence is finer than homeomorphism: two domains can have the
+same topology and not be conformally equivalent.
+
+\begin{example}[The plane and the disc]
+\label{conformal:ex:plane-disc}
+\emph{$\C$ and $\D$ are homeomorphic.} Let $h(z)=\frac z{1+\abs z}$ for
+$z\in\C$ and $k(w)=\frac w{1-\abs w}$ for $w\in\D$. Both maps are
+continuous, and $\abs{h(z)}=\frac{\abs z}{1+\abs z}<1$, so $h$ maps $\C$
+into $\D$.
+
+If $w=h(z)$, then $1-\abs w=1-\frac{\abs z}{1+\abs z}=\frac1{1+\abs z}$, so
+$k(w)=w(1+\abs z)=z$. If $z=k(w)$ with $w\in\D$, then
+$1+\abs z=1+\frac{\abs w}{1-\abs w}=\frac1{1-\abs w}$, so
+$h(z)=z(1-\abs w)=w$. Hence $h$ is a homeomorphism of $\C$ onto $\D$ with
+inverse $k$.
+
+\emph{$\C$ and $\D$ are not conformally equivalent.} A holomorphic map
+$f\colon\C\to\D$ is a bounded entire function; therefore, by Liouville's
+theorem (\cref{cauchy-formula:thm:liouville}), $f$ is constant, and a
+constant map is not a bijection of $\C$ onto $\D$. In particular the
+homeomorphism $h$ is not holomorphic.
+\end{example}
 
 % =====================================================================
 \section{Möbius transformations}
@@ -101,11 +131,11 @@ $h$ above is not holomorphic, because it involves $\abs z$.
 
 \begin{definition}[Möbius transformation]
 \label{conformal:def:mobius}
-A \emph{Möbius transformation} is a map
-$T(z)=\frac{az+b}{cz+d}$ with $a,b,c,d\in\C$ and
-$ad-bc\ne0$, extended to $\Chat$ by $T(-d/c)=\infty$
-and $T(\infty)=a/c$ when $c\ne0$, and
-by $T(\infty)=\infty$ when $c=0$.
+A \emph{Möbius transformation}, or Möbius map, is a map
+$T\colon\Chat\to\Chat$ given by $T(z)=\frac{az+b}{cz+d}$ with
+$a,b,c,d\in\C$ and $ad-bc\ne0$, for $z\in\C$ with $cz+d\ne0$; at the other
+points, $T(-d/c)=\infty$ and $T(\infty)=a/c$ when $c\ne0$, and
+$T(\infty)=\infty$ when $c=0$.
 \end{definition}
 
 One identity explains the condition $ad-bc\ne0$. For $z,w\in\C$ with
@@ -119,7 +149,8 @@ because $(az+b)(cw+d)-(aw+b)(cz+d)=aczw+adz+bcw+bd-aczw-adw-bcz-bd
 =(ad-bc)(z-w)$. Three consequences:
 \begin{itemize}
   \item if $ad-bc$ were $0$, then $T(z)=T(w)$ for all such $z,w$, and $T$
-        would be constant; the condition $ad-bc\ne0$ excludes exactly this;
+        would be constant (or defined nowhere, if $c=d=0$); the condition
+        $ad-bc\ne0$ excludes exactly this;
   \item when $ad-bc\ne0$, $T(z)=T(w)$ forces $z=w$: $T$ is injective on
         $\{z\in\C:cz+d\ne0\}$;
   \item dividing \eqref{conformal:eq:difference} by $z-w$ and letting
@@ -164,15 +195,25 @@ point $-d/c$ goes to $0$, then to $\infty$, which the last two maps fix;
 and $\infty$ goes to $\infty$, then $0$, then $\frac ac$. So every Möbius map
 is continuous on $\Chat$, as a composition of continuous maps.
 
-\emph{The inverse.} Solving $w=\frac{az+b}{cz+d}$ for $z$ gives
-$w(cz+d)=az+b$, that is $z(cw-a)=-dw+b$, so
-$z=\frac{dw-b}{-cw+a}$. This is the Möbius map $T^{-1}$ with matrix
-$\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$, of determinant
-$da-bc\ne0$. At the special points, for $c\ne0$: $T^{-1}(\infty)=-d/c$
-and $T^{-1}(a/c)=\infty$, matching $T(-d/c)=\infty$ and $T(\infty)=a/c$;
-for $c=0$ both maps fix $\infty$. Therefore $T$ is a bijection of $\Chat$
-whose inverse is a Möbius map; by the first part, $T^{-1}$ is continuous.
-Thus $T$ is a homeomorphism of $\Chat$.
+\emph{The inverse.} Let $R(w)=\frac{dw-b}{-cw+a}$, the Möbius map with
+matrix $\begin{bsmallmatrix}d&-b\\-c&a\end{bsmallmatrix}$, of determinant
+$da-bc\ne0$. For $z,w\in\C$ with $cz+d\ne0$ and $-cw+a\ne0$,
+\[
+  w=\frac{az+b}{cz+d}\iff w(cz+d)=az+b\iff z(-cw+a)=dw-b
+  \iff z=\frac{dw-b}{-cw+a}.
+\]
+Let first $c\ne0$. The formula $T(z)=\frac ac-\frac{ad-bc}c\cdot\frac1{cz+d}$
+shows that $T(z)\ne\frac ac$ for $z\in\C\setminus\{-\frac dc\}$; the same
+formula for $R$ shows that $R(w)\ne-\frac dc$ for
+$w\in\C\setminus\{\frac ac\}$. So, by the equivalences, $T$ is a bijection of
+$\C\setminus\{-\frac dc\}$ onto $\C\setminus\{\frac ac\}$ with inverse $R$.
+At the special points, $T(-\frac dc)=\infty$ and $R(\infty)=-\frac dc$,
+$T(\infty)=\frac ac$ and $R(\frac ac)=\infty$. If $c=0$, the equivalences hold
+for all $z,w\in\C$, and both maps fix $\infty$.
+
+Therefore $T$ is a bijection of $\Chat$ whose inverse $T^{-1}=R$ is a Möbius
+map; by the first part, $T^{-1}$ is continuous. Thus $T$ is a homeomorphism
+of $\Chat$.
 \end{proof}
 
 \begin{example*}[Decomposing a Möbius map]
@@ -193,24 +234,28 @@ $T^{-1}(w)=\frac{iw+i}{-w+1}=i\frac{1+w}{1-w}$.
 
 \begin{proposition}[The Möbius group]
 \label{conformal:prop:group}
-The composition of the Möbius maps with matrices $M_1,M_2$ (in the notation
-$\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$) is the Möbius map with
-matrix $M_1M_2$. So the Möbius maps form a group under composition, and two
-matrices define the same map iff they are proportional.
+Let $T_1,T_2$ be the Möbius maps with matrices $M_1,M_2$ (in the notation
+$\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$). Then $T_1\circ T_2$ is the
+Möbius map with matrix $M_1M_2$. So the Möbius maps form a group under
+composition. Two matrices define the same map if and only if one is a
+non-zero multiple of the other.
 \end{proposition}
 
 \begin{proof}
-For $z\in\C$ outside the at most three points where a denominator vanishes,
-substituting $\frac{a_2z+b_2}{c_2z+d_2}$ into $\frac{a_1w+b_1}{c_1w+d_1}$ and
+For $z\in\C$ outside the at most two points where $c_2z+d_2=0$ or
+$c_1T_2(z)+d_1=0$, substituting $\frac{a_2z+b_2}{c_2z+d_2}$ into $\frac{a_1w+b_1}{c_1w+d_1}$ and
 multiplying through by $c_2z+d_2$ gives
 \[
   \frac{(a_1a_2+b_1c_2)z+(a_1b_2+b_1d_2)}{(c_1a_2+d_1c_2)z+(c_1b_2+d_1d_2)},
 \]
 the map of $M_1M_2$, whose determinant is $\det M_1\det M_2\ne0$. Both sides
-are continuous on $\Chat$ (\cref{conformal:prop:generators}) and agree off
-three points. The complement of three points is dense in $\Chat$, and two
-continuous maps into the metric space $\Chat$ that agree on a dense set are
-equal; thus the two sides agree everywhere. The identity map is the Möbius
+are continuous on $\Chat$ (\cref{conformal:prop:generators}) and agree
+outside at most three points, these two and $\infty$. The complement of three
+points is dense in $\Chat$, and two continuous maps into the metric space
+$\Chat$ that agree on a dense set are equal (\cref{background:sec:metric});
+thus the two sides agree everywhere.
+
+The identity map is the Möbius
 map of the identity matrix, and by the proof of
 \cref{conformal:prop:generators} the inverse of a Möbius map is a Möbius
 map; so the Möbius maps form a group.
@@ -255,14 +300,23 @@ A \emph{generalised circle} is a circle in
 $\C$, or a line together with $\infty$.
 \end{definition}
 
-On the sphere, both are circles. In the plane, the circles and lines are
-exactly the zero sets of the equations
+\begin{lemma}[The equation of circles and lines]
+\label{conformal:lem:equation}
+The circles and the lines of $\C$ are exactly the sets of solutions of the
+equations
 \begin{equation}
 \label{conformal:eq:circle}
   \alpha\abs z^2+\bar\beta z+\beta\bar z+\gamma=0,\qquad
-  \alpha,\gamma\in\R,\ \beta\in\C,\ \abs\beta^2>\alpha\gamma
+  \alpha,\gamma\in\R,\ \beta\in\C,\ \abs\beta^2>\alpha\gamma.
 \end{equation}
-(see also \cref{complex-plane:exr:circles}). Indeed, if $\alpha\ne0$,
+If $\alpha\ne0$, \eqref{conformal:eq:circle} is the circle with centre
+$-\beta/\alpha$ and radius $\sqrt{\abs\beta^2-\alpha\gamma}/\abs\alpha$; if
+$\alpha=0$, it is the line $\Re(\bar\beta z)=-\gamma/2$. The curve passes
+through $0$ if and only if $\gamma=0$.
+\end{lemma}
+
+\begin{proof}
+(This is also \cref{complex-plane:exr:circles}.) If $\alpha\ne0$,
 divide by $\alpha$ and complete the square with
 \[
   \abs{z+\beta/\alpha}^2=\abs z^2+\frac{\bar\beta z+\beta\bar z}\alpha
@@ -273,19 +327,48 @@ $\abs{z+\beta/\alpha}^2=\frac{\abs\beta^2-\alpha\gamma}{\alpha^2}$, the
 circle with centre $-\beta/\alpha$ and radius
 $\sqrt{\abs\beta^2-\alpha\gamma}/\abs\alpha$. If $\alpha=0$, then
 $\beta\ne0$ and the equation reads $2\Re(\bar\beta z)=-\gamma$: a line.
+
 Conversely, the circle $C(c;r)$ has the equation
 $\abs{z-c}^2=r^2$, that is,
 $\abs z^2-\bar cz-c\bar z+\abs c^2-r^2=0$: it is given by $\alpha=1$,
 $\beta=-c$, $\gamma=\abs c^2-r^2$, and
-$\abs\beta^2-\alpha\gamma=r^2>0$. And every line has the form
+$\abs\beta^2-\alpha\gamma=r^2>0$.
+
+And every line has the form
 $\Re(\bar\beta z)=t$ with $\beta\ne0$, $t\in\R$ (the line through
 $t\beta/\abs\beta^2$ perpendicular to the vector $\beta$,
 because $\Re(\bar\beta z)$ is the real scalar product of $z$ and
 $\beta$); it is given by $\alpha=0$, this $\beta$ and $\gamma=-2t$, and
-$\abs\beta^2>0=\alpha\gamma$. For a line, $\infty$ is added to the
-zero set to get the generalised circle. In short: in
-\eqref{conformal:eq:circle}, $\alpha\ne0$ means a circle and $\alpha=0$ a
-line; and the curve passes through $0$ iff $\gamma=0$.
+$\abs\beta^2>0=\alpha\gamma$.
+
+At $z=0$ the left side of \eqref{conformal:eq:circle} is $\gamma$; hence $0$
+is a solution if and only if $\gamma=0$.
+\end{proof}
+
+For a line, $\infty$ is added to the set of solutions to get the generalised
+circle.
+
+On the sphere, circles and lines are the same kind of object. Let
+$(x_1,x_2,x_3)$ be the point of the sphere that stereographic projection
+sends to $z\in\C$. Then $z=\frac{x_1+ix_2}{1-x_3}$ and
+$\abs z^2=\frac{1+x_3}{1-x_3}$ (\cref{complex-plane:prop:stereographic} and
+its proof), and \eqref{conformal:eq:circle} multiplied by $1-x_3$ becomes
+\[
+  2(\Re\beta)x_1+2(\Im\beta)x_2+(\alpha-\gamma)x_3=-(\alpha+\gamma),
+\]
+because $\bar\beta z+\beta\bar z=2\Re(\bar\beta z)$. This is the equation of
+a plane. The distance of this plane from the centre of the sphere is
+\[
+  \frac{\abs{\alpha+\gamma}}{\sqrt{4\abs\beta^2+(\alpha-\gamma)^2}}<1,
+  \qquad\text{because }
+  (\alpha+\gamma)^2-(\alpha-\gamma)^2=4\alpha\gamma<4\abs\beta^2;
+\]
+so the plane cuts the sphere in a circle.
+
+The plane contains the north pole
+$(0,0,1)$, the point that stands for $\infty$, if and only if
+$\alpha-\gamma=-(\alpha+\gamma)$, that is, $\alpha=0$: the lines are the
+circles of the sphere through the north pole.
 
 \begin{theorem}[Möbius maps preserve generalised circles]
 \label{conformal:thm:circles}
@@ -328,9 +411,6 @@ circle through $-d/c$ goes to a line, and every other one to a circle.
 
 \begin{example*}[Three images under $J(z)=1/z$]
 \label{conformal:box:inversion}
-The three curves below and their images are drawn in
-\cref{conformal:fig:inversion}.
-
 \emph{The line $\Re z=1$.} Its equation $z+\bar z-2=0$ has
 $(\alpha,\beta,\gamma)=(0,1,-2)$. The image has coefficients
 $(\gamma,\bar\beta,\alpha)=(-2,1,0)$: $-2\abs w^2+w+\bar w=0$, that is,
@@ -351,6 +431,10 @@ points $1$ and $3$ of $C(2;1)$.
 $(\alpha,\beta,\gamma)=(1,-1,1^2-1^2)=(1,-1,0)$, and the image has
 coefficients $(0,-1,1)$: $-w-\bar w+1=0$, the line $\Re w=\frac12$.
 \end{example*}
+
+\bookroom{10cm}
+\figureintro{The three curves of the example and their images are drawn in
+\cref{conformal:fig:inversion}.}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -418,9 +502,16 @@ In the example ``Three images under $J(z)=1/z$''
 $J(2)=\frac12\ne\frac23$. A Möbius map preserves generalised circles as
 sets; it does not preserve centres or radii, and it may turn the inside
 of a circle into the outside of the image circle
-(\cref{conformal:cor:sides} says how to decide). Only the affine maps
-$z\mapsto az+b$ send the centre $c$ of every circle to the centre $ac+b$
-of the image circle.
+(\cref{conformal:cor:sides} says how to decide).
+
+The affine maps $z\mapsto az+b$ do send the centre $c$ of every circle to the
+centre $ac+b$ of the image circle, and they are the only Möbius maps with this
+property. Indeed, every other one is $A\circ J\circ B$ with $A,B$ affine
+(proof of \cref{conformal:prop:generators}), and $J$ moves centres: for
+$p\ne0$ and $r\ne\abs p$, the circle $C(p;r)$ has
+$(\alpha,\beta,\gamma)=(1,-p,\abs p^2-r^2)$, so its image, with coefficients
+$(\abs p^2-r^2,-\bar p,1)$, has the centre
+$\frac{\bar p}{\abs p^2-r^2}\ne\frac{\bar p}{\abs p^2}=J(p)$.
 \end{pitfall}
 
 \begin{proposition}[Three points determine a Möbius map]
@@ -500,7 +591,8 @@ $(z_3,z_1,z_2,z_3)=\infty$. For example, with $z_1=0$, $z_2=1$, $z_3=i$,
 \label{conformal:prop:cross-ratio}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-  \item For every Möbius map $T$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$.
+  \item For every Möbius map $T$, all distinct $z_1,z_2,z_3\in\Chat$ and
+        all $z\in\Chat$, $(Tz,Tz_1,Tz_2,Tz_3)=(z,z_1,z_2,z_3)$.
   \item Through three distinct points of $\Chat$ passes exactly one
         generalised circle.
   \item Four distinct points $z,z_1,z_2,z_3$ of $\Chat$ lie on one
@@ -629,8 +721,9 @@ $S(1)=\frac i{-1}=-i$, which lies in the \emph{lower} half-plane. By
 $\{\Im z<0\}$. So $S$ is not the map we want, but
 $T(z)=-S(z)=\frac{iz}{2-z}$ is: $z\mapsto-z$ exchanges the two
 half-planes, so $T$ is a Möbius map of $\ball11$ onto $\Hp$, with
-$T(1)=i$. The interior test cannot be skipped: three boundary points fix
-the image of the circle, not the side.
+$T(1)=i$. The interior test cannot be skipped: that $S$ maps the circle onto
+$\R\cup\{\infty\}$ does not say which of the two half-planes is the image of
+the disc.
 \end{example*}
 
 \begin{example}[The Cayley map]
@@ -741,9 +834,10 @@ $f(z)=e^{i\theta}z$ on $\D$.
 \begin{intuition}
 A holomorphic map of the disc into itself that keeps the centre fixed
 cannot move any point away from the centre: $f$ maps each disc $\ball0r$,
-$0<r<1$, into the closed disc $\cball0r$ (\cref{conformal:fig:schwarz}).
-And it cannot stretch at the centre: $\abs{f'(0)}\le1$. The only maps
-that reach equality anywhere are the rotations. The proof uses one trick,
+$0<r<1$, into itself (\cref{conformal:fig:schwarz}).
+And it cannot stretch at the centre: $\abs{f'(0)}\le1$. The only maps with
+$\abs{f'(0)}=1$, or with $\abs{f(z)}=\abs z$ at some point $z\ne0$, are the
+rotations. The proof uses one trick,
 dividing by $z$: the hypothesis $\abs f<1$ gives a bound for $f(z)/z$ on
 circles close to the unit circle, and the maximum principle carries the
 bound inside.
@@ -799,10 +893,14 @@ $\D$ with $f(0)=0$ (it is $z\,\varphi_{-1/2}(z)$, with $\varphi_{-1/2}$
 as in \cref{conformal:lem:phi} below), plotted from the formula. Left:
 the circles $\abs z=0.4$ (blue) and $\abs z=0.8$ (orange) in the unit
 disc (grey circle). Right: their images (solid curves, same colours),
-each of which goes twice around $0$, and the circles $\abs w=0.4$ and
-$\abs w=0.8$ (dashed). Each solid curve stays inside the dashed circle of
+and the circles $\abs w=0.4$ and $\abs w=0.8$ (dashed). By the argument
+principle, a solid curve goes around $0$ as many times as $f$ has zeros
+inside the circle on the left: once for the blue one (the zero $0$; the small loop of the curve
+lies to the left of $0$), twice
+for the orange one (the zeros $0$ and $-\frac12$). Each solid curve stays inside the dashed circle of
 its colour: $\abs{f(z)}\le\abs z$. The curves pass through
-$f(0.4)\approx0.3$, $f(-0.4)=-0.05$, $f(-0.8)=0.4$ and $f(0.8)=0.8\cdot\frac{1.3}{1.4}\approx0.743$, the point of the orange
+$f(0.4)=0.3$, $f(-0.4)=-0.05$, $f(-0.8)=0.4$ and
+$f(0.8)=0.8\cdot\frac{1.3}{1.4}\approx0.743$, the point of the orange
 curve closest to its dashed circle.}
 \label{conformal:fig:schwarz}
 \end{minipage}
@@ -980,8 +1078,8 @@ which is $\R\cup\{\infty\}$, onto itself (a homeomorphism maps closures
 onto closures and interiors onto interiors). So $p=f(0)$, $q=f(1)$,
 $r=f(\infty)$ lie in $\R\cup\{\infty\}$. The map $\widetilde S$ sending
 $p,q,r$ to $0,1,\infty$ (\cref{conformal:def:cross-ratio}) has real
-coefficients, because its formula involves only $p,q,r$, minus the one
-that is $\infty$ if there is one. Both $f$ and $\widetilde S^{-1}$ send
+coefficients, because its formula involves only those of $p,q,r$ that are
+not $\infty$, which are real. Both $f$ and $\widetilde S^{-1}$ send
 $0,1,\infty$ to $p,q,r$; therefore, by
 \cref{conformal:prop:three-points}, $f=\widetilde S^{-1}$. The inverse of
 a real matrix is real, so $f$ has a real matrix $M$. Dividing $M$ by
@@ -997,17 +1095,30 @@ $d(z,w)=2\operatorname{artanh}\abs{\varphi_w(z)}$.
 Its isometries are the automorphisms of
 $\D$ and their compositions with $z\mapsto\bar z$ (a fact of hyperbolic
 geometry not proved here), and by the Schwarz--Pick lemma
-(\cref{conformal:exr:schwarz-pick}) every holomorphic self-map of $\D$ is a
-contraction for it. Distances blow up near the boundary, so trees embed in
-the disc with low distortion: the number of points at distance $r$ from $0$
-grows exponentially in $r$, like the number of nodes at depth $r$. This is why
-\emph{Poincaré embeddings} represent hierarchies (taxonomies, graphs with
-tree-like structure) in a hyperbolic ball, and why hyperbolic neural networks
-replace vector addition by \emph{Möbius addition}, which in the complex plane
-is $a\oplus z=\frac{a+z}{1+\bar az}=\varphi_{-a}(z)$:
-the automorphism that moves $0$ to $a$.
-In higher dimensions the same formulas use the real inner product in place of
-$\bar az$.
+(\cref{conformal:exr:schwarz-pick}) no holomorphic $f\colon\D\to\D$
+increases distances: $d(f(z),f(w))\le d(z,w)$.
+
+The distance from $0$ to $z$ tends to $\infty$ as $\abs z\to1$, and the
+circle of points at distance $r$ from $0$ has length $2\pi\sinh r$, which
+grows exponentially in $r$, like the number of nodes at depth $r$ of a tree
+in which every node has the same number ($\ge2$) of children. In the
+Euclidean plane this length, $2\pi r$, grows only linearly. This is the
+reason why trees can be embedded in the hyperbolic plane with low distortion,
+and why \emph{Poincaré embeddings} (Nickel and Kiela, 2017) represent
+hierarchies (taxonomies, graphs with tree-like structure) in a hyperbolic
+ball.
+
+Hyperbolic neural networks (Ganea, Bécigneul and Hofmann, 2018) replace vector
+addition by \emph{Möbius addition}, which in the disc is
+$a\oplus z=\frac{a+z}{1+\bar az}=\varphi_{-a}(z)$: the automorphism
+$\varphi_{-a}$, which moves $0$ to $a$. Multiplying numerator and denominator
+by $1+a\bar z$ gives a formula with the real inner product
+$\langle a,z\rangle=\Re(\bar az)$ only,
+\[
+  a\oplus z=\frac{\bigl(1+2\langle a,z\rangle+\abs z^2\bigr)a
+  +\bigl(1-\abs a^2\bigr)z}{1+2\langle a,z\rangle+\abs a^2\abs z^2},
+\]
+and this is the definition used in the unit ball of $\R^n$.
 \end{mlthread}
 
 % =====================================================================
@@ -1028,7 +1139,8 @@ Explicit conformal equivalences are built by composing a few standard maps.
         of \cref{residues:ex:keyhole}, so it is holomorphic; it is a
         bijection because $r\mapsto r^\beta$ is a bijection of $(0,\infty)$,
         $\theta\mapsto\beta\theta$ one of $(0,\alpha)$ onto $(0,\beta\alpha)$,
-        and $\beta\alpha\le2\pi$ (\cref{power-series:thm:periodic}(iii)). For
+        and $t\mapsto e^{it}$ is injective on $(0,2\pi)$, which contains
+        $(0,\beta\alpha)$ (\cref{power-series:thm:periodic}(ii)). For
         example $z^2$ maps the first quadrant onto $\Hp$. The condition
         $\beta\alpha\le2\pi$ cannot be dropped: on the sector
         $0<\theta<\frac{3\pi}2$, the map $z^2$ is not injective, since
@@ -1126,9 +1238,10 @@ that contains $T(\frac12)=-1$:
   \tfrac{2\pi}3<\theta<\tfrac{4\pi}3\bigr\},
 \]
 a sector of opening $\frac{2\pi}3$ (\cref{conformal:fig:lens}); this
-opening is the angle between the two circles at $p$, as conformality of
-$T$ at $p$ requires ($T'(p)=\frac1{p-q}\ne0$). The
-power $z^{3/2}$, after the rotation $w\mapsto e^{-2i\pi/3}w$ that brings
+opening is the angle of the lens at $p$, as conformality of
+$T$ at $p$ requires ($T'(p)=\frac1{p-q}\ne0$).
+
+The power $z^{3/2}$, after the rotation $w\mapsto e^{-2i\pi/3}w$ that brings
 this sector to $\{0<\theta<\frac{2\pi}3\}$, opens it to the half-plane
 $\{0<\theta<\pi\}=\Hp$, and the Cayley map finishes: the lens is mapped
 conformally onto $\D$ by
@@ -1142,8 +1255,11 @@ followed by the Cayley map, is a conformal
 equivalence of $\{0<\Im z<\pi\}$ onto $\D$.
 Indeed $\exp$ is a conformal equivalence of the strip onto $\Hp$ and
 the Cayley map $C$ one of $\Hp$ onto $\D$ (\cref{conformal:ex:cayley}),
-and a composition of conformal equivalences is one.
-It transports the Dirichlet problem from
+and a composition of conformal equivalences is one
+(\cref{conformal:prop:first}(iii)).
+
+The same formula maps the two boundary lines onto the unit circle without the
+points $\pm1$, so it transports the Dirichlet problem from
 the disc to the strip. The two ends of the strip go to $\mp1$: as
 $\Re z\to-\infty$, $e^z\to0$ and $C(e^z)\to C(0)=-1$; as
 $\Re z\to+\infty$, $\abs{e^z}\to\infty$ and $C(e^z)\to C(\infty)=1$.
@@ -1182,7 +1298,7 @@ $\sup_K\abs{f_{n_k}-f}\to0$ for every compact $K\subseteq U$. The limit
 $f$ is not required to belong to $\mathcal F$. A normal family is the
 analogue, for holomorphic functions, of a bounded set of real numbers, in
 which every sequence has a convergent subsequence (Bolzano--Weierstrass);
-Montel's theorem says which families have this property.
+Montel's theorem gives the corresponding bound on the functions.
 
 \begin{pitfall}[Three families]
 \emph{A normal family.} $\mathcal F=\{z^n:n\ge1\}$ on $\D$: the sequence
@@ -1206,8 +1322,9 @@ The points $x_k=\frac\pi{2n_k}$ tend to $0$ and $f_{n_k}(x_k)=\sin
 which contradicts $g(x_k)\to g(0)=0$. For holomorphic functions this
 cannot happen: a bound on the functions gives a bound on their
 derivatives (Cauchy's estimate), and that is the first step of the proof
-below. (The entire functions $\sin(nz)$ are not bounded on any disc
-around $0$: $\abs{\sin(n\cdot it)}=\sinh(nt)\to\infty$ for $t>0$.)
+below. (The family of the entire functions $z\mapsto\sin(nz)$ is not
+uniformly bounded on any disc around $0$:
+$\abs{\sin(n\cdot it)}=\sinh(nt)\to\infty$ for $t>0$.)
 \end{pitfall}
 
 \begin{theorem}[Montel]
@@ -1268,8 +1385,10 @@ $n=\max(n_1,n_2)$.
 \emph{Step 3: the diagonal argument.} Let $(f_k)$ be a sequence in
 $\mathcal F$. By Step~1 the sequence is uniformly bounded and
 equicontinuous on the compact set $E_1$; therefore, by the Arzelà--Ascoli
-theorem (\topobook{}, Chapter~22), a subsequence
-$(f_{1,k})_{k\ge1}$ of $(f_k)$ converges uniformly on $E_1$. In the same
+theorem (\topobook{}, Theorem~22.7; \cref{background:sec:functions}), a
+subsequence $(f_{1,k})_{k\ge1}$ of $(f_k)$ converges uniformly on $E_1$ (if
+$E_1$ is empty, take $(f_k)$ itself, and in the same way for every empty
+$E_n$ below). In the same
 way a subsequence $(f_{2,k})_k$ of $(f_{1,k})_k$ converges uniformly on
 $E_2$, and so on: for each $n$, $(f_{n,k})_k$ is a subsequence of
 $(f_{n-1,k})_k$ that converges uniformly on $E_n$. Let $g_n=f_{n,n}$ (the
@@ -1285,8 +1404,16 @@ holomorphic on $U$.
 The hypothesis ``uniformly bounded on each compact subset of $U$'' is
 also called \emph{local boundedness}: it holds as soon as every point of
 $U$ has a neighbourhood on which $\mathcal F$ is uniformly bounded,
-because a compact set is covered by finitely many such neighbourhoods. In
-the proof of the Riemann mapping theorem the family consists of maps into
+because a compact set is covered by finitely many such neighbourhoods.
+
+The hypothesis is also necessary. Suppose that $\mathcal F$ is not uniformly
+bounded on some compact $K\subseteq U$: for every $n$ there is
+$f_n\in\mathcal F$ with $\sup_K\abs{f_n}>n$. A subsequence that converges
+uniformly on $K$ would be uniformly bounded on $K$, since its limit is
+continuous, hence bounded, on $K$. So no subsequence of $(f_n)$ converges
+uniformly on $K$, and $\mathcal F$ is not normal.
+
+In the proof of the Riemann mapping theorem the family consists of maps into
 $\D$, so it is bounded by $1$ on all of $U$.
 
 \begin{theorem}[Riemann mapping theorem]
@@ -1298,7 +1425,7 @@ conformal equivalence $f\colon U\to\D$ with $f(z_0)=0$ and $f'(z_0)>0$.
 \begin{pitfall}[What each hypothesis does]
 \emph{$U\ne\C$.} There is no conformal equivalence of $\C$ onto $\D$: a
 holomorphic map $\C\to\D$ is bounded and entire, hence constant
-(Liouville; \cref{conformal:sec:equivalence}).
+(Liouville; \cref{conformal:ex:plane-disc}).
 
 \emph{Simply connected.} The punctured disc $\D\setminus\{0\}$ and the
 annulus $\{1<\abs z<2\}$ are domains different from $\C$, but they are
@@ -1396,11 +1523,11 @@ and $r=1$ works, since $\ball11$ lies in the right half-plane. The map
 $g(z)=\frac1{\sqrt z+1}$ sends $U$ onto the image of the right
 half-plane under $w\mapsto\frac1{w+1}$, which is the disc
 $\ball{\frac12}{\frac12}$ (the line $\Re w=0$ goes to the generalised
-circle through $\frac1{0+1}=1$, $\frac1{\infty+1}=0$ and
-$\frac1{i+1}=\frac{1-i}2$, namely $C(\frac12;\frac12)$, and $w=1$ goes
+circle through the images $1$, $\frac1{i+1}=\frac{1-i}2$ and $0$ of $0$, $i$
+and $\infty$, namely $C(\frac12;\frac12)$, and $w=1$ goes
 to the centre $\frac12$). So $g$ maps $U$ injectively into $\D$ but not
-onto $\D$: Step~1 gives a first element of $\mathcal F$, and the rest of
-the proof improves it.
+onto $\D$, and the same is true of the element $\varphi_{1/2}\circ g$ of
+$\mathcal F$ that Step~1 gives; the rest of the proof finds a better one.
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -1533,24 +1660,66 @@ derivative at $z_0$ is $e^{-i\alpha}f'(z_0)=s>0$.
 \end{proof}
 
 The proof also shows what the normalised map maximises: among all
-holomorphic injective maps $U\to\D$ sending $z_0$ to $0$, the Riemann map
-is the one with the largest $\abs{f'(z_0)}$.
+holomorphic injective maps $f\colon U\to\D$ sending $z_0$ to $0$, those with
+the largest $\abs{f'(z_0)}$ are the Riemann map $f_\star$ and its rotations
+$e^{i\theta}f_\star$. Indeed, by Step~3 a map $f$ with the largest
+$\abs{f'(z_0)}$ is onto $\D$, and $e^{-i\alpha}f$ with
+$\alpha=\arg f'(z_0)$ is the normalised conformal equivalence, that is,
+$f_\star$.
 
-\begin{remark}[What the theorem says about topology]
-Since $\D$ is homeomorphic to $\C$, every simply connected domain is
-homeomorphic to the disc. Combined with the results of \cref{ch:cauchy-formula},
-this gives several equivalent characterisations of a simply connected
-domain $U$: every closed path is null-homotopic; every closed path in $U$ has
-winding number $0$ around every point outside $U$; every holomorphic function
-on $U$ has a primitive; every
-non-vanishing holomorphic function has a logarithm; every non-vanishing
-holomorphic function has a square root; $U$ is $\C$ or conformally equivalent to
-$\D$. (The proof above used only the square roots, and a domain conformally
-equivalent to $\D$ inherits the null-homotopy
-of closed paths from $\D$, which is
-convex; the other implications are
-\cref{cauchy-theorem:thm:simply-connected,cauchy-formula:cor:simply-connected}.)
-The theorem says nothing about the boundary; Carathéodory's theorem
+\begin{proposition}[Characterisations of simply connected domains]
+\label{conformal:prop:characterisations}
+For a domain $U\subseteq\C$ the following are equivalent:
+\begin{enumerate}
+  \item $U$ is simply connected;
+  \item $\wind\gamma c=0$ for every closed path $\gamma$ in $U$ and every
+        $c\in\C\setminus U$;
+  \item every $f\in\Hol(U)$ has a primitive on $U$;
+  \item every $g\in\Hol(U)$ without zeros has a logarithm: an $h\in\Hol(U)$
+        with $e^h=g$;
+  \item every $g\in\Hol(U)$ without zeros has a square root: a
+        $k\in\Hol(U)$ with $k^2=g$;
+  \item $U=\C$, or $U$ is conformally equivalent to $\D$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\Rightarrow$ (ii) is \cref{cauchy-theorem:thm:simply-connected}(iii),
+and (ii) $\Rightarrow$ (iii) is part of
+\cref{cauchy-formula:cor:simply-connected}.
+
+(iii) $\Rightarrow$ (iv). Let $G$ be a primitive of $g'/g$ on $U$. Then
+$(ge^{-G})'=(g'-gG')e^{-G}=0$ on the domain $U$; therefore, by
+\cref{differentiability:prop:zero-derivative}, $ge^{-G}$ is a constant
+$\kappa$, and $\kappa\ne0$. Choose $w\in\C$ with $e^w=\kappa$
+(\cref{power-series:prop:exp-onto}) and let $h=G+w$: then $e^h=\kappa e^G=g$.
+
+(iv) $\Rightarrow$ (v). Take $k=e^{h/2}$: then $k^2=e^h=g$.
+
+(v) $\Rightarrow$ (vi). Let $U\ne\C$. The existence part of the proof of
+\cref{conformal:thm:riemann} uses simple connectedness only to get the two
+square roots, in Steps~1 and~3, and (v) provides them. So $U$ is conformally
+equivalent to $\D$.
+
+(vi) $\Rightarrow$ (i). There is a homeomorphism $\phi$ of $U$ onto a convex
+set $K$, which is $\C$ or $\D$. Let $\gamma\colon[a,b]\to U$ be a closed path.
+The map
+\[
+  H(s,t)=\phi^{-1}\bigl((1-s)\phi(\gamma(t))+s\phi(\gamma(a))\bigr),
+  \qquad0\le s\le1,\ a\le t\le b,
+\]
+is well defined, because $K$ is convex, and continuous; $H(0,\cdot)=\gamma$,
+$H(1,\cdot)$ is constant, and every path $H(s,\cdot)$ is closed because
+$\gamma(a)=\gamma(b)$. Hence $\gamma$ is null-homotopic in $U$
+(\cref{cauchy-theorem:def:homotopy}), and $U$ is simply connected.
+\end{proof}
+
+\begin{remark}[Topology and the boundary]
+Since $\D$ is homeomorphic to $\C$ (\cref{conformal:ex:plane-disc}), every
+simply connected domain is homeomorphic to the disc.
+
+The Riemann mapping theorem says nothing about the boundary; Carathéodory's
+theorem
 (not proved here; see Pommerenke, \emph{Boundary Behaviour of Conformal
 Maps}, Chapter~2) says that if $\partial U$ is a Jordan curve, $f$ extends to a
 homeomorphism $\cl U\to\cl\D$.
@@ -1582,14 +1751,16 @@ Riemann mapping theorem) and 8.1 (the Schwarz--Christoffel transformation).
 \begin{chaptersummary}
 \begin{itemize}
   \item Holomorphic bijections are conformal with holomorphic inverses;
-        conformal equivalence is finer than homeomorphism ($\C\not\cong\D$).
+        conformal equivalence is finer than homeomorphism: $\C$ and $\D$
+        are homeomorphic, not conformally equivalent.
   \item Möbius maps are homeomorphisms of $\Chat$ generated by translations,
         dilations and $1/z$; they map generalised circles to generalised
         circles, are determined by three points, and preserve the
         cross-ratio.
   \item Schwarz lemma: a self-map of $\D$
   fixing $0$ satisfies $\abs{f(z)}\le\abs z$.
-        Hence $\operatorname{Aut}(\D)=\{e^{i\theta}\varphi_a\}$.
+        Hence $\operatorname{Aut}(\D)
+        =\{e^{i\theta}\varphi_a:\theta\in\R,\ a\in\D\}$.
   \item Montel: locally bounded families are normal. Riemann: every simply
         connected domain other than $\C$ is conformally equivalent to $\D$, by a
         unique map with $f(z_0)=0$, $f'(z_0)>0$.
