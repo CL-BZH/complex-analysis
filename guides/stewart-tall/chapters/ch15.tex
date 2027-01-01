@@ -127,10 +127,24 @@ Since $\cos(it)=\cosh t$ and $\sin(it)=i\sinh t$,
 
 The cosine is even, so $f\gamma(-t)=f\gamma(t)$. For $-\pi\le t\le0$ the point moves from $-\cosh\pi\approx-11.6$ to $1$, below the real axis, because $\sin t\sinh t\ge0$.
 
-At $t=0$ its velocity is $(f\gamma)'(0)=0$. Then it turns back, and for $0\le t\le\pi$ it runs through the same curve in the other direction (\cref{st15:fig:paths}, left).
+At $t=0$ its velocity is $(f\gamma)'(0)=0$. Then it turns back, and for $0\le t\le\pi$ it runs through the same curve in the other direction (\cref{st15:fig:paths}).
 
 \emph{The reason.} The point $0$ is a critical point of $\cos$: near $0$, $\cos z\approx1-\frac{z^2}2$. So angles at $0$ are doubled. The two halves of the diagonal make the angle $\pi$, and their
 images the angle $2\pi$: they leave $1$ in the same direction.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.42]
+  \draw[-{Stealth}] (-12.5,0) -- (3,0) node[above, font=\small] {$\Re$};
+  \draw[-{Stealth}] (0,-7.5) -- (0,2) node[right, font=\small] {$\Im$};
+  \draw[bookaccent, very thick] plot[domain=0:3.14159, samples=100]
+    ({cos(\x r)*cosh(\x)},{-sin(\x r)*sinh(\x)});
+  \fill (1,0) circle (4pt) node[above, font=\small] {$1$};
+  \fill (-11.59,0) circle (4pt) node[above, font=\small] {$-\cosh\pi$};
+\end{tikzpicture}
+\caption{The trace of $\cos(t+it)$, $-\pi\le t\le\pi$. The point arrives at $1$ for $t=0$ and goes back along the same curve.}
+\label{st15:fig:paths}
+\end{figure}
 
 \begin{stexercise}{15.2}{A cusp under the microscope}
 Draw $\gamma(t)=t^3+it^2$, $-1\le t\le1$, and magnify it near $t=0$ and near points $t\ne0$. What do highly magnified portions look like? Calculate $\gamma(t)$ for
@@ -161,19 +175,10 @@ why?
 \end{itemize}
 
 The path $\gamma_3$ is different, because it passes through $0$, the only critical point of $z^2$. Angles at $0$ are doubled, and the straight path is folded. Along $\gamma_1$ and $\gamma_2$, $f'\ne0$, so the images have a
-tangent at each point and do not turn back (\cref{st15:fig:paths}, right).
+tangent at each point and do not turn back (\cref{st15:fig:square}).
 
 \begin{figure}[H]
-\noindent
-\begin{tikzpicture}[scale=0.42]
-  \draw[-{Stealth}] (-12.5,0) -- (3,0) node[above, font=\small] {$\Re$};
-  \draw[-{Stealth}] (0,-7.5) -- (0,2) node[right, font=\small] {$\Im$};
-  \draw[bookaccent, very thick] plot[domain=0:3.14159, samples=100]
-    ({cos(\x r)*cosh(\x)},{-sin(\x r)*sinh(\x)});
-  \fill (1,0) circle (4pt) node[above, font=\small] {$1$};
-  \fill (-11.59,0) circle (4pt) node[above, font=\small] {$-\cosh\pi$};
-\end{tikzpicture}
-\hfill
+\centering
 \begin{tikzpicture}[scale=1.05]
   \draw[-{Stealth}] (-1.6,0) -- (1.8,0) node[right, font=\small] {$\Re$};
   \draw[-{Stealth}] (0,-2.4) -- (0,2.5) node[above, font=\small] {$\Im$};
@@ -184,9 +189,8 @@ tangent at each point and do not turn back (\cref{st15:fig:paths}, right).
   \node[bookexample, font=\small] at (1.45,1.45) {$f\gamma_1,f\gamma_2$};
   \node[bookpitfall, font=\small, above] at (-0.75,0) {$f\gamma_3$};
 \end{tikzpicture}
-\caption{Left: the trace of $\cos(t+it)$ in Exercise~15.1; the point arrives at $1$ and goes back along the same curve. Right: the traces in Exercise~15.3; $f\gamma_1$ and $f\gamma_2$ have the same trace (orange), run through in
-opposite directions, and $f\gamma_3$ is folded at $0$ (red).}
-\label{st15:fig:paths}
+\caption{$f\gamma_1$ and $f\gamma_2$ have the same trace (orange), run through in opposite directions; $f\gamma_3$ is folded at $0$ (red).}
+\label{st15:fig:square}
 \end{figure}
 
 \begin{stexercise}{15.4}{The order of the variable part}
