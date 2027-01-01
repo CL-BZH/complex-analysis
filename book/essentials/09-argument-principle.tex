@@ -1,206 +1,509 @@
 % Essentials of Chapter 9: The Argument Principle
-\esschapter{ch:argument-principle}{The Argument Principle}{The
-logarithmic derivative $f'/f$ has a simple pole with residue $m$ at a zero
-of order $m$ and $-m$ at a pole of order $m$. So $\frac1{2\pi
-i}\int_\Gamma f'/f$ counts zeros minus poles, and it is the number of
-turns of $f\circ\Gamma$ around $0$. Rouché compares the zeros of $g$ with
-those of a dominant $f$. Locally a holomorphic map takes each nearby value
-$m$ times, where $m$ is the order of $f-w_0$; hence non-constant
-holomorphic maps are open, and injective ones have holomorphic inverses.
-Hurwitz: if the functions $f_n$ converge uniformly on every compact subset of a
-domain and have no zero, the limit has no zero or is identically zero; if they
-are injective, the limit is injective or constant.}
+\esschapter{ch:argument-principle}{The Argument Principle}{The logarithmic
+derivative $f'/f$ has a simple pole at each zero and at each pole of $f$, with
+the order as residue, counted negatively at a pole. So the integral of $f'/f$
+counts zeros minus poles; the same number is the number of turns of the image
+curve around $0$. Rouch\'e's theorem compares the zeros of two functions that
+are close on a contour. It gives the local behaviour: near $z_0$ a non-constant
+holomorphic function takes each value close to $f(z_0)$ a fixed number $m$ of
+times. Hence non-constant holomorphic functions on a domain are open maps,
+injective ones have holomorphic inverses, and limits of functions without zeros,
+or of injective functions, are described by Hurwitz's theorem.}
 
-\esssection{Counting zeros and poles}
+\esssection{The argument principle}
 
-\begin{essdef}[2]{Order of a meromorphic function}{argument-principle:def:order}
-Let $f$ be meromorphic on a domain $U$ and not identically zero. For
-$a\in U$, $\ord_a(f)=m$ if $f$ has a zero of order $m$ at $a$,
-$\ord_a(f)=-m$ if $f$ has a pole of order $m$ at $a$, and $\ord_a(f)=0$
-otherwise.
+\begin{essdef}[1]{Order of a meromorphic
+function}{argument-principle:def:order}
+Let $f$ be meromorphic on a domain $U$ and not identically zero, and let
+$a\in U$. The order $\ord_a(f)\in\Z$ of $f$ at $a$ is
+\begin{itemize}
+  \item $m$ if $f$ has a zero of order $m$ at $a$;
+  \item $-m$ if $f$ has a pole of order $m$ at $a$;
+  \item $0$ otherwise.
+\end{itemize}
+In every case $f(z)=(z-a)^{\ord_a(f)}h(z)$ near $a$, $z\ne a$, with $h$
+holomorphic at $a$ and $h(a)\ne0$. For such $f$ and $g$,
+$\ord_a(fg)=\ord_a(f)+\ord_a(g)$ and $\ord_a(f/g)=\ord_a(f)-\ord_a(g)$.
+
+\emph{Example.} For $f(z)=\frac{(z-1)^2}{z(z+2)^3}$, $\ord_1(f)=2$,
+$\ord_0(f)=-1$, $\ord_{-2}(f)=-3$, and $\ord_a(f)=0$ at every other point $a$.
 \end{essdef}
 
-\begin{essthm}[2]{Logarithmic derivative}{argument-principle:lem:log-derivative}
-Let $f$ be meromorphic on a domain $U$, not identically zero, and $a\in
-U$. Then $f(z)=(z-a)^mh(z)$ near $a$, with $m=\ord_a(f)$, $h$ holomorphic
-and $h(a)\ne0$, and $\frac{f'}f=\frac m{z-a}+\frac{h'}h$ for $z\ne a$ near
-$a$. So for $g$ holomorphic at $a$, $\Res\bigl(g\frac{f'}f,a\bigr)=
-m\,g(a)$.
+\begin{essthm}[2]{Logarithmic
+derivative}{argument-principle:lem:log-derivative}
+Let $f(z)=(z-a)^mh(z)$ for $z\ne a$ near $a$, with $m\in\Z$, $h$ holomorphic at
+$a$ and $h(a)\ne0$. Then, for $z\ne a$ near $a$,
+\[
+  \frac{f'(z)}{f(z)}=\frac m{z-a}+\frac{h'(z)}{h(z)} .
+\]
+So, if $m\ne0$, $\frac{f'}f$ has a simple pole at $a$ with residue $m$. For $g$
+holomorphic at $a$, $\Res\bigl(g\,\frac{f'}f,a\bigr)=m\,g(a)$.
+
+\emph{Examples.} $\frac{\sin'}{\sin}=\cot$ has the residue $1$ at every point
+$n\pi$, a simple zero of $\sin$. For $f(z)=\frac1{z^3}$,
+$\frac{f'(z)}{f(z)}=-\frac3z$: a pole of order $3$ gives the residue $-3$.
 \end{essthm}
 
 \begin{essthm}[3]{Argument principle}{argument-principle:thm:argument}
-Let $U$ be a domain, $f$ meromorphic on $U$ and not identically zero, $g$
-holomorphic on $U$, and $\Gamma$ a cycle in $U$, homologous to zero in
-$U$ ($\wind\Gamma a=0$ for every $a\notin U$), that passes through no
-zero or pole of $f$. Write $\ord_a(f)=m$ at a zero of order $m$, $-m$ at
-a pole of order $m$, and $0$ elsewhere. Then
+Let $f$ be meromorphic on a domain $U$ and not identically zero. Let $\Gamma$ be
+a closed contour, or a cycle, in $U$ that passes through no zero and no pole of
+$f$, and whose winding number $\wind\Gamma a$ is $0$ for every $a\notin U$. Then
 \[
-\frac1{2\pi i}\int_\Gamma g\frac{f'}f=\sum_{a\in U\setminus\Gamma^*}
-\wind\Gamma a\,\ord_a(f)\,g(a),
+  \frac1{2\pi i}\int_\Gamma\frac{f'(z)}{f(z)}\dd z
+  =\text{number of zeros}-\text{number of poles of }f ,
 \]
-with finitely many non-zero terms. With $g=1$: the number of zeros minus
-the number of poles of $f$, each counted with its order and with the
-winding number of $\Gamma$. For a closed contour $\gamma$ in $U$ through
-no zero or pole of $f$, $\frac1{2\pi i}\int_\gamma\frac{f'}f=
-\wind{f\circ\gamma}0$, the number of turns of the argument of $f(z)$ as
-$z$ runs along $\gamma$.
+where a zero or pole at $a$ is counted with its order and with the factor
+$\wind\Gamma a$.
+
+More generally, let $g$ be holomorphic on $U$, and let $\ord_a(f)$ be $m$ at a
+zero of order $m$, $-m$ at a pole of order $m$, and $0$ elsewhere. Then
+\[
+  \frac1{2\pi i}\int_\Gamma g\,\frac{f'}f
+  =\sum_{a\in U\setminus\Gamma^*}\wind\Gamma a\,\ord_a(f)\,g(a) ,
+\]
+with only finitely many non-zero terms.
 \end{essthm}
 
-\esssection{Rouché's theorem}
+\begin{essproof}[2]{The residue theorem for
+$g\,f'/f$}{argument-principle:thm:argument}
+Let $f$ be meromorphic on a domain $U$, not identically zero, and $g$
+holomorphic on $U$. Let $\Gamma$ be a cycle in $U$ through no zero and no pole
+of $f$, with winding number $0$ around every point outside $U$.
 
-\begin{essdef}[2]{A cycle bounding a set}{argument-principle:def:bounds}
-Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ bounds $D$ in $V$ if
-it is homologous to zero in $V$ ($\wind\Gamma a=0$ for every
-$a\notin V$), $\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
-$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$; then $D\subseteq V$. If $V$ is a
-domain and $f\in\Hol(V)$ is not identically zero, $N_D(f)$ is the number of
-zeros of $f$ in $D$, counted with order.
-\end{essdef}
+\emph{Step 1: the singularities.} They are among the zeros and poles of $f$. The
+set $S$ of these points has no limit point in $U$: the poles have none by
+definition, the zeros are isolated, and $\abs f\to\infty$ at a pole, so that no
+zeros accumulate there.
 
-\begin{essthm}[2]{Counting zeros in a bounded set}{argument-principle:prop:counting}
-Let $V\subseteq\C$ be open, and let a cycle $\Gamma$ in $V$ bound $D$ in $V$:
-$\wind\Gamma a=0$ for every $a\notin V$, $\wind\Gamma z\in\{0,1\}$ for all
-$z\notin\Gamma^*$, and $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$. A circle
-$C(c;r)$ with $\cball cr\subseteq V$ bounds $\ball cr$ in $V$. If $V$ is a
-domain, $f\in\Hol(V)$ is not identically zero and has no zero on $\Gamma^*$,
-then the number $N_D(f)$ of zeros of $f$ in $D$, counted with order, is finite
-and equals $\frac1{2\pi i}\int_\Gamma\frac{f'}f$.
-\end{essthm}
+\emph{Step 2: the residues.} Near $a\in S$, $f(z)=(z-a)^mh(z)$ with $m$ the order
+of the zero, or minus the order of the pole, and $h(a)\ne0$. So
+$\frac{f'(z)}{f(z)}=\frac m{z-a}+\frac{h'(z)}{h(z)}$, and the residue of
+$g\,\frac{f'}f$ at $a$ is $m\,g(a)$.
 
-\begin{essthm}[3]{Rouché}{argument-principle:thm:rouche}
-Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle in $U$
-bounding $D$ in $U$: $\wind\Gamma a=0$ for every $a\notin U$,
-$\wind\Gamma z\in\{0,1\}$ for all $z\notin\Gamma^*$, and
-$D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$ (for instance $\Gamma=C(c;r)$
-and $D=\ball cr$, with $\cball cr\subseteq U$). If
-$\abs{f(z)-g(z)}<\abs{f(z)}$ for all $z\in\Gamma^*$, then $f$ and $g$
-have no zero on $\Gamma^*$ and the same number of zeros in $D$, counted
-with order: $N_D(f)=N_D(g)$.
-\end{essthm}
-
-\begin{essproof}[3]{The quotient $g/f$ stays in $\ball11$}{argument-principle:thm:rouche}
-Let $U$ be a domain, $f,g\in\Hol(U)$, and $\Gamma$ a cycle bounding $D$ in $U$
-with $\abs{f-g}<\abs f$ on $\Gamma^*$; $N_D$ counts the zeros in $D$ with
-order. On $\Gamma^*$, $f\ne0$, and $g\ne0$ since $g=0$ would give $\abs f<\abs
-f$. So $h=g/f$ is holomorphic near $\Gamma^*$ with $\abs{1-h}<1$ on an open
-set $W\supseteq\Gamma^*$. There $\Log\circ h$ is a primitive of
-$h'/h=\frac{g'}g-\frac{f'}f$, so $\int_\Gamma h'/h=0$, and the argument
-principle gives $N_D(g)-N_D(f)=0$.
+\emph{Step 3: the sum.} By the residue theorem,
+$\frac1{2\pi i}\int_\Gamma g\,\frac{f'}f$ is the sum of the numbers
+$\wind\Gamma a\,m\,g(a)$.
 \end{essproof}
 
-\begin{essex}[3]{Locating zeros}{argument-principle:ex:locating}
-For $p(z)=z^5+3z+1$: on $\abs z=1$, $\abs{p-3z}\le2<3=\abs{3z}$, so $p$ has
-one zero in $\D$; on $\abs z=2$, $\abs{p-z^5}\le7<32$, so all five zeros are
-in $\ball02$, and four lie in $1<\abs z<2$. For
-$p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ and $r>\max(1,\sum\abs{a_k})$, comparing
-with $z^n$ on $\abs z=r$ gives $n$ zeros in $\ball0r$.
+\begin{essex}[1]{Counting and adding up zeros and
+poles}{argument-principle:ex:check}
+Let $f(z)=\frac{(z-1)^2}{z(z+2)^3}$ and $\Gamma=C(0;\frac32)$. Inside the circle
+are the double zero $1$ and the simple pole $0$; the pole $-2$ is outside. So
+\[
+  \frac1{2\pi i}\int_\Gamma\frac{f'(z)}{f(z)}\dd z=2-1=1 .
+\]
+Directly, $\frac{f'(z)}{f(z)}=\frac2{z-1}-\frac1z-\frac3{z+2}$, and the three
+terms contribute $2$, $-1$ and $0$.
+
+With the factor $g(z)=z$ the zeros and poles are added up instead of counted:
+$\frac1{2\pi i}\int_\Gamma z\,\frac{f'(z)}{f(z)}\dd z=2\cdot1-1\cdot0=2$.
 \end{essex}
 
-\begin{essmethod}[3]{count the zeros of $g$ in a disc with Rouché}
+\begin{essthm}[2]{Turns of the image curve}{argument-principle:rem:argument}
+Let $f$ be meromorphic on a domain $U$, and $\gamma$ a closed contour in $U$
+through no zero and no pole of $f$. Then $f\circ\gamma$ is a closed contour that
+avoids $0$, and its winding number around $0$ is
+\[
+  \wind{f\circ\gamma}0=\frac1{2\pi i}\int_{f\circ\gamma}\frac{\dd w}w
+  =\frac1{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\dd z .
+\]
+So, if $\gamma$ goes once anticlockwise around a region contained in $U$, the
+number of zeros minus the number of poles of $f$ in the region is the number of
+turns that the argument of $f(z)$ makes while $z$ goes once around $\gamma$.
+
+\emph{Examples.} On the unit circle, $f(z)=z^2$ gives the curve $e^{2it}$, which
+goes twice around $0$: the double zero $0$. For $f(z)=z^2+\frac z2$, with the
+simple zeros $0$ and $-\frac12$, the image curve also goes twice around $0$.
+\end{essthm}
+
+\bookroom{14\baselineskip}
+\esssection{Rouch\'e's theorem}
+
+\begin{essdef}[1]{A cycle bounding a set}{argument-principle:def:bounds}
+Let $V\subseteq\C$ be open. A cycle $\Gamma$ in $V$ \emph{bounds $D$ in $V$} if
+\begin{itemize}
+  \item $\wind\Gamma a=0$ for every $a\notin V$;
+  \item $\wind\Gamma z\in\{0,1\}$ for every $z\notin\Gamma^*$;
+  \item $D=\{z\notin\Gamma^*:\wind\Gamma z=1\}$.
+\end{itemize}
+Then $D\subseteq V$.
+
+\emph{Examples.} The circle $C(c;r)$ bounds the disc $\ball cr$ in every open
+set that contains the closed disc $\cball cr$. The cycle $C(0;R)-C(0;r)$,
+$0<r<R$, bounds the annulus $\{r<\abs z<R\}$ in every open set that contains the
+closed annulus. The boundary of a rectangle, described anticlockwise, bounds its
+interior.
+
+A circle described twice bounds nothing. In $\C\setminus\{0\}$ the unit circle
+bounds nothing, because it winds around $0$.
+\end{essdef}
+
+\begin{essthm}[1]{Counting zeros in a bounded
+set}{argument-principle:prop:counting}
+Let $V$ be a domain and $\Gamma$ a cycle in $V$ that bounds $D$ in $V$: its
+winding number is $0$ around the points outside $V$, $1$ at the points of $D$,
+and $0$ at the other points off $\Gamma^*$. Let $f$ be holomorphic on $V$, not
+identically zero, without zeros on $\Gamma^*$. Then the number $N_D(f)$ of zeros
+of $f$ in $D$, counted with order, is finite, and
+\[
+  N_D(f)=\frac1{2\pi i}\int_\Gamma\frac{f'(z)}{f(z)}\dd z .
+\]
+This is the argument principle for a function without poles.
+\end{essthm}
+
+\begin{essthm}[3]{Rouch\'e}{argument-principle:thm:rouche}
+Let $f$ and $g$ be holomorphic on a domain $U$ that contains the closed disc
+$\cball cr$, and let
+\[
+  \abs{f(z)-g(z)}<\abs{f(z)}\qquad\text{for all $z$ with }\abs{z-c}=r .
+\]
+Then $f$ and $g$ have no zero on the circle $\abs{z-c}=r$, and the same number
+of zeros in the open disc $\ball cr$, counted with order.
+
+\emph{In general} the circle may be replaced by a cycle $\Gamma$ in $U$ whose
+winding number is $0$ around every point outside $U$, and $0$ or $1$ around
+every point off $\Gamma^*$; the disc is replaced by the set $D$ of the points
+where it is $1$. If $\abs{f-g}<\abs f$ on $\Gamma^*$, then $f$ and $g$ have the
+same number of zeros in $D$.
+
+\inwords{a perturbation that is smaller than $\abs f$ on the contour does not
+change the number of zeros inside.}
+\end{essthm}
+
+\begin{essproof}[2]{The quotient stays in a disc around
+$1$}{argument-principle:thm:rouche}
+Let $f$, $g$ be holomorphic on a domain $U$ and $\Gamma$ a cycle that bounds
+$D\subseteq U$, for instance a circle and its disc, with $\abs{f-g}<\abs f$ on
+$\Gamma^*$. Let $N_D$ be the number of zeros in $D$, counted with order.
+
+\emph{Step 1: no zero on $\Gamma^*$.} There $\abs f>0$; and $g(z)=0$ would give
+$\abs{f(z)}<\abs{f(z)}$.
+
+\emph{Step 2: the quotient.} Let $h=\frac gf$. Dividing by $\abs f$,
+$\abs{1-h}<1$ on $\Gamma^*$; by continuity this holds on an open set $W$ that
+contains $\Gamma^*$.
+
+\emph{Step 3: $\int_\Gamma\frac{h'}h=0$.} On $W$ the values of $h$ lie in the
+disc $\ball11$, where the principal logarithm is holomorphic. So $\Log\circ h$
+is a primitive of $\frac{h'}h$ on $W$.
+
+\emph{Step 4: counting.} Since $g=fh$, $\frac{g'}g=\frac{f'}f+\frac{h'}h$. By
+the argument principle,
+$N_D(g)-N_D(f)=\frac1{2\pi i}\int_\Gamma\frac{h'}h=0$.
+\end{essproof}
+
+\begin{essmethod}[2]{count the zeros of $g$ in a disc with Rouch\'e's theorem}
+Let $g$ be holomorphic on a domain that contains the closed disc $\cball cr$.
 \begin{steps}
-  \item For $g$ holomorphic on a domain containing the closed disc
-        $\cball cr$, split $g=f+(g-f)$ with $f$ a dominant term,
-        holomorphic on the same domain, whose zeros in the disc
-        $D=\ball cr$ are known (often a single monomial).
-  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above with the
-        triangle inequality and $\abs f$ from below, and check the strict
-        inequality $\abs{g-f}<\abs f$.
-  \item Conclude $N_D(g)=N_D(f)$; for an annulus, subtract the counts for
-        two discs.
+  \item Choose a dominant term $f$ of $g$, whose zeros in $\ball cr$ are known;
+        often it is one monomial. It may be another term on another circle.
+  \item On the circle $\abs{z-c}=r$, bound $\abs{g-f}$ from above by the triangle
+        inequality, and $\abs f$ from below.
+  \item Check the strict inequality $\abs{g-f}<\abs f$ on the whole circle. Then
+        $g$ has as many zeros in $\ball cr$ as $f$.
+  \item For an annulus, subtract the numbers for two discs. The theorem also
+        says that $g$ has no zero on the circles.
 \end{steps}
 \end{essmethod}
 
-\esssection{Local behaviour of holomorphic maps}
+\begin{essex}[2]{Locating zeros}{argument-principle:ex:locating}
+\emph{The polynomial $p(z)=z^5+3z+1$.}
+\begin{itemize}
+  \item On $\abs z=1$, $\abs{p(z)-3z}=\abs{z^5+1}\le2<3=\abs{3z}$. So $p$ has
+        one zero in $\D$, like $3z$.
+  \item On $\abs z=2$, $\abs{p(z)-z^5}=\abs{3z+1}\le7<32=\abs{z^5}$. So all five
+        zeros of $p$ lie in $\ball02$.
+  \item Hence four zeros lie in the annulus $1<\abs z<2$.
+\end{itemize}
+\emph{Any monic polynomial.} Let $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$, $n\ge1$,
+and $r>\max(1,\sum_k\abs{a_k})$. On $\abs z=r$,
+\[
+  \abs{p(z)-z^n}\le r^{n-1}\sum_{k=0}^{n-1}\abs{a_k}<r^n=\abs{z^n} ;
+\]
+so $p$ has $n$ zeros in $\ball0r$, counted with order: this is the fundamental
+theorem of algebra again. Hence all zeros have modulus at most
+$\max(1,\sum_k\abs{a_k})$.
+\end{essex}
+
+\begin{essex}[1]{Counting eigenvalues}{argument-principle:par:eigenvalues}
+Let $A$ be an $n\times n$ matrix with characteristic polynomial
+$p(z)=\det(zI-A)$ and eigenvalues $\lambda_1,\dots,\lambda_n$, repeated
+according to their algebraic multiplicity. Then
+\[
+  \frac{p'(z)}{p(z)}=\sum_{j=1}^n\frac1{z-\lambda_j}
+  =\operatorname{tr}\bigl((zI-A)^{-1}\bigr) .
+\]
+So, if no eigenvalue lies on a circle $\Gamma$, the integral
+$\frac1{2\pi i}\int_\Gamma\operatorname{tr}((zI-A)^{-1})\dd z$ is the number of
+eigenvalues inside $\Gamma$, counted with multiplicity.
+
+For $A=\begin{bsmallmatrix}1/2&1\\0&2\end{bsmallmatrix}$ and the unit circle, the
+trace is $\frac1{z-1/2}+\frac1{z-2}$, and the integral gives $1+0=1$.
+\end{essex}
+
+\begin{esspitfall}
+\emph{Rouch\'e's inequality must be strict, and hold at every point of the
+contour.} Let $f(z)=z$ on the unit circle; $f$ has one zero in $\D$.
+\begin{itemize}
+  \item For $g(z)=z-2$, $\abs{f-g}=2>\abs f$, and $g$ has no zero in $\D$.
+  \item For $g(z)=\frac{z-1}2$, $\abs{f(z)-g(z)}=\frac{\abs{z+1}}2\le\abs{f(z)}$,
+        with equality only at $z=1$. But the zero of $g$ is $1$, on the circle:
+        $g$ has no zero in $\D$.
+\end{itemize}
+\end{esspitfall}
+
+\bookroom{14\baselineskip}
+\esssection{Local behaviour of holomorphic functions}
 
 \begin{essthm}[3]{Local mapping theorem}{argument-principle:thm:local}
-Let $f$ be holomorphic and non-constant on a disc around $z_0$, $w_0=f(z_0)$,
-and $m$ the order of the zero of $f-w_0$ at $z_0$. There are $\rho,\delta>0$
-such that for every $w\in\ball{w_0}\delta\setminus\{w_0\}$, the equation
-$f(z)=w$ has exactly $m$ solutions in $\ball{z_0}\rho$, all simple. Here
-$\rho$ can be taken as small as we like.
+Let $f$ be holomorphic and non-constant on a disc around $z_0$, let
+$w_0=f(z_0)$, and let $m\ge1$ be the order of the zero of $f-w_0$ at $z_0$.
+There are $\rho>0$ and $\delta>0$ such that
+\begin{itemize}
+  \item for every $w$ with $0<\abs{w-w_0}<\delta$, the equation $f(z)=w$ has
+        exactly $m$ solutions in $\ball{z_0}\rho$, all simple;
+  \item $z_0$ is the only solution of $f(z)=w_0$ in $\ball{z_0}\rho$.
+\end{itemize}
+Here $\rho$ can be taken as small as we like.
 
-Consequently $f$ is injective near $z_0$ if and only if $f'(z_0)\ne0$
-(\bk{argument-principle:cor:injective}).
+\inwords{near $z_0$, $f$ takes its values as $z\mapsto z^m$ does near $0$: $m$
+times each.}
 \end{essthm}
 
-\begin{essproof}[3]{Rouché on a small circle}{argument-principle:thm:local}
-Let $f$ be holomorphic and non-constant near $z_0$, $w_0=f(z_0)$, and $m$ the
-order of the zero of $f-w_0$ at $z_0$. Choose $\rho$ so that $f$ is
-holomorphic near $\cball{z_0}\rho$ and $f\ne w_0$, $f'\ne0$ on
-$0<\abs{z-z_0}\le\rho$ (zeros are isolated). Let
-$\delta=\min_{\abs{z-z_0}=\rho}\abs{f-w_0}>0$. For $\abs{w-w_0}<\delta$, on
-the circle $\abs{(f-w)-(f-w_0)}<\abs{f-w_0}$, so $f-w$ has $m$ zeros in
-$\ball{z_0}\rho$ by Rouché; for $w\ne w_0$ none is $z_0$, and $f'\ne0$ at the
-others, so they are simple.
+\begin{essproof}[2]{Rouch\'e's theorem on a small
+circle}{argument-principle:thm:local}
+Let $f$ be holomorphic and non-constant on a disc around $z_0$, $w_0=f(z_0)$,
+and $m$ the order of the zero of $f-w_0$ at $z_0$.
+
+\emph{Step 1: the choice of $\rho$.} The zeros of $f-w_0$ and of $f'$ are
+isolated. So, for every small $\rho>0$, $f(z)\ne w_0$ and $f'(z)\ne0$ for
+$0<\abs{z-z_0}\le\rho$.
+
+\emph{Step 2: the choice of $\delta$.} Let
+$\delta=\min_{\abs{z-z_0}=\rho}\abs{f(z)-w_0}$; this minimum is positive.
+
+\emph{Step 3: counting.} Let $\abs{w-w_0}<\delta$. On the circle
+$\abs{z-z_0}=\rho$,
+\[
+  \abs{(f(z)-w)-(f(z)-w_0)}=\abs{w-w_0}<\delta\le\abs{f(z)-w_0} .
+\]
+By Rouch\'e's theorem, $f-w$ has in $\ball{z_0}\rho$ as many zeros as $f-w_0$:
+$m$, counted with order.
+
+\emph{Step 4: the zeros are simple.} If $w\ne w_0$, a zero of $f-w$ is not
+$z_0$, so $f'\ne0$ there.
 \end{essproof}
 
+\begin{essex}[1]{The order depends on the point}{argument-principle:ex:cos}
+Let $f=\cos$.
+\begin{itemize}
+  \item At $0$, $\cos z-1=-\frac{z^2}2+\cdots$ has a zero of order $m=2$. So each
+        value $w\ne1$ close to $1$ is taken exactly twice near $0$:
+        $\cos z=0.99$ at $z\approx\pm0.1415$, and $\cos z=1.01$ at
+        $z\approx\pm0.1413\,i$.
+  \item At $\frac\pi2$, $f'(\frac\pi2)=-1\ne0$, so $m=1$: each value close to $0$
+        is taken exactly once near $\frac\pi2$.
+\end{itemize}
+\end{essex}
+
+\begin{essthm}[2]{Local injectivity}{argument-principle:cor:injective}
+Let $f$ be holomorphic on a disc around $z_0$. Then $f$ is injective on some
+neighbourhood of $z_0$ if and only if
+\[
+  f'(z_0)\ne0 .
+\]
+\emph{Reason.} If $f'(z_0)\ne0$, the zero of $f-f(z_0)$ at $z_0$ is simple, and
+the local mapping theorem gives exactly one solution for each value close to
+$f(z_0)$. If $f'(z_0)=0$, $f$ is constant near $z_0$, or takes each value close
+to $f(z_0)$, and different from it, at $m\ge2$ points.
+\end{essthm}
+
+\begin{essthm}[2]{Normal form, and multiplication of
+angles}{argument-principle:prop:normal-form}
+Let $f$ be holomorphic and non-constant on a disc around $z_0$, let
+$w_0=f(z_0)$, and let $m$ be the order of the zero of $f-w_0$ at $z_0$.
+\begin{enumerate}
+  \item On a disc around $z_0$ there is an injective holomorphic function
+        $\varphi$ with $\varphi(z_0)=0$, $\varphi'(z_0)\ne0$ and
+        \[
+          f(z)=w_0+\varphi(z)^m .
+        \]
+  \item If two smooth curves leave $z_0$ with non-zero derivatives, at the angle
+        $\alpha$, their images leave $w_0$ at the angle $m\alpha$, modulo $2\pi$.
+\end{enumerate}
+\emph{Reason for (i).} Write $f(z)-w_0=(z-z_0)^mh(z)$ with $h(z_0)\ne0$. On a
+small disc $h$ has a holomorphic $m$-th root $k$; take
+$\varphi(z)=(z-z_0)k(z)$.
+\end{essthm}
+
+\begin{essex}[1]{Angles doubled at a zero of the
+derivative}{argument-principle:par:angles}
+Let $f(z)=z^2+z^3=z^2(1+z)$ and $z_0=0$; here $m=2$. On a small disc around $0$,
+$f=\varphi^2$ with $\varphi(z)=z(1+z)^{1/2}$, where the power is the principal
+one.
+
+The segments $\gamma_1(t)=t$ and $\gamma_2(t)=te^{i\pi/4}$ leave $0$ at the angle
+$\frac\pi4$. Their images
+\[
+  f(\gamma_1(t))=t^2+t^3,\qquad f(\gamma_2(t))=it^2+e^{3i\pi/4}t^3
+\]
+leave $0$ in the directions of $1$ and $i$: at the angle $\frac\pi2$.
+\end{essex}
+
 \begin{essthm}[3]{Open mapping theorem}{argument-principle:thm:open}
-A non-constant holomorphic function on a domain $U\subseteq\C$ is an
-open map: it sends open subsets of $U$ to open subsets of $\C$.
+Let $f$ be a non-constant holomorphic function on a domain $U\subseteq\C$. Then
+$f$ is an open map: for every open set $V\subseteq U$, the image $f(V)$ is open
+in $\C$.
+
+\emph{Reason.} Let $z_0\in V$ and $w_0=f(z_0)$. By the identity theorem $f$ is
+not constant near $z_0$. So, by the local mapping theorem, every $w$ in some disc $\ball{w_0}\delta$ is a value of $f$ on a small disc
+around $z_0$ contained in $V$. So $\ball{w_0}\delta\subseteq f(V)$.
+
+\emph{Consequence.} This proves the maximum modulus principle again: an open set
+that contains $w_0$ contains points of modulus larger than $\abs{w_0}$.
 \end{essthm}
 
 \begin{essthm}[3]{Inverse functions}{argument-principle:thm:inverse}
 Let $f$ be holomorphic and injective on an open set $U\subseteq\C$. Then
-$f'(z)\ne0$ for all $z\in U$, $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is
-holomorphic with $(f^{-1})'(w)=1/f'(f^{-1}(w))$. If $\cball{z_0}\rho \subseteq
-U$, then for $w\in f(\ball{z_0}\rho)$, $f^{-1}(w)=\frac1{2\pi
-i}\int_{C(z_0;\rho)}\frac{zf'(z)}{f(z)-w}\dd z$.
+\begin{itemize}
+  \item $f'(z)\ne0$ for every $z\in U$;
+  \item $f(U)$ is open, and $f^{-1}\colon f(U)\to U$ is holomorphic, with
+        \[
+          (f^{-1})'(w)=\frac1{f'(f^{-1}(w))}\qquad\text{for }w\in f(U) ;
+        \]
+  \item if $\cball{z_0}\rho\subseteq U$, then for $w\in f(\ball{z_0}\rho)$
+        \[
+          f^{-1}(w)=\frac1{2\pi i}\int_{C(z_0;\rho)}
+          \frac{z\,f'(z)}{f(z)-w}\dd z .
+        \]
+\end{itemize}
+\emph{Reasons.} Injectivity gives $f'\ne0$ (local injectivity) and, with the open
+mapping theorem, the continuity of $f^{-1}$; the inverse of a holomorphic
+function is holomorphic where it is continuous and $f'\ne0$. The integral is the argument principle for
+$f-w$ with the factor $g(z)=z$: it gives the only zero of $f-w$ in the disc.
 \end{essthm}
 
-\begin{essthm}[2]{Hurwitz}{argument-principle:thm:hurwitz}
-Let $U$ be a domain and $f_n\in\Hol(U)$ converge to $f$ uniformly on
-compact subsets of $U$. If $\cball cr\subseteq U$ and $f$ has no zero on the
-circle $C(c;r)$, then for large $n$, $f_n$ and $f$
-have the same number of zeros in $\ball cr$, counted with order.
-Consequently: if no $f_n$ has a zero in $U$, then $f$ has no zero in $U$
-or is identically zero; if every $f_n$ is injective on $U$, then $f$ is
-injective or constant.
-\end{essthm}
+\begin{essex}[1]{Two inverses}{argument-principle:ex:inverse}
+\begin{itemize}
+  \item The function $f(z)=z^2$ is injective on the half-plane $\{\Re z>0\}$. Its
+        image is the slit plane $\C\setminus(-\infty,0]$, and $f^{-1}$ is the
+        principal square root, with $(f^{-1})'(w)=\frac1{2\sqrt w}$.
+  \item For $f(z)=2z+1$, the integrand
+        $\frac{z\,f'(z)}{f(z)-w}=\frac{2z}{2z+1-w}$ has the only pole
+        $a=\frac{w-1}2$, with residue $a$. So the integral formula gives
+        $f^{-1}(w)=\frac{w-1}2$.
+\end{itemize}
+\end{essex}
 
 \begin{esspitfall}
-\begin{tight}
-  \item $f'\ne0$ everywhere does not make $f$ injective: $e^z$ has
-        $e^{z+2\pi i}=e^z$. It gives only local injectivity (with $m=1$ in
-        the local mapping theorem; book
-        p.~\pageref*{book-argument-principle:local-global}).
-  \item Near a zero of $f'$ the map is $m$-to-one, with $m\ge2$: $z^2$ takes
-        each $w\ne0$ near $0$ twice near $0$, and $\cos$ takes each $w\ne1$
-        near $1$ twice near $0$. Angles are multiplied by $m$.
-  \item In a limit, zeros can escape through the boundary: on $\D$, the
-        functions $z-(1-\frac1n)$ have a zero, their limit $z-1$ has none.
-\end{tight}
+\begin{itemize}
+  \item \emph{A derivative without zeros gives only local injectivity.} For
+        $f(z)=e^z$, $f'(z)\ne0$ everywhere, but $e^{z+2\pi i}=e^z$.
+  \item \emph{Real functions are different.} The function $x\mapsto x^2$ maps
+        $(-1,1)$ onto $[0,1)$, which is not open in $\R$. The function
+        $x\mapsto x^3$ is injective on $\R$ although its derivative is $0$ at
+        $0$; but $z\mapsto z^3$ is not injective near $0$ in $\C$.
+  \item \emph{The open mapping theorem needs a domain.} On the union of two
+        disjoint discs, the function equal to $z$ on the first and to $0$ on the
+        second is holomorphic and not constant, but the image of the second disc
+        is one point.
+\end{itemize}
+\end{esspitfall}
+
+\bookroom{14\baselineskip}
+\esssection{Hurwitz's theorem}
+
+\begin{essthm}[2]{Hurwitz}{argument-principle:thm:hurwitz}
+Let $U$ be a domain, and let $f_n$, $n\ge1$, be holomorphic on $U$ and converge
+to $f$ uniformly on every compact subset of $U$.
+
+If $\cball cr\subseteq U$ and $f$ has no zero on the circle $\abs{z-c}=r$, then
+for all large $n$, $f_n$ and $f$ have the same number of zeros in $\ball cr$,
+counted with order.
+
+Consequently:
+\begin{enumerate}
+  \item if no $f_n$ has a zero in $U$, then $f$ has no zero in $U$, or $f$ is
+        identically zero;
+  \item if every $f_n$ is injective on $U$, then $f$ is injective on $U$, or $f$
+        is constant.
+\end{enumerate}
+\end{essthm}
+
+\begin{essproof}[1]{Rouch\'e's theorem for large
+$n$}{argument-principle:thm:hurwitz}
+Let $f_n$ be holomorphic on a domain $U$, and $f_n\to f$ uniformly on every
+compact subset of $U$. By the theorem of Weierstrass, $f$ is holomorphic.
+
+\emph{Step 1: the same number of zeros.} Let $f$ have no zero on the circle
+$\abs{z-c}=r$, where $\cball cr\subseteq U$, and let $\eps>0$ be the minimum of
+$\abs f$ on it. For large $n$, $\abs{f_n-f}<\eps\le\abs f$ on the circle; apply
+Rouch\'e's theorem.
+
+\emph{Step 2: functions without zeros.} If $f$ is not identically zero and
+$f(c)=0$, the zero $c$ is isolated. By Step~1 on a small circle around $c$,
+$f_n$ has a zero near $c$ for large $n$.
+
+\emph{Step 3: injective functions.} Suppose that $f(a)=f(b)$ with $a\ne b$ and
+that $f$ is not constant. On the domain $U\setminus\{b\}$ the functions
+$f_n-f_n(b)$ have no zero, and converge to $f-f(b)$, which has the zero $a$ and
+is not identically zero. This contradicts Step~2.
+\end{essproof}
+
+\begin{esspitfall}
+\begin{itemize}
+  \item \emph{The exceptional cases occur.} On $\D$ the functions $\frac{e^z}n$ have no
+        zero and converge to $0$; the functions $\frac zn$ are injective and
+        converge to the constant $0$.
+  \item \emph{Zeros can escape through the boundary.} On $\D$ the function
+        $z-(1-\frac1n)$ has the zero $1-\frac1n$, but the limit $z-1$ has none.
+  \item \emph{On the real line zeros can appear in the limit}: $x^2+\frac1n$ has
+        no real zero, and the limit $x^2$ has one. In $\C$ the zeros
+        $\pm\frac i{\sqrt n}$ of $z^2+\frac1n$ tend to the double zero $0$.
+\end{itemize}
 \end{esspitfall}
 
 \begin{essexercises}
-\begin{tight}
-  \item \exr{argument-principle:exr:count}: $z^7-4z^3+z-1$ has $3$ zeros
-        in $\ball01$ and $7$ in $\ball02$; $e^z-3z$ has exactly one zero
-        in $\ball01$, and it is real (\stars{3}).
+\begin{itemize}
+  \item \exr{argument-principle:exr:count}: $z^7-4z^3+z-1$ has $3$ zeros in
+        $\ball01$ and $7$ in $\ball02$; $e^z-3z$ has exactly one zero in
+        $\ball01$, and this zero is real (\stars{3}).
   \item \exr{argument-principle:exr:fixed}: if $f$ is holomorphic on a
-        neighbourhood of $\cball01$ and $\abs f<1$ on the unit circle, $f$ has
-        exactly one fixed point in $\D$ (\stars{2}).
-  \item \exr{argument-principle:exr:open-max}: from the open mapping
-        theorem, the maximum modulus principle, and $f$ holomorphic on a domain
-        $U$ is constant if $\Re f$ has a local maximum or if $f(U)$ lies
-        on a line or a circle (\stars{1}).
-  \item \exr{argument-principle:exr:ar}: all the zeros of
-        $z^n-\phi_1z^{n-1}-\dots-\phi_n$ lie in $\ball01$ (the
-        autoregressive model with coefficients $\phi_k$ is stationary)
-        when $\sum\abs{\phi_k}<1$, a condition that is not necessary
+        neighbourhood of $\cball01$ and $\abs{f(z)}<1$ for $\abs z=1$, then $f$
+        has exactly one fixed point in $\D$: compare $f(z)-z$ with $-z$
+        (\stars{2}).
+  \item \exr{argument-principle:exr:open-max}: consequences of the open mapping
+        theorem: the maximum modulus principle; and a holomorphic function $f$ on
+        a domain $U$ is constant if $\Re f$ has a local maximum, or if $f(U)$
+        lies on a line or a circle (\stars{2}).
+  \item \exr{argument-principle:exr:ar}: if $\sum_k\abs{\phi_k}<1$, all the zeros
+        of $z^n-\phi_1z^{n-1}-\dots-\phi_n$ lie in $\ball01$; so the
+        autoregressive model with these coefficients is stationary. The condition
+        is not necessary (\stars{1}).
+\end{itemize}
+\end{essexercises}
+
+\begin{essexercises}
+\begin{itemize}
+  \item \exr{argument-principle:exr:partial-sums}: for every $R>0$, the partial
+        sum $\sum_{k=0}^n\frac{z^k}{k!}$ of $e^z$ has no zero in $\ball0R$ for
+        $n$ large enough, by Hurwitz's theorem; its $n$ zeros leave every disc
         (\stars{1}).
-  \item \exr{argument-principle:exr:partial-sums}: for every $R>0$, the
-        partial sum $\sum_{k=0}^n\frac{z^k}{k!}$ of $e^z$ has no zero in
-        $\ball0R$ for $n$ large enough.
-  \item \exr{argument-principle:exr:lagrange}: Lagrange inversion: for
-        $\varphi$ holomorphic near $0$ with $\varphi(0)\ne0$, the
-        inverse $z(w)$ of $z/\varphi(z)$ near $0$ has
-        $[w^n]z(w)=\frac1n[z^{n-1}]\varphi(z)^n$ for $n\ge1$, where
-        $[w^n]$ is the coefficient of $w^n$; so the solution of $z=we^z$
-        near $0$ is $z(w)=\sum_{n\ge1}\frac{n^{n-1}}{n!}w^n$ (\stars{1}).
-  \item \exr{argument-principle:exr:sums}: for a polynomial $p$ with
-        zeros $z_1,\dots,z_n$ (repeated according to order) in
-        $\ball0R$, $\frac1{2\pi i}\int_{C(0;R)}z^k\frac{p'(z)}{p(z)}\dd
-        z=\sum_jz_j^k$ for $k\ge0$; for $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$
-        this gives $\sum_jz_j=-a_{n-1}$.
-\end{tight}
+  \item \exr{argument-principle:exr:lagrange} (Lagrange inversion): let $\varphi$
+        be holomorphic near $0$ with $\varphi(0)\ne0$. The inverse $z(w)$ of
+        $z\mapsto\frac z{\varphi(z)}$ near $0$, with $z(0)=0$, satisfies for
+        $n\ge1$
+        \[
+          [w^n]\,z(w)=\frac1n\,[z^{n-1}]\,\varphi(z)^n ,
+        \]
+        where $[w^n]$ denotes the coefficient of $w^n$. So the solution of
+        $z=we^z$ near $0$ is $z(w)=\sum_{n\ge1}\frac{n^{n-1}}{n!}w^n$
+        (\stars{1}).
+  \item \exr{argument-principle:exr:sums}: for a polynomial $p$ with the zeros
+        $z_1,\dots,z_n$, repeated according to order, all in $\ball0R$, and
+        $k\ge0$,
+        $\frac1{2\pi i}\int_{C(0;R)}z^k\,\frac{p'(z)}{p(z)}\dd z=\sum_jz_j^k$.
+        For $p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ this gives
+        $\sum_jz_j=-a_{n-1}$ (\stars{1}).
+\end{itemize}
 \end{essexercises}
