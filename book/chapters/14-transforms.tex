@@ -6,14 +6,16 @@
 \begin{chapterintro}
 Integral transforms turn differentiation into multiplication and convolution
 into products, and they are inverted by integrals. Complex analysis is the
-natural tool for them. If $f$ extends holomorphically to a strip, its Fourier
+natural tool for them. If $f$ extends to a holomorphic function on a strip
+around $\R$ that decays like $\frac1{1+x^2}$ there, its Fourier
 transform decays exponentially, and Fourier inversion and the Poisson
 summation formula follow by moving contours and computing residues. A
-function whose Fourier transform has compact support is entire (Paley--Wiener).
+function whose Fourier transform has compact support extends to an entire
+function (Paley--Wiener).
 The Laplace transform of a function of exponential order is holomorphic in a
-half-plane, and the Bromwich inversion integral is evaluated by residues,
-which is how linear differential equations with constant coefficients are
-solved. The $z$-transform is the discrete analogue: a Laurent series at $\infty$
+half-plane, and for a rational transform the Bromwich inversion integral is
+evaluated by residues, which is how linear differential equations with
+constant coefficients are solved. The $z$-transform is the discrete analogue: a Laurent series at $\infty$
 whose coefficients are recovered by residues, and which solves linear
 recurrences.
 
@@ -60,7 +62,7 @@ Fourier analysis have short proofs by contour integration.
 \begin{definition}[The class $\mathcal F_a$]
 \label{transforms:def:class}
 For $a>0$ let $S_a=\{z:\abs{\Im z}<a\}$. The class $\mathcal F_a$ (for
-``Fourier'', at width $a$) consists of the functions $f$ holomorphic on
+``Fourier'', at half-width $a$) consists of the functions $f$ holomorphic on
 $S_a$ for which there is $A>0$ with
 \[
   \abs{f(x+iy)}\le\frac A{1+x^2}\qquad(x+iy\in S_a).
@@ -73,21 +75,28 @@ from left to right.
 transform $\Four$.) The bound $\frac A{1+x^2}$ is chosen because it is
 integrable over each horizontal line, with
 $\int_{-\infty}^\infty\frac{A\dd x}{1+x^2}=\pi A$, and because it is the
-same on all the lines $L_y$ of the strip; any integrable bound of this
-kind would do. If $a'<a$ then $\mathcal F_a\subseteq\mathcal F_{a'}$
+same on all the lines $L_y$ of the strip. Any bound $B(\abs x)$ with $B$
+decreasing and integrable on $[0,\infty)$ would do, with
+$\int_{-\infty}^\infty B(\abs x)\dd x$ in place of $\pi A$ below.
+
+If $0<b<a$, then $\mathcal F_a\subseteq\mathcal F_b$
 (restrict $f$ to the narrower strip).
 
 \begin{example}[Members of $\mathcal F_a$]
 \label{transforms:ex:class}
 (a) $e^{-z^2}$ is in every $\mathcal F_a$, since
 $\abs{e^{-z^2}}=e^{y^2-x^2}\le e^{a^2}e^{-x^2}$ and $e^{-x^2}(1+x^2)$ is
-bounded. (b) $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$. Indeed, for
+bounded.
+
+(b) $\frac1{1+z^2}$ is in $\mathcal F_a$ for $a<1$. Indeed, for
 $\abs y<a<1$, $\abs{y\mp1}\ge1-a$, so
 $\abs{z\mp i}^2=x^2+(y\mp1)^2\ge x^2+(1-a)^2\ge(1-a)^2(1+x^2)$ (as
 $(1-a)^2\le1$); multiplying the two bounds,
 $\abs{1+z^2}=\abs{z-i}\abs{z+i}\ge(1-a)^2(1+x^2)$. It is not in
 $\mathcal F_1$: it is unbounded near the points $\pm i$ of the boundary of
-$S_1$. (c) $\frac1{\cosh\pi z}$
+$S_1$.
+
+(c) $\frac1{\cosh\pi z}$
 is in $\mathcal F_a$ for $a<\frac12$. Indeed, for $w=u+iv$, the definitions
 give $\cosh w\cosh\bar w=\frac12\bigl(\cosh(w+\bar w)+\cosh(w-\bar
 w)\bigr)=\frac12(\cosh2u+\cos2v)$, and $\cosh2u=1+2\sinh^2u$,
@@ -116,7 +125,11 @@ together; \cref{transforms:lem:shift} is the extreme case.
 Let $f\in\mathcal F_a$, $0\le b<a$, and $\xi\in\R$. Then
 $\hat f(\xi)=\int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$,
 and $\hat f(\xi)=\int_{L_b}f(z)e^{-iz\xi}\dd z$ if
-$\xi\le0$. Consequently $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
+$\xi\le0$. Consequently $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$ for every
+$b<a$, where $A$ is the constant of \cref{transforms:def:class}; hence
+\[
+  \abs{\hat f(\xi)}\le\pi Ae^{-a\abs\xi}.
+\]
 \end{lemma}
 
 \begin{proof}
@@ -152,20 +165,39 @@ $\abs{g(x-ib)}\le\frac A{1+x^2}e^{-b\xi}$. In the limit,
   \abs{\hat f(\xi)}\le
   e^{-b\xi}\int_{-\infty}^\infty\frac A{1+x^2}\dd x=\pi Ae^{-b\xi}.
 \]
-\emph{Case $\xi\le0$.} Now $\abs{e^{-iz\xi}}=e^{y\xi}\le1$ for $y\ge0$.
-The same argument with the rectangle of vertices $-N,N,N+ib,-N+ib$ moves
-the line up to $L_b$, where $\abs{e^{-iz\xi}}=e^{b\xi}=e^{-b\abs\xi}$.
+\emph{Case $\xi\le0$.} Now $\abs{e^{-iz\xi}}=e^{y\xi}\le1$ for $y\ge0$, and
+we move the line up. This is the first case, applied to the function
+$f_1(z)=f(-z)$, which is in $\mathcal F_a$ with the same constant $A$, and to
+$-\xi\ge0$. Indeed, substituting $x=-u$,
+\[
+  \hat f(\xi)=\int_{-\infty}^\infty f(-u)e^{iu\xi}\dd u=\hat f_1(-\xi)
+  =\int_{-\infty}^\infty f_1(u-ib)e^{i(u-ib)\xi}\dd u,
+\]
+and with $u=-x$, $f_1(u-ib)=f(x+ib)$ and $e^{i(u-ib)\xi}=e^{-i(x+ib)\xi}$, so
+\[
+  \hat f(\xi)=\int_{-\infty}^\infty f(x+ib)e^{-i(x+ib)\xi}\dd x
+  =\int_{L_b}f(z)e^{-iz\xi}\dd z .
+\]
+The bound is $\abs{\hat f(\xi)}=\abs{\hat f_1(-\xi)}\le\pi Ae^{-b(-\xi)}
+=\pi Ae^{-b\abs\xi}$.
+
+\emph{The last bound.} The constant $A$ does not depend on $b$. Letting
+$b\to a$ in $\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$ gives
+$\abs{\hat f(\xi)}\le\pi Ae^{-a\abs\xi}$.
 \end{proof}
 
 \begin{intuition}
 The wider the strip in which $f$ is holomorphic (with the decay
-condition), the faster $\hat f$ decays: every $b<a$ gives a bound
-$e^{-b\abs\xi}$. The bound cannot be improved in general. For
-$f(z)=\frac1{1+z^2}$, which is in $\mathcal F_a$ exactly for $a<1$, the
-lemma gives $\abs{\hat f(\xi)}\le\pi A_be^{-b\abs\xi}$ for every $b<1$
-(with a constant $A_b$ depending on $b$), and the true value is
-$\hat f(\xi)=\pi e^{-\abs\xi}$: the rate $1$ is the distance from the
-real axis to the poles $\pm i$. For the Gaussian $e^{-z^2/2}$, in every
+condition), the faster the decay that is guaranteed for $\hat f$: the rate is
+the half-width $a$ of the strip.
+
+No larger rate holds for the whole class $\mathcal F_a$. For $\rho>a$ the
+function $f(z)=\frac1{\rho^2+z^2}$ is in $\mathcal F_a$, and
+$\hat f(\xi)=\frac\pi\rho e^{-\rho\abs\xi}$ (substitute $x=\rho u$ in the
+case $\rho=1$); its rate $\rho$ is the distance from the real axis to
+the poles $\pm i\rho$, and $\rho$ can be as close to $a$ as we like.
+
+For the Gaussian $e^{-z^2/2}$, in every
 $\mathcal F_a$, $\hat f$ decays faster than every exponential.
 \end{intuition}
 
@@ -260,12 +292,18 @@ $\int_0^\infty e^{-iw\xi}\dd\xi=\bigl[\frac{e^{-iw\xi}}{-iw}
   =\int_\R\frac{f(u-ib)}{i(u-ib-x)}\dd u
   =\frac1i\int_{L_{-b}}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
 \]
-\emph{The part $\xi<0$.} In the same way, with the line $L_b$ and
-$\int_{-\infty}^0e^{-iw\xi}\dd\xi=-\frac1{iw}$ for $\Im w>0$ (now
-$w=u+ib-x$),
+\emph{The part $\xi<0$.} By the lemma,
+$\hat f(\xi)=\int_\R f(u+ib)e^{-i(u+ib)\xi}\dd u$. For a complex number $w$
+with $\Im w>0$, $\abs{e^{-iw\xi}}=e^{\xi\Im w}\to0$ as $\xi\to-\infty$, and
+$\int_{-\infty}^0e^{-iw\xi}\dd\xi=\bigl[\frac{e^{-iw\xi}}{-iw}
+\bigr]_{-\infty}^0=-\frac1{iw}$. The modulus of
+$f(u+ib)e^{-i(u+ib-x)\xi}$ is at most $\frac A{1+u^2}e^{b\xi}$, which is
+integrable on $\R\times(-\infty,0)$; so, by Fubini's theorem and with
+$w=u+ib-x$ (imaginary part $b>0$),
 \[
-  \int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi=
-  -\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
+  \int_{-\infty}^0\hat f(\xi)e^{ix\xi}\dd\xi
+  =-\int_\R\frac{f(u+ib)}{i(u+ib-x)}\dd u
+  =-\frac1i\int_{L_b}\frac{f(\zeta)}{\zeta-x}\dd\zeta.
 \]
 \emph{Adding.}
 $\int_\R\hat f(\xi)e^{ix\xi}\dd\xi=\frac1i\bigl(\int_{L_{-b}}
@@ -376,17 +414,17 @@ summation gives, with the geometric series of ratio $e^{-2\pi}$,
 The left side converges slowly (its terms decrease like $n^{-2}$), the
 right side very fast ($e^{-2\pi}\approx0.0019$): the first three terms
 $n=0,\pm1$ already give $\pi(1+2e^{-2\pi})\approx3.1533$. Trading a slowly
-convergent sum for a rapidly convergent one is the typical use of the
+convergent sum for a rapidly convergent one is a typical use of the
 formula.
 
 
 Applied to Gaussians, Poisson summation gives the transformation law of the
-theta function (\cref{transforms:exr:theta}), the starting point of Riemann's
-proof of the functional equation of $\zeta$.
+theta function (\cref{transforms:exr:theta}), the starting point of one of
+Riemann's two proofs of the functional equation of $\zeta$.
 
 \begin{theorem}[Paley--Wiener, easy half]
 \label{transforms:thm:paley-wiener}
-Let $g$ be continuous on $[-M,M]$ and
+Let $M>0$, let $g\colon[-M,M]\to\C$ be continuous and
 $f(z)=\frac1{2\pi}\int_{-M}^Mg(\xi)e^{iz\xi}\dd\xi$. Then $f$ is entire, and
 $\abs{f(x+iy)}\le\frac{\norm g_1}{2\pi}e^{M\abs y}$,
 where $\norm g_1=\int_{-M}^M\abs g$.
@@ -404,8 +442,9 @@ $\abs{f(z)}\le\frac1{2\pi}\int_{-M}^M\abs{g(\xi)}e^{M\abs y}\dd\xi
 For example, $g=1$ on $[-M,M]$ gives
 $f(z)=\frac1{2\pi}\int_{-M}^Me^{iz\xi}\dd\xi
 =\frac{e^{iMz}-e^{-iMz}}{2\pi iz}=\frac{\sin Mz}{\pi z}$ (with value
-$\frac M\pi$ at $0$): an entire function, bounded on $\R$, that grows
-like $e^{M\abs y}$ in the imaginary directions.
+$\frac M\pi$ at $0$): an entire function, bounded on $\R$, whose value at
+$iy$, $y\ne0$, is $\frac{\sinh My}{\pi y}$, about
+$\frac{e^{M\abs y}}{2\pi\abs y}$ for large $\abs y$.
 
 \begin{definition}[Exponential type]
 \label{transforms:def:type}
@@ -413,33 +452,46 @@ An entire function $F$ has \emph{exponential type} $M\ge0$ if there is $C$
 with $\abs{F(z)}\le Ce^{M\abs z}$ for all $z\in\C$.
 \end{definition}
 
+(Many books ask for less: for every $\eps>0$ a constant $C_\eps$ with
+$\abs{F(z)}\le C_\eps e^{(M+\eps)\abs z}$. The function $F(z)=ze^z$ has type
+$1$ in this wider sense, but not in the sense of the definition, since
+$\abs{F(x)}e^{-x}=x$ is unbounded for $x>0$.)
+
 Since $e^{M\abs y}\le e^{M\abs z}$, the function $f$ of
 \cref{transforms:thm:paley-wiener} has exponential type $M$. This applies
 to \emph{band-limited} signals. Let $f$ be continuous and integrable on
-$\R$, with a Fourier transform $\hat f$ that is continuous and vanishes
-outside $[-M,M]$. Then $f$ and $\hat f$ are both integrable, and the
+$\R$, with a Fourier transform $\hat f$ that vanishes
+outside $[-M,M]$. The function $\hat f$ is continuous (dominated convergence,
+with the bound $\abs f$), so $f$ and $\hat f$ are both integrable, and the
 Fourier inversion theorem for such functions gives
 $f(x)=\frac1{2\pi}\int_{-M}^M\hat f(\xi)e^{ix\xi}\dd\xi$ for all real $x$
-(quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed., Chapter~9;
-we proved inversion only for the class $\mathcal F_a$). By
+(quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed., Theorem~9.11,
+or \distribbook{}, Theorem~11.10;
+we proved inversion only for the class $\mathcal F_a$).
+
+By
 \cref{transforms:thm:paley-wiener} with $g=\hat f$, the right side
 extends to an entire function of exponential type $M$. So a band-limited
 signal is the restriction to $\R$ of an entire function.
 
+\bookroom{9\baselineskip}
 \begin{pitfall}[A band-limited signal cannot be time-limited]
 By the identity theorem (\cref{cauchy-formula:thm:identity}), an entire
-function that vanishes on an interval of $\R$ is identically zero. So a
-band-limited signal $f\ne0$ cannot vanish on any interval: it cannot have
-compact support, and it cannot be zero before some starting time. A
+function that vanishes on an interval of $\R$ of positive length is
+identically zero. So a
+band-limited signal $f\ne0$ cannot vanish on any such interval: it cannot have
+compact support, and it cannot be zero before some starting time. A non-zero
 signal of finite duration always has frequencies outside every bounded
 band.
 \end{pitfall}
 
-The converse of \cref{transforms:thm:paley-wiener}, the full Paley--Wiener
-theorem, says
-that an entire function of exponential type $M$ that is integrable on $\R$ (in
-a suitable sense) has Fourier transform supported in $[-M,M]$; see Stein \&
-Shakarchi, Chapter~4.
+The converse of \cref{transforms:thm:paley-wiener}, the other half of the
+Paley--Wiener theorem, says
+that if $f$ is an entire function of exponential type $M$ and
+$\abs{f(x)}\le\frac A{1+x^2}$ for real $x$, then the Fourier transform of its
+restriction to $\R$ vanishes outside $[-M,M]$ (quoted; Stein \&
+Shakarchi, Chapter~4, Theorem~3.3, where the exponentials are
+$e^{2\pi ix\xi}$ and the type is $2\pi M$).
 
 % =====================================================================
 \section{The Laplace transform}
@@ -460,7 +512,8 @@ $\int_0^\infty Me^{-(\Re s-c)t}\dd t=\frac M{\Re s-c}$.
 \begin{definition}[Laplace transform]
 \label{transforms:def:laplace}
 Let $f\colon[0,\infty)\to\C$ be continuous and of \emph{exponential order} $c$:
-$\abs{f(t)}\le Me^{ct}$. Its Laplace transform is
+$\abs{f(t)}\le Me^{ct}$ for all $t\ge0$, with $c\in\R$ and some $M\ge0$. Its
+Laplace transform is
 $\Lap f(s)=F(s)=\int_0^\infty f(t)e^{-st}\dd t$ for $\Re s>c$.
 \end{definition}
 
@@ -475,31 +528,34 @@ the continuation of the transform, not the transform itself, outside
 the half-plane.
 
 \emph{Too much growth.} $f(t)=e^{t^2}$ is not of exponential order: for
-every real $s$, $e^{t^2-st}\to\infty$ as $t\to\infty$, so
-$\int_0^\infty e^{t^2}e^{-st}\dd t$ diverges for every $s$. Such a
-function has no Laplace transform.
+every complex $s$, $\abs{e^{t^2-st}}=e^{t^2-t\Re s}\to\infty$ as
+$t\to\infty$, so $\int_0^\infty e^{t^2}e^{-st}\dd t$ converges absolutely for
+no $s$. Such a function has no Laplace transform in the sense of
+\cref{transforms:def:laplace}.
 \end{pitfall}
 
 \begin{theorem}[Basic properties]
 \label{transforms:thm:laplace}
-Let $f,g$ be continuous of exponential order $c$, with transforms $F,G$.
+Let $f,g\colon[0,\infty)\to\C$ be continuous with
+$\abs{f(t)},\abs{g(t)}\le Me^{ct}$ for all $t\ge0$, and let $F,G$ be their
+transforms.
 \begin{enumerate}[label=(\roman*)]
   \item $F$ is holomorphic on $\{\Re s>c\}$,
   with $\abs{F(s)}\le\frac M{\Re s-c}$, and
         $F'(s)=-\Lap\bigl(tf(t)\bigr)(s)$.
   \item If $f$ is $C^1$ and $f'$ has exponential
-  order $c$, then $\Lap(f')(s)=sF(s)-f(0)$.
-  \item The convolution $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ has exponential order
-        $c'$ for every $c'>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
-  \item $\Lap\bigl(e^{at}f(t)\bigr)(s)=F(s-a)$ for $\Re s>c+\Re a$.
+  order $c$, then $\Lap(f')(s)=sF(s)-f(0)$ for $\Re s>c$.
+  \item The convolution $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ is continuous, has
+        exponential order
+        $d$ for every $d>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
+  \item For $a\in\C$, $\Lap\bigl(e^{at}f(t)\bigr)(s)=F(s-a)$ for
+        $\Re s>c+\Re a$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Let $M$ be a constant with $\abs{f(t)},\abs{g(t)}\le Me^{ct}$.
-
 (i) For $n\ge1$ let $F_n(s)=\int_0^nf(t)e^{-st}\dd t$. The integrand is
-continuous on $[0,n]\times\C$ and entire in $s$, with continuous
+continuous on $[0,n]\times\C$ and entire in $s$, with the
 derivative $-tf(t)e^{-st}$; therefore, by \cref{entire:lem:integral},
 $F_n$ is entire and $F_n'(s)=-\int_0^ntf(t)e^{-st}\dd t$. Let
 $\sigma>c$. For $\Re s\ge\sigma$,
@@ -510,11 +566,16 @@ $\sigma>c$. For $\Re s\ge\sigma$,
 which does not depend on $s$ and tends to $0$: $F_n\to F$ uniformly on
 $\{\Re s\ge\sigma\}$. Every compact subset of $\{\Re s>c\}$ lies in such
 a half-plane; therefore, by \cref{cauchy-formula:thm:weierstrass}, $F$
-is holomorphic on $\{\Re s>c\}$ and $F_n'\to F'$. On the other hand
-$tf(t)$ is continuous of exponential order $c'$ for every $c'>c$ (since
-$t\le\frac1{e(c'-c)}e^{(c'-c)t}$), so
+is holomorphic on $\{\Re s>c\}$ and $F_n'\to F'$.
+
+On the other hand $tf(t)$ is continuous of exponential order $d$ for every
+$d>c$, because $t\le\frac1{e(d-c)}e^{(d-c)t}$: the maximum of
+$t\mapsto te^{-\lambda t}$, $\lambda>0$, is $\frac1{e\lambda}$, at
+$t=\frac1\lambda$. So its transform exists on $\{\Re s>c\}$, and
 $F_n'(s)=-\int_0^ntf(t)e^{-st}\dd t\to-\Lap(tf(t))(s)$ for $\Re s>c$.
-Hence $F'=-\Lap(tf(t))$. The bound is
+Hence $F'=-\Lap(tf(t))$.
+
+The bound is
 $\abs{F(s)}\le\int_0^\infty Me^{-(\Re s-c)t}\dd t=\frac M{\Re s-c}$.
 
 (ii) Let $\Re s>c$. Integrating by parts on $[0,R]$,
@@ -537,13 +598,13 @@ $g$ on $[0,T]$. So $f*g$ is continuous.
 
 \emph{Growth.}
 $\abs{(f*g)(t)}\le\int_0^tMe^{cu}Me^{c(t-u)}\dd u=M^2te^{ct}$, and for
-$c'>c$, $te^{-(c'-c)t}\le\frac1{e(c'-c)}$ (the maximum of
-$t\mapsto te^{-\lambda t}$ is $\frac1{e\lambda}$, at $t=\frac1\lambda$);
-so $\abs{(f*g)(t)}\le\frac{M^2}{e(c'-c)}e^{c't}$.
+$d>c$, $t\le\frac1{e(d-c)}e^{(d-c)t}$ as in (i);
+so $\abs{(f*g)(t)}\le\frac{M^2}{e(d-c)}e^{dt}$.
 
 \emph{The transform.} Let $\Re s>c$. The function
 $\abs{f(u)}\abs{g(t-u)}e^{-t\Re s}$ on $\{0\le u\le t\}$ has a finite
-integral, by the growth bound with some $c'\in(c,\Re s)$. So Fubini's
+integral: its integral in $u$ is at most $M^2te^{-(\Re s-c)t}$, which is
+integrable in $t$ on $[0,\infty)$. So Fubini's
 theorem allows us to exchange the integrals; then put $v=t-u$ in the
 inner integral, using $e^{-st}=e^{-su}e^{-s(t-u)}$:
 \begin{align*}
@@ -562,7 +623,7 @@ with the initial value as a correction; (iii) turns convolution into a
 product. These two rules are why the transform converts linear
 differential equations with constant coefficients into algebraic
 equations. Applying (ii) to $f'$ in place of $f$ (when $f$ is $C^2$ and
-$f''$ has exponential order $c$) gives the form used for second-order
+$f$, $f'$, $f''$ all have exponential order $c$) gives, for $\Re s>c$, the form used for second-order
 equations:
 \[
   \Lap(f'')(s)=s\Lap(f')(s)-f'(0)=s^2F(s)-sf(0)-f'(0).
@@ -587,21 +648,25 @@ $\Re s>0$,
   =\frac s{s^2+\omega^2},\\
   \Lap(\sin\omega t)&=\frac1{2i}\Bigl(\frac1{s-i\omega}-\frac1{s+i\omega}
   \Bigr)=\frac\omega{s^2+\omega^2}.
-\end{align*} More
-generally, for $\alpha>-1$ and $\Re s>0$,
+\end{align*}
+
+More generally, for real $\alpha>-1$ and $\Re s>0$,
 \[
   \int_0^\infty t^\alpha e^{-st}\dd t=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}
   \qquad\text{(principal power)}.
 \]
 For $-1<\alpha<0$, $t^\alpha$ is not continuous at $0$, so this is outside
 \cref{transforms:def:laplace}, but the integral converges absolutely since
-$t^\alpha$ is integrable near $0$ and $\abs{e^{-st}}=e^{-t\Re s}$. The left
-side is holomorphic on $\{\Re s>0\}$: on $\{\Re s\ge\sigma\}$, $\sigma>0$,
+$t^\alpha$ is integrable near $0$ and $\abs{e^{-st}}=e^{-t\Re s}$.
+
+The left side is holomorphic on $\{\Re s>0\}$: on $\{\Re s\ge\sigma\}$, $\sigma>0$,
 the functions $\int_{1/n}^nt^\alpha e^{-st}\dd t$ are holomorphic
 (\cref{entire:lem:integral}) and differ from it by at most
 $\int_0^{1/n}t^\alpha\dd t+\int_n^\infty t^\alpha e^{-\sigma t}\dd t\to0$,
 so they converge uniformly and the limit is holomorphic
-(\cref{cauchy-formula:thm:weierstrass}). For real $s>0$, the substitution
+(\cref{cauchy-formula:thm:weierstrass}).
+
+For real $s>0$, the substitution
 $u=st$ gives $s^{-\alpha-1}\int_0^\infty u^\alpha e^{-u}\dd
 u=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}}$. The right side is holomorphic on
 $\{\Re s>0\}$ too, so the two agree on this domain by the identity theorem
@@ -610,12 +675,12 @@ $\{\Re s>0\}$ too, so the two agree on this domain by the identity theorem
 
 \begin{theorem}[Inversion of rational transforms]
 \label{transforms:thm:bromwich}
-Let $F=P/Q$ be a rational function with $\deg P<\deg Q$, and let
+Let $P,Q$ be non-zero polynomials with $\deg P<\deg Q$, let $F=P/Q$, and let
 \[
   f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)\qquad(t\ge0),
 \]
 the sum over the poles $s_1,\dots,s_m$ of
-$F$. Then $f$ is continuous, of exponential
+$F$ in $\C$ (there is at least one). Then $f$ is continuous, of exponential
 order $c$ for every $c>\max\Re s_k$, $\Lap f=F$ on
 $\{\Re s>c\}$, and for every $\sigma>\max\Re s_k$ and
 $t>0$,
@@ -627,11 +692,12 @@ $t>0$,
 
 \begin{proof}
 \emph{Step 1: the inverse transform.}
-By partial fractions
+The function $F$ has a pole: otherwise $Q$ would divide $P$, which is
+impossible for $P\ne0$ and $\deg P<\deg Q$. By partial fractions
 (\cref{laurent:thm:rational,laurent:rem:partial-fractions}),
 $F(s)=\sum_{k,j}\frac{c_{kj}}{(s-s_k)^j}$, a
-finite sum with $j\ge1$ (no polynomial part, since
-$\deg P<\deg Q$). Since $e^{st}=e^{s_kt}\sum_i\frac{t^i(s-s_k)^i}{i!}$,
+finite sum with $j\ge1$ (no polynomial part and no constant, since
+$F(s)\to0$ as $\abs s\to\infty$). Since $e^{st}=e^{s_kt}\sum_i\frac{t^i(s-s_k)^i}{i!}$,
 the residue of $\frac{e^{st}}{(s-s_k)^j}$ at
 $s_k$ is $\frac{t^{j-1}}{(j-1)!}e^{s_kt}$,
 and the other terms have no pole at $s_k$. So
@@ -645,12 +711,14 @@ Fix $t>0$ and $\sigma>\max\Re s_k$. Close the segment
 $[\sigma-iR,\sigma+iR]$ by the half-circle
 $\alpha_R$ of centre $\sigma$ and radius $R$ in
 $\{\Re s\le\sigma\}$, traversed anticlockwise from $\sigma+iR$ to
-$\sigma-iR$ (\cref{transforms:fig:bromwich}). For $R>\abs{s_k-\sigma}$
-this closed contour $\Gamma_R$ winds once around every pole $s_k$: it
+$\sigma-iR$ (\cref{transforms:fig:bromwich}).
+
+For $R>\max_k\abs{s_k-\sigma}$
+this closed contour $\gamma_R$ winds once around every pole $s_k$: it
 shares $\alpha_R$ with the circle $C(\sigma;R)$, and the difference of the
 two is the closed contour formed by the segment and the right half of the
 circle, which lies in the convex set $\{\Re s>\Re s_k\}$, where
-$\frac1{s-s_k}$ is holomorphic; so $\wind{\Gamma_R}{s_k}=\wind{C(\sigma;R)}
+$\frac1{s-s_k}$ is holomorphic; so $\wind{\gamma_R}{s_k}=\wind{C(\sigma;R)}
 {s_k}=1$ (\cref{cauchy-theorem:thm:star,contour-integrals:ex:winding-circle}).
 By the residue theorem (\cref{residues:thm:residue}),
 \[
@@ -694,7 +762,7 @@ with $\xi=t>0$ and $g(w)=F(\sigma+iw)$), the right side tends to $0$.
   \node[bookexample, font=\small] at (-1.3,2.05) {$\alpha_R$};
   \node[bookpitfall, font=\small] at (-0.4,1.3) {$s_k$};
 \end{tikzpicture}
-\captionof{figure}{The contour $\Gamma_R$ of the proof of
+\captionof{figure}{The contour $\gamma_R$ of the proof of
 \cref{transforms:thm:bromwich}: the vertical segment from $\sigma-iR$ to
 $\sigma+iR$ (blue), to the right of all the poles $s_k$ of $F$ (red
 crosses), closed by the left half-circle $\alpha_R$ of centre $\sigma$
@@ -708,15 +776,25 @@ poles; it is used to compute the winding numbers.}
 
 The condition $t>0$ matters: on the left half-circle
 $\abs{e^{st}}=e^{t\Re s}\le e^{\sigma t}$, with strong decay far to the
-left, only when $t>0$. And $\deg P<\deg Q$ matters: for $F=1$ there is no
+left, only when $t>0$. At $t=0$ the formula can fail: for $F(s)=\frac1s$,
+$f(0)=1$, but for $\sigma>0$
+\[
+  \frac1{2\pi i}\int_{\sigma-iR}^{\sigma+iR}\frac{\dd s}s
+  =\frac{\Log(\sigma+iR)-\Log(\sigma-iR)}{2\pi i}
+  =\frac{2i\arctan\frac R\sigma}{2\pi i}\longrightarrow\frac12.
+\]
+
+The condition $\deg P<\deg Q$ matters too: for $F=1$ there is no
 continuous $f$ of exponential order at all with $\Lap f=1$
 (\cref{transforms:exr:laplace}), because a transform tends to $0$ as
 $\Re s\to\infty$ by \cref{transforms:thm:laplace}(i).
 
 In general, the Laplace transform is injective on continuous functions of
 exponential order (Lerch's theorem, which we do not prove; see Widder,
-\emph{The Laplace Transform}, Chapter~II), and the Bromwich
-integral inverts it under suitable conditions on $f$ (Eiderman, Theorem~9.6).
+\emph{The Laplace Transform}, Chapter~II, or \distribbook{},
+Corollary~16.11), and the Bromwich
+integral inverts it under suitable conditions on $f$ (Eiderman, Theorem~9.6,
+stated there without proof).
 
 \begin{example}[A differential equation]
 \label{transforms:ex:ode}
@@ -730,15 +808,18 @@ $\Lap(y'')=s^2Y-sy(0)-y'(0)=s^2Y-s$. The equation becomes
   (s^2Y-s)+3(sY-1)+2Y=0,\qquad\text{so}\qquad
   Y(s)=\frac{s+3}{s^2+3s+2}=\frac{s+3}{(s+1)(s+2)}.
 \]
-By \cref{transforms:thm:bromwich}, the function with this transform is
+By \cref{transforms:thm:bromwich}, a function with this transform is
 the sum of the residues of $Y(s)e^{st}$ at the simple poles $-1$ and
 $-2$:
 \[
   \Res_{s=-1}=\frac{(s+3)e^{st}}{s+2}\Big|_{s=-1}=2e^{-t},\qquad
   \Res_{s=-2}=\frac{(s+3)e^{st}}{s+1}\Big|_{s=-2}=-e^{-2t}.
 \]
-So $y(t)=2e^{-t}-e^{-2t}$ (\cref{transforms:fig:ode}). Checking: $y(0)=1$,
-$y'(0)=-2+2=0$, and $y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$.
+This gives $y(t)=2e^{-t}-e^{-2t}$ (\cref{transforms:fig:ode}). Checking:
+$y(0)=1$, $y'(0)=-2+2=0$, and
+$y''+3y'+2y=(2-6+4)e^{-t}+(-4+6-2)e^{-2t}=0$. It is the only solution: the
+initial values determine the solution, by Step~1 of the proof of
+\cref{transforms:prop:stability}.
 \end{example}
 
 \begin{center}
@@ -780,11 +861,11 @@ order.
 
 \begin{proposition}[Stability]
 \label{transforms:prop:stability}
-Let $Q(s)=s^n+a_{n-1}s^{n-1}+\dots+a_0$, $a_j\in\C$, with roots $s_k$ of
+Let $n\ge1$ and $Q(s)=s^n+a_{n-1}s^{n-1}+\dots+a_0$, $a_j\in\C$, with roots $s_k$ of
 multiplicities $m_k$, and write $Q(D)y=y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y$.
 Every $C^n$ solution $y$ of $Q(D)y=0$ on $[0,\infty)$ is a sum of terms
-$ct^je^{s_kt}$ with $j<m_k$. Every solution tends to $0$ as $t\to\infty$ iff
-all roots of $Q$ lie in the left half-plane $\{\Re s<0\}$.
+$ct^je^{s_kt}$ with $c\in\C$ and $0\le j<m_k$. Every solution tends to $0$ as
+$t\to\infty$ if and only if all roots of $Q$ lie in the left half-plane $\{\Re s<0\}$.
 \end{proposition}
 
 \begin{proof}
@@ -824,18 +905,21 @@ $Q(D)(t^je^{st})=\partial_s^j\bigl(Q(s)e^{st}\bigr)
 $s=s_k$ for $j<m_k$, since $Q^{(l)}(s_k)=0$ for $l<m_k$. So
 $t^je^{s_kt}$ solves $Q(D)y=0$ for $j<m_k$.
 
-\emph{Step 4: every solution is of this form.} By Step~2, $\Lap y=P/Q$ on
-$\{\Re s>K\}$, with $\deg P<\deg Q$. Let $f$ be the function of
+\emph{Step 4: every solution is of this form.} If $P=0$, all the initial
+values vanish by Step~2, and $y=0$ by Step~1, the empty sum. Let $P\ne0$. By
+Step~2, $\Lap y=P/Q$ on
+$\{\Re s>K\}\cap\{Q\ne0\}$, with $\deg P<\deg Q$. Let $f$ be the function of
 \cref{transforms:thm:bromwich} for $F=P/Q$: a sum of terms $ct^je^{s_kt}$
 with $j$ less than the order of the pole of $P/Q$ at $s_k$, hence $j<m_k$,
-and $\Lap f=P/Q$. By Step~3, $f$ solves $Q(D)f=0$, so $e=y-f$ does too, and
-$\Lap e=0$. Step~2 applied to $e$ gives $P_e=Q\Lap e=0$, so the initial
-values of $e$ vanish, and $e=0$ by Step~1. So $y=f$.
+and $\Lap f=P/Q$. By Step~3, $f$ solves $Q(D)f=0$, so $w=y-f$ does too, and
+$\Lap w=0$ on some half-plane. Step~2 applied to $w$ gives the polynomial
+$Q\Lap w=0$ in place of $P$, so the initial
+values of $w$ vanish, and $w=0$ by Step~1. Therefore $y=f$.
 
 \emph{Step 5: stability.} If $\Re s_k<0$ for all $k$, then
 $\abs{t^je^{s_kt}}=t^je^{t\Re s_k}\to0$, and every solution tends to $0$ by
 Step~4. If $\Re s_k\ge0$ for some $k$, the solution $e^{s_kt}$ (Step~3)
-has modulus $e^{t\Re s_k}\ge1$.
+has modulus $e^{t\Re s_k}\ge1$ and does not tend to $0$.
 \end{proof}
 
 \paragraph{Resonance.}
@@ -843,9 +927,12 @@ has modulus $e^{t\Re s_k}\ge1$.
 A pole of order $m$ of $\Lap y$ on the imaginary axis gives a term
 $ct^{m-1}e^{s_kt}$ with $c\ne0$ (Step~1 of the proof of
 \cref{transforms:thm:bromwich}: $c$ is a multiple of the leading
-coefficient of the principal part), whose modulus $\abs c\,t^{m-1}$ grows
-if $m\ge2$. This is \emph{resonance}; for a forced equation, see
-\cref{transforms:exr:oscillator}. \Cref{transforms:prop:stability} is the
+coefficient of the principal part), whose modulus $\abs c\,t^{m-1}$ tends to
+$\infty$ if $m\ge2$. When such a pole arises because the forcing term of an
+equation $Q(D)y=g$ has a pole of its transform at a root of $Q$, the
+phenomenon is called \emph{resonance}; see \cref{transforms:exr:oscillator}.
+
+\Cref{transforms:prop:stability} is the
 continuous-time analogue of the stability condition of
 \cref{argument-principle:exr:ar}.
 
@@ -856,7 +943,8 @@ continuous-time analogue of the stability condition of
 
 \begin{definition}[$z$-transform]
 \label{transforms:def:z}
-Let $(x_n)_{n\ge0}$ be a sequence with $\abs{x_n}\le MR^n$. Its $z$-transform is
+Let $(x_n)_{n\ge0}$ be a complex sequence with $\abs{x_n}\le MR^n$ for some
+$M,R>0$. Its (one-sided) $z$-transform is
 $X(z)=\sum_{n\ge0}x_nz^{-n}$ for $\abs z>R$.
 \end{definition}
 
@@ -869,7 +957,7 @@ exterior $\abs z>R$ of a disc that of the half-plane $\Re s>c$, and the
 shift $(x_n)\mapsto(x_{n+1})$ that of the derivative. The rules mirror
 those of \cref{transforms:thm:laplace}. For example, the constant
 sequence $x_n=1$ has $X(z)=\sum_{n\ge0}z^{-n}=\frac1{1-1/z}=\frac z{z-1}$
-for $\abs z>1$, and the series diverges for $\abs z\le1$ although
+for $\abs z>1$, and the series diverges for $0<\abs z\le1$ although
 $\frac z{z-1}$ is defined there (except at $1$).
 
 \begin{proposition}[Inversion and rules of the $z$-transform]
@@ -880,11 +968,12 @@ transforms $X,Y$, and let $(x*y)_n=\sum_{k=0}^nx_ky_{n-k}$.
   \item $X$ has a removable singularity at $\infty$ with value $x_0$, and
         for every $\rho>R$ and $n\ge0$,
         $x_n=\frac1{2\pi i}\int_{C(0;\rho)}X(z)z^{n-1}\dd z$. If $X$
-        agrees on $\{\abs z>R\}$ with a rational function, $x_n$ is the
-        sum of the residues of $X(z)z^{n-1}$ at its poles.
+        agrees on $\{\abs z>R\}$ with a rational function, still written
+        $X$, then $x_n$ is the sum of the residues of $X(z)z^{n-1}$ at its
+        poles in $\C$.
   \item The transform of $(x_{n+1})_{n\ge0}$ is $zX(z)-zx_0$, and that of
         $(x_{n+2})_{n\ge0}$ is $z^2X(z)-z^2x_0-zx_1$.
-  \item For every $R'>R$ there is $M'$ with $\abs{(x*y)_n}\le M'R'^n$,
+  \item For every $R_1>R$ there is $M_1$ with $\abs{(x*y)_n}\le M_1R_1^n$,
         and the transform of $x*y$ is $XY$ on $\{\abs z>R\}$.
   \item For $a\in\C$, the transform of $(a^n)$ is $\frac z{z-a}$ on
         $\{\abs z>\abs a\}$.
@@ -912,7 +1001,7 @@ $\frac{(gh)^{(n)}(0)}{n!}=\sum_{k\le n}\frac{g^{(k)}(0)}{k!}
 \frac{h^{(n-k)}(0)}{(n-k)!}=(x*y)_n$, and the Taylor series of $gh$
 converges to $gh$ on $\ball0{1/R}$ (\cref{cauchy-formula:thm:taylor}). So
 $\sum(x*y)_nw^n$ has radius at least $1/R$, which gives the bound on its
-terms for every $R'>R$ (\cref{power-series:thm:radius}), and equals
+terms for every $R_1>R$ (\cref{power-series:thm:radius}), and equals
 $X(1/w)Y(1/w)$; put $w=1/z$.
 
 (iv) $\sum_{n\ge0}a^nz^{-n}=\frac1{1-a/z}=\frac z{z-a}$ for $\abs{a/z}<1$.
@@ -921,9 +1010,11 @@ $X(1/w)Y(1/w)$; put $w=1/z$.
 The substitution $w=1/z$ turns $X$ into
 the generating function $\sum x_nw^n$; and
 sampling $x_n=f(nT)$ gives $X(e^{sT})=\sum f(nT)e^{-snT}$,
-a Riemann sum for $\frac1T\Lap f(s)$,
-so the $z$-plane is the image of the $s$-plane under $z=e^{sT}$, the left
-half-plane going to the unit disc.
+and $T\,X(e^{sT})$ is a Riemann sum for $\Lap f(s)$. The two variables are
+related by $z=e^{sT}$, which maps the left half-plane $\{\Re s<0\}$ onto the
+punctured unit disc $\{0<\abs z<1\}$, and the line $\Re s=0$ onto the unit
+circle; the map is not injective, since $s$ and $s+\frac{2\pi i}T$ have the
+same image.
 
 \begin{example}[Fibonacci numbers]
 \label{transforms:ex:fibonacci}
@@ -943,7 +1034,8 @@ has simple poles at $\phi$ and $\psi$ only, so by
 Check: $n=2$ gives $\frac{\phi^2-\psi^2}{\sqrt5}
 =\frac{(\phi-\psi)(\phi+\psi)}{\sqrt5}=\phi+\psi=1=x_2$. Since
 $\phi\approx1.618$ and $\psi\approx-0.618$, the term $\psi^n$ tends to
-$0$ and $x_n$ is the integer nearest to $\phi^n/\sqrt5$: for $n=10$,
+$0$, with $\frac{\abs\psi^n}{\sqrt5}\le\frac1{\sqrt5}<\frac12$ for all
+$n\ge0$; so $x_n$ is the integer nearest to $\phi^n/\sqrt5$: for $n=10$,
 $\phi^{10}/\sqrt5\approx122.99/2.236\approx55.004$ and $x_{10}=55$. The
 pole $\phi$ outside the unit circle is responsible for the growth, the
 pole $\psi$ inside for a term that dies out.
@@ -951,10 +1043,11 @@ pole $\psi$ inside for a term that dies out.
 
 In general, by \cref{transforms:prop:z}(i), a simple pole $a\ne0$ of a
 rational $X$, with residue $r$, contributes $\Res(X(z)z^{n-1},a)=ra^{n-1}$
-to $x_n$: a term that tends to $0$ iff $\abs a<1$. So the unit circle
+to $x_n$: a term that tends to $0$ if and only if $\abs a<1$. So the unit
+circle
 plays for sequences the role that the imaginary axis plays for the Laplace
 transform in \cref{transforms:prop:stability}: poles inside the unit disc
-give decaying terms, poles outside give growing ones.
+give decaying terms, poles of modulus $>1$ give growing ones.
 
 \begin{mlthread}[Convolution kernels of state-space models]
 A discrete linear state-space model
@@ -962,17 +1055,19 @@ $h_n=Ah_{n-1}+Bu_n$, $y_n=Ch_n$ (with $h_{-1}=0$)
 maps an input sequence to $y=K*u$, where $K_n=CA^nB$ is its \emph{convolution
 kernel}, and the $z$-transform of $K$ is the transfer function
 $\sum_{n\ge0}CA^nBz^{-n}=zC(zI-A)^{-1}B$,
-rational with poles at the eigenvalues of $A$.
-Structured state-space sequence models (S4 and its successors) train with
-long kernels $K_0,\dots,K_{L-1}$, which
-are too expensive to compute term by term.
-Instead they evaluate the truncated generating function at the $L$-th roots of
+rational, with all its poles among the eigenvalues of $A$.
+
+Structured state-space sequence models train with
+long kernels $K_0,\dots,K_{L-1}$, and computing the powers $A^n$ one after the
+other is expensive.
+The model S4 (Gu, Goel and R\'e, 2022) evaluates instead the truncated
+generating function at the $L$-th roots of
 unity $\omega$, where it has the closed form
 $\sum_{n<L}CA^nB\omega^n=C(I-A^L)(I-\omega A)^{-1}B$
-(\cref{transforms:exr:ssm}), and recover
+when $I-\omega A$ is invertible (\cref{transforms:exr:ssm}), and recovers
 the kernel by an inverse FFT, which is the discrete Cauchy coefficient formula
-of \cref{ch:cauchy-formula}. Stability, all eigenvalues of $A$ in the unit
-disc, is what makes the kernel decay.
+of \cref{ch:cauchy-formula}. Stability, that is, all eigenvalues of $A$ in
+the open unit disc, guarantees that the kernel decays.
 \end{mlthread}
 
 \begin{sources}
@@ -997,17 +1092,17 @@ including inversion (9.2), and applications to differential equations (9.3).
 \begin{chaptersummary}
 \begin{itemize}
   \item For $f$ holomorphic and decaying in a
-  strip $\abs{\Im z}<a$, $\hat f$ decays like
-        $e^{-b\abs\xi}$; inversion and Poisson
+  strip $\abs{\Im z}<a$, $\abs{\hat f(\xi)}\le\pi Ae^{-a\abs\xi}$;
+        inversion and Poisson
         summation $\sum f(n)=\sum\hat f(2\pi n)$ follow by
         moving lines of integration and computing residues.
-  \item Band-limited functions are entire of exponential type.
+  \item Band-limited functions are restrictions to $\R$ of entire functions of
+        exponential type.
   \item The Laplace transform is holomorphic in a half-plane, turns
         derivatives into multiplication by $s$ and convolutions into products,
         and rational transforms are inverted by $f(t)=\sum\Res(F(s)e^{st})$.
   \item The $z$-transform is a Laurent series
-  at $\infty$; $x_n=\sum\Res(X(z)z^{n-1})$, and
-        it turns linear recurrences into algebra.
+  at $\infty$; if $X$ is rational, $x_n=\sum\Res(X(z)z^{n-1})$. It turns linear recurrences into algebra.
 \end{itemize}
 \end{chaptersummary}
 
@@ -1016,7 +1111,7 @@ including inversion (9.2), and applications to differential equations (9.3).
 
 \begin{exercise}[A self-dual function]
 \label{transforms:exr:sech}
-Show that
+Show that, for $\xi\in\R$,
 $\int_{-\infty}^\infty\frac{e^{-ix\xi}}{\cosh\pi
 x}\dd x=\frac1{\cosh(\xi/2)}$.
 \hint{integrate $\frac{e^{-iz\xi}}{\cosh\pi z}$ around
@@ -1026,10 +1121,11 @@ the rectangle with vertices $\pm R$, $\pm R+i$.}
 \begin{exercise}[Decay and holomorphy]
 \label{transforms:exr:decay}
 Let $f$ be continuous and integrable on $\R$,
-with $\abs{\hat f(\xi)}\le Be^{-a\abs\xi}$ and
+with $\abs{\hat f(\xi)}\le Be^{-a\abs\xi}$ for some $a,B>0$ and
 $f(x)=\frac1{2\pi}\int\hat f(\xi)e^{ix\xi}\dd\xi$.
 Show that $f$ extends to a holomorphic function
-on the strip $S_a$. Which functions have $\hat f$ of compact support?
+on the strip $S_a$. What can be said of $f$ when $\hat f$ has compact
+support?
 \end{exercise}
 
 \begin{exercise}[The theta function]

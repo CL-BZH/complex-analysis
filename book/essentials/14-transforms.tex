@@ -37,7 +37,8 @@ for $\abs y<a$ let $L_y$ be the line $\Im z=y$ traversed from left to
 right. Let $0\le b<a$ and $\xi\in\R$. Then $\hat f(\xi)=
 \int_{L_{-b}}f(z)e^{-iz\xi}\dd z$ if $\xi\ge0$, and $\hat f(\xi)=
 \int_{L_b}f(z)e^{-iz\xi}\dd z$ if $\xi\le0$. Consequently
-$\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$.
+$\abs{\hat f(\xi)}\le\pi Ae^{-b\abs\xi}$ for every $b<a$, hence
+$\abs{\hat f(\xi)}\le\pi Ae^{-a\abs\xi}$.
 \end{essthm}
 
 \begin{essthm}[3]{Fourier inversion}{transforms:thm:inversion}
@@ -72,7 +73,7 @@ $\sum_{n\in\Z}f(n)=\sum_{n\in\Z}\hat f(2\pi n)$.
 \end{essthm}
 
 \begin{essthm}[2]{Paley--Wiener, easy half}{transforms:thm:paley-wiener}
-Let $M>0$, $g$ be continuous on $[-M,M]$ and $f(z)=\frac1{2\pi}\int_{-M}^M
+Let $M>0$, $g\colon[-M,M]\to\C$ be continuous and $f(z)=\frac1{2\pi}\int_{-M}^M
 g(\xi)e^{iz\xi}\dd\xi$. Then $f$ is entire, and $\abs{f(x+iy)}\le\frac
 {\norm g_1}{2\pi}e^{M\abs y}$, where $\norm g_1=\int_{-M}^M\abs g$. In
 particular $f$ has exponential type $M$: $\abs{f(z)}\le Ce^{M\abs z}$.
@@ -93,9 +94,9 @@ Let $f,g\colon[0,\infty)\to\C$ be continuous, with $\abs{f(t)},\abs{g(t)}
   \item $F$ is holomorphic on $\{\Re s>c\}$, with $\abs{F(s)}\le\frac M
         {\Re s-c}$, and $F'(s)=-\Lap\bigl(tf(t)\bigr)(s)$.
   \item If $f$ is $C^1$ and $f'$ has exponential order $c$, then
-        $\Lap(f')(s)=sF(s)-f(0)$.
-  \item $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ has exponential order $c'$ for
-        every $c'>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
+        $\Lap(f')(s)=sF(s)-f(0)$ for $\Re s>c$.
+  \item $(f*g)(t)=\int_0^tf(u)g(t-u)\dd u$ is continuous, of exponential order $d$
+        for every $d>c$, and $\Lap(f*g)=FG$ on $\{\Re s>c\}$.
   \item For $a\in\C$, $\Lap\bigl(e^{at}f(t)\bigr)(s)=F(s-a)$ for
         $\Re s>c+\Re a$.
 \end{tight}
@@ -113,8 +114,8 @@ For $\alpha>-1$ and $\Re s>0$, $\int_0^\infty t^\alpha e^{-st}\dd t=
 \end{essex}
 
 \begin{essthm}[3]{Inversion of rational transforms}{transforms:thm:bromwich}
-Let $F=P/Q$ be a rational function with $\deg P<\deg Q$, with poles
-$s_1,\dots,s_m$, and let $f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)$ for
+Let $P,Q$ be non-zero polynomials with $\deg P<\deg Q$, let
+$s_1,\dots,s_m$ be the poles of $F=P/Q$ in $\C$, and let $f(t)=\sum_k\Res\bigl(F(s)e^{st},s_k\bigr)$ for
 $t\ge0$. Then $f$ is continuous, of exponential order $c$ for every $c>\max\Re
 s_k$ ($\abs{f(t)}\le Me^{ct}$ for some $M$), and its Laplace transform $\Lap
 f(s)=\int_0^\infty f(t)e^{-st}\dd t$ equals $F$ on $\{\Re s>c\}$. For every
@@ -168,9 +169,8 @@ $\abs{x_n},\abs{y_n}\le MR^n$, and $X(z)=\sum_{n\ge0}x_nz^{-n}$,
 $Y(z)=\sum_{n\ge0}y_nz^{-n}$ their $z$-transforms. Then $X$ is
 holomorphic on $\abs z>R$, with a removable singularity at
 $\infty$ and value $x_0$ there, and $x_n=\frac1{2\pi i}\int_{C(0;\rho)}
-X(z)z^{n-1}\dd z$ for every $\rho>R$ and $n\ge0$: if $X$ agrees with a rational
-function, the
-sum of the residues of $X(z)z^{n-1}$ at its poles. The transform of
+X(z)z^{n-1}\dd z$ for every $\rho>R$ and $n\ge0$; if $X$ is rational, $x_n$ is the
+sum of the residues of $X(z)z^{n-1}$ at its poles in $\C$. The transform of
 $(x_{n+1})$ is $zX-zx_0$, that of $(x_{n+2})$ is $z^2X-z^2x_0-zx_1$,
 that of the convolution $\sum_{k\le n}x_ky_{n-k}$ is $XY$, and that of
 $(a^n)$, $a\in\C$, is $\frac z{z-a}$ on $\abs z>\abs a$.
