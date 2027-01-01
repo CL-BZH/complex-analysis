@@ -77,8 +77,8 @@ A dash means that the textbook does not treat the topic.
 | 9 | The Argument Principle | Ex. 4.46 | 12.5 | 3.4 | 7 | 7.4 |
 | | **Part IV — Geometric Theory** | | | | | |
 | 10 | Harmonic Functions | 5.1–5.3 | 13.5 | 3.7, 8.1.3 | 12 | 3.2, 8.2–8.4 |
-| 11 | Conformal Maps and the Riemann Mapping Theorem | 2.3 | 13.1–13.4 | 8 | 3, 6 | 4.1, 4.5, 8.1 |
-| 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.5.4, 3.6 | 2 | 4.2, 6.6 |
+| 11 | Conformal Maps and the Riemann Mapping Theorem | 2.3, 5.3 | 13.1–13.4, 14.7 | 8 | 3, 6, 7.7 | 4.1–4.5, 8.1 |
+| 12 | Analytic Continuation and Riemann Surfaces | 4.5 | 14 | 2.4, 2.5.4, 3.6 | 2, 5.11 | 4.2, 4.3, 6.6 |
 | | **Part V — Further Topics** | | | | | |
 | 13 | Entire and Meromorphic Functions | Ex. 4.6 | 6.11, Ex. 12.6.19–20, 17.1 | 5, 6 | — | — |
 | 14 | Fourier, Laplace and z-Transforms | — | 6.11, 12.3, Ex. 12.6.12, 12.6.14 | 4 | — | 9 |
