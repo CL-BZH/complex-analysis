@@ -679,7 +679,7 @@ $\gamma^*$, then $\int_\gamma\sum_nf_n=\sum_n\int_\gamma f_n$.
 The function $f$ is continuous as a uniform limit of continuous functions, so
 $\int_\gamma f$ is defined. By
 linearity and the estimation
-(\cref{contour-integrals:prop:properties}(i) and~(iv)),
+(\cref{contour-integrals:prop:properties}~(i) and~(iv)),
 \[
   \Bigl\lvert\int_\gamma f_n-\int_\gamma f\Bigr\rvert
   =\Bigl\lvert\int_\gamma(f_n-f)\Bigr\rvert
@@ -1048,14 +1048,24 @@ runs from $1$ to $i$, its argument increases from $0$ to $\frac\pi2$; along the
 next side it increases from $\frac\pi2$ to $\pi$, and so on. The total change is
 $4\cdot\frac\pi2=2\pi$, so $\wind\gamma0=1$.
 
+\emph{The change along one side.} Let $[z,w]$ be a side and let $c$ be a point that is
+not on it. For $0\le t\le1$,
+\[
+  \frac{(1-t)z+tw-c}{z-c}=(1-t)+t\,\frac{w-c}{z-c} .
+\]
+So this quotient runs through a segment that starts at $1$, and it is never $0$. Such a
+segment does not meet $(-\infty,0]$: if it contained a number $x\le0$, it would contain
+the whole interval $[x,1]$, and so $0$. Therefore the principal argument of the quotient
+is continuous in $t$ (\cref{power-series:lem:arg}), with the value $0$ at $t=0$, and along
+the side the argument changes by $\Arg\frac{w-c}{z-c}$.
+
 \emph{Around $c=2$.} We follow the direction from $2$ to $\gamma(t)$. The vertices
 minus $2$ are
 \[
   1-2=-1,\qquad i-2,\qquad-1-2=-3,\qquad-i-2,\qquad-1 .
 \]
-Along each side, the argument changes by less than $\pi$ in absolute value; so
-the change is the principal argument of the quotient of two consecutive numbers of this
-list:
+The changes along the four sides are the principal arguments of the quotients of two
+consecutive numbers of this list:
 \[
   \Arg\frac{i-2}{-1}=\Arg(2-i)=-\arctan\tfrac12,\qquad
   \Arg\frac{-3}{i-2}=\Arg\tfrac{3(2+i)}5=\arctan\tfrac12,
@@ -1376,6 +1386,8 @@ for each clockwise one.
 The reason is the following. Let $\alpha$ be an argument of the direction of the ray.
 Off the ray, let $\theta_0(t)$ be the argument of $\gamma(t)-c$ that lies in
 $(\alpha,\alpha+2\pi)$; it is continuous as long as $\gamma$ does not meet the ray.
+We let the closed path start at a point off the ray; the total change of a continuous
+argument does not depend on the point where a closed path starts.
 
 At an anticlockwise crossing, $\theta_0$ falls from $\alpha+2\pi$ to
 $\alpha$. A continuous argument $\theta$ does not jump; so the difference
@@ -1464,8 +1476,8 @@ trained, or to label sample points as inside or outside a shape.
 
 For a
 closed polygon $\gamma=[z_0,\dots,z_n]$ not passing through $c$, we follow a
-continuous argument along each edge, as in \cref{contour-integrals:ex:winding-square}.
-Seen from $c$, an edge subtends an angle less than $\pi$; so
+continuous argument along each edge. Along $[z_{j-1},z_j]$ it changes by
+$\Arg\frac{z_j-c}{z_{j-1}-c}$ (\cref{contour-integrals:ex:winding-square}); so
 \[
   \wind\gamma c=\frac1{2\pi}\sum_{j=1}^n\Arg\frac{z_j-c}{z_{j-1}-c} .
 \]
