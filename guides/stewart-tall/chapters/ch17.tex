@@ -7,19 +7,30 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-17.1 & the Riemann hypothesis & Section~\bookref{entire:sec:zeta},
+17.1 & the series $\sum n^{-s}$ for $\Re s>1$ &
+  Example~\bookref{cauchy-formula:ex:zeta} \\
+ & the Euler product &
+  Exercise~\bookref{entire:exr:euler-product} \\
+ & the alternating series for $\bigl(1-2^{1-s}\bigr)\zeta(s)$ &
+  Exercise~\bookref{entire:exr:zeta-values} \\
+ & continuation of $\zeta$ to $\C\setminus\{1\}$, the trivial zeros &
   Theorem~\bookref{entire:thm:zeta} \\
-17.2 & modular functions & not in the book \\
-17.3--17.4 & several complex variables; complex manifolds &
-  not in the book (Riemann surfaces:
-  Section~\bookref{continuation:sec:surfaces}) \\
-17.5 & complex dynamics & not in the book (Montel's theorem,
-  Theorem~\bookref{conformal:thm:montel}, is the main tool) \\
-17.6 & epilogue & --- \\
+ & the Riemann hypothesis & the end of Section~\bookref{entire:sec:zeta} \\
+ & the functional equation of $\zeta$, the prime number theorem & --- \\
+17.2 & doubly periodic entire functions are constant &
+  Exercise~\bookref{cauchy-formula:exr:periodic} \\
+ & elliptic functions, modular functions & --- \\
+17.3 & several complex variables & --- \\
+17.4 & Riemann surfaces &
+  Section~\bookref{continuation:sec:surfaces} \\
+ & complex manifolds & --- \\
+17.5 & normal families, the main tool for Julia sets &
+  Theorem~\bookref{conformal:thm:montel} \\
+ & Julia sets, the Mandelbrot set & --- \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -28,20 +39,84 @@ Section & Topic & The book \\
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{A tour, without exercises.} This
-last chapter describes, without proofs,
-where complex analysis leads. Three points of contact with the book:
+\paragraph{A tour, without exercises.} This last chapter describes, without proofs, where complex analysis leads. The book touches three of these subjects.
+
+\paragraph{The zeta function.} \bookch{ch:entire} continues $\zeta$ to $\C\setminus\{1\}$ and computes its values at the negative integers. So the statement of the Riemann hypothesis can be read there with all the definitions.
+
+Stewart and Tall continue $\zeta$ in another way: first to $\Re s>0$ by the alternating series, then to the rest of the plane by the functional equation.
+
+\paragraph{Riemann surfaces.} The book builds them from germs in \bookch{ch:continuation}. They are the complex manifolds of dimension one of Section~17.4.
+
+\paragraph{Dynamics.} Stewart and Tall define the Julia set of a polynomial as the boundary of the set of the points whose iterates tend to infinity. An equivalent definition uses the normal families of \bookch{ch:conformal}: the Julia set consists of the
+points such that the iterates form a normal family on no neighbourhood of the point. Here sequences that tend to $\infty$ uniformly on compact sets are also allowed in the definition of a normal family.
+
+% =====================================================================
+\section{Points to watch}
+% =====================================================================
+
+\begin{pitfall}[The exact formula of Riemann (p.~376)]
+A term $-\log2$ is missing. The formula is
+\[
+  \Pi(x)=\operatorname{Li}(x)-\sum_\rho\operatorname{Li}(x^\rho)-\log2+\int_x^\infty\frac{\dd t}{t(t^2-1)\log t}
+\]
+for $x>1$ that is not a power of a prime. The sum is taken in the order of increasing $\abs{\Im\rho}$.
+
+A numerical test: for $x=20.5$ we have $\Pi(x)=8+\frac22+\frac13+\frac14\approx9.58$. With the first $80$ pairs of zeros the formula gives $9.60$, and without $-\log2$ it gives $10.29$.
+\end{pitfall}
+
+\begin{pitfall}[Zeros and poles do not determine a function (p.~376)]
+The text says that the zeros and poles of a function, with their orders, characterise it completely. But $e^z$ and the constant $1$ have neither zeros nor poles.
+
+What is true: if two functions are meromorphic in $\C$, not identically zero, and have the same zeros and poles with the same orders, then one is the other multiplied by $e^g$ with $g$ entire. Indeed, after removal of the singularities their quotient is entire without
+zeros, and so it has a logarithm (Corollary~\bookref{cauchy-formula:cor:log-simply-connected}).
+\end{pitfall}
+
+\begin{pitfall}[Elliptic functions have poles (p.~377)]
+An elliptic function is a doubly periodic \emph{meromorphic} function. The word ``meromorphic'' is missing. A doubly periodic entire function is constant by Liouville's theorem (Exercise~\bookref{cauchy-formula:exr:periodic}).
+\end{pitfall}
+
+\begin{pitfall}[Modular functions (p.~378)]
+Three conditions are wrong.
 \begin{itemize}
-  \item \emph{Zeta.} \bookch{ch:entire} continues $\zeta$
-  to $\C\setminus\{1\}$ and computes its values at the
-  negative integers, so the statement of the
-  Riemann hypothesis can be read with full
-  definitions.
-  \item \emph{Dynamics.} The Julia set of a
-  polynomial is where the iterates fail to form a
-  normal family, which is Montel's notion from \bookch{ch:conformal}.
-  \item \emph{Riemann surfaces.} The book builds them from germs in
-  \bookch{ch:continuation}; they are the one-dimensional complex manifolds of
-  Section~17.4.
+  \item The modular group consists of the Möbius maps with $a,b,c,d\in\Z$ and $ad-bc=1$ (printed: $ad-bc\ne0$). The printed condition gives all the Möbius maps with rational coefficients. Among them are $z\mapsto-z$, which exchanges the
+  two half-planes, and $z\mapsto\frac nmz$ with all positive integers $n,m$, so this group is not discrete.
+  \item The upper half-plane is $\{z:\Im z>0\}$ (printed: $\Im z\ge0$).
+  \item The weight $k$ is even (printed: odd). The matrix with $a=d=-1$ and $b=c=0$ gives the identity map, so the condition says $f(z)=(-1)^kf(z)$. For odd $k$ only $f=0$ satisfies it.
 \end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Natural boundaries in several variables (p.~378)]
+The text says that for two or more variables there are no natural boundaries, and that the domain of a holomorphic function is always unbounded. This is false.
+
+\emph{Example.} The function $g(z)=\sum_{n\ge0}z^{n!}$ has the unit circle as natural boundary (Exercise~\bookref{continuation:exr:natural}). Let
+\[
+  f(z_1,z_2)=g(z_1)+g(z_2)\qquad(\abs{z_1}<1,\ \abs{z_2}<1).
+\]
+Suppose that $f$ had a holomorphic extension $F$ to a neighbourhood of a boundary point. This neighbourhood contains a boundary point $(a,b)$ with one coordinate of modulus $1$ and the other of modulus less than $1$; say $\abs a=1$ and $\abs b<1$. Then
+$z_1\mapsto F(z_1,b)-g(b)$ would continue $g$ beyond the point $a$. This is impossible.
+
+\emph{What Hartogs proved.} Let $n\ge2$, $D\subseteq\C^n$ a domain and $K\subseteq D$ compact such that $D\setminus K$ is connected. Then every holomorphic function on $D\setminus K$ extends to $D$. In one variable this is false: take $\frac1z$ and $K=\{0\}$.
+\end{pitfall}
+
+\begin{pitfall}[Julia sets and the Mandelbrot set (p.~380 and 381)]
+\begin{itemize}
+  \item ``If $c<\frac14$ then $J(f_c)$ is a simple closed curve'' is true for $\abs c<\frac14$, but not for all real $c<\frac14$. For $c=-2$ the set $J(f_c)$ is the segment $[-2,2]$, as the text says a few lines before.
+  \item ``Near any point $c$ the Mandelbrot set $M$ looks like $J(f_c)$'' is not true for all $c$. For $c=0$ the set $M$ contains a disc round $0$, but $J(f_0)$ is the unit circle.
+
+  Tan Lei proved the similarity near the points $c$ for which the iterates of $0$ under $f_c$ become periodic but $0$ itself is not periodic. Examples are $c=-2$ and $c=i$.
+\end{itemize}
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item p.~375: the integral $\operatorname{Li}(x)=\int_0^x\frac{\dd t}{\log t}$ for $x>1$ is a Cauchy principal value, since the integrand is not integrable at $t=1$.
+  \item p.~376: the variable of the zeta function is $s$ (printed in several places: $z$).
+  \item p.~376: the functional equation defines $\zeta(s)$ for $\Re s\le0$ (printed: $0\le\Re s$); for $s=0$ one takes the limit.
+  \item p.~378: the domain of $f$ is $D$ (printed in two places: $U$).
+  \item p.~379: a smooth manifold of dimension different from $4$ has only finitely many differentiable structures if it is \emph{compact}; this word is missing.
+  \item p.~379 and 380: the point $z_0$ belongs to $Z$ (printed: $X$), and the initial state is $z_0$ (printed: $x_0$).
+  \item p.~380: the two types of behaviour, bounded or tending to infinity, are for polynomials of degree at least $2$.
+\end{itemize}
+\end{pitfall}
+
 The chapter has no exercises.
