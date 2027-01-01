@@ -38,9 +38,11 @@ Lebesgue numbers on compact sets (\topobook{}, Chapter~11).}
 \label{cauchy-theorem:sec:goursat}
 % =====================================================================
 
-A \emph{closed triangle} $T$ is the convex hull of three points $a,b,c$; its
-boundary $\partial T$ is the closed polygon $[a,b,c,a]$. The orientation of
-$\partial T$ will not matter, since we prove that the integral vanishes.
+A \emph{closed triangle} $T$ is the convex hull of three points $a,b,c$, which
+may be collinear. In this chapter $\partial T$ denotes a closed contour, the
+closed polygon $[a,b,c,a]$; if $a,b,c$ are not collinear, its trace is the
+boundary of the set $T$. The order of the vertices, and so the orientation of
+$\partial T$, will not matter, since we prove that the integral vanishes.
 
 \begin{theorem}[Goursat's lemma]
 \label{cauchy-theorem:thm:goursat}
@@ -50,26 +52,63 @@ $\int_{\partial T}f=0$.
 
 \begin{proof}
 \emph{Step 1: subdivision.}
-Write $I(T)=\int_{\partial T}f$. Join the midpoints of the sides of $T$: this
-cuts $T$ into four triangles $T^{(1)},\dots,T^{(4)}$, each similar to $T$
-with ratio $\frac12$. If their boundaries are oriented like $\partial T$, the
-integrals along the three inner segments cancel in pairs (each is traversed
-once in each direction), so $I(T)=\sum_{k=1}^4I(T^{(k)})$, and for at least one
-$k$, $\abs{I(T^{(k)})}\ge\frac14\abs{I(T)}$. Call it $T_1$. Repeating the
+Write $I(T)=\int_{\partial T}f$, and let $m_1=\frac{a+b}2$,
+$m_2=\frac{b+c}2$, $m_3=\frac{c+a}2$ be the midpoints of the sides of $T$.
+Joining them cuts $T$ into four triangles $T^{(1)},\dots,T^{(4)}$
+(\cref{cauchy-theorem:fig:goursat}), each similar
+to $T$ with ratio $\frac12$, whose boundaries we describe in the order
+\[
+  [a,m_1,m_3,a],\quad[m_1,b,m_2,m_1],\quad[m_3,m_2,c,m_3],\quad
+  [m_1,m_2,m_3,m_1].
+\]
+Each of the three inner segments $[m_1,m_2]$, $[m_2,m_3]$, $[m_3,m_1]$ is
+traversed once in each direction, so the integrals along them cancel in pairs.
+The other segments make up $\partial T$. So $I(T)=\sum_{k=1}^4I(T^{(k)})$ and
+$\abs{I(T)}\le\sum_{k=1}^4\abs{I(T^{(k)})}$; hence
+$\abs{I(T^{(k)})}\ge\frac14\abs{I(T)}$ for at least one $k$. Let $T_1$ be the
+first $T^{(k)}$ with this property. Repeating the
 construction gives nested triangles $T\supseteq T_1\supseteq T_2\supseteq\cdots$
 with
 \[
   \abs{I(T_n)}\ge4^{-n}\abs{I(T)},\qquad L(\partial T_n)=2^{-n}L(\partial T),
   \qquad\diam T_n=2^{-n}\diam T .
 \]
-
 (Each side of $T^{(k)}$ is half a side of $T$, or half a side reversed, so
 perimeters and diameters are halved at each step.)
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.7]
+  \coordinate (A) at (0,0); \coordinate (B) at (2,0);
+  \coordinate (C) at (0.8,1.4);
+  \coordinate (AB) at ($(A)!0.5!(B)$); \coordinate (BC) at ($(B)!0.5!(C)$);
+  \coordinate (CA) at ($(C)!0.5!(A)$);
+  \fill[bookaccent!12] (AB) -- (B) -- (BC) -- cycle;
+  \coordinate (P) at ($(AB)!0.5!(B)$); \coordinate (Q) at ($(B)!0.5!(BC)$);
+  \coordinate (R) at ($(BC)!0.5!(AB)$);
+  \fill[bookaccent!30] (P) -- (R) -- (AB) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw (AB) -- (BC) -- (CA) -- cycle;
+  \draw[bookaccent] (P) -- (Q) -- (R) -- cycle;
+  \node[font=\small, anchor=south east] at (0.39,0.68) {$T$};
+  \node[font=\small, bookaccent] at (1.43,0.465) {$T_1$};
+  \node[font=\scriptsize, bookaccent] at (1.23,0.12) {$T_2$};
+\end{tikzpicture}
+\captionof{figure}{The subdivision in the proof of \cref{cauchy-theorem:thm:goursat}.
+Joining the midpoints cuts $T$ into four triangles; an inner segment is
+traversed once in each direction, so the four integrals add up to
+$I(T)$, and one of them, $T_1$ (shaded), carries at least a quarter of it.
+Repeating gives nested triangles $T_1\supseteq T_2\supseteq\cdots$ that
+shrink to a point.}
+\label{cauchy-theorem:fig:goursat}
+\end{minipage}
+\end{center}
+
 \emph{Step 2: the limit point.}
 The $T_n$ are non-empty, compact and nested with diameters tending to $0$, so
-their intersection is a single point $z_0\in T\subseteq U$ (\topobook{},
-Chapter~9).
+their intersection is a single point $z_0\in T\subseteq U$ (Cantor's
+intersection theorem, \topobook{}, Theorem~9.6).
 
 \emph{Step 3: linear approximation at $z_0$.}
 Since $f$ is complex differentiable at $z_0$,
@@ -108,33 +147,6 @@ matters because the continuity of $f'$ is a \emph{consequence} of the theory
 (\cref{ch:cauchy-formula}).
 \end{remark}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3.2]
-  \coordinate (A) at (0,0); \coordinate (B) at (2,0);
-  \coordinate (C) at (0.8,1.4);
-  \coordinate (AB) at ($(A)!0.5!(B)$); \coordinate (BC) at ($(B)!0.5!(C)$);
-  \coordinate (CA) at ($(C)!0.5!(A)$);
-  \fill[bookaccent!12] (AB) -- (B) -- (BC) -- cycle;
-  \coordinate (P) at ($(AB)!0.5!(B)$); \coordinate (Q) at ($(B)!0.5!(BC)$);
-  \coordinate (R) at ($(BC)!0.5!(AB)$);
-  \fill[bookaccent!30] (P) -- (R) -- (AB) -- cycle;
-  \draw[thick] (A) -- (B) -- (C) -- cycle;
-  \draw (AB) -- (BC) -- (CA) -- cycle;
-  \draw[bookaccent] (P) -- (Q) -- (R) -- cycle;
-  \node[font=\small] at (0.45,0.5) {$T$};
-  \node[font=\small, bookaccent] at (1.7,0.27) {$T_1$};
-  \node[font=\scriptsize, bookaccent] at (1.23,0.11) {$T_2$};
-\end{tikzpicture}
-\caption{The subdivision in the proof of \cref{cauchy-theorem:thm:goursat}.
-Joining the midpoints cuts $T$ into four triangles; an inner segment is
-traversed once in each direction, so the four integrals add up to
-$I(T)$, and one of them, $T_1$ (shaded), carries at least a quarter of it.
-Repeating gives nested triangles $T_1\supseteq T_2\supseteq\cdots$ that
-shrink to a point.}
-\label{cauchy-theorem:fig:goursat}
-\end{figure}
-
 \begin{pitfall}[Without holomorphy the integral around a triangle need not
 vanish]
 Take $f(z)=\conj z$ and the triangle $T$ with vertices $0$, $1$, $1+i$. By
@@ -145,9 +157,8 @@ hence
   \int_{\partial T}\conj z\dd z=\int_{[0,1]+[1,1+i]}\conj z\dd z
   +\int_{[1+i,0]}\conj z\dd z=(1+i)-1=i\ne0 .
 \]
-In Step~3 of the proof the hypothesis is used exactly once: the remainder
-$\eps(z)(z-z_0)$ of the linear approximation is small compared with
-$\abs{z-z_0}$. For $\conj z$ there is no such approximation at any point
+Step~3 of the proof fails: it needs a linear approximation at $z_0$ whose
+remainder $\eps(z)(z-z_0)$ is small compared with $\abs{z-z_0}$. For $\conj z$ there is no such approximation at any point
 (\cref{differentiability:ex:conjugate}).
 \end{pitfall}
 
@@ -171,9 +182,9 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
   \fill (p) circle (1.4pt) node[below left, font=\small] {$p$};
   \node[below, font=\small] at (b) {$b$};
   \node[above, font=\small] at (c) {$c$};
-  \node[below, font=\small] at (bp) {$b'$};
-  \node[left, font=\small] at (cp) {$c'$};
-  \node[bookaccent, font=\small] at (0.42,0.2) {$T'$};
+  \node[below, font=\small] at (bp) {$b_1$};
+  \node[left, font=\small] at (cp) {$c_1$};
+  \node[bookaccent, font=\small] at (0.42,0.2) {$T_0$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.15]
@@ -199,9 +210,9 @@ continuous on $U$ and holomorphic on $U\setminus\{p\}$ for one point $p$.
 \end{tikzpicture}
 \captionof{figure}{The proof of \cref{cauchy-theorem:cor:exceptional}; the
 cuts are drawn in orange. Left: when the exceptional point $p$ is a vertex,
-the segments $[b',c']$ and $[b',c]$ cut $T$ into the small triangle $T'$
+the segments $[b_1,c_1]$ and $[b_1,c]$ cut $T$ into the small triangle $T_0$
 (shaded blue) and two triangles that do not contain $p$; the integral
-around $T$ equals the integral around $T'$, which is as small as we wish.
+around $T$ equals the integral around $T_0$, which is as small as we wish.
 Middle: $p$ on a side; one cut makes $p$ a vertex of two triangles. Right:
 $p$ in the interior; three cuts make $p$ a vertex of three triangles.}
 \label{cauchy-theorem:fig:exceptional}
@@ -228,22 +239,24 @@ the theorem applies.
 
 \emph{Step 2: $p$ a vertex.}
 If $p$ is a vertex of $T$, say $T$ has vertices $p,b,c$,
-choose points $b'$ on $[p,b]$ and $c'$ on $[p,c]$ close to $p$; $T$ is cut
-into the small triangle $T'$ with vertices $p,b',c'$ and two triangles not
-containing $p$, with vertices $b',b,c$ and $b',c,c'$
-(\cref{cauchy-theorem:fig:exceptional}, left). As in Step~1 of the proof of
-\cref{cauchy-theorem:thm:goursat}, when the three boundaries are oriented
-like $\partial T$ the integrals along the inner segments $[b',c']$ and
-$[b',c]$ cancel in pairs, so
+choose points $b_1\ne p$ on $[p,b]$ and $c_1\ne p$ on $[p,c]$ close to $p$; $T$
+is cut into the small triangle $T_0$ with vertices $p,b_1,c_1$ and two
+triangles not containing $p$, with vertices $b_1,b,c$ and $b_1,c,c_1$
+(\cref{cauchy-theorem:fig:exceptional}, left). In the three closed polygons
+$[p,b_1,c_1,p]$, $[b_1,b,c,b_1]$ and $[b_1,c,c_1,b_1]$, the inner segments
+$[b_1,c_1]$ and $[b_1,c]$ are traversed once in each direction, and the other
+segments make up $\partial T$. So
 \[
-  I(T)=I(T')+\int_{[b',b,c,b']}f+\int_{[b',c,c',b']}f=I(T'),
+  I(T)=I(T_0)+\int_{[b_1,b,c,b_1]}f+\int_{[b_1,c,c_1,b_1]}f=I(T_0),
 \]
 because the last two integrals vanish by Step~1 (the two triangles do not
-contain $p$). By the estimation,
-$\abs{I(T)}=\abs{I(T')}\le\max_T\abs f\cdot L(\partial T')$. The number
+contain $p$).
+
+By the estimation,
+$\abs{I(T)}=\abs{I(T_0)}\le\max_T\abs f\cdot L(\partial T_0)$. The number
 $\max_T\abs f$ is finite because $f$ is continuous on the compact set $T$,
-and $L(\partial T')=\abs{b'-p}+\abs{c'-b'}+\abs{p-c'}\to0$ as
-$b',c'\to p$; the left side does not depend on $b',c'$; therefore
+and $L(\partial T_0)=\abs{b_1-p}+\abs{c_1-b_1}+\abs{p-c_1}\to0$ as
+$b_1,c_1\to p$; the left side does not depend on $b_1,c_1$; therefore
 $I(T)=0$.
 
 \emph{Step 3: the other positions of $p$.}
@@ -264,7 +277,7 @@ Step~2.
 
 \begin{definition}[Star-shaped set]
 \label{cauchy-theorem:def:star}
-A set $U$ is \emph{star-shaped} with respect to $z_0\in U$ if
+A set $U\subseteq\C$ is \emph{star-shaped} with respect to $z_0\in U$ if
 $[z_0,z]\subseteq U$ for every $z\in U$.
 \end{definition}
 
@@ -331,21 +344,24 @@ $\int_\gamma f=0$ for every closed contour $\gamma$ in $U$.
 \end{theorem}
 
 \begin{proof}
-Let $z\in U$ and $\ball zr\subseteq U$. For $\abs h<r$, the segment $[z,z+h]$
+Let $z\in U$ and $\ball zr\subseteq U$. For $0<\abs h<r$, the segment $[z,z+h]$
 lies in the disc, and every point $w$ of it has $[z_0,w]\subseteq U$; so the
 closed triangle $T$ with vertices $z_0,z,z+h$ lies in $U$. Indeed, a point
-of $T$ is $p=\alpha z_0+\beta z+\gamma(z+h)$ with $\alpha,\beta,\gamma\ge0$
-and $\alpha+\beta+\gamma=1$. If $\beta+\gamma=0$, then $p=z_0$. Otherwise
-$w=\frac{\beta z+\gamma(z+h)}{\beta+\gamma}\in[z,z+h]$ and
-$p=z_0+(\beta+\gamma)(w-z_0)\in[z_0,w]\subseteq U$. By
+of $T$ is $p=\alpha z_0+\beta z+\kappa(z+h)$ with $\alpha,\beta,\kappa\ge0$
+and $\alpha+\beta+\kappa=1$. If $\beta+\kappa=0$, then $p=z_0$. Otherwise
+$w=\frac{\beta z+\kappa(z+h)}{\beta+\kappa}\in[z,z+h]$ and
+$p=z_0+(\beta+\kappa)(w-z_0)\in[z_0,w]\subseteq U$.
+
+By
 \cref{cauchy-theorem:thm:goursat,cauchy-theorem:cor:exceptional},
 $\int_{\partial T}f=0$, that is,
 \[
   \int_{[z_0,z]}f+\int_{[z,z+h]}f+\int_{[z+h,z_0]}f=0,
   \qquad\text{so}\qquad F(z+h)-F(z)=\int_{[z,z+h]}f .
 \]
-The end of the proof of \cref{contour-integrals:thm:primitive} shows that
-$\frac1h\int_{[z,z+h]}f\to f(z)$. So $F'(z)=f(z)$. The last statement is
+The end of the proof of \cref{contour-integrals:thm:primitive}, which uses only
+the continuity of $f$ at $z$, shows that $\frac1h\int_{[z,z+h]}f\to f(z)$ as
+$h\to0$. So $F'(z)=f(z)$. The last statement is
 \cref{contour-integrals:thm:ftc}.
 \end{proof}
 
@@ -395,22 +411,25 @@ $\ball zr\subseteq U$ for every $z\in K$.
 \end{lemma}
 
 \begin{proof}
-If $U=\C$ any $r$ works. Otherwise $z\mapsto\dist(z,\C\setminus U)$ is
+If $U=\C$ or $K=\emptyset$, any $r$ works. Otherwise
+$z\mapsto\dist(z,\C\setminus U)$ is
 continuous and positive on $K$ (positive because $U$ is open), so it has a
-positive minimum $r$ on $K$.
+positive minimum $r$ on $K$. If $z\in K$ and $\abs{w-z}<r$, then
+$\abs{w-z}<\dist(z,\C\setminus U)$, so $w\in U$.
 \end{proof}
 
 \begin{definition}[Primitive along a path]
 \label{cauchy-theorem:def:primitive-along}
-Let $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$ continuous. A \emph{primitive
-of $f$ along $\gamma$} is a continuous $\Phi\colon[a,b]\to\C$ such that every
+Let $U$ be open, $f\in\Hol(U)$ and $\gamma\colon[a,b]\to U$ continuous. A
+\emph{primitive of $f$ along $\gamma$} is a continuous $\Phi\colon[a,b]\to\C$ such that every
 $t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ and a primitive $F$ of $f$ on a
 disc $D\subseteq U$ with $\gamma(J)\subseteq D$ and $\Phi=F\circ\gamma$ on $J$.
 \end{definition}
 
 \begin{intuition}
-Along a path that leaves every disc, no single primitive $F$ need exist
-(think of $1/z$ along the unit circle). A primitive along $\gamma$ replaces
+If no disc contained in $U$ contains the whole path, there may be no single
+primitive $F$ of $f$ near the path (think of $1/z$ along the unit circle, with
+$U=\C\setminus\{0\}$). A primitive along $\gamma$ replaces
 $F(\gamma(t))$: it is a function of the parameter $t$, not of the point
 $\gamma(t)$, which on each small piece of the path is $F\circ\gamma$ for a
 local primitive $F$, the local primitives being chosen so that the pieces
@@ -484,22 +503,25 @@ adjusted to $F_2$ on $D_2\cap D_3$ in the same way.}
 
 \emph{Uniqueness.} If $\Phi_1,\Phi_2$ are primitives along $\gamma$, each $t$
 has a neighbourhood $J$ on which
-$\Phi_k=G_k\circ\gamma$ with $G_k$ primitives on
-discs $D_k$; on the convex set $D_1\cap D_2$, $G_1-G_2$ is constant, so
+$\Phi_k=G_k\circ\gamma$ with $G_k$ primitives of $f$ on
+discs $D_k$ that contain $\gamma(J)$; on the non-empty convex open set
+$D_1\cap D_2$, $G_1-G_2$ is constant, so
 $\Phi_1-\Phi_2$ is constant on $J$. A locally constant function on the
 connected interval $[a,b]$ is constant.
 
 \emph{Contours.} If $\gamma$ is a contour, on each subinterval where
 $\Phi=F\circ\gamma$ the fundamental theorem gives
-$\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$; summing over a partition of $[a,b]$
-subordinate to these neighbourhoods (a Lebesgue number of the cover;
-\topobook{}, Chapter~11) gives
+$\Phi(t)-\Phi(s)=\int_{\gamma|_{[s,t]}}f$. The interiors in $[a,b]$ of the
+neighbourhoods $J$ cover $[a,b]$; let $\lambda>0$ be a Lebesgue number of this
+cover (\topobook{}, Lemma~11.2). If the intervals of a partition of $[a,b]$ have
+length less than $\lambda$, each of them lies in one of the neighbourhoods;
+summing over the partition gives
 $\Phi(b)-\Phi(a)=\int_\gamma f$.
 \end{proof}
 
 \begin{definition}[Integral along a continuous path]
 \label{cauchy-theorem:def:integral-continuous}
-For $f\in\Hol(U)$ and a continuous path $\gamma$ in $U$,
+For $f\in\Hol(U)$ and a continuous path $\gamma\colon[a,b]\to U$,
 $\int_\gamma f=\Phi(b)-\Phi(a)$ for any primitive $\Phi$ of $f$ along $\gamma$.
 \end{definition}
 
@@ -528,8 +550,8 @@ $\frac{z-c}q$ has positive real part, and
   F(z)=\ln\abs q+i\theta(t)+\Log\frac{z-c}q
 \]
 is holomorphic on $D$ with $F'(z)=\frac1{z-c}$
-(\cref{power-series:thm:log} and the chain rule). Let $J\ni t$ be an
-interval with $\gamma(J)\subseteq D$. On $J$, $\Re F(\gamma(s))=
+(\cref{power-series:thm:log} and the chain rule). Let $J$ be a compact
+interval, a neighbourhood of $t$ in $[a,b]$, with $\gamma(J)\subseteq D$. On $J$, $\Re F(\gamma(s))=
 \ln\abs{\gamma(s)-c}$, and $\Im F(\gamma(s))=\theta(t)+
 \Arg\frac{\gamma(s)-c}q$ is a continuous argument of $\gamma-c$ that equals
 $\theta$ at $t$. By the uniqueness in \cref{contour-integrals:lem:lifting},
@@ -557,6 +579,7 @@ closed path is \emph{null-homotopic} in $U$ if it is homotopic, as a closed
 path, to a constant path.
 \end{definition}
 
+\figureintro{\Cref{cauchy-theorem:fig:homotopy} shows a homotopy of each kind.}
 \begin{center}
 \begin{minipage}{\linewidth}
 \noindent
@@ -618,7 +641,6 @@ $0=s_0<\dots<s_m=1$ and $a=t_0<\dots<t_n=b$ so fine that each small rectangle
 $[s_{i-1},s_i]\times[t_{j-1},t_j]$ has diameter $<\delta$. Then $H$ maps it into
 the disc $D_{ij}=\ball{H(s_{i-1},t_{j-1})}r\subseteq U$.
 
-
 \emph{Step 2: two neighbouring paths.}
 Fix $i$ and write $\gamma=\gamma_{s_{i-1}}$, $\tilde\gamma=\gamma_{s_i}$,
 $D_j=D_{ij}$. Both $\gamma([t_{j-1},t_j])$ and $\tilde\gamma([t_{j-1},t_j])$ lie
@@ -666,9 +688,13 @@ Apply the theorem to $1/(z-c)$, holomorphic on $\C\setminus\{c\}$, and
 
 \begin{example}[Deforming a circle]
 \label{cauchy-theorem:ex:deform}
-Let $f$ be holomorphic on $\C\setminus\{c\}$ and $\gamma$ a closed path with
-$\wind\gamma c=1$ that is homotopic to $C(c;r)$ in $\C\setminus\{c\}$, for
-instance any circle $C(a;\rho)$ with $\abs{c-a}<\rho$: the homotopy
+Let $f$ be holomorphic on $\C\setminus\{c\}$ and $\gamma$ a closed path that is
+homotopic to $C(c;r)$ as a closed path in $\C\setminus\{c\}$. Then
+$\int_\gamma f=\int_{C(c;r)}f$ by \cref{cauchy-theorem:thm:homotopy}. For
+$f(z)=1/(z-c)$ the value is $2\pi i$, whatever the shape of $\gamma$.
+
+This applies to every circle $\gamma=C(a;\rho)$ with $\abs{c-a}<\rho$: the
+homotopy
 $H(s,t)=(1-s)(a+\rho e^{it})+s(c+re^{it})$ avoids $c$, because
 $H(s,t)-c=(1-s)(a-c)+\bigl((1-s)\rho+sr\bigr)e^{it}$ and, by the two-sided
 bound (p.~\pageref{complex-plane:triangle-forms}),
@@ -676,9 +702,7 @@ bound (p.~\pageref{complex-plane:triangle-forms}),
   \abs{H(s,t)-c}\ge(1-s)\rho+sr-(1-s)\abs{a-c}
   =(1-s)\bigl(\rho-\abs{a-c}\bigr)+sr>0
 \]
-(\cref{cauchy-theorem:fig:homotopy}, right). Then
-$\int_\gamma f=\int_{C(c;r)}f$. For $f(z)=1/(z-c)$ the value is $2\pi i$,
-whatever the shape of $\gamma$.
+(\cref{cauchy-theorem:fig:homotopy}, right).
 \end{example}
 
 % =====================================================================
@@ -691,6 +715,34 @@ whatever the shape of $\gamma$.
 A domain $U$ is \emph{simply connected} if every closed path in $U$ is
 null-homotopic in $U$.
 \end{definition}
+
+Stewart and Tall define simply connected domains by winding numbers: every
+closed contour in $U$ has winding number $0$ around every point outside $U$.
+For domains of $\C$ the two definitions agree:
+\cref{cauchy-theorem:thm:simply-connected}~(iii) below proves one implication,
+and \cref{ch:conformal} gives the other, after the Riemann mapping theorem
+(\cref{conformal:thm:riemann}).
+
+\begin{proposition}[Star-shaped open sets]
+\label{cauchy-theorem:prop:star-simply-connected}%
+\label{cauchy-theorem:star-simply-connected}%
+\label{cauchy-theorem:par:star-simply-connected}%
+An open set $U\subseteq\C$ that is star-shaped with respect to a point $z_0$ is a
+simply connected domain.
+\end{proposition}
+
+\begin{proof}
+The set $U$ contains $z_0$, so it is not empty. Two points $z,w\in U$ are joined
+in $U$ by the polygon $[z,z_0,w]$; therefore, by
+\cref{complex-plane:thm:polygonal}, $U$ is connected, and $U$ is a domain.
+
+Let $\gamma\colon[a,b]\to U$ be a closed path and $H(s,t)=(1-s)\gamma(t)+sz_0$ for
+$(s,t)\in[0,1]\times[a,b]$ (\cref{cauchy-theorem:fig:simply-connected}, left).
+The map $H$ is continuous, and its values lie in $U$ because
+$H(s,t)\in[z_0,\gamma(t)]\subseteq U$. Each path $H(s,\cdot)$ is closed because
+$\gamma(a)=\gamma(b)$. Finally $H(0,\cdot)=\gamma$, and $H(1,\cdot)$ is the
+constant path $z_0$. Hence $\gamma$ is null-homotopic in $U$.
+\end{proof}
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -732,16 +784,74 @@ and a null-homotopic path has winding number $0$.}
 \end{minipage}
 \end{center}
 
-\label{cauchy-theorem:star-simply-connected}%
-\label{cauchy-theorem:par:star-simply-connected}%
-A domain star-shaped with respect to $z_0$ is simply connected:
-$H(s,t)=(1-s)\gamma(t)+sz_0$ stays in $U$ because each segment
-$[\gamma(t),z_0]$ does. So discs, half-planes, the plane and the slit plane
-are simply connected. The punctured plane $\C\setminus\{0\}$ and the annuli
-$\{r<\abs z<R\}$ are not: the unit circle (or a circle in the annulus) has
-winding number $1$ around $0$, but a null-homotopic path would have winding
-number $0$ by \cref{cauchy-theorem:cor:winding-homotopy}
-(\cref{cauchy-theorem:fig:simply-connected}).
+\begin{example}[Simply connected or not]
+\label{cauchy-theorem:ex:simply-connected}
+Discs, half-planes, the plane and the slit plane are open and star-shaped;
+therefore, by \cref{cauchy-theorem:prop:star-simply-connected}, they are simply
+connected.
+
+The punctured plane and the annuli, that is, the sets
+$A=\{z:r<\abs z<R\}$ with $0\le r<R\le\infty$, are not simply connected. Let
+$r<\rho<R$. The circle $C(0;\rho)$ in $A$ has winding number $1$ around $0$. If
+it were null-homotopic in $A$, it would be so in $\C\setminus\{0\}$, and by
+\cref{cauchy-theorem:cor:winding-homotopy} its winding number would be that of a
+constant path, $0$ (\cref{cauchy-theorem:fig:simply-connected}, right).
+\end{example}
+
+\bookroom{0.55\textheight}
+\begin{example}[Simply connected and not star-shaped]
+\label{cauchy-theorem:ex:horseshoe}
+Let $U=\{re^{i\tau}:1<r<2,\ 0<\tau<\frac{3\pi}2\}$, three quarters of an annulus
+(\cref{cauchy-theorem:fig:horseshoe}).
+
+\emph{$U$ is star-shaped with respect to no point.} Let $z_0=re^{i\tau}\in U$.
+If $\tau\le\frac{3\pi}4$, put $\sigma=\tau+\frac{2\pi}3$; then
+$\sigma\le\frac{17\pi}{12}<\frac{3\pi}2$. If $\tau>\frac{3\pi}4$, put
+$\sigma=\tau-\frac{2\pi}3$; then $\sigma>\frac\pi{12}>0$. In both cases
+$z=re^{i\sigma}\in U$. The midpoint of $[z_0,z]$ has modulus
+$r\cos\frac\pi3=\frac r2<1$, so it is not in $U$.
+
+\emph{$U$ is simply connected.} On $\C\setminus[0,\infty)$, the function
+$\vartheta(z)=\pi+\Arg(-z)$ is the argument of $z$ in $(0,2\pi)$; it is
+continuous by \cref{power-series:lem:arg}. So $U$, the set of the points
+$z\in\C\setminus[0,\infty)$ with $1<\abs z<2$ and
+$\vartheta(z)<\frac{3\pi}2$, is open; and $U$ is connected, as the image of a
+rectangle under the continuous map $(r,\tau)\mapsto re^{i\tau}$.
+
+Let $\gamma$ be a closed path in $U$.
+We move the modulus to $\frac32$ and the argument to $1$:
+\[
+  H(s,t)=\Bigl((1-s)\abs{\gamma(t)}+\tfrac32s\Bigr)
+  e^{i((1-s)\vartheta(\gamma(t))+s)} .
+\]
+The modulus stays in $(1,2)$ and the argument in $(0,\frac{3\pi}2)$, so $H$ has
+its values in $U$. It is a homotopy of closed paths from $\gamma$ to the constant
+path $\frac32e^i$.
+\end{example}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \fill[gray!15] (0:1) -- (0:2) arc (0:270:2) -- (270:1) arc (270:0:1);
+  \draw[gray, dashed] (0:1) -- (0:2) arc (0:270:2) -- (270:1)
+    arc (270:0:1);
+  \draw[bookexample, thick] (30:1.5) -- (150:1.5);
+  \draw[bookpitfall, thick] ($(90:0.75)+(-0.09,-0.09)$) -- +(0.18,0.18)
+    ($(90:0.75)+(-0.09,0.09)$) -- +(0.18,-0.18);
+  \fill (30:1.5) circle (1.5pt) (150:1.5) circle (1.5pt) (0,0) circle (1pt);
+  \node[font=\small, above] at (30:1.52) {$z_0$};
+  \node[font=\small, above] at (150:1.52) {$z$};
+  \node[font=\small, below] at (0,0) {$0$};
+  \node[font=\small] at (225:1.5) {$U$};
+\end{tikzpicture}
+\captionof{figure}{The domain $U$ of \cref{cauchy-theorem:ex:horseshoe} (grey),
+drawn with $z_0=\frac32e^{i\pi/6}$ and $z=\frac32e^{5i\pi/6}$. The segment
+$[z_0,z]$ (orange) leaves $U$: its midpoint (red cross) has modulus
+$\frac34<1$.}
+\label{cauchy-theorem:fig:horseshoe}
+\end{minipage}
+\end{center}
 
 \begin{theorem}[Primitives on simply connected domains]
 \label{cauchy-theorem:thm:simply-connected}
@@ -756,8 +866,11 @@ Let $U$ be a simply connected domain.
 \end{theorem}
 
 \begin{proof}
-(i) is \cref{cauchy-theorem:thm:homotopy}, and (ii) follows by
-\cref{contour-integrals:thm:primitive}. (iii) $1/(z-c)$ is holomorphic on $U$
+(i) is \cref{cauchy-theorem:thm:homotopy}: $\gamma$ is null-homotopic in $U$.
+
+(ii) follows from (i) by \cref{contour-integrals:thm:primitive}.
+
+(iii) The function $z\mapsto1/(z-c)$ is holomorphic on $U$
 when $c\notin U$; apply \cref{cauchy-theorem:thm:homotopy} to it, and
 \cref{cauchy-theorem:prop:winding-continuous}.
 \end{proof}
@@ -789,7 +902,8 @@ that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$
 (\measurebook{}, Chapter~8): the
 horizontal line can be moved from $\Im z=\xi$
 to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
-entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$.
+entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$
+(\cref{cauchy-theorem:fig:gaussian}).
 By \cref{cauchy-theorem:thm:star} the integral is $0$:
 \[
   \int_{-R}^Rf(x)\dd x+\int_{[R,R+i\xi]}f-\int_{-R}^Rf(x+i\xi)\dd x
@@ -831,13 +945,16 @@ $R\to\infty$ gives $\int_\R e^{-(x+i\xi)^2/2}\dd x=\int_\R e^{-x^2/2}\dd x$.
 =e^{-(x^2-\xi^2)/2}$.)
 \end{example}
 
+\bookroom{0.62\textheight}
 \begin{example}[A half-plane integral with an indentation]
 \label{cauchy-theorem:ex:sinc}
-We show $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$ (as a limit of
-$\int_\eps^R$). Let $f(z)=e^{iz}/z$, holomorphic on $\C\setminus\{0\}$, and for
+We show $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$; the integral means the
+limit of $\int_\eps^R$ as $\eps\to0$ and $R\to\infty$, whose existence is part of
+the proof. Let $f(z)=e^{iz}/z$, holomorphic on $\C\setminus\{0\}$, and for
 $0<\eps<R$ let $\gamma$ be the closed contour made of $[\eps,R]$, the upper
 semicircle $C_R\colon Re^{it}$ ($0\le t\le\pi$), $[-R,-\eps]$, and the upper
-semicircle of radius $\eps$ traversed clockwise, $C_\eps^-$. The contour lies in
+semicircle of radius $\eps$ traversed clockwise, $C_\eps^-$
+(\cref{cauchy-theorem:fig:sinc}). The contour lies in
 $U=\C\setminus\{-it:t\ge0\}$, the plane slit along the negative imaginary
 axis, on which $f$ is holomorphic. $U$ is star-shaped with respect to $i$: a
 segment from $i$ to a point $z\in U$ meets the imaginary axis only at $i$ unless
@@ -908,12 +1025,18 @@ rescaled, that the Fourier transform of a Gaussian is a Gaussian. This is the
 computation behind \emph{random Fourier features}: the Gaussian kernel
 $k(x,y)=e^{-\norm{x-y}^2/2\sigma^2}$ on $\R^d$ equals
 $\mathbb E_\omega[\cos(\omega\cdot(x-y))]$ for $\omega\sim N(0,\sigma^{-2}I)$,
-so averaging $\cos(\omega_j\cdot x+b_j)$-type features over a few hundred
-random frequencies approximates the kernel and turns kernel regression into
-linear regression (\funcanbook{}, Chapter~9, Bochner's theorem).
+and also $\mathbb E_{\omega,b}[2\cos(\omega\cdot x+b)\cos(\omega\cdot y+b)]$
+with $b$ uniform on $[0,2\pi]$ and independent of $\omega$.
+
+The average of these products over $D$ random draws $(\omega_j,b_j)$
+approximates $k(x,y)$. It is the inner product of two vectors of $\R^D$, so
+kernel regression is replaced, approximately, by linear regression on the $D$
+features $\sqrt{2/D}\cos(\omega_j\cdot x+b_j)$
+(\funcanbook{}, Chapter~9, Section~9.5).
+
 The same contour shift computes the moment generating function of a Gaussian
-at imaginary arguments, a step that is often justified by the identity
-theorem instead (\cref{ch:cauchy-formula}).
+at complex arguments (\cref{cauchy-theorem:exr:mgf-complex}), a step that is
+often justified by the identity theorem instead (\cref{ch:cauchy-formula}).
 \end{mlthread}
 
 \begin{sources}
@@ -945,14 +1068,17 @@ indefinite integral).
 \begin{itemize}
   \item Goursat: $\int_{\partial T}f=0$ for every closed triangle $T$ in the
         domain of a holomorphic $f$; one point of mere continuity is allowed.
-  \item On a star-shaped open set, $\int_{[z_0,z]}f$ is a primitive; every
-        holomorphic function has primitives on discs.
+  \item On an open set star-shaped with respect to $z_0$,
+        $z\mapsto\int_{[z_0,z]}f$ is a primitive of a holomorphic $f$; so
+        every holomorphic function has a primitive on each disc contained in
+        its domain.
   \item Integrals of holomorphic functions make sense along continuous paths
         and do not change under homotopies with fixed end points or of
         closed paths.
-  \item On a simply connected domain every holomorphic function has a
-        primitive and integrates to $0$ around closed paths; winding numbers
-        around points outside the domain vanish.
+  \item Star-shaped open sets are simply connected; annuli and the punctured
+        plane are not. On a simply connected domain every holomorphic function
+        has a primitive and integrates to $0$ around closed paths; winding
+        numbers around points outside the domain vanish.
   \item Moving a line of integration (with estimates on the connecting
         pieces) computes real integrals such as the Fourier transform of a
         Gaussian and $\int_0^\infty\frac{\sin x}x\dd x=\frac\pi2$.
@@ -980,8 +1106,9 @@ real $b$.
 \label{cauchy-theorem:exr:annulus}
 Let $f$ be holomorphic on the annulus $A=\{1<\abs z<3\}$. Show that
 $\int_{C(0;r)}f$ does not depend on $r\in(1,3)$. Give an $f\in\Hol(A)$ for
-which this integral is not $0$, and an $f\in\Hol(A)$, not holomorphic on
-$\ball03$, for which it is $0$.
+which this integral is not $0$, and an $f\in\Hol(A)$ for which it is $0$
+although $f$ is not the restriction to $A$ of a holomorphic function on
+$\ball03$.
 \end{exercise}
 
 \begin{exercise}[Logarithms of non-vanishing functions]

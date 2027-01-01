@@ -145,11 +145,23 @@ A domain $U$ is simply connected if every closed path in $U$ is
 null-homotopic in $U$.
 \end{essdef}
 
-\begin{essex}[2]{Simply connected or not}{cauchy-theorem:par:star-simply-connected}
-A star-shaped domain is simply connected: discs, half-planes, $\C$ and
-the slit plane $\C\setminus(-\infty,0]$ are. $\C\setminus\{0\}$ and annuli
-are not: a circle around $0$ has winding number $1$ around $0$, while a
-constant path has $0$ (\bk{cauchy-theorem:cor:winding-homotopy}).
+\begin{essthm}[2]{Star-shaped open sets}{cauchy-theorem:prop:star-simply-connected}
+Let $U\subseteq\C$ be open and star-shaped with respect to $z_0$. Then $U$ is a
+simply connected domain: $H(s,t)=(1-s)\gamma(t)+sz_0$ shrinks every closed path
+$\gamma$ in $U$ to the point $z_0$.
+\end{essthm}
+
+\begin{essex}[2]{Simply connected or not}{cauchy-theorem:ex:simply-connected}
+Discs, half-planes, $\C$ and the slit plane $\C\setminus(-\infty,0]$ are
+star-shaped, hence simply connected.
+
+$\C\setminus\{0\}$ and the annuli $\{r<\abs z<R\}$ are not simply connected: a
+circle $C(0;\rho)$ in them has winding number $1$ around $0$, while a constant
+path has $0$ (\bk{cauchy-theorem:cor:winding-homotopy}).
+
+The converse of the previous box fails: the domain
+$\{re^{i\tau}:1<r<2,\ 0<\tau<\frac{3\pi}2\}$ is simply connected and star-shaped
+with respect to no point (\bk{cauchy-theorem:ex:horseshoe}).
 \end{essex}
 
 \begin{essthm}[3]{Primitives on simply connected domains}{cauchy-theorem:thm:simply-connected}

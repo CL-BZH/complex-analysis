@@ -92,24 +92,24 @@ integrand.)
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:annulus}
-\emph{Independence of $r$.} Let $1<r<r'<3$ and
+\emph{Independence of $r$.} Let $1<r_0<r_1<3$ and
 \[
-  H(s,t)=\bigl((1-s)r+sr'\bigr)e^{it},\qquad(s,t)\in[0,1]\times[0,2\pi].
+  H(s,t)=\bigl((1-s)r_0+sr_1\bigr)e^{it},\qquad(s,t)\in[0,1]\times[0,2\pi].
 \]
-The map $H$ is continuous, $H(0,t)=re^{it}$ is the circle $C(0;r)$ and
-$H(1,t)=r'e^{it}$ is $C(0;r')$; each path $t\mapsto H(s,t)$ is closed,
-because $e^{i\cdot0}=e^{2\pi i}$; and $\abs{H(s,t)}=(1-s)r+sr'\in[r,r']
+The map $H$ is continuous, $H(0,t)=r_0e^{it}$ is the circle $C(0;r_0)$ and
+$H(1,t)=r_1e^{it}$ is $C(0;r_1)$; each path $t\mapsto H(s,t)$ is closed,
+because $e^{i\cdot0}=e^{2\pi i}$; and $\abs{H(s,t)}=(1-s)r_0+sr_1\in[r_0,r_1]
 \subseteq(1,3)$, so $H$ takes its values in $A$. Thus $H$ is a homotopy
-of closed paths in $A$ from $C(0;r)$ to $C(0;r')$
+of closed paths in $A$ from $C(0;r_0)$ to $C(0;r_1)$
 (Definition~\ref*{book-cauchy-theorem:def:homotopy}); therefore, by
 Theorem~\ref*{book-cauchy-theorem:thm:homotopy},
-$\int_{C(0;r)}f=\int_{C(0;r')}f$.
+$\int_{C(0;r_0)}f=\int_{C(0;r_1)}f$.
 
 \emph{A non-zero integral.} For $f(z)=\frac1z$, holomorphic on $A$,
 $\int_{C(0;r)}\frac{\dd z}z=2\pi i$
 (Example~\ref*{book-contour-integrals:ex:powers} with $n=-1$, $c=0$).
 
-\emph{A zero integral for a function that is not holomorphic on
+\emph{A zero integral for a function that does not extend to
 $\ball03$.} Let $f(z)=\frac1{z^2}$, holomorphic on $A$. The function
 $-\frac1z$ is a primitive of $f$ on $A$, so $\int_{C(0;r)}f=0$ by
 Theorem~\ref*{book-contour-integrals:thm:ftc} (this is also
@@ -149,17 +149,19 @@ star-shaped with respect to $0$: let $z\in V$ and $0\le t\le1$. If $t=0$,
 then $tz=0\in V$. If $t>0$ and $tz\notin V$, then $tz$ is real with
 $\abs{tz}\ge1$, so $z=\frac1t(tz)$ is real with
 $\abs z=\frac{\abs{tz}}t\ge1$, that is, $z\notin V$, which is excluded.
-Hence $[0,z]\subseteq V$. In particular any two points of $V$ are joined
-in $V$ by two segments through $0$, so $V$ is connected: $V$ is a domain,
-star-shaped, hence simply connected
-(p.~\pageref*{book-cauchy-theorem:star-simply-connected} of the book).
+Hence $[0,z]\subseteq V$. Therefore, by
+Proposition~\ref*{book-cauchy-theorem:prop:star-simply-connected}, $V$ is a
+simply connected domain.
 
 On $V$, $g(z)=1-z^2$ has no zero (its zeros $\pm1$ are not in $V$), and
 $g'(z)=-2z$ is holomorphic. By the first part there is $h\in\Hol(V)$ with
 $e^h=1-z^2$. Let $k=e^{h/2}$: then $k\in\Hol(V)$ and
 $k(z)^2=e^{h(z)}=1-z^2$, so $k$ is a holomorphic branch of
-$\sqrt{1-z^2}$ on $V$. (The other one is $-k$; exactly one of the two
-takes the value $1$ at $z=0$.)
+$\sqrt{1-z^2}$ on $V$. The function $-k$ is another
+one. There is no third: if $k_1$ is a holomorphic function on $V$ with
+$k_1(z)^2=1-z^2$, then $\bigl(\frac{k_1}k\bigr)^2=1$, so $\frac{k_1}k$ is a
+continuous function on the domain $V$ with values in $\{1,-1\}$, hence
+constant. Exactly one of $k$ and $-k$ takes the value $1$ at $z=0$.
 
 % ---------------------------------------------------------------------
 \solution{cauchy-theorem:exr:homotopies}
@@ -171,12 +173,12 @@ $[a,b]$.
 \gamma(t)$ is a homotopy from $\gamma$ to $\gamma$. It is symmetric: if
 $H$ is a homotopy from $\gamma_0$ to $\gamma_1$, then
 $(s,t)\mapsto H(1-s,t)$ is one from $\gamma_1$ to $\gamma_0$. It is
-transitive: if $H$ is a homotopy from $\gamma_0$ to $\gamma_1$ and
-$H'$ one from $\gamma_1$ to $\gamma_2$, let
-$H''(s,t)=H(2s,t)$ for $0\le s\le\frac12$ and $H''(s,t)=H'(2s-1,t)$ for
+transitive: if $H_1$ is a homotopy from $\gamma_0$ to $\gamma_1$ and
+$H_2$ one from $\gamma_1$ to $\gamma_2$, let
+$H_3(s,t)=H_1(2s,t)$ for $0\le s\le\frac12$ and $H_3(s,t)=H_2(2s-1,t)$ for
 $\frac12\le s\le1$. The two formulas agree for $s=\frac12$ (both give
-$\gamma_1(t)$), so $H''$ is continuous on $[0,1]\times[a,b]$; each path
-$H''(s,\cdot)$ is closed and avoids $0$; and $H''$ goes from $\gamma_0$
+$\gamma_1(t)$), so $H_3$ is continuous on $[0,1]\times[a,b]$; each path
+$H_3(s,\cdot)$ is closed and avoids $0$; and $H_3$ goes from $\gamma_0$
 to $\gamma_2$.
 
 (a) Let $\gamma\colon[a,b]\to\C\setminus\{0\}$ be a closed path with
@@ -292,7 +294,7 @@ each step.
 \emph{Step 2: the limit point.} The $R_n$ are non-empty, compact and
 nested, with diameters tending to $0$; so their intersection is a single
 point $z_0\in R\subseteq U$ (Cantor's intersection theorem,
-\topobook{}, Chapter~9).
+\topobook{}, Theorem~9.6).
 
 \emph{Step 3: linear approximation at $z_0$.} Since $f$ is complex
 differentiable at $z_0$,
