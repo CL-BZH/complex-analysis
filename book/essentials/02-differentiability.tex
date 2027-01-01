@@ -226,9 +226,11 @@ differentiable}
         have continuous partial derivatives.
   \item Find the points where $u_x=v_y$ and $u_y=-v_x$. If $f$ is given by $z$ and
         $\conj z$, solve the equivalent equation
-        $\frac{\partial f}{\partial\conj z}=0$.
+        $\frac{\partial f}{\partial\conj z}=0$, where
+        $\frac{\partial f}{\partial\conj z}=\frac12(f_x+if_y)$.
   \item At these points, and only there, $f$ is complex differentiable, and
-        $f'=u_x+iv_x=\frac{\partial f}{\partial z}$.
+        $f'=u_x+iv_x=\frac{\partial f}{\partial z}$, where
+        $\frac{\partial f}{\partial z}=\frac12(f_x-if_y)$.
   \item The function $f$ is holomorphic on the open sets that consist of such
         points.
 \end{steps}
@@ -240,17 +242,22 @@ differentiable at $0$ only, and nowhere holomorphic.
 \begin{essex}[1]{The gradient of a real loss of a complex
 parameter}{differentiability:box:real-loss}
 Let $L$ be a real-valued function on an open subset of $\C$, real differentiable
-at $z$. Then
+at $z$, and let
+$\frac{\partial L}{\partial\conj z}=\frac12(L_x+iL_y)$ be its Wirtinger derivative at
+$z$. Then
 \[
   L(z+h)=L(z)+2\Re\Bigl(\frac{\partial L}{\partial\conj z}\,\conj h\Bigr)
   +o(\abs h)\qquad(h\to0),
 \]
-and $2\frac{\partial L}{\partial\conj z}=L_x+iL_y$ has the coordinates of the
-gradient $(L_x,L_y)$. So gradient descent with step $\eta>0$ is
+and the complex number $2\frac{\partial L}{\partial\conj z}=L_x+iL_y$ has the
+coordinates of the gradient $(L_x,L_y)$.
+
+So gradient descent with step $\eta>0$ is
 \[
   z\leftarrow z-2\eta\frac{\partial L}{\partial\conj z} .
 \]
-For $L(z)=\abs z^2$ at $1+2i$, the gradient is $2z=2+4i$.
+For $L(z)=\abs z^2=z\conj z$, $2\frac{\partial L}{\partial\conj z}=2z$. At $1+2i$ this
+is $2+4i$, and the gradient is $(2,4)$.
 \end{essex}
 
 \begin{esspitfall}

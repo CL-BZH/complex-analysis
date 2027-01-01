@@ -3,8 +3,9 @@
 made into a field. When two numbers are multiplied, moduli multiply and
 arguments add; so, for $n\ge3$, the $n$-th roots of a non-zero number are the
 vertices of a regular $n$-gon. A non-empty open set is connected if and only if
-any two of its points are joined by a staircase path in the set, and a locally
-constant function on such a set is constant. Adding one point $\infty$ gives the
+any two of its points are joined by a staircase path in the set. On a domain, that
+is, a non-empty connected open set, a locally constant function is constant. Adding
+one point $\infty$ gives the
 Riemann sphere $\Chat$, a compact metric space on which $z\mapsto1/z$ preserves
 distances.}
 
@@ -233,8 +234,8 @@ For example, $\frac{n+1}n+\frac in\to1$.
 
 \begin{essthm}[2]{Absolutely convergent series
 converge}{complex-plane:prop:absolute}
-Let $(z_n)_{n\ge0}$ be a sequence in $\C$ with $\sum_n\abs{z_n}<\infty$. Then the
-series $\sum_nz_n$ converges, and
+Let $(z_n)_{n\ge0}$ be a sequence of complex numbers with
+$\sum_n\abs{z_n}<\infty$. Then the series $\sum_nz_n$ converges, and
 \[
   \Bigl\lvert\sum_{n=0}^\infty z_n\Bigr\rvert\le\sum_{n=0}^\infty\abs{z_n} .
 \]
@@ -244,6 +245,10 @@ $\frac45+\frac25i$ has modulus $\frac{2\sqrt5}5\approx0.89\le2$.
 
 The converse is false: $\sum_{n\ge1}\frac{(-1)^{n+1}}n$ converges, but
 $\sum_{n\ge1}\frac1n=\infty$.
+
+\emph{A necessary condition} (p.~\pageref*{book-complex-plane:par:terms}). If a series
+converges, its terms tend to $0$. So $\sum_{n\ge0}i^n$ diverges, because
+$\abs{i^n}=1$ for every $n$.
 \end{essthm}
 
 \begin{essdef}[2]{Limit and continuity}{complex-plane:par:limits}

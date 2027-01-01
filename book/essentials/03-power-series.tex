@@ -150,8 +150,8 @@ Let $f(z)=\sum_{n\ge0}c_nz^n$ have the radius of convergence $R>0$ (centre $a=0$
 and let $g(z)=\sum_{n\ge1}nc_nz^{n-1}$. The claim is $f'=g$ on $\ball0R$.
 
 \emph{Step 1: same radius.} Since $n^{1/n}\to1$,
-$\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$; so the series of $g$ has the
-radius $R$.
+$\limsup\abs{nc_n}^{1/n}=\limsup\abs{c_n}^{1/n}$; so $\sum nc_nz^n$ has the radius $R$.
+The series of $g$ converges at the same points; so its radius is $R$ too.
 
 \emph{Step 2: one power.} Let $\abs z<r<R$ and $0<\abs h<r-\abs z$. Applying the
 identity $u^n-w^n=(u-w)\sum_{k=0}^{n-1}u^kw^{n-1-k}$ twice gives
@@ -288,7 +288,8 @@ For $z\in\C$,
 So the complex sine and cosine have no other zeros than the real ones.
 
 \emph{Reason.} $2ie^{iz}\sin z=e^{2iz}-1$, and $e^{2iz}=1$ if and only if
-$2iz\in2\pi i\Z$.
+$2iz\in2\pi i\Z$. For the cosine, $2e^{iz}\cos z=e^{2iz}+1$, and $e^{2iz}=-1=e^{i\pi}$
+if and only if $2iz-i\pi\in2\pi i\Z$.
 \end{essthm}
 
 \begin{esspitfall}
@@ -348,8 +349,8 @@ Let $U\subseteq\C\setminus\{0\}$ be open. A branch of the logarithm on $U$ is a
 continuous $L\colon U\to\C$ with $e^{L(z)}=z$.
 
 \emph{A branch is holomorphic.} Let $b\in U$ and $a=L(b)$. The exponential is
-injective on the disc $\ball a\pi$, because $e^{z_1}=e^{z_2}$ implies
-$z_1-z_2\in2\pi i\Z$. By continuity, $L$ maps a disc $W$ around $b$ into
+injective on the disc $\ball a\pi$: $e^{z_1}=e^{z_2}$ implies
+$z_1-z_2\in2\pi i\Z$, and two points of the disc are at a distance less than $2\pi$. By continuity, $L$ maps a disc $W$ around $b$ into
 $\ball a\pi$. Then $L(W)=\{z\in\ball a\pi:e^z\in W\}$ is open, and
 $\exp\colon L(W)\to W$ is a bijection with the continuous inverse $L$.
 
@@ -422,8 +423,8 @@ is not an integer is defined only once a branch is chosen.
         $\Re w>0$.
   \item \emph{$(zw)^\alpha=z^\alpha w^\alpha$ fails too.} For principal square
         roots and $z=w=e^{3i\pi/4}$, $z^{1/2}w^{1/2}=e^{3i\pi/4}$, but
-        $(zw)^{1/2}=(-i)^{1/2}=e^{-i\pi/4}=-e^{3i\pi/4}$. For one number $z$,
-        $z^\alpha z^\beta=z^{\alpha+\beta}$ always holds.
+        $(zw)^{1/2}=(-i)^{1/2}=e^{-i\pi/4}=-e^{3i\pi/4}$. For one number
+        $z\in\C\setminus(-\infty,0]$, $z^\alpha z^\beta=z^{\alpha+\beta}$ always holds.
   \item \emph{There is no branch of the logarithm on $\C\setminus\{0\}$}
         (\bk{contour-integrals:cor:no-log}): along the unit circle, a continuous
         choice of the argument increases by $2\pi$ and does not return to its

@@ -203,7 +203,8 @@ that are homotopic in $U$ with fixed endpoints, or homotopic in $U$ as closed pa
   \int_{\gamma_0}f=\int_{\gamma_1}f .
 \]
 In particular $\int_\gamma f=0$ for every closed path $\gamma$ that is null-homotopic in
-$U$.
+$U$. (Along a path that is only continuous the integral is defined by local primitives,
+\bk{cauchy-theorem:def:integral-continuous}.)
 \end{essthm}
 
 \begin{essproof}[1]{A fine grid and local primitives}{cauchy-theorem:thm:homotopy}
@@ -213,12 +214,13 @@ $\int_{\gamma_0}f=\int_{\gamma_1}f$.
 
 \emph{Step 1: a fine grid.} The image of $H$ is compact; so one radius $r$ gives discs in
 $U$ around all its points. By uniform continuity there are partitions $s_0<\dots<s_m$ of
-$[0,1]$ and $t_0<\dots<t_n$ of $[a,b]$ such that $H$ maps each small rectangle into the
-disc of radius $r$ around the image of its corner $(s_{i-1},t_{j-1})$.
+$[0,1]$ and $t_0<\dots<t_n$ of $[a,b]$ such that $H$ maps
+$[s_{i-1},s_i]\times[t_{j-1},t_j]$ into the disc $\ball{H(s_{i-1},t_{j-1})}r$.
 
 \emph{Step 2: two neighbouring paths.} Fix $i$ and put $\gamma=\gamma_{s_{i-1}}$,
-$\tilde\gamma=\gamma_{s_i}$. On the discs $D_1,\dots,D_n$ of the row $i$ choose primitives
-$F_j$ of $f$ with $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
+$\tilde\gamma=\gamma_{s_i}$. For $1\le j\le n$ the disc $D_j=\ball{\gamma(t_{j-1})}r$
+contains the pieces of both paths that belong to $[t_{j-1},t_j]$. Choose primitives $F_j$
+of $f$ on $D_j$ with $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
 \[
   \int_{\tilde\gamma}f-\int_\gamma f=\bigl(F_n(\tilde\gamma(b))-F_n(\gamma(b))\bigr)
   -\bigl(F_1(\tilde\gamma(a))-F_1(\gamma(a))\bigr) .
@@ -228,7 +230,7 @@ $F_j$ of $f$ with $F_{j+1}=F_j$ on $D_j\cap D_{j+1}$. Then
 $\tilde\gamma(a)=\gamma(a)$ and $\tilde\gamma(b)=\gamma(b)$.
 
 \emph{Step 4: closed paths.} On $D_1\cap D_n$, which contains $\gamma(a)=\gamma(b)$ and
-$\tilde\gamma(a)=\tilde\gamma(b)$, $F_n-F_1$ is constant. So the two brackets are equal.
+$\tilde\gamma(a)=\tilde\gamma(b)$, the function $F_n-F_1$ is constant. So the two brackets are equal.
 
 \emph{Step 5: conclusion.} In both cases the integral does not change from $s_{i-1}$ to
 $s_i$, for $i=1,\dots,m$.
@@ -409,7 +411,7 @@ $-i\pi$ plus a term that tends to $0$ with $\eps$.
         and the region used must contain the whole contour and not the point $0$.
   \item \emph{Choose the function that is small on the added arc.} $\frac{\sin z}z$ is not
         small on large semicircles; $\frac{e^{iz}}z$ is small far away in the upper
-        half-plane, because $\abs{e^{iz}}=e^{-\Im z}$.
+        half-plane, because $\abs{e^{iz}}=e^{-\Im z}\le1$ there.
 \end{itemize}
 \end{esspitfall}
 
