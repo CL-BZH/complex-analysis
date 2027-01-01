@@ -98,9 +98,10 @@ perimeters and diameters are halved at each step.)
 \captionof{figure}{The subdivision in the proof of \cref{cauchy-theorem:thm:goursat}.
 Joining the midpoints cuts $T$ into four triangles; an inner segment is
 traversed once in each direction, so the four integrals add up to
-$I(T)$, and one of them, $T_1$ (shaded), carries at least a quarter of it.
-Repeating gives nested triangles $T_1\supseteq T_2\supseteq\cdots$ that
-shrink to a point.}
+$I(T)$; for one of the four triangles, $T_1$ (shaded),
+$\abs{I(T_1)}\ge\frac14\abs{I(T)}$. Repeating gives nested triangles
+$T_1\supseteq T_2\supseteq\cdots$ that shrink to a point; $T_2$ is shaded
+darker.}
 \label{cauchy-theorem:fig:goursat}
 \end{minipage}
 \end{center}
@@ -158,7 +159,8 @@ hence
   +\int_{[1+i,0]}\conj z\dd z=(1+i)-1=i\ne0 .
 \]
 Step~3 of the proof fails: it needs a linear approximation at $z_0$ whose
-remainder $\eps(z)(z-z_0)$ is small compared with $\abs{z-z_0}$. For $\conj z$ there is no such approximation at any point
+remainder $\eps(z)(z-z_0)$ is small compared with $\abs{z-z_0}$. For $\conj z$
+there is no such approximation at any point
 (\cref{differentiability:ex:conjugate}).
 \end{pitfall}
 
@@ -389,7 +391,7 @@ $(1-t)-it$, and using $(1-t)^2+t^2=2t^2-2t+1$ and
 $(i-1)\bigl((1-t)-it\bigr)=(2t-1)+i$,
 \[
   \int_0^1\frac{(2t-1)+i}{2t^2-2t+1}\dd t
-  =\Bigl[\tfrac12\ln(2t^2-2t+1)\Bigr]_0^1+i\Bigl[\arctan(2t-1)\Bigr]_0^1
+  =\Bigl[\tfrac12\log(2t^2-2t+1)\Bigr]_0^1+i\Bigl[\arctan(2t-1)\Bigr]_0^1
   =0+i\Bigl(\frac\pi4+\frac\pi4\Bigr)=\frac{i\pi}2 ,
 \]
 since $\frac{\dd}{\dd t}\arctan(2t-1)=\frac2{1+(2t-1)^2}=\frac1{2t^2-2t+1}$.
@@ -482,7 +484,7 @@ $\Phi=F_j\circ\gamma$ on a neighbourhood of $t_j$.
   \node[font=\small, anchor=west] at (1.95,-0.55) {$\gamma(t_1)$};
   \draw[thin] (2.05,-0.38) -- (1.73,0.5);
   \node[font=\small, anchor=north west] at (3.62,0.22) {$\gamma(t_2)$};
-  \node[font=\small, right] at (5.05,0.9) {$\gamma(t_3)$};
+  \node[font=\small, anchor=north] at (4.78,0.78) {$\gamma(t_3)$};
   \node[bookaccent, font=\small] at (-1.7,1.5) {$D_1$};
   \node[bookexample, font=\small] at (1.7,2.75) {$D_2$};
   \node[bookdef, font=\small] at (5.2,-1.25) {$D_3$};
@@ -538,21 +540,22 @@ contours (\cref{contour-integrals:thm:winding-integral}).
 \begin{proof}
 Let $\gamma\colon[a,b]\to\C\setminus\{c\}$, let $\theta$ be a continuous
 argument of $\gamma-c$ (\cref{contour-integrals:lem:lifting}), and
-$\Phi(t)=\ln\abs{\gamma(t)-c}+i\theta(t)$.
+$\Phi(t)=\log\abs{\gamma(t)-c}+i\theta(t)$.
 
-\emph{Step 1: $\Phi$ is continuous}, as $\abs{\gamma-c}>0$ and $\theta$ are.
+\emph{Step 1: $\Phi$ is continuous}, because $\theta$ is continuous and
+$\abs{\gamma-c}$ is continuous and positive.
 
 \emph{Step 2: $\Phi$ is a primitive of $\frac1{z-c}$ along $\gamma$.} Fix
 $t$, put $q=\gamma(t)-c$ and $D=\ball{\gamma(t)}{\abs q}$. For $z\in D$,
 $\bigl\lvert\frac{z-c}q-1\bigr\rvert=\frac{\abs{z-\gamma(t)}}{\abs q}<1$, so
 $\frac{z-c}q$ has positive real part, and
 \[
-  F(z)=\ln\abs q+i\theta(t)+\Log\frac{z-c}q
+  F(z)=\log\abs q+i\theta(t)+\Log\frac{z-c}q
 \]
 is holomorphic on $D$ with $F'(z)=\frac1{z-c}$
 (\cref{power-series:thm:log} and the chain rule). Let $J$ be a compact
-interval, a neighbourhood of $t$ in $[a,b]$, with $\gamma(J)\subseteq D$. On $J$, $\Re F(\gamma(s))=
-\ln\abs{\gamma(s)-c}$, and $\Im F(\gamma(s))=\theta(t)+
+interval, a neighbourhood of $t$ in $[a,b]$, with $\gamma(J)\subseteq D$. On
+$J$, $\Re F(\gamma(s))=\log\abs{\gamma(s)-c}$, and $\Im F(\gamma(s))=\theta(t)+
 \Arg\frac{\gamma(s)-c}q$ is a continuous argument of $\gamma-c$ that equals
 $\theta$ at $t$. By the uniqueness in \cref{contour-integrals:lem:lifting},
 applied on $J$, it equals $\theta$ on $J$. So $\Phi=F\circ\gamma$ on $J$.
@@ -599,17 +602,17 @@ path, to a constant path.
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.05]
-  \draw[gray] (0.4,0.133) circle (1.267);
-  \draw[gray] (0.2,0.067) circle (0.933);
+  \draw[gray] (0.4,0.133) circle (1.217);
+  \draw[gray] (0.2,0.067) circle (0.833);
   \draw[bookaccent, very thick] (0.6,0.2) circle (1.6);
-  \draw[bookexample, very thick] (0,0) circle (0.6);
+  \draw[bookexample, very thick] (0,0) circle (0.45);
   \draw[fill=white] (0,0) circle (1.8pt);
   \node[font=\small, below] at (0,-0.05) {$c$};
   \fill (0.6,0.2) circle (1.4pt);
   \node[font=\small, above] at (0.6,0.22) {$a$};
   \node[bookaccent, font=\small, right] at (2.2,0.6) {$C(a;\rho)$};
   \node[bookexample, font=\small, anchor=east] at (-1.2,-0.9) {$C(c;r)$};
-  \draw[bookexample, thin] (-1.2,-0.9) -- (-0.45,-0.42);
+  \draw[bookexample, thin] (-1.2,-0.9) -- (-0.36,-0.27);
 \end{tikzpicture}
 \captionof{figure}{Homotopies (\cref{cauchy-theorem:def:homotopy}). Left: a
 homotopy with fixed end points from $\gamma_0$ (blue) to $\gamma_1$
@@ -720,8 +723,8 @@ Stewart and Tall define simply connected domains by winding numbers: every
 closed contour in $U$ has winding number $0$ around every point outside $U$.
 For domains of $\C$ the two definitions agree:
 \cref{cauchy-theorem:thm:simply-connected}~(iii) below proves one implication,
-and \cref{ch:conformal} gives the other, after the Riemann mapping theorem
-(\cref{conformal:thm:riemann}).
+and \cref{conformal:prop:characterisations}, a consequence of the Riemann
+mapping theorem, gives the other.
 
 \begin{proposition}[Star-shaped open sets]
 \label{cauchy-theorem:prop:star-simply-connected}%
@@ -757,7 +760,7 @@ constant path $z_0$. Hence $\gamma$ is null-homotopic in $U$.
     {(1.4,0.2) (0.6,1.3) (-0.8,1.1) (-1.3,-0.2) (-0.3,-1.2) (1.0,-0.9)};
   \fill (-0.4,-0.3) circle (1.6pt);
   \node[font=\small, anchor=west] at (-0.38,-0.3) {$z_0$};
-  \node[bookaccent, font=\small] at (1.25,1.05) {$\gamma$};
+  \node[bookaccent, font=\small] at (0.82,0.62) {$\gamma$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=0.75]
@@ -768,7 +771,7 @@ constant path $z_0$. Hence $\gamma$ is null-homotopic in $U$.
   \draw[bookpitfall, very thick] (0,0) circle (1.2);
   \draw[bookpitfall, very thick, -{Stealth}] (60:1.2) arc (60:95:1.2);
   \fill (0,0) circle (1.4pt);
-  \node[font=\small, below] at (0,-0.03) {$0$};
+  \node[font=\small, right] at (-0.02,0) {$0$};
   \node[bookpitfall, font=\small, anchor=west] at (2.2,0.4)
     {$n(\gamma;0)=1$, so $\gamma$ is};
   \node[bookpitfall, font=\small, anchor=west] at (2.2,-0.3)
@@ -899,7 +902,7 @@ We compute, for real $\xi$,
 Complete the square: $-\frac{x^2}2-ix\xi=-\frac{(x+i\xi)^2}2-\frac{\xi^2}2$. So
 the integral is $e^{-\xi^2/2}\int_\R e^{-(x+i\xi)^2/2}\dd x$, and we must show
 that the last integral equals $\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$
-(\measurebook{}, Chapter~8): the
+(\measurebook{}, Example~8.18): the
 horizontal line can be moved from $\Im z=\xi$
 to $\Im z=0$. Let $f(z)=e^{-z^2/2}$,
 entire, and integrate around the rectangle with vertices $-R,R,R+i\xi,-R+i\xi$
@@ -983,7 +986,7 @@ $2i\int_0^\infty\frac{\sin x}x\dd x=i\pi$.
 \centering
 \begin{tikzpicture}[scale=1.1]
   \draw[-{Stealth}] (-3,0) -- (3.2,0) node[right] {$\Re$};
-  \draw[-{Stealth}] (0,-1.3) -- (0,2.9) node[above] {$\Im$};
+  \draw[-{Stealth}] (0,0) -- (0,2.9) node[above] {$\Im$};
   \draw[bookpitfall, very thick, dashed] (0,0) -- (0,-1.25);
   \node[bookpitfall, right, font=\small] at (0,-1) {slit};
   \draw[thick, bookaccent, -{Stealth}] (0.4,0) -- (1.5,0);
@@ -992,11 +995,13 @@ $2i\int_0^\infty\frac{\sin x}x\dd x=i\pi$.
   \draw[thick, bookaccent] (0,2.5) arc (90:180:2.5);
   \draw[thick, bookaccent, -{Stealth}] (-2.5,0) -- (-1.4,0);
   \draw[thick, bookaccent] (-1.4,0) -- (-0.4,0);
+  \draw[thick, bookaccent, -{Stealth}] (-0.4,0) arc (180:110:0.4);
   \draw[thick, bookaccent] (-0.4,0) arc (180:0:0.4);
   \fill (0,0) circle (1pt);
   \fill (0,1) circle (1pt) node[right, font=\small] {$i$};
   \node[font=\small, above right] at (45:2.5) {$C_R$};
-  \node[font=\small, above] at (0.35,0.38) {$C_\eps^-$};
+  \node[font=\small, anchor=south west, inner sep=1pt] at (0.37,0.24)
+    {$C_\eps^-$};
   \node[below, font=\small] at (2.5,0) {$R$};
   \node[below, font=\small] at (-2.5,0) {$-R$};
 \end{tikzpicture}
@@ -1030,8 +1035,8 @@ with $b$ uniform on $[0,2\pi]$ and independent of $\omega$.
 
 The average of these products over $D$ random draws $(\omega_j,b_j)$
 approximates $k(x,y)$. It is the inner product of two vectors of $\R^D$, so
-kernel regression is replaced, approximately, by linear regression on the $D$
-features $\sqrt{2/D}\cos(\omega_j\cdot x+b_j)$
+kernel ridge regression is replaced, approximately, by ridge regression on the
+$D$ features $\sqrt{2/D}\cos(\omega_j\cdot x+b_j)$
 (\funcanbook{}, Chapter~9, Section~9.5).
 
 The same contour shift computes the moment generating function of a Gaussian
@@ -1041,11 +1046,13 @@ often justified by the identity theorem instead (\cref{ch:cauchy-formula}).
 
 \begin{sources}
 \textbf{Sasane \& Sasane.} Their Section~3.4 states the Cauchy integral
-theorem for homotopic closed paths (Theorem~3.9, Definition~3.2), proving it
-under the extra assumption of a twice continuously differentiable homotopy by
-differentiating under the integral sign (the general proof is in their
-Section~3.10); Section~3.5 gives primitives on simply connected domains
-(Corollaries~3.10--3.11, Theorem~3.12).
+theorem for homotopic closed paths (Theorem~3.9, Definition~3.2) and its
+consequences on simply connected domains (Corollaries~3.10--3.11). The theorem
+is proved there for a twice continuously differentiable homotopy, by
+differentiating under the integral sign; the general proof, with Goursat's
+lemma, is in their Section~3.10. Section~3.5 gives primitives on simply
+connected domains (Theorem~3.12). In their homotopies $H(t,\tau)$ the parameter
+of the deformation is the second variable; in ours, $H(s,t)$, it is the first.
 
 \textbf{Stewart \& Tall.} Chapter~8 (the triangle, antiderivatives in star
 domains, the logarithm, Cauchy's theorem and its applications, simply
