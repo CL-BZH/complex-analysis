@@ -56,7 +56,8 @@ $f(z)=\frac1{z-1}-1+(z-1)-(z-1)^2+\cdots$.
 \begin{essdef}[3]{Isolated singularity}{laurent:def:singularity}
 If $f$ is holomorphic on a punctured disc $A(c;0,R)=\ball cR\setminus \{c\}$,
 $c$ is an isolated singularity of $f$. Let $\sum a_n(z-c)^n$ be the Laurent
-expansion of $f$ there (\bk{laurent:thm:laurent}). The singularity is
+expansion of $f$ there (\bk{laurent:thm:laurent}); it does not depend on the
+choice of $R$. The singularity is
 removable if $a_n=0$ for all $n<0$; a pole of order $m\ge1$ if $a_{-m}\ne0$
 and $a_n=0$ for all $n<-m$ (simple if $m=1$); essential if $a_n\ne0$ for
 infinitely many $n<0$. The principal part of $f$ at $c$ is
@@ -87,8 +88,9 @@ $\abs{a_n}\le\frac1{2\pi}\cdot\frac\eps
 \begin{essthm}[3]{Poles}{laurent:thm:poles}
 Let $f$ be holomorphic on $A(c;0,R)=\ball cR\setminus\{c\}$ and $m\ge1$. The
 following are equivalent: $c$ is a pole of order $m$; $f(z)=g(z)/(z-c)^m$ near
-$c$, with $g$ holomorphic at $c$ and $g(c)\ne0$; $1/f$, defined near $c$, has
-a removable singularity at $c$ whose extension has a zero of order $m$. In
+$c$, with $g$ holomorphic at $c$ and $g(c)\ne0$; $f$ has no zero near $c$ and
+$1/f$ has a removable singularity at $c$ whose extension has a zero of order
+$m$. In
 particular $c$ is a pole if and only if $\abs{f(z)}\to\infty$ as $z\to c$.
 \end{essthm}
 
@@ -205,9 +207,9 @@ constant $a_0$ by Liouville.
   \item The Laurent coefficients depend on the annulus, not only on the
         function: for $\frac1{z(z-1)}$ the coefficient of $z^{-1}$ is $-1$
         on $0<\abs z<1$ and $0$ on $\abs z>1$.
-  \item An essential singularity has no limit, even in $\Chat$: $e^{1/z}$
-        tends to $\infty$, to $0$, or stays of modulus $1$, depending on
-        the direction of approach.
+  \item At an essential singularity $f$ has no limit, even in $\Chat$:
+        $e^{1/z}$ tends to $\infty$, to $0$, or stays of modulus $1$, depending
+        on the direction of approach.
   \item Not every singularity is isolated: $\pi\cot\pi z$ has poles at all
         integers, so it has no isolated singularity at $\infty$
         (\exr{laurent:exr:cot}).
