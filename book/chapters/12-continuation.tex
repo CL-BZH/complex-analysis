@@ -125,8 +125,8 @@ $\frac1{1-z}$ has no holomorphic extension.}
 \end{center}
 
 Instead of finitely many discs it is more convenient to attach a disc to every
-point of the path. Then nothing has to be chosen along the way, and the proofs
-can use that the interval $[0,1]$ is connected and compact.
+point of the path. Then no subdivision of the path has to be chosen, and the
+proofs can use that the interval $[0,1]$ is connected and compact.
 
 \bookroom{10\baselineskip}
 \begin{definition}[Function elements and continuation]
@@ -155,9 +155,10 @@ the discs $D_s$ and $D_t$ overlap because the path has come back near an earlier
 point. That is the whole point: \cref{continuation:ex:log} below has $D_0=D_1$
 and $f_1\ne f_0$.
 
-In the example above, for any path $\gamma$ that avoids $1$, the discs
-$D_t=\ball{\gamma(t)}{\abs{1-\gamma(t)}}$ with $f_t=\frac1{1-z}$ on $D_t$ form a
-continuation: if $s$ is close to $t$, then $\gamma(s)\in D_t$ because $\gamma$
+In the example ``From disc to disc around the point $1$''
+(p.~\pageref{continuation:box:chain}), for any path $\gamma$ that avoids $1$,
+the discs $D_t=\ball{\gamma(t)}{\abs{1-\gamma(t)}}$ with $f_t=\frac1{1-z}$ on
+$D_t$ form a continuation: if $s$ is close to $t$, then $\gamma(s)\in D_t$ because $\gamma$
 is continuous, and $f_s=f_t$ on $D_s\cap D_t$.
 
 \figureintro{\Cref{continuation:fig:chain} shows discs $D_t$ for a path that
@@ -280,7 +281,8 @@ is a non-empty open convex set, and on $W_{s,t}$ we have $f_s=f_t$ and
 $g_s=g_t$.
 
 \emph{$T$ is open:} if $t\in T$ and $\abs{s-t}<\delta_t$, then
-$f_s=f_t=g_t=g_s$ on $W_{s,t}$, a neighbourhood of $\gamma(s)$; so $s\in T$.
+$f_s=f_t=g_t=g_s$ on $W_{s,t}$, a neighbourhood of $\gamma(s)$ (the middle
+equality because $t\in T$ and $W_{s,t}\subseteq D_t\cap E_t$); so $s\in T$.
 
 \emph{$T$ is closed:} if $t\in\cl T$, choose $s\in T$ with
 $\abs{s-t}<\delta_t$. Then $f_t=f_s=g_s=g_t$ on $W_{s,t}$ (the middle
@@ -390,8 +392,8 @@ is $e^{i\pi/2}=i$ at $-1$, and comes back to $1$ with the value $-1$.
 The radius of convergence of the Taylor series tells how large a step the next
 disc allows. For $f_t=\frac1{1-z}$ at $\gamma(t)$ it is $\abs{1-\gamma(t)}$, the
 distance to $1$; when $\gamma(t)$ moves by $d$, this distance changes by at most
-$d$. The next lemma says that the same holds for every continuation, even when
-no singular point is known.
+$d$. The next lemma says that the same holds for every continuation, between
+times $t$ that are close to each other, even when no singular point is known.
 
 \begin{lemma}[Radius of convergence along a path]
 \label{continuation:lem:radius}
@@ -722,10 +724,12 @@ of the proof.}
   \node[bookdef, font=\small] at (2.6,2.1) {$B_t$};
 \end{tikzpicture}
 \captionof{figure}{\Cref{continuation:lem:nearby}. A path $\sigma$
-(orange) with the same endpoints as $\gamma$ (blue) that stays in the
+(orange) with the same endpoints as $\gamma$ (blue) and
+$\abs{\sigma(t)-\gamma(t)}<\frac\eps2$ for every $t$; so $\sigma$ stays in the
 shaded strip of points at distance less than $\eps/2$ from $\gamma$. The
-two dots are $\gamma(t)$ (on the blue path) and $\sigma(t)$ (on the
-orange path) for one value of $t$; the disc $\ball{\sigma(t)}{\eps/2}$
+two dots inside the dashed circle are $\gamma(t)$ (on the blue path) and
+$\sigma(t)$ (on the orange path) for one value of $t$; the disc
+$\ball{\sigma(t)}{\eps/2}$
 lies in the disc of convergence $B_t$ (dashed green) of the element at
 $\gamma(t)$, so the same power series serves for both paths.}
 \label{continuation:fig:nearby}
@@ -913,9 +917,10 @@ logarithm on $\C\setminus\{0\}$, and there is none
 \begin{example*}[The theorem at work: logarithms on two slit planes]
 \pagelabel{continuation:box:two-slits}%
 Let $V\subseteq\C\setminus\{0\}$ be a simply connected domain with $1\in V$. By
-the first part of the pitfall, $(\Log,\ball11)$ can be continued along every path
-in $V$ from $1$. Therefore, by \cref{continuation:thm:monodromy}(ii), there is
-$F\in\Hol(V)$ with $F=\Log$ near $1$; and $e^{F(z)}=z$ on $V$ by the identity
+the first part of the pitfall ``Simple connectivity is essential''
+(p.~\pageref{continuation:pit:monodromy}), $(\Log,\ball11)$ can be continued
+along every path in $V$ from $1$. Therefore, by
+\cref{continuation:thm:monodromy}(ii), there is $F\in\Hol(V)$ with $F=\Log$ near $1$; and $e^{F(z)}=z$ on $V$ by the identity
 theorem: $F$ is a branch of the logarithm.
 
 Take $V_1=\C\setminus\{iy:y\le0\}$ and $V_2=\C\setminus\{iy:y\ge0\}$, the plane
@@ -1511,7 +1516,6 @@ of the logarithm) and Section~6.6 (analytic continuations).
   \item Some power series cannot be continued across any point of their
         circle of convergence (natural boundaries): no path leads out of the
         disc.
-
   \item Monodromy: continuations along homotopic paths agree; on a simply
         connected domain, a function element continuable along all paths
         extends to a holomorphic function.
