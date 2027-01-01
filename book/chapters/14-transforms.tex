@@ -52,6 +52,13 @@ the convention of \cref{cauchy-theorem:ex:gaussian}.
 an inverse transform.) The number $\hat f(\xi)$ measures how much of the
 oscillation $e^{ix\xi}$ of frequency $\xi$ is present in $f$.
 
+Many books put the factor $2\pi$ in the exponent and take
+$\int_{-\infty}^\infty f(x)e^{-2\pi ix\xi}\dd x$, which is our $\hat f(2\pi\xi)$.
+With that convention the factor $\frac1{2\pi}$ of the inversion formula
+(\cref{transforms:thm:inversion}) disappears, and the Poisson summation formula
+(\cref{transforms:thm:poisson}) has the values of the transform at the integers on
+its right side.
+
 Two transforms
 are already known:
 \begin{align*}
@@ -578,7 +585,8 @@ $\abs{F(x)}e^{-x}=x$ is unbounded for $x>0$.)
 Since $e^{M\abs y}\le e^{M\abs z}$, the function $f$ of
 \cref{transforms:thm:paley-wiener} has exponential type $M$.
 
-\paragraph{Band-limited signals.} Let $f$ be continuous and integrable on
+\paragraph{Band-limited signals.}\pagelabel{transforms:par:band-limited}
+Let $f$ be continuous and integrable on
 $\R$, with a Fourier transform $\hat f$ that vanishes
 outside $[-M,M]$; such an $f$ is called a \emph{band-limited} signal. The
 function $\hat f$ is continuous (dominated convergence,
@@ -1219,7 +1227,7 @@ has modulus $e^{t\Re s_k}\ge1$ and does not tend to $0$.
 \end{proof}
 
 \paragraph{Resonance.}
-\label{transforms:resonance}
+\label{transforms:resonance}\pagelabel{transforms:par:resonance}%
 What happens when a pole lies on the imaginary axis? A pole $s_k$ of order $m$
 of $\Lap y$ there gives a term
 $ct^{m-1}e^{s_kt}$ with $c\ne0$ (Step~1 of the proof of
@@ -1388,7 +1396,8 @@ For $x_n=a^n$, $a\ne0$, part (i) gives back the sequence:
 $X(z)z^{n-1}=\frac{z^n}{z-a}$ has for $n\ge0$ the single pole $a$, with residue
 $a^n$.
 
-\paragraph{Two links.} The substitution $w=1/z$ turns $X$ into
+\paragraph{Two links.}\pagelabel{transforms:par:links}
+The substitution $w=1/z$ turns $X$ into
 the generating function $\sum x_nw^n$.
 
 Sampling a function $f$ of exponential order $c$ at the times $nT$, $T>0$, gives
