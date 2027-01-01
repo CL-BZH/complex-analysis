@@ -49,9 +49,9 @@ ch:power-series,ch:contour-integrals,ch:cauchy-theorem}.}
 % =====================================================================
 
 Let $f$ be holomorphic on an open set $U$ that contains a closed disc
-$\cball cr$, and let $z$ be a point inside the circle $C(c;r)$. By Cauchy's theorem,
-$\int_{C(c;r)}f(w)\dd w=0$. Now divide $f(w)$ by $w-z$: the new integrand is
-not defined at the point $w=z$ inside the circle, and its integral
+$\cball cr$, and let $z$ be a point inside the circle $C(c;r)$. By Cauchy's
+theorem, $\int_{C(c;r)}f(w)\dd w=0$. Now divide $f(w)$ by $w-z$: the new
+integrand is not defined at the point $w=z$ inside the circle, and its integral
 \[
   \int_{C(c;r)}\frac{f(w)}{w-z}\dd w
 \]
@@ -126,8 +126,9 @@ $\ball a{r_0}\subseteq U$ for every $a\in\cball cr$. Let $r_1=r+r_0$.
 We show that $\ball c{r_1}\subseteq U$. Let $w\in\ball c{r_1}$. If
 $\abs{w-c}\le r$, then $w\in\cball cr\subseteq U$.
 
-If $r<\abs{w-c}<r_1$, let $w_0=c+r\frac{w-c}{\abs{w-c}}$, the point of the circle on the ray
-from $c$ through $w$. Then $\abs{w_0-c}=r$, so $w_0\in\cball cr$, and
+If $r<\abs{w-c}<r_1$, let $w_0=c+r\frac{w-c}{\abs{w-c}}$, the point of the
+circle on the ray from $c$ through $w$. Then $\abs{w_0-c}=r$, so $w_0\in\cball
+cr$, and
 \[
   \abs{w-w_0}=\Bigl\lvert(w-c)\Bigl(1-\frac r{\abs{w-c}}\Bigr)\Bigr\rvert
   =\abs{w-c}-r<r_1-r=r_0 ;
@@ -873,9 +874,9 @@ converge to $\frac1{1-z}$ uniformly on every non-empty compact
 $K\subseteq\D$: the continuous function $z\mapsto\abs z$ has a maximum $\rho<1$
 on $K$, so $\abs{z^n}\le\rho^n$ on $K$ and the $M$-test applies.
 
-They do not converge uniformly on $\D$: the difference of two consecutive partial sums,
-$s_N(z)-s_{N-1}(z)=z^N$, has $\sup_{\D}\abs{z^N}=1$ for every $N$, whereas it
-would tend to $0$ uniformly if $(s_N)$ converged uniformly.
+They do not converge uniformly on $\D$: the difference of two consecutive
+partial sums, $s_N(z)-s_{N-1}(z)=z^N$, has $\sup_{\D}\abs{z^N}=1$ for every $N$,
+whereas it would tend to $0$ uniformly if $(s_N)$ converged uniformly.
 
 \begin{theorem}[Weierstrass: limits of holomorphic functions]
 \label{cauchy-formula:thm:weierstrass}
@@ -1494,8 +1495,8 @@ The hypothesis that $U$ is simply connected cannot be dropped: on the
 punctured plane $\C\setminus\{0\}$ the function $g(z)=z$ has no zero, and
 no holomorphic logarithm (\cref{contour-integrals:cor:no-log}).
 
-Two cases where the logarithm is explicit. On the slit plane $\C\setminus(-\infty,0]$ (which is
-star-shaped, hence simply connected by
+Two cases where the logarithm is explicit. On the slit plane
+$\C\setminus(-\infty,0]$ (which is star-shaped, hence simply connected by
 \cref{cauchy-theorem:prop:star-simply-connected}) the corollary applied to
 $g(z)=z$ gives back the branches $\Log z+2\pi ij$, $j\in\Z$, of the logarithm,
 and $k(z)=e^{\frac12\Log z}$ is a holomorphic square root of $z$.
@@ -1512,17 +1513,17 @@ holomorphic square root of $1-z^2$ on $\D$.
 
 Let $f$ be holomorphic on an open set that contains the closed annulus
 between two circles with the same centre. The two circles are homotopic in this
-open set, so $f$ has the same integral over both (\cref{cauchy-theorem:thm:homotopy}):
-the difference of the two integrals is $0$. To treat such a difference as one
-integral, and to ask which combinations of contours always give $0$, we
-integrate over finite sums of closed contours.
+open set, so $f$ has the same integral over both
+(\cref{cauchy-theorem:thm:homotopy}): the difference of the two integrals is
+$0$. To treat such a difference as one integral, and to ask which combinations
+of contours always give $0$, we integrate over finite sums of closed contours.
 
 \begin{definition}[Cycles]
 \label{cauchy-formula:def:cycle}
 A \emph{cycle} is a finite formal sum $\Gamma=\gamma_1+\dots+\gamma_k$ of
 closed contours, $k\ge1$: a finite list of closed contours, in which the same
-contour may occur several times. Its trace is $\Gamma^*=\bigcup_j\gamma_j^*$. The
-integral over $\Gamma$ and the winding number of $\Gamma$ are the sums
+contour may occur several times. Its trace is $\Gamma^*=\bigcup_j\gamma_j^*$.
+The integral over $\Gamma$ and the winding number of $\Gamma$ are the sums
 \[
   \int_\Gamma f=\sum_{j=1}^k\int_{\gamma_j}f,\qquad
   \wind\Gamma c=\sum_{j=1}^k\wind{\gamma_j}c\quad(c\notin\Gamma^*).
