@@ -7,23 +7,29 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-5.1 & harmonic functions: definition and examples &
+5.1 & harmonic functions (Definition~5.1) &
   Definition~\bookref{harmonic:def:harmonic} \\
-5.2 & real and imaginary parts of holomorphic
-functions are harmonic (Theorem~5.1);
-      harmonic conjugates on simply connected domains (Theorem~5.2) &
-  Theorem~\bookref{harmonic:thm:conjugate} \\
-5.3 & smoothness, mean value property (Theorem~5.4), maximum principle
-      (Theorem~5.5), uniqueness for the Dirichlet problem, the Poisson formula
-      (stated), invariance under holomorphic maps, the Riemann mapping theorem
-      (stated) &
-  Corollary~\bookref{harmonic:cor:local},
-  Theorems~\bookref{harmonic:thm:mvp}, \bookref{harmonic:thm:maximum},
-  \bookref{harmonic:thm:poisson},
+5.2 & real and imaginary parts of holomorphic functions are harmonic (Theorem~5.1) &
+  Proposition~\bookref{harmonic:prop:real-parts} \\
+ & harmonic conjugates on simply connected domains (Theorem~5.2), and how to find them
+  (Example~5.5) &
+  Theorem~\bookref{harmonic:thm:conjugate} and the paragraph on finding a conjugate \\
+5.3 & harmonic functions are $C^\infty$ (Corollary~5.3) &
+  Corollary~\bookref{harmonic:cor:local} \\
+ & the mean value property (Theorem~5.4) &
+  Theorem~\bookref{harmonic:thm:mvp} \\
+ & the maximum principle (Theorem~5.5) &
+  Theorem~\bookref{harmonic:thm:maximum} \\
+ & the Dirichlet problem on the disc: uniqueness (Proposition~5.6), Poisson's formula
+  (Remark~5.1, without proof) &
+  Corollary~\bookref{harmonic:cor:uniqueness},
+  Theorem~\bookref{harmonic:thm:dirichlet} \\
+ & composition with a holomorphic map, the Riemann mapping theorem without proof
+  (Exercise~5.16) &
   Proposition~\bookref{harmonic:prop:invariance},
   Theorem~\bookref{conformal:thm:riemann} \\
 \bottomrule
@@ -35,22 +41,24 @@ functions are harmonic (Theorem~5.1);
 % =====================================================================
 
 \paragraph{The two-way traffic.} Their chapter is organised around the passage
-between harmonic and holomorphic functions on simply connected domains: every
-consequence (smoothness, mean value property, maximum principle) is derived
-from the holomorphic side. The book does the same, but proves the maximum
-principle directly from the mean value property, on any domain, which also
-gives the converse (Corollary~\bookref{harmonic:cor:mvp-converse}).
+between harmonic and holomorphic functions on simply connected domains. They derive the
+smoothness, the mean value property and the maximum principle from theorems on
+holomorphic functions.
 
-\paragraph{Maximum principle on simply connected domains.} Their Theorem~5.5 is
-stated for simply connected domains, where a harmonic conjugate exists, and is
-proved by applying the maximum modulus theorem to $e^{f}$. The book's
-Theorem~\bookref{harmonic:thm:maximum} holds on every domain (in fact for every
-continuous function with the local mean value property).
+The book does so too for the first two. It proves the maximum
+principle directly from the mean value property, and it also proves the converse: a
+continuous function with the local mean value property is harmonic
+(Corollary~\bookref{harmonic:cor:mvp-converse}).
 
-\paragraph{Poisson and Riemann quoted.}
-They mention the Poisson integral formula
-and the Riemann mapping theorem without proof, as motivation and as a tool for
-transplanting Dirichlet problems. The book proves both
+\paragraph{The maximum principle on simply connected domains.} Their Theorem~5.5 assumes
+that the domain is simply connected. Then $u=\Re f$ with $f$ holomorphic, and the maximum
+modulus theorem applies to $e^f$.
+
+In the book Theorem~\bookref{harmonic:thm:maximum} holds on every domain, simply connected
+or not.
+
+\paragraph{Poisson and Riemann.} They state Poisson's formula and the Riemann mapping
+theorem without proof. The book proves both
 (Theorems~\bookref{harmonic:thm:poisson}, \bookref{harmonic:thm:dirichlet} and
 \bookref{conformal:thm:riemann}).
 
@@ -58,61 +66,104 @@ transplanting Dirichlet problems. The book proves both
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Harmonic means $C^2$]
-Their Exercise~5.15 gives a discontinuous function satisfying Laplace's
-equation at every point (the partial derivatives exist everywhere). The
-definition requires $u\in C^2$, as in the book
-(Definition~\bookref{harmonic:def:harmonic});
-then harmonic functions are $C^\infty$.
+\begin{pitfall}[A harmonic function is of class $C^2$]
+Their Exercise~5.15 has a function $u$ that is not continuous at $0$, although
+$\partial^2u/\partial x^2$ and $\partial^2u/\partial y^2$ exist at every point and have the
+sum $0$.
+
+So the condition $u\in C^2$ in the definition cannot be dropped. With this condition $u$ is
+even of class $C^\infty$ (Corollary~\bookref{harmonic:cor:local}).
 \end{pitfall}
 
-\begin{pitfall}[Conjugates need simple connectivity]
-$\log(x^2+y^2)$ is harmonic on $\C\setminus\{0\}$
-but has no harmonic conjugate there
-(their Exercise~5.4; the book's
-Example~\bookref{harmonic:ex:log}). On an annulus,
-every harmonic function is $c\log\abs z$
-plus the real part of a holomorphic function
+\begin{pitfall}[A conjugate needs a simply connected domain]
+The function $\log(x^2+y^2)$ is harmonic on $\C\setminus\{0\}$ and has no harmonic
+conjugate there (their Exercise~5.4, Example~\bookref{harmonic:ex:log} of the book).
+
+On an annulus with centre $0$, and on $\C\setminus\{0\}$, every harmonic function is the sum
+of $c\log\abs z$, with a real constant $c$, and of the real part of a holomorphic function
 (Exercise~\bookref{harmonic:exr:annulus}).
 \end{pitfall}
 
-\begin{pitfall}[Misprints]
-In the maximum principle (Theorem~5.5), read
-``for all $z\in U$'' (not $D$), and in its
-proof $e^{\Re f(z_0)}$ (not $e^{\Re z_0}$).
+\begin{pitfall}[The Dirichlet problem on a half-plane has many solutions]
+Their Exercise~5.13 asks for \emph{a} solution on the upper half-plane. There is no
+uniqueness: the function $y$ is harmonic, and it is $0$ on the real axis. So $h(x,y)+cy$ is
+a solution whenever $h$ is, for every real $c$.
+
+Uniqueness holds on bounded domains (Corollary~\bookref{harmonic:cor:uniqueness}).
+\end{pitfall}
+
+\begin{pitfall}[Two half-planes]
+Their $\mathbb H$ is the \emph{right} half-plane $\{s:\Re s>0\}$, and Exercise~5.16 maps it
+onto $\D$ by $s\mapsto\frac{s-1}{s+1}$. In the book $\Hp$ is the \emph{upper} half-plane, and
+the Cayley map is $C(z)=\frac{z-i}{z+i}$ (Example~\bookref{conformal:ex:cayley}).
+
+The two maps correspond by a quarter turn: $C(is)=\frac{is-i}{is+i}=\frac{s-1}{s+1}$.
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~115, the check in Example~5.3: the derivatives are those of $v=2xy$, that is,
+        $v_x=2y$, $v_{xx}=0$, $v_y=2x$, $v_{yy}=0$ (printed: with $u$ for $v$ in the first
+        two, and $\partial v/\partial x$ for $\partial v/\partial y$).
+  \item Page~119, Theorem~5.5: read ``for all $z\in U$'' (printed: $z\in D$); in its proof
+        $\abs{\exp(f(z_0))}=e^{\Re f(z_0)}$ (printed: $e^{\Re z_0}$).
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
+\bookroom{12\baselineskip}
 \section{Exercises}
 % =====================================================================
 
 {\small
-\begin{longtable}{@{}>{\raggedright}p{0.14\linewidth}p{0.45\linewidth}p{0.33\linewidth}@{}}
+\begin{longtable}{@{}lP{0.52\linewidth}P{0.36\linewidth}@{}}
 \toprule
 No. & What is asked & In the book \\
 \midrule
 \endhead
-5.1 & $\log(x^2+y^2)$ and $e^x\sin y$ are
-harmonic & Example~\bookref{harmonic:ex:log} \\
-5.2 & harmonic functions form a vector space but not a ring & --- \\
-5.3, 5.5 & finding harmonic conjugates; $x^3+y^3$ has
-none & Exercise~\bookref{harmonic:exr:conjugate} \\
-5.4 & $\log(x^2+y^2)$ has no conjugate on
-$\C\setminus\{0\}$ & Example~\bookref{harmonic:ex:log} \\
-5.6--5.7 & combinations of $u$ and its conjugate that are
-harmonic & Theorem~\bookref{harmonic:thm:conjugate} \\
-5.8 & partial derivatives of harmonic functions are
-harmonic & Corollary~\bookref{harmonic:cor:local} \\
-5.9 & the mean value property over discs & Theorem~\bookref{harmonic:thm:mvp} \\
-5.10 & Harnack's inequality & Exercise~\bookref{harmonic:exr:harnack} \\
-5.11, 5.14 & non-negative (or one-sided bounded) harmonic functions
-on $\R^2$ are constant & Exercise~\bookref{harmonic:exr:liouville} \\
-5.12 & the comparison principle on the disc
-& Theorem~\bookref{harmonic:thm:maximum} \\
-5.13 & Dirichlet problems in the upper half-plane with
-polynomial and rational data & Theorem~\bookref{harmonic:thm:dirichlet},
-Example~\bookref{conformal:ex:cayley} \\
-5.15 & a discontinuous function satisfying Laplace's equation & --- \\
-5.16 & harmonicity is preserved by holomorphic maps & Proposition~\bookref{harmonic:prop:invariance}, Exercise~\bookref{harmonic:exr:composition} \\
+5.1 & (1) $\log(x^2+y^2)$ and (2) $e^x\sin y$ are harmonic &
+  Example~\bookref{harmonic:ex:log},
+  Proposition~\bookref{harmonic:prop:real-parts} \\
+5.2 & the harmonic functions on $U$ form a real vector space; is a product of two of them
+  harmonic? & --- \\
+\addlinespace
+5.3 & harmonic conjugates of $e^x\sin y$, $x^3-3xy^2-2y$ and $x(1+2y)$ &
+  Exercise~\bookref{harmonic:exr:conjugate} \\
+5.4 & no holomorphic function on $\C\setminus\{0\}$ has the real part $\log(x^2+y^2)$ &
+  Example~\bookref{harmonic:ex:log} \\
+5.5 & is $x^3+y^3$ the real part of an entire function? &
+  Proposition~\bookref{harmonic:prop:real-parts} \\
+5.6 & if $v$ is a conjugate of $u$ and $u^2+v^2$ has no zero, then
+  $\frac{u\,u_x+v\,v_x}{u^2+v^2}$ is harmonic &
+  Proposition~\bookref{harmonic:prop:real-parts}, for $f'/f$ with $f=u+iv$ \\
+5.7 & if $v$ is a conjugate of $u$, then $uv$ is harmonic &
+  Proposition~\bookref{harmonic:prop:real-parts}, for $f^2$ \\
+\addlinespace
+5.8 & the partial derivatives of a harmonic function are harmonic &
+  Corollary~\bookref{harmonic:cor:local} \\
+5.9 & the mean value property with the mean over a disc &
+  Theorem~\bookref{harmonic:thm:mvp} (over circles) \\
+5.10 & Harnack's inequality for $u\ge0$ on $D(z_0,R)$:
+  $u(z)\le\bigl(1-\frac{\abs{z-z_0}}R\bigr)^{-2}u(z_0)$ &
+  Exercise~\bookref{harmonic:exr:harnack} (with a better constant) \\
+5.11 & a harmonic function on $\R^2$ that is non-negative, or bounded above, or bounded
+  below, is constant; by Exercise~5.10 &
+  Exercise~\bookref{harmonic:exr:harnack}, second part \\
+5.12 & $u\ge v$ on the unit circle implies $u\ge v$ on $\D$ &
+  Theorem~\bookref{harmonic:thm:maximum}~(ii), for $v-u$ \\
+5.13 & the Dirichlet problem on the upper half-plane (1) for a polynomial, (2) for
+  $\frac1{1+x^2}$ &
+  Proposition~\bookref{harmonic:prop:real-parts} \\
+5.14 & a non-negative harmonic function on $\R^2$ is constant; by Liouville's theorem &
+  Exercise~\bookref{harmonic:exr:liouville} \\
+5.15 & the function $\Re\exp(-z^{-4})$, with the value $0$ at $0$: (1) it is not continuous at
+  $0$; (2) its values on the axes; (3) it satisfies Laplace's equation at every point &
+  Section~\bookref{differentiability:sec:cr}, example ``Cauchy--Riemann equations at every
+  point, but not holomorphic'' (the same function) \\
+5.16 & $h\circ\varphi$ is harmonic if $h$ is harmonic and $\varphi$ holomorphic; the case of a
+  biholomorphic map; $s\mapsto\frac{s-1}{s+1}$ maps the right half-plane onto $\D$ &
+  Proposition~\bookref{harmonic:prop:invariance},
+  Exercise~\bookref{harmonic:exr:composition},
+  Example~\bookref{conformal:ex:cayley} \\
 \bottomrule
 \end{longtable}}
