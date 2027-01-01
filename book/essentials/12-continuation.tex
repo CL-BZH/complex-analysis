@@ -16,12 +16,15 @@ Riemann surfaces of $\sqrt z$ and $\log z$ make them single-valued.}
 \begin{essdef}[3]{Function elements and continuation}{continuation:def:element}
 A function element is a pair $(f,D)$ with $D$ an open disc and
 $f\in\Hol(D)$. Two function elements at the same point $c$ define the same
-germ at $c$ if they agree on a neighbourhood of $c$. Let $\gamma\colon
-[0,1]\to\C$ be a path. A continuation along $\gamma$ is a family
+germ at $c$ if they agree on a neighbourhood of $c$.
+
+Let $\gamma\colon[0,1]\to\C$ be a path. A continuation along $\gamma$ is a family
 $(f_t,D_t)_{t\in[0,1]}$ of function elements, with $D_t$ centred at
 $\gamma(t)$, such that every $t$ has a $\delta>0$ with $\gamma(s)\in D_t$
 and $f_s=f_t$ on $D_s\cap D_t$ whenever $\abs{s-t}<\delta$; then
-$(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$. An
+$(f_1,D_1)$ is obtained by continuing $(f_0,D_0)$ along $\gamma$.
+
+An
 element $(f,D)$ at $\gamma(0)$ can be continued along $\gamma$ if some
 continuation $(f_t,D_t)$ along $\gamma$ has $f_0=f$ near $\gamma(0)$.
 \end{essdef}
@@ -55,8 +58,11 @@ $R$ is continuous.
 Let $f(z)=\sum a_nz^n$ have radius of convergence $1$. A point
 $\zeta\in\partial\D$ is regular if $f$ agrees on $\D\cap\ball\zeta r$ with
 a function holomorphic on $\ball\zeta r$, for some $r>0$, and singular
-otherwise. $\partial\D$ is a natural boundary if all its points are
+otherwise. The circle $\partial\D$ is a natural boundary if all its points are
 singular.
+
+In that case the function element $(f,\D)$ cannot be continued along any path
+from $0$ that meets $\partial\D$ (\bk{continuation:prop:no-path}).
 \end{essdef}
 
 \begin{essex}[2]{A natural boundary}{continuation:ex:natural}
@@ -75,7 +81,7 @@ Let $(f_t,D_t)_{t\in[0,1]}$ be a continuation along a path
 $\gamma\colon[0,1]\to\C$ (\bk{continuation:def:element}), $R(t)$ the radius of
 convergence of the Taylor series of $f_t$ at $\gamma(t)$, and
 $\eps=\min_tR(t)$ ($\eps=1$ if $R\equiv\infty$). If $\sigma\colon[0,1]\to\C$
-is a path with the same end points as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<
+is a path with the same endpoints as $\gamma$ and $\abs{\sigma(t)-\gamma(t)}<
 \eps/2$ for all $t$, then $(f_0,D_0)$ can be continued along $\sigma$, ending
 with the same germ as along $\gamma$.
 \end{essthm}
@@ -85,7 +91,7 @@ Let $U$ be a domain, $z_0\in U$, and $(f,D)$ a function element at $z_0$ ($D$
 an open disc centred at $z_0$, $f\in\Hol(D)$) that can be continued along
 every path in $U$ starting at $z_0$ (\bk{continuation:def:element}). If
 $\gamma_0$, $\gamma_1$ are paths in $U$ from $z_0$ to $z_1$, homotopic in $U$
-with fixed end points, the continuations of $(f,D)$ along them give the same
+with fixed endpoints, the continuations of $(f,D)$ along them give the same
 germ at $z_1$. If $U$ is simply connected, there is $F\in \Hol(U)$ with $F=f$
 near $z_0$.
 \end{essthm}

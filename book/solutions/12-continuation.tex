@@ -15,10 +15,12 @@ same disc, with
 \[
   e^{\alpha f_1(z)}=e^{\alpha(\Log z+2\pi i)}=e^{2\pi i\alpha}\,z^\alpha .
 \]
-Since $z^\alpha\ne0$, the function $e^{2\pi i\alpha}z^\alpha$ equals
-$z^\alpha$ near $1$ if and only if $e^{2\pi i\alpha}=1$, that is, if and
-only if $2\pi i\alpha\in2\pi i\Z$
+
+\emph{When is this the principal branch?} Since $z^\alpha\ne0$, the function
+$e^{2\pi i\alpha}z^\alpha$ equals $z^\alpha$ near $1$ if and only if
+$e^{2\pi i\alpha}=1$, that is, if and only if $2\pi i\alpha\in2\pi i\Z$
 (Theorem~\ref*{book-power-series:thm:periodic}), that is, $\alpha\in\Z$.
+
 By Theorem~\ref*{book-continuation:thm:uniqueness} every continuation of
 the principal branch along $C(0;1)$ ends with the same germ. So the
 continuation returns to the principal branch exactly when $\alpha$ is an
@@ -57,19 +59,23 @@ we may define
   f_t(z)=-c_t-\Log\frac{1-z}{1-\gamma(t)}\qquad(z\in D_t).
 \]
 Then $f_t\in\Hol(D_t)$ and
-$e^{-f_t(z)}=e^{c_t}\cdot\frac{1-z}{1-\gamma(t)}=1-z$: the function
-$-f_t$ is a logarithm of $1-z$ on $D_t$.
+\[
+  e^{-f_t(z)}=e^{c_t}\cdot\frac{1-z}{1-\gamma(t)}=1-z:
+\]
+the function $-f_t$ is a logarithm of $1-z$ on $D_t$.
 
 \emph{The elements fit together.} Fix $t$. Since $\gamma$ is continuous,
 there is $\delta_1>0$ with $\abs{\gamma(s)-\gamma(t)}<\abs{1-\gamma(t)}$,
 that is, $\gamma(s)\in D_t$, for $\abs{s-t}<\delta_1$. For such $s$, the
-set $D_s\cap D_t$ is convex and contains $\gamma(s)$. On $D_s\cap D_t$,
-$e^{-(f_s-f_t)}=\frac{1-z}{1-z}=1$, so the continuous function $f_s-f_t$
-takes its values in $2\pi i\Z$
+set $D_s\cap D_t$ is convex and contains $\gamma(s)$.
+
+On $D_s\cap D_t$, $e^{-(f_s-f_t)}=\frac{1-z}{1-z}=1$, so the continuous function
+$f_s-f_t$ takes its values in $2\pi i\Z$
 (Theorem~\ref*{book-power-series:thm:periodic}); on the connected set
 $D_s\cap D_t$ it is therefore constant
-(Proposition~\ref*{book-complex-plane:prop:locally-constant}). We
-evaluate the constant at $z=\gamma(s)$. With
+(Proposition~\ref*{book-complex-plane:prop:locally-constant}).
+
+We evaluate the constant at $z=\gamma(s)$. With
 $q=\frac{1-\gamma(s)}{1-\gamma(t)}$,
 \[
   f_s(\gamma(s))=-c_s-\Log1=-c_s,\qquad
@@ -82,21 +88,26 @@ so
   +i\bigl(-(\theta(s)-\theta(t))+\Arg q\bigr).
 \end{align*}
 The first bracket is $0$, because
-$\log\abs q=\log\abs{1-\gamma(s)}-\log\abs{1-\gamma(t)}$. The second bracket
+$\log\abs q=\log\abs{1-\gamma(s)}-\log\abs{1-\gamma(t)}$.
+
+The second bracket
 is a multiple of $2\pi$, because $\theta(s)-\theta(t)$ and $\Arg q$ are
 two arguments of $q$; and it tends to $0$ as $s\to t$, because $\theta$
 is continuous, $q\to1$, and $\Arg$ is continuous at $1$ with $\Arg1=0$
 (Lemma~\ref*{book-power-series:lem:arg}). So there is
 $\delta\in(0,\delta_1]$ such that the second bracket has modulus less
-than $2\pi$, hence is $0$, for $\abs{s-t}<\delta$. For these $s$,
-$\gamma(s)\in D_t$ and $f_s=f_t$ on $D_s\cap D_t$: the family
+than $2\pi$, hence is $0$, for $\abs{s-t}<\delta$.
+
+For these $s$, $\gamma(s)\in D_t$ and $f_s=f_t$ on $D_s\cap D_t$: the family
 $(f_t,D_t)$ is a continuation along $\gamma$
-(Definition~\ref*{book-continuation:def:element}). At $t=0$:
+(Definition~\ref*{book-continuation:def:element}).
+
+\emph{The start.} At $t=0$:
 $\gamma(0)=0$, $c_0=\log1+i\cdot0=0$, $D_0=\ball01=\D$ and
 $f_0(z)=-\Log(1-z)=S(z)$. So the element $(S,\D)$ can be continued along
 every path in $\C\setminus\{1\}$ starting at $0$.
 
-\emph{The values at the end point.} Let $z=\gamma(1)$. The continuation
+\emph{The values at the endpoint.} Let $z=\gamma(1)$. The continuation
 ends with $f_1$, and by Theorem~\ref*{book-continuation:thm:uniqueness}
 every continuation of $(S,\D)$ along $\gamma$ ends with the same germ at
 $z$. Its value at $z$ is
@@ -116,13 +127,18 @@ form $-\Log(1-z)+2\pi ik$ with $k\in\Z$.
 \emph{Every $k$ occurs.} Let $z\notin[1,\infty)$ and $k\in\Z$. Let
 $\gamma$ run first along the closed path $t\mapsto1-e^{-2\pi ik\cdot2t}$,
 $0\le t\le\frac12$, from $0$ to $0$, then along the segment
-$t\mapsto(2t-1)z$, $\frac12\le t\le1$, from $0$ to $z$. On the first half,
-$1-\gamma(t)=e^{-4\pi ikt}$ has the continuous argument $-4\pi kt$,
-which goes from $0$ to $-2\pi k$. On the second half,
+$t\mapsto(2t-1)z$, $\frac12\le t\le1$, from $0$ to $z$.
+
+On the first half, $1-\gamma(t)=e^{-4\pi ikt}$ has the continuous argument
+$-4\pi kt$, which goes from $0$ to $-2\pi k$.
+
+On the second half,
 $1-\gamma(t)=1-uz$ with $u=2t-1\in[0,1]$; this number is never in
 $(-\infty,0]$ (otherwise $uz$ would be real and $\ge1$, so $z$ would be
 real and $\ge\frac1u\ge1$), so $\Arg(1-uz)$ is a continuous argument of
-it, equal to $0$ at $u=0$. Hence
+it, equal to $0$ at $u=0$.
+
+Hence
 $\theta(t)=-2\pi k+\Arg(1-(2t-1)z)$ on the second half, and
 $\theta(1)=\Arg(1-z)-2\pi k$. By the formula above, the value at $z$ is
 $-\Log(1-z)+2\pi ik$.
@@ -301,16 +317,18 @@ $\C\setminus[0,1]$.)
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:unwrap}
-\emph{The path avoids $0$.} A point of the segment $[z_k,z_{k+1}]$ is
+(a) \emph{The path avoids $0$.} A point of the segment $[z_k,z_{k+1}]$ is
 $w=z_k+u(z_{k+1}-z_k)$ with $u\in[0,1]$, and
 $\abs{w-z_k}=u\abs{z_{k+1}-z_k}<\abs{z_k}$. So the segment lies in the
 disc $\ball{z_k}{\abs{z_k}}$, which does not contain $0$. Hence
 $0\notin\gamma^*$.
 
-\emph{The function $\theta$.} For $t\in[k,k+1]$, by the previous step,
-$\bigl\lvert\frac{\gamma(t)}{z_k}-1\bigr\rvert
-=\frac{\abs{\gamma(t)-z_k}}{\abs{z_k}}<1$: the quotient
-$\frac{\gamma(t)}{z_k}$ lies in $\ball11$, a disc in the right
+(b) \emph{The function $\theta$.} For $t\in[k,k+1]$, by (a),
+\[
+  \Bigl\lvert\frac{\gamma(t)}{z_k}-1\Bigr\rvert
+  =\frac{\abs{\gamma(t)-z_k}}{\abs{z_k}}<1:
+\]
+the quotient $\frac{\gamma(t)}{z_k}$ lies in $\ball11$, a disc in the right
 half-plane, on which $\Arg$ is continuous
 (Lemma~\ref*{book-power-series:lem:arg}). Define
 \[
@@ -318,8 +336,8 @@ half-plane, on which $\Arg$ is continuous
 \]
 At $t=k$ this gives $\theta_k+\Arg1=\theta_k$, and at $t=k+1$ it gives
 $\theta_k+\Arg\frac{z_{k+1}}{z_k}=\theta_{k+1}$, which is also the value
-given by the formula of the next interval $[k+1,k+2]$ at its left end
-point. So the definitions agree at the common end points; $\theta$ is
+given by the formula of the next interval $[k+1,k+2]$ at its left
+endpoint. So the definitions agree at the common endpoints; $\theta$ is
 continuous on each $[k,k+1]$, hence on $[0,n]$, and $\theta(k)=\theta_k$
 for each $k$.
 
@@ -338,7 +356,8 @@ In the same way, for $t\in[k,k+1]$,
   =\frac{z_k}{\abs{z_k}}\cdot\frac{\gamma(t)/z_k}{\abs{\gamma(t)/z_k}}
   =\frac{\gamma(t)}{\abs{\gamma(t)}} .
 \]
-\emph{The closed case.} So $\theta$ is a continuous argument of the path
+
+(c) \emph{The closed case.} By (b), $\theta$ is a continuous argument of the path
 $\gamma\colon[0,n]\to\C\setminus\{0\}$. If $z_n=z_0$, the path is closed,
 and by Definition~\ref*{book-contour-integrals:def:winding}
 \[
@@ -346,10 +365,17 @@ and by Definition~\ref*{book-contour-integrals:def:winding}
   =\frac{\theta_n-\theta_0}{2\pi},
   \qquad\text{that is,}\qquad\theta_n-\theta_0=2\pi\wind\gamma0 .
 \]
+
 So phase unwrapping is correct along the polygon: if consecutive samples
 satisfy $\abs{z_{k+1}-z_k}<\abs{z_k}$, the unwrapped phases $\theta_k$
 are the values at the samples of a continuous argument along the
 polygonal interpolation.
+
+\emph{An example.} For $z_0=1$, $z_1=e^{i\pi/4}$, $z_2=i,\dots$, $z_8=1$ (the
+corners of a regular octagon), $\abs{z_{k+1}-z_k}=2\sin\frac\pi8\approx0.765<1$.
+Each step adds $\frac\pi4$, so $\theta_8-\theta_0=8\cdot\frac\pi4=2\pi$ and
+$\wind\gamma0=1$. The principal argument alone jumps from $\pi$ at $z_4=-1$ to
+$-\frac{3\pi}4$ at $z_5$: a change of $\frac\pi4-2\pi$ instead of $\frac\pi4$.
 
 % ---------------------------------------------------------------------
 \solution{continuation:exr:blaschke}
@@ -368,7 +394,9 @@ $z,w\in\cl\D$ and $\abs{z-w}<\delta$. For $1-\delta<\abs z\le1$, take
 $w=\frac z{\abs z}\in\partial\D$: $\abs{z-w}=1-\abs z<\delta$ and
 $\abs{f(w)}=1$, so $\abs{f(z)}>\frac12$. Hence the zeros of $f$ lie in
 the compact disc $K=\cball0{1-\delta}\subseteq\D$, and $f$ is not
-identically zero on $\D$. If $f$ had infinitely many zeros, a sequence
+identically zero on $\D$.
+
+If $f$ had infinitely many zeros, a sequence
 of distinct zeros would have a subsequence converging to a point of the
 compact set $K$
 (Proposition~\ref*{book-complex-plane:prop:complete}); this point would
@@ -382,12 +410,16 @@ there is none).
 $B=\prod_{j=1}^m\varphi_{a_j}$ ($B=1$ if $m=0$). Then $B$ is holomorphic
 on a neighbourhood of $\cl\D$, $\abs B=1$ on $\partial\D$, and $B$ has
 the same zeros as $f$ in $\D$, with the same orders. Let $g=\frac fB$ on
-$\cl\D\setminus\{a_1,\dots,a_m\}$. Near a zero $a$ of order $k$ of $f$,
+$\cl\D\setminus\{a_1,\dots,a_m\}$.
+
+Near a zero $a$ of order $k$ of $f$,
 write $f=(z-a)^kf_1$ and $B=(z-a)^kB_1$ with $f_1$, $B_1$ holomorphic
 and non-zero at $a$
 (Proposition~\ref*{book-cauchy-formula:prop:order}); then
 $g=\frac{f_1}{B_1}$ near $a$, so $a$ is a removable singularity of $g$,
-and the extended function has $g(a)\ne0$. Thus $g$ is holomorphic and
+and the extended function has $g(a)\ne0$.
+
+Thus $g$ is holomorphic and
 without zero on $\D$; it is continuous on $\cl\D$ (as a quotient of
 continuous functions near the circle, where $B\ne0$); and
 $\abs g=\frac{\abs f}{\abs B}=1$ on $\partial\D$.
@@ -418,8 +450,8 @@ $(0,0)$ and $(1,0)$, because $w^2=0$ forces $w=0$.
 
 \emph{Two sheets over $\C\setminus[0,1]$.} Let $g$ be the function of
 Exercise~\ref*{book-continuation:exr:branch}: $g\in\Hol(\C\setminus[0,1])$,
-$g(z)^2=z(z-1)$. For $z\notin[0,1]$, the point $(z,w)$ belongs to $S$ iff
-$w^2=g(z)^2$, iff $w=g(z)$ or $w=-g(z)$. So the part of $S$ above
+$g(z)^2=z(z-1)$. For $z\notin[0,1]$, the point $(z,w)$ belongs to $S$ if and only
+if $w^2=g(z)^2$, that is, $w=g(z)$ or $w=-g(z)$. So the part of $S$ above
 $\C\setminus[0,1]$ is the union of the graphs
 $\{(z,g(z))\}$ and $\{(z,-g(z))\}$, which are disjoint because
 $g(z)\ne0$. The projection $p$ maps each graph bijectively onto
@@ -434,7 +466,9 @@ and $\eps>0$. Since $\frac1{x\pm i\eps}=\frac{x\mp i\eps}{x^2+\eps^2}$,
 \]
 As $\eps\to0^+$, the real part tends to $1-\frac1x=-\bigl(\frac1x-1\bigr)
 <0$, and the imaginary part tends to $0$, through positive values for the
-sign $+$ and through negative values for the sign $-$. So the principal
+sign $+$ and through negative values for the sign $-$.
+
+So the principal
 argument of $1-\frac1{x\pm i\eps}$ tends to $\pm\pi$, its modulus tends
 to $\frac1x-1$, and the principal square root
 $\abs w^{1/2}e^{i\Arg w/2}$ tends to
@@ -454,7 +488,9 @@ below. So the upper edge of each sheet continues into the lower edge of
 the other: the two sheets are glued crosswise along $(0,1)$, exactly as
 the two sheets of the square root are glued along $(-\infty,0)$
 (Example~\ref*{book-continuation:ex:sqrt}), and the points $(0,0)$ and
-$(1,0)$ are the branch points. A small loop around $0$ or around $1$
+$(1,0)$ are the branch points.
+
+A small loop around $0$ or around $1$
 crosses the slit once and passes from one sheet to the other; a loop
 around both, such as the circle $\abs z=2$, stays in
 $\C\setminus[0,1]$, hence on one sheet.
