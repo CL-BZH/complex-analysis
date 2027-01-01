@@ -7,27 +7,40 @@
 % =====================================================================
 
 \begin{center}
-\begin{tabular}{@{}lp{0.42\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}lP{0.44\linewidth}P{0.42\linewidth}@{}}
 \toprule
 Section & Topic & The book \\
 \midrule
-6.1--6.2 & Riemann sums along continuous paths; the
-formula $\int_\gamma f=\int f(\gamma(t))\gamma'(t)\dd t$ &
-  Definition~\bookref{contour-integrals:def:integral} \\
-6.3--6.7 & length of paths; regular paths and arc length; singular points &
+6.1, 6.2 & the integral as a limit of sums along a path (Theorem~6.6) &
+  Proposition~\bookref{contour-integrals:prop:sums} \\
+6.3--6.5 & length of a path: supremum over polygons, and $\int\abs{\gamma'}$
+  (Proposition~6.11) & only $\int\abs{\gamma'}$:
   Definition~\bookref{contour-integrals:def:length} \\
-6.8 & contour integrals (the short cut) &
-Definition~\bookref{contour-integrals:def:integral} \\
-6.9--6.10 & fundamental theorem of contour
-integration; an integral that depends on the path &
-  Theorem~\bookref{contour-integrals:thm:ftc},
-  Example~\bookref{contour-integrals:ex:path-dependence} \\
-6.11 & the Gamma function & Section~\bookref{entire:sec:gamma} \\
-6.12 & the estimation lemma &
-Proposition~\bookref{contour-integrals:prop:properties} \\
-6.13 & an antiderivative exists iff closed-contour
-integrals vanish (their Theorem~6.44) &
-  Theorem~\bookref{contour-integrals:thm:primitive} \\
+ & change of parameter (Proposition~6.19) &
+  Proposition~\bookref{contour-integrals:prop:properties}~(iii) \\
+6.6, 6.7 & regular and singular points; cusp (Example~6.24) &
+  Section~\bookref{contour-integrals:sec:paths},
+  Figure~\bookref{contour-integrals:fig:corner-cusp} \\
+6.8 & contours and contour integrals (Definitions~6.28, 6.30); rules (Proposition~6.31) &
+  Definitions~\bookref{contour-integrals:def:path}, \bookref{contour-integrals:def:integral},
+  Proposition~\bookref{contour-integrals:prop:properties} \\
+6.9 & antiderivatives; fundamental theorem (Theorem~6.33) &
+  Definition~\bookref{contour-integrals:def:primitive},
+  Theorem~\bookref{contour-integrals:thm:ftc} \\
+6.10 & $1/z$ along two half circles (Example~6.37) &
+  Example~\bookref{contour-integrals:ex:half-circles} \\
+6.11 & the Gamma function &
+  Definition~\bookref{entire:def:gamma}, Theorem~\bookref{entire:thm:gamma} \\
+6.12 & estimation lemma (Lemma~6.41) &
+  Lemma~\bookref{contour-integrals:lem:modulus},
+  Proposition~\bookref{contour-integrals:prop:properties}~(iv) \\
+ & limits under the integral (Proposition~6.42) &
+  Proposition~\bookref{contour-integrals:prop:uniform} \\
+6.13 & an antiderivative exists if and only if integrals along closed contours vanish
+  (Theorem~6.44) & Theorem~\bookref{contour-integrals:thm:primitive} \\
+6.14 & $\int\conj z\,\mathrm dz$ around a square (Exercises~6.9, 6.10) &
+  Example~\bookref{contour-integrals:ex:square-conj} \\
+ & values of $\Gamma$ (Exercise~6.14) & Exercise~\bookref{entire:exr:gamma-values} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -36,270 +49,473 @@ integrals vanish (their Theorem~6.44) &
 \section{What Stewart and Tall do differently}
 % =====================================================================
 
-\paragraph{Two routes.} They offer a choice: build complex Riemann sums along
-continuous paths (their Sections~6.1--6.3), or take the short cut of defining
-$\int_\gamma f$ by the parametric formula
-along contours (Section~6.8). The book takes
-the short cut from the start and extends integrals to continuous paths only
-for holomorphic integrands, through primitives along the path
+\paragraph{Two routes.} They offer a choice. The reader can build complex Riemann sums along a
+path (Sections~6.1--6.3), or start from the formula
+$\int_\gamma f=\int_a^bf(\gamma(t))\gamma'(t)\,\mathrm dt$ (Definition~6.15).
+
+The book starts from the formula, and proves afterwards that the integral is a limit of sums.
+For paths that are only continuous it defines the integral of holomorphic functions alone,
+with primitives along the path
 (Definition~\bookref{cauchy-theorem:def:integral-continuous}).
 
-\paragraph{Length.} Their length of a continuous path is the supremum of the
-lengths of inscribed polygons, which can be infinite; for smooth paths it is
-$\int\abs{\gamma'}$. The book defines length only for contours, by that formula.
+\paragraph{Length.} In their Section~6.3 the length of a path is the supremum of the
+lengths of inscribed polygons, and can be infinite. For smooth paths it is equal to
+$\int_a^b\abs{\gamma'(t)}\,\mathrm dt$. The book defines the length of contours only, by this
+integral.
 
-\paragraph{Gamma early.} Their Section~6.11
-introduces $\Gamma$ by its integral and
-proves $\Gamma(z+1)=z\Gamma(z)$ and $\Gamma(n+1)=n!$
-(their Theorem~6.39 and Corollary~6.40), quoting
-the rest. The book proves them in
-Theorem~\bookref{entire:thm:gamma}.
+\paragraph{Words.} Their \emph{antiderivative} is the \emph{primitive} of the book, and
+their opposite path $-\gamma$ is the reverse path $\gamma^-$. A \emph{smooth} path has a
+continuous derivative, which may vanish, in both books.
+
+\paragraph{Gamma early.} Their Section~6.11 defines $\Gamma(z)$ for $\Re z>0$ and proves
+$\Gamma(z+1)=z\Gamma(z)$. It quotes the reflection formula and the extension to the plane. The
+book proves them in Theorem~\bookref{entire:thm:gamma}.
 
 % =====================================================================
 \section{Points to watch}
 % =====================================================================
 
-\begin{pitfall}[Euler's reflection formula]
-Exercise~6.14 uses $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}$,
-which Stewart and Tall quote; it is
-proved in the book (Theorem~\bookref{entire:thm:gamma}(iii)).
+\begin{pitfall}[The two spirals]
+Examples~6.26 and~6.27 (pages~129 and~130) use a wrong derivative: the derivative of
+$e^{i/t}$ is $-\frac i{t^2}e^{i/t}$. The correct formulas are
+\[
+  \frac{\mathrm d}{\mathrm dt}\bigl(te^{i/t}\bigr)=\Bigl(1-\frac it\Bigr)e^{i/t},\qquad
+  \frac{\mathrm d}{\mathrm dt}\bigl(t^2e^{i/t}\bigr)=(2t-i)e^{i/t} .
+\]
+
+The first one is unbounded as $t\to0$. The conclusion of Example~6.26 holds: this path is
+not smooth.
+
+The conclusion of Example~6.27 does not hold. The path $\gamma(t)=t^2e^{i/t}$, $\gamma(0)=0$,
+has the derivative $\gamma'(0)=\lim_{t\to0}te^{i/t}=0$. But $\abs{\gamma'(t)}=\sqrt{4t^2+1}$
+tends to $1$ as $t\to0$, not to $0$. So $\gamma'$ is not continuous at $0$, and this spiral is
+not smooth. Its length $\int_0^1\sqrt{4t^2+1}\,\mathrm dt$ is finite, as the text says.
+
+A smooth spiral is $\gamma(t)=t^3e^{i/t}$: here $\gamma'(t)=(3t^2-it)e^{i/t}\to0=\gamma'(0)$.
+\end{pitfall}
+
+\begin{pitfall}[Limits under the integral]
+In Proposition~6.42~(i) the words ``if $f\to f_0$, then $\int_\gamma f\to\int_\gamma f_0$''
+are true when the maximum of $\abs{f-f_0}$ on $\gamma$ tends to $0$: this is uniform
+convergence, and it is what the proof uses.
+
+Convergence at each point is not enough. The book gives an example in the pitfall after
+Proposition~\bookref{contour-integrals:prop:uniform}.
+\end{pitfall}
+
+\begin{pitfall}[The integral of $\Gamma$ at the point $0$]
+On page~137 the integral from $0$ to $\infty$ is the limit of the integrals over $[0,a]$. For
+$0<\Re z<1$ the function $t^{z-1}e^{-t}$ is unbounded near $0$. So the integral is improper at
+$0$ too: one integrates over $[\eps,a]$ and lets $\eps\to0$ and $a\to\infty$
+(Proposition~\bookref{entire:prop:gamma-integral} of the book).
+\end{pitfall}
+
+\begin{pitfall}[Small slips]
+\begin{itemize}
+  \item Page~115, before Theorem~6.6: $\psi$ maps $[a,b]$ into $\C$, not into $\R$, and the
+        integral defined there is $\int_a^b\psi(t)\,\mathrm dt$.
+  \item Page~118, Example~6.10:
+        $\gamma'(t)=1+i\bigl(\sin\frac\pi t-\frac\pi t\cos\frac\pi t\bigr)$.
+  \item Page~123: the last integral in the proof of Proposition~6.19 is from $c$ to $d$.
+  \item Page~125, Definition~6.21: the path is defined on $[a,b]$.
+  \item Page~129: the projections are the parabola $(t,t^2)$ and the cubic curve $(t,t^3)$.
+  \item Page~131, Example~6.29: $\gamma_3$ is defined on $[-R,-\eps]$.
+  \item Page~132, proof of (6.14): the last line is $\int_\gamma f_1+\int_\gamma f_2$.
+  \item Page~134, proof of Theorem~6.33: read $w(t)=F'(\gamma(t))\gamma'(t)=W'(t)$. Two
+        paragraphs later, a continuous real function has an antiderivative by
+        Theorem~6.2~(ii); there is no part~(iii).
+  \item Page~138, Theorem~6.38: $\gamma$ must be a contour, and $f'$, $g'$ continuous. That
+        $f'$ and $g'$ are always continuous is proved in their Chapter~10.
+  \item Page~147, Exercise~6.10: the signed area is the one of Exercise~6.9.
+\end{itemize}
 \end{pitfall}
 
 % =====================================================================
 \section{Exercises}
 % =====================================================================
 
-\begin{stexercise}{6.1}{Path dependence}
-For $\gamma=[0,i]$ and $\sigma=[0,1]+[1,i]$, compute
-$\int_\gamma\Re z\dd z$ and $\int_\sigma\Re z\dd z$.
+\begin{stexercise}{6.1}{An integral that depends on the path}
+Draw the contours $\gamma=[0,i]$ and $\sigma=[0,1]+[1,i]$, and compute
+$\int_\gamma\Re z\,\mathrm dz$ and $\int_\sigma\Re z\,\mathrm dz$.
 \end{stexercise}
 \solutionhead
-On $\gamma$, $z=it$, so $\Re z=0$ and the integral is
-$0$. On $[0,1]$, $\int_0^1x\dd x=\frac12$. On $[1,i]$,
-$z=1+t(i-1)$, $\Re z=1-t$, $\dd z=(i-1)\dd t$:
-$\int_0^1(1-t)(i-1)\dd t=\frac{i-1}2$.
-So $\int_\sigma\Re z\dd z=\frac i2\ne0$:
-$\Re z$ has no primitive.
+On $\gamma$ the real part is $0$; so $\int_\gamma\Re z\,\mathrm dz=0$.
 
-\begin{stexercise}{6.2}{Another pair}
-For $\gamma=[-i,i]$ and $\sigma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$,
-compute $\int_\gamma\abs z\dd z$ and $\int_\sigma\abs z\dd z$.
+On $[0,1]$ we have $z=t$ and the integral is $\int_0^1t\,\mathrm dt=\frac12$. On $[1,i]$ we
+have $z=(1-t)+it$, so $\Re z=1-t$ and $\mathrm dz=(i-1)\,\mathrm dt$:
+\[
+  \int_\sigma\Re z\,\mathrm dz=\frac12+\int_0^1(1-t)(i-1)\,\mathrm dt
+  =\frac12+\frac{i-1}2=\frac i2 .
+\]
+The two contours have the same endpoints and give two values. So the function $\Re$ has no
+antiderivative on $\C$.
+
+\begin{stexercise}{6.2}{Another pair of contours}
+Draw the contours $\gamma=[-i,i]$ and $\sigma(t)=e^{it}$, $t\in[-\frac\pi2,\frac\pi2]$, and
+compute $\int_\gamma\abs z\,\mathrm dz$ and $\int_\sigma\abs z\,\mathrm dz$.
 \end{stexercise}
 \solutionhead
-On $\gamma$, $z=it$, $t\in[-1,1]$: $\int_{-1}^1\abs t\,i\dd t=i$.
-On $\sigma$, $\abs z=1$: $\int_\sigma\dd z=i-(-i)=2i$.
+We describe $[-i,i]$ by $z=it$, $t\in[-1,1]$:
+$\int_\gamma\abs z\,\mathrm dz=\int_{-1}^1\abs t\,i\,\mathrm dt=i$.
 
-\begin{stexercise}{6.3}{$\int z^4$}
-Compute $\int_\gamma z^4\dd z$ for $\gamma(t)=(1+i)t$,
-$t\in[0,1]$, by the parametric formula; and along
-$[0,1]+[1,1+i]$.
+On $\sigma$, $\abs z=1$:
+$\int_\sigma\abs z\,\mathrm dz=\int_\sigma1\,\mathrm dz=i-(-i)=2i$.
+
+\bookroom{6.5cm}
+\figureintro{\Cref{st6:fig:contours} shows the contours of Exercises~6.1 and~6.2.}
+
+\begin{figure}[H]
+\noindent
+\begin{minipage}[b]{0.46\linewidth}
+\raggedright
+\begin{tikzpicture}[scale=2.1]
+  \draw[-{Stealth}] (-0.35,0) -- (1.55,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,1.45) node[above] {$\Im$};
+  \draw[very thick, bookaccent] (0,0) -- (0,1);
+  \draw[very thick, bookaccent, -{Stealth}] (0,0) -- (0,0.6);
+  \draw[very thick, bookexample] (0,0) -- (1,0) -- (0,1);
+  \draw[very thick, bookexample, -{Stealth}] (0,0) -- (0.6,0);
+  \draw[very thick, bookexample, -{Stealth}] (1,0) -- (0.45,0.55);
+  \node[bookaccent, left, font=\small] at (0,0.5) {$\gamma$};
+  \node[bookexample, above right, font=\small] at (0.5,0.5) {$\sigma$};
+  \fill (0,0) circle (0.8pt) node[below left, font=\small] {$0$};
+  \fill (1,0) circle (0.8pt) node[below, font=\small] {$1$};
+  \fill (0,1) circle (0.8pt) node[left, font=\small] {$i$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+\raggedleft
+\begin{tikzpicture}[scale=1.5]
+  \draw[-{Stealth}] (-0.5,0) -- (1.7,0) node[right] {$\Re$};
+  \draw[-{Stealth}] (0,-1.3) -- (0,1.5) node[above] {$\Im$};
+  \draw[very thick, bookaccent] (0,-1) -- (0,1);
+  \draw[very thick, bookaccent, -{Stealth}] (0,-1) -- (0,-0.4);
+  \draw[very thick, bookexample] (0,-1) arc (-90:90:1);
+  \draw[very thick, bookexample, -{Stealth}] (0,-1) arc (-90:-35:1);
+  \node[bookaccent, left, font=\small] at (0,-0.5) {$\gamma$};
+  \node[bookexample, right, font=\small] at (0.78,-0.66) {$\sigma$};
+  \fill (0,-1) circle (1.1pt) node[below left, font=\small] {$-i$};
+  \fill (0,1) circle (1.1pt) node[above left, font=\small] {$i$};
+  \node[below right, font=\small] at (1,0) {$1$};
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: $\gamma=[0,i]$ (blue) and $\sigma=[0,1]+[1,i]$ (orange) of Exercise~6.1. Right:
+$\gamma=[-i,i]$ (blue) and the half circle $\sigma$ (orange) of Exercise~6.2.}
+\label{st6:fig:contours}
+\end{figure}
+
+\begin{stexercise}{6.3}{The integral of $z^4$}
+Compute $\int_\gamma z^4\,\mathrm dz$ for $\gamma(t)=(1+i)t$,
+$t\in[0,1]$, with the formula
+$\int_\gamma f=\int_0^1f(\gamma(t))\gamma'(t)\,\mathrm dt$. What is the
+integral for $\gamma=[0,1]+[1,1+i]$?
 \end{stexercise}
 \solutionhead
-$(1+i)^2=2i$, so $(1+i)^5=(2i)^2(1+i)=-4-4i$, and
-$\int_0^1(1+i)^4t^4(1+i)\dd t=(-4-4i)\int_0^1t^4\dd t=-\frac45-\frac45i$.
-Along the other contour, which has
-the same end points, the value is the same,
-$\frac{(1+i)^5}5$, because $\frac{z^5}5$ is a primitive
-(their Theorem~6.33, the book's Theorem~\bookref{contour-integrals:thm:ftc}).
+Since $(1+i)^2=2i$, $(1+i)^5=(2i)^2(1+i)=-4-4i$. Hence
+\[
+  \int_\gamma z^4\,\mathrm dz=\int_0^1(1+i)^4t^4(1+i)\,\mathrm dt
+  =(-4-4i)\int_0^1t^4\,\mathrm dt=-\tfrac45-\tfrac45i .
+\]
 
-\begin{stexercise}{6.4}{Circles traversed $n$ times}
-For $\gamma(t)=z_0+re^{it}$, $t\in[0,2n\pi]$, describe $\gamma$
-and $-\gamma$, and compute $\int_\gamma\frac{\dd z}{z-z_0}$ and
-$\int_{-\gamma}\frac{\dd z}{z-z_0}$.
+The second contour has the same endpoints, and $z^4$ has the antiderivative $\frac{z^5}5$ on
+$\C$. By Theorem~6.33 the integral has the same value
+$\frac{(1+i)^5}5=-\frac45-\frac45i$.
+
+\begin{stexercise}{6.4}{A circle described $n$ times}
+Let $n$ be a positive integer and $\gamma(t)=z_0+re^{it}$, $t\in[0,2n\pi]$. Describe $\gamma$
+and $-\gamma$, and compute $\int_\gamma\frac{\mathrm dz}{z-z_0}$ and
+$\int_{-\gamma}\frac{\mathrm dz}{z-z_0}$.
 \end{stexercise}
 \solutionhead
-$\gamma$ goes $n$ times anticlockwise around
-the circle of centre $z_0$ and radius $r$,
-starting and ending at $z_0+r$; $-\gamma$ goes $n$ times clockwise. Then
-$\int_\gamma\frac{\dd z}{z-z_0}=\int_0^{2n\pi}\frac{ire^{it}}{re^{it}}\dd
-t=2n\pi i$, and the integral along $-\gamma$ is $-2n\pi i$.
+The contour $\gamma$ runs $n$ times anticlockwise along
+the circle of centre $z_0$ and radius $r$; it
+starts and ends at $z_0+r$. The contour $-\gamma$ runs $n$ times clockwise along this circle.
+\[
+  \int_\gamma\frac{\mathrm dz}{z-z_0}=\int_0^{2n\pi}\frac{ire^{it}}{re^{it}}\,\mathrm dt
+  =\int_0^{2n\pi}i\,\mathrm dt=2n\pi i,\qquad
+  \int_{-\gamma}\frac{\mathrm dz}{z-z_0}=-2n\pi i .
+\]
 
-\begin{stexercise}{6.5}{Along a half-circle}
+\begin{stexercise}{6.5}{Along a half circle}
 For $\gamma(t)=e^{it}$, $t\in[0,\pi]$, compute $\int_\gamma f$
-for $f=z^{-2}$, $z^{-1}$, $\cos z$, $\sinh z$, $\tan z$,
-$(\exp z)^3$.
+for $f(z)$ equal to (i) $1/z^2$, (ii) $1/z$, (iii) $\cos z$, (iv) $\sinh z$, (v) $\tan z$,
+(vi) $(\exp z)^3$.
 \end{stexercise}
 \solutionhead
-$\gamma$ goes from $1$ to $-1$ through $i$. With
-primitives: (i) $\bigl[-\frac1z\bigr]_1^{-1}=2$.
-(ii) $\frac1z$ has no primitive on $\C\setminus\{0\}$, so
-compute: $\int_0^\pi\frac{ie^{it}}{e^{it}}\dd t=i\pi$.
-(iii) $\sin(-1)-\sin1=-2\sin1$. (iv)
-$\cosh(-1)-\cosh1=0$. (v) $\cos$ has no zero in the disc
-$\ball0{3/2}$ (its zeros are $\frac\pi2+k\pi$), so $\tan$ is holomorphic on
-this convex set and has a primitive $F$ there with $F(0)=0$ (the book's
-Corollary~\bookref{cauchy-theorem:cor:local}; this anticipates their
-Chapter~8). The function $z\mapsto F(-z)$ has derivative $-\tan(-z)=\tan z$
-and vanishes at $0$, so it equals $F$: $F$ is even, and the integral
-$F(-1)-F(1)$ is $0$.
-(vi) $\bigl[\frac{e^{3z}}3\bigr]_1^{-1}=\frac{e^{-3}-e^3}3=-\frac23\sinh3$.
+The contour goes from $1$ to $-1$ through $i$. Where $f$ has an antiderivative $F$ on a domain
+that contains $\gamma$, the integral is $F(-1)-F(1)$.
 
-\begin{stexercise}{6.6}{Length is additive}
-Show $L(-\gamma)=L(\gamma)$ and
-$L(\gamma+\sigma)=L(\gamma)+L(\sigma)$ for contours.
+(i) $F(z)=-\frac1z$ on $\C\setminus\{0\}$: the integral is $1-(-1)=2$.
+
+(ii) There is no antiderivative on $\C\setminus\{0\}$, so we use the formula:
+$\int_0^\pi e^{-it}ie^{it}\,\mathrm dt=i\pi$.
+
+(iii) $F=\sin$: $\sin(-1)-\sin1=-2\sin1\approx-1.683$.
+
+(iv) $F=\cosh$: $\cosh(-1)-\cosh1=0$.
+
+(v) On the strip $\{\abs{\Re z}<\frac\pi2\}$, which contains $\gamma$,
+$\Re\cos z=\cos x\cosh y>0$ for $z=x+iy$. So $F(z)=-\Log(\cos z)$ is defined there with the
+principal logarithm (their Chapter~7; Theorem~\bookref{power-series:thm:log} of the book), and
+$F'(z)=-\frac{-\sin z}{\cos z}=\tan z$. Since $\cos$ is even, $F(-1)=F(1)$: the integral is
+$0$.
+
+(vi) $(\exp z)^3=e^{3z}$ and $F(z)=\frac13e^{3z}$: the integral is
+$\frac{e^{-3}-e^3}3=-\frac23\sinh3\approx-6.679$.
+
+\begin{stexercise}{6.6}{Length of opposite and of sums}
+For contours $\gamma$ and $\sigma$, where $\gamma+\sigma$ is defined, show that
+$L(-\gamma)=L(\gamma)$ and $L(\gamma+\sigma)=L(\gamma)+L(\sigma)$.
 \end{stexercise}
 \solutionhead
-For a smooth piece $\gamma\colon[a,b]\to\C$,
-the reverse $(-\gamma)(t)=\gamma(a+b-t)$ has
-$\abs{(-\gamma)'(t)}=\abs{\gamma'(a+b-t)}$, and the substitution $s=a+b-t$ gives
-$\int_a^b\abs{\gamma'(a+b-t)}\dd t=\int_a^b\abs{\gamma'(s)}\dd s$.
-For a contour, $-\gamma$ consists
-of the reversed pieces in reverse order, so the lengths agree. The length of a
-contour is the sum of the lengths of its smooth
-pieces, and the pieces of $\gamma+\sigma$
-are those of $\gamma$ followed by those of
-$\sigma$ (if the pieces are reparametrised to
-consecutive intervals, a translation $t\mapsto t+c$
-does not change $\int\abs{\gamma'}$).
+\emph{Opposite, smooth case.} Let $\gamma\colon[a,b]\to\C$ be smooth. Then
+$(-\gamma)(t)=\gamma(a+b-t)$ has $\abs{(-\gamma)'(t)}=\abs{\gamma'(a+b-t)}$. With
+$s=a+b-t$,
+\[
+  L(-\gamma)=\int_a^b\abs{\gamma'(a+b-t)}\,\mathrm dt=\int_a^b\abs{\gamma'(s)}\,\mathrm ds
+  =L(\gamma) .
+\]
+
+\emph{Sums.} The length of a contour is the sum of the lengths of its smooth pieces
+(Definition~6.30). The pieces of $\gamma+\sigma$ are the pieces of $\gamma$ followed by the
+pieces of $\sigma$, whose parameter is shifted by a constant. A shift does not change
+$\int\abs{\sigma'(t)}\,\mathrm dt$. Therefore $L(\gamma+\sigma)=L(\gamma)+L(\sigma)$.
+
+\emph{Opposite, general case.} If $\gamma=\gamma_1+\dots+\gamma_n$ with smooth $\gamma_r$, then
+$-\gamma=(-\gamma_n)+\dots+(-\gamma_1)$, up to shifts of the parameter. By the two other parts
+$L(-\gamma)=\sum_rL(-\gamma_r)=\sum_rL(\gamma_r)=L(\gamma)$.
 
 \begin{stexercise}{6.7}{Radians}
-For the arc $\gamma(t)=z_0+re^{it}$,
-$t\in[0,\theta]$, show $\theta=L(\gamma)/r$.
+Let $\gamma(t)=z_0+re^{it}$, $t\in[0,\theta]$, be an arc of centre $z_0$ and radius $r$ that
+subtends the angle $\theta$. Verify that $\theta=L(\gamma)/r$.
 \end{stexercise}
 \solutionhead
-$L(\gamma)=\int_0^\theta\abs{ire^{it}}\dd t=r\theta$.
+$L(\gamma)=\int_0^\theta\abs{ire^{it}}\,\mathrm dt=\int_0^\theta r\,\mathrm dt=r\theta$. Divide
+by $r$.
 
-\begin{stexercise}{6.8}{A parabolic arc}
-Show that $\gamma(t)=at^2+2ait$, $t\in[0,1]$, $a>0$,
-has length $a\bigl(\sqrt2+\log(1+\sqrt2)\bigr)$.
+\begin{stexercise}{6.8}{An arc of a parabola}
+Show that $\gamma(t)=at^2+2ait$, $t\in[0,1]$, where $a>0$,
+has the length $a\bigl(\sqrt2+\log(1+\sqrt2)\bigr)$.
 \end{stexercise}
 \solutionhead
-$\gamma'(t)=2a(t+i)$, $\abs{\gamma'(t)}=2a\sqrt{1+t^2}$. Since
-$\frac d{dt}\frac12\bigl(t\sqrt{1+t^2}+\log(t+\sqrt{1+t^2})\bigr)=\sqrt{1+t^2}$,
-the length is
-$2a\cdot\frac12\bigl(\sqrt2+\log(1+\sqrt2)\bigr)$.
+$\gamma'(t)=2at+2ai$, so $\abs{\gamma'(t)}=2a\sqrt{1+t^2}$. Let
+\[
+  G(t)=\tfrac12\bigl(t\sqrt{1+t^2}+\log(t+\sqrt{1+t^2})\bigr) .
+\]
+The derivative of $\log(t+\sqrt{1+t^2})$ is $\frac1{\sqrt{1+t^2}}$, and the derivative of
+$t\sqrt{1+t^2}$ is $\sqrt{1+t^2}+\frac{t^2}{\sqrt{1+t^2}}$. Hence
+\[
+  G'(t)=\frac12\cdot\frac{(1+t^2)+t^2+1}{\sqrt{1+t^2}}=\sqrt{1+t^2} .
+\]
+Therefore $L(\gamma)=2a\bigl(G(1)-G(0)\bigr)=a\bigl(\sqrt2+\log(1+\sqrt2)\bigr)$.
 
 \begin{stexercise}{6.9}{Signed area}
-For a closed contour $\gamma$ let $S=\frac1{2i}\int_\gamma\bar z\dd z$.
-Show that $S$ is real, equal to $\pm$ the
-area for circles and triangles, explain the sign, and interpret $S$ for the
-contour of their Figure~6.14: a left loop, and a large right loop containing a
-smaller loop.
+For a closed contour $\gamma$ let $S=\frac1{2i}\int_\gamma\conj z\,\mathrm dz$.
+Show that $S$ is real. Show that for circles and triangles $S$ is plus or minus the usual
+area, and that both signs occur. What does the sign mean? What does $S$ represent for the
+contour of their Figure~6.14: a left loop, described anticlockwise, and a large right loop that
+contains a smaller loop, both described clockwise?
 \end{stexercise}
 \solutionhead
-With $\gamma=u+iv$,
-$\int_\gamma\bar z\dd z=\int(u-iv)(u'+iv')\dd t=\int(uu'+vv')\dd
-t+i\int(uv'-vu')\dd t$. The first integral is
-$\bigl[\frac12(u^2+v^2)\bigr]$, zero for a closed
-contour. So $S=\frac12\int(uv'-vu')\dd t$ is real.
-
-Circle $z_0+re^{it}$, $t\in[0,2\pi]$: $\int\bar z\dd z=\int_0^{2\pi}(\bar
-z_0+re^{-it})ire^{it}\dd t=2\pi ir^2$, so $S=\pi r^2$;
-traversed clockwise, $S=-\pi r^2$. Triangle
-$[a,b]+[b,c]+[c,a]$: since $\bar z$ is affine on a
-segment, $\int_{[a,b]}\bar z\dd z=(b-a)\frac{\bar a+\bar b}2$.
-Summing over the sides, the terms $\abs a^2$, $\abs b^2$, $\abs c^2$
-cancel, and
+\emph{$S$ is real.} Let $\gamma=u+iv$ on $[a,b]$. Then
 \[
-  \int\bar z\dd z=\tfrac12\bigl(\bar ab-a\bar b+\bar bc-b\bar
-  c+\bar ca-c\bar a\bigr)=i\Im(\bar ab+\bar bc+\bar ca),\qquad
-  S=\tfrac12\Im(\bar ab+\bar bc+\bar ca),
+  \int_\gamma\conj z\,\mathrm dz=\int_a^b(u-iv)(u'+iv')\,\mathrm dt
+  =\int_a^b(uu'+vv')\,\mathrm dt+i\int_a^b(uv'-vu')\,\mathrm dt .
 \]
-which for $a=0$ is $\frac12\Im(\bar bc)=\frac12\det\begin{bsmallmatrix}\Re
-b&\Re c\\\Im b&\Im c\end{bsmallmatrix}$: the area, with sign $+$
-if $0,b,c$ are in anticlockwise order and $-$ otherwise (translate to reduce to
-$a=0$: $S$ is unchanged by $z\mapsto z+w$, since $\int_\gamma\bar w\dd z=0$
-for closed $\gamma$). In general (a standard consequence of Green's theorem,
-$S=\frac12\oint(x\dd y-y\dd x)$, quoted here without proof; see Needham,
-\emph{Visual Complex Analysis}), $S=\iint\wind\gamma z\dd x\dd y$: each region
-of the complement is counted with the winding
-number of $\gamma$ around it. In Figure~6.14 the left loop is traversed
-anticlockwise ($w=+1$), the large right loop and the small loop inside it
-clockwise, so $w=-1$ in the large loop
-outside the small one and $w=-2$ inside the
-small one. Hence $S=A_{\text{left}}-A_{\text{right}}-A_{\text{inner}}$,
-where $A_{\text{right}}$ is the whole area
-enclosed by the large loop: the small loop's area is counted twice.
+The first integral is the change of $\frac12(u^2+v^2)$ from $a$ to $b$, which is $0$ because
+$\gamma$ is closed. So $S=\frac12\int_a^b(uv'-vu')\,\mathrm dt$, a real number.
 
-\begin{stexercise}{6.10}{Other formulas for $S$}
-Show $S=-\int_\gamma\Im z\dd z=\frac1i\int_\gamma\Re z\dd z$,
-and compute $\int_\gamma\Im z\dd z$ around the unit square.
+\emph{Circles.} For $\gamma(t)=z_0+re^{it}$, $t\in[0,2\pi]$,
+\[
+  \int_\gamma\conj z\,\mathrm dz=\int_0^{2\pi}(\conj{z_0}+re^{-it})ire^{it}\,\mathrm dt
+  =\conj{z_0}\int_0^{2\pi}ire^{it}\,\mathrm dt+\int_0^{2\pi}ir^2\,\mathrm dt
+  =0+2\pi ir^2 .
+\]
+So $S=\pi r^2$. For the opposite contour $S=-\pi r^2$.
+
+\emph{Triangles.} Let the vertices be $a,b,c$. On the segment $[a,b]$, $z=a+t(b-a)$, so
+$\int_{[a,b]}\conj z\,\mathrm dz=(b-a)\int_0^1\bigl(\conj a+t(\conj b-\conj a)\bigr)\mathrm dt
+=(b-a)\frac{\conj a+\conj b}2$.
+
+Moving the triangle does not change $S$, because $\int_\gamma\conj w\,\mathrm dz=0$ for a
+constant $w$. So let $a=0$. The two sides at $0$ give $\frac{\abs b^2}2$ and
+$-\frac{\abs c^2}2$, and
+\[
+  \int_\gamma\conj z\,\mathrm dz=\frac{\abs b^2}2+(c-b)\frac{\conj b+\conj c}2-\frac{\abs c^2}2
+  =\frac{\conj bc-b\conj c}2=i\Im(\conj bc),\qquad S=\tfrac12\Im(\conj bc) .
+\]
+With $b=\beta e^{i\theta}$ and $c=\kappa e^{i\varphi}$, $\beta,\kappa>0$, this is
+$S=\frac12\beta\kappa\sin(\varphi-\theta)$. Its modulus is the area of the triangle, half the
+product of two sides and the sine of their angle.
+
+\emph{The sign.} $S$ is positive if the contour runs anticlockwise around the circle or the
+triangle, and negative if it runs clockwise.
+
+\emph{Figure~6.14.} The contour crosses itself at two points. We cut it there into three
+closed contours without crossings: the left loop, the large right loop, and the small loop
+inside it. Their signed areas add up. We use, without proof, that a closed contour without
+crossings has as signed area plus or minus the area inside it (this follows from Green's
+theorem). Here
+\[
+  S=A_{\text{left}}-A_{\text{right}}-A_{\text{small}},
+\]
+where $A_{\text{right}}$ is the whole area inside the large right loop. So the area inside the
+small loop is counted twice, with the sign minus.
+
+In general each point is counted with the number of times that the contour winds around it: here
+$1$ in the left loop, $-2$ in the small loop, and $-1$ in the rest of the right loop.
+
+\begin{stexercise}{6.10}{Other formulas for the signed area}
+Show that $S=-\int_\gamma\Im z\,\mathrm dz=\frac1i\int_\gamma\Re z\,\mathrm dz$ for the signed
+area of Exercise~6.9. Write down the value of $\int_\gamma\Im z\,\mathrm dz$ for the square
+$\gamma=[0,1]+[1,1+i]+[1+i,i]+[i,0]$.
 \end{stexercise}
 \solutionhead
-$\bar z=z-2i\Im z=2\Re z-z$, and $\int_\gamma z\dd z=0$
-for closed $\gamma$ ($\frac{z^2}2$ is a primitive). So
-$\int\bar z\dd z=-2i\int\Im z\dd z=2\int\Re z\dd z$,
-which gives the two formulas. For the unit square
-traversed anticlockwise, $S=1$, so
-$\int_\gamma\Im z\dd z=-1$ (directly: the bottom gives $0$,
-the vertical sides $\frac i2$ and $-\frac i2$,
-the top $\int_{[1+i,i]}1\dd z=-1$).
+For a closed contour $\int_\gamma z\,\mathrm dz=0$, since $z$ has the antiderivative
+$\frac{z^2}2$. From $\conj z=z-2i\Im z$ and $\conj z=2\Re z-z$,
+\[
+  \int_\gamma\conj z\,\mathrm dz=-2i\int_\gamma\Im z\,\mathrm dz
+  =2\int_\gamma\Re z\,\mathrm dz .
+\]
+Divide by $2i$.
+
+The square is described anticlockwise and has area $1$, so $S=1$ and
+$\int_\gamma\Im z\,\mathrm dz=-1$.
+
+Directly: the lower side gives $0$; the right side gives
+$\int_0^1t\,i\,\mathrm dt=\frac i2$, and the left side, described downwards, $-\frac i2$; the
+upper side, where $\Im z=1$, gives $i-(1+i)=-1$. The sum is $-1$.
 
 \begin{stexercise}{6.11}{Integration by parts}
-For $\gamma(t)=e^{it}$, $t\in[0,\frac\pi2]$, compute $\int_\gamma z\sin z$,
-$\int_\gamma z\cos z$, $\int_\gamma ze^{iz}$, $\int_\gamma z^2\sin z$.
+For $\gamma(t)=e^{it}$, $t\in[0,\frac\pi2]$, compute by parts
+(i) $\int_\gamma z\sin z\,\mathrm dz$,
+(ii) $\int_\gamma z\cos z\,\mathrm dz$, (iii) $\int_\gamma ze^{iz}\,\mathrm dz$,
+(iv) $\int_\gamma z^2\sin z\,\mathrm dz$.
 \end{stexercise}
 \solutionhead
-$\gamma$ runs from $1$ to $i$. Integration by parts gives the primitives
-$\sin z-z\cos z$, $z\sin z+\cos z$, $(1-iz)e^{iz}$
-and $2z\sin z+(2-z^2)\cos z$ (differentiate to
-check). With $\cos i=\cosh1$, $\sin i=i\sinh1$:
-\begin{enumerate}[label=(\roman*)]
-  \item $(i\sinh1-i\cosh1)-(\sin1-\cos1)=\cos1-\sin1-ie^{-1}\approx-0.3012
-    -0.3679i$;
-  \item $(-\sinh1+\cosh1)-(\sin1+\cos1)=e^{-1}-\sin1-\cos1\approx-1.0139$;
-  \item $2e^{-1}-(1-i)e^i=\bigl(2e^{-1}-\cos1-\sin1\bigr)+i(\cos1-\sin1)\approx
-    -0.6460-0.3012i$;
-  \item $(-2\sinh1+3\cosh1)-(2\sin1+\cos1)\approx0.0556$.
-\end{enumerate}
+The contour goes from $1$ to $i$. We write $[F]_1^i=F(i)-F(1)$, and use $\cos i=\cosh1$ and
+$\sin i=i\sinh1$.
+
+(i) With $f=z$ and $g=-\cos z$,
+\[
+  \int_\gamma z\sin z\,\mathrm dz=\bigl[-z\cos z\bigr]_1^i+\int_\gamma\cos z\,\mathrm dz
+  =\bigl[\sin z-z\cos z\bigr]_1^i .
+\]
+At $i$ the bracket is $i\sinh1-i\cosh1=-ie^{-1}$. So the integral is
+$\cos1-\sin1-ie^{-1}\approx-0.3012-0.3679i$.
+
+(ii) With $f=z$ and $g=\sin z$,
+\[
+  \int_\gamma z\cos z\,\mathrm dz=\bigl[z\sin z\bigr]_1^i-\int_\gamma\sin z\,\mathrm dz
+  =\bigl[z\sin z+\cos z\bigr]_1^i .
+\]
+At $i$ the bracket is $-\sinh1+\cosh1=e^{-1}$. So the integral is
+$e^{-1}-\sin1-\cos1\approx-1.0139$.
+
+(iii) With $f=z$ and $g=-ie^{iz}$,
+\[
+  \int_\gamma ze^{iz}\,\mathrm dz=\bigl[-ize^{iz}\bigr]_1^i+i\int_\gamma e^{iz}\,\mathrm dz
+  =\bigl[(1-iz)e^{iz}\bigr]_1^i=2e^{-1}-(1-i)e^i .
+\]
+Since $(1-i)e^i=(\cos1+\sin1)+i(\sin1-\cos1)$, the integral is
+\[
+  (2e^{-1}-\cos1-\sin1)+i(\cos1-\sin1)\approx-0.6460-0.3012i .
+\]
+
+(iv) With $f=z^2$ and $g=-\cos z$, and then (ii),
+\[
+  \int_\gamma z^2\sin z\,\mathrm dz=\bigl[-z^2\cos z\bigr]_1^i+2\int_\gamma z\cos z\,\mathrm dz
+  =\bigl[-z^2\cos z+2z\sin z+2\cos z\bigr]_1^i .
+\]
+At $i$ the bracket is $\cosh1-2\sinh1+2\cosh1$, and at $1$ it is $\cos1+2\sin1$. So the
+integral is $3\cosh1-2\sinh1-\cos1-2\sin1\approx0.0556$.
 
 \begin{stexercise}{6.12}{Small circles}
-For $f$ continuous near $z_0$ and
-$C_r(t)=z_0+re^{it}$, show $\int_{C_r}f\to0$ and
-$\int_{C_r}\frac{f(z)}{z-z_0}\dd z\to2\pi if(z_0)$ as $r\to0$.
+Let $C_r(t)=z_0+re^{it}$, $t\in[0,2\pi]$, and let $f$ be continuous on the domain $D$ with
+$z_0\in D$. Prove with the estimation lemma that, as $r\to0$,
+(i) $\int_{C_r}f(z)\,\mathrm dz\to0$ and
+(ii) $\int_{C_r}\frac{f(z)}{z-z_0}\,\mathrm dz\to2\pi if(z_0)$.
 \end{stexercise}
 \solutionhead
-(i) $f$ is bounded by some $M$ near $z_0$,
-and $\abs{\int_{C_r}f}\le2\pi rM\to0$.
-(ii) Write
+(i) By continuity there is $\rho>0$ such that $\ball{z_0}\rho\subseteq D$ and
+$\abs{f(z)-f(z_0)}<1$ on this disc. So $\abs f\le M=\abs{f(z_0)}+1$ there, and for $r<\rho$
 \[
-  \int_{C_r}\frac{f(z)}{z-z_0}\dd z=2\pi
-  if(z_0)+\int_{C_r}\frac{f(z)-f(z_0)}{z-z_0}\dd z;
+  \Bigl\lvert\int_{C_r}f\Bigr\rvert\le M\cdot2\pi r\to0 .
 \]
-the last integral is at most $2\pi r\cdot\frac1r\max_{C_r}\abs{f-f(z_0)}$,
-which tends to $0$ by continuity.
+
+(ii) By Exercise~6.4, $\int_{C_r}\frac{\mathrm dz}{z-z_0}=2\pi i$. Hence
+\[
+  \int_{C_r}\frac{f(z)}{z-z_0}\,\mathrm dz-2\pi if(z_0)
+  =\int_{C_r}\frac{f(z)-f(z_0)}{z-z_0}\,\mathrm dz .
+\]
+Let $\eps>0$, and choose $\delta>0$ with $\abs{f(z)-f(z_0)}<\eps$ for $\abs{z-z_0}<\delta$. For
+$r<\delta$ the integrand on the right has modulus at most $\frac\eps r$ on $C_r$. So the
+right side has modulus at most $\frac\eps r\cdot2\pi r=2\pi\eps$. Therefore it tends to $0$.
 
 \begin{stexercise}{6.13}{Antiderivatives}
-Give an antiderivative or show that none
-exists: (i) $z^2$ on $\C$; (ii) $z^{-2}$ on
-$\C\setminus\{0\}$; (iii) $z^{-1}$ on $\C\setminus\{0\}$; (iv)
-$z\sin z$ on $\C$; (v) $\abs z^2$ on $\C$; (vi) $\bar z$ on $\C$.
+Give an antiderivative on $D$, or explain why there is none:
+(i) $z^2$, $D=\C$; (ii) $1/z^2$, $D=\C\setminus\{0\}$; (iii) $1/z$, $D=\C\setminus\{0\}$; (iv)
+$z\sin z$, $D=\C$; (v) $\abs z^2$, $D=\C$; (vi) $\conj z$, $D=\C$.
 \end{stexercise}
 \solutionhead
-(i) $\frac{z^3}3$. (ii) $-\frac1z$. (iii) None: the
-integral around the unit circle is $2\pi i\ne0$,
-while the integral of a derivative around a closed contour is $0$.
-(iv) $\sin z-z\cos z$. (v) None: around the unit square
-$[0,1]+[1,1+i]+[1+i,i]+[i,0]$ the integral of $x^2+y^2$ is
-$\frac13+\frac43i-\frac43-\frac13i=-1+i\ne0$. (vi) None:
-$\int_{\abs z=1}\bar z\dd z=\int_0^{2\pi}e^{-it}ie^{it}\dd t=2\pi i\ne0$.
+If there is an antiderivative on $D$, the integral along every closed contour in $D$ is $0$
+(Theorem~6.44).
+
+(i) $\frac{z^3}3$. (ii) $-\frac1z$.
+
+(iii) None: the integral along the unit circle is $2\pi i\ne0$.
+
+(iv) $\sin z-z\cos z$, by Exercise~6.11~(i).
+
+(v) None. Take the square $[0,1]+[1,1+i]+[1+i,i]+[i,0]$. On its four sides, in this order,
+$\abs z^2=x^2+y^2$ gives
+\[
+  \int_0^1t^2\,\mathrm dt+\int_0^1(1+t^2)\,i\,\mathrm dt-\int_0^1(t^2+1)\,\mathrm dt
+  -\int_0^1t^2\,i\,\mathrm dt=\tfrac13+\tfrac43i-\tfrac43-\tfrac13i=-1+i\ne0 .
+\]
+
+(vi) None: along the unit circle
+$\int\conj z\,\mathrm dz=\int_0^{2\pi}e^{-it}ie^{it}\,\mathrm dt=2\pi i\ne0$.
 
 \begin{stexercise}{6.14}{Half-integer factorials}
-Using $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}$, find $\Gamma(\frac12)$
-and $\Gamma(n+\frac12)$; with $\Pi(z)=\Gamma(z+1)$, show
-$\Pi(z)=z\Pi(z-1)$, $\Pi(0)=1$, $\Pi(n)=n!$;
-compute $(n+\frac12)!$ for $n=0,1,2,3,-1,-2,-3,-4$.
+Find $\Gamma(\frac12)$ from Euler's reflection formula
+$\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}$, and $\Gamma(n+\frac12)$ for natural $n$ from
+$\Gamma(z+1)=z\Gamma(z)$. For $\Pi(z)=\Gamma(z+1)$ show that $\Pi(z)=z\Pi(z-1)$, $\Pi(0)=1$ and
+$\Pi(n)=n!$. With $x!=\Pi(x)$, compute $(n+\frac12)!$ for $n=0,1,2,3,-1,-2,-3,-4$, and mark
+these values on the graph of $x!$.
 \end{stexercise}
 \solutionhead
-At $z=\frac12$: $\Gamma(\frac12)^2=\pi$, and $\Gamma(\frac12)=\int_0^\infty
-t^{-1/2}e^{-t}\dd t>0$, so $\Gamma(\frac12)=\sqrt\pi$. Then
-$\Gamma(n+\frac12)=(n-\frac12)(n-\frac32)\cdots\frac12\sqrt\pi
-  =\frac{(2n)!}{4^nn!}\sqrt\pi$. The relation $\Gamma(w+1)=w\Gamma(w)$ with
-$w=z$ reads $\Pi(z)=z\Pi(z-1)$; $\Pi(0)=\Gamma(1)=\int_0^\infty e^{-t}\dd t=1$,
-and by induction $\Pi(n)=n!$. With
-$(x)!=\Pi(x)=\Gamma(x+1)$ and $\Gamma(w-1)=\Gamma(w)/(w-1)$:
+\emph{$\Gamma(\frac12)$.} At $z=\frac12$ the reflection formula gives
+$\Gamma(\frac12)^2=\frac\pi{\sin(\pi/2)}=\pi$. Since
+$\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\,\mathrm dt>0$, $\Gamma(\frac12)=\sqrt\pi$.
+
+\emph{$\Gamma(n+\frac12)$.} Applying $\Gamma(w+1)=w\Gamma(w)$ for
+$w=n-\frac12,n-\frac32,\dots,\frac12$,
+\[
+  \Gamma\bigl(n+\tfrac12\bigr)=\bigl(n-\tfrac12\bigr)\bigl(n-\tfrac32\bigr)\cdots\tfrac12\,
+  \Gamma\bigl(\tfrac12\bigr)
+  =\frac{1\cdot3\cdot5\cdots(2n-1)}{2^n}\sqrt\pi=\frac{(2n)!}{4^nn!}\sqrt\pi .
+\]
+For $n=0$ the product is empty, and the value is $\sqrt\pi$.
+
+\emph{The function $\Pi$.} $\Pi(z)=\Gamma(z+1)=z\Gamma(z)=z\Pi(z-1)$, and
+$\Pi(0)=\Gamma(1)=1$. By induction $\Pi(n)=n\Pi(n-1)=n(n-1)!=n!$.
+
+\emph{The eight values.} From $x!=x\cdot(x-1)!$ upwards, and from $(x-1)!=\frac{x!}x$
+downwards, starting with $(-\frac12)!=\Gamma(\frac12)=\sqrt\pi$:
 \begin{center}
+\renewcommand{\arraystretch}{1.5}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-$x$ & $\frac12$ & $\frac32$ & $\frac52$ & $\frac72$ \\
-$x!$ & $\frac{\sqrt\pi}2\approx0.886$ & $\frac{3\sqrt\pi}4\approx1.329$ &
+$n$ & $0$ & $1$ & $2$ & $3$ \\
+$(n+\frac12)!$ & $\frac{\sqrt\pi}2\approx0.886$ & $\frac{3\sqrt\pi}4\approx1.329$ &
 $\frac{15\sqrt\pi}8\approx3.323$ & $\frac{105\sqrt\pi}{16}\approx11.632$ \\
 \midrule
-$x$ & $-\frac12$ & $-\frac32$ & $-\frac52$ & $-\frac72$ \\
-$x!$ & $\sqrt\pi\approx1.772$ & $-2\sqrt\pi\approx-3.545$ &
+$n$ & $-1$ & $-2$ & $-3$ & $-4$ \\
+$(n+\frac12)!$ & $\sqrt\pi\approx1.772$ & $-2\sqrt\pi\approx-3.545$ &
 $\frac{4\sqrt\pi}3\approx2.363$ & $-\frac{8\sqrt\pi}{15}\approx-0.945$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-They lie on the graph of their Figure~6.15, which has vertical asymptotes at the
-negative integers and alternates in sign between them.
+The graph of $x!$ has vertical asymptotes at $x=-1,-2,-3,\dots$. Between two of them the sign of
+$x!$ does not change, and it alternates from one interval to the next.
