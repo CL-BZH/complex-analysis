@@ -25,7 +25,9 @@ $(1-z^{2^{N+1}})(1+z^{2^{N+1}})=1-(z^{2^{N+1}})^2=1-z^{2^{N+2}}$, which is
 the formula for $N+1$. Now let $\abs z<1$. Then $z^{2^{N+1}}\to0$, so the
 partial products $\frac{1-z^{2^{N+1}}}{1-z}$ tend to $\frac1{1-z}\ne0$;
 and no factor vanishes, because $\abs{z^{2^n}}<1$. So the product
-converges, with value $\frac1{1-z}$. (This agrees with
+converges, with value $\frac1{1-z}$.
+
+(This agrees with
 Proposition~\ref*{book-entire:prop:product}, since
 $\sum_n\abs z^{2^n}<\infty$. Expanding the product gives each power
 $z^m$ exactly once: every integer $m\ge0$ is a sum of distinct powers of
@@ -139,7 +141,8 @@ proposition applies is $p=2$, and by the proposition
 is an entire function whose zeros are exactly the points $\sqrt n$, each
 with the order $1$, since each occurs once in the sequence.
 
-With $p=1$ the product does not converge. For real $x>0$ and $n>x^2$,
+With $p=1$ the proposition does not apply, and in fact the product does not
+converge. For real $x>0$ and $n>x^2$,
 put $w=\frac x{\sqrt n}\in(0,1)$; then
 $\log E_1(w)=\log(1-w)+w=-\sum_{j\ge2}\frac{w^j}j\le-\frac{w^2}2
 =-\frac{x^2}{2n}$. Since $\sum_n\frac{x^2}{2n}=\infty$, the logarithms of
@@ -199,7 +202,7 @@ $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
 
 % ---------------------------------------------------------------------
 \solution{entire:exr:gamma-values}
-\emph{$\Gamma(\frac12)$.} The reflection formula
+\emph{$\Gamma(\frac12)$.} We recall the value found in the book. The reflection formula
 (Theorem~\ref*{book-entire:thm:gamma}(iii)) at $z=\frac12$ gives
 $\Gamma(\frac12)^2=\frac\pi{\sin(\pi/2)}=\pi$. And
 $\Gamma(\frac12)=\int_0^\infty t^{-1/2}e^{-t}\dd t>0$, the integral of a
@@ -223,7 +226,9 @@ $\Gamma(z+1)=z\Gamma(z)$, applied $n$ times,
   =\frac{(2n)!}{4^nn!}\sqrt\pi,
 \]
 because $(2n-1)(2n-3)\cdots1=\frac{(2n)!}{2n(2n-2)\cdots2}
-=\frac{(2n)!}{2^nn!}$. For example $\Gamma(\frac32)=\frac{\sqrt\pi}2$ and
+=\frac{(2n)!}{2^nn!}$.
+
+For example $\Gamma(\frac32)=\frac{\sqrt\pi}2$ and
 $\Gamma(\frac52)=\frac{3\sqrt\pi}4$.
 
 \emph{$\Gamma(\bar z)=\conj{\Gamma(z)}$.} Let
@@ -232,13 +237,16 @@ $V=\C\setminus\{0,-1,-2,\dots\}$, a domain
 conjugation. For $\Re z>0$ and $t>0$,
 $\conj{t^{z-1}}=\conj{e^{(z-1)\log t}}=e^{(\bar z-1)\log t}=t^{\bar z-1}$
 because $\log t$ is real; conjugating under the integral sign,
-$\conj{\Gamma(z)}=\Gamma(\bar z)$. The function
+$\conj{\Gamma(z)}=\Gamma(\bar z)$.
+
+To extend this to $V$ we use the identity theorem. The function
 $G(z)=\conj{\Gamma(\bar z)}$ is holomorphic on $V$: for $z\in V$,
 \[
   \frac{G(z+h)-G(z)}h
   =\conj{\Bigl(\frac{\Gamma(\bar z+\bar h)-\Gamma(\bar z)}{\bar h}\Bigr)}
   \xrightarrow[h\to0]{}\conj{\Gamma'(\bar z)} .
 \]
+
 The holomorphic functions $G$ and $\Gamma$ agree on the open set
 $\{\Re z>0\}$; therefore, by the identity theorem
 (Theorem~\ref*{book-cauchy-formula:thm:identity}(ii)), $G=\Gamma$ on $V$,
@@ -283,7 +291,9 @@ two series term by term (the terms $\frac1k$ cancel),
 The partial sums telescope again:
 $\sum_{k=1}^K\bigl(\frac1{z+k}-\frac1{z+k+1}\bigr)
 =\frac1{z+1}-\frac1{z+K+1}\to\frac1{z+1}$. Hence
-$\psi(z+1)-\psi(z)=-\frac1{z+1}+\frac1z+\frac1{z+1}=\frac1z$. (The same
+$\psi(z+1)-\psi(z)=-\frac1{z+1}+\frac1z+\frac1{z+1}=\frac1z$.
+
+(The same
 follows from $\Gamma(z+1)=z\Gamma(z)$: differentiating,
 $\Gamma'(z+1)=\Gamma(z)+z\Gamma'(z)$, and dividing by
 $\Gamma(z+1)=z\Gamma(z)$ gives $\psi(z+1)=\frac1z+\psi(z)$.)
@@ -313,6 +323,9 @@ $\Gamma'(1)=\psi(1)\Gamma(1)=-\gamma\cdot0!=-\gamma$.
 Let $z\in\C$ with $2z\notin\{0,-1,-2,\dots\}$; then none of $z$,
 $z+\frac12$, $2z$ is a pole of $\Gamma$, and the identity to prove makes
 sense. Here $n^w=e^{w\log n}$.
+
+The product $z(z+1)\cdots(z+n)$ of Gauss's formula for $z$ and the one for
+$z+\frac12$ together give the factors of the one for $2z$.
 
 \emph{Step 1: three uses of Gauss's formula.} Let
 \[
@@ -348,7 +361,9 @@ $z+i+\frac12$ of $D_2$ ($i=0,\dots,n$).
   \qquad c_n=\frac{(n!)^2\,2^{2n+2}\sqrt n}{(2n+1)!}.
 \]
 The first factor is $e^{2z\log\frac n{2n+1}}\to e^{2z\log\frac12}=2^{-2z}
-\ne0$. So $c_n$, the quotient of two convergent sequences the second of
+\ne0$.
+
+So $c_n$, the quotient of two convergent sequences the second of
 which has a non-zero limit, converges to a limit $C$; and $C$ does not
 depend on $z$, because $c_n$ does not. Hence
 \[

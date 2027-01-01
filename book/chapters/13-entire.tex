@@ -6,16 +6,21 @@ zeros and poles, the Gamma and zeta functions}
 
 \begin{chapterintro}
 A non-zero polynomial is determined, up to a constant factor, by its zeros,
-counted with multiplicity. For entire functions the analogue is an infinite product. Weierstrass showed how to
-build an entire function with any prescribed zeros (with no finite
-accumulation point), using convergence-producing factors; Mittag-Leffler did
-the same for meromorphic functions with prescribed principal parts. The
-classical examples are the product formula for $\sin\pi z$, the partial
-fraction expansion of $\pi\cot\pi z$, and the Gamma function, which interpolates
-the factorials and whose reciprocal is an entire function with zeros at
-$0,-1,-2,\dots$. With these tools we extend the Riemann zeta function to a
-meromorphic function on $\C$ with a single pole at $1$, as promised in
-\cref{ch:cauchy-formula}.
+counted with multiplicity. Can an entire function be rebuilt from its zeros in
+the same way? An entire function can have infinitely many zeros, so the finite
+product must be replaced by an infinite one.
+
+Weierstrass showed how to build an entire function with any prescribed zeros
+(with no finite accumulation point), using convergence-producing factors;
+Mittag-Leffler did the same for meromorphic functions with prescribed principal
+parts. The classical examples are the product formula for $\sin\pi z$ and the
+partial fraction expansion of $\pi\cot\pi z$.
+
+Two functions of number theory and analysis are then studied with these tools.
+The Gamma function interpolates the factorials, and its reciprocal is an entire
+function with zeros at $0,-1,-2,\dots$. The Riemann zeta function, defined by a
+series for $\Re s>1$, extends to a meromorphic function on $\C$ with a single
+pole at $1$, as promised in \cref{ch:cauchy-formula}.
 
 You will learn:
 \begin{itemize}
@@ -27,7 +32,7 @@ You will learn:
   \item the meromorphic continuation of $\zeta$, and its values at the negative
         integers.
 \end{itemize}
-\prerequisites{\cref{ch:residues}; dominated convergence and Fubini--Tonelli
+\prerequisites{\cref{ch:cauchy-formula,ch:laurent,ch:residues}; dominated convergence and Fubini--Tonelli
 (\measurebook{}, Chapters~6 and~8).}
 \end{chapterintro}
 
@@ -35,6 +40,12 @@ You will learn:
 \section{Infinite products}
 \label{entire:sec:products}
 % =====================================================================
+
+What does the product of infinitely many numbers mean? For a series one looks at
+the limit of the partial sums. For a product we look at the partial products,
+with one precaution: a single factor $0$ makes all the later partial products
+equal to $0$, whatever the other factors are. So the factors $0$ are set aside
+before the limit is taken.
 
 \begin{definition}[Convergent product]
 \label{entire:def:product}
@@ -47,6 +58,24 @@ all the partial products $P_N=\prod_{n\le N}(1+a_n)$.
 
 The factors are written $1+a_n$ because what matters is how close they are
 to $1$: as we shall see, the product converges when $\sum\abs{a_n}$ does.
+
+\begin{example*}[Two first products]
+\pagelabel{entire:ex:first-products}
+(a) For $\prod_{n\ge2}\bigl(1-\frac1{n^2}\bigr)$ the partial products are
+\[
+  P_2=\frac34,\qquad P_3=\frac34\cdot\frac89=\frac23,\qquad
+  P_4=\frac23\cdot\frac{15}{16}=\frac58,\qquad
+  P_5=\frac58\cdot\frac{24}{25}=\frac35,
+\]
+then $P_{10}=0.55$ and $P_{100}=0.505$. They tend to $\frac12$
+(\cref{entire:exr:products}). No factor vanishes and $\frac12\ne0$; so the
+product converges, with value $\frac12$.
+
+(b) For $\prod_{n\ge1}\bigl(1-\frac1{n^2}\bigr)$ there is one more factor,
+$1-\frac1{1^2}=0$, and all the partial products are $0$. Exactly one factor
+vanishes, and the partial products of the others converge to $\frac12\ne0$, by
+(a). So this product converges too, with value $0$.
+\end{example*}
 
 \begin{pitfall}[A product whose partial products tend to $0$ diverges]
 \label{entire:pit:zero}
@@ -61,12 +90,15 @@ convergent product vanishes if and only if one of its factors does'' true,
 just as for finite products.
 
 The product $\prod_{n\ge1}\bigl(1+\frac1n\bigr)$ has the partial products
-$P_N=\frac21\cdot\frac32\cdots\frac{N+1}N=N+1\to\infty$, and diverges too. In
-both examples $\sum\abs{a_n}$ diverges (it is $\sum\frac1{n+1}$ and
-$\sum\frac1n$); compare
-with $\prod_{n\ge2}\bigl(1-\frac1{n^2}\bigr)$, where
-$\sum\frac1{n^2}<\infty$ and the product converges, to $\frac12$
-(\cref{entire:exr:products}).
+\[
+  P_N=\frac21\cdot\frac32\cdots\frac{N+1}N=N+1\to\infty,
+\]
+and diverges too.
+
+In both examples $\sum\abs{a_n}$ diverges: it is $\sum\frac1{n+1}$ and
+$\sum\frac1n$. For the convergent product $\prod_{n\ge2}\bigl(1-\frac1{n^2}\bigr)$
+of the example on p.~\pageref{entire:ex:first-products},
+$\sum\abs{a_n}=\sum\frac1{n^2}<\infty$.
 \end{pitfall}
 
 \begin{proposition}[A necessary condition]
@@ -96,46 +128,67 @@ uniformly on $K$.
 \end{proposition}
 
 \begin{proof}
-\emph{A basic inequality.} For complex $b_1,\dots,b_m$,
+We first bound the distance of a finite product from $1$ (Step~1). It follows
+that the later partial products are close to one another (Step~2), and that they
+stay away from $0$ when no factor vanishes (Step~3).
+
+\emph{Step 1: a basic inequality.} For complex $b_1,\dots,b_m$,
 \begin{equation}
 \label{entire:eq:product-bound}
   \Bigl\lvert\prod_{k=1}^m(1+b_k)-1\Bigr\rvert
   \le\prod_{k=1}^m(1+\abs{b_k})-1\le e^{\abs{b_1}+\dots+\abs{b_m}}-1.
 \end{equation}
-Expanding $\prod_k(1+b_k)$ gives $1$ plus the sum, over the non-empty
-subsets $J$ of $\{1,\dots,m\}$, of the products $\prod_{k\in J}b_k$; by
+For $m=2$, $(1+b_1)(1+b_2)-1=b_1+b_2+b_1b_2$, and the triangle inequality gives
+\[
+  \abs{b_1+b_2+b_1b_2}\le\abs{b_1}+\abs{b_2}+\abs{b_1}\abs{b_2}
+  =(1+\abs{b_1})(1+\abs{b_2})-1 .
+\]
+In general, expanding $\prod_k(1+b_k)$ gives $1$ plus the sum, over the non-empty
+subsets $J$ of $\{1,\dots,m\}$, of the products $\prod_{k\in J}b_k$. By
 the triangle inequality the modulus of that sum is at most the same sum
 with $\abs{b_k}$ in place of $b_k$, which is $\prod_k(1+\abs{b_k})-1$.
-The second inequality is $1+x\le e^x$ for $x\ge0$, applied to each
-factor. In particular $\abs{\prod_k(1+b_k)}\le e^{\sum\abs{b_k}}$.
 
-\emph{The partial products converge.} Let $S=\sum\abs{a_n}$ (in the second
-case $S=\sum\sup_K\abs{a_n}$, and the estimates below hold at every point
-of $K$). Then $\abs{P_N}\le e^S$ for all $N$, and for $M>N$,
+The second inequality is $1+x\le e^x$ for $x\ge0$, applied to each
+factor $1+\abs{b_k}$. In particular
+\[
+  \Bigl\lvert\prod_{k=1}^m(1+b_k)\Bigr\rvert
+  \le\prod_{k=1}^m(1+\abs{b_k})\le e^{\abs{b_1}+\dots+\abs{b_m}}.
+\]
+
+\emph{Step 2: the partial products converge.} Let $S=\sum\abs{a_n}$. In the
+second case, where the $a_n$ are functions on $K$, let $S=\sum\sup_K\abs{a_n}$;
+the estimates below then hold at every point of $K$.
+
+By Step~1, $\abs{P_N}\le e^S$ for all $N$. For $M>N$, \eqref{entire:eq:product-bound}
+applied to $a_{N+1},\dots,a_M$ gives
 \[
   \abs{P_M-P_N}=\abs{P_N}\,\Bigl\lvert\prod_{N<n\le
-  M}(1+a_n)-1\Bigr\rvert\le e^S\bigl(e^{\sum_{n>N}\abs{a_n}}-1\bigr)
+  M}(1+a_n)-1\Bigr\rvert\le e^S\bigl(e^{\sum_{n>N}\abs{a_n}}-1\bigr).
 \]
-by \eqref{entire:eq:product-bound}. The tail $\sum_{n>N}\abs{a_n}$ tends
-to $0$ as $N\to\infty$, so the right side tends to $0$ (uniformly on $K$
-in the second case, where the tail is replaced by
-$\sum_{n>N}\sup_K\abs{a_n}$). So $(P_N)$ is a Cauchy sequence in $\C$,
-hence converges; in the second case it is uniformly Cauchy on $K$, hence
-uniformly convergent. This proves the second statement.
+The tail $\sum_{n>N}\abs{a_n}$ of a convergent series tends
+to $0$ as $N\to\infty$, so the right side tends to $0$. Therefore $(P_N)$ is a
+Cauchy sequence in $\C$, and it converges.
 
-\emph{The limit is not $0$ when no factor vanishes.} Choose $N$
+In the second case the tail is at most $\sum_{n>N}\sup_K\abs{a_n}$, which tends
+to $0$ and does not depend on the point of $K$. So $(P_N)$ is uniformly Cauchy
+on $K$; hence it converges uniformly on $K$. This proves the second statement.
+
+\emph{Step 3: the limit is not $0$ when no factor vanishes.} Choose $N$
 with $\sum_{n>N}\abs{a_n}<\frac12$. For $M>N$,
 \eqref{entire:eq:product-bound} gives
-$\abs{\prod_{N<n\le M}(1+a_n)-1}\le e^{1/2}-1<0.65$, so
-$\abs{\prod_{N<n\le M}(1+a_n)}\ge1-0.65=0.35$. Since
-$P_M=P_N\cdot\prod_{N<n\le M}(1+a_n)$, the limit $P$ of $(P_M)$ satisfies
-$\abs P\ge0.35\abs{P_N}>0$.
+\[
+  \Bigl\lvert\prod_{N<n\le M}(1+a_n)-1\Bigr\rvert\le e^{1/2}-1<0.65,
+  \qquad\text{so}\qquad
+  \Bigl\lvert\prod_{N<n\le M}(1+a_n)\Bigr\rvert\ge1-0.65=0.35 .
+\]
+Since $P_M=P_N\cdot\prod_{N<n\le M}(1+a_n)$, letting $M\to\infty$ shows that the
+limit $P$ of $(P_M)$ satisfies $\abs P\ge0.35\abs{P_N}$; and $\abs{P_N}>0$,
+because no factor vanishes.
 
-\emph{The general case.} Since $a_n\to0$, only finitely many factors
-$1+a_n$ vanish. Removing them leaves a sequence to which the previous
-paragraphs apply: the partial products of the remaining factors converge to
-a non-zero limit. Therefore the product converges in the sense of
-\cref{entire:def:product}.
+\emph{Step 4: the general case.} Since $a_n\to0$, only finitely many factors
+$1+a_n$ vanish. Remove them. Steps~2 and~3 apply to the remaining factors: their
+partial products converge to a non-zero limit. Therefore the product converges
+in the sense of \cref{entire:def:product}.
 \end{proof}
 
 The proposition is the analogue of ``absolute convergence implies
@@ -164,70 +217,114 @@ converges, by the criterion for alternating series. For $m\ge1$,
   (1+a_{2m})(1+a_{2m+1})=1+\Bigl(\frac1{\sqrt{2m}}-\frac1{\sqrt{2m+1}}\Bigr)
   -\frac1{\sqrt{2m(2m+1)}}.
 \]
-The bracket is
-$\frac{\sqrt{2m+1}-\sqrt{2m}}{\sqrt{2m}\sqrt{2m+1}}
-=\frac1{\sqrt{2m}\sqrt{2m+1}\,(\sqrt{2m+1}+\sqrt{2m})}
-\le\frac1{2(2m)^{3/2}}$, and the last fraction is at least $\frac1{2m+1}$.
+The bracket is at most of order $m^{-3/2}$:
+\[
+  \frac1{\sqrt{2m}}-\frac1{\sqrt{2m+1}}
+  =\frac{\sqrt{2m+1}-\sqrt{2m}}{\sqrt{2m}\sqrt{2m+1}}
+  =\frac1{\sqrt{2m}\sqrt{2m+1}\,(\sqrt{2m+1}+\sqrt{2m})}
+  \le\frac1{2(2m)^{3/2}} .
+\]
+The last fraction is larger: $\frac1{\sqrt{2m(2m+1)}}\ge\frac1{2m+1}$.
+
 All the factors $1+a_n$ are positive; so, by $1+x\le e^x$,
 \[
   0<P_{2M+1}\le\exp\Bigl(\sum_{m=1}^M\frac1{2(2m)^{3/2}}
   -\sum_{m=1}^M\frac1{2m+1}\Bigr)\longrightarrow0\qquad(M\to\infty),
 \]
 because the first sum is bounded and the second tends to $+\infty$. Then
-$P_{2M}=\frac{P_{2M+1}}{1+a_{2M+1}}\to0$ as well. No factor vanishes and the
+$P_{2M}=\frac{P_{2M+1}}{1+a_{2M+1}}\to0$ as well.
+
+No factor vanishes and the
 partial products tend to $0$; therefore the product diverges.
 \end{example*}
+
+The factors can also be functions. What becomes of the zeros, and of the
+derivative, when infinitely many holomorphic functions are multiplied? The
+answer is the one suggested by finite products.
 
 \begin{theorem}[Products of holomorphic functions]
 \label{entire:thm:holomorphic-product}
 Let $U$ be open, $f_n=1+a_n\in\Hol(U)$, none identically zero on a
 component of $U$, and suppose $\sum_n\sup_K\abs{a_n}<\infty$ for every
-compact $K\subseteq U$. Then $F=\prod f_n$
-converges uniformly on compact sets, $F\in\Hol(U)$,
-the order of each zero of $F$ is the sum of its orders as a zero of the $f_n$
-(only finitely many of which vanish there), and off the zeros of $F$
-\[
-  \frac{F'}F=\sum_n\frac{f_n'}{f_n},
-\]
-the series converging uniformly on compact sets not containing zeros of $F$.
+compact $K\subseteq U$.
+\begin{enumerate}
+  \item The partial products of $F=\prod f_n$
+        converge uniformly on compact sets, and $F\in\Hol(U)$.
+  \item The order of each zero of $F$ is the sum of its orders as a zero of the
+        $f_n$ (only finitely many of which vanish there).
+  \item Off the zeros of $F$,
+        \[
+          \frac{F'}F=\sum_n\frac{f_n'}{f_n},
+        \]
+        the series converging uniformly on compact sets not containing zeros
+        of $F$.
+\end{enumerate}
 \end{theorem}
 
-\begin{proof}
-\emph{Convergence and holomorphy.} By \cref{entire:prop:product} the
+\begin{example*}[An entire function with zeros at $-1,-4,-9,\dots$]
+\pagelabel{entire:ex:squares}
+Let $f_n(z)=1+\frac z{n^2}$ on $U=\C$. On $\cball0R$,
+$\sup\bigl\lvert\frac z{n^2}\bigr\rvert=\frac R{n^2}$ and
+$\sum\frac R{n^2}<\infty$; so the theorem applies.
+
+The function $F(z)=\prod_{n\ge1}\bigl(1+\frac z{n^2}\bigr)$ is entire, by (i). Its
+zeros are the points $-n^2$, all simple, by (ii): $-n^2$ is a zero of $f_n$, of
+order $1$, and of no other factor. By (iii),
+\[
+  \frac{F'(z)}{F(z)}=\sum_{n\ge1}\frac{1/n^2}{1+z/n^2}
+  =\sum_{n\ge1}\frac1{n^2+z}\qquad(z\ne-1,-4,-9,\dots).
+\]
+At $z=0$, $F(0)=1$, so $F'(0)=\sum\frac1{n^2}=\frac{\pi^2}6\approx1.64$: near $0$,
+$F(z)\approx1+1.64\,z$.
+\end{example*}
+
+\begin{proof}[Proof of \cref{entire:thm:holomorphic-product}]
+(i) \emph{Convergence and holomorphy.} By \cref{entire:prop:product} the
 partial products $P_N=\prod_{n\le N}f_n$ converge uniformly on every
 compact $K\subseteq U$, to a function $F$. Each $P_N$ is holomorphic;
 therefore, by \cref{cauchy-formula:thm:weierstrass}, $F\in\Hol(U)$, and
 $P_N'\to F'$ uniformly on compact sets.
 
-\emph{The zeros.} Let $c\in U$, take a closed disc
+(ii) \emph{The zeros.} Near a point $c$ we write $F$ as a finite product times a
+function without zeros. Let $c\in U$, take a closed disc
 $K=\cball cr\subseteq U$ and $N$ with
-$\sum_{n>N}\sup_K\abs{a_n}<\frac12$. On $K$, $F=P_N\cdot G$ with
-$G=\prod_{n>N}f_n$, which is holomorphic on $U$ by the first paragraph
-(applied to the sequence $f_{N+1},f_{N+2},\dots$). By the proof of
-\cref{entire:prop:product} (``The limit is not $0$ when no factor
-vanishes''), $\abs G\ge0.35$ on $K$; also $f_n(c)\ne0$ for $n>N$,
+$\sum_{n>N}\sup_K\abs{a_n}<\frac12$. On $K$,
+\[
+  F=P_N\cdot G,\qquad G=\prod_{n>N}f_n,
+\]
+and $G$ is holomorphic on $U$ by (i), applied to the sequence
+$f_{N+1},f_{N+2},\dots$. By Step~3 of the proof of
+\cref{entire:prop:product}, $\abs G\ge0.35$ on $K$. Also $f_n(c)\ne0$ for $n>N$,
 since $\abs{a_n(c)}<\frac12$.
 
 So $F$ and the finite product $P_N$ have the same order at $c$ (the order is
 $0$ where the function does not vanish), and the order of $P_N$ at
-$c$ is the sum of the orders of $f_1,\dots,f_N$ at $c$. These orders are
+$c$ is the sum of the orders of $f_1,\dots,f_N$ at $c$.
+
+These orders are
 finite: $f_n$ is not identically zero on the component of $U$ that contains
 $c$, so its zeros there are isolated
 (\cref{cauchy-formula:thm:identity}).
 
-\emph{The logarithmic derivative.} By the product rule,
-$\frac{P_N'}{P_N}=\sum_{n\le N}\frac{f_n'}{f_n}$ where $P_N\ne0$. Let
-$L\subseteq U$ be compact with $F\ne0$ on $L$, and
+(iii) \emph{The logarithmic derivative.} By the product rule,
+$\frac{P_N'}{P_N}=\sum_{n\le N}\frac{f_n'}{f_n}$ at every point where
+$P_N\ne0$. For two factors this is
+$\frac{(f_1f_2)'}{f_1f_2}=\frac{f_1'f_2+f_1f_2'}{f_1f_2}
+=\frac{f_1'}{f_1}+\frac{f_2'}{f_2}$.
+
+Let $L\subseteq U$ be compact and non-empty with $F\ne0$ on $L$, and
 $m=\min_L\abs F>0$. For $N$ large, $\sup_L\abs{P_N-F}\le\frac m2$, so
-$\abs{P_N}\ge\frac m2$ on $L$, and
+$\abs{P_N}\ge\abs F-\frac m2\ge\frac m2$ on $L$, and
 \[
   \Bigl\lvert\frac{P_N'}{P_N}-\frac{F'}F\Bigr\rvert
   =\frac{\abs{P_N'F-F'P_N}}{\abs{P_N}\abs F}
   \le\frac{\abs{P_N'-F'}\abs F+\abs{F'}\abs{F-P_N}}{m^2/2}
-  \quad\text{on }L.
+  \quad\text{on }L,
 \]
+because $P_N'F-F'P_N=(P_N'-F')F+F'(F-P_N)$.
+
 The right side tends to $0$ uniformly on $L$, because $P_N\to F$ and
-$P_N'\to F'$ uniformly on $L$ and $F$, $F'$ are bounded on $L$. So
+$P_N'\to F'$ uniformly on $L$ and $F$, $F'$ are bounded on $L$. Therefore
 $\sum_{n\le N}\frac{f_n'}{f_n}\to\frac{F'}F$ uniformly on $L$.
 \end{proof}
 
@@ -242,12 +339,20 @@ obtained from the product for $1/\Gamma$.
 \label{entire:sec:weierstrass}
 % =====================================================================
 
+We look for an entire function whose zeros are given points $a_1,a_2,\dots$. The
+points cannot have a limit point in $\C$, by the identity theorem; this section
+shows that there is no other restriction.
+
 A polynomial with zeros $a_1,\dots,a_N\ne0$, listed with multiplicity, is a
-constant times $\prod_{n\le N}(1-z/a_n)$. For infinitely many zeros the obvious candidate
-is $\prod_n(1-z/a_n)$, but \cref{entire:prop:product} applies to it only
-when $\sum1/\abs{a_n}<\infty$. For the zeros $a_n=-n$, $n\ge1$, the product
+constant times $\prod_{n\le N}(1-z/a_n)$. For infinitely many zeros the obvious
+candidate is $\prod_n(1-z/a_n)$, but \cref{entire:prop:product} applies to it
+only when $\sum1/\abs{a_n}<\infty$.
+
+For the zeros $a_n=-n$, $n\ge1$, the product
 $\prod(1+\frac zn)$ does not converge at $z=1$: it is the product
-$\prod(1+\frac1n)$ of the pitfall on p.~\pageref{entire:pit:zero}. Weierstrass's idea
+$\prod(1+\frac1n)$ of the pitfall on p.~\pageref{entire:pit:zero}.
+
+Weierstrass's idea
 is to multiply each factor by an exponential that makes it closer to $1$
 without adding zeros. For instance
 \[
@@ -261,17 +366,27 @@ $e^{-z/n}$ never vanishes, so the zeros are unchanged.
 
 \begin{definition}[Elementary factors]
 \label{entire:def:elementary}
-$E_0(z)=1-z$ and, for $p\ge1$,
-$E_p(z)=(1-z)\exp\bigl(z+\frac{z^2}2+\dots+\frac{z^p}p\bigr)$.
+The elementary factors are the functions $E_0(z)=1-z$ and, for $p\ge1$,
+\[
+  E_p(z)=(1-z)\exp\Bigl(z+\frac{z^2}2+\dots+\frac{z^p}p\Bigr).
+\]
 \end{definition}
 
 Each $E_p$ is entire and vanishes only at $z=1$, where its zero is
-simple. To see why the exponent is chosen this way, let
+simple. With $w=-\frac zn$, the corrected factor above is
+$(1+\frac zn)e^{-z/n}=E_1(w)$.
+
+Why this exponent? Because it is the beginning of the series of $-\log(1-z)$. Let
 $\ell(z)=-\sum_{k\ge1}\frac{z^k}k$ for $\abs z<1$. Then
 $\ell'(z)=-\sum_{k\ge1}z^{k-1}=-\frac1{1-z}$, so
-$\bigl((1-z)e^{-\ell(z)}\bigr)'=e^{-\ell(z)}\bigl(-1-(1-z)\ell'(z)\bigr)
-=0$ on $\D$, and the value at $0$ is $1$: hence $1-z=e^{\ell(z)}$ for
-$\abs z<1$. The exponent in $E_p$ is the beginning of $-\ell$, so
+\[
+  \bigl((1-z)e^{-\ell(z)}\bigr)'=e^{-\ell(z)}\bigl(-1-(1-z)\ell'(z)\bigr)
+  =e^{-\ell(z)}(-1+1)=0\qquad\text{on }\D .
+\]
+The function $(1-z)e^{-\ell(z)}$ is therefore constant on $\D$, with value $1$
+at $0$; hence $1-z=e^{\ell(z)}$ for $\abs z<1$.
+
+The exponent in $E_p$ cancels the first $p$ terms of $\ell$:
 \[
   E_p(z)=\exp\Bigl(\ell(z)+z+\frac{z^2}2+\dots+\frac{z^p}p\Bigr)
   =\exp\Bigl(-\sum_{k>p}\frac{z^k}k\Bigr)\qquad(\abs z<1),
@@ -279,6 +394,7 @@ $\abs z<1$. The exponent in $E_p$ is the beginning of $-\ell$, so
 which is close to $1$ when $z$ is small, with an error of order
 $z^{p+1}$.
 
+\bookroom{0.4\textheight}
 \figureintro{The larger $p$, the flatter $E_p$ is near $0$
 (\cref{entire:fig:elementary}). \Cref{entire:lem:elementary} makes this
 precise on the whole closed disc.}
@@ -321,21 +437,31 @@ $\abs{1-E_p(z)}\le\abs z^{p+1}$ for $\abs z\le1$.
 
 \begin{proof}
 For $p=0$, $\abs{1-E_0(z)}=\abs z$: an equality. Let $p\ge1$ and
-$q(z)=z+\frac{z^2}2+\dots+\frac{z^p}p$, so that
-$q'(z)=1+z+\dots+z^{p-1}$ and $(1-z)q'(z)=1-z^p$.
+$q(z)=z+\frac{z^2}2+\dots+\frac{z^p}p$, so that $E_p=(1-z)e^q$.
 
-\emph{The derivative.} By the product rule,
+The idea is to show that $1-E_p$ is a power series whose coefficients are
+non-negative, begin with $z^{p+1}$, and have the sum $1$. For $p=1$, multiplying
+out,
+\[
+  1-E_1(z)=1-(1-z)e^z=\frac{z^2}2+\frac{z^3}3+\frac{z^4}8+\frac{z^5}{30}+\cdots .
+\]
+
+\emph{The derivative.} Here
+$q'(z)=1+z+\dots+z^{p-1}$ and $(1-z)q'(z)=1-z^p$. By the product rule,
 \[
   E_p'(z)=-e^{q(z)}+(1-z)q'(z)e^{q(z)}=\bigl(-1+1-z^p\bigr)e^{q(z)}
   =-z^pe^{q(z)}.
 \]
-\emph{Signs of the coefficients.} The polynomial $q$ has non-negative
-coefficients, hence so has each power $q^i$, and so has the entire
-function $e^q=\sum_i\frac{q^i}{i!}$: $e^{q(z)}=\sum_{j\ge0}c_jz^j$ with
-$c_j\ge0$: the partial sums $\sum_{i\le I}\frac{q^i}{i!}$ converge to $e^q$
-uniformly on compact sets, so their coefficients, which are $\ge0$, converge
-to the $c_j$ (\cref{cauchy-formula:thm:weierstrass}). So
-$E_p'(z)=-\sum_{j\ge0}c_jz^{j+p}$, and since $E_p(0)=1$, integrating
+
+\emph{Signs of the coefficients.} Let $e^{q(z)}=\sum_{j\ge0}c_jz^j$ be the power
+series of the entire function $e^q$. We show that $c_j\ge0$. The polynomial $q$
+has non-negative coefficients, hence so has each power $q^i$, and so has each
+partial sum $\sum_{i\le I}\frac{q^i}{i!}$ of $e^q=\sum_i\frac{q^i}{i!}$. These
+partial sums converge to $e^q$
+uniformly on compact sets; therefore, by \cref{cauchy-formula:thm:weierstrass},
+their coefficients converge to the $c_j$, and $c_j\ge0$.
+
+So $E_p'(z)=-\sum_{j\ge0}c_jz^{j+p}$, and since $E_p(0)=1$, integrating
 term by term,
 \[
   E_p(z)=1+\sum_{k\ge p+1}b_kz^k,\qquad
@@ -343,8 +469,8 @@ term by term,
 \]
 a power series that converges on $\C$ because $E_p$ is entire.
 
-\emph{The sum of the coefficients.} Evaluating at $z=1$:
-$0=E_p(1)=1+\sum_kb_k$, so $\sum_k\abs{b_k}=-\sum_kb_k=1$.
+\emph{The sum of the coefficients.} At $z=1$,
+$0=E_p(1)=1+\sum_kb_k$; hence $\sum_k\abs{b_k}=-\sum_kb_k=1$.
 
 \emph{Conclusion.} For $\abs z\le1$ and $k\ge p+1$,
 $\abs z^k\le\abs z^{p+1}$; hence
@@ -355,24 +481,53 @@ $\abs z^k\le\abs z^{p+1}$; hence
 \]
 \end{proof}
 
+With numbers, at $z=\frac12$ the bound is $2^{-p-1}$:
+\[
+  \begin{array}{c|cccc}
+    p&0&1&2&3\\\hline
+    E_p(\frac12)&0.500&0.824&0.934&0.974\\
+    1-E_p(\frac12)&0.500&0.176&0.066&0.026\\
+    (\frac12)^{p+1}&0.500&0.250&0.125&0.0625
+  \end{array}
+\]
+
+With these factors the question of this section has a complete answer.
+
 \begin{theorem}[Weierstrass factorisation]
 \label{entire:thm:weierstrass}
-Let $(a_n)$ be a sequence of non-zero complex numbers (repetitions allowed)
-with $\abs{a_n}\to\infty$, or a finite list (then
-the product is finite, and equal to $1$ if the list is empty). Then $\prod_nE_{n-1}(z/a_n)$
-converges uniformly on compact sets to
-an entire function whose zeros are exactly the $a_n$, each with order equal to
-the number of times it occurs. Every entire
-function $f\not\equiv0$ can be written
-\[
-  f(z)=z^me^{g(z)}\prod_nE_{n-1}(z/a_n),
-\]
-where $m$ is the order of the zero of $f$ at $0$, $(a_n)$ lists the other zeros
-with multiplicity, and $g$ is entire.
+\leavevmode
+\begin{enumerate}
+  \item Let $(a_n)$ be a sequence of non-zero complex numbers (repetitions
+        allowed) with $\abs{a_n}\to\infty$, or a finite list (then
+        the product is finite, and equal to $1$ if the list is empty). Then
+        \[
+          \prod_nE_{n-1}(z/a_n)
+        \]
+        converges uniformly on compact sets to an entire function whose zeros
+        are exactly the $a_n$, each with order equal to the number of times it
+        occurs.
+  \item Every entire function $f\not\equiv0$ can be written
+        \[
+          f(z)=z^me^{g(z)}\prod_nE_{n-1}(z/a_n),
+        \]
+        where $m$ is the order of the zero of $f$ at $0$, $(a_n)$ lists the
+        other zeros with multiplicity, and $g$ is entire.
+\end{enumerate}
 \end{theorem}
 
-\begin{proof}
-\emph{Convergence of the product.} Fix $R>0$. Since $\abs{a_n}\to\infty$,
+For a small example of (ii), let $f(z)=(z-1)(z-2)=2(1-z)(1-\frac z2)$. Here $m=0$,
+$a_1=1$, $a_2=2$, and the product of the theorem is
+\[
+  E_0(z)\,E_1\Bigl(\frac z2\Bigr)=(1-z)\Bigl(1-\frac z2\Bigr)e^{z/2},
+  \qquad\text{so}\qquad
+  f(z)=2e^{-z/2}\,E_0(z)E_1\Bigl(\frac z2\Bigr)
+\]
+and $g(z)=\log2-\frac z2$. The factor $e^g$ carries the constant, and it cancels
+the exponentials of the elementary factors.
+
+\begin{proof}[Proof of \cref{entire:thm:weierstrass}]
+(i) \emph{Convergence of the product.} A finite product needs no proof. Let
+$(a_n)$ be a sequence, and fix $R>0$. Since $\abs{a_n}\to\infty$,
 there is $n_0$ with $\abs{a_n}\ge2R$ for $n>n_0$. For such $n$ and
 $\abs z\le R$, $\abs{z/a_n}\le\frac12$, so \cref{entire:lem:elementary}
 (with $p=n-1$) gives
@@ -381,29 +536,35 @@ $\abs z\le R$, $\abs{z/a_n}\le\frac12$, so \cref{entire:lem:elementary}
   \Bigr\rvert\le\Bigl(\frac12\Bigr)^{(n-1)+1}=2^{-n}.
 \]
 The series $\sum2^{-n}$ converges, and the finitely many terms with
-$n\le n_0$ are bounded on $\cball0R$. So the hypothesis
-$\sum_n\sup_K\abs{1-E_{n-1}(z/a_n)}<\infty$ of
-\cref{entire:thm:holomorphic-product} holds for every compact
-$K\subseteq\C$ (each lies in some $\cball0R$). By that theorem the
+$n\le n_0$ are bounded on $\cball0R$. Every compact $K\subseteq\C$ lies in some
+$\cball0R$; so the hypothesis
+\[
+  \sum_n\sup_{z\in K}\Bigl\lvert1-E_{n-1}\Bigl(\frac z{a_n}\Bigr)\Bigr\rvert<\infty
+\]
+of \cref{entire:thm:holomorphic-product} holds for every compact $K\subseteq\C$.
+Therefore, by that theorem, the
 product $P(z)=\prod_nE_{n-1}(z/a_n)$ converges uniformly on compact sets
-to an entire function, and the order of a zero of $P$ is the sum of its
-orders in the factors. The factor $E_{n-1}(z/a_n)$ vanishes only at
-$z=a_n$, to order $1$; so the zeros of $P$ are the $a_n$, and the order
+to an entire function.
+
+\emph{Zeros of the product.} By the same theorem, the order of a zero of $P$ is
+the sum of its orders in the factors. The factor $E_{n-1}(z/a_n)$ vanishes only at
+$z=a_n$, to order $1$. So the zeros of $P$ are the $a_n$, and the order
 of a zero $a$ is the number of $n$ with $a_n=a$ (finite, because
 $\abs{a_n}\to\infty$).
 
-\emph{Factorisation of $f$.} Let $f\not\equiv0$ be entire. Its zeros are
-isolated and have no limit point in $\C$
-(\cref{cauchy-formula:thm:identity}), so each compact disc $\cball0R$
-contains finitely many of them (an infinite subset of a compact set has
-a limit point). List the non-zero zeros by increasing modulus, each as
-many times as its order: a finite list, or a sequence $(a_n)$ with
-$\abs{a_n}\to\infty$. Let $P$ be the product built from this list. Then
+(ii) \emph{The list of the zeros.} Let $f\not\equiv0$ be entire. Its zeros are
+isolated, and each compact disc $\cball0R$
+contains finitely many of them (\cref{cauchy-formula:thm:identity}).
+List the non-zero zeros by increasing modulus, each as
+many times as its order: this gives a finite list, or a sequence $(a_n)$ with
+$\abs{a_n}\to\infty$.
+
+\emph{The quotient.} Let $P$ be the product built from this list by (i). Then
 $f$ and $z^mP$ have the same zeros with the same orders, so the quotient
 $h=f/(z^mP)$ has only removable singularities and extends to an entire
 function without zeros. Therefore, by
 \cref{cauchy-formula:cor:log-simply-connected} on the simply connected
-domain $\C$, $h=e^g$ for an entire function $g$, and $f=z^me^gP$.
+domain $\C$, $h=e^g$ for an entire function $g$; that is, $f=z^me^gP$.
 \end{proof}
 
 \begin{intuition}
@@ -411,7 +572,9 @@ The degree $n-1$ of the factor attached to $a_n$ grows with $n$, and this
 is what makes the theorem work for \emph{every} sequence tending to
 $\infty$, however slowly: on $\abs z\le R$ the $n$-th factor differs from
 $1$ by at most $2^{-n}$ as soon as $\abs{a_n}\ge2R$, whatever the size of
-$a_n$. The price is a clumsy product. When the $a_n$ grow fast enough, a
+$a_n$.
+
+The price is a clumsy product. When the $a_n$ grow fast enough, a
 fixed degree suffices (\cref{entire:rem:genus}).
 \end{intuition}
 
@@ -419,8 +582,9 @@ fixed degree suffices (\cref{entire:rem:genus}).
 A polynomial is determined by its zeros up to a constant factor. An
 entire function $f\not\equiv0$ is determined by its zeros only up to a
 factor $e^g$ with $g$ entire (\cref{entire:thm:weierstrass}):
-$1$, $e^z$ and $e^{e^z}$ have the same zeros (none). So
-$\sin\pi z$ and $e^{z}\sin\pi z$ have the same zeros, and identifying
+$1$, $e^z$ and $e^{e^z}$ have the same zeros (none).
+
+So $\sin\pi z$ and $e^{z}\sin\pi z$ have the same zeros, and identifying
 the factor $e^g$ is the real work in a product formula (Step~3 of the
 proof of \cref{entire:thm:cot-sin}).
 
@@ -459,7 +623,12 @@ zeros is the sum of the orders in the factors. The factor $E_p(z/a_n)$
 vanishes only at $a_n$, to order $1$; this gives the zeros and their orders.
 \end{proof}
 
-For zeros at the non-zero
+The slower the $a_n$ grow, the larger $p$ must be. Three cases:
+
+(a) For the squares, $a_n=n^2$, $\sum\abs{a_n}^{-1}=\sum\frac1{n^2}<\infty$: $p=0$
+works, and $\prod\bigl(1-\frac z{n^2}\bigr)$ needs no exponential.
+
+(b) For zeros at the non-zero
 integers, $\sum_{n\ne0}\abs n^{-1}=\infty$ but
 $\sum_{n\ne0}\abs n^{-2}<\infty$, so $p=1$ works, and pairing $n$ with
 $-n$ even cancels the exponentials:
@@ -470,37 +639,49 @@ $-n$ even cancels the exponentials:
 \]
 This is the product of $\sin\pi z$ in \cref{entire:thm:cot-sin}.
 
-No fixed $p$ satisfies the hypothesis for every sequence: for
-$a_n=\log(n+1)$, $\sum_n(\log(n+1))^{-p-1}=\infty$ for every $p$, because
-$(\log(n+1))^{p+1}\le n$ for large $n$. For such a sequence
+(c) No fixed $p$ satisfies the hypothesis for every sequence. For
+$a_n=\log(n+1)$ and any $p$, $(\log(n+1))^{p+1}\le n$ for large $n$, so
+$\sum_n(\log(n+1))^{-p-1}=\infty$. For such a sequence
 \cref{entire:thm:weierstrass}, whose factors $E_{n-1}$ have growing degrees,
 still applies.
 
+The same question can be asked for poles. Given points $b_n$ and, at each of them,
+the principal part that we want, is there a meromorphic function with exactly
+these poles and principal parts?
+
 \begin{theorem}[Mittag-Leffler]
 \label{entire:thm:mittag-leffler}
-Let $(b_n)$ be distinct complex numbers with
+Let $(b_n)$ be a sequence of distinct complex numbers with
 $\abs{b_n}\to\infty$, and $Q_n$ non-zero polynomials
 without constant term. There is a function meromorphic on $\C$ whose poles are
 the $b_n$, with principal part $Q_n\bigl(\frac1{z-b_n}\bigr)$ at $b_n$.
 \end{theorem}
 
+For instance $Q_n(w)=w$ asks for a simple pole with residue $1$ at $b_n$, and
+$Q_n(w)=3w^2+w$ for the principal part $\frac3{(z-b_n)^2}+\frac1{z-b_n}$.
+
 The obvious candidate is the sum $\sum_nQ_n\bigl(\frac1{z-b_n}\bigr)$ of
 the principal parts, but it need not converge: for simple poles of
 residue $1$ at the positive integers, the terms of
 $\sum_{n\ge1}\frac1{z-n}$ behave like $-\frac1n$, and the series diverges
-like the harmonic series. As for products, each term is corrected by something
+like the harmonic series.
+
+As for products, each term is corrected by something
 harmless, here a polynomial, which is holomorphic everywhere and so does
-not change the poles or the principal parts:
+not change the poles or the principal parts. For $\abs z\le R$ and
+$\abs n\ge2R$ we have $\abs{z-n}\ge\abs n-R\ge\frac{\abs n}2$, hence
 \[
   \frac1{z-n}+\frac1n=\frac{z}{n(z-n)},\qquad
-  \Bigl\lvert\frac z{n(z-n)}\Bigr\rvert\le\frac{2R}{n^2}
-  \quad\text{for }\abs z\le R,\ \abs n\ge2R,
+  \Bigl\lvert\frac z{n(z-n)}\Bigr\rvert\le\frac{2R}{n^2} .
 \]
-since then $\abs{z-n}\ge\abs n-R\ge\frac{\abs n}2$. So
+So
 $\frac1z+\sum_{n\ne0}\bigl(\frac1{z-n}+\frac1n\bigr)$ converges, and it
-has the required poles; by \cref{entire:thm:cot-sin} below it is
-$\pi\cot\pi z$. The proof does the same in general, the constant
-$-\frac1n$ being replaced by a Taylor polynomial of the principal part.
+has a simple pole of residue $1$ at every integer. By \cref{entire:thm:cot-sin}
+below it is $\pi\cot\pi z$.
+
+The proof does the same in general. The constant
+$-\frac1n$, which is the value at $0$ of $\frac1{z-n}$, is replaced by a Taylor
+polynomial at $0$ of the principal part.
 
 \begin{proof}[Proof of \cref{entire:thm:mittag-leffler}]
 We may assume $b_n\ne0$ for all $n$: if some $b_n$ is $0$, treat the
@@ -511,9 +692,12 @@ function $h_n(z)=Q_n\bigl(\frac1{z-b_n}\bigr)$ is
 holomorphic on $\ball0{\abs{b_n}}$, so its Taylor
 series at $0$ converges uniformly on the smaller closed disc
 $\cball0{\abs{b_n}/2}$ (\cref{cauchy-formula:thm:taylor,%
-power-series:thm:radius}); choose a Taylor polynomial
-$T_n$ of $h_n$ with $\abs{h_n-T_n}\le2^{-n}$ on that disc, and let
-$f=\sum_n(h_n-T_n)$.
+power-series:thm:radius}). So we can choose a Taylor polynomial
+$T_n$ of $h_n$ with
+\[
+  \abs{h_n(z)-T_n(z)}\le2^{-n}\qquad\text{for }\abs z\le\frac{\abs{b_n}}2,
+  \qquad\text{and we let}\qquad f=\sum_n(h_n-T_n).
+\]
 
 \emph{Convergence on a disc.} Fix $R>0$. Since $\abs{b_n}\to\infty$, only
 finitely many $n$ have $\abs{b_n}<2R$. For the others,
@@ -530,18 +714,24 @@ $g_R$ on $\ball0R$.
 \]
 a finite sum plus a holomorphic function. Each $T_n$ is a polynomial, and
 $h_n$ is holomorphic except at $b_n$. So $f$ is holomorphic on $\ball0R$
-except at the points $b_n$ in it; and near such a $b_n$, all the terms
-but $h_n$ are holomorphic (the $b_k$ are distinct), so $f$ has at $b_n$
+except at the points $b_n$ in it.
+
+Near such a $b_n$, all the terms
+but $h_n$ are holomorphic (the $b_k$ are distinct). So $f$ has at $b_n$
 the principal part $Q_n\bigl(\frac1{z-b_n}\bigr)$ of $h_n$, a pole since
-$Q_n\ne0$. As $R$ is arbitrary, $f$ is meromorphic on $\C$ with the
+$Q_n\ne0$ has no constant term.
+
+As $R$ is arbitrary, $f$ is meromorphic on $\C$ with the
 required poles and principal parts.
 \end{proof}
 
 As for the Weierstrass theorem, the solution is not unique: adding any
-entire function to $f$ gives another one, and every solution is obtained
-in this way (the difference of two solutions has removable singularities
-at all the $b_n$).
+entire function to $f$ gives another one. Every solution is obtained
+in this way: the difference of two solutions has removable singularities
+at all the $b_n$, hence extends to an entire function.
 
+The two constructions meet in the most important example: the cotangent
+has simple poles at the integers, and the sine has simple zeros there.
 
 \begin{theorem}[Cotangent and sine]
 \label{entire:thm:cot-sin}
@@ -556,13 +746,35 @@ and for all $z\in\C$,
 Both converge uniformly on compact sets (of $\C\setminus\Z$ for the first).
 \end{theorem}
 
-\begin{proof}
+Before the proof, two values of $z$ for which the first formula can be checked.
+At $z=\frac12$, $\cot\frac\pi2=0$ and the formula says
+\[
+  0=2+\sum_{n\ge1}\frac1{\frac14-n^2}=2-\sum_{n\ge1}\frac4{4n^2-1},
+  \qquad\text{that is,}\qquad\sum_{n\ge1}\frac1{4n^2-1}=\frac12 .
+\]
+This is true: $\frac1{4n^2-1}=\frac12\bigl(\frac1{2n-1}-\frac1{2n+1}\bigr)$, and
+the sum telescopes.
+
+At $z=\frac14$, $\cot\frac\pi4=1$ and
+$\frac{1/2}{\frac1{16}-n^2}=-\frac8{16n^2-1}
+=-\bigl(\frac4{4n-1}-\frac4{4n+1}\bigr)$, so the formula is Leibniz's series
+\[
+  \pi=4-\frac43+\frac45-\frac47+\frac49-\cdots .
+\]
+
+\begin{proof}[Proof of \cref{entire:thm:cot-sin}]
+Steps~1 and~2 prove the first formula. The function $\cot\pi w$ has a pole at
+every integer, and we integrate it along large squares after division by
+$w(w-z)$: this makes the integrals tend to $0$, and creates a pole at $z$ whose
+residue contains the unknown value $\pi\cot\pi z$. Step~3 deduces the product
+from the series, by comparing logarithmic derivatives.
+
 \emph{Step 1: residues.}
 Fix $z\notin\Z$ and let $f(w)=\frac{\pi\cot\pi w}{w(w-z)}$.
 Its singularities are the integers and $z$. The function
 $\pi\cot\pi w=\frac{\pi\cos\pi w}{\sin\pi w}$ has a simple pole with
 residue $\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$ at each integer $n$
-(\cref{residues:prop:computing}).
+(\cref{residues:prop:computing}(ii)).
 \begin{itemize}
   \item At an integer $n\ne0$, the factor $\frac1{w(w-z)}$ is holomorphic
         with value $\frac1{n(n-z)}$, so
@@ -581,42 +793,56 @@ residue $\frac{\pi\cos\pi n}{\pi\cos\pi n}=1$ at each integer $n$
 \end{itemize}
 
 \emph{Step 2: the cotangent series.}
-Let $Q_N$ be the square of
-\cref{residues:lem:cot-square}, with $N>\abs z$. On $Q_N$,
-$\abs{\cot\pi w}\le B$, $\abs w\ge N+\frac12$ and
+Let $Q_N$ be the boundary of the square with vertices
+$(N+\frac12)(\pm1\pm i)$, traversed anticlockwise. By
+\cref{residues:lem:cot-square} there is a constant $B$, independent of $N$, with
+$\abs{\cot\pi w}\le B$ on $Q_N$.
+
+Let $N>\abs z$. On $Q_N$, $\abs w\ge N+\frac12$ and
 $\abs{w-z}\ge\abs w-\abs z\ge N+\frac12-\abs z$; so
-$\abs f\le\frac{\pi B}{(N+\frac12)(N+\frac12-\abs z)}$. The square has
-length $8(N+\frac12)$, so
-$\abs{\int_{Q_N}f}\le\frac{8\pi B}{N+\frac12-\abs z}\to0$ as
-$N\to\infty$.
+\[
+  \abs{f(w)}\le\frac{\pi B}{(N+\frac12)(N+\frac12-\abs z)} .
+\]
+The square has length $8(N+\frac12)$; therefore
+\[
+  \Bigl\lvert\int_{Q_N}f\Bigr\rvert\le\frac{8\pi B}{N+\frac12-\abs z}
+  \longrightarrow0\qquad(N\to\infty).
+\]
 The point $z$ lies inside $Q_N$ ($\abs{\Re z},\abs{\Im z}\le\abs z<N$), so
 $Q_N$ winds once around $z$ and around $-N,\dots,N$, and not around the
-other integers (\cref{residues:lem:cot-square}). The residue theorem gives
+other integers (\cref{residues:lem:rectangle}). By the residue theorem,
+$\frac1{2\pi i}\int_{Q_N}f$ is the sum of the residues of Step~1 at these points;
+hence
 \[
   \frac{\pi\cot\pi z}z-\frac1{z^2}+\sum_{0<\abs
-  n\le N}\frac1{n(n-z)}\longrightarrow0.
+  n\le N}\frac1{n(n-z)}\longrightarrow0\qquad(N\to\infty).
 \]
 Pair the terms $n$ and $-n$, for $n\ge1$:
 \[
   \frac1{n(n-z)}+\frac1{(-n)(-n-z)}=\frac1n\Bigl(\frac1{n-z}+\frac1{n+z}
   \Bigr)=\frac{2}{n^2-z^2}.
 \]
-So $\frac{\pi\cot\pi z}z=\frac1{z^2}-\sum_{n\ge1}\frac2{n^2-z^2}$, and
-multiplying by $z$ gives the first formula.
-For the convergence, let $\abs z\le R$ and $n\ge2R$: then
+So
+\[
+  \frac{\pi\cot\pi z}z=\frac1{z^2}-\sum_{n\ge1}\frac2{n^2-z^2},
+\]
+and multiplying by $z$ gives the first formula.
+
+\emph{Uniform convergence.} Let $\abs z\le R$ and $n\ge2R$. Then
 $\abs{z^2-n^2}\ge n^2-R^2\ge\frac34n^2$, so
 $\bigl\lvert\frac{2z}{z^2-n^2}\bigr\rvert\le\frac{8R}{3n^2}$, and the
 $M$-test gives uniform convergence of the terms with $n\ge2R$ on
-$\cball0R$; the finitely many other terms are continuous on any compact
-subset of $\C\setminus\Z$.
-
+$\cball0R$. The finitely many other terms are continuous, hence bounded, on any
+compact subset of $\C\setminus\Z$.
 
 \emph{Step 3: the sine product.}
-For the product, $\sum\frac{\abs z^2}{n^2}$
-converges uniformly on compact sets, so by
-\cref{entire:thm:holomorphic-product}
-$P(z)=\pi z\prod_{n\ge1}(1-\frac{z^2}{n^2})$ is entire, its zeros are the
-integers, all simple, and on $\C\setminus\Z$
+On $\cball0R$, $\bigl\lvert\frac{z^2}{n^2}\bigr\rvert\le\frac{R^2}{n^2}$ and
+$\sum\frac{R^2}{n^2}<\infty$. Therefore, by \cref{entire:thm:holomorphic-product},
+the function
+\[
+  P(z)=\pi z\prod_{n\ge1}\Bigl(1-\frac{z^2}{n^2}\Bigr)
+\]
+is entire, its zeros are the integers, all simple, and on $\C\setminus\Z$
 \[
   \frac{P'}P=\frac1z+\sum_{n\ge1}\frac{-2z/n^2}{1-z^2/n^2}=\frac1z+\sum_{n
     \ge1}\frac{2z}{z^2-n^2}=\pi\cot\pi z=\frac{(\sin\pi z)'}{\sin\pi z}.
@@ -629,15 +855,18 @@ Step~2. Hence, on $\C\setminus\Z$,
   =\frac{\sin\pi z}{P(z)}\Bigl(\frac{(\sin\pi z)'}{\sin\pi z}
   -\frac{P'(z)}{P(z)}\Bigr)=0.
 \]
-The set $\C\setminus\Z$ is connected (\cref{laurent:lem:discrete}), so
-$\sin\pi z=cP(z)$ there for a
-constant $c$ (\cref{differentiability:prop:zero-derivative}), and then on
-$\C$ by continuity. Dividing by $\pi z$ and letting $z\to0$:
-$\frac{\sin\pi z}{\pi z}\to1$ and
-$\frac{P(z)}{\pi z}=\prod_{n\ge1}(1-\frac{z^2}{n^2})\to1$ (the product is
-continuous, with value $1$ at $0$); so $c=1$.
+The set $\C\setminus\Z$ is connected (\cref{laurent:lem:discrete}). Therefore, by
+\cref{differentiability:prop:zero-derivative}, there is a constant $c$ with
+$\sin\pi z=cP(z)$ on $\C\setminus\Z$, and then on
+$\C$ by continuity.
+
+To find $c$, divide by $\pi z$ and let $z\to0$:
+$\frac{\sin\pi z}{\pi z}\to1$, and
+$\frac{P(z)}{\pi z}=\prod_{n\ge1}(1-\frac{z^2}{n^2})\to1$, because the product is
+continuous, with value $1$ at $0$. So $c=1$.
 \end{proof}
 
+\bookroom{0.42\textheight}
 \figureintro{\Cref{entire:fig:sine} compares the first partial products with
 the sine.}
 
@@ -676,20 +905,44 @@ is a polynomial, unbounded on $\R$).}
 \end{minipage}
 \end{center}
 
-At $z=\frac12$ the product gives Wallis's formula
-$\frac2\pi=\prod_{n\ge1}\bigl(1-\frac1{4n^2}\bigr)$,
-and comparing the coefficients of $z^3$ in the
+Three consequences of the sine product:
+
+(a) At $z=\frac12$, $\sin\frac\pi2=1$, and the product gives Wallis's formula
+\[
+  \frac2\pi=\prod_{n\ge1}\Bigl(1-\frac1{4n^2}\Bigr)
+  =\frac34\cdot\frac{15}{16}\cdot\frac{35}{36}\cdots .
+\]
+
+(b) At $z=i$, $z^2=-1$ and $\sin i\pi=i\sinh\pi$, so
+$\prod_{n\ge1}\bigl(1+\frac1{n^2}\bigr)=\frac{\sinh\pi}\pi\approx3.676$.
+
+(c) Comparing the coefficients of $z^3$ in the
 product and in $\sin\pi z=\pi z-\frac{\pi^3z^3}6+\cdots$
 gives $\sum\frac1{n^2}=\frac{\pi^2}6$ again, Euler's
-original argument. (The partial products converge uniformly near $0$, so
+original argument. In detail, the coefficient of $z^3$ in
+$\pi z\prod_{n\le N}(1-\frac{z^2}{n^2})$ is $-\pi\sum_{n\le N}\frac1{n^2}$. These
+partial products converge uniformly near $0$, so
 their Taylor coefficients converge to those of the limit, by
-\cref{cauchy-formula:thm:weierstrass}; the coefficient of $z^3$ in
-$\pi z\prod_{n\le N}(1-\frac{z^2}{n^2})$ is $-\pi\sum_{n\le N}\frac1{n^2}$.)
+\cref{cauchy-formula:thm:weierstrass}; hence
+$-\pi\sum\frac1{n^2}=-\frac{\pi^3}6$.
 
 % =====================================================================
 \section{The Gamma function}
 \label{entire:sec:gamma}
 % =====================================================================
+
+Is there a holomorphic function that takes the values $n!$ at integers? Euler's
+answer is an integral. Integrating by parts, for $n\ge1$,
+\[
+  \int_0^\infty t^ne^{-t}\dd t=\bigl[-t^ne^{-t}\bigr]_0^\infty
+  +n\int_0^\infty t^{n-1}e^{-t}\dd t=n\int_0^\infty t^{n-1}e^{-t}\dd t,
+\]
+and $\int_0^\infty e^{-t}\dd t=1$; so $\int_0^\infty t^ne^{-t}\dd t=n!$ by
+induction. In this formula the integer $n$ can be replaced by a complex number,
+and the integral becomes a function of a complex variable.
+
+When is a function defined by an integral holomorphic? The first lemma answers
+this for an integral over a compact interval.
 
 \begin{lemma}[Holomorphic integrals]
 \label{entire:lem:integral}
@@ -708,7 +961,8 @@ compact set $[a,b]\times K$. So for $\eps>0$ there is $\delta>0$ with
 $\abs{\phi(t,z)-\phi(t,z_0)}\le\eps$ for all $t\in[a,b]$ and all $z\in K$ with
 $\abs{z-z_0}<\delta$; for these $z$, $\abs{\Phi(z)-\Phi(z_0)}\le\eps(b-a)$.
 
-\emph{$\Phi$ is holomorphic.} Let $T\subseteq U$ be a closed triangle. On each
+\emph{$\Phi$ is holomorphic.} We use Morera's theorem. Let $T\subseteq U$ be a
+closed triangle. On each
 side, parametrised by $z=p+\tau(q-p)$, $\tau\in[0,1]$, the function
 $(t,\tau)\mapsto\phi(t,p+\tau(q-p))(q-p)$ is continuous on a rectangle, and
 Fubini's theorem allows us to exchange the integrals. Adding the three sides,
@@ -720,7 +974,8 @@ because the inner integral is $0$ for each $t$, by Goursat's lemma
 (\cref{cauchy-theorem:thm:goursat}). Therefore, by Morera's theorem
 (\cref{cauchy-formula:thm:morera}), $\Phi\in\Hol(U)$.
 
-\emph{The derivative.} Let $\ball cR\subseteq U$ and $0<r<R$. For
+\emph{The derivative $\partial_z\phi$ is continuous.} Let $\ball cR\subseteq U$
+and $0<r<R$. For
 $\abs{z-c}<r$, Cauchy's formula for the derivative
 (\cref{cauchy-formula:thm:taylor}), applied to the function
 $w\mapsto\phi(t,w)$, gives
@@ -734,6 +989,7 @@ the integral is a continuous function of $(t,z)$ on
 $[a,b]\times\cball c{\frac r2}$. Since $c$ is any point of $U$,
 $\partial_z\phi$ is continuous on $[a,b]\times U$.
 
+\emph{The formula for $\Phi'$.}
 The same formula for $\Phi$, and Fubini's theorem for the continuous function
 $(t,w)\mapsto\frac{\phi(t,w)}{(w-z)^2}$, give for $\abs{z-c}<r$
 \[
@@ -746,11 +1002,17 @@ $(t,w)\mapsto\frac{\phi(t,w)}{(w-z)^2}$, give for $\abs{z-c}<r$
 \]
 \end{proof}
 
-The factorial has the integral formula $n!=\int_0^\infty t^ne^{-t}\dd t$
-(integrate by parts $n$ times). Replacing the integer $n$ by a complex
-exponent gives a function of a complex variable. For $t>0$ and $z\in\C$,
-$t^{z-1}=e^{(z-1)\log t}$, and
-$\abs{t^{z-1}}=e^{(\Re z-1)\log t}=t^{\Re z-1}$.
+For example, let $\phi(t,z)=e^{tz}$ on $[0,1]\times\C$. Then
+$\Phi(z)=\int_0^1e^{tz}\dd t=\frac{e^z-1}z$ for $z\ne0$, and $\Phi(0)=1$. The lemma
+says that $\Phi$ is entire, and that $\Phi'(z)=\int_0^1te^{tz}\dd t$; so
+$\Phi'(0)=\int_0^1t\dd t=\frac12$, in agreement with
+$\frac{e^z-1}z=1+\frac z2+\frac{z^2}6+\cdots$.
+
+We return to the factorial. For $t>0$ and $z\in\C$,
+\[
+  t^{z-1}=e^{(z-1)\log t}\qquad\text{and}\qquad
+  \abs{t^{z-1}}=e^{(\Re z-1)\log t}=t^{\Re z-1}.
+\]
 
 \begin{proposition}[Convergence of Euler's integral]
 \label{entire:prop:gamma-integral}
@@ -771,16 +1033,18 @@ $t^{x-1}e^{-t}$.
         $t^{x-1}e^{-t}\le Ce^{-t/2}$ on $[1,\infty)$ for some constant
         $C$, an integrable bound, for every real $x$.
 \end{itemize}
+The integral over $(0,\infty)$ converges absolutely when both parts do, that is,
+if and only if $x>0$.
 
 \emph{Holomorphy.} Let $G(z)$ be the integral, for $\Re z>0$. For $n\ge1$ the
 function $G_n(z)=\int_{1/n}^nt^{z-1}e^{-t}\dd t$ is entire, by
 \cref{entire:lem:integral} (the integrand $e^{(z-1)\log t}e^{-t}$ is
 continuous on $[\frac1n,n]\times\C$ and entire in $z$).
 
-On a strip $\sigma\le\Re z\le M$ with $0<\sigma<M$, the integrand
-is dominated by $t^{\sigma-1}e^{-t}$ on $(0,1]$ (where
-$t^{\Re z-1}\le t^{\sigma-1}$) and by
-$t^{M-1}e^{-t}$ on $[1,\infty)$ (where $t^{\Re z-1}\le t^{M-1}$). So,
+We show that $G_n\to G$ uniformly on every strip
+$\{\sigma\le\Re z\le M\}$ with $0<\sigma<M$. There the modulus $t^{\Re z-1}e^{-t}$
+of the integrand is at most $t^{\sigma-1}e^{-t}$ for $t\in(0,1]$, and at most
+$t^{M-1}e^{-t}$ for $t\in[1,\infty)$. So,
 for every $z$ in the strip,
 \[
   \abs{G(z)-G_n(z)}\le\int_0^{1/n}t^{\sigma-1}e^{-t}\dd t
@@ -788,13 +1052,15 @@ for every $z$ in the strip,
 \]
 and the right side does not depend on $z$ and tends to $0$ as
 $n\to\infty$ (tails of convergent integrals). Thus $G_n\to G$
-uniformly on the strip. Every compact subset of $\{\Re z>0\}$ lies in
+uniformly on the strip.
+
+Every compact subset of $\{\Re z>0\}$ lies in
 such a strip; therefore, by \cref{cauchy-formula:thm:weierstrass},
 $G$ is holomorphic on $\{\Re z>0\}$.
 \end{proof}
 
-So the only obstruction is at $t=0$, and it disappears exactly when
-$\Re z>0$. This is why \cref{entire:def:gamma} is restricted to the right
+So the only obstruction to absolute convergence is at $t=0$, and it disappears
+exactly when $\Re z>0$. This is why \cref{entire:def:gamma} is restricted to the right
 half-plane, and why the continuation found in \cref{entire:thm:gamma} has
 poles on the left.
 
@@ -825,7 +1091,8 @@ Chapter~13.
 \end{theorem}
 
 \begin{proof}
-(i) Let $\Re z=x>0$. Integrating by parts on $[\eps,R]$ (the derivative
+(i) \emph{The functional equation.} Let $\Re z=x>0$. Integrating by parts on
+$[\eps,R]$, $0<\eps<R$ (the derivative
 of $t^z$ is $zt^{z-1}$, and a primitive of $e^{-t}$ is $-e^{-t}$):
 \[
   \int_\eps^Rt^ze^{-t}\dd t=\bigl[-t^ze^{-t}\bigr]_\eps^R
@@ -834,38 +1101,46 @@ of $t^z$ is $zt^{z-1}$, and a primitive of $e^{-t}$ is $-e^{-t}$):
 As $\eps\to0$ and $R\to\infty$ the boundary terms vanish:
 $\abs{\eps^ze^{-\eps}}\le\eps^x\to0$ because $x>0$, and
 $\abs{R^ze^{-R}}=R^xe^{-R}\to0$. The limit is $\Gamma(z+1)=z\Gamma(z)$.
+
 With $\Gamma(1)=\int_0^\infty e^{-t}\dd t=1$, induction gives
 $\Gamma(n+1)=n\Gamma(n)=n\cdot(n-1)!=n!$.
 
-(ii) For $\Re z>0$ split $\Gamma(z)=\int_0^1t^{z-1}e^{-t}\dd t
-+\int_1^\infty t^{z-1}e^{-t}\dd t$.
+(ii) \emph{The idea.} For $\Re z>0$ split the integral at $1$:
+\[
+  \Gamma(z)=\int_0^1t^{z-1}e^{-t}\dd t+\int_1^\infty t^{z-1}e^{-t}\dd t .
+\]
+Only the behaviour at $t=0$ stops the first integral from converging for all $z$.
+There $e^{-t}$ is replaced by its power series, and each power of $t$ is
+integrated explicitly.
 
-The second integral is an entire function of $z$. Indeed, the functions
+\emph{The integral over $[1,\infty)$ is an entire function of $z$.} The functions
 $\int_1^nt^{z-1}e^{-t}\dd t$, $n\ge1$, are entire
 (\cref{entire:lem:integral}), and for $\Re z\le M$
 \[
   \Bigl\lvert\int_n^\infty t^{z-1}e^{-t}\dd t\Bigr\rvert
-  \le\int_n^\infty t^{M-1}e^{-t}\dd t\longrightarrow0\qquad(n\to\infty);
+  \le\int_n^\infty t^{M-1}e^{-t}\dd t\longrightarrow0\qquad(n\to\infty).
 \]
-so they converge uniformly on every half-plane $\{\Re z\le M\}$, hence on
-every compact subset of $\C$, and \cref{cauchy-formula:thm:weierstrass}
-applies.
+So they converge uniformly on every half-plane $\{\Re z\le M\}$, hence on
+every compact subset of $\C$; therefore, by
+\cref{cauchy-formula:thm:weierstrass}, their limit is entire.
 
-In the first integral, expand
-$e^{-t}=\sum_n\frac{(-t)^n}{n!}$ and integrate
-term by term, using $\int_0^1t^{n+z-1}\dd t=\frac1{z+n}$ (the series of
-absolute values
-$\sum\frac{t^n}{n!}t^{\Re z-1}=e^tt^{\Re z-1}$ is
-integrable on $(0,1]$, so dominated convergence
-applies to the partial sums):
+\emph{The integral over $(0,1]$ is a series.} Here
+$e^{-t}=\sum_{n\ge0}\frac{(-t)^n}{n!}$, and
+$\int_0^1t^{n+z-1}\dd t=\frac1{z+n}$. The series of
+absolute values is
+$\sum_n\frac{t^n}{n!}t^{\Re z-1}=e^tt^{\Re z-1}$, which is
+integrable on $(0,1]$; so dominated convergence
+applies to the partial sums, and we may integrate term by term:
 \[
   \Gamma(z)=\sum_{n\ge0}\frac{(-1)^n}{n!}\cdot\frac1{z+n}+\int_1^\infty
   t^{z-1}e^{-t}\dd t\qquad(\Re z>0).
 \]
-The series converges uniformly on compact
-sets avoiding $0,-1,-2,\dots$ (its terms
-are bounded by $\frac1{n!\,\delta}$, where $\delta>0$
-is the distance from the compact set to these points), so the right
+
+\emph{The right side is meromorphic on $\C$.} Let $L$ be a compact set that
+contains none of the points $0,-1,-2,\dots$, and let $\delta>0$ be its distance
+from them. On $L$ the terms of the series are bounded by $\frac1{n!\,\delta}$, so
+the series converges uniformly on $L$. Therefore, by
+\cref{cauchy-formula:thm:weierstrass}, the right
 side is holomorphic on $\C\setminus\{0,-1,-2,\dots\}$.
 
 Near $-n$, isolate the term
@@ -875,24 +1150,27 @@ holomorphic there, and the right side has a simple pole at $-n$ with residue
 $\frac{(-1)^n}{n!}$. So the right side is meromorphic on $\C$ with the
 stated poles and residues; we still call it $\Gamma$.
 
-It is the only
-meromorphic extension: two of them agree on $\{\Re z>0\}$, hence on the
+\emph{There is no other extension.} Two meromorphic extensions agree on
+$\{\Re z>0\}$, hence on the
 connected open set where both are holomorphic
 (\cref{laurent:lem:discrete}), by the identity theorem
 (\cref{cauchy-formula:thm:identity}).
 
-The functional equation persists
-for the same reason: $\Gamma(z+1)-z\Gamma(z)$ is holomorphic on the
+\emph{The functional equation} holds for the extension by the same theorem:
+$\Gamma(z+1)-z\Gamma(z)$ is holomorphic on the
 domain $\C\setminus\{0,-1,-2,\dots\}$ and vanishes for $\Re z>0$, hence
 everywhere on that domain.
 
-(iii) Both sides are holomorphic on the domain $\C\setminus\Z$, and the
-interval $(0,1)$ has limit points in it; so by the identity theorem it
-suffices to prove the formula for real $z=a$ with $0<a<1$. Then
+(iii) \emph{Reduction to real $z$.} Both sides are holomorphic on the domain
+$\C\setminus\Z$, and the
+interval $(0,1)$ has limit points in it. So, by the identity theorem, it
+suffices to prove the formula for real $z=a$ with $0<a<1$.
+
+\emph{A double integral.} We have
 $\Gamma(a)=\int_0^\infty s^{a-1}e^{-s}\dd s$ and
-$\Gamma(1-a)=\int_0^\infty t^{-a}e^{-t}\dd t$, and all the integrands
+$\Gamma(1-a)=\int_0^\infty t^{-a}e^{-t}\dd t$. All the integrands
 below are positive, so Tonelli's theorem allows us to write the product
-as a double integral and to exchange the order of integration:
+as a double integral, and later to exchange the order of integration:
 \[
   \Gamma(a)\Gamma(1-a)=\int_0^\infty\Bigl(\int_0^\infty
   s^{a-1}t^{-a}e^{-s-t}\dd s\Bigr)\dd t.
@@ -902,27 +1180,31 @@ In the inner integral ($t$ fixed) substitute $s=tx$, $\dd s=t\dd x$:
   s^{a-1}t^{-a}e^{-s-t}\dd s=t^{a-1}x^{a-1}\,t^{-a}e^{-tx-t}\,t\dd x
   =x^{a-1}e^{-t(1+x)}\dd x.
 \]
-Exchanging the integrals and using
+
+\emph{Exchanging the integrals.} Since
 $\int_0^\infty e^{-t(1+x)}\dd t=\frac1{1+x}$,
 \[
   \Gamma(a)\Gamma(1-a)
   =\int_0^\infty x^{a-1}\Bigl(\int_0^\infty e^{-t(1+x)}\dd t\Bigr)\dd x
-  =\int_0^\infty\frac{x^{a-1}}{1+x}\dd x,
+  =\int_0^\infty\frac{x^{a-1}}{1+x}\dd x=\frac\pi{\sin\pi a},
 \]
-which is $\frac\pi{\sin\pi a}$ by \cref{residues:ex:keyhole}.
+the last integral being the one computed by residues in
+\cref{residues:ex:keyhole}.
 
-(iv) For $z\notin\Z$, (iii) gives
+(iv) \emph{No zeros.} For $z\notin\Z$, (iii) gives
 $\Gamma(z)\Gamma(1-z)=\frac\pi{\sin\pi z}\ne0$, and both factors are
 complex numbers; so $\Gamma(z)\ne0$. For an integer $n\ge1$,
 $\Gamma(n)=(n-1)!\ne0$. So $\Gamma$ has no zeros, and $1/\Gamma$ is
-holomorphic on $\C\setminus\{0,-1,-2,\dots\}$. At a simple pole $-n$ of
-$\Gamma$, write $\Gamma(z)=\frac{g(z)}{z+n}$ with $g$ holomorphic and
-$g(-n)\ne0$ (\cref{laurent:thm:poles}); then
-$\frac1{\Gamma(z)}=\frac{z+n}{g(z)}$ near $-n$, a removable singularity
-with a simple zero.
+holomorphic on $\C\setminus\{0,-1,-2,\dots\}$.
+
+\emph{The poles of $\Gamma$.} At a simple pole $-n$ of
+$\Gamma$, write $\Gamma(z)=\frac{g(z)}{z+n}$ with $g$ holomorphic at $-n$ and
+$g(-n)\ne0$ (\cref{laurent:thm:poles}). Then
+$\frac1{\Gamma(z)}=\frac{z+n}{g(z)}$ near $-n$: the singularity of $1/\Gamma$ is
+removable, and its extension has a simple zero at $-n$.
 \end{proof}
 
-\emph{The functional equation as a tool.} Applying
+\paragraph{The functional equation as a tool.} Applying
 $\Gamma(z)=\frac{\Gamma(z+1)}z$ repeatedly gives, for every $n\ge0$,
 \begin{equation}
 \label{entire:eq:shift}
@@ -930,15 +1212,24 @@ $\Gamma(z)=\frac{\Gamma(z+1)}z$ repeatedly gives, for every $n\ge0$,
   (z\in\C\setminus\{0,-1,-2,\dots\}).
 \end{equation}
 This is the form used to compute $\Gamma$ on the left of the imaginary
-axis from its values on the right. For example
-$\Gamma(-\frac12)=\frac{\Gamma(\frac12)}{-\frac12}=-2\sqrt\pi\approx-3.54$,
-with $\Gamma(\frac12)=\sqrt\pi$ from the reflection formula at
-$z=\frac12$: $\Gamma(\frac12)^2=\frac\pi{\sin\frac\pi2}=\pi$, and
-$\Gamma(\frac12)>0$. The formula \eqref{entire:eq:shift} also shows the
-pole at $-n$ directly: the numerator tends to $\Gamma(1)=1$ and the
+axis from its values on the right.
+
+For example, the reflection formula at $z=\frac12$ gives
+$\Gamma(\frac12)^2=\frac\pi{\sin\frac\pi2}=\pi$, and
+$\Gamma(\frac12)>0$; so $\Gamma(\frac12)=\sqrt\pi\approx1.772$. Then
+\[
+  \Gamma\bigl(-\tfrac12\bigr)=\frac{\Gamma(\frac12)}{-\frac12}=-2\sqrt\pi
+  \approx-3.545,\qquad
+  \Gamma\bigl(-\tfrac32\bigr)=\frac{\Gamma(-\frac12)}{-\frac32}
+  =\frac43\sqrt\pi\approx2.363 .
+\]
+
+The formula \eqref{entire:eq:shift} also shows the
+pole at $-n$ directly. As $z\to-n$, the numerator tends to $\Gamma(1)=1$, and the
 denominator is $(z+n)$ times a factor tending to
-$(-n)(-n+1)\cdots(-1)=(-1)^nn!$, so
-$(z+n)\Gamma(z)\to\frac{(-1)^n}{n!}$, the residue of (ii).
+$(-n)(-n+1)\cdots(-1)=(-1)^nn!$; so
+$(z+n)\Gamma(z)\to\frac{(-1)^n}{n!}$, the residue of
+\cref{entire:thm:gamma}~(ii).
 
 \begin{pitfall}[The integral is not the function]
 The integral $\int_0^\infty t^{z-1}e^{-t}\dd t$ does not converge absolutely
@@ -951,6 +1242,7 @@ Also, $\Gamma(n+1)=n!$, not $\Gamma(n)=n!$: the shift by $1$ is a
 historical convention, and $\Gamma(1)=0!=1$, $\Gamma(5)=4!=24$.
 \end{pitfall}
 
+\bookroom{0.48\textheight}
 \figureintro{\Cref{entire:fig:gamma} shows $\Gamma$ and $1/\Gamma$ on the real
 line.}
 
@@ -997,6 +1289,11 @@ on the right.}
 \end{minipage}
 \end{center}
 
+Where is $1/\Gamma$ in the Weierstrass theorem? It is entire, with simple zeros at
+$0,-1,-2,\dots$; so $\frac1{\Gamma(z)}=ze^{g(z)}\prod_{k\ge1}E_1(-z/k)$ for some
+entire function $g$ (\cref{entire:rem:genus} with $p=1$ and $a_k=-k$). The next
+theorem finds $g$: it is a multiple of $z$.
+
 \begin{theorem}[Gauss's formula and the Weierstrass product]
 \label{entire:thm:gauss}
 For all $z\in\C$,
@@ -1007,7 +1304,18 @@ For all $z\in\C$,
 where $\gamma=\lim(1+\frac12+\dots+\frac1n-\log n)$ is Euler's constant.
 \end{theorem}
 
-\begin{proof}
+The first formula can be seen at $z=1$: there the quotient is
+$\frac{(n+1)!}{n!\,n}=\frac{n+1}n\to1=\frac1{\Gamma(1)}$. At $z=\frac12$ it
+is $0.663$, $0.585$, $0.566$ for $n=2,10,100$, and the limit is
+$\frac1{\Gamma(\frac12)}=\frac1{\sqrt\pi}\approx0.564$: the convergence is slow.
+
+\begin{proof}[Proof of \cref{entire:thm:gauss}]
+For $\Re z>0$, Euler's integral is the limit of integrals in which $e^{-t}$ is
+replaced by $(1-\frac tn)^n$, and these can be computed (Steps~1 and~2). Dividing
+the factors $z+k$ by $k$ turns the limit into a product (Step~3) that converges
+for every $z$ (Steps~4 and~5); the identity theorem concludes (Step~6).
+
+\emph{Step 1: an integral computed by parts.}
 For $\Re z>0$ and $n\ge0$ let $I_n(z)=\int_0^1(1-u)^nu^{z-1}\dd u$. Then
 $I_0(z)=\frac1z$, and for $n\ge1$ an integration by parts, whose boundary
 terms vanish since $\Re z>0$, gives
@@ -1015,68 +1323,79 @@ terms vanish since $\Re z>0$, gives
   I_n(z)=\Bigl[(1-u)^n\frac{u^z}z\Bigr]_0^1+\frac nz\int_0^1(1-u)^{n-1}u^z
   \dd u=\frac nzI_{n-1}(z+1).
 \]
-By induction on $n$, $I_n(z)=\frac{n!}{z(z+1)\cdots(z+n)}$: if the
+For example $I_1(z)=\frac1zI_0(z+1)=\frac1{z(z+1)}$ and
+$I_2(z)=\frac2zI_1(z+1)=\frac{2}{z(z+1)(z+2)}$.
+
+In general $I_n(z)=\frac{n!}{z(z+1)\cdots(z+n)}$, by induction on $n$: if the
 formula holds for $n-1$ at every point of the right half-plane, then
-$I_n(z)=\frac nz\cdot\frac{(n-1)!}{(z+1)(z+2)\cdots(z+n)}$. The
+\[
+  I_n(z)=\frac nz\cdot\frac{(n-1)!}{(z+1)(z+2)\cdots(z+n)}
+  =\frac{n!}{z(z+1)\cdots(z+n)} .
+\]
+The
 substitution $t=nu$ ($\dd t=n\dd u$, $u^{z-1}=n^{1-z}t^{z-1}$) then
-gives
+gives, for $n\ge1$,
 \[
   \int_0^n\Bigl(1-\frac tn\Bigr)^nt^{z-1}\dd
   t=n^zI_n(z)=\frac{n^z\,n!}{z(z+1)\cdots(z+n)}.
 \]
-As $n\to\infty$, $(1-\frac tn)^n\mathbf 1_{[0,n]}(t)\to e^{-t}$ for each
-$t>0$ (for $n>t$, $n\log(1-\frac tn)\to-t$), and
-$0\le(1-\frac tn)^n\le(e^{-t/n})^n=e^{-t}$ on $[0,n]$ since
-$1-x\le e^{-x}$; so by
-dominated convergence
-(dominating function $t^{\Re z-1}e^{-t}$, integrable on $(0,\infty)$) the
+
+\emph{Step 2: the limit for $\Re z>0$.} As $n\to\infty$,
+$(1-\frac tn)^n\ind_{[0,n]}(t)\to e^{-t}$ for each
+$t>0$, because $n\log(1-\frac tn)\to-t$. Moreover $1-x\le e^{-x}$ gives
+\[
+  0\le\Bigl(1-\frac tn\Bigr)^n\le(e^{-t/n})^n=e^{-t}\qquad(0\le t\le n).
+\]
+So the function $t^{\Re z-1}e^{-t}$, integrable on $(0,\infty)$, dominates the
+integrands, and by dominated convergence the
 left side tends to $\int_0^\infty e^{-t}t^{z-1}\dd t=\Gamma(z)$. Taking
 reciprocals ($\Gamma(z)\ne0$) gives the
 first formula for $\Re z>0$.
 
-\emph{From the limit to the product.} Let $H_n=1+\frac12+\dots+\frac1n$.
-Dividing each factor $z+k$ by $k$, and writing
-$n^{-z}=e^{-z\log n}=e^{z(H_n-\log n)}\prod_{k=1}^ne^{-z/k}$,
+\emph{Step 3: from the limit to the product.} Let $z\in\C$ and
+$H_n=1+\frac12+\dots+\frac1n$. Since $\prod_{k=1}^ne^{-z/k}=e^{-zH_n}$,
+\[
+  n^{-z}=e^{-z\log n}=e^{z(H_n-\log n)}\prod_{k=1}^ne^{-z/k} .
+\]
+Dividing each factor $z+k$ by $k$,
 \[
   \frac{z(z+1)\cdots(z+n)}{n!\,n^z}=z\prod_{k=1}^n\Bigl(1+\frac
   zk\Bigr)e^{-z\log n}
   =ze^{z(H_n-\log n)}\prod_{k=1}^n\Bigl(1+\frac zk\Bigr)e^{-z/k}.
 \]
-\emph{The product converges.} The factor $(1+\frac zk)e^{-z/k}$ is
-$E_1(-z/k)$. For $\abs z\le R$ and $k\ge R$, \cref{entire:lem:elementary}
-gives $\abs{1-E_1(-z/k)}\le\abs{z/k}^2\le R^2/k^2$, a summable bound; so
-by \cref{entire:thm:holomorphic-product} the product
+
+\emph{Step 4: the product converges.} The factor $(1+\frac zk)e^{-z/k}$ is
+$E_1(-z/k)$, and $\sum_k\frac1{k^2}<\infty$. Therefore, by
+\cref{entire:rem:genus} with $p=1$ and $a_k=-k$, the product
 $\prod_{k\ge1}(1+\frac zk)e^{-z/k}$ converges uniformly on compact sets
 to an entire function.
 
-\emph{Euler's constant exists.} Let $d_n=H_n-\log n$. Since
+\emph{Step 5: Euler's constant exists.} Let $d_n=H_n-\log n$. Since
 $\frac1{k+1}<\int_k^{k+1}\frac{\dd t}t<\frac1k$,
 \begin{align*}
   d_n-d_{n+1}&=\log\frac{n+1}n-\frac1{n+1}
   =\int_n^{n+1}\frac{\dd t}t-\frac1{n+1}>0,\\
   H_n&>\sum_{k=1}^n\int_k^{k+1}\frac{\dd t}t=\log(n+1)>\log n .
 \end{align*}
-So $(d_n)$ is decreasing and bounded below by $0$: it converges, to a
+So $(d_n)$ is strictly decreasing and bounded below by $0$: it converges, to a
 limit $\gamma\in[0,1)$ ($d_1=1$). Numerically
 $d_{10}=H_{10}-\log10\approx2.9290-2.3026=0.6264$, and
 $\gamma\approx0.5772$.
 
-\emph{Conclusion.} By the last two paragraphs, the expression
+\emph{Step 6: conclusion.} By Steps~3 to~5, the expression
 $\frac{z(z+1)\cdots(z+n)}{n!\,n^z}$ converges for every $z\in\C$, to the
 entire function $ze^{\gamma z}\prod_k(1+\frac zk)e^{-z/k}$. For
-$\Re z>0$ the limit is $1/\Gamma(z)$ by the first part. Two entire
+$\Re z>0$ the limit is $1/\Gamma(z)$ by Step~2. Two entire
 functions that agree on $\{\Re z>0\}$ are equal
 (\cref{cauchy-formula:thm:identity}); so both formulas hold on $\C$.
 \end{proof}
 
-The product shows the zeros of $1/\Gamma$ at a glance: $1/\Gamma$ is an entire
-function with simple zeros exactly at $0,-1,-2,\dots$, written as in the
-Weierstrass theorem with the factors $E_1$ (\cref{entire:rem:genus} with
-$p=1$ and $a_k=-k$), and with the exponential factor $e^{\gamma z}$
-identified. Compare with $\sin\pi z=\pi z\prod(1-\frac{z^2}{n^2})$, whose
-zeros are all the integers: by the reflection formula,
-$\frac1{\Gamma(z)}\cdot\frac1{\Gamma(1-z)}=\frac{\sin\pi z}\pi$, the
-zeros $0,-1,-2,\dots$ coming from the first factor and $1,2,3,\dots$ from
+Compare with $\sin\pi z=\pi z\prod(1-\frac{z^2}{n^2})$, whose
+zeros are all the integers. By the reflection formula,
+\[
+  \frac1{\Gamma(z)}\cdot\frac1{\Gamma(1-z)}=\frac{\sin\pi z}\pi :
+\]
+the zeros $0,-1,-2,\dots$ come from the first factor, and $1,2,3,\dots$ from
 the second.
 
 The logarithmic derivative of $\Gamma$ has a name. Since $\Gamma$ has no zeros,
@@ -1104,10 +1423,14 @@ $F$, which are $0,-1,-2,\dots$. By \cref{entire:thm:gauss},
 $F(z)=ze^{\gamma z}\prod_{k\ge1}(1+\frac zk)e^{-z/k}$.
 
 The logarithmic derivative of a product of finitely many functions is the sum
-of the logarithmic derivatives: $\frac1z$ for the factor $z$, $\gamma$ for
-$e^{\gamma z}$, and, by \cref{entire:thm:holomorphic-product},
-$\sum_k\bigl(\frac{1/k}{1+z/k}-\frac1k\bigr)
-=\sum_k\bigl(\frac1{z+k}-\frac1k\bigr)$ for the infinite product, uniformly on
+of the logarithmic derivatives. The factor $z$ gives $\frac1z$, and $e^{\gamma z}$
+gives $\gamma$. The infinite product gives, by
+\cref{entire:thm:holomorphic-product},
+\[
+  \sum_{k\ge1}\Bigl(\frac{1/k}{1+z/k}-\frac1k\Bigr)
+  =\sum_{k\ge1}\Bigl(\frac1{z+k}-\frac1k\Bigr),
+\]
+uniformly on
 compact sets without zeros of $F$. Hence
 \[
   -\psi(z)=\frac1z+\gamma+\sum_{k\ge1}\Bigl(\frac1{z+k}-\frac1k\Bigr),
@@ -1115,24 +1438,43 @@ compact sets without zeros of $F$. Hence
 and changing the signs gives the formula.
 \end{proof}
 
+For example, at $z=2$ the series is
+$\sum_{k\ge1}\bigl(\frac1k-\frac1{k+2}\bigr)=1+\frac12$, since all the other terms
+cancel; so $\psi(2)=-\gamma-\frac12+\frac32=1-\gamma\approx0.423$.
+
 \begin{mlthread}[The digamma function in variational inference]
-For a Dirichlet distribution with parameters $\alpha_1,\dots,\alpha_K>0$ and
-$\alpha_0=\sum\alpha_i$, the expected log-probabilities are
-$\mathbb E[\log\theta_i]=\psi(\alpha_i)-\psi(\alpha_0)$:
-differentiate the logarithm of the normalising constant
-$\prod\Gamma(\alpha_i)/\Gamma(\alpha_0)$ with respect
-to $\alpha_i$. These expectations are the core
+The Dirichlet distribution with parameters $\alpha_1,\dots,\alpha_K>0$ has on the
+simplex $\{\theta_i>0,\ \sum\theta_i=1\}$ the density
+\[
+  \frac1{Z(\alpha)}\prod_{i=1}^K\theta_i^{\alpha_i-1},\qquad
+  Z(\alpha)=\frac{\prod_i\Gamma(\alpha_i)}{\Gamma(\alpha_0)},\quad
+  \alpha_0=\sum_i\alpha_i .
+\]
+The derivative of $\theta_i^{\alpha_i-1}$ with respect to $\alpha_i$ is
+$\theta_i^{\alpha_i-1}\log\theta_i$. Differentiating $\log Z(\alpha)$ therefore
+gives the expected log-probabilities
+\[
+  \mathbb E[\log\theta_i]=\frac{\partial\log Z}{\partial\alpha_i}(\alpha)
+  =\psi(\alpha_i)-\psi(\alpha_0).
+\]
+
+These expectations are the core
 of the variational updates in latent Dirichlet allocation and other
 conjugate-exponential models, and $\psi$ appears in the gradients of the
 Gamma, Beta and Dirichlet log-likelihoods with respect to their shape
-parameters. A usual way to compute $\psi$ numerically starts from the recurrence
+parameters.
+
+A usual way to compute $\psi$ numerically starts from the recurrence
 $\psi(z+1)=\psi(z)+\frac1z$ (\cref{entire:exr:digamma}),
 which shifts the argument to a
 region where the asymptotic series
-$\psi(z)\approx\log z-\frac1{2z}-\sum\frac{B_{2k}}{2kz^{2k}}$ is accurate
+\[
+  \psi(z)\approx\log z-\frac1{2z}-\sum_{k\ge1}\frac{B_{2k}}{2kz^{2k}}
+\]
+is accurate
 (not proved here; see the NIST \emph{Digital Library of Mathematical
-Functions}, 5.11.2);
-the Bernoulli numbers there are those of \cref{laurent:exr:bernoulli}.
+Functions}, 5.11.2). The numbers $B_{2k}$ are the Bernoulli numbers of
+\cref{laurent:exr:bernoulli}; they return in the next section.
 \end{mlthread}
 
 % =====================================================================
@@ -1140,30 +1482,62 @@ the Bernoulli numbers there are those of \cref{laurent:exr:bernoulli}.
 \label{entire:sec:zeta}
 % =====================================================================
 
+For $\Re s>1$ the zeta function is the sum of a series, $\zeta(s)=\sum_{n\ge1}n^{-s}$
+(\cref{cauchy-formula:ex:zeta}). For real $s\le1$ the series
+diverges. Is there nevertheless a holomorphic function on a larger set that
+agrees with $\zeta$ on $\{\Re s>1\}$? If there is one on a domain, it is unique, by
+the identity theorem.
+
+The idea is the one that extended $\Gamma$. We write $\zeta$, multiplied by
+$\Gamma$, as an integral over $(0,\infty)$ that contains the function
+$\frac1{e^t-1}$; we split the integral at $t=1$; and near $t=0$, the only place
+where there is an obstruction, we use a power series. The
+coefficients of this series are classical numbers.
+
 \begin{lemma}[Bernoulli numbers]
 \label{entire:lem:bernoulli}
 The function $\frac t{e^t-1}$, with value $1$ at $0$, is holomorphic on
-$\ball0{2\pi}$. Its Taylor series $\sum_{k\ge0}\frac{B_k}{k!}t^k$ converges
-absolutely there; $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, and $B_k=0$ for odd
-$k\ge3$. In particular $\sum_k\frac{\abs{B_k}}{k!}<\infty$.
+$\ball0{2\pi}$. Its Taylor series
+\[
+  \frac t{e^t-1}=\sum_{k\ge0}\frac{B_k}{k!}t^k
+\]
+converges absolutely there; $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, and $B_k=0$
+for odd $k\ge3$. In particular $\sum_k\frac{\abs{B_k}}{k!}<\infty$.
 \end{lemma}
 
 \begin{proof}
-The zeros of $e^t-1$ are the points of $2\pi i\Z$
-(\cref{power-series:thm:periodic}); the one at $0$ is simple, so
+\emph{The series.} The zeros of $e^t-1$ are the points of $2\pi i\Z$
+(\cref{power-series:thm:periodic}). The zero at $0$ is simple, so
 $\frac t{e^t-1}$ has a removable singularity there, with value
-$\lim\frac t{e^t-1}=1$, and is holomorphic on $\ball0{2\pi}$. Its Taylor
+$\lim_{t\to0}\frac t{e^t-1}=1$, and is holomorphic on $\ball0{2\pi}$. Its Taylor
 series converges absolutely on that disc (\cref{cauchy-formula:thm:taylor,%
-power-series:thm:radius}); take $t=1$ for the last claim. Next,
-$\frac t{e^t-1}+\frac t2=\frac t2\cdot\frac{e^t+1}{e^t-1}$ is even (replacing
-$t$ by $-t$ and multiplying numerator and denominator by $e^t$), so
-$B_1+\frac12=0$ and $B_k=0$ for odd $k\ge3$. Finally, from
-$\frac{e^t-1}t=1+\frac t2+\frac{t^2}6+\cdots$, the product
-$\bigl(1+\frac t2+\frac{t^2}6+\cdots\bigr)\bigl(1-\frac t2+\frac{B_2}2t^2
-+\cdots\bigr)=1$ gives $\frac{B_2}2-\frac14+\frac16=0$, $B_2=\frac16$.
+power-series:thm:radius}); since $1<2\pi$, we may take $t=1$, and
+$\sum_k\frac{\abs{B_k}}{k!}<\infty$.
+
+\emph{The odd coefficients.} Let
+\[
+  h(t)=\frac t{e^t-1}+\frac t2=\frac t2\cdot\frac{e^t+1}{e^t-1} .
+\]
+Replacing $t$ by $-t$, and then multiplying numerator and denominator by $e^t$,
+\[
+  h(-t)=-\frac t2\cdot\frac{e^{-t}+1}{e^{-t}-1}
+  =-\frac t2\cdot\frac{1+e^t}{1-e^t}=h(t) .
+\]
+So $h$ is even, and its Taylor series has no odd powers of $t$. Therefore
+$B_1+\frac12=0$, and $B_k=0$ for odd $k\ge3$.
+
+\emph{The value of $B_2$.} From
+$\frac{e^t-1}t=1+\frac t2+\frac{t^2}6+\cdots$,
+\[
+  \Bigl(1+\frac t2+\frac{t^2}6+\cdots\Bigr)\Bigl(1-\frac t2+\frac{B_2}2t^2
+  +\cdots\Bigr)=1 .
+\]
+The coefficient of $t^2$ is $\frac{B_2}2-\frac14+\frac16=0$; so $B_2=\frac16$.
 \end{proof}
 
-These are the numbers of \cref{laurent:exr:bernoulli}.
+These are the numbers of \cref{laurent:exr:bernoulli}. Already the first terms are a
+good approximation: at $t=1$, $\frac1{e-1}\approx0.5820$, and
+$1-\frac12+\frac1{12}\approx0.5833$.
 
 \begin{theorem}[Meromorphic continuation of $\zeta$]
 \label{entire:thm:zeta}
@@ -1175,14 +1549,21 @@ residue $1$. For $\Re s>1$,
 \label{entire:eq:mellin}
   \Gamma(s)\zeta(s)=\int_0^\infty\frac{t^{s-1}}{e^t-1}\dd t,
 \end{equation}
-and for every integer $k\ge1$, $\zeta(1-k)=(-1)^{k-1}\frac{B_k}k$. In particular
+and for every integer $k\ge1$,
+\[
+  \zeta(1-k)=(-1)^{k-1}\frac{B_k}k .
+\]
+In particular
 $\zeta(0)=-\frac12$, $\zeta(-1)=-\frac1{12}$, and $\zeta(-2m)=0$ for $m\ge1$.
 \end{theorem}
 
 \begin{proof}
-\emph{The integral.} Let $\Re s=\sigma>1$. For $t>0$, the geometric
+\emph{Step 1: the integral.} Let $\Re s=\sigma>1$. For $t>0$, the geometric
 series of ratio $e^{-t}<1$ gives
-$\frac1{e^t-1}=\frac{e^{-t}}{1-e^{-t}}=\sum_{n\ge1}e^{-nt}$. For each
+\[
+  \frac1{e^t-1}=\frac{e^{-t}}{1-e^{-t}}=\sum_{n\ge1}e^{-nt} .
+\]
+For each
 $n$, the substitution $u=nt$ gives
 \[
   \int_0^\infty t^{s-1}e^{-nt}\dd t
@@ -1191,71 +1572,89 @@ $n$, the substitution $u=nt$ gives
 \]
 Summing over $n$ gives $\Gamma(s)\zeta(s)$ on one side and, if sum and
 integral can be exchanged, $\int_0^\infty\frac{t^{s-1}}{e^t-1}\dd t$ on
-the other. The exchange is justified: the absolute values
-$t^{\sigma-1}e^{-nt}$ of the terms are positive, and by the same
-computation with $\sigma$ in place of $s$ (and Tonelli's theorem)
-$\sum_n\int_0^\infty t^{\sigma-1}e^{-nt}\dd t
-=\Gamma(\sigma)\zeta(\sigma)<\infty$; so
+the other.
+
+The exchange is justified as follows. The absolute values
+$t^{\sigma-1}e^{-nt}$ of the terms are positive; by Tonelli's theorem and the same
+computation with $\sigma$ in place of $s$,
+\[
+  \int_0^\infty\sum_{n\ge1}t^{\sigma-1}e^{-nt}\dd t
+  =\sum_{n\ge1}\int_0^\infty t^{\sigma-1}e^{-nt}\dd t
+  =\Gamma(\sigma)\zeta(\sigma)<\infty .
+\]
+So
 $t^{\sigma-1}\sum_ne^{-nt}$ is an integrable function that dominates the
 partial sums, and dominated convergence applies. This proves
 \eqref{entire:eq:mellin}.
 
-\emph{The continuation.} The method is the one used for $\Gamma$ in
-\cref{entire:thm:gamma}(ii): the integral converges at $\infty$ for every
-$s$, and the behaviour at $t=0$ is made explicit by a power series. Split
-the integral at $1$.
-
-On $[1,\infty)$, $e^{-t}\le e^{-1}<\frac12$, so
-$\frac1{e^t-1}=\frac{e^{-t}}{1-e^{-t}}\le2e^{-t}$. The functions
+\emph{Step 2: the integral over $[1,\infty)$.} For $t\ge1$,
+$e^{-t}\le e^{-1}<\frac12$, so
+\[
+  \frac1{e^t-1}=\frac{e^{-t}}{1-e^{-t}}\le2e^{-t} .
+\]
+The functions
 $\int_1^n\frac{t^{s-1}}{e^t-1}\dd t$ are entire (\cref{entire:lem:integral}),
 and for $\Re s\le M$ they differ from $\int_1^\infty\frac{t^{s-1}}{e^t-1}\dd t$
 by at most $2\int_n^\infty t^{M-1}e^{-t}\dd t\to0$; therefore, by
 \cref{cauchy-formula:thm:weierstrass}, the integral over $[1,\infty)$ is an
 entire function of $s$.
 
-On $(0,1]$, write
-$\frac{t^{s-1}}{e^t-1}=t^{s-2}\cdot\frac t{e^t-1}=\sum_k\frac{B_k}{k!}t^{s+k-2}$
-and integrate term by term, which
-dominated convergence allows for $\Re s>1$ (the absolute values sum to at most
-$t^{\sigma-2}\sum_k\frac{\abs{B_k}}{k!}$, integrable on $(0,1]$):
+\emph{Step 3: the integral over $(0,1]$.} Here we use the lemma:
+\[
+  \frac{t^{s-1}}{e^t-1}=t^{s-2}\cdot\frac t{e^t-1}
+  =\sum_{k\ge0}\frac{B_k}{k!}t^{s+k-2} .
+\]
+For $\Re s=\sigma>1$ the absolute values of the terms sum to at most
+$t^{\sigma-2}\sum_k\frac{\abs{B_k}}{k!}$, which is integrable on $(0,1]$; so, by
+dominated convergence, we may integrate term by term. With
+$\int_0^1t^{s+k-2}\dd t=\frac1{s+k-1}$ this gives
 \[
   \Gamma(s)\zeta(s)=\sum_{k\ge0}\frac{B_k}{k!}\cdot\frac1{s+k-1}
     +\int_1^\infty\frac{t^{s-1}}{e^t-1}\dd t\qquad(\Re s>1).
 \]
-The right side $H(s)$ is
+
+\emph{Step 4: the continuation.} Let $H$ be the function of $s$ defined by the
+right side. We show that it is
 meromorphic on $\C$, with at most simple
-poles at $s=1-k$, of residue $\frac{B_k}{k!}$: the series converges uniformly
-on compact sets avoiding these points (its terms are bounded by
-$\frac{\abs{B_k}}{k!\,\delta}$, with $\delta$ the distance from the compact
-set to them, and $\sum_k\frac{\abs{B_k}}{k!}<\infty$), and
-near $1-k$ the term $\frac{B_k}{k!}\cdot\frac1{s+k-1}$ isolates the pole. So
-$\zeta=H\cdot\frac1\Gamma$, a product of a meromorphic function and an
-entire function (\cref{entire:thm:gamma}(iv)), extends $\zeta$
+poles at the points $1-k$, $k\ge0$, of residue $\frac{B_k}{k!}$.
+
+On a compact set at distance $\delta>0$ from these points, the terms of the series
+are bounded by
+$\frac{\abs{B_k}}{k!\,\delta}$, and $\sum_k\frac{\abs{B_k}}{k!}<\infty$; so the
+series converges uniformly there, and $H$ is holomorphic off the points $1-k$.
+Near one of them, the term $\frac{B_k}{k!}\cdot\frac1{s+k-1}$ isolates the pole,
+and the sum of the other terms is holomorphic.
+
+For $\Re s>1$, $\zeta=H\cdot\frac1\Gamma$. The right side is the product of a
+meromorphic function and an
+entire function (\cref{entire:thm:gamma}~(iv)); so it extends $\zeta$
 meromorphically to $\C$, with poles at most at the points $s=1-k$,
 $k\ge0$. This extension is the only one, by the identity theorem, as for
 $\Gamma$ in \cref{entire:thm:gamma}.
 
-\emph{The points $s=1-k=-m$ with $k\ge1$, $m=k-1\ge0$.} Near $-m$,
+\emph{Step 5: the points $1-k=-m$ with $k\ge1$, $m=k-1\ge0$.} At these points the
+zero of $\frac1\Gamma$ cancels the pole of $H$. Near $-m$,
 $H(s)=\frac{B_k}{k!}\cdot\frac1{s+m}+H_0(s)$ with $H_0$ holomorphic at
 $-m$, and $\frac1\Gamma$ has a simple zero at $-m$. So
 \[
   \zeta(s)=\frac{B_k}{k!}\cdot\frac1{(s+m)\Gamma(s)}
   +\frac{H_0(s)}{\Gamma(s)},
 \]
-where the last term tends to $0$ as $s\to-m$ and
+where the last term tends to $0$ as $s\to-m$, and where
 $(s+m)\Gamma(s)\to\Res(\Gamma,-m)=\frac{(-1)^m}{m!}$
-(\cref{entire:thm:gamma}(ii)). Hence the singularity of $\zeta$ at $-m$
+(\cref{entire:thm:gamma}~(ii)). Hence the singularity of $\zeta$ at $-m$
 is removable, and
 \[
   \zeta(-m)=\frac{B_k}{k!}\cdot\frac{m!}{(-1)^m}
   =(-1)^{k-1}\frac{B_k\,(k-1)!}{k!}=(-1)^{k-1}\frac{B_k}k .
 \]
+
 With the values of \cref{entire:lem:bernoulli}: $k=1$ gives
 $\zeta(0)=B_1=-\frac12$; $k=2$ gives
 $\zeta(-1)=-\frac{B_2}2=-\frac1{12}$; and $k=2m+1\ge3$ gives
 $\zeta(-2m)=\frac{B_{2m+1}}{2m+1}=0$.
 
-\emph{The point $s=1$ ($k=0$).} Here $H$ has a simple pole with residue
+\emph{Step 6: the point $1$ ($k=0$).} Here $H$ has a simple pole with residue
 $\frac{B_0}{0!}=1$, and $\frac1{\Gamma(1)}=1$; so $\zeta$ has a
 simple pole with residue $1\cdot1=1$. At every other point $H$ and
 $\frac1\Gamma$ are holomorphic.
@@ -1266,26 +1665,88 @@ The values $\zeta(-1)=-\frac1{12}$ and $\zeta(0)=-\frac12$
 do not mean that $1+2+3+\cdots=-\frac1{12}$
 or $1+1+1+\cdots=-\frac12$. The series $\sum n^{-s}$ converges only for
 $\Re s>1$; at $s=-1$ and $s=0$ its partial sums $\frac{N(N+1)}2$ and $N$
-tend to $+\infty$. The number $\zeta(-1)$ is the value at $-1$ of the
+tend to $+\infty$.
+
+The number $\zeta(-1)$ is the value at $-1$ of the
 meromorphic function that coincides with the sum of the series on
 $\{\Re s>1\}$: it is defined by continuation, not by the series. The same
 distinction appeared for $\frac1{1-z}$ and $\sum z^n$ at $z=2$
 (\cref{ch:continuation}), and for $\Gamma$ and its integral.
 \end{pitfall}
 
-The zeros of $\zeta$ at $-2,-4,\dots$ are the
-\emph{trivial zeros}. The Riemann hypothesis, a conjecture that is still open,
+The formula \eqref{entire:eq:mellin} is also useful to the right of $1$: at $s=2$,
+$\Gamma(2)=1$ and $\zeta(2)=\frac{\pi^2}6$, so
+$\int_0^\infty\frac t{e^t-1}\dd t=\frac{\pi^2}6\approx1.645$.
+
+\bookroom{0.46\textheight}
+\figureintro{\Cref{entire:fig:zeta} shows $\zeta$ on the real line. The zeros at
+$-2,-4,\dots$ are the \emph{trivial zeros}.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\input{figures/ch13-zeta}%
+\noindent
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=8cm, height=6cm, axis lines=left, xmin=-3.6,
+  xmax=5.7, ymin=-4.2, ymax=4.2, xtick={-3,-2,-1,0,1,2,3,4,5},
+  ytick={-4,-2,0,2,4}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, unbounded coords=jump, xlabel={$s$},
+  title={$\zeta(s)$}, ticklabel style={font=\small}]
+  \addplot[draw=none, fill=bookdef!12, forget plot] coordinates
+    {(1,-4.2) (5.7,-4.2) (5.7,4.2) (1,4.2)} \closedcycle;
+  \addplot[thin, gray, dashed] coordinates {(1,-4.2) (1,4.2)};
+  \addplot[thick, bookaccent] coordinates {\zetacurve};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
+    coordinates {(0,-0.5) (-1,-0.083333)};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookpitfall]
+    coordinates {(-2,0)};
+  \node[font=\small, below left, inner sep=2.5pt] at (axis cs:0,-0.5)
+    {$-\frac12$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=8cm, height=6cm, axis lines=left, xmin=-8.6,
+  xmax=-1.7, ymin=-0.0135, ymax=0.0135, xtick={-8,-7,-6,-5,-4,-3,-2},
+  ytick={-0.01,0,0.01}, yticklabels={$-0.01$,$0$,$0.01$}, scaled y ticks=false,
+  extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, xlabel={$s$},
+  title={$\zeta(s)$, enlarged}, ticklabel style={font=\small}]
+  \addplot[thick, bookaccent] coordinates {\zetazoom};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookpitfall]
+    coordinates {(-2,0) (-4,0) (-6,0) (-8,0)};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookexample]
+    coordinates {(-3,0.008333)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The zeta function of \cref{entire:thm:zeta} on the real line,
+computed by \texttt{tools/zeta\_figure.py}. Left: $-3.5\le s\le5.5$, clipped to
+$\abs{\zeta(s)}\le4$. The series defines $\zeta$ only for $s>1$ (green region); the
+rest of the curve is the continuation, with a pole at $1$ (dashed line) and the
+values $\zeta(0)=-\frac12$ and $\zeta(-1)=-\frac1{12}$ (orange dots). Right:
+$-8.4\le s\le-1.85$, with the vertical scale about $300$ times larger. The trivial zeros
+$-2,-4,-6,-8$ (red dots) become visible, and so does the value
+$\zeta(-3)=\frac1{120}$ (orange dot) of \cref{entire:exr:zeta-values}.}
+\label{entire:fig:zeta}
+\end{minipage}
+\end{center}
+
+The Riemann hypothesis, a conjecture that is still open,
 asserts that all the other zeros lie on the line $\Re s=\frac12$.
 
 \begin{remark}[Growth and Hadamard's theorem]
-Weierstrass's theorem lets the exponential factor $e^{g}$ be anything. For
-entire functions of \emph{finite order}
-(with $\abs{f(z)}\le Ae^{B\abs z^\rho}$),
-Hadamard's theorem shows that $g$ is a polynomial of degree at most $\rho$ and
+Weierstrass's theorem lets the exponential factor $e^{g}$ be anything. More can be
+said of entire functions of \emph{finite order}, those for which there are
+$A,B,\rho>0$ with
+\[
+  \abs{f(z)}\le Ae^{B\abs z^\rho}\qquad(z\in\C).
+\]
+For them Hadamard's theorem shows that $g$ is a polynomial of degree at most $\rho$ and
 that factors $E_p$ with a fixed $p\le\rho$
-suffice. For example $\abs{\sin\pi z}\le e^{\pi\abs z}$, so one may take $\rho=1$ for
+suffice. See Stein \& Shakarchi, Chapter~5, Theorem~5.1.
+
+For example $\abs{\sin\pi z}\le e^{\pi\abs z}$, so one may take $\rho=1$ for
 $\sin\pi z$; in its product, written with the factors $E_1$, the function $g$ is
-even a constant ($e^g=\pi$). See Stein \& Shakarchi, Chapter~5, Theorem~5.1.
+even a constant ($e^g=\pi$).
 \end{remark}
 
 \begin{sources}
@@ -1311,9 +1772,9 @@ and functional equation).
 \begin{chaptersummary}
 \begin{itemize}
   \item $\prod(1+a_n)$ converges when
-  $\sum\abs{a_n}<\infty$; products of holomorphic
-        functions converging this way are holomorphic, with logarithmic
-        derivative $\sum f_n'/f_n$.
+  $\sum\abs{a_n}<\infty$. If $\sum\sup_K\abs{a_n}<\infty$ on every compact $K$, the
+        product of the holomorphic functions $f_n=1+a_n$ is holomorphic, with
+        logarithmic derivative $\sum f_n'/f_n$.
   \item Weierstrass: any zeros without finite accumulation point are the zeros
         of an entire function $z^m\prod E_{n-1}(z/a_n)$; every entire
         $f\not\equiv0$ is $z^me^g\prod E_{n-1}(z/a_n)$.
@@ -1338,6 +1799,8 @@ and functional equation).
 Show that $\prod_{n\ge2}\bigl(1-\frac1{n^2}\bigr)=\frac12$
 and that $\prod_{n\ge0}\bigl(1+z^{2^n}\bigr)=\frac1{1-z}$ for
 $\abs z<1$.
+\hint{for the first, $1-\frac1{n^2}=\frac{n-1}n\cdot\frac{n+1}n$; for the second,
+multiply the partial product by $1-z$.}
 \end{exercise}
 
 \begin{exercise}[The Euler product]
@@ -1347,6 +1810,8 @@ Let $p_1<p_2<\cdots$ be the primes. Show that for $\Re s>1$
   \zeta(s)=\prod_j\frac1{1-p_j^{-s}},
 \]
 and deduce that $\zeta$ has no zero in $\{\Re s>1\}$.
+\hint{write each factor as a geometric series and multiply the factors of the
+primes $p\le x$: which integers $n$ appear in the product?}
 \end{exercise}
 
 \begin{exercise}[The product of the cosine]
@@ -1354,6 +1819,8 @@ and deduce that $\zeta$ has no zero in $\{\Re s>1\}$.
 Show that $\cos\pi z=\prod_{n\ge1}\Bigl(1-\frac{4z^2}{(2n-1)^2}\Bigr)$,
 and deduce that
 $\prod_{n\ge1}\Bigl(1-\frac1{4(2n-1)^2}\Bigr)=\frac1{\sqrt2}$.
+\hint{$\cos\pi z=\frac{\sin2\pi z}{2\sin\pi z}$; in the product of $\sin2\pi z$
+separate the even and the odd indices.}
 \end{exercise}
 
 \begin{exercise}[Prescribed zeros]
@@ -1368,14 +1835,18 @@ which the proposition applies?
 Show that $\frac{\pi^2}{\sin^2\pi z}=\sum_{n\in\Z}\frac1{(z-n)^2}$
 for $z\notin\Z$, and deduce
 $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$ by looking at $z\to0$.
+\hint{differentiate the cotangent series. Near $0$, move the term $\frac1{z^2}$ to
+the left side.}
 \end{exercise}
 
 \begin{exercise}[Values of $\Gamma$]
 \label{entire:exr:gamma-values}
-Show that $\Gamma(\frac12)=\sqrt\pi$, deduce
+From $\Gamma(\frac12)=\sqrt\pi$, deduce
 $\int_{-\infty}^\infty e^{-x^2}\dd x=\sqrt\pi$, and compute
 $\Gamma(n+\frac12)$ for $n\in\N$. Show that
 $\abs{\Gamma(iy)}^2=\frac\pi{y\sinh\pi y}$ for real $y\ne0$.
+\hint{for the last formula, show first that
+$\Gamma(\conj z)=\conj{\Gamma(z)}$.}
 \end{exercise}
 
 \begin{exercise}[The digamma function]
@@ -1388,6 +1859,8 @@ the numbers $0,-1,-2,\dots$,
 \]
 Deduce
 $\psi'(1)=\frac{\pi^2}6$ and $\Gamma'(1)=-\gamma$.
+\hint{use \cref{entire:prop:digamma}; two of the series telescope, and the third is
+differentiated term by term.}
 \end{exercise}
 
 \begin{exercise}[Duplication formula]
